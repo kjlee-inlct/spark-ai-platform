@@ -1,0 +1,36 @@
+# Target architecture (proposal, not implemented)
+
+```text
+Clients / SDKs / OpenWebUI / Pi
+             |
+ Optional LiteLLM (no GPU control)
+             |
+ Native Gateway: auth, protocol, SSE, request validation
+             |
+ Orchestrator: route, admission, pin, queue, TTL
+             |
+ Runtime Manager: sole lifecycle authority + durable journal
+             |
+ Engine adapters: vLLM / SGLang / llama.cpp / Ollama / TensorFold
+             |
+ Docker / systemd / owned processes
+             |
+ GB10 unified memory / PLE / NVMe / GPU
+
+Cockpit, CLI, Forge, Benchmark, Agent Lab -> control API -> Runtime Manager
+Registry -> immutable recipe/model/engine identities -> Runtime Manager
+Resource + Storage Manager -> observed inventory and policy decisions
+```
+
+## 책임 경계
+Gateway는 API 인증·입력 검증·스트리밍을 담당한다. Orchestrator는 요청을 예약하고 모델 선택을 제안한다. Runtime Manager만 시작/종료/전환/복구를 승인한다. systemd는 실행 수단이며 별도 경쟁 스케줄러가 아니다. 외부 프로세스는 관측 대상이지 소유 대상이 아니다. Cockpit 및 Agent는 실행 권한을 우회하지 않는다.
+
+초기에는 Alzeo의 systemd Lane 및 기존 Proxy를 호환 Adapter로 감싼다. 기존 직접 실행 경로를 감사하고 제어권을 단일화할 때까지 신규 오케스트레이션을 활성화하지 않는다. llama-swap은 대체 실행 Adapter로 검토할 수 있으나 독립 GPU 제어자로 동시에 운용하지 않는다.
+
+## 목표 디렉터리 (점진적 도입)
+core/{contracts,lifecycle,orchestration,resources,storage,journal,verification}; engines/{base,vllm,sglang,llama_cpp,ollama,tensorfold}; gateway/{native,openai,anthropic,ollama,litellm}; registry/{models,engines,recipes}; development/{forge,auto_fix,optimizer,evaluators}; integrations/{sparkrun,huggingface}; deploy/{systemd,docker}; tests/{unit,contract,integration,fake_gb10,hardware}.
+
+기존 dashboard/, lanes/, servers/, clients/, systemd/, tools/, bench/, tests/를 먼저 이동하거나 삭제하지 않는다. 변경은 호환 테스트를 동반한 작은 단위로 진행한다.
+
+## 신뢰 경계
+인터넷 레시피, 모델 메타데이터, 로그, Agent 응답은 신뢰하지 않는 입력이다. 명령은 구조화 argv 및 허용된 mount/env로 구성하며 shell 평가를 금지한다. 인증·역할·CSRF·비밀정보 제거·감사 기록을 제어 API에 적용한다. API 포트와 관리 포트는 분리하고 엔진 직접 포트는 기본 loopback이다.

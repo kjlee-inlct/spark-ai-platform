@@ -1,0 +1,23 @@
+# Spark AI Platform — 독립 프로젝트 개발 문서
+
+상태: Phase 0 / 설계 기준선 수립 / 운영 미인증 (2026-12-11).
+
+이 디렉터리는 신규 프로젝트의 규범 문서다. 저장소 루트 README 및 기존 docs는 Alzeo 기준선 자료이며 신규 플랫폼의 구현 완료를 뜻하지 않는다. 기존 동작과 저작권 고지를 유지한다.
+
+| 문서 | 역할 |
+|---|---|
+| [PROJECT-VISION](PROJECT-VISION.md) | 목표, 범위, 제품 방향 |
+| [ARCHITECTURE](ARCHITECTURE.md) | 책임 경계와 통합 구조 |
+| [PROJECT-ROADMAP](PROJECT-ROADMAP.md) | 단계별 구현 및 수용 조건 |
+| [BASELINE-AUDIT](BASELINE-AUDIT.md) | 확인된 Git 기준선 및 감사 과제 |
+| [SOURCE-PROVENANCE](SOURCE-PROVENANCE.md) | 외부 출처 및 코드 재사용 정책 |
+| [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES.md) | 라이선스 감사 |
+| [UPSTREAM-POLICY](UPSTREAM-POLICY.md) | 브랜치 및 동기화 규칙 |
+| [DEVELOPMENT-RULES](DEVELOPMENT-RULES.md) | 변경, 검증, 운영 승인 |
+| [IMPLEMENTATION-STATUS](IMPLEMENTATION-STATUS.md) | 실제 진행 상태 |
+| [SESSION-HANDOFF-PROMPT](SESSION-HANDOFF-PROMPT.md) | 다음 세션 진입점 |
+| [Recipe](contracts/RECIPE.md), [Engine](contracts/ENGINE.md), [Runtime](contracts/RUNTIME.md) | 실행 계약 초안 |
+| [Resource](contracts/RESOURCE.md), [Gateway](contracts/GATEWAY.md), [Orchestration](contracts/ORCHESTRATION.md) | 운영 계약 초안 |
+| [Integration matrix](INTEGRATION-MATRIX.md) | 원본 기능별 통합 계획 |
+
+규범 문서 간 충돌 시 운영 안전성 및 명시적 승인 경계가 우선한다. 변경 시 관련 계약·상태·인수인계를 같은 커밋에 갱신한다.

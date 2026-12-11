@@ -1,0 +1,17 @@
+# Implementation status
+
+Date: 2026-12-11. Baseline: d4d82c196e378133670f1c8825537845974c0ce5. Scope: documentation only.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Independent repository | OBSERVED | GitHub public non-fork metadata |
+| Main/develop/baseline SHA | MATCHED at initial read | upstream main same SHA |
+| Full history/tag/LFS audit | PARTIAL | parent readable; complete refs/object validation pending |
+| P0 foundation docs | WRITTEN | this directory |
+| P0 file-level audit | PARTIAL | BASELINE-AUDIT.md source map |
+| Baseline CI | NOT RUN / NOT VERIFIED | no new execution claimed |
+| Licensing | PARTIAL | MIT base; third-party review pending |
+| P1-P8 new implementation | NOT STARTED | contracts are proposals |
+| Hardware / operational certification | NOT CERTIFIED | no installation, GPU execution or production change |
+
+Existing Alzeo features are inherited, not newly verified. Existing divergent branches are not incorporated. Next work: P0.2-P0.5 inventory, workflow/installer safety, licensing and CPU baseline; then acceptance of P1 contracts. Keep this file current and record actual evidence in each implementation commit.

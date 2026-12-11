@@ -1,0 +1,20 @@
+# Roadmap and acceptance gates
+
+각 단계는 이전 단계의 필수 계약과 회귀시험을 충족해야 한다. 상태는 IMPLEMENTATION-STATUS.md에서 관리하며 계획을 완료로 표기하지 않는다.
+
+| Phase | 작업 | 종료 조건 |
+|---|---|---|
+| P0 | Git 기준선, 전체 인벤토리, 라이선스, CI, 설치·권한·네트워크 감사 | 원본 SHA 검증, 소유권 경로와 위험 목록, 재현 가능한 CPU 기준선, 변경 계획 |
+| P1 | Recipe schema, Engine adapter, 기존 Lane 호환 | 최소 2개 서로 다른 엔진의 fixture 계약, 기존 Lane 회귀, invalid recipe 거부 |
+| P2 | GB10 resource manager, ATS/PLE, storage, telemetry | Fake GB10 경합·OOM·메모리 해제 실패 시험, 실제 장비는 별도 승인 |
+| P3 | Lifecycle 및 orchestration, admission, queue, pin, TTL, drain | 중복 시작 방지, 취소 및 stale lease, crash recovery, rollback 실패 시험 |
+| P4 | Native gateway 및 프로토콜 Adapter, 선택적 LiteLLM | SSE/취소/auth/오류/stream/tool-call 계약, 미지원 기능 명시, 우회 차단 |
+| P5 | Recipe registry, SparkRun import, Forge, snapshot | dry-run, import 보안, revision/digest 및 provenance, 원자적 활성화 |
+| P6 | Benchmark, Tool Eval, Agent Lab, Auto-Fix/Optimizer | 고정 workload, 품질·속도·메모리 비교, 승인 전 변경 불가, 실패 rollback |
+| P7 | Cockpit, CLI, profiles, 관리 API | 인증, 권한, UX, 상태/로그 일치, 호환 운영 절차 |
+| P8 | 설치·업데이트·백업·복구·삭제·릴리스 | 실제 GB10 설치/업그레이드/복구/장시간 부하 및 운영자 수용 |
+
+## P0 실행 backlog
+P0.1 기준선 및 문서 기록 (이번 작업). P0.2 파일 단위 inventory, upstream branch/태그 검증. P0.3 CI/local runner 감사 및 CPU 재현. P0.4 installer/uninstaller, systemd, Docker, sudoers, API 권한 및 외부 통신 조사. P0.5 외부 프로젝트의 기능별 소스·라이선스 감사. P0.6 기존 Lane 계약과 신규 contract의 매핑 및 ADR. P0.7 P1 최소 구현 범위 확정.
+
+향후 단계의 병렬 개발은 계약 의존성을 위반하지 않는 경우에만 허용한다. 운영 인증 없이 release-ready 또는 certified를 선언하지 않는다.
