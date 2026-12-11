@@ -1,7 +1,9 @@
 ## Task / plan
-Task ID:
+Task ID (required; title prefix [TASK-ID]):
 Plan link:
 Base / head SHA:
+Dependency PRs / integration target:
+Reserved branch mapping:
 ## Scope and changes
 ## Verification
 - [ ] Relevant tests run (commands, exit codes, counts below)

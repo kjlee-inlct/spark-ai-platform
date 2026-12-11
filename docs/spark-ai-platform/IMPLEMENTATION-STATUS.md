@@ -19,3 +19,5 @@ Existing Alzeo features are inherited, not newly verified. Existing divergent br
 Agent workflow bootstrap: root agent entry points, canonical [task checklist](../../task.md), [current cursor](workflow/CURRENT.md), per-task plans and evidence log added. P0.2 remains active; no new runtime or CPU evidence. See [session log](workflow/SESSION-LOG.md).
 
 Git workflow policy drafted on docs/git-workflow-policy; inspect live PR for adoption. No branch protections configured, no P0.2 audit progress claimed.
+
+Task branch/PR map added on governance PR #1. GOV-01 pending integration; all future task branch names reserved only, no new implementation or runtime evidence.

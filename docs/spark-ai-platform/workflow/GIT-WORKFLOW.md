@@ -28,3 +28,6 @@ CURRENT.md records integration branch, active task branch (or NONE), PR number/s
 
 ## Enforcement status
 2026-12-11: GitHub branch metadata reported protected=false for main, develop and baseline; no open PRs at policy drafting. These rules are repository policy, not server-side enforcement. Configure rulesets/required checks separately with explicit authorization; do not claim enabled protections. Existing CI triggers on pull_request and main push; verify current workflow for each PR.
+
+## Task routing
+[Task branch and PR map](TASK-BRANCH-PR-MAP.md) reserves names for all current tasks and proposed phase children. Create only eligible leaf task branches from latest integration. Do not create duplicate umbrella and child PRs. Discover actual PR numbers and state live.

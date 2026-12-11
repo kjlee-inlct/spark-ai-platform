@@ -17,3 +17,6 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - Input: 8315cbf644e6451055995deac3ff72fddff1fd6f; scope documentation only. Previous bootstrap commit verified (26 additions, 5 modifications; no push CI).
 - Branch discovery, commit conventions, PR gates, resume cursor and PR template added on docs/git-workflow-policy. P0.2 remains next; no runtime/CPU tests performed.
 - At initial read no open PR; branch metadata protected=false. No server-side settings changed. Verify policy PR and CI live; merge only as authorized.
+
+## 2026-12-11 — task branch and PR reservations
+- Input 53545d8c6ef1def7a8ad6d646fd200243a90656c; PR #1 observed OPEN, head docs/git-workflow-policy, base develop. Add routing map, task checklist branch/PR columns, GOV-01 plan and cursor. No future refs/PRs created. No runtime tests. Verify new head and PR CI after commit; merge not assumed.

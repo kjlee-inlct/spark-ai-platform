@@ -24,3 +24,5 @@ Codex and tools supporting AGENTS.md use root AGENTS.md. Claude Code and Gemini 
 
 ## Minimal new-session request
 "Continue kjlee-inlct/spark-ai-platform using the current branch/PR discovered under Git workflow. Read AGENTS.md, agent.md, rules.md, task.md and CURRENT.md, verify head, resume the active task and its implementation plan, verify, commit and manage PR under Git workflow, and update persistent handoff."
+
+Use [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md) for reserved names and routing; verify actual refs and PR numbers live before creating anything.

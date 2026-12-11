@@ -26,3 +26,5 @@
 Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](../../rules.md), [task.md](../../task.md), [CURRENT](workflow/CURRENT.md) and [implementation plans](plans/README.md). [Session log](workflow/SESSION-LOG.md) records evidence.
 
 [Git workflow](workflow/GIT-WORKFLOW.md) is the normative branch discovery, commit and PR policy.
+
+[Task branch and PR routing](workflow/TASK-BRANCH-PR-MAP.md) reserves names and PR targets; actual state must be verified live.

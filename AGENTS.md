@@ -11,3 +11,5 @@ Applies to all agents and all paths in this repository unless a narrower instruc
 Default SOURCE_ONLY. No live GPU, downloads, system/service changes, deletion, or deployment without separate operator approval. Preserve original Alzeo history, main and baseline. Never force push. Do not copy unlicensed third-party code.
 
 For environments without GitHub connector, use local git/gh if available; otherwise prepare a patch and explicitly report no commit. Do not fabricate a successful tool action.
+
+Use [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md) for reserved names and routing; verify actual refs and PR numbers live before creating anything.
