@@ -70,3 +70,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 134eecf46d002b3a9237d8e5dc1f67698d821288; platform-ci run 48753745357 SUCCESS (신규 검증기 포함).
 - systemd/ 25 unit + 2 launcher 후보 및 엔진 공통 helper의 실행/정지 진입점 근거를 SA-01/02/05에 누적했다. 미검토 내부 분기는 REVIEW 유지, 운영 시험 없음.
 - 재사용 매트릭스 갱신. 다음: 이력 증거 제한 및 수용 마감, 최신 CI. 기존 기록 보존.
+
+## 2026-12-11 - 순차 실행 정정 및 Git 이력 감사
+- 입력 1fcb9864c3aa0342ae91b155493bae380102175d, platform-ci run 48754384842 SUCCESS.
+- 이력 항목보다 후속 인벤토리 검증을 먼저 진행한 순서 오류를 정정하고 첫 미완료 항목으로 복귀했다. 기존 완료 증거는 유지한다.
+- 실제 upstream/origin branch 및 기준 tree 대조, tags 요청, 로컬 git ls-remote와 LFS CLI 확인. DNS/endpoint 제한으로 전체 이력 및 fsck 미완료. 상세는 [이력 감사](../audits/GIT-HISTORY-PARITY.md).

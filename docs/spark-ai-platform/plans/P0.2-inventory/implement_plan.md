@@ -40,3 +40,5 @@ GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치
 2026-12-11: 영구 검증기 tools/source_inventory.py 및 tests/test_source_inventory.py를 구현하고 platform-ci에 연결했다. 신규 CI 결과 확인 전 검증 완료 체크는 유지한다. Git 이력 및 나머지 실행 경로는 별도 미완료.
 
 2026-12-11: 영구 검증기 포함 platform-ci 48753745357 SUCCESS. 주요 진입점 매핑 범위 완료; 미검토 launcher/helper 내부는 REVIEW로 기록. SA-01/02/05 전체 분석 상태는 IN_PROGRESS (P0.4 후속). 이력 및 분석 마감은 미완료.
+
+2026-12-11 정정: 이력 체크보다 후속 인벤토리 검증을 먼저 수행했다. 순차 실행 지시에 어긋난 순서였으며 기존 성공 근거는 보존한다. 첫 미완료 이력 항목으로 복귀하여 원격 ref/tree 대조와 로컬 접근을 시도했다. [이력 감사](../../audits/GIT-HISTORY-PARITY.md): tags/DNS/LFS/fsck 제한으로 전체 이력 미검증, 체크 유지. 다음 단계로 넘어가지 않는다.

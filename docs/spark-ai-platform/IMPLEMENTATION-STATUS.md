@@ -41,3 +41,5 @@ P0.2: SA-01/02/05 대표 실행 진입점 부분 검토 및 원격 인벤토리 
 P0.2: 영구 인벤토리 검증기와 관련 회귀시험 구현 및 CI 연결. 실행 결과 미확인.
 
 P0.2: 영구 검증기 포함 platform-ci run 48753745357 SUCCESS. 25 unit 및 2 launcher 후보, 공통 helper 진입점 매핑 추가. 상세 안전 감사 및 내부 미확인 항목 REVIEW 유지. 이력 검증 미완료.
+
+P0.2 이력 감사 PARTIAL: upstream 3개 관측 branch 일치, 기준 tree 전체 대조 일치. tags connector 제한, 로컬 DNS 실패, LFS CLI 부재, fsck NOT_RUN. 이력 체크 미완료.
