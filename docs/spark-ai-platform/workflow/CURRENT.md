@@ -22,3 +22,5 @@ Routing: [TASK-BRANCH-PR-MAP.md](TASK-BRANCH-PR-MAP.md).
 상시 위임: 정상 Task 브랜치·커밋·PR·조건 충족 Merge 자동 수행. 한국어 메시지 및 [문서 규약](DOCUMENTATION-STANDARD.md) 적용.
 
 GOV-01: CI 범위 재구성, 실제 최신 platform-ci 결과 확인 후 조건 충족 Merge. 기존 전체 회귀 제외는 정책에 따른다.
+
+사용자 정책 정정: 전체 CPU 회귀 및 운영 인증은 일반 Merge 필수 요소가 아님. 이전 Head 89426b9057ead27b08fc3f1a879433ac2c864714의 platform-ci PASS(run 48732644580) 확인; 정책 변경 이후 최신 Head의 필수 검사 및 검토 확인 필요.

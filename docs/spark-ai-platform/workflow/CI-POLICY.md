@@ -1,12 +1,11 @@
 # CI 실행 정책
 
-Task: GOV-01 / 사용자 승인 2026-12-11. 신규 정책은 PR 통합 후 적용한다.
+Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 검증·운영 인증을 분리한다.
 
-- platform-ci: 모든 PR 및 main/develop push에서 경량 문서/경로/Task/문법 검증. 문서 PR의 필수 Gate.
-- 기존 ci.yml: 코드·운영 설정 변경 PR에서 전체 CPU 회귀를 유지한다. docs/**, Markdown, CI 정책 관련 지정 파일만 변경된 PR은 전체 회귀를 SKIPPED_BY_POLICY 처리한다. 해당 지정 파일은 platform-ci에서 검사하고 CI 정책 변경은 Workflow diff 자체도 검토한다. main push는 기존 전체 회귀 유지. 수동 실행 및 Phase 완료 시 전체 회귀 실행(기본 브랜치의 workflow_dispatch 지원 여부에 따라 local runner 대체).
-- 문장부호 제한은 신규 프로젝트와 무관한 스타일이므로 제거. 기존 안전성, offline guard, mutation, coverage, sudoers 등 검사는 보존.
-- nightly 및 pin-watch는 예약 제거, 수동 실행 전용. 외부 호출/Issue 작성 가능성에 유의. 실제 GPU 시험은 별도 승인. 운영 장비에서 CI 실행 금지.
-- 필수 CI 실패/미실행/대기 상태는 Merge 차단. 적용 제외는 PASS가 아니라 SKIPPED_BY_POLICY. GitHub paths-ignore 필터의 파일 수 제한/실행 여부를 확인하고 코드 변경에 필수 회귀가 누락되면 수동 실행 또는 차단 기록.
-- CI 변경 자체의 필수 검증: 정책 검사 자체 단위시험, 경로/링크 회귀, Workflow YAML/트리거 및 diff 검토. 실패 검사 무조건 제거 금지.
-- CI 정책 변경 PR에서 과거 Head의 실패는 이력으로 보존하며 새로운 Head의 적용 게이트를 판정한다.
-- 전체 회귀의 기존 로컬 진입점 tools/ci-local.sh 유지. 하드웨어 또는 Release 수용은 CPU PASS로 대체할 수 없다.
+- platform-ci: 모든 PR 및 main/develop push에서 경량 문서/경로/Task/문법 검사. 일반 Task PR의 필수 CI Gate. 변경 기능에 직접 관련된 단위/통합/보안 시험과 diff 검토도 수행한다.
+- 기존 ci.yml: 전체 CPU 회귀는 수동 실행 전용, 선택적 진단 및 Phase/Release 수용 근거로 사용한다. 일반 PR 또는 push에서 자동 실행하지 않으며 전체 CPU 회귀 성공·실행 여부는 일반 Task Merge의 필수 요소가 아니다.
+- nightly 및 pin-watch: 수동 실행 전용. 외부 호출/Issue 작성 가능성에 유의. 실제 GPU 시험은 별도 승인. 운영 장비에서 CI 실행 금지.
+- 전체 회귀, 실제 GPU 시험 및 운영 인증은 일반 Task PR Merge와 별개다. 해당 결과가 없거나 관련 없는 선택적 CI가 실패해도 그것만으로 Merge를 차단하지 않는다. 단, 알려진 변경 관련 기능/보안 결함이나 필수 경량 CI 및 관련 시험 실패는 해결하거나 명시적으로 차단 기록한다.
+- CI 변경 자체의 필수 검증: 정책 검사 단위시험, 경로/링크 회귀, Workflow 트리거 및 diff 검토. 실패 검사 무조건 제거 금지. 기존 안전성, offline guard, mutation, coverage, sudoers 등 전체 회귀 검사는 수동 경로에 보존.
+- 선택적 시험 미실행은 NOT_RUN 또는 SKIPPED_BY_POLICY, 실패는 FAIL로 기록한다. PASS로 바꾸지 않는다. 일반 PR Merge를 운영 인증으로 해석하지 않는다.
+- 전체 회귀의 기존 로컬 진입점 tools/ci-local.sh 유지. Phase/Release/운영 수용은 별도의 해당 계획 및 증거에 따라 판정한다. 실제 운영 인증과 main 릴리스에는 기존 별도 승인 조건 유지.

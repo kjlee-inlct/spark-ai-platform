@@ -7,3 +7,6 @@
 - fuzz/coverage/coverage-cockpit/cockpit PASS 관측. single 당시 실행 중. 실제 전체 회귀의 신규 Head 결과는 미검증.
 - 기존 CI는 문서 PR에서 실행 제외, 코드 변경 및 Phase 종료에서 유지. scheduled nightly/pin-watch는 수동으로 전환. 원래 Workflow는 원본 Git 이력 보존.
 - 새로운 경량 CI 및 정책 검사기/부정 시험 추가. 최신 원격 검증은 커밋 후 확인한다.
+
+## 후속 정책 정정
+사용자 지시로 기존 전체 ci.yml을 수동 실행 전용으로 변경한다. 모든 일반 Task PR에서 전체 CPU 회귀와 운영 인증을 Merge 필수 조건으로 사용하지 않는다. 기존 실패 기록 및 안전 시험은 보존한다.

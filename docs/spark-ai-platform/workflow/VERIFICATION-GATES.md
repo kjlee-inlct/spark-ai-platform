@@ -1,11 +1,13 @@
 # 검증 게이트
 
+## 일반 Task PR Merge (통합 브랜치)
 | 변경 범위 | 필수 |
 |---|---|
-| Markdown/문서 | platform-ci |
-| 지정 CI 정책 파일 | platform-ci + Workflow diff 및 정책 테스트 검토 |
-| 기타 코드/설정 | platform-ci + 기존 ci.yml 전체 회귀 + 관련 신규 시험 |
-| Phase 종료 | 전체 CPU 회귀 및 Phase 수용 조건 |
-| Hardware/Release | 별도 승인 및 해당 수용 증거 |
+| Markdown/문서 | platform-ci 및 문서 검토 |
+| CI 정책 파일 | platform-ci + Workflow diff 및 정책 테스트 검토 |
+| 기능 코드/설정 | platform-ci + 변경 관련 단위/통합/보안 시험 및 검토 |
 
-실제 PR diff로 분류한다. 예상 필수 Job이 없으면 NOT_RUN/BLOCKED, 적용 대상이 아니면 SKIPPED_BY_POLICY, 실행 중이면 PENDING. 실패를 PASS로 기록하지 않는다. 정상 Task Merge는 최신 Head의 적용 게이트, 검토, 충돌 및 상시 위임 조건을 충족할 때만 수행한다.
+최신 Head, Git 충돌 없음, 승인된 범위, 차단 검토 의견 해결이 공통 조건이다. 전체 CPU 회귀 및 운영 인증은 일반 PR Merge 필수 요소가 아니다. 선택적 시험 미실행/실패만으로 차단하지 않되, 실제 변경 관련 결함은 무시하지 않는다.
+
+## 별도 수용
+Phase 검증, 전체 CPU 회귀, 실제 GB10 시험, 운영 인증, Release는 별개로 기록하고 해당 계획의 수용 조건과 별도 승인을 따른다. 일반 Merge는 이 수용을 대신하지 않는다. 필요한 결과가 없으면 NOT_RUN/BLOCKED/NOT_CERTIFIED 등 실제 상태를 기록한다.

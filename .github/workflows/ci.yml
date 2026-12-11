@@ -1,19 +1,6 @@
 name: ci
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    paths-ignore:
-      - 'docs/**'
-      - '**/*.md'
-      - '.github/workflows/ci.yml'
-      - '.github/workflows/nightly.yml'
-      - '.github/workflows/pin-watch.yml'
-      - '.github/workflows/platform-ci.yml'
-      - 'tools/platform_ci.py'
-      - 'tests/test_platform_ci.py'
-      - 'tests/test_layout.py'
   workflow_dispatch:
 
 permissions:

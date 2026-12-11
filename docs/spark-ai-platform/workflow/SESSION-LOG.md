@@ -31,3 +31,7 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 ## 2026-12-11 - CI 범위 재구성
 - 입력 059210eaee4416219bcc1a9cc4c688d24e87c014. run 48728014513 로그 확인: 문장부호 제한, test_layout.py 루트 목록 및 대소문자 충돌 실패. Offline 외부 접촉 위반은 확인되지 않음.
 - 경량 platform-ci, 검사기와 부정 시험, 기존 CI 경로 필터 및 예약 제거, 경로 충돌 수정, 정책 문서 추가. 기존 안전 검사는 유지. 신규 검증 및 Merge는 실제 결과 확인 후.
+
+## 2026-12-11 - 일반 Merge와 전체 검증 분리
+- 입력 89426b9057ead27b08fc3f1a879433ac2c864714; platform-ci run 48732644580 SUCCESS 관측. 사용자 지시에 따라 전체 CPU 회귀/운영 인증을 일반 Task Merge 필수 조건에서 제외.
+- 기존 ci.yml을 수동 실행 전용으로 전환하고 경량 CI 및 변경 관련 시험, 검토는 유지. Phase/Release/운영 수용은 별도 판정. 최신 Head 결과는 커밋 후 확인.
