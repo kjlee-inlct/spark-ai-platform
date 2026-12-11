@@ -54,3 +54,9 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 ## 2026-12-11 - Task 중간 분석 배치
 - 입력 eec9e5674fe53fc0252d34b423d7ac6a7d6d3cbc; 기존 platform-ci run 48751198347 SUCCESS.
 - 사용자 지시에 따라 Task별 분석 배치와 누적 보존 규약을 추가한다. 기존 Task 순서 및 수용 조건 유지. 실제 분석 미실행.
+
+## 2026-12-11 - P0.2 실행 진입점 부분 감사 및 인벤토리 대조
+- 입력 b9daebe61bbb82f5fbf58de06970971be5082dd0; platform-ci run 48751752956 SUCCESS.
+- SA-01/02/05에 실제 소스 줄 및 blob SHA를 누적했다. 대표 진입점 부분 검토이며 전체 안전 감사는 P0.4.
+- 저장 인벤토리와 독립 재조회 tree 828개 일치; 누락/중복/SHA/mode 변조 4개 부정 사례 거부. JavaScript 실행 근거이며 로컬 검증기 및 fsck 미실행.
+- 다음: 나머지 실행 진입점 및 영구 검증기/회귀시험, 이력 제한 확인. 운영 변경 없음.

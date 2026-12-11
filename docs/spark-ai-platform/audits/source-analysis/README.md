@@ -6,11 +6,11 @@
 
 | ID | 파트 | 상세 문서 | 상태 | 연계 Task |
 |---|---|---|---|---|
-| SA-01 | 설치·업데이트 | [INSTALL-UPDATE](SA-01-INSTALL-UPDATE.md) | NOT_RUN | P0.4 |
-| SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP](SA-02-LIFECYCLE-CLEANUP.md) | NOT_RUN | P0.4 |
+| SA-01 | 설치·업데이트 | [INSTALL-UPDATE](SA-01-INSTALL-UPDATE.md) | IN_PROGRESS | P0.4 |
+| SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP](SA-02-LIFECYCLE-CLEANUP.md) | IN_PROGRESS | P0.4 |
 | SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | NOT_RUN | P0.6, P1 |
 | SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | NOT_RUN | P0.4, P2 |
-| SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | NOT_RUN | P0.4, P3 |
+| SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | IN_PROGRESS | P0.4, P3 |
 | SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | NOT_RUN | P0.4, P4 |
 | SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
 | SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | NOT_RUN | P0.3, P6 |

@@ -33,3 +33,6 @@
 다음: [재사용 매트릭스](REUSE-REFACTOR-MATRIX.md) 보강 및 실행 경로 실제 소스 검토.
 
 실제 소스 분석은 [소스 분석 통합 인덱스](source-analysis/README.md) 아래 기능별 상세 문서에서 관리한다.
+
+## 2026-12-11 독립 원격 재조회 대조
+기존 입력 SHA의 Git tree를 재조회하여 저장된 JSON과 경로, blob SHA, mode, type, size를 비교했다. 828개 일치, 누락/중복/불일치 0. 독립 비교 로직에 누락, 중복, SHA 변조, mode 변조를 주입한 4개 부정 사례 모두 거부했다. 실행 환경: GitHub connector 및 JavaScript; 로컬 Git fsck 및 영구 검증기 실행은 미완료.

@@ -34,3 +34,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치 docs/p0.2-source-inventory. PR #2 Draft; 인벤토리 초안 작성.
 
 파트별 분석은 [통합 인덱스](../../audits/source-analysis/README.md) 및 [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md)에 따른다. P0.2는 실행 진입점 매핑 범위를 우선 검토하며 후속 Task의 상세 감사 범위를 선완료 처리하지 않는다.
+
+2026-12-11: SA-01/02/05에 대표 실제 진입점 부분 검토를 누적했다. 저장 JSON과 원격 tree 재조회 대조 828/828 및 부정 사례 4/4 거부. 전체 매핑, 영구 검증기 및 이력 제한 검토가 남아 체크리스트는 유지한다.
