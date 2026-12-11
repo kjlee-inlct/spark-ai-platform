@@ -12,9 +12,12 @@ Read BASELINE-AUDIT.md, upstream docs/repo-map.md, recursive Git tree at exact S
 - [x] Retrieve tree, confirm truncated=false, distinguish blobs, trees and gitlinks; record SHA and counts.
 - [x] Create machine-readable inventory for every tracked file, with path, blob SHA, category, proposed KEEP/EXTEND/ADAPT/REFACTOR/REPLACE/DEPRECATE/REVIEW and rationale; distinguish inspected source from path-only inference.
 - [x] 소스 분석 인덱스 및 파트별 문서 구조를 등록하고 문서 규약에 연결한다 (문서 구조만 완료, 분석 미완료).
+- [ ] 소스 분석 체크포인트 (SA-01, SA-02, SA-05): 인벤토리 작성 후 진입점 매핑 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 진입점 및 주요 호출 관계만 검토; 상세 안전 감사는 P0.4.
 - [ ] Map launch/stop/cleanup and key dependency entry points for P0.4; flag unresolved files REVIEW.
 - [ ] Compare captured upstream refs/tags, check LFS/submodules and git fsck when local capability exists; record incomplete evidence explicitly.
 - [ ] Validate inventory completeness against tree (no duplicate/missing paths), commit audit and update checklist.
+
+- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 audits/SOURCE-INVENTORY.md, audits/source-inventory.json, audits/REUSE-REFACTOR-MATRIX.md; local history evidence if available.

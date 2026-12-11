@@ -9,10 +9,13 @@ Map inherited lanes and decisions into proposed contracts.
 Read audits, lanes/ scripts, systemd templates, dashboard/lifecycle.py, contracts/.
 
 ## Implementation checklist
+- [ ] 소스 분석 체크포인트 (SA-03, SA-07, SA-11): Lane 매핑 및 ADR 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진별 차이 및 기존 계약.
 - [ ] Map all lanes and unique execution/resource capabilities.
 - [ ] Identify compatibility adapters and duplicate control paths.
 - [ ] Write ADRs for Alzeo base, single authority, universal recipe and gateway.
 - [ ] Define migration order preserving inherited behavior; review risk and rollback.
+
+- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 audits/LANE-CONTRACT-MAP.md; adr/ADR-0001 through ADR-0004.
