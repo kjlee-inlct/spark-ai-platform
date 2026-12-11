@@ -27,3 +27,5 @@ Task branch/PR map added on governance PR #1. GOV-01 pending integration; all fu
 GOV-01에서 CI 범위를 재구성하고 대소문자 충돌과 루트 목록을 수정했다. 최신 CI 검증 및 통합 대기; 전체 CPU 기준선은 P0.3.
 
 사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.
+
+GOV-01 PR #1 MERGED (8d47e5e271bc4320606a4761ff4a74f232974ce3); 최신 필수 경량 CI PASS (run 48741143690). P0.2 재개 준비. 전체 CPU/운영 인증은 별도 검증으로 미실행.

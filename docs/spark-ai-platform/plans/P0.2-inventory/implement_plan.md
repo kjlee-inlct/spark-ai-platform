@@ -1,6 +1,6 @@
 # P0.2 — Source inventory and history parity
 
-Status: TODO. Dependencies: P0.1, GOV-01. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS. Dependencies: P0.1, GOV-01. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Produce complete tracked-file inventory and separate history verification.
@@ -26,3 +26,5 @@ No new execution. Previous tree 808 entries, 448 test-path blobs; not complete f
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치 docs/p0.2-source-inventory. 인벤토리 본 작업은 아직 미실행.

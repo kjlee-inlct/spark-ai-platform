@@ -35,3 +35,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 ## 2026-12-11 - 일반 Merge와 전체 검증 분리
 - 입력 89426b9057ead27b08fc3f1a879433ac2c864714; platform-ci run 48732644580 SUCCESS 관측. 사용자 지시에 따라 전체 CPU 회귀/운영 인증을 일반 Task Merge 필수 조건에서 제외.
 - 기존 ci.yml을 수동 실행 전용으로 전환하고 경량 CI 및 변경 관련 시험, 검토는 유지. Phase/Release/운영 수용은 별도 판정. 최신 Head 결과는 커밋 후 확인.
+
+## 2026-12-11 - GOV-01 통합 및 P0.2 재개 준비
+- PR #1 최신 Head 20325118083e519afce06d65adf8cddee4c55281, platform-ci run 48741143690 SUCCESS (문서/정책 단위/구조 링크/문법 모두 성공), review/thread 없음, mergeable clean.
+- 상시 위임으로 한국어 Merge commit 수행. 2026-12-11T08:14:43Z MERGED, develop SHA 8d47e5e271bc4320606a4761ff4a74f232974ce3 확인. main/baseline 및 작업 브랜치 보존.
+- 다음 Task 예약 브랜치 docs/p0.2-source-inventory에서 완료 상태와 재개 위치를 기록한다. 인벤토리 본 작업 및 전체 CPU/운영 시험은 미실행. PR 번호는 생성 후 원격 확인.
