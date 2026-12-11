@@ -32,3 +32,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 ## 2026-12-12 부분 체크포인트
 단계 1 미완료(0/7). SA-01/02 대표 경계의 근거를 상세 문서에 누적했다. SA-04/05/06/09 및 남은 설치 분기 검토 후 첫 체크 판정. 신규 시험 NOT_RUN.
+
+2026-12-12 추가 부분 체크포인트: SA-04 대표 4개 파일과 SA-05 credential helper 검토 완료(부분 범위). PR #5 Draft, 직전 CI 48815404381 SUCCESS. 단계 1 여전히 미완료; 다음 SA-05 sudoers/unit 상세 및 SA-06/09, 남은 설치 분기. 위험 후보 재현 NOT_RUN.

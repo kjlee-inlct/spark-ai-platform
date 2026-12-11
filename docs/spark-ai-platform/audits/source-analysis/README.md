@@ -9,7 +9,7 @@
 | SA-01 | 설치·업데이트 | [INSTALL-UPDATE](SA-01-INSTALL-UPDATE.md) | IN_PROGRESS | P0.4 |
 | SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP](SA-02-LIFECYCLE-CLEANUP.md) | IN_PROGRESS | P0.4 |
 | SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | NOT_RUN | P0.6, P1 |
-| SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | NOT_RUN | P0.4, P2 |
+| SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | IN_PROGRESS | P0.4, P2 |
 | SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | IN_PROGRESS | P0.4, P3 |
 | SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | NOT_RUN | P0.4, P4 |
 | SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
@@ -38,3 +38,5 @@ SA-08의 CI/선별 CPU 범위 REVIEWED. [기준선 근거](../CI-BASELINE.md), S
 
 ## P0.4 첫 부분 체크포인트
 SA-01/02 대표 설치 및 lifecycle 경계의 실제 소스 근거 추가. 두 파트 IN_PROGRESS 유지; SA-04/05/06/09 및 나머지 설치 분기는 미완료. 위험 후보는 후속 위험 등록부에서 분류한다.
+
+P0.4 추가 부분 체크포인트: SA-04 대표 4개 파일 및 SA-05 engine-secrets 실제 소스 근거 추가. SA-04 IN_PROGRESS, SA-05 IN_PROGRESS 유지. SA-06/09 및 남은 설치/권한 분기 미완료.

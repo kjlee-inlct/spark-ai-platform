@@ -129,3 +129,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 설치 및 lifecycle 부분 분석
 입력 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380, develop 통합 CI 48799120057 SUCCESS. P0.4 예약 브랜치에서 SA-01/02 대표 경계의 실제 blob/줄 근거와 위험 후보를 누적한다. 0/7 유지, 다음 SA-04/05/06/09 및 설치 분기 보강. 기존 기록 보존, 제품 변경/신규 시험/운영 변경 없음.
+
+## 2026-12-12 - P0.4 자원 및 credential 부분 분석
+입력 4f0504a6654ad79d6aa980eb912084eeed7a8227, PR #5 OPEN Draft, platform-ci 48815404381 SUCCESS. SA-04 boxmem/preflight/ATS/PLE 및 SA-05 engine-secrets 실제 blob/줄 근거 누적. SA04-F01~F05 및 SA05-F01 위험 후보 등록. 단계 1 미완료 0/7. 다음 SA-05 sudoers/units, SA-06/09 및 설치 분기. 신규 시험 및 운영 변경 없음.

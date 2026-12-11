@@ -67,3 +67,8 @@ systemd/, dashboard/sudoers-cockpit.template, lanes/engine-secrets.sh
 
 ## 2026-12-11 / P0.2 분석 마감
 주요 진입점 범위 완료. 기존 근거 보존, 상세 소유권/launcher 분석은 P0.4에서 이어간다. IN_PROGRESS, 운영 시험 NOT_RUN. [마감 검토](../P0.2-CLOSURE.md).
+
+## 2026-12-12 / P0.4 자원 및 credential 경계 부분 검토
+기준 commit 4f0504a6654ad79d6aa980eb912084eeed7a8227. engine-preflight.sh의 실제 PID/cgroup/timeout 분기는 [SA-04](SA-04-RESOURCES-STORAGE.md)에 기록했다. 소유권 인증이 아닌 관측이다.
+
+lanes/engine-secrets.sh / 4e25f3b2afcd10fae1037b08633761e22f3303be, 줄 10-27: api-key 읽기, 빈 값/인용부호/역슬래시/제어 문자 거부, YAML 문자열 구성, 동일 내용 chmod 600, 변경 시 umask 077 및 고정 .tmp 파일에 기록 후 mv. argv 노출 방지 의도는 소스에서 확인되나 실제 secret 파일의 디렉터리 소유권, symlink, 기존 임시 파일 권한, 동시 실행 안전성은 미검증이다. SA05-F01 후보로 등록하고 단계 3/4/6 및 P3/P7에서 검토한다. 실제 키를 조회하거나 기록하지 않았다. sudoers 전체 권한 및 기타 unit 상세 분기는 남아 있다. 시험 NOT_RUN.

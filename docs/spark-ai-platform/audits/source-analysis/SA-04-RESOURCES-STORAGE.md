@@ -1,6 +1,6 @@
 # SA-04 - GB10 자원·메모리·PLE·저장소
 
-상태: NOT_RUN / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P2.
+상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P2.
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
@@ -20,3 +20,22 @@ lanes/boxmem.py, lanes/engine-preflight.sh, lanes/flash-ats-check.sh, lanes/ple-
 
 ## 검증 및 미완료 사항
 소스 검토 및 시험 NOT_RUN. 관련 Task에서 실제 근거, 시험 명령과 결과, 결함 및 후속 작업을 갱신한다.
+
+## 2026-12-12 / P0.4 자원 경계 부분 검토 (SOURCE_REVIEWED)
+기준 commit 4f0504a6654ad79d6aa980eb912084eeed7a8227. 상태 IN_PROGRESS. 실제 파일을 읽되 아래 범위만 판정한다.
+
+| 경로 / blob SHA | 줄 | 함수 및 관측 |
+|---|---|---|
+| lanes/boxmem.py / 510af274be3da0048c212d9b0c6d81d41d958f26 | 24-26,45-65,74-112,129-162 | mem_total/mem_class/fits/target_fits: MemTotal 110/48 GiB 경계, 64 GB allowlist, 환경변수와 CLI class override. 용량 등급은 현재 가용 자원이나 소유권 증명이 아니다. |
+| lanes/engine-preflight.sh / e0087ccea2029c0754867fb1420b5a9ae82f1f67 | 41-48,56-97,109-147,152-220 | nvidia-smi PID/메모리 관측, docker inspect와 cgroup 문자열 비교, remnant 분류, orphan_gib 추정, 기본 2048 MiB/16 GiB 초과 시 대기, timeout 후 거부. 숫자 아닌 메모리 값은 제외한다. beside 모드에서는 살아 있는 PID를 remnant로 분류하지 않는다. |
+| lanes/flash-ats-check.sh / d9f5e43919383884d2c241ee1a70908f204ae828 | 19-32 | 첫 GPU addressing mode 조회, HMM/None만 rc=1, ATS 및 조회 실패/미보고는 rc=0. |
+| lanes/ple-table.py / 0dc953032a773a4019c4c8d39a5d5862a29016b8 | 61-112,129-136,165-215,245-277,281-335 | index의 ngram shard resolve, 파일명 해시 형태 검사, 복사 위치/디스크 검사, replacement blob containment, plan/mounts/named, copy의 SHA256/fsync/rename, manifest 기반 stale unlink. mounts는 크기만 검사한다. |
+
+### 위험 후보 및 후속 검증
+- SA04-F01: class override와 정적 allowlist는 시험/호환성 힌트로만 사용하고 P2 실제 자원 수용과 분리한다.
+- SA04-F02: preflight의 N/A 제외 및 orphan 추정, PID/cgroup 관측 시점, 다른 프로세스/동시 시작에 대한 전역 lease 부재를 검토한다. rc=0은 독점 보증 아님. P2/P3.
+- SA04-F03: ATS 미보고/timeout에서도 rc=0인 호환성 경로는 ATS 확인 완료로 해석하지 않는다. P2 fail-closed admission 검토.
+- SA04-F04: table_files의 resolve 및 blob basename 검사는 replacement의 부모 containment 검사보다 약하다. index 경로/외부 symlink 합성 fixture로 경계 검증 필요. P2/P5.
+- SA04-F05: mounts 크기 일치와 copy SHA256 확인의 차이, manifest/고정 .part 경로 및 동시 writer/중단/외부 파일 소유권 검토. P2/P3/P8.
+
+재사용 판단 REVIEW. 관측 로직과 mutation(copy/unlink)을 분리한다. 기존 엔진/사용자 파일을 변경하지 않았다. 실제 GPU/ATS/PLE 성능 및 위 위험의 재현 시험 NOT_RUN. SA-05와 preflight 근거 공유. SA08-F05 기존 결함과 별도로 추적한다.

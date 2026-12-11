@@ -58,3 +58,6 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.4 최신 재개
 P0.3 통합 확인 후 docs/p0.4-safety-audit에서 단계 1 진행 중. SA-01/02 부분 근거를 재사용하고 SA-04/05/06/09 및 남은 설치 분기를 검토한다. 0/7, SOURCE_ONLY. 최신 원격 PR/head/CI 확인.
+
+## P0.4 자원 분석 체크포인트
+PR #5 Draft. 단계 1 미완료 0/7. SA-01/02/04 및 SA-05 credential 부분 근거 재사용. 다음 SA-05 sudoers/unit 상세, SA-06/09, 남은 설치 분기. 입력 head CI 48815404381 SUCCESS, 신규 head 재확인.

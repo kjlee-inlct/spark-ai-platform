@@ -75,3 +75,5 @@ P0.3 6/7 완료: 누적 CI 근거와 실행/제외 판정 정리. 최신 입력 
 P0.3 DONE (산출물 7/7), SA-08 P0.3 범위 REVIEWED. 입력 run 48797154849 SUCCESS. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED, SA08-F05 OPEN. PR #3 최종 head CI/diff 및 통합 대상; 실제 통합 미확정.
 
 P0.4 IN_PROGRESS (0/7): SA-01/02 대표 소스 근거 누적. 전체 감사, 신규 시험 및 운영 인증 미완료. P0.3 실제 통합 SHA 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380, 통합 CI 48799120057 SUCCESS 관측. SA08-F05 OPEN 유지.
+
+P0.4 0/7 유지: PR #5 Draft, 이전 head 4f0504a6654ad79d6aa980eb912084eeed7a8227 platform-ci 48815404381 SUCCESS. SA-04 대표 4개 파일 및 SA-05 credential helper 근거 추가, 신규 위험 후보 6개. 제품 및 운영 변경 없음. 신규 head CI 미확인.
