@@ -34,3 +34,6 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.3 CI 인벤토리 완료
 첫 미완료 격리 arm64/x86 시험 환경 확인. CI-BASELINE.md의 후보/제외 조건을 적용하고 실제 환경을 확인하기 전 시험 실행 금지.
+
+## P0.3 격리 환경 확인 완료
+3/7 완료. 첫 미완료 안전한 정적/CPU 시험 선별 및 실행. CI-BASELINE.md의 실제 JSON 및 namespace 제한을 적용한다. 전체 CPU NOT_RUN.

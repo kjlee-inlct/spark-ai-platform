@@ -11,7 +11,7 @@ Read docs/TESTING.md, tools/ci-local.sh and all .github/workflows.
 ## Implementation checklist
 - [x] 소스 분석 체크포인트 (SA-08): CI 및 CPU 시험 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: Workflow, 시험 진입점 및 부작용.
 - [x] Inventory CI jobs, triggers, dependencies, external writes and credentials.
-- [ ] Determine isolated arm64/x86 test capability; inspect runner before use.
+- [x] Determine isolated arm64/x86 test capability; inspect runner before use.
 - [ ] Run safe static/CPU gates with exact commands and capture exit/status; document skipped architecture-specific tests.
 - [ ] Investigate reproducible failures, separate inherited from new; do not weaken tests to pass.
 - [ ] Record baseline and CI run URLs or NOT_RUN with blocker.
@@ -41,3 +41,5 @@ GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 �
 2026-12-11: CI 인벤토리 4 workflow / 12 job 완료. [CI-BASELINE](../../audits/CI-BASELINE.md). 다음 첫 미완료: 격리 arm64/x86 시험 환경 확인. 신규 CPU 시험 NOT_RUN.
 
 2026-12-11: 체크리스트 3 진행 중. 로컬 x86 환경 실측 및 DNS 차단 확인. PR 전용 x86/arm 환경 probe 추가, 결과 확인 전 체크하지 않는다. 다음은 해당 probe CI 결과 확인.
+
+2026-12-11: x86/arm hosted 환경 확인 완료 PASS_WITH_LIMITATIONS, run 48775073387, merge-ref tree 일치. network namespace rc=1 양쪽. 다음 첫 미완료: 안전한 정적/CPU 시험 선별 및 실행. 전체 CPU NOT_RUN.

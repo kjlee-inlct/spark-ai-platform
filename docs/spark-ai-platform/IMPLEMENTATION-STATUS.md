@@ -59,3 +59,5 @@ P0.3: SA-08 시험 전 소스 분석 1/7 완료. 외부 쓰기 및 설치 경로
 P0.3: CI 인벤토리 2/7 완료, 4 workflow/12 job 및 부작용/자격증명 경로 분류. 신규 CPU 시험 NOT_RUN. 다음 격리 환경 확인.
 
 P0.3 2/7 유지: 로컬 환경 실측 및 원격 runner probe 구현, 신규 CI 결과 대기. CPU 기준선 NOT_RUN.
+
+P0.3 3/7 완료: arm64/x86 hosted runner 관측 PASS_WITH_LIMITATIONS, run 48775073387. 네트워크 namespace 미수용 및 의존성 부재. CPU 기준선 NOT_RUN.

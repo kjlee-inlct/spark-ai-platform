@@ -52,3 +52,6 @@ bench/, tests/, dashboard/tests/, .github/, tools/ci-local.sh
 
 ## P0.3 환경 관측 준비
 로컬 x86_64 및 DNS 차단 관측, PR 전용 hosted x86/arm probe 추가. [CI 기준선 감사](../CI-BASELINE.md) 참조. 원격 probe 미확인, CPU 시험 NOT_RUN.
+
+## P0.3 원격 환경 관측 완료
+run 48775073387, arm/x86 probe SUCCESS, 실제 merge-ref tree와 head tree 일치. namespace rc=1 양쪽, 의존성 제한 존재. [CI 기준선 감사](../CI-BASELINE.md)에 JSON 근거 누적. CPU 시험은 아직 NOT_RUN.
