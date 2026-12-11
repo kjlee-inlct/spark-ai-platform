@@ -60,3 +60,6 @@ switch-model.sh, uninstall.sh, lanes/prepare-lane.sh, lanes/run.sh, dashboard/li
 | lanes/prepare-lane.sh / a788acea32b383f0d2af3d0e6ec357466a3862dd | 69-83, 144-157, 241-271, 293 | image pull, disk room 검사, pin eval, fetch 위임, host-network fetch, lane installer --prepare 위임. |
 
 SA02-F01: unit의 boot 목표와 실제 serving 상태가 분리되므로 동일 상태로 취급하면 안 된다. SA02-F02: foreground 사전 검사와 실행 사이 경쟁 및 다른 lane과의 전역 GPU 소유권 미확인. SA02-F03: prepare/fetch는 읽기 전용이 아니라 이미지/모델 저장소 변경 경로다. 후보 판정 REVIEW; 재현 및 전체 분기/lock/복구 검증 미완료. SA01-F04~F06과 교차 검토한다. 운영 시험 NOT_RUN.
+
+## 2026-12-12 / P0.4 공통 lane 제거 및 복구 경계 보완
+기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. lanes/vllm-lane.sh / 52c3ba9a792b9bd2194064e2a727e225669dfe6a: 51-64 vlane_uninstall_unit (disable --now 실패 무시, unit 제거, boot 복원); 146-166 vlane_uninstall_runtime (이름 기반 컨테이너 제거, image prune, 전용 cache 제거, 공유 auth 보존 여부를 고정 unit 목록으로 판정, checkpoint 보존); 362-410 vlane_prove (기존 active lane 관측, EXIT trap, start/restart, health/restart count/생성 확인); 434-455 journal 내 key 검사, vlane_restore_lane의 stop 실패 무시 및 이전 lane start 실패 경고. SA02-F04: 공유 middleware/cache 참조 및 소유권 계약 필요 (P3/P5). SA02-F05: 검증 성공과 복구 성공 분리 및 복구 후 상태 관측 필요 (P3/P8). 후보 REVIEW, 실제 실행/복구 NOT_RUN.

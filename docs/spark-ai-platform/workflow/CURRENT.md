@@ -1,14 +1,14 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
-- 활성 Task: P0.4 / IN_PROGRESS (0/7)
+- 활성 Task: P0.4 / IN_PROGRESS (1/7)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 464dab719567e5b84909fc68a9eb7685ac66d0d9 / CI 48818892669 SUCCESS
+- 직전 확인 head: c9ac08724f60703a3c9d765bb5c038caf5b65c11 / CI 48821592781 SUCCESS
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
 - 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)
-- 다음 작업: 단계 1 남은 설치/권한 분기 및 수용 검토. SA-01/02/04/05/06/09 대표 근거 누적.
+- 다음 작업: 단계 2 실행/정지/재시작/정리/다운로드/업데이트 호출 경로 및 권한 추적. 단계 1 범위 한정 완료.
 - 제약: SA08-F05 OPEN/안전 FAIL, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 이전 기록 (현재 지시 아님)

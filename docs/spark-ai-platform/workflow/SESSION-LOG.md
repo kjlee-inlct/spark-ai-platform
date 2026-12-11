@@ -141,3 +141,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 Cockpit 및 클라이언트 대표 경계 분석
 입력 464dab719567e5b84909fc68a9eb7685ac66d0d9, PR #5 OPEN Draft, platform-ci 48818892669 SUCCESS. cockpit/lifecycle/unit/agent installer/CLI 실제 blob/줄 근거 및 SA09-F01~F05 등록. 0/7 유지. 다음 남은 설치/권한 분기 및 단계 1 수용 검토. 신규 시험/운영 변경 없음.
+
+## 2026-12-12 - P0.4 단계 1 소스 체크포인트 수용
+입력 c9ac08724f60703a3c9d765bb5c038caf5b65c11, PR #5 OPEN Draft, platform-ci 48821592781 SUCCESS. 공통 lanes.sh/vllm-lane.sh/install.sh 실제 조회 근거와 SA05-F07/F08, SA02-F04/F05, SA04-F06 누적. 지정 6개 파트의 소유권/실패/외부 부작용 대표 근거 확보로 단계 1 완료(1/7). 전체 파트 검토 및 단계 2~7은 미완료, 신규 시험/운영 변경 없음.

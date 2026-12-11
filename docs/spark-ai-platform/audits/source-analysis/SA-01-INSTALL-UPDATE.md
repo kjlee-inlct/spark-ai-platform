@@ -49,3 +49,6 @@ get.sh, install.sh, lanes/install-*.sh, dashboard/install-*.sh
 | uninstall.sh / 87f22390a8bd451334c28477e94a1115a32b0cac | 277-309, 318-355, 376-399 | sudo 확인 후 unit 정지/disable, 고정 이름 docker rm -f, unit/sudoers 제거; 일부 실패 무시; 설정 삭제 별도 질의. SA01-F04/F05/F06: 이름만의 소유권, 정지 실패 후 진행 및 부분 제거 위험 후보. |
 
 재사용 판단 REVIEW: 다운로드/설치/정리 권한을 분리하고 소유권 및 실패 후 상태 검증을 우선한다. 위험 후보는 P0.4 단계 4/6에서 확정/분류하고 P3/P8 계약에 연결한다. 실행 시험 NOT_RUN; lane installer와 dashboard installer의 상세 분기는 미완료. 실제 시스템 변경 없음.
+
+## 2026-12-12 / P0.4 설치 모드 및 실패 경계 보완
+기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a: 2406-2422 side_mode의 --no-smoke/--units-only 선택 및 --no-service 제한; 2616-2645 절대 경로/문자 제한, fstab 미마운트 검사, GPU/도구 검사; 4679-4709 prepare/switch/stop/prove 및 실패 시 이전 lane 복원 시도(일부 오류 무시); 5012-5038 boot lane disable. 설치 모드의 부작용과 복구 성공 여부를 구분한다. SA01-F03/F08 보완 근거, SA-02/04/05 교차 참조. 실행 시험 NOT_RUN.

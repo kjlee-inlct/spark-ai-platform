@@ -39,3 +39,6 @@ lanes/boxmem.py, lanes/engine-preflight.sh, lanes/flash-ats-check.sh, lanes/ple-
 - SA04-F05: mounts 크기 일치와 copy SHA256 확인의 차이, manifest/고정 .part 경로 및 동시 writer/중단/외부 파일 소유권 검토. P2/P3/P8.
 
 재사용 판단 REVIEW. 관측 로직과 mutation(copy/unlink)을 분리한다. 기존 엔진/사용자 파일을 변경하지 않았다. 실제 GPU/ATS/PLE 성능 및 위 위험의 재현 시험 NOT_RUN. SA-05와 preflight 근거 공유. SA08-F05 기존 결함과 별도로 추적한다.
+
+## 2026-12-12 / P0.4 설치 자원 검사 보완
+기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a: 2616-2645 경로 검사, fstab 미마운트 거부, nvidia-smi 조회 실패 거부, GPU 이름이 GB10과 일치하지 않아도 경고 후 진행. SA04-F06: 호환성 경고와 자원 admission 분리 (P2). 장치 실측/재현 NOT_RUN.

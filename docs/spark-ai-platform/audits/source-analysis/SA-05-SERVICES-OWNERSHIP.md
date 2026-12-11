@@ -93,3 +93,6 @@ lanes/engine-secrets.sh / 4e25f3b2afcd10fae1037b08633761e22f3303be, 줄 10-27: a
 - SA05-F06: 진단 wrapper, kernel journal 및 GPU clock 변경 권한의 최소 권한/감사/정보 노출 검토. P7/P8.
 
 재사용 판단 REVIEW. 정확한 argv allowlist는 유용한 제한이나 내용 승인 및 단일 runtime authority를 대체하지 않는다. SA01-F04~F08, SA02-F02, SA04-F02 및 SA08-F04와 교차 검토. 실제 sudo/서비스/Docker/GPU 시험 NOT_RUN. 나머지 unit별 세부 분기와 wrapper 전체, 계정/파일 소유권 실측은 미완료.
+
+## 2026-12-12 / P0.4 공통 설치 권한 보완
+기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. lanes/lanes.sh / d75c47ba8ab76d76bab06bbda481a70a25d92814: 331-358 unit_put (동일 내용, pending, 의존성 변경, sudo install/touch, 개별 실패 반환); 1165-1217 docker_session/docker_grant (socket 오류 및 group 확인, DOCKER_GRANT=no 거부, 기본 yes에서 sudo usermod 후 그룹 확인과 재실행). SA05-F07: Docker 그룹 부여는 root-equivalent 권한 경계로 별도 승인 및 broker 설계 검토 (P3/P8). SA05-F08: pending/설치/mtime 변경의 부분 실패 및 복구 계약 검토 (P3/P8). 실제 sudo, group 변경, Docker 실행 NOT_RUN.

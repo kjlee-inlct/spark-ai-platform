@@ -83,3 +83,5 @@ P0.4 0/7 유지: PR #5 직전 head 2150d81ddfc1b75362249389d60aaf662b66ce4f plat
 P0.4 0/7 유지: PR #5 직전 head 5a0445d00aa2cd7e159e1070ad9338b12639377f platform-ci 48818178301 SUCCESS. SA-06 대표 gateway 인증/relay/bind/자원 경계와 위험 후보 6개 누적. 제품 변경 없음, 신규 CI 미확인.
 
 P0.4 0/7 유지: PR #5 직전 head 464dab719567e5b84909fc68a9eb7685ac66d0d9 platform-ci 48818892669 SUCCESS. SA-09 대표 인증/작업/CLI 경계 및 후보 5개 누적. 6개 파트 대표 근거 확보, 남은 설치 분기 검토 필요. 제품 변경 없음, 신규 CI 미확인.
+
+P0.4 1/7: PR #5 직전 head c9ac08724f60703a3c9d765bb5c038caf5b65c11 platform-ci 48821592781 SUCCESS. 공통 설치/권한/복구 근거 및 후보 5개 추가. 단계 1 범위 한정 수용, 나머지 호출/권한/보안 감사 미완료. 제품 변경 없음, 신규 CI 미확인.

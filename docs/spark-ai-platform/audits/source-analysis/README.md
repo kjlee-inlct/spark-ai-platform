@@ -46,3 +46,6 @@ P0.4 SA-05 추가: sudoers 144개 명령 행 분류, 대표 unit 3개 및 instal
 P0.4 SA-06 추가: proxy/agent relay/vLLM auth/vectors 및 keepalive unit 대표 경계 부분 검토. SA-06 IN_PROGRESS, SA-09 및 남은 설치/권한 분기 미완료.
 
 P0.4 SA-09 추가: cockpit 인증/CSRF/action/job, lifecycle 및 대표 agent/CLI 경계 부분 소스 검토. SA-09 IN_PROGRESS. 6개 대상 파트 모두 대표 근거 누적; 남은 설치/권한 분기 및 단계 1 수용 검토 필요.
+
+## P0.4 단계 1 수용 (범위 한정)
+6개 지정 파트의 기존 근거 및 필요한 대표 소스와 공통 설치/권한 helper 보완을 누적했다. 단계 1 체크포인트 완료: 소유권, 실패 처리, 외부 부작용의 조사 근거 확보. 각 파트는 전체 내부 분기 및 후속 감사가 남아 IN_PROGRESS 유지. 단계 2~7의 수용 조건은 변경하지 않는다. 실제 위험 재현 및 운영 검증 NOT_RUN.
