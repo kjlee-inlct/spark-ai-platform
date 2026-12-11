@@ -80,3 +80,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 929be41ec11ffad4b85213f3adbed9715bfa6e05; platform-ci 48755301870 SUCCESS.
 - 첫 미완료 이력 항목에 집중하여 P0.2 PR 전용 읽기 전용 history-evidence job, 감사 도구 및 비교 단위시험 추가. 기존 policy job은 보존.
 - 신규 CI 결과 미확인; 초기 migration manifest 및 LFS object 검증 미완료. 후속 체크리스트 진행하지 않음.
+
+## 2026-12-11 - 이력 검증 체크포인트 수용
+- 입력 f3c0ab68c13dcca24218b449802e36454e811f29; platform-ci 48757178944 SUCCESS, history-evidence 149887498958 및 policy 149887498403 성공.
+- 실제 로그 JSON 보존. 비교시험 3/3, fsck rc=0, upstream 371 refs 일치, LFS pointer 목록 없음. 스냅샷 submodule 없음. 최초 migration manifest/LFS payload/서버 전체 객체 인증은 미확인.
+- 원래 조건부 수용 범위에 따라 이력 체크 완료 PASS_WITH_LIMITATIONS. 다음 첫 미완료 분석 마감은 이번 커밋에서 수행하지 않음.

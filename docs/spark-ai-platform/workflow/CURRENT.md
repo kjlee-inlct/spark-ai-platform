@@ -26,3 +26,5 @@ P0.2 서비스 템플릿 및 엔진 helper 진입점 추가 기록. 영구 검�
 정정: 첫 미완료 항목은 upstream refs/tags, LFS/submodule/fsck 감사다. [이력 감사](../audits/GIT-HISTORY-PARITY.md)에 실제 시도 및 차단 근거를 기록했다. 다음 분석 마감 및 P0.3 전환은 아직 하지 않는다.
 
 현재 첫 미완료 이력 항목: P0.2 전용 격리 CI history-evidence 결과를 확인하고 tags/fsck/LFS pointer 근거를 평가한다. 다음 단계 보류.
+
+이력 감사 체크포인트 완료(PASS_WITH_LIMITATIONS), 실제 CI 48757178944 근거 보존. 다음 첫 미완료 항목: 소스 분석 마감 및 기존 기록 보존 검토. P0.2 유지.

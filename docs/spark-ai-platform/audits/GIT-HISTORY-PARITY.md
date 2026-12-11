@@ -32,3 +32,23 @@ GitHub branches?per_page=100 응답: origin 7개, upstream 3개. 현재 관측�
 
 ## 2026-12-11 / 차단 해소 시도: 격리 CI
 기준 929be41ec11ffad4b85213f3adbed9715bfa6e05, 기존 platform-ci 48755301870 SUCCESS. 로컬 DNS 및 connector tag 제한을 우회하기 위해 P0.2 PR에 한정된 격리 runner의 이력 근거 job을 추가한다. tools/git_history_audit.py는 공개 refs/tags 및 peeled ref를 읽고, 전체 checkout 여부, 기준 객체, HEAD 조상 관계, git fsck --full, 로컬 LFS pointer 목록을 확인한다. 모델/LFS object 다운로드 및 운영 변경은 수행하지 않는다. LFS object 무결성 및 최초 migration manifest는 여전히 미확인이다. 신규 job 실행 결과는 아직 NOT_RUN이며 기존 제한 기록은 보존한다. 전체 parity 성공으로 해석하지 않는다.
+
+## 2026-12-11 / 격리 CI 실제 결과 및 이력 체크 수용
+기준 f3c0ab68c13dcca24218b449802e36454e811f29; platform-ci run 48757178944, history-evidence job 149887498958, policy job 149887498403 모두 SUCCESS. 실제 job log의 JSON을 [구조화 근거](../evidence/P0.2/2026-12-11-git-history.json)에 보존했다. 비교 단위시험 3/3 OK.
+
+| 검사 | 결과 |
+|---|---|
+| shallow | rc=0, false |
+| baseline cat-file | rc=0, commit |
+| baseline ancestry | rc=0 |
+| git fsck --full | rc=0, stdout/stderr 비어 있음 |
+| LFS version | rc=0, git-lfs 3.8.1 |
+| LFS ls-files --all --long | rc=0, 빈 목록 (checkout에서 사용 가능한 refs 범위) |
+| origin ls-remote | rc=0, heads 7, tags 193, peeled 177 |
+| upstream ls-remote | rc=0, heads 3, tags 192, peeled 176 |
+| upstream 대비 origin 비교 | 371/371 ref 일치, 누락 0, 불일치 0 |
+| submodule | 앞선 기준선 및 task snapshot gitlink 0, .gitmodules 없음 |
+
+Origin 추가 refs: `refs/heads/develop`, `refs/heads/docs/git-workflow-policy`, `refs/heads/docs/p0.2-source-inventory`, `refs/heads/upstream/alzeo-baseline`, `refs/tags/baseline/alzeo-initial`, `refs/tags/baseline/alzeo-initial^{}`. 새 프로젝트 ref와 upstream ref를 혼동하지 않는다. 현재 remote refs의 일치 및 격리 checkout의 객체 무결성을 확인했으며 최초 migration manifest는 미확보, 서버의 모든 객체 및 숨은 ref, 전체 역사 submodule, LFS object 무결성은 미인증이다. LFS pointer 목록이 비어 있으므로 LFS payload 검증은 NOT_RUN으로 남긴다. 과거 로컬 DNS/CLI 차단 기록은 보존한다.
+
+판정: 원래 체크리스트가 요구하는 가용 환경의 refs/tags, LFS/submodule, fsck 검사 및 미완료 근거 명시를 충족하여 **이력 감사 체크포인트 완료 (PASS_WITH_LIMITATIONS)**. 전체 migration parity 인증은 아니다. 수용 범위 확대 또는 기존 조건 변경 없음.

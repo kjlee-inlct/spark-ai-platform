@@ -45,3 +45,5 @@ P0.2: 영구 검증기 포함 platform-ci run 48753745357 SUCCESS. 25 unit 및 2
 P0.2 이력 감사 PARTIAL: upstream 3개 관측 branch 일치, 기준 tree 전체 대조 일치. tags connector 제한, 로컬 DNS 실패, LFS CLI 부재, fsck NOT_RUN. 이력 체크 미완료.
 
 P0.2 이력 감사: 격리 CI 대체 검증 경로 구현, 실행 결과 미확인. 전체 이력 parity 미검증.
+
+P0.2 이력 체크 완료 PASS_WITH_LIMITATIONS: 격리 checkout fsck 성공, upstream 371 refs 일치, LFS pointer 빈 목록. 최초 migration manifest 및 전체 서버/LFS object 인증은 미완료. 분석 마감 남음.

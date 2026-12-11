@@ -14,7 +14,7 @@ Read BASELINE-AUDIT.md, upstream docs/repo-map.md, recursive Git tree at exact S
 - [x] 소스 분석 인덱스 및 파트별 문서 구조를 등록하고 문서 규약에 연결한다 (문서 구조만 완료, 분석 미완료).
 - [x] 소스 분석 체크포인트 (SA-01, SA-02, SA-05): 인벤토리 작성 후 진입점 매핑 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 진입점 및 주요 호출 관계만 검토; 상세 안전 감사는 P0.4.
 - [x] Map launch/stop/cleanup and key dependency entry points for P0.4; flag unresolved files REVIEW.
-- [ ] Compare captured upstream refs/tags, check LFS/submodules and git fsck when local capability exists; record incomplete evidence explicitly.
+- [x] Compare captured upstream refs/tags, check LFS/submodules and git fsck when local capability exists; record incomplete evidence explicitly.
 - [x] Validate inventory completeness against tree (no duplicate/missing paths), commit audit and update checklist.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
@@ -44,3 +44,5 @@ GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치
 2026-12-11 정정: 이력 체크보다 후속 인벤토리 검증을 먼저 수행했다. 순차 실행 지시에 어긋난 순서였으며 기존 성공 근거는 보존한다. 첫 미완료 이력 항목으로 복귀하여 원격 ref/tree 대조와 로컬 접근을 시도했다. [이력 감사](../../audits/GIT-HISTORY-PARITY.md): tags/DNS/LFS/fsck 제한으로 전체 이력 미검증, 체크 유지. 다음 단계로 넘어가지 않는다.
 
 2026-12-11: 첫 미완료 이력 항목의 차단 해소를 위해 격리 CI history-evidence job 및 읽기 전용 감사 도구/회귀시험을 구현했다. 실행 결과 확인 전 이력 체크는 유지한다. 후속 분석 마감으로 넘어가지 않는다.
+
+2026-12-11: 이력 체크 완료 PASS_WITH_LIMITATIONS. 격리 CI 48757178944의 실제 로그에서 fsck rc=0, non-shallow, 기준 조상 확인, upstream 371 refs (3 heads, 192 tags, 176 peeled) 일치, LFS pointer 빈 목록 확인. 최초 migration manifest 및 LFS object/서버 전체 객체 인증은 미확인으로 [이력 감사](../../audits/GIT-HISTORY-PARITY.md)에 보존했다. 다음 첫 미완료 항목은 분석 마감이다.
