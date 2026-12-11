@@ -40,3 +40,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - PR #1 최신 Head 20325118083e519afce06d65adf8cddee4c55281, platform-ci run 48741143690 SUCCESS (문서/정책 단위/구조 링크/문법 모두 성공), review/thread 없음, mergeable clean.
 - 상시 위임으로 한국어 Merge commit 수행. 2026-12-11T08:14:43Z MERGED, develop SHA 8d47e5e271bc4320606a4761ff4a74f232974ce3 확인. main/baseline 및 작업 브랜치 보존.
 - 다음 Task 예약 브랜치 docs/p0.2-source-inventory에서 완료 상태와 재개 위치를 기록한다. 인벤토리 본 작업 및 전체 CPU/운영 시험은 미실행. PR 번호는 생성 후 원격 확인.
+
+## 2026-12-11 - P0.2 파일 인벤토리 초안
+- 입력 4f28c319bbb99d0d4b53984b3989f6851591208f, PR #2 Draft, 이전 platform-ci run 48743223422 SUCCESS.
+- GitHub recursive tree 조회 및 기준선 비교. 828 blobs, 57 trees, truncated=false. 경로 유일성과 수량 확인; 전체 검증기 및 실제 소스 검토 미완료.
+- SOURCE_ONLY, tag/LFS/fsck 미검증. 다음: 실행 경로 감사 및 독립 검증. 신규 CI는 커밋 후 확인.

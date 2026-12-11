@@ -1,0 +1,33 @@
+# P0.2 소스 인벤토리
+
+2026-12-11 / SOURCE_ONLY / 부분 검증.
+
+- 입력 Commit: 4f28c319bbb99d0d4b53984b3989f6851591208f
+- Git Tree: ecca3b75762c09362eb730b8a8031dfc541bf355
+- Alzeo 기준: d4d82c196e378133670f1c8825537845974c0ce5
+- GitHub recursive tree: truncated=false, 885 entries, 828 blobs, 57 trees, gitlink 0, symlink 0.
+- 기준선 비교: {"UNCHANGED":767,"CHANGED":5,"ADDED":56}, 삭제 0개.
+- [파일별 인벤토리](source-inventory.json)는 입력 SHA의 스냅샷이며 후속 감사 문서 자체는 포함하지 않는다.
+- 생성 과정에서 전체 경로 집합의 유일성, 파일 수, blob 유형 및 SHA 존재를 검사했다. 별도 독립 검증기와 회귀시험은 미완료.
+- 모든 분류는 PATH_ONLY이며 실제 동작 또는 라이선스 검증을 뜻하지 않는다. KEEP은 보존 후보, REVIEW는 추가 검토 대상이다.
+- 전체 Git tag/LFS/fsck는 미검증. 운영 시험 없음.
+
+## 영역별 파일 수
+
+| 영역 | 개수 |
+|---|---:|
+| .github | 11 |
+| root | 18 |
+| bench | 11 |
+| clients | 19 |
+| dashboard | 202 |
+| docs | 78 |
+| platform-docs | 47 |
+| images | 17 |
+| lanes | 49 |
+| servers | 15 |
+| systemd | 27 |
+| tests | 311 |
+| tools | 23 |
+
+다음: [재사용 매트릭스](REUSE-REFACTOR-MATRIX.md) 보강 및 실행 경로 실제 소스 검토.
