@@ -46,3 +46,6 @@ switch-model.sh, uninstall.sh, lanes/prepare-lane.sh, lanes/run.sh, dashboard/li
 | lanes/tensorfold-lane.sh / 4d1eb15a7150aca97403fdeea413c456ddee2949 | 24,78,97-135,148,180,189,201-203 | 공통 helper source, fetch/view, unit render, runtime 제거 |
 
 공통 vLLM helper에 세 엔진 helper가 의존하는 구조다. 각 installer의 실제 호출 분기, engine-secrets, sglang-start, speech launcher 내부와 전체 안전성은 REVIEW로 남긴다. [서비스 진입점](SA-05-SERVICES-OWNERSHIP.md) 참조. 운영 시험 NOT_RUN.
+
+## 2026-12-11 / P0.2 분석 마감
+주요 진입점 범위 완료. 기존 근거 보존, 상세 호출/정리/복구 분석은 P0.4에서 이어간다. IN_PROGRESS, 운영 시험 NOT_RUN. [마감 검토](../P0.2-CLOSURE.md).

@@ -35,3 +35,6 @@ get.sh, install.sh, lanes/install-*.sh, dashboard/install-*.sh
 
 ## 2026-12-11 / P0.2 설치 의존 진입점 추가
 기준 134eecf46d002b3a9237d8e5dc1f67698d821288. dashboard/install-dashboard.sh (c87926af58eef482f89482a012604d51b41bd19e) 105,109: sudoers visudo 검사 및 unit enable --now; 156-157: 제거 명령 구성. 실제 권한 설치/제거 및 오류 복구는 P0.4 REVIEW. 운영 시험 NOT_RUN.
+
+## 2026-12-11 / P0.2 분석 마감
+주요 진입점 범위 완료. 기존 근거 보존, 상세 설치/권한 분석은 P0.4에서 이어간다. IN_PROGRESS, 운영 시험 NOT_RUN. [마감 검토](../P0.2-CLOSURE.md).

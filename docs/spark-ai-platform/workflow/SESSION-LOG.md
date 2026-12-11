@@ -85,3 +85,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 f3c0ab68c13dcca24218b449802e36454e811f29; platform-ci 48757178944 SUCCESS, history-evidence 149887498958 및 policy 149887498403 성공.
 - 실제 로그 JSON 보존. 비교시험 3/3, fsck rc=0, upstream 371 refs 일치, LFS pointer 목록 없음. 스냅샷 submodule 없음. 최초 migration manifest/LFS payload/서버 전체 객체 인증은 미확인.
 - 원래 조건부 수용 범위에 따라 이력 체크 완료 PASS_WITH_LIMITATIONS. 다음 첫 미완료 분석 마감은 이번 커밋에서 수행하지 않음.
+
+## 2026-12-11 - P0.2 분석 마감
+- 입력 24475cc4743b4ce469de13f1707a7d5854ec3429; platform-ci run 48758639696 SUCCESS.
+- 21 신규, 27 수정, 삭제 0, 기존 runtime 변경 0. 11개 분석 링크 및 초기 기록 확인. [마감 근거](../audits/P0.2-CLOSURE.md).
+- 마지막 체크리스트 완료. 최신 CI/PR 통합 대기, P0.3 미착수.

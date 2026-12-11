@@ -64,3 +64,6 @@ systemd/, dashboard/sudoers-cockpit.template, lanes/engine-secrets.sh
 | video | 35 / 80 / 없음 | venv SGLang, TimeoutStopSec 3600 (100) |
 
 25 service template + 2 launcher template. speech launcher (blob bb04877f6dfe5911b09cd668c490d1d544c54b81) 내부 호출 상세 REVIEW. 위 없음은 조회된 명시 지시문 없음이며 실제 종료 동작의 부재를 뜻하지 않는다. OCR 이름 필터와 SGLang 공용 이름, stopping marker 및 timeout 차이를 P0.4 검토 후보로 남긴다. engine-preflight.sh (e0087ccea2029c0754867fb1420b5a9ae82f1f67:56-191) 컨테이너/자원 관측 함수 존재. engine-secrets.sh는 호출 위치만 확인, 내부 계약 REVIEW. 운영 시험 NOT_RUN.
+
+## 2026-12-11 / P0.2 분석 마감
+주요 진입점 범위 완료. 기존 근거 보존, 상세 소유권/launcher 분석은 P0.4에서 이어간다. IN_PROGRESS, 운영 시험 NOT_RUN. [마감 검토](../P0.2-CLOSURE.md).

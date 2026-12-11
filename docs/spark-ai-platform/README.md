@@ -38,3 +38,5 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [소스 분석 통합 인덱스](audits/source-analysis/README.md): 기능 파트별 영구 분석 문서의 단일 진입점. 분석 작성·갱신 규칙은 문서 규약 8절.
 
 [Git 이력 및 기준선 일치 감사](audits/GIT-HISTORY-PARITY.md): 원격 ref/tree 대조 및 로컬 검증 제약.
+
+[P0.2 분석 마감 및 변경 검토](audits/P0.2-CLOSURE.md): 검토 범위, 보존 근거 및 후속 연결.

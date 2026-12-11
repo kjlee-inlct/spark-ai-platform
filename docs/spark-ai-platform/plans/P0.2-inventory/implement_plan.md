@@ -17,7 +17,7 @@ Read BASELINE-AUDIT.md, upstream docs/repo-map.md, recursive Git tree at exact S
 - [x] Compare captured upstream refs/tags, check LFS/submodules and git fsck when local capability exists; record incomplete evidence explicitly.
 - [x] Validate inventory completeness against tree (no duplicate/missing paths), commit audit and update checklist.
 
-- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+- [x] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 audits/SOURCE-INVENTORY.md, audits/source-inventory.json, audits/REUSE-REFACTOR-MATRIX.md; local history evidence if available.
@@ -46,3 +46,5 @@ GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치
 2026-12-11: 첫 미완료 이력 항목의 차단 해소를 위해 격리 CI history-evidence job 및 읽기 전용 감사 도구/회귀시험을 구현했다. 실행 결과 확인 전 이력 체크는 유지한다. 후속 분석 마감으로 넘어가지 않는다.
 
 2026-12-11: 이력 체크 완료 PASS_WITH_LIMITATIONS. 격리 CI 48757178944의 실제 로그에서 fsck rc=0, non-shallow, 기준 조상 확인, upstream 371 refs (3 heads, 192 tags, 176 peeled) 일치, LFS pointer 빈 목록 확인. 최초 migration manifest 및 LFS object/서버 전체 객체 인증은 미확인으로 [이력 감사](../../audits/GIT-HISTORY-PARITY.md)에 보존했다. 다음 첫 미완료 항목은 분석 마감이다.
+
+2026-12-11: [마감 검토](../../audits/P0.2-CLOSURE.md) 완료. 8개 체크리스트 완료, PR 통합 전 IN_PROGRESS 유지. 최종 head CI 및 PR 검토 후 통합한다.
