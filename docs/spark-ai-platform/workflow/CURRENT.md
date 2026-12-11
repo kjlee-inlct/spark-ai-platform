@@ -14,3 +14,5 @@
 - GOV-01 통합 근거: Head 20325118083e519afce06d65adf8cddee4c55281, platform-ci run 48741143690 SUCCESS, PR #1 Merge 검증 완료.
 
 [Git 정책](GIT-WORKFLOW.md), [Task 경로](TASK-BRANCH-PR-MAP.md), [문서 규약](DOCUMENTATION-STANDARD.md)을 따른다. 이 커밋의 자체 SHA/PR 번호는 후속 원격 확인에서 기록한다.
+
+P0.2는 SA-01/02/05 진입점 매핑 범위만 진행하며 상세 안전 감사는 P0.4에서 이어간다. 문서 규약 9절의 누적 보존을 적용한다.

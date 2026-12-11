@@ -50,3 +50,7 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 2f1b2d61dba52d9a06060b902ff6f730deae79d3, 기존 platform-ci run 48750681125 SUCCESS.
 - 사용자 지시: 통합 인덱스와 기능별 상세 분석 문서의 상시 관리 규칙 추가. SA-01~SA-11 초기 문서 등록; 실제 소스 검토 및 시험 NOT_RUN.
 - 현재 P0.2 유지. 다음: SA-01/02/05 중심의 실행 진입점 실제 소스 검토 및 독립 인벤토리 검증. 신규 CI는 커밋 후 확인.
+
+## 2026-12-11 - Task 중간 분석 배치
+- 입력 eec9e5674fe53fc0252d34b423d7ac6a7d6d3cbc; 기존 platform-ci run 48751198347 SUCCESS.
+- 사용자 지시에 따라 Task별 분석 배치와 누적 보존 규약을 추가한다. 기존 Task 순서 및 수용 조건 유지. 실제 분석 미실행.

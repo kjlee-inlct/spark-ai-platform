@@ -20,3 +20,5 @@ Read root AGENTS.md, agent.md, rules.md, task.md, then docs/spark-ai-platform/wo
 현재 GOV-01 통합 완료, P0.2 인벤토리 초안 작성, 실제 실행 경로 검토 및 독립 검증 미완료. CURRENT 및 원격 PR 상태를 기준으로 재개한다.
 
 모든 소스 분석은 [통합 인덱스](audits/source-analysis/README.md)의 파트별 상세 문서에 기록하고 문서 규약 8절을 적용한다. 미검토 파트는 NOT_RUN으로 유지한다.
+
+Task별 분석 체크포인트는 task.md와 해당 계획을 따른다. 기존 근거를 재사용하고 과거 분석을 삭제하지 않는다 (문서 규약 9절).
