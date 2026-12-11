@@ -90,3 +90,6 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 24475cc4743b4ce469de13f1707a7d5854ec3429; platform-ci run 48758639696 SUCCESS.
 - 21 신규, 27 수정, 삭제 0, 기존 runtime 변경 0. 11개 분석 링크 및 초기 기록 확인. [마감 근거](../audits/P0.2-CLOSURE.md).
 - 마지막 체크리스트 완료. 최신 CI/PR 통합 대기, P0.3 미착수.
+
+## 2026-12-11 - GOV-02 종료 정합성 정정
+PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 48762593579 SUCCESS. P0.2 종료 상태를 PR #2에 포함하지 못하고 PR #3에 기록한 오류를 사용자 지시에 따라 정정한다. 별도 추적 Task GOV-02의 PR로 완료 상태와 종료 게이트를 통합하며 기존 PR #2 이력은 유지한다. PR #3는 정정 통합 후 비강제 동기화한다. 운영 변경 없음.

@@ -1,5 +1,17 @@
 # 현재 작업 재개 위치
 
+- 통합 브랜치: develop
+- 완료 Task: P0.2 / DONE, PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f
+- 정정 Task: GOV-02 / 종료 상태 정합성 정정, 이 PR 통합 전에는 P0.3 실제 작업 금지
+- 정정 브랜치: docs/gov-02-task-closure; PR 번호/통합 여부는 원격 확인
+- 다음 Task: P0.3 / TODO, 기존 Draft PR #3, test/p0.3-ci-baseline; 정정 통합 후 비강제 merge로 동기화
+- 다음 첫 미완료: [P0.3](../plans/P0.3-ci-baseline/implement_plan.md) SA-08 분석
+- 범위: SOURCE_ONLY; 전체 CPU 및 운영 인증 NOT_RUN, 이력 PASS_WITH_LIMITATIONS
+- 기준선 main 및 upstream/alzeo-baseline 보존
+
+## 이전 P0.2 기록 (현재 지시 아님)
+# 현재 작업 재개 위치
+
 - 통합 브랜치: develop (최신 역할은 원격 확인)
 - 활성 Task: P0.2 / IN_PROGRESS (파일 인벤토리 초안 작성)
 - 작업 브랜치: docs/p0.2-source-inventory
