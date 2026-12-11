@@ -24,3 +24,5 @@
 
 ## Agent-independent workflow
 Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](../../rules.md), [task.md](../../task.md), [CURRENT](workflow/CURRENT.md) and [implementation plans](plans/README.md). [Session log](workflow/SESSION-LOG.md) records evidence.
+
+[Git workflow](workflow/GIT-WORKFLOW.md) is the normative branch discovery, commit and PR policy.

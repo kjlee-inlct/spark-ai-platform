@@ -14,3 +14,6 @@ Checklist and plan updated:
 CURRENT / status / handoff updated:
 
 Use append-only SESSION-LOG.md entries; do not commit secrets or raw production logs.
+
+Integration branch / active task branch / base SHA / PR number and state:
+Review findings / merge authorization / merged SHA (if applicable):

@@ -4,8 +4,8 @@ Applies to all agents and all paths in this repository unless a narrower instruc
 
 1. Read [agent.md](agent.md), [rules.md](rules.md), [task.md](task.md) and [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md).
 2. Read the active task's linked implementation plan, relevant contracts, [project index](docs/spark-ai-platform/README.md) and [handoff](docs/spark-ai-platform/SESSION-HANDOFF-PROMPT.md).
-3. Fetch current develop, inspect SHA and working tree; reconcile changes since the recorded checkpoint. Do not assume the conversation is current.
-4. Resume the first actionable unchecked task whose dependencies are satisfied. Execute within user-authorized scope, verify, and commit coherent changes. Update task checklist, current pointer, plan evidence, implementation status and session log together.
+3. Discover integration/active task branches and open PRs using [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md); verify SHA, ancestry and working tree; reconcile changes since checkpoint. Do not assume the conversation is current.
+4. Resume the first actionable unchecked task whose dependencies are satisfied. Execute within user-authorized scope, verify, and commit coherent changes on the task branch and create/reuse a PR under the Git workflow. Update task checklist, current pointer, plan evidence, implementation status and session log together.
 5. Report exact commit, tests, blockers and next task. Never treat planned or upstream-reported features as locally validated.
 
 Default SOURCE_ONLY. No live GPU, downloads, system/service changes, deletion, or deployment without separate operator approval. Preserve original Alzeo history, main and baseline. Never force push. Do not copy unlicensed third-party code.

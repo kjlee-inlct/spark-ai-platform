@@ -25,3 +25,5 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 - IN_PROGRESS is the active documentation/audit cursor, not proof an execution has started.
 - Update checklist, active plan, CURRENT, implementation status and session log in one change. Keep task IDs stable; record split/added tasks and dependencies here.
 - Hardware approval is separate; a phase may have source-only evidence without operational certification.
+
+Branch and PR selection follows [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md). The active task branch and PR are recorded in CURRENT.md; discover live state before work.

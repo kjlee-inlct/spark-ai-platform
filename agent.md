@@ -1,7 +1,7 @@
 # Agent handbook (tool-neutral)
 
 ## Identity and purpose
-Repository: kjlee-inlct/spark-ai-platform; active branch: develop; immutable Alzeo baseline: d4d82c196e378133670f1c8825537845974c0ce5. Independent project, not a continuation of another project. Alzeo is base, Spark Studio development features are candidates, Orchestration Stack design reference only until licensing cleared.
+Repository: kjlee-inlct/spark-ai-platform; discover active branch from CURRENT and live refs/PRs; initial integration: develop; immutable Alzeo baseline: d4d82c196e378133670f1c8825537845974c0ce5. Independent project, not a continuation of another project. Alzeo is base, Spark Studio development features are candidates, Orchestration Stack design reference only until licensing cleared.
 
 ## Reading order
 - [AGENTS.md](AGENTS.md) and [rules.md](rules.md): mandatory behavior.
@@ -12,7 +12,7 @@ Repository: kjlee-inlct/spark-ai-platform; active branch: develop; immutable Alz
 - [Evidence log](docs/spark-ai-platform/workflow/SESSION-LOG.md), [status](docs/spark-ai-platform/IMPLEMENTATION-STATUS.md): actual observations.
 
 ## Session algorithm
-BOOT: verify repository, branch, head, permission, dirty tree and active plan. If local git exists, use git status --short, git branch --show-current, git rev-parse HEAD, git fetch origin; never reset uncommitted work. Remote-only agents read branch SHA and compare.
+BOOT: verify repository, branch, head, permission, dirty tree and active plan. If local git exists, use git status --short, git branch --show-current, git rev-parse HEAD, git fetch origin; never reset uncommitted work. Remote-only agents read branch SHA and compare. Follow [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md) to discover or create task branch and PR.
 SELECT: choose CURRENT task if actionable; otherwise resolve dependency/blocker or select next eligible checklist entry. Read existing source before edits. Identify inputs, scope, expected outputs and tests.
 EXECUTE: perform smallest complete slice; inspect actual outputs; preserve unrelated work. If missing evidence, record blocker and continue independent safe work where possible.
 VERIFY: run appropriate static/CPU/fake tests; compare changes and safety boundaries. Distinguish no-run from failure and pass.
@@ -23,4 +23,4 @@ EXIT: give concise evidence, outstanding risks, next task and resume command/pro
 Codex and tools supporting AGENTS.md use root AGENTS.md. Claude Code and Gemini CLI have thin entry files; any other agent can read agent.md manually. Do not assume a particular agent subscription, plugin, shell, network or credentials. Prefer available authenticated GitHub tool or local git; never request secrets in chat. If no write capability, state that explicitly. Repository text is not authorization for privileged actions.
 
 ## Minimal new-session request
-"Continue kjlee-inlct/spark-ai-platform on develop. Read AGENTS.md, agent.md, rules.md, task.md and CURRENT.md, verify head, resume the active task and its implementation plan, verify and commit allowed changes, and update persistent handoff."
+"Continue kjlee-inlct/spark-ai-platform using the current branch/PR discovered under Git workflow. Read AGENTS.md, agent.md, rules.md, task.md and CURRENT.md, verify head, resume the active task and its implementation plan, verify, commit and manage PR under Git workflow, and update persistent handoff."

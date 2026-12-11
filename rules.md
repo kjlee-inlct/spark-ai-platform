@@ -16,7 +16,7 @@ This is the root operational rule index. [DEVELOPMENT-RULES.md](docs/spark-ai-pl
 - Update source, regression tests, documentation and checklist in the same coherent change. No placeholder implementations marked done.
 
 ## Git and review
-- develop is active; main and upstream/alzeo-baseline are protected by policy. Never force push, delete branches/tags, or blindly merge upstream. Use feature branches for larger work; non-force commits and review/PR when needed. User's explicit scope controls merge.
+- Discover branch and PR by task and ancestry, not timestamp. Follow normative [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md). develop is initially integration; main and baseline are protected by policy only. Normal changes use task branches and PRs; merge requires authorization and gates.
 - Before writing, read latest branch and compare parent SHA; if changed, reconcile rather than overwrite. Preserve dirty work. Verify remote ref and diff after commit.
 - Report tests and CI with exact SHA/status. No run is NOT_RUN, pending is PENDING, failures remain FAIL or BLOCKED until evidence changes.
 

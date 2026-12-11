@@ -12,3 +12,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - Introduce agent entry points, rules, master checklist, task plans, templates and resume cursor; synchronize existing project docs.
 - P0.2 is next; no source inventory or runtime test performed by this bootstrap. Commit subject: docs: add agent-neutral task plans and persistent handoff workflow.
 - Verify output SHA/diff and CI after commit; record results in session report, not as preclaimed evidence.
+
+## 2026-12-11 — Git workflow policy
+- Input: 8315cbf644e6451055995deac3ff72fddff1fd6f; scope documentation only. Previous bootstrap commit verified (26 additions, 5 modifications; no push CI).
+- Branch discovery, commit conventions, PR gates, resume cursor and PR template added on docs/git-workflow-policy. P0.2 remains next; no runtime/CPU tests performed.
+- At initial read no open PR; branch metadata protected=false. No server-side settings changed. Verify policy PR and CI live; merge only as authorized.

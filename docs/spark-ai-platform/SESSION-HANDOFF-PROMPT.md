@@ -1,12 +1,12 @@
 # Next session handoff
 
-Continue the independent project kjlee-inlct/spark-ai-platform, branch develop. This is a new project combining Alzeo (base), Orchestration Stack (design reference), Spark Studio (development features), not a continuation of any earlier OrcaRouter project.
+Continue the independent project kjlee-inlct/spark-ai-platform, discover the active branch and PR under [Git workflow](workflow/GIT-WORKFLOW.md). This is a new project combining Alzeo (base), Orchestration Stack (design reference), Spark Studio (development features), not a continuation of any earlier OrcaRouter project.
 
-First use GitHub connector to read current develop SHA and docs/spark-ai-platform/README.md, PROJECT-VISION.md, ARCHITECTURE.md, PROJECT-ROADMAP.md, BASELINE-AUDIT.md, SOURCE-PROVENANCE.md, DEVELOPMENT-RULES.md, IMPLEMENTATION-STATUS.md and contracts. Baseline upstream Alzeo SHA d4d82c196e378133670f1c8825537845974c0ce5; main and baseline branch must remain preserved unless specifically authorized. Inspect latest status rather than assuming this snapshot is current.
+First use GitHub connector to discover integration and task branch SHA and open PRs, then read and docs/spark-ai-platform/README.md, PROJECT-VISION.md, ARCHITECTURE.md, PROJECT-ROADMAP.md, BASELINE-AUDIT.md, SOURCE-PROVENANCE.md, DEVELOPMENT-RULES.md, IMPLEMENTATION-STATUS.md and contracts. Baseline upstream Alzeo SHA d4d82c196e378133670f1c8825537845974c0ce5; main and baseline branch must remain preserved unless specifically authorized. Inspect latest status rather than assuming this snapshot is current.
 
 Start at the first unfinished P0 item: inventory all launch/stop/cleanup routes, installer/updater/uninstaller and systemd/Docker/sudoers/API permissions, original workflow effects, licensing/provenance, then isolated CPU baseline. Produce a file-level reuse/refactor matrix, risk register and evidence-backed ADR before P1 implementation. Review existing diverged branches, never merge them blindly.
 
-Use source-only scope unless operator expressly authorizes real DGX activity. No actual service changes, downloads, deletion, credentials exposure or deployment. Make concrete source/docs/tests changes when authorized; use GitHub connector for non-force commits, verify branch and changed files, report CI truthfully. Keep contracts, status, roadmap and this handoff synchronized. Do not claim CPU pass proves GPU safety. Do not copy unlicensed Orchestration Stack source.
+Use source-only scope unless operator expressly authorizes real DGX activity. No actual service changes, downloads, deletion, credentials exposure or deployment. Make concrete source/docs/tests changes when authorized; use GitHub connector for non-force commits and task PRs, verify branch and changed files, report CI truthfully. Keep contracts, status, roadmap and this handoff synchronized. Do not claim CPU pass proves GPU safety. Do not copy unlicensed Orchestration Stack source.
 
 End each session with exact SHA, files, test evidence, pending/blockers, next work and a durable handoff update.
 

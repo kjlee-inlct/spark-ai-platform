@@ -12,3 +12,5 @@
 10. Documents should be maintained in Korean or clear English technical terminology; preserve upstream documents and links. Future implementation must read contracts as proposals until accepted with tests.
 
 11. Follow root [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](../../rules.md) and the [task checklist](../../task.md). Checkpoint active plan, CURRENT, status and session evidence together; read remote HEAD on resume. No self-referential commit SHA claims.
+
+12. [Git workflow](workflow/GIT-WORKFLOW.md) governs branch discovery, commits, PR review and merge. Do not assume a fixed work branch or bypass CI/approval.
