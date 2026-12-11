@@ -1,5 +1,7 @@
 # How this repo is tested
 
+**Spark AI Platform policy (2026-12-11):** [CI policy](spark-ai-platform/workflow/CI-POLICY.md) supersedes inherited automatic-run descriptions below. Only platform-ci is automatic for PRs and main/develop pushes. ci.yml, nightly.yml and pin-watch.yml are manual-only; full regression is separate from ordinary Task merge. Run local gates only in an isolated non-operational environment after reviewing their side effects. A partial SKIPPED run is not a full PASS.
+
 This project was written with an AI coding agent, which changes what a test suite
 is for. The risk is not that a human forgot a case; it is that code and tests were
 written together from the same assumption, so both are wrong in the same way and

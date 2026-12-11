@@ -46,3 +46,6 @@ bench/, tests/, dashboard/tests/, .github/, tools/ci-local.sh
 - SA08-F03: 외부 설치/쓰기 경로가 있어 전체 workflow 무조건 실행 금지. 다음 인벤토리 및 격리 환경 단계에서 안전한 실행 범위를 구체화한다.
 
 첫 체크포인트의 시험 전 소스 검토 완료. 개별 테스트 내부 전체 감사, 정확한 job별 권한/의존성 인벤토리, runner 실측, 신규 시험은 아직 수행하지 않았다. P6 benchmark 상세 분석은 후속 Task 범위. 기존 head platform-ci run 48767242138 SUCCESS 관측, 새 CPU 기준선 PASS 아님.
+
+## 2026-12-11 — CI 인벤토리 체크포인트
+입력 92bddd5d34775dfd8919f2a2e207bb02b88c6330. [CI 기준선 감사](../CI-BASELINE.md)에 4 workflow / 12 job, 권한, 의존성, 외부 쓰기 및 실행 제한을 기록했다. SA08-F04(credential 경로 상세 검토)는 P0.4 후속 후보로 등록. 이전 mutation 설명 정정: 실제 tests/mutation.py 163–212는 임시 복사본만 수정한다. 기존 기록을 보존한다. 신규 CPU 시험 NOT_RUN.

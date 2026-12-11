@@ -7,7 +7,7 @@
 - 기준 Merge SHA: 9465969348eae9dc63ae82651023d92e0bc30430
 - 범위: SOURCE_ONLY
 - 계획: [P0.3](../plans/P0.3-ci-baseline/implement_plan.md)
-- 다음 작업: 첫 미완료 CI job/trigger/dependency/외부 쓰기/자격증명 인벤토리. SA-08 시험 전 분석 완료.
+- 다음 작업: 첫 미완료 격리 arm64/x86 시험 환경 확인. SA-08 분석 및 CI 인벤토리 완료.
 - 제약: 시험 전 소스 분석 완료, 신규 CPU 시험 및 운영 인증 NOT_RUN.
 - GOV-02 정정 통합 및 기존 PR #3 동기화. 이전 Task 완료 문서는 변경하지 않는다.
 

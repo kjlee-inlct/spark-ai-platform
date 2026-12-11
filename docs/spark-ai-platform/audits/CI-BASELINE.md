@@ -1,0 +1,49 @@
+# P0.3 CI 및 CPU 기준선 감사
+
+상태: IN_PROGRESS / SOURCE_ONLY. 입력 commit: 92bddd5d34775dfd8919f2a2e207bb02b88c6330. 본 기록은 체크리스트 2의 소스 인벤토리이며 runner 실측이나 전체 CPU PASS가 아니다.
+[SA-08](source-analysis/SA-08-BENCH-TEST-CI.md) | [CI 정책](../workflow/CI-POLICY.md) | [계획](../plans/P0.3-ci-baseline/implement_plan.md)
+
+## Workflow 인벤토리
+고정 commit의 GitHub contents API로 .github/workflows 디렉터리를 조회하여 4개 파일을 확인했다. 모든 runner는 GitHub-hosted Ubuntu label로 선언되어 있다. 실제 runner 환경은 다음 체크포인트에서 검증한다.
+
+| Workflow | Blob SHA | Trigger | 권한 | Job 수 |
+|---|---|---|---|---:|
+| platform-ci.yml | 74d27a9d98399991dbe3e6a558f74c57814c4811 | pull_request, main/develop push, manual | contents: read | 2 |
+| ci.yml | 701f0e3880ba5246bbf01657e9c7ecb6eaaf86f3 | manual | contents: read | 8 |
+| nightly.yml | 5a80a03e9c82d0dd4a05d4703ac0cd268a378875 | manual | contents: read | 1 |
+| pin-watch.yml | 5df6ad0ffdfc216425f8e158df9962f04c228836 | manual | contents: read, issues: write | 1 |
+
+## Job별 실행 계약 (12개)
+x86 = ubuntu-24.04 선언, arm = ubuntu-24.04-arm 선언. 선언은 실제 CPU 증거가 아니다. 공통 checkout@v5; ci의 static/suite/single/coverage/coverage-cockpit/cockpit 및 nightly는 setup-node@v7 Node 24. checks는 checkout 없음. 외부 action/package 준비 자체도 네트워크 의존이다.
+
+| Workflow / Job (줄) | Runner | 의존성 / 실행 | 부작용 및 제한 | 후보 판정 |
+|---|---|---|---|---|
+| platform / policy (13–37) | x86 | Python3, Git full history, platform_ci, layout, inventory tests | checkout, Git tree 읽기, syntax 검사; persist-credentials false | 필수 경량 |
+| platform / history-evidence (38–51) | x86 | Git, history audit, 공개 upstream refs | 외부 Git 읽기, LFS false, persist-credentials false; P0.2 PR 전용 | P0.3 제외 |
+| ci / static (15–1453) | arm | shellcheck, Node24, ruff 0.5.0, jinja2 3.1.6, bash/Python, fixtures | scratch 쓰기/정리; 1408 SGLang 원본 다운로드, 1447 OpenCode arm64 archive 다운로드; uninstall --list, stubbed install, 템플릿 검사 | 개별 안전 검사만 후보 |
+| ci / suite (1454–1529) | arm | Pillow 13.0.0, ss, suite_reaper, run_suite | witness HOME hash, 지정 serving-port Python audit, descendant 종료, temp 삭제; shell curl은 hook 미관측 | 격리 환경에서만 후보 |
+| ci / single (1530–1593) | arm | jinja2 3.1.6, Pillow 13.0.0, typesafe-sdk 0.7.0, run_single | 그룹별 subprocess 및 skip 검증; 의존성 설치 | 격리 환경에서만 후보 |
+| ci / coverage (1594–1680) | arm | coverage 7.16.0, testpy, root module suites | .coverage 생성/삭제, 보고서, floor 판정 | 별도 측정 |
+| ci / coverage-cockpit (1681–1760) | arm | coverage 7.16.0, hypothesis 6.168.0, dashboard tests | .coverage 생성/삭제, property checks, floor 판정 | 별도 측정 |
+| ci / cockpit (1761–1890) | arm | Chrome, Node24, OpenCode 1/2 release, dashboard tests | Chrome 부재 시 Google keyring/APT 변경(1789–1796), 외부 archive, loopback server/browser | SOURCE_ONLY 현 단계 제외 |
+| ci / fuzz (1891–1930) | arm | hypothesis 6.168.0, proxy_fuzz, mutation, property_checks | generated inputs; mutation은 temp repo 복사본 수정/정리 | 별도 측정 |
+| ci / checks (1931–1945) | arm | 앞선 7 job, needs 및 always | RESULTS를 검증; 7개 모두 success 요구 | 전체 실행 집계 전용 |
+| nightly / one-process (16–33) | arm | Node24, jinja2/Pillow/typesafe-sdk 위 버전, run_single --one-process | 단일 프로세스 상태 공유 검증, package 설치, timeout 90분 | 별도 회귀 |
+| pin-watch / check (16–끝) | x86 | curl, gh, check-pins, registry/HF/GitHub/PyPI | 외부 조회, 실패 시 600초 재시도, label/issue 쓰기 | 제외 |
+
+## 자격증명 및 외부 쓰기
+- platform 두 job은 checkout credential 지속 저장을 명시적으로 해제한다. 나머지 checkout은 해당 옵션을 명시하지 않는다. contents: read는 쓰기 권한을 부여하지 않지만 runner 내 token 접근이나 모든 외부 접촉 방지를 의미하지 않는다.
+- pin-watch는 github.token을 GITHUB_TOKEN/GH_TOKEN으로 주입하고 issues: write를 부여한다. 실패 경로의 gh label create --force 및 gh issue create는 실제 저장소 쓰기다. 이 workflow를 호출하지 않는다.
+- tools/check-pins.sh (blob 1bef47f017adad9e1d08286224f83a481fbf368e, 137–161, 251–289, 322–448): 선택적 HF_TOKEN/GITHUB_TOKEN을 curl stdin config로 전달, registry token 취득 및 bearer header 사용, HF/GitHub/Docker Hub/GHCR/PyPI/NVIDIA PyPI 조회. 실제 값은 읽거나 기록하지 않았다. token 전달 경로의 상세 보안 검증은 P0.4.
+- tests/suite_reaper.py (blob 62d09a1effc85ce7241e6b2ac16b249388c0e641, 78,147): listener 관측 및 signal 종료. 실제 운영 호스트 실행 금지.
+- dashboard/tests/agent-bench.mjs (blob 400f899e8092ad7bb3930445007e6671edac793b, 63–125,191–329): temp root, release fetch, subprocess/loopback, fake host-command PATH 및 cleanup.
+- tests/mutation.py (blob 3d4d5ed3fa7717309db49d4c05d6e3cdec68ed6d, 163–212): temp repo 복사본에서 수정하고 finally 복원/정리. 이전 SA-08의 소스 수정 표현을 구체화한다. 원본 checkout을 수정하는 설계가 아니다.
+
+## 발견 사항 및 후속 처리
+SA08-F01: 자동 주기 설명은 현행 수동 trigger와 불일치. 이번에 TESTING.md와 workflow 주석을 갱신하여 현행 정책을 명시하되 실행 로직은 변경하지 않는다.
+SA08-F02: 부분 skip rc=0은 전체 PASS 아님. 환경/시험 단계에서 명시적인 수량과 결과 기록.
+SA08-F03: 전체 wrapper 및 외부 설치/쓰기 job 실행 금지, 격리 후보만 선택.
+SA08-F04: checkout credential 설정 차이 및 pin-watch token 경로는 P0.4 상세 안전 감사 후보. 현재 권한 변경 없음.
+
+## 검증 상태
+입력 head platform-ci run 48774334615 SUCCESS. 이번 인벤토리 4 workflows / 12 jobs의 소스 관측 완료. 신규 runner 실측, CPU 시험, 전체 회귀, 운영 인증은 NOT_RUN. 다음 체크포인트는 격리 arm64/x86 환경 확인. 개별 시험 내부의 완전한 side-effect 감사나 실제 외부 endpoint 검증은 주장하지 않는다.

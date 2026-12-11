@@ -99,3 +99,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-11 - P0.3 SA-08 시험 전 소스 분석
 입력 cc0bc3656f3b8845d72324db4a19c9f4d568b9c3, platform-ci 48767242138 SUCCESS. 9개 파일 소스 검토 및 SA08-F01~F03 등록. 상세 분석/인덱스/계획/CURRENT 갱신. 체크리스트 1/7, 다음 CI 인벤토리. 신규 시험 및 운영 변경 없음.
+
+## 2026-12-11 - P0.3 CI 인벤토리
+입력 92bddd5d34775dfd8919f2a2e207bb02b88c6330, platform-ci 48774334615 SUCCESS. 고정 ref workflow 디렉터리와 4개 정의, helper 4개 검토. CI-BASELINE.md에 12 job 및 권한/외부 쓰기 기록. TESTING.md 현행 정책 안내 추가. 실행 로직 변경 없음. 체크리스트 2/7, 다음 격리 runner 확인. 신규 CPU 시험/운영 변경 없음.
