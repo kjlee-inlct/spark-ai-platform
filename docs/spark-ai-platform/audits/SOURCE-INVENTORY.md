@@ -36,3 +36,6 @@
 
 ## 2026-12-11 독립 원격 재조회 대조
 기존 입력 SHA의 Git tree를 재조회하여 저장된 JSON과 경로, blob SHA, mode, type, size를 비교했다. 828개 일치, 누락/중복/불일치 0. 독립 비교 로직에 누락, 중복, SHA 변조, mode 변조를 주입한 4개 부정 사례 모두 거부했다. 실행 환경: GitHub connector 및 JavaScript; 로컬 Git fsck 및 영구 검증기 실행은 미완료.
+
+## 영구 검증기
+`python3 tools/source_inventory.py`는 저장된 input_commit 및 baseline_commit의 로컬 Git 객체를 읽어 tree SHA, 경로, mode/type/size, 기준선 분류 및 수량을 검증한다. HEAD 변경은 기준 스냅샷을 바꾸지 않는다. `python3 tests/test_source_inventory.py`는 fixture 및 변조 사례를 검사한다. platform-ci에 연결했으며 신규 실행 결과는 아직 미확인이다. 전체 이력/LFS/fsck 검증과는 별개다.

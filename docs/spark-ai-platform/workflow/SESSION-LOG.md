@@ -60,3 +60,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - SA-01/02/05에 실제 소스 줄 및 blob SHA를 누적했다. 대표 진입점 부분 검토이며 전체 안전 감사는 P0.4.
 - 저장 인벤토리와 독립 재조회 tree 828개 일치; 누락/중복/SHA/mode 변조 4개 부정 사례 거부. JavaScript 실행 근거이며 로컬 검증기 및 fsck 미실행.
 - 다음: 나머지 실행 진입점 및 영구 검증기/회귀시험, 이력 제한 확인. 운영 변경 없음.
+
+## 2026-12-11 - 영구 인벤토리 검증기 구현
+- 기준 cdb0fd0b396f67d463af007225dcbbb1cc00ae73, 직전 platform-ci run 48752258472 SUCCESS.
+- 고정 commit의 Git tree를 읽는 오프라인 검증기 및 fixture/부정 시험을 추가하고 기존 platform-ci에 연결했다. 신규 시험은 실행 결과 확인 전 NOT_RUN으로 기록한다.
+- 기존 분석 및 체크리스트 보존. 나머지 실행 경로 및 이력 검증 미완료.

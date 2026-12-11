@@ -24,6 +24,13 @@ jobs:
         run: python3 tests/test_platform_ci.py
       - name: 저장소 구조 및 링크 회귀시험
         run: python3 tests/test_layout.py
+      - name: 인벤토리 검증기 회귀시험
+        run: python3 tests/test_source_inventory.py
+      - name: 고정 소스 인벤토리 검증
+        run: |
+          if [ -f docs/spark-ai-platform/audits/source-inventory.json ]; then
+            python3 tools/source_inventory.py
+          fi
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
