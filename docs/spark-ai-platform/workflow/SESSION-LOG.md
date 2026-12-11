@@ -65,3 +65,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 기준 cdb0fd0b396f67d463af007225dcbbb1cc00ae73, 직전 platform-ci run 48752258472 SUCCESS.
 - 고정 commit의 Git tree를 읽는 오프라인 검증기 및 fixture/부정 시험을 추가하고 기존 platform-ci에 연결했다. 신규 시험은 실행 결과 확인 전 NOT_RUN으로 기록한다.
 - 기존 분석 및 체크리스트 보존. 나머지 실행 경로 및 이력 검증 미완료.
+
+## 2026-12-11 - P0.2 서비스 및 공통 helper 매핑
+- 입력 134eecf46d002b3a9237d8e5dc1f67698d821288; platform-ci run 48753745357 SUCCESS (신규 검증기 포함).
+- systemd/ 25 unit + 2 launcher 후보 및 엔진 공통 helper의 실행/정지 진입점 근거를 SA-01/02/05에 누적했다. 미검토 내부 분기는 REVIEW 유지, 운영 시험 없음.
+- 재사용 매트릭스 갱신. 다음: 이력 증거 제한 및 수용 마감, 최신 CI. 기존 기록 보존.

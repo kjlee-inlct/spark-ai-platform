@@ -32,3 +32,6 @@ get.sh, install.sh, lanes/install-*.sh, dashboard/install-*.sh
 | install.sh | 5189-5190, 5633-5634 | dashboard 설치 스크립트 호출 |
 
 호출 흐름: get.sh -> install.sh -> systemctl 및 dashboard/install-dashboard.sh. 설치는 읽기 전용이 아니며 부팅 상태와 실행 상태에 영향을 줄 수 있다. 재사용 후보 REVIEW. P0.4에서 옵션별 분기, 소유권, 실패 및 복구 계약을 확인한다. 실행 시험 NOT_RUN.
+
+## 2026-12-11 / P0.2 설치 의존 진입점 추가
+기준 134eecf46d002b3a9237d8e5dc1f67698d821288. dashboard/install-dashboard.sh (c87926af58eef482f89482a012604d51b41bd19e) 105,109: sudoers visudo 검사 및 unit enable --now; 156-157: 제거 명령 구성. 실제 권한 설치/제거 및 오류 복구는 P0.4 REVIEW. 운영 시험 NOT_RUN.

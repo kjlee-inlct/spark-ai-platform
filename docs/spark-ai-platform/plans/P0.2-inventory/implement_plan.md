@@ -12,10 +12,10 @@ Read BASELINE-AUDIT.md, upstream docs/repo-map.md, recursive Git tree at exact S
 - [x] Retrieve tree, confirm truncated=false, distinguish blobs, trees and gitlinks; record SHA and counts.
 - [x] Create machine-readable inventory for every tracked file, with path, blob SHA, category, proposed KEEP/EXTEND/ADAPT/REFACTOR/REPLACE/DEPRECATE/REVIEW and rationale; distinguish inspected source from path-only inference.
 - [x] 소스 분석 인덱스 및 파트별 문서 구조를 등록하고 문서 규약에 연결한다 (문서 구조만 완료, 분석 미완료).
-- [ ] 소스 분석 체크포인트 (SA-01, SA-02, SA-05): 인벤토리 작성 후 진입점 매핑 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 진입점 및 주요 호출 관계만 검토; 상세 안전 감사는 P0.4.
-- [ ] Map launch/stop/cleanup and key dependency entry points for P0.4; flag unresolved files REVIEW.
+- [x] 소스 분석 체크포인트 (SA-01, SA-02, SA-05): 인벤토리 작성 후 진입점 매핑 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 진입점 및 주요 호출 관계만 검토; 상세 안전 감사는 P0.4.
+- [x] Map launch/stop/cleanup and key dependency entry points for P0.4; flag unresolved files REVIEW.
 - [ ] Compare captured upstream refs/tags, check LFS/submodules and git fsck when local capability exists; record incomplete evidence explicitly.
-- [ ] Validate inventory completeness against tree (no duplicate/missing paths), commit audit and update checklist.
+- [x] Validate inventory completeness against tree (no duplicate/missing paths), commit audit and update checklist.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
@@ -38,3 +38,5 @@ GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치
 2026-12-11: SA-01/02/05에 대표 실제 진입점 부분 검토를 누적했다. 저장 JSON과 원격 tree 재조회 대조 828/828 및 부정 사례 4/4 거부. 전체 매핑, 영구 검증기 및 이력 제한 검토가 남아 체크리스트는 유지한다.
 
 2026-12-11: 영구 검증기 tools/source_inventory.py 및 tests/test_source_inventory.py를 구현하고 platform-ci에 연결했다. 신규 CI 결과 확인 전 검증 완료 체크는 유지한다. Git 이력 및 나머지 실행 경로는 별도 미완료.
+
+2026-12-11: 영구 검증기 포함 platform-ci 48753745357 SUCCESS. 주요 진입점 매핑 범위 완료; 미검토 launcher/helper 내부는 REVIEW로 기록. SA-01/02/05 전체 분석 상태는 IN_PROGRESS (P0.4 후속). 이력 및 분석 마감은 미완료.

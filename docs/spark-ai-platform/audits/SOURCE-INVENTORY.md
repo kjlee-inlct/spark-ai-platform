@@ -39,3 +39,6 @@
 
 ## 영구 검증기
 `python3 tools/source_inventory.py`는 저장된 input_commit 및 baseline_commit의 로컬 Git 객체를 읽어 tree SHA, 경로, mode/type/size, 기준선 분류 및 수량을 검증한다. HEAD 변경은 기준 스냅샷을 바꾸지 않는다. `python3 tests/test_source_inventory.py`는 fixture 및 변조 사례를 검사한다. platform-ci에 연결했으며 신규 실행 결과는 아직 미확인이다. 전체 이력/LFS/fsck 검증과는 별개다.
+
+## 영구 검증기 CI 결과
+기준 134eecf46d002b3a9237d8e5dc1f67698d821288, platform-ci run 48753745357 SUCCESS. 신규 단위시험과 고정 인벤토리 검증이 포함된 workflow 성공을 확인했다. 개별 job log/시험 수는 별도 확인하지 않았다. 전체 tag/LFS/fsck와는 별개다.
