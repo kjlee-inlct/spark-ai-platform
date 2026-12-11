@@ -90,3 +90,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 24475cc4743b4ce469de13f1707a7d5854ec3429; platform-ci run 48758639696 SUCCESS.
 - 21 신규, 27 수정, 삭제 0, 기존 runtime 변경 0. 11개 분석 링크 및 초기 기록 확인. [마감 근거](../audits/P0.2-CLOSURE.md).
 - 마지막 체크리스트 완료. 최신 CI/PR 통합 대기, P0.3 미착수.
+
+## 2026-12-11 - P0.2 공식 종료 및 P0.3 재개 위치
+- PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f (2026-12-11T10:19:48Z), develop 원격 일치. PR CI 48760921302 / develop push CI 48762593579 SUCCESS.
+- main 및 baseline d4d82c196e378133670f1c8825537845974c0ce5 유지. 기존 작업 브랜치 보존.
+- 통합 후 상태 기록은 Git 정책상 직접 develop 커밋 대신 다음 Task의 리뷰 가능한 체크포인트에 반영한다. P0.3 예약 브랜치에서 기록만 수행, 분석/시험 미착수. 다음 첫 미완료 SA-08.

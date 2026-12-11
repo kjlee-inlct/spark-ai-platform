@@ -1,6 +1,6 @@
 # P0.3 — CI and CPU baseline
 
-Status: TODO. Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS. Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Reproduce inherited CPU baseline and assess CI side effects.
@@ -33,3 +33,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 검증한다. 문서 PR의 경량 PASS는 전체 기준선 PASS가 아니다.
 
 전체 CPU 회귀는 독립 검증 업무이며 일반 Task PR Merge의 선행 필수 시험이 아니다. 실행하지 못한 결과는 NOT_RUN/BLOCKED로 기록한다. 실제 변경 관련 시험은 유지한다.
+
+2026-12-11: 선행 P0.2 PR #2 통합 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 48762593579 SUCCESS. 이 브랜치 첫 커밋은 P0.2 종료 기록 및 P0.3 재개 위치만 설정한다. 모든 P0.3 체크리스트는 미완료이며 SA-08부터 진행한다.

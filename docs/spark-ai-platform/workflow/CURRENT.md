@@ -1,5 +1,21 @@
 # 현재 작업 재개 위치
 
+- 통합 브랜치: develop
+- 활성 Task: P0.3 / IN_PROGRESS (재개 위치 설정만 완료)
+- 작업 브랜치: test/p0.3-ci-baseline
+- PR: Draft 생성 예정 (실제 번호는 원격 확인)
+- 기준 Merge SHA: 768efaa32344a63d76ee5231b99f5cb569407b6f
+- 범위: SOURCE_ONLY
+- 계획: [P0.3](../plans/P0.3-ci-baseline/implement_plan.md)
+- 체크리스트: [task.md](../../../task.md)
+- 다음 작업: 첫 미완료 SA-08 분석 체크포인트, CI/CPU 시험 전 기존 Workflow 및 시험 진입점 검토.
+- P0.2: PR #2 MERGED, 8/8 완료, PR CI 48760921302 / 통합 push CI 48762593579 SUCCESS. 이력 PASS_WITH_LIMITATIONS.
+- 제한: 전체 CPU/운영 시험 미실행, 최초 migration manifest 미확보, 전체 서버/LFS payload 미인증. 상세 안전성/라이선스 후속 Task.
+- main 및 upstream/alzeo-baseline 유지. 다음 Task의 시험 및 분석 미착수.
+
+## 이전 P0.2 재개 기록 (보존, 현재 지시 아님)
+# 현재 작업 재개 위치
+
 - 통합 브랜치: develop (최신 역할은 원격 확인)
 - 활성 Task: P0.2 / IN_PROGRESS (파일 인벤토리 초안 작성)
 - 작업 브랜치: docs/p0.2-source-inventory

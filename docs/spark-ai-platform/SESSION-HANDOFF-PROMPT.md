@@ -22,3 +22,6 @@ Read root AGENTS.md, agent.md, rules.md, task.md, then docs/spark-ai-platform/wo
 모든 소스 분석은 [통합 인덱스](audits/source-analysis/README.md)의 파트별 상세 문서에 기록하고 문서 규약 8절을 적용한다. 미검토 파트는 NOT_RUN으로 유지한다.
 
 Task별 분석 체크포인트는 task.md와 해당 계획을 따른다. 기존 근거를 재사용하고 과거 분석을 삭제하지 않는다 (문서 규약 9절).
+
+## 최신 재개 지시 (이전 진행 요약보다 우선)
+P0.2 PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f, 통합 CI 48762593579 SUCCESS. P0.3 test/p0.3-ci-baseline의 첫 미완료 SA-08 체크포인트부터 시작. P0.2를 반복하지 않는다. 원격 PR 번호 및 head 확인 필수. 기존 근거 유지.

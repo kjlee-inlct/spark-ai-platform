@@ -1,6 +1,6 @@
 # P0.2 — Source inventory and history parity
 
-Status: IN_PROGRESS. Dependencies: P0.1, GOV-01. Scope: SOURCE_ONLY unless separate approval.
+Status: DONE. Dependencies: P0.1, GOV-01. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Produce complete tracked-file inventory and separate history verification.
@@ -48,3 +48,6 @@ GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치
 2026-12-11: 이력 체크 완료 PASS_WITH_LIMITATIONS. 격리 CI 48757178944의 실제 로그에서 fsck rc=0, non-shallow, 기준 조상 확인, upstream 371 refs (3 heads, 192 tags, 176 peeled) 일치, LFS pointer 빈 목록 확인. 최초 migration manifest 및 LFS object/서버 전체 객체 인증은 미확인으로 [이력 감사](../../audits/GIT-HISTORY-PARITY.md)에 보존했다. 다음 첫 미완료 항목은 분석 마감이다.
 
 2026-12-11: [마감 검토](../../audits/P0.2-CLOSURE.md) 완료. 8개 체크리스트 완료, PR 통합 전 IN_PROGRESS 유지. 최종 head CI 및 PR 검토 후 통합한다.
+
+## 실제 통합 완료 (2026-12-11)
+PR #2 MERGED, merge SHA 768efaa32344a63d76ee5231b99f5cb569407b6f, 검토 head 237e767feea0a2e020acc5c161ca634ae877d333. PR CI 48760921302 및 develop push CI 48762593579 SUCCESS. 8/8 체크 완료, 이력 PASS_WITH_LIMITATIONS. 기존 상세 분석과 미인증 범위 보존. 다음 P0.3.

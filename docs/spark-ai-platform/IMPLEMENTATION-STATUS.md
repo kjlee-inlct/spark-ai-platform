@@ -49,3 +49,6 @@ P0.2 이력 감사: 격리 CI 대체 검증 경로 구현, 실행 결과 미확�
 P0.2 이력 체크 완료 PASS_WITH_LIMITATIONS: 격리 checkout fsck 성공, upstream 371 refs 일치, LFS pointer 빈 목록. 최초 migration manifest 및 전체 서버/LFS object 인증은 미완료. 분석 마감 남음.
 
 P0.2 체크리스트 8/8 완료, PR 통합 대기. 이력 감사 PASS_WITH_LIMITATIONS 및 상세 분석 후속 범위 유지.
+
+## 최신 완료 상태
+P0.2 DONE / PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f, 8/8 체크리스트 완료. PR CI 48760921302 / 통합 push CI 48762593579 SUCCESS. P0.3 활성 위치만 설정, 실제 시험 및 분석 미실행. 기존 검증 제한 유지.
