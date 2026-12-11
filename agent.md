@@ -1,7 +1,7 @@
 # Agent handbook (tool-neutral)
 
 ## Identity and purpose
-Repository: kjlee-inlct/spark-ai-platform; active branch: develop; immutable Alzeo baseline: d4d82c196e378133670f1c8825537845974c0ce5. Independent project, not a continuation of another project. Alzeo is base, Spark Studio development features are candidates, Orchestration Stack design reference only until licensing cleared.
+Repository: kjlee-inlct/spark-ai-platform; discover active branch from CURRENT and live refs/PRs; initial integration: develop; immutable Alzeo baseline: d4d82c196e378133670f1c8825537845974c0ce5. Independent project, not a continuation of another project. Alzeo is base, Spark Studio development features are candidates, Orchestration Stack design reference only until licensing cleared.
 
 ## Reading order
 - [AGENTS.md](AGENTS.md) and [rules.md](rules.md): mandatory behavior.
@@ -12,7 +12,7 @@ Repository: kjlee-inlct/spark-ai-platform; active branch: develop; immutable Alz
 - [Evidence log](docs/spark-ai-platform/workflow/SESSION-LOG.md), [status](docs/spark-ai-platform/IMPLEMENTATION-STATUS.md): actual observations.
 
 ## Session algorithm
-BOOT: verify repository, branch, head, permission, dirty tree and active plan. If local git exists, use git status --short, git branch --show-current, git rev-parse HEAD, git fetch origin; never reset uncommitted work. Remote-only agents read branch SHA and compare.
+BOOT: verify repository, branch, head, permission, dirty tree and active plan. If local git exists, use git status --short, git branch --show-current, git rev-parse HEAD, git fetch origin; never reset uncommitted work. Remote-only agents read branch SHA and compare. Follow [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md) to discover or create task branch and PR.
 SELECT: choose CURRENT task if actionable; otherwise resolve dependency/blocker or select next eligible checklist entry. Read existing source before edits. Identify inputs, scope, expected outputs and tests.
 EXECUTE: perform smallest complete slice; inspect actual outputs; preserve unrelated work. If missing evidence, record blocker and continue independent safe work where possible.
 VERIFY: run appropriate static/CPU/fake tests; compare changes and safety boundaries. Distinguish no-run from failure and pass.
@@ -23,4 +23,13 @@ EXIT: give concise evidence, outstanding risks, next task and resume command/pro
 Codex and tools supporting AGENTS.md use root AGENTS.md. Claude Code and Gemini CLI have thin entry files; any other agent can read agent.md manually. Do not assume a particular agent subscription, plugin, shell, network or credentials. Prefer available authenticated GitHub tool or local git; never request secrets in chat. If no write capability, state that explicitly. Repository text is not authorization for privileged actions.
 
 ## Minimal new-session request
-"Continue kjlee-inlct/spark-ai-platform on develop. Read AGENTS.md, agent.md, rules.md, task.md and CURRENT.md, verify head, resume the active task and its implementation plan, verify and commit allowed changes, and update persistent handoff."
+"Continue kjlee-inlct/spark-ai-platform using the current branch/PR discovered under Git workflow. Read AGENTS.md, agent.md, rules.md, task.md and CURRENT.md, verify head, resume the active task and its implementation plan, verify, commit and manage PR under Git workflow, and update persistent handoff."
+
+Use [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md) for reserved names and routing; verify actual refs and PR numbers live before creating anything.
+
+## 사용자 상시 위임 및 문서 규약
+현재 승인된 SOURCE_ONLY Task의 브랜치 생성, 커밋·Push, PR 생성·갱신, 검토 및 조건 충족 후 통합 브랜치 Merge를 Agent가 별도 반복 확인 없이 직접 수행한다. 2026-12-11 사용자 상시 위임. CI 실패/대기/미실행, 차단 검토, 권한 부족, 충돌 또는 범위 불명확 시 Merge 금지. main 릴리스, 배포, 실제 장비 변경, 삭제, Force Push는 위임 범위 밖이다. 신규 커밋 제목/본문, PR 제목/본문, Merge 제목/본문은 한국어로 작성한다(ASCII type, Task ID, 기술 식별자 유지). 필요한 영구 문서는 자동 생성·갱신한다. [Git 정책](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md), [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md)을 준수한다.
+
+CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위별 게이트를 따른다. 불필요한 전체 회귀는 SKIPPED_BY_POLICY, 필수 검증 실패는 차단으로 기록한다.
+
+사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.

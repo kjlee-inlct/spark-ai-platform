@@ -1,14 +1,18 @@
 # Next session handoff
 
-Continue the independent project kjlee-inlct/spark-ai-platform, branch develop. This is a new project combining Alzeo (base), Orchestration Stack (design reference), Spark Studio (development features), not a continuation of any earlier OrcaRouter project.
+Continue the independent project kjlee-inlct/spark-ai-platform, discover the active branch and PR under [Git workflow](workflow/GIT-WORKFLOW.md). This is a new project combining Alzeo (base), Orchestration Stack (design reference), Spark Studio (development features), not a continuation of any earlier OrcaRouter project.
 
-First use GitHub connector to read current develop SHA and docs/spark-ai-platform/README.md, PROJECT-VISION.md, ARCHITECTURE.md, PROJECT-ROADMAP.md, BASELINE-AUDIT.md, SOURCE-PROVENANCE.md, DEVELOPMENT-RULES.md, IMPLEMENTATION-STATUS.md and contracts. Baseline upstream Alzeo SHA d4d82c196e378133670f1c8825537845974c0ce5; main and baseline branch must remain preserved unless specifically authorized. Inspect latest status rather than assuming this snapshot is current.
+First use GitHub connector to discover integration and task branch SHA and open PRs, then read and docs/spark-ai-platform/README.md, PROJECT-VISION.md, ARCHITECTURE.md, PROJECT-ROADMAP.md, BASELINE-AUDIT.md, SOURCE-PROVENANCE.md, DEVELOPMENT-RULES.md, IMPLEMENTATION-STATUS.md and contracts. Baseline upstream Alzeo SHA d4d82c196e378133670f1c8825537845974c0ce5; main and baseline branch must remain preserved unless specifically authorized. Inspect latest status rather than assuming this snapshot is current.
 
 Start at the first unfinished P0 item: inventory all launch/stop/cleanup routes, installer/updater/uninstaller and systemd/Docker/sudoers/API permissions, original workflow effects, licensing/provenance, then isolated CPU baseline. Produce a file-level reuse/refactor matrix, risk register and evidence-backed ADR before P1 implementation. Review existing diverged branches, never merge them blindly.
 
-Use source-only scope unless operator expressly authorizes real DGX activity. No actual service changes, downloads, deletion, credentials exposure or deployment. Make concrete source/docs/tests changes when authorized; use GitHub connector for non-force commits, verify branch and changed files, report CI truthfully. Keep contracts, status, roadmap and this handoff synchronized. Do not claim CPU pass proves GPU safety. Do not copy unlicensed Orchestration Stack source.
+Use source-only scope unless operator expressly authorizes real DGX activity. No actual service changes, downloads, deletion, credentials exposure or deployment. Make concrete source/docs/tests changes when authorized; use GitHub connector for non-force commits and task PRs, verify branch and changed files, report CI truthfully. Keep contracts, status, roadmap and this handoff synchronized. Do not claim CPU pass proves GPU safety. Do not copy unlicensed Orchestration Stack source.
 
 End each session with exact SHA, files, test evidence, pending/blockers, next work and a durable handoff update.
 
 ## Agent-neutral entry (preferred)
-Read root AGENTS.md, agent.md, rules.md, task.md, then docs/spark-ai-platform/workflow/CURRENT.md and its linked implement_plan.md. The current cursor and canonical checklist supersede stale session summaries. Record each checkpoint in workflow/SESSION-LOG.md. Use any available authorized Git tool; if unavailable report no commit. Current next task is P0.2, not runtime implementation.
+Read root AGENTS.md, agent.md, rules.md, task.md, then docs/spark-ai-platform/workflow/CURRENT.md and its linked implement_plan.md. The current cursor and canonical checklist supersede stale session summaries. Record each checkpoint in workflow/SESSION-LOG.md. Use any available authorized Git tool; if unavailable report no commit. Current governance PR #1 (GOV-01) must be resolved under Git policy before P0.2 begins. Consult [task routing](workflow/TASK-BRANCH-PR-MAP.md); verify live state rather than relying on this snapshot.
+
+사용자 상시 위임: 승인된 SOURCE_ONLY 업무의 브랜치 생성, 커밋/Push, PR 생성·갱신, 필수 검증 충족 후 Merge를 반복 확인 없이 직접 수행한다. 모든 신규 Git 메시지는 한국어로 작성하고 [문서 규약](workflow/DOCUMENTATION-STANDARD.md)에 따라 필요한 영구 문서를 자동 생성·갱신한다. 차단 게이트는 우회하지 않는다.
+
+사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.

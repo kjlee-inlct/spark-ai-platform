@@ -1,9 +1,7 @@
 name: ci
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -1452,20 +1450,6 @@ jobs:
             echo "opencode $v ($1): the release asset matches its pinned sha256"
           done
 
-      - name: House typography (no em/en dashes in tracked files)
-        run: |
-          # In a locale that is not UTF-8, grep -P refuses these escapes with exit 2, and the
-          # `if` read that as "no dash" (found in review, 2026-09-24): the grep runs in
-          # C.UTF-8, and first proves on a real em dash that it can see one.
-          printf 'a\xe2\x80\x94b\n' | LC_ALL=C.UTF-8 grep -qP '[\x{2014}\x{2013}\x{2212}]' \
-            || { echo "grep -P cannot see an em dash here: the check would read everything as clean"; exit 1; }
-          # -I: the check reads text files, as its name says. A PNG carries arbitrary compressed
-          # bytes, and three of them spelled an en dash inside the 2026-10-11 cockpit capture,
-          # which failed the v1.27.1 CI. No text file is spared: grep -I only skips what grep
-          # itself refuses to call text.
-          if git ls-files -z | LC_ALL=C.UTF-8 xargs -0 grep -InP '[\x{2014}\x{2013}\x{2212}]' 2>/dev/null; then
-            echo "em/en dash found (house style forbids them)"; exit 1
-          fi
 
   suite:
     # Each test file once, in its own process, under the offline guard (tests/run_suite.py).

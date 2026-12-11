@@ -1,6 +1,6 @@
 # P0.2 — Source inventory and history parity
 
-Status: IN_PROGRESS. Dependencies: P0.1. Scope: SOURCE_ONLY unless separate approval.
+Status: TODO. Dependencies: P0.1, GOV-01. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Produce complete tracked-file inventory and separate history verification.

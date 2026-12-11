@@ -17,3 +17,13 @@ Date: 2026-12-11. Baseline: d4d82c196e378133670f1c8825537845974c0ce5. Scope: doc
 Existing Alzeo features are inherited, not newly verified. Existing divergent branches are not incorporated. Next work: P0.2-P0.5 inventory, workflow/installer safety, licensing and CPU baseline; then acceptance of P1 contracts. Keep this file current and record actual evidence in each implementation commit.
 
 Agent workflow bootstrap: root agent entry points, canonical [task checklist](../../task.md), [current cursor](workflow/CURRENT.md), per-task plans and evidence log added. P0.2 remains active; no new runtime or CPU evidence. See [session log](workflow/SESSION-LOG.md).
+
+Git workflow policy drafted on docs/git-workflow-policy; inspect live PR for adoption. No branch protections configured, no P0.2 audit progress claimed.
+
+Task branch/PR map added on governance PR #1. GOV-01 pending integration; all future task branch names reserved only, no new implementation or runtime evidence.
+
+상시 Git 자동 실행 위임 및 한국어 메시지, 문서 생성 규약을 GOV-01 PR에 추가했다. PR 통합 및 검증 전에는 구현 완료로 간주하지 않는다.
+
+GOV-01에서 CI 범위를 재구성하고 대소문자 충돌과 루트 목록을 수정했다. 최신 CI 검증 및 통합 대기; 전체 CPU 기준선은 P0.3.
+
+사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.

@@ -1,0 +1,78 @@
+# Task branch and PR routing
+
+Canonical planned branch names and PR routing. Status and dependencies are authoritative in root task.md; live refs and PR state are authoritative on GitHub. This map reserves names, not actual refs or PR numbers.
+
+## Rules
+- All executable task PRs target the current integration role (initially develop). No task PR targets main or upstream/alzeo-baseline. Release PR is separate: integration or approved release branch -> main.
+- Create a branch only when task is eligible and no existing matching branch/PR exists. Base from latest verified integration HEAD after prerequisite PRs merge. Never create all planned refs upfront.
+- One executable leaf task = one branch = one PR. Multiple sessions/commits continue the same branch and PR. Search open AND closed/merged PRs by exact head and Task ID before creation; do not reopen merged work. Follow-up fixes use new tracked task ID and branch.
+- PR title: [TASK-ID] type: 한국어 작업 요약; PR body includes stable Task ID, plan path, base/head, dependencies, tests and blockers. Actual PR numbers are assigned by GitHub; record only observed numbers. Draft for incomplete work; ready/review/merge under GIT-WORKFLOW.md.
+- P0 leaf tasks use listed branches. P1–P8 are umbrella phases; once child tasks are approved in task.md and plans, use child branches directly into integration, NOT a long-lived phase branch plus nested PRs. Umbrella names are reserved fallback only if phase remains a single coherent task by documented decision; do not create both.
+- Default serial order: next task starts after prerequisite PR integration and verified gates. P0.3/P0.4/P0.5 may run independently after P0.2, but shared checklist/cursor edits require coordination and conflict review; single-agent sequential execution is default. No stacked PRs without documented exception.
+- After merge verify integration ref and record PR/merge SHA in session log and cursor; retain branch until explicit deletion approval. A merged PR does not certify hardware. Normal Task merges are covered by standing delegation in GIT-WORKFLOW.md; release approval remains separate.
+
+## Current tasks and reserved names
+| ID | Branch | PR title | Prerequisites | Observed/planned state |
+|---|---|---|---|---|
+| P0.1 | `docs/p0.1-foundation` | [P0.1] docs: 기반 문서 및 기준선 | NONE | Historical direct bootstrap; do not create retroactive PR |
+| GOV-01 | `docs/git-workflow-policy` | [GOV-01] docs: Git 개발 정책 및 Task 경로 정의 | P0.1 | PR #1 OPEN (observed); existing branch exception |
+| P0.2 | `docs/p0.2-source-inventory` | [P0.2] docs: 소스 인벤토리 및 이력 일치 검증 | GOV-01,P0.1 | PLANNED |
+| P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2 | PLANNED |
+| P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | PLANNED |
+| P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | PLANNED |
+| P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | PLANNED |
+| P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | PLANNED |
+| P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.7 | PLANNED umbrella |
+| P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
+| P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
+| P4 | `feat/p4-gateway` | [P4] feat: Gateway 및 프로토콜 | P3 | PLANNED umbrella |
+| P5 | `feat/p5-registry` | [P5] feat: Registry 및 Forge | P4 | PLANNED umbrella |
+| P6 | `feat/p6-lab` | [P6] feat: Benchmark 및 AI Lab | P5 | PLANNED umbrella |
+| P7 | `feat/p7-cockpit` | [P7] feat: Cockpit 및 CLI | P6 | PLANNED umbrella |
+| P8 | `feat/p8-release` | [P8] feat: 설치 및 운영 수용 | P7 | PLANNED umbrella |
+
+P0.1 was completed as direct bootstrap commits on develop, not on its reserved historical name. GOV-01 is the active governance PR and must be resolved before normal task flow adopts this policy.
+
+## Proposed child task reservations (not yet activated)
+These are initial names and sequential dependencies within each phase; prior phase must be accepted first. Expand task.md and individual implement_plan.md before creation, revise against audit findings through reviewed changes. Every row targets integration directly. Acceptance child closes phase only if all mandatory gates are satisfied.
+
+| ID | Reserved branch | Planned PR title | Dependency |
+|---|---|---|---|
+| P1.1 | `feat/p1.1-recipe-schema` | [P1.1] feat: Recipe 스키마 및 Digest | Previous phase acceptance |
+| P1.2 | `feat/p1.2-engine-contract` | [P1.2] feat: 엔진 계약 및 Fixture | P1.1 |
+| P1.3 | `refactor/p1.3-lane-adapters` | [P1.3] refactor: 기존 Lane Adapter | P1.2 |
+| P1.4 | `test/p1.4-core-acceptance` | [P1.4] test: Core 수용 시험 | P1.3 |
+| P2.1 | `feat/p2.1-resource-observation` | [P2.1] feat: 자원 상태 관측 | Previous phase acceptance |
+| P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 |
+| P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.2 |
+| P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.3 |
+| P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | Previous phase acceptance |
+| P3.2 | `feat/p3.2-lifecycle-manager` | [P3.2] feat: Lifecycle 및 모델 전환 | P3.1 |
+| P3.3 | `feat/p3.3-admission-queue` | [P3.3] feat: Admission 및 Queue | P3.2 |
+| P3.4 | `feat/p3.4-pin-ttl` | [P3.4] feat: Pin·Priority·TTL | P3.3 |
+| P3.5 | `test/p3.5-runtime-acceptance` | [P3.5] test: 복구 및 경합 수용 시험 | P3.4 |
+| P4.1 | `refactor/p4.1-native-gateway` | [P4.1] refactor: Native Gateway 범용화 | Previous phase acceptance |
+| P4.2 | `feat/p4.2-openai-anthropic` | [P4.2] feat: OpenAI 및 Anthropic 계약 | P4.1 |
+| P4.3 | `feat/p4.3-ollama-adapter` | [P4.3] feat: Ollama Adapter | P4.2 |
+| P4.4 | `feat/p4.4-litellm-integration` | [P4.4] feat: 선택적 LiteLLM 통합 | P4.3 |
+| P4.5 | `test/p4.5-gateway-acceptance` | [P4.5] test: 프로토콜 수용 시험 | P4.4 |
+| P5.1 | `feat/p5.1-registry` | [P5.1] feat: 불변 Registry | Previous phase acceptance |
+| P5.2 | `feat/p5.2-sparkrun-import` | [P5.2] feat: 안전한 SparkRun 가져오기 | P5.1 |
+| P5.3 | `feat/p5.3-recipe-forge` | [P5.3] feat: Forge 및 활성화 | P5.2 |
+| P5.4 | `test/p5.4-registry-acceptance` | [P5.4] test: Registry 수용 시험 | P5.3 |
+| P6.1 | `feat/p6.1-benchmark` | [P6.1] feat: Benchmark 시험 체계 | Previous phase acceptance |
+| P6.2 | `feat/p6.2-tool-agent-eval` | [P6.2] feat: Tool 및 Agent 평가 | P6.1 |
+| P6.3 | `feat/p6.3-auto-fix` | [P6.3] feat: 제안 전용 Auto-Fix | P6.2 |
+| P6.4 | `feat/p6.4-optimizer` | [P6.4] feat: 성능 최적화 | P6.3 |
+| P6.5 | `test/p6.5-lab-acceptance` | [P6.5] test: AI Lab 수용 시험 | P6.4 |
+| P7.1 | `feat/p7.1-control-api` | [P7.1] feat: Control API 및 인증 | Previous phase acceptance |
+| P7.2 | `feat/p7.2-cockpit` | [P7.2] feat: Cockpit 화면 | P7.1 |
+| P7.3 | `feat/p7.3-cli-profiles` | [P7.3] feat: CLI 및 Profile | P7.2 |
+| P7.4 | `test/p7.4-ui-acceptance` | [P7.4] test: UI 수용 시험 | P7.3 |
+| P8.1 | `feat/p8.1-installer` | [P8.1] feat: 설치 및 Migration | Previous phase acceptance |
+| P8.2 | `feat/p8.2-backup-recovery` | [P8.2] feat: 백업·복구·정리 | P8.1 |
+| P8.3 | `test/p8.3-hardware-acceptance` | [P8.3] test: 승인된 실제 장비 수용 시험 | P8.2 |
+| P8.4 | `docs/p8.4-release-readiness` | [P8.4] docs: 릴리스 준비 및 증거 | P8.3 |
+
+## PR tracking record
+For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.

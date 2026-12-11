@@ -20,3 +20,5 @@ P0.1 기준선 및 문서 기록 (이번 작업). P0.2 파일 단위 inventory, 
 향후 단계의 병렬 개발은 계약 의존성을 위반하지 않는 경우에만 허용한다. 운영 인증 없이 release-ready 또는 certified를 선언하지 않는다.
 
 Execution tracking is canonical in [task.md](../../task.md), with [per-task implementation plans](plans/README.md) and [current cursor](workflow/CURRENT.md). Roadmap is phase-level design, not duplicate checklist.
+
+Phase 수용 조건은 해당 Phase의 별도 검증 목표이며 개별 Task PR Merge 조건과 동일하지 않다. 전체 CPU 회귀/운영 인증 미실행 자체는 일반 PR Merge 차단 사유가 아니다.

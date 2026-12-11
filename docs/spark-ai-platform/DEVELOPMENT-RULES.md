@@ -9,6 +9,12 @@
 7. Agent patches are proposals, not authorized commands. Redact secrets, treat logs/recipes as untrusted, use isolated worktrees and bounded retry. External Agent transmission must be explicit and reviewed.
 8. Record commands, exit status, test count, environment, SHA, blockers. Do not commit credentials, raw private logs, weights, caches or host identifiers.
 9. GitHub changes: fetch head, make non-force commit, verify resulting ref and diff, inspect CI for that SHA. If CI is absent/pending, report it as such; do not infer pass. PR/merge only within authorized scope.
-10. Documents should be maintained in Korean or clear English technical terminology; preserve upstream documents and links. Future implementation must read contracts as proposals until accepted with tests.
+10. New project documents should use Korean prose with original technical terminology; preserve upstream documents and links. Future implementation must read contracts as proposals until accepted with tests.
 
 11. Follow root [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](../../rules.md) and the [task checklist](../../task.md). Checkpoint active plan, CURRENT, status and session evidence together; read remote HEAD on resume. No self-referential commit SHA claims.
+
+12. [Git workflow](workflow/GIT-WORKFLOW.md) governs branch discovery, commits, PR review and merge. Do not assume a fixed work branch or bypass CI/approval.
+ 
+13. 사용자 상시 위임에 따라 정상 SOURCE_ONLY Task의 브랜치·커밋·PR·조건 충족 Merge를 자동 수행한다. 신규 Git 메시지는 한국어. [문서 규약](workflow/DOCUMENTATION-STANDARD.md)에 따라 필요한 문서를 자동 생성·갱신한다.
+
+사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.

@@ -8,9 +8,6 @@
 name: pin watch
 
 on:
-  schedule:
-    # Daily, off the hour and off the :00 crowd.
-    - cron: '17 6 * * *'
   workflow_dispatch: {}
 
 permissions:

@@ -1,13 +1,21 @@
-## What this changes
+## 작업 및 구현 계획
+- Task ID (제목: [TASK-ID] type: 한국어 요약):
+- 구현 계획 링크:
+- 통합 대상 / Base SHA / Head SHA:
+- 선행 PR / 예약 브랜치:
 
-<!-- What was wrong or missing, found how, and what the change does about it. -->
+## 변경 범위 및 사유
 
-## How it was proved
+## 검증 결과
+- [ ] 관련 시험 실행 및 명령/종료 코드/결과 기록
+- [ ] 최신 Head CI 확인
+- [ ] 체크리스트, 계획, CURRENT, 상태 및 세션 기록 갱신
+- [ ] 신규 영구 문서 및 인덱스 링크 검증
 
-- [ ] A test that fails on the old code and passes on the new one (a test names the bug it prevents)
-- [ ] `./tools/ci-local.sh` green, with 0 steps skipped
-- [ ] Measured on hardware if it touches a flag, a limit or a number (three runs, medians), with the numbers in the commit message
-- [ ] A CHANGELOG entry that says what changes for someone running the box
-- [ ] No secret in the diff, the logs or this description (the engine's start-up log prints the API key: mask it), and no em or en dash
+## 위험, 차단 요소 및 복구 방안
 
-<!-- CONTRIBUTING.md says what each gate checks and why. -->
+## 검토 및 통합
+- [ ] 운영 변경 승인 범위 준수
+- [ ] 필요한 라이선스 및 출처 검토
+- [ ] 차단 검토 의견 해결
+- [ ] 상시 위임 범위 및 필수 Merge 게이트 확인

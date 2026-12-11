@@ -16,7 +16,8 @@ import unittest
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 ROOT_FILES = {"README.md", "LICENSE", "CHANGELOG.md", "CITATION.cff", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",
-              "SECURITY.md", ".gitignore", "get.sh", "install.sh", "uninstall.sh", "switch-model.sh"}
+              "SECURITY.md", ".gitignore", "get.sh", "install.sh", "uninstall.sh", "switch-model.sh",
+              "AGENTS.md", "CLAUDE.md", "GEMINI.md", "agent.md", "rules.md", "task.md"}
 ROOT_DIRS = {".github", "bench", "clients", "dashboard", "docs", "images", "lanes", "servers", "systemd", "tests", "tools"}
 ROLE = "|".join(sorted(ROOT_DIRS - {".github"}))
 PATH = r"[A-Za-z0-9_][A-Za-z0-9_./-]*(?![A-Za-z0-9_./$*{<\[\\-])"   # a variable, a glob, a placeholder or a regex after it: no path
@@ -95,7 +96,7 @@ def tracked():
 
 
 class TheRootHoldsWhatAReaderNeedsFirst(unittest.TestCase):
-    def test_twelve_files_and_a_folder_per_role(self):
+    def test_approved_files_and_a_folder_per_role(self):
         top = {f.split("/")[0] for f in tracked()}
         files = {x for x in top if (REPO / x).is_file()}
         dirs = {x for x in top if (REPO / x).is_dir()}
