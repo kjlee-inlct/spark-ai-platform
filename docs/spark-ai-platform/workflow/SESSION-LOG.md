@@ -20,3 +20,5 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 
 ## 2026-12-11 — task branch and PR reservations
 - Input 53545d8c6ef1def7a8ad6d646fd200243a90656c; PR #1 observed OPEN, head docs/git-workflow-policy, base develop. Add routing map, task checklist branch/PR columns, GOV-01 plan and cursor. No future refs/PRs created. No runtime tests. Verify new head and PR CI after commit; merge not assumed.
+
+- Follow-up validation of 36cda7a74ab96dd5db08b9d826c9224f56a4859a: PR #1 open/mergeable, CI queued at observation. Found malformed checklist columns from dependency text matching; corrected by exact Task ID and validated 16 rows with 8 columns. P0.2 queued TODO until GOV-01 integration. No CI pass claimed.
