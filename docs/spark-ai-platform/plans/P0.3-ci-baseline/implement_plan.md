@@ -39,3 +39,5 @@ GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 �
 2026-12-11: SA-08 시험 전 소스 분석 완료 (9개 파일, 입력 cc0bc3656f3b8845d72324db4a19c9f4d568b9c3). [상세 분석](../../audits/source-analysis/SA-08-BENCH-TEST-CI.md). 다음 첫 미완료: CI job/trigger/dependency/외부 쓰기/자격증명 인벤토리. 신규 CPU 시험 NOT_RUN.
 
 2026-12-11: CI 인벤토리 4 workflow / 12 job 완료. [CI-BASELINE](../../audits/CI-BASELINE.md). 다음 첫 미완료: 격리 arm64/x86 시험 환경 확인. 신규 CPU 시험 NOT_RUN.
+
+2026-12-11: 체크리스트 3 진행 중. 로컬 x86 환경 실측 및 DNS 차단 확인. PR 전용 x86/arm 환경 probe 추가, 결과 확인 전 체크하지 않는다. 다음은 해당 probe CI 결과 확인.

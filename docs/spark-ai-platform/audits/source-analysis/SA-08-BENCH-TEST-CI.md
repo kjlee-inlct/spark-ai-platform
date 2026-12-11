@@ -49,3 +49,6 @@ bench/, tests/, dashboard/tests/, .github/, tools/ci-local.sh
 
 ## 2026-12-11 — CI 인벤토리 체크포인트
 입력 92bddd5d34775dfd8919f2a2e207bb02b88c6330. [CI 기준선 감사](../CI-BASELINE.md)에 4 workflow / 12 job, 권한, 의존성, 외부 쓰기 및 실행 제한을 기록했다. SA08-F04(credential 경로 상세 검토)는 P0.4 후속 후보로 등록. 이전 mutation 설명 정정: 실제 tests/mutation.py 163–212는 임시 복사본만 수정한다. 기존 기록을 보존한다. 신규 CPU 시험 NOT_RUN.
+
+## P0.3 환경 관측 준비
+로컬 x86_64 및 DNS 차단 관측, PR 전용 hosted x86/arm probe 추가. [CI 기준선 감사](../CI-BASELINE.md) 참조. 원격 probe 미확인, CPU 시험 NOT_RUN.

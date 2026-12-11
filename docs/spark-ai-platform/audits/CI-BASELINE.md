@@ -47,3 +47,8 @@ SA08-F04: checkout credential 설정 차이 및 pin-watch token 경로는 P0.4 �
 
 ## 검증 상태
 입력 head platform-ci run 48774334615 SUCCESS. 이번 인벤토리 4 workflows / 12 jobs의 소스 관측 완료. 신규 runner 실측, CPU 시험, 전체 회귀, 운영 인증은 NOT_RUN. 다음 체크포인트는 격리 arm64/x86 환경 확인. 개별 시험 내부의 완전한 side-effect 감사나 실제 외부 endpoint 검증은 주장하지 않는다.
+
+## 격리 환경 확인 — 부분 관측 및 원격 probe 준비
+입력 71897fd1cbfad48a27e38ee4edbf04d0875aab78, platform-ci 48774690076 SUCCESS, policy job 149947421114 SUCCESS, history-evidence skipped. 로그: hosted Ubuntu image ubuntu-24.04, image version 20261129.29.1, runner 2.338.2. 실제 arm64 및 runner Python/Node 실측은 아직 없음.
+로컬 격리 컨테이너 실측: Linux x86_64, Python 3.13.5, Node v22.16.0, Git 2.47.3. bash/ss/unshare 존재, shellcheck/ruff/docker/qemu-aarch64 미발견. yaml/coverage/jinja2/PIL 존재, hypothesis/typesafe_sdk 미발견. unshare -Urn true rc=0 (namespace 생성 가능성만 관측, 모든 네트워크 차단 증명 아님). git ls-remote origin develop rc=128: github.com DNS 해석 실패. 로컬 전체 checkout 및 arm64 시험 불가.
+P0.3 PR 전용 x86/arm matrix 환경 probe를 추가한다. checkout credential 지속 저장 및 LFS 해제, read-only permissions, 5분 timeout, 설치/운영 명령 없음. probe는 architecture, hosted runner, scratch, checkout SHA, 도구/모듈 및 namespace 가능성을 관측하며 CPU 회귀는 실행하지 않는다. 기존 policy job 유지. 신규 probe 결과 확인 전 체크리스트 3은 미완료.
