@@ -9,7 +9,7 @@ Reproduce inherited CPU baseline and assess CI side effects.
 Read docs/TESTING.md, tools/ci-local.sh and all .github/workflows.
 
 ## Implementation checklist
-- [ ] 소스 분석 체크포인트 (SA-08): CI 및 CPU 시험 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: Workflow, 시험 진입점 및 부작용.
+- [x] 소스 분석 체크포인트 (SA-08): CI 및 CPU 시험 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: Workflow, 시험 진입점 및 부작용.
 - [ ] Inventory CI jobs, triggers, dependencies, external writes and credentials.
 - [ ] Determine isolated arm64/x86 test capability; inspect runner before use.
 - [ ] Run safe static/CPU gates with exact commands and capture exit/status; document skipped architecture-specific tests.
@@ -35,3 +35,5 @@ GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 �
 전체 CPU 회귀는 독립 검증 업무이며 일반 Task PR Merge의 선행 필수 시험이 아니다. 실행하지 못한 결과는 NOT_RUN/BLOCKED로 기록한다. 실제 변경 관련 시험은 유지한다.
 
 2026-12-11: P0.3 재개 위치 설정. GOV-02 PR #4 MERGED 9465969348eae9dc63ae82651023d92e0bc30430, PR CI 48765786749 SUCCESS. 기존 PR #3 비강제 동기화; P0.2 종료 내용은 develop 기준선에 이미 포함되어 이 PR에서 수정하지 않는다. 실제 분석 및 시험 미착수.
+
+2026-12-11: SA-08 시험 전 소스 분석 완료 (9개 파일, 입력 cc0bc3656f3b8845d72324db4a19c9f4d568b9c3). [상세 분석](../../audits/source-analysis/SA-08-BENCH-TEST-CI.md). 다음 첫 미완료: CI job/trigger/dependency/외부 쓰기/자격증명 인벤토리. 신규 CPU 시험 NOT_RUN.

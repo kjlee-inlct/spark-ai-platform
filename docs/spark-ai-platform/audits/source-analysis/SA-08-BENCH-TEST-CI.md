@@ -20,3 +20,29 @@ bench/, tests/, dashboard/tests/, .github/, tools/ci-local.sh
 
 ## 검증 및 미완료 사항
 소스 검토 및 시험 NOT_RUN. 관련 Task에서 실제 근거, 시험 명령과 결과, 결함 및 후속 작업을 갱신한다.
+
+## 2026-12-11 — P0.3 시험 전 소스 분석
+입력 commit: cc0bc3656f3b8845d72324db4a19c9f4d568b9c3. 상태: IN_PROGRESS / SOURCE_ONLY. 이전 초기 기록은 보존한다. 아래는 소스 관측이며 실행 결과가 아니다.
+
+| 경로 | Blob SHA | 줄 범위 및 역할 |
+|---|---|---|
+| `docs/TESTING.md` | 4041099567592aa7b8c268a7673f7a7e131bd33f | 1–100: 계층, 로컬 실행, 격리 및 skip 의미 |
+| `tools/ci-local.sh` | 2b77ea76e0a8f430a7c534b090dde30b3fb41741 | 64–96 도구 stub 및 Python 의존성; 122–186 환경 격리와 bash 실행; 233–285 worktree 생성/제거 |
+| `.github/workflows/ci.yml` | 701f0e3880ba5246bbf01657e9c7ecb6eaaf86f3 | 3–30 수동 trigger/arm runner; 30–1181 정적·계약 검사; 1455–1945 suite, coverage, browser, fuzz 및 집계 경로 |
+| `.github/workflows/platform-ci.yml` | 74d27a9d98399991dbe3e6a558f74c57814c4811 | 1–37 경량 정책 및 인벤토리 검증; 38–51 P0.2 전용 history-evidence |
+| `.github/workflows/nightly.yml` | 5a80a03e9c82d0dd4a05d4703ac0cd268a378875 | 9–33 수동 arm64 one-process 회귀, pip 의존성 |
+| `.github/workflows/pin-watch.yml` | 5df6ad0ffdfc216425f8e158df9962f04c228836 | 9–끝 수동 외부 pin 조회, token, label/issue 쓰기 |
+| `tests/testpy.sh` | ecb4913b5fb2375dc8182c768b060f42dc22af5c | 1–26 Python 선택 및 의존성 실패 |
+| `tests/run_suite.py` | 6a4b9a1947e81d08d9edd32ae18302477f7af9c8 | 49–85 Python audit hook 및 환경 검사; 86–156 파일 계획, subprocess timeout, sitecustomize 생성 |
+| `tests/run_single.py` | eefed176b358ef3887cef5338726bf2de5dbb623 | 89–168 unittest 탐색, 그룹 실행 및 선언/실행 수 검증 |
+
+### 호출 관계 및 부작용
+- platform-ci는 정책 검사기와 구조/인벤토리 시험을 직접 호출한다. 현재 PR에서는 P0.2 전용 job이 적용되지 않는다.
+- ci.yml은 static/suite/single/coverage/coverage-cockpit/cockpit/fuzz 및 checks 집계로 구성된다. run_suite의 Python socket.connect audit hook은 OS 수준 네트워크 차단이 아니다. run_single은 별도 subprocess에서 그룹 또는 one-process로 실행한다.
+- ci-local은 workflow run 블록을 실행하며 HOME/TMPDIR 및 일부 자격증명 환경을 격리하고 도구 stub/패키지 유무를 검사한다. 그러나 임의 workflow 실행의 완전한 sandbox가 아니다. 전체 실행은 Git worktree 생성 및 제거/prune을 수행한다. 실제 DGX에서 전체 실행하지 않는다.
+- cockpit workflow에는 Chrome 미설치 시 sudo apt/keyring 변경 및 외부 다운로드, agent bench에는 OpenCode release 다운로드가 있다. fuzz mutation은 시험 대상 소스를 일시 수정한다. pin-watch는 외부 접촉과 GitHub issue/label 쓰기를 명시적으로 수행하므로 CPU 기준선에서 제외한다.
+- SA08-F01: 기존 TESTING.md/nightly/pin-watch 설명의 자동 실행 주기와 현행 수동 trigger가 불일치한다. 다음 CI 인벤토리 단계에서 정정 범위를 평가한다.
+- SA08-F02: 로컬 wrapper의 부분 skip과 rc=0은 전체 PASS가 아니다. 다음 환경/시험 단계에서 실제 실행 수 및 skip을 별도 기록한다.
+- SA08-F03: 외부 설치/쓰기 경로가 있어 전체 workflow 무조건 실행 금지. 다음 인벤토리 및 격리 환경 단계에서 안전한 실행 범위를 구체화한다.
+
+첫 체크포인트의 시험 전 소스 검토 완료. 개별 테스트 내부 전체 감사, 정확한 job별 권한/의존성 인벤토리, runner 실측, 신규 시험은 아직 수행하지 않았다. P6 benchmark 상세 분석은 후속 Task 범위. 기존 head platform-ci run 48767242138 SUCCESS 관측, 새 CPU 기준선 PASS 아님.

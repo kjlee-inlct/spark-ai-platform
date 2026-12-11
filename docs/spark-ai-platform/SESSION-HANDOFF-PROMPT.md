@@ -28,3 +28,6 @@ P0.2 DONE, PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f. GOV-02 정정 
 
 ## P0.3 최신 재개
 PR #3, test/p0.3-ci-baseline의 첫 미완료 SA-08 분석부터 진행한다. 이전 Task 종료 작업을 반복하지 않는다. 최신 원격 head/CI 및 계획 확인.
+
+## P0.3 분석 체크포인트
+SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 쓰기/자격증명 인벤토리부터 재개. 기존 기록 보존, 최신 head/CI 재확인.
