@@ -21,3 +21,7 @@ Follow [문서 규약](../workflow/DOCUMENTATION-STANDARD.md) and standing Git d
 ## 소스 분석 체크포인트 (실제 구현 순서에 삽입)
 - [ ] 변경 전 관련 SA 파트의 기존 분석과 기준 SHA를 확인하고 필요한 범위만 검토한다.
 - [ ] 검증 후 새 근거를 상세 문서에 누적하고 인덱스를 갱신한다. 과거 근거는 보존한다.
+
+## 종료 문서 게이트
+- [ ] 수용 조건 충족 근거와 task.md/계획 DONE, CURRENT/상태/세션 로그/라우팅/인수인계를 동일 Task PR에 반영한다. 실제 Merge SHA 및 MERGED 상태는 발생 전 기록하지 않는다.
+- [ ] 종료 문서가 포함된 최종 head의 CI 및 diff 검토 후 Merge하고 원격 PR 및 통합 ref를 확인한다. 다음 Task에 이전 종료 변경을 전가하지 않는다.

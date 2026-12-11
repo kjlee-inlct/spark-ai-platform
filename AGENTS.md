@@ -24,3 +24,5 @@ CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위
 모든 소스 분석은 [문서 규약 8절](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [소스 분석 통합 인덱스](docs/spark-ai-platform/audits/source-analysis/README.md)에 따라 파트별 영구 문서에 기록하고 갱신한다.
 
 소스 분석은 필요한 Task 내부 시점에 수행하고 기존 분석 및 근거를 삭제·요약 대체하지 않는다. task.md의 배치와 문서 규약 9절을 준수한다.
+
+Task 종료 상태 문서를 반드시 해당 Task PR의 최종 head에서 갱신하고 최신 CI 후 통합한다. 다음 Task에 이전 완료 처리 책임을 전가하지 않는다. [Git 정책](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md) 및 문서 규약 10절 적용.
