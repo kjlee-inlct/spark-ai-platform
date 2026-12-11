@@ -1,19 +1,29 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
-- 활성 Task: P0.3 / IN_PROGRESS (재개 위치 설정만 완료)
+- 활성 Task: P0.3 / IN_PROGRESS (재개 위치 설정)
 - 작업 브랜치: test/p0.3-ci-baseline
-- PR: Draft 생성 예정 (실제 번호는 원격 확인)
-- 기준 Merge SHA: 768efaa32344a63d76ee5231b99f5cb569407b6f
+- PR: #3 OPEN Draft
+- 기준 Merge SHA: 9465969348eae9dc63ae82651023d92e0bc30430
 - 범위: SOURCE_ONLY
 - 계획: [P0.3](../plans/P0.3-ci-baseline/implement_plan.md)
-- 체크리스트: [task.md](../../../task.md)
-- 다음 작업: 첫 미완료 SA-08 분석 체크포인트, CI/CPU 시험 전 기존 Workflow 및 시험 진입점 검토.
-- P0.2: PR #2 MERGED, 8/8 완료, PR CI 48760921302 / 통합 push CI 48762593579 SUCCESS. 이력 PASS_WITH_LIMITATIONS.
-- 제한: 전체 CPU/운영 시험 미실행, 최초 migration manifest 미확보, 전체 서버/LFS payload 미인증. 상세 안전성/라이선스 후속 Task.
-- main 및 upstream/alzeo-baseline 유지. 다음 Task의 시험 및 분석 미착수.
+- 다음 작업: 첫 미완료 SA-08 분석 체크포인트. CI 및 CPU 시험 전 기존 workflow와 시험 진입점 검토.
+- 제약: 실제 시험/분석 미착수, 운영 인증 NOT_RUN.
+- GOV-02 정정 통합 및 기존 PR #3 동기화. 이전 Task 완료 문서는 변경하지 않는다.
 
-## 이전 P0.2 재개 기록 (보존, 현재 지시 아님)
+## 이전 정정 및 재개 기록 (현재 지시 아님)
+# 현재 작업 재개 위치
+
+- 통합 브랜치: develop
+- 완료 Task: P0.2 / DONE, PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f
+- 정정 Task: GOV-02 / 종료 상태 정합성 정정, 이 PR 통합 전에는 P0.3 실제 작업 금지
+- 정정 브랜치: docs/gov-02-task-closure; PR 번호/통합 여부는 원격 확인
+- 다음 Task: P0.3 / TODO, 기존 Draft PR #3, test/p0.3-ci-baseline; 정정 통합 후 비강제 merge로 동기화
+- 다음 첫 미완료: [P0.3](../plans/P0.3-ci-baseline/implement_plan.md) SA-08 분석
+- 범위: SOURCE_ONLY; 전체 CPU 및 운영 인증 NOT_RUN, 이력 PASS_WITH_LIMITATIONS
+- 기준선 main 및 upstream/alzeo-baseline 보존
+
+## 이전 P0.2 기록 (현재 지시 아님)
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop (최신 역할은 원격 확인)

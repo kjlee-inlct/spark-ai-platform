@@ -44,3 +44,6 @@ CURRENT.md records integration branch, active task branch (or NONE), PR number/s
 
 ## 변경 범위별 CI
 [CI 정책](CI-POLICY.md) 및 [검증 게이트](VERIFICATION-GATES.md)에 따라 적용되는 검사만 필수로 판단한다. 전체 CPU 회귀 및 운영 인증은 일반 Task Merge 필수 요소가 아니다. 전체 회귀는 수동 검증이며 미실행은 NOT_RUN 또는 SKIPPED_BY_POLICY, 실패는 FAIL로 기록한다. CI 정책 변경은 자체 검증 및 diff 검토 필수.
+
+## Task 종료 문서 게이트 (사용자 지시 2026-12-11)
+현재 Task의 수용 조건을 충족하면 **같은 Task PR의 최종 head**에 task.md DONE, 계획 DONE 및 체크리스트, CURRENT, 구현 상태, 세션 로그, 라우팅/인수인계를 함께 반영한다. 그 head에서 필수 CI와 diff를 검토한 뒤 Merge한다. DONE은 산출물 수용 상태이며 PR 실제 통합 여부는 원격 기록과 별도 표기로 구분한다. 아직 발생하지 않은 merge SHA 또는 MERGED 상태를 기록하지 않는다. 실제 merge SHA는 GitHub PR 기록으로 확인하며 후속 Task에 이전 종료 문서 수정을 전가하지 않는다. 이미 통합된 Task의 종료 누락은 별도 추적된 정정 PR로 복구한다. 정정 PR 통합 전 다음 Task 작업 금지. 이미 열린 다음 PR은 비강제 동기화로 중복 diff를 제거한다.

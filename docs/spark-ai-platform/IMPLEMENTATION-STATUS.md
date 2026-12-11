@@ -50,5 +50,6 @@ P0.2 이력 체크 완료 PASS_WITH_LIMITATIONS: 격리 checkout fsck 성공, up
 
 P0.2 체크리스트 8/8 완료, PR 통합 대기. 이력 감사 PASS_WITH_LIMITATIONS 및 상세 분석 후속 범위 유지.
 
-## 최신 완료 상태
-P0.2 DONE / PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f, 8/8 체크리스트 완료. PR CI 48760921302 / 통합 push CI 48762593579 SUCCESS. P0.3 활성 위치만 설정, 실제 시험 및 분석 미실행. 기존 검증 제한 유지.
+P0.2 DONE / PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f; 통합 CI 48762593579 SUCCESS. GOV-02 종료 문서 정정으로 동일 Task PR 종료 게이트 보강. P0.3 실제 분석/시험 미착수, PR #3는 정정 통합 후 동기화.
+
+P0.3: 기존 Draft PR #3 재개 위치 설정. 실제 분석/시험 미실행. 이전 Task 완료 문서는 기준선에 이미 반영됨.

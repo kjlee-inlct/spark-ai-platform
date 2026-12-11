@@ -49,5 +49,5 @@ GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치
 
 2026-12-11: [마감 검토](../../audits/P0.2-CLOSURE.md) 완료. 8개 체크리스트 완료, PR 통합 전 IN_PROGRESS 유지. 최종 head CI 및 PR 검토 후 통합한다.
 
-## 실제 통합 완료 (2026-12-11)
-PR #2 MERGED, merge SHA 768efaa32344a63d76ee5231b99f5cb569407b6f, 검토 head 237e767feea0a2e020acc5c161ca634ae877d333. PR CI 48760921302 및 develop push CI 48762593579 SUCCESS. 8/8 체크 완료, 이력 PASS_WITH_LIMITATIONS. 기존 상세 분석과 미인증 범위 보존. 다음 P0.3.
+## 2026-12-11 실제 통합 및 종료 정정
+PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f; PR head 237e767feea0a2e020acc5c161ca634ae877d333, PR CI 48760921302, develop push CI 48762593579 SUCCESS. 8/8 완료, 이력 PASS_WITH_LIMITATIONS. 종료 상태를 PR #2에 포함하지 못한 오류는 GOV-02 정정 PR로 복구한다. 이미 통합된 PR #2를 소급 수정하지 않는다. P0.3에 이전 Task 종료 책임을 전가하지 않는다.

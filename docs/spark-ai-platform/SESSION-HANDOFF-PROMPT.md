@@ -23,5 +23,8 @@ Read root AGENTS.md, agent.md, rules.md, task.md, then docs/spark-ai-platform/wo
 
 Task별 분석 체크포인트는 task.md와 해당 계획을 따른다. 기존 근거를 재사용하고 과거 분석을 삭제하지 않는다 (문서 규약 9절).
 
-## 최신 재개 지시 (이전 진행 요약보다 우선)
-P0.2 PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f, 통합 CI 48762593579 SUCCESS. P0.3 test/p0.3-ci-baseline의 첫 미완료 SA-08 체크포인트부터 시작. P0.2를 반복하지 않는다. 원격 PR 번호 및 head 확인 필수. 기존 근거 유지.
+## 최신 정정 재개 지시
+P0.2 DONE, PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f. GOV-02 정정 PR을 먼저 통합하고 P0.3 PR #3를 비강제 동기화하여 이전 Task 종료 diff를 제거한다. 이후 SA-08부터 진행. 현재 P0.3 시험/분석 미착수.
+
+## P0.3 최신 재개
+PR #3, test/p0.3-ci-baseline의 첫 미완료 SA-08 분석부터 진행한다. 이전 Task 종료 작업을 반복하지 않는다. 최신 원격 head/CI 및 계획 확인.
