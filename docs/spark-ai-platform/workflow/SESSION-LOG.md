@@ -135,3 +135,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 sudoers 및 대표 unit 상세 분석
 입력 2150d81ddfc1b75362249389d60aaf662b66ce4f, PR #5 OPEN Draft, platform-ci 48817007539 SUCCESS. sudoers 명령 행 144개 집계 및 대표 unit 3개/installer/진단 wrapper 부분 소스 검토. SA05-F02~F06 등록. 0/7 유지, 다음 SA-06/09 및 남은 설치 분기. 신규 실행 시험/운영 변경 없음.
+
+## 2026-12-12 - P0.4 Gateway 대표 경계 분석
+입력 5a0445d00aa2cd7e159e1070ad9338b12639377f, PR #5 OPEN Draft, platform-ci 48818178301 SUCCESS. proxy/agent relay/vLLM auth/vectors 및 keepalive unit 실제 blob/줄 근거 누적. SA06-F01~F06 후보 등록. 0/7 유지, 다음 SA-09 및 남은 설치/권한 분기. 신규 시험/운영 변경 없음.

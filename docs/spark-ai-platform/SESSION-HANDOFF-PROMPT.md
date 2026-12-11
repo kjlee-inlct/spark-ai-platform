@@ -64,3 +64,6 @@ PR #5 Draft. 단계 1 미완료 0/7. SA-01/02/04 및 SA-05 credential 부분 근
 
 ## P0.4 권한 분석 체크포인트
 PR #5 Draft. 단계 1 미완료 0/7. SA-05 sudoers 및 대표 unit 상세 부분 근거 누적. 다음 SA-06/09 및 남은 설치/권한 분기. 직전 CI 48817007539 SUCCESS, 최신 head 재확인.
+
+## P0.4 Gateway 분석 체크포인트
+PR #5 Draft. 단계 1 미완료 0/7. SA-06 대표 인증 및 relay 경계 누적. 다음 SA-09와 남은 설치/권한 분기, 이후 단계 1 수용 검토. 직전 CI 48818178301 SUCCESS, 최신 head 재확인.

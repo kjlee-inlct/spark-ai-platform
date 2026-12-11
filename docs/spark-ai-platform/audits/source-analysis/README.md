@@ -11,7 +11,7 @@
 | SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | NOT_RUN | P0.6, P1 |
 | SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | IN_PROGRESS | P0.4, P2 |
 | SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | IN_PROGRESS | P0.4, P3 |
-| SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | NOT_RUN | P0.4, P4 |
+| SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | IN_PROGRESS | P0.4, P4 |
 | SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
 | SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | REVIEWED (P0.3 범위; P6 미검토) | P0.3, P6 |
 | SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | NOT_RUN | P0.4, P7 |
@@ -42,3 +42,5 @@ SA-01/02 대표 설치 및 lifecycle 경계의 실제 소스 근거 추가. 두 
 P0.4 추가 부분 체크포인트: SA-04 대표 4개 파일 및 SA-05 engine-secrets 실제 소스 근거 추가. SA-04 IN_PROGRESS, SA-05 IN_PROGRESS 유지. SA-06/09 및 남은 설치/권한 분기 미완료.
 
 P0.4 SA-05 추가: sudoers 144개 명령 행 분류, 대표 unit 3개 및 installer/진단 wrapper 부분 검토. SA-05 IN_PROGRESS 유지. SA-06/09 및 남은 설치 분기 미완료.
+
+P0.4 SA-06 추가: proxy/agent relay/vLLM auth/vectors 및 keepalive unit 대표 경계 부분 검토. SA-06 IN_PROGRESS, SA-09 및 남은 설치/권한 분기 미완료.

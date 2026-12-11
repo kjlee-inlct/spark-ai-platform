@@ -79,3 +79,5 @@ P0.4 IN_PROGRESS (0/7): SA-01/02 대표 소스 근거 누적. 전체 감사, 신
 P0.4 0/7 유지: PR #5 Draft, 이전 head 4f0504a6654ad79d6aa980eb912084eeed7a8227 platform-ci 48815404381 SUCCESS. SA-04 대표 4개 파일 및 SA-05 credential helper 근거 추가, 신규 위험 후보 6개. 제품 및 운영 변경 없음. 신규 head CI 미확인.
 
 P0.4 0/7 유지: PR #5 직전 head 2150d81ddfc1b75362249389d60aaf662b66ce4f platform-ci 48817007539 SUCCESS. SA-05 sudoers/대표 unit/installer/진단 경계 및 위험 후보 5개 누적. 제품 변경 없음. 신규 CI 미확인.
+
+P0.4 0/7 유지: PR #5 직전 head 5a0445d00aa2cd7e159e1070ad9338b12639377f platform-ci 48818178301 SUCCESS. SA-06 대표 gateway 인증/relay/bind/자원 경계와 위험 후보 6개 누적. 제품 변경 없음, 신규 CI 미확인.
