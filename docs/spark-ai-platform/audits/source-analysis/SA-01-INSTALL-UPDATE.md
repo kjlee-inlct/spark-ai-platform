@@ -38,3 +38,14 @@ get.sh, install.sh, lanes/install-*.sh, dashboard/install-*.sh
 
 ## 2026-12-11 / P0.2 분석 마감
 주요 진입점 범위 완료. 기존 근거 보존, 상세 설치/권한 분석은 P0.4에서 이어간다. IN_PROGRESS, 운영 시험 NOT_RUN. [마감 검토](../P0.2-CLOSURE.md).
+
+## 2026-12-12 / P0.4 설치 경계 부분 검토 (SOURCE_REVIEWED)
+기준 commit 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380. 실제 조회 소스의 아래 범위만 판정한다. 기존 기록 보존.
+
+| 경로 / blob SHA | 줄 | 관측 및 위험 후보 |
+|---|---|---|
+| get.sh / 024f799800a9d86d655a97a8b6ac6606447253a5 | 48, 93, 156-202, 250-278, 292-326, 345-409 | Alzeo origin 고정, fetch/tag 선택, tracked 변경 거부 또는 stash, 충돌 파일 복사, branch backup 및 hard reset. SA01-F01/F02: 플랫폼 origin 분리 및 충돌/복사 실패 검증 필요. |
+| install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a | 13, 24-25, 65-71, 1099-1371, 2342-2344 | ERR 안내, 임시 파일 교체, root 직접 실행 제한, boot 상태 읽기 및 shell eval. SA01-F03/F07/F08: 재실행 안내는 트랜잭션 보증이 아니며 입력 신뢰 및 권한 경계 검토 필요. |
+| uninstall.sh / 87f22390a8bd451334c28477e94a1115a32b0cac | 277-309, 318-355, 376-399 | sudo 확인 후 unit 정지/disable, 고정 이름 docker rm -f, unit/sudoers 제거; 일부 실패 무시; 설정 삭제 별도 질의. SA01-F04/F05/F06: 이름만의 소유권, 정지 실패 후 진행 및 부분 제거 위험 후보. |
+
+재사용 판단 REVIEW: 다운로드/설치/정리 권한을 분리하고 소유권 및 실패 후 상태 검증을 우선한다. 위험 후보는 P0.4 단계 4/6에서 확정/분류하고 P3/P8 계약에 연결한다. 실행 시험 NOT_RUN; lane installer와 dashboard installer의 상세 분기는 미완료. 실제 시스템 변경 없음.

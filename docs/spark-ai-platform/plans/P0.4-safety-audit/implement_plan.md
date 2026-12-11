@@ -1,6 +1,6 @@
 # P0.4 — Installer, ownership and security audit
 
-Status: TODO. Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS. Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Audit all operational mutation paths before runtime refactor.
@@ -29,3 +29,6 @@ Source-only audit; no service changes.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+## 2026-12-12 부분 체크포인트
+단계 1 미완료(0/7). SA-01/02 대표 경계의 근거를 상세 문서에 누적했다. SA-04/05/06/09 및 남은 설치 분기 검토 후 첫 체크 판정. 신규 시험 NOT_RUN.

@@ -1,6 +1,19 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
+- 활성 Task: P0.4 / IN_PROGRESS (0/7)
+- 작업 브랜치: docs/p0.4-safety-audit
+- PR: 생성 대상 (원격 확인)
+- 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
+- 범위: SOURCE_ONLY
+- 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)
+- 다음 작업: 단계 1 SA-04/05/06/09 및 남은 설치 분기 검토. SA-01/02 부분 근거 누적 완료.
+- 제약: SA08-F05 OPEN/안전 FAIL, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 이전 기록 (현재 지시 아님)
+# 현재 작업 재개 위치
+
+- 통합 브랜치: develop
 - 활성 Task: P0.3 / DONE (산출물 7/7, PR 통합 확인 필요)
 - 작업 브랜치: test/p0.3-ci-baseline
 - PR: #3 종료 산출물 수용 / 최종 CI 및 통합 대상 (실제 상태 원격 확인)

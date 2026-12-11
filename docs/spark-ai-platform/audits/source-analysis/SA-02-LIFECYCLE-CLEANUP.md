@@ -49,3 +49,14 @@ switch-model.sh, uninstall.sh, lanes/prepare-lane.sh, lanes/run.sh, dashboard/li
 
 ## 2026-12-11 / P0.2 분석 마감
 주요 진입점 범위 완료. 기존 근거 보존, 상세 호출/정리/복구 분석은 P0.4에서 이어간다. IN_PROGRESS, 운영 시험 NOT_RUN. [마감 검토](../P0.2-CLOSURE.md).
+
+## 2026-12-12 / P0.4 대표 lifecycle 경계 부분 검토 (SOURCE_REVIEWED)
+기준 commit 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380. 기존 P0.2 기록에 추가한다.
+
+| 경로 / blob SHA | 줄 | 관측 |
+|---|---|---|
+| switch-model.sh / 2bc44c0102b505e117d60dc056b3b7416575848f | 85-122, 199-226, 289-346, 383-391 | 대상 allowlist, fetch-only 종료 함수, pin eval, host-network fetch 컨테이너, staged unit 설치, disable/enable 및 daemon-reload, 실제 엔진 전환은 안내로 분리되는 Kolibri 분기, opencode restart. |
+| lanes/run.sh / 78b89624a493a9bf4d19780db0be6f27c0b77b2f | 17-19, 120-150 | pin eval, image 존재 검사, qwen38-sglang active 및 이름 기반 running container 검사, foreground docker run --gpus all. |
+| lanes/prepare-lane.sh / a788acea32b383f0d2af3d0e6ec357466a3862dd | 69-83, 144-157, 241-271, 293 | image pull, disk room 검사, pin eval, fetch 위임, host-network fetch, lane installer --prepare 위임. |
+
+SA02-F01: unit의 boot 목표와 실제 serving 상태가 분리되므로 동일 상태로 취급하면 안 된다. SA02-F02: foreground 사전 검사와 실행 사이 경쟁 및 다른 lane과의 전역 GPU 소유권 미확인. SA02-F03: prepare/fetch는 읽기 전용이 아니라 이미지/모델 저장소 변경 경로다. 후보 판정 REVIEW; 재현 및 전체 분기/lock/복구 검증 미완료. SA01-F04~F06과 교차 검토한다. 운영 시험 NOT_RUN.
