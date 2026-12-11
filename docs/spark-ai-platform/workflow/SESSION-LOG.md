@@ -120,3 +120,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-11 - P0.3 기존 결함 재현 완료
 입력 db2bff93cd1f16467b0dbb9f0c915945f65b02bc, run 48792252717 SUCCESS. x86 150008111906 및 arm 150008112209 실제 로그 확인, merge-ref 801cb575a20299984cacdb6228cb02e6336f39e7 tree 일치. YaRN 다른 snapshot 변경/rc=0/안전 계약 FAIL, KV 대조군 불변/rc=1/PASS. 원본 동일 blob 근거로 기존 결함 확정 및 OPEN 유지. 체크리스트 5/7. 제품/운영 변경 없음.
+
+## 2026-12-11 - P0.3 기준선 근거 정리
+입력 15408a0f552a1b4903f7d5a47543344757d971b4, run 48792987815 SUCCESS. policy 19 tests OK 및 양쪽 AST/YaRN/KV/결함 재현 재확인, merge ref/tree 일치. 누적 CI 9건 및 미실행 사유, 15개 변경 경로 분류 기록. 체크리스트 6/7, 마지막 분석 마감 대기. 제품/운영 변경 없음.

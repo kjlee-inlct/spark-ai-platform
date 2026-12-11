@@ -630,3 +630,33 @@ Checkout merge-ref 189990b713fc350cad87bb7694e24a5ae37ef89b, 부모 9465969348ea
 ```
 양쪽 기존 AST 6/6, YaRN script 성공, KV 15/15 재확인. SA08-F05 양쪽 동일 재현: 요청 revision b*40 부재, 존재 revision a*40 수정, window 262144→1010000, backup 생성, rc=0. 안전 계약 FAIL. KV 대조군 rc=1, 기존 파일 SHA256 불변, backup 없음, 안전 계약 PASS. 관측기 성공은 결함 재현 성공이며 제품 안전 PASS가 아니다. Alzeo/develop/head의 동일 blob 및 실행시 blob 검증에 근거하여 INHERITED_DEFECT_REPRODUCED 확정. 별도 원본 checkout 실행은 하지 않았다.
 처리: P0.3은 기준선 분석 업무로 제품 동작 보존. SA08-F05 OPEN, P0.4 안전 감사에서 위험 및 호출자 영향 평가, P1 엔진/모델 adapter 설계 시 명시 revision fail-closed 및 부정/회귀시험 수용 조건 반영 후보. 수정 완료 아님; 실제 모델 cache에는 적용하지 않았다. 기존 시험 실패 없음, 전체 CPU 회귀 NOT_RUN. 단계 5 완료. 다음 단계 6: 전체 기준선 근거 정리 및 미실행 사유 명시.
+
+## 단계 6 — 기준선 검증 근거 확정
+입력 15408a0f552a1b4903f7d5a47543344757d971b4; develop 9465969348eae9dc63ae82651023d92e0bc30430. [platform-ci 48792987815](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48792987815) SUCCESS. 실제 merge ref b6fb3779233781954d2073504c3901d9a8c55259의 두 부모 및 tree 483755be96821c4396132a08680390c046ea57e5 일치 확인. 양쪽 job 로그와 policy 로그를 직접 조회했다.
+| Gate | 근거 | 판정 |
+|---|---|---|
+| 필수 policy | job 150010659985: 정책 6, layout 8, inventory 5 tests OK, 변경 경로 검사 대상 15 | PASS |
+| 환경 | x86 150010660257 / arm 150010660563: hosted, arch 일치, namespace rc=1 | PASS_WITH_LIMITATIONS |
+| 선별 정적/CPU | 같은 job: AST 6/6, YaRN script rc=0/marker, KV 15/15 rc=0 각각 | PASS |
+| SA08-F05 | 같은 job: YaRN rc=0 safety FAIL, KV rc=1 safety PASS, 양쪽 observation_matched true, 원본 blob 일치 | INHERITED_DEFECT_REPRODUCED / OPEN |
+| P0.2 history-evidence | 150010662138 | SKIPPED_BY_POLICY |
+| 전체 static/suite/single/coverage/coverage-cockpit/cockpit/fuzz/checks | ci.yml 수동 미실행; namespace 미수용, 일부 의존성 부재 및 외부 설치/접촉 경로 | NOT_RUN |
+| nightly one-process | 수동 미실행, 같은 제한 | NOT_RUN |
+| pin-watch | 외부 token/issue/label 쓰기 | SKIPPED_BY_POLICY |
+| 실제 GPU/GB10/운영 서비스 | SOURCE_ONLY, 별도 승인 및 실기 없음 | NOT_RUN / NOT_CERTIFIED |
+
+### 누적 CI 근거 인덱스
+| 입력 Head | CI Run | 확인 범위 |
+|---|---|---|
+| cc0bc3656f3b8845d72324db4a19c9f4d568b9c3 | [48767242138](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48767242138) | 초기 경량 |
+| 92bddd5d34775dfd8919f2a2e207bb02b88c6330 | [48774334615](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48774334615) | SA-08 |
+| 71897fd1cbfad48a27e38ee4edbf04d0875aab78 | [48774690076](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48774690076) | CI 인벤토리 |
+| 3d600480b992d8915d9d9894941e86ddaf9597a8 | [48775073387](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48775073387) | 양쪽 환경 |
+| 9dc88e588cbfa6dcf3cfcbaac3a2c317c7efad47 | [48780153988](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48780153988) | 환경 문서 후 CI |
+| 5e729e082f67b75a54313ec85df879831b3df1b2 | [48780755008](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48780755008) | 선별 CPU |
+| 8ca0d6bf957a91dad4407e4257d141694d9926e9 | [48789609872](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48789609872) | CPU 문서 후 CI |
+| db2bff93cd1f16467b0dbb9f0c915945f65b02bc | [48792252717](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48792252717) | 결함 재현 |
+| 15408a0f552a1b4903f7d5a47543344757d971b4 | [48792987815](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/48792987815) | 재현 문서 후 재검증 |
+
+### 변경 범위 및 판정
+develop 대비 15개 변경 경로: workflow 1, 신규 P0.3 도구 3, 문서 11(기존 task.md 포함). runtime 및 기존 시험 소스 변경 없음. 기존 baseline의 결함을 수정한 것이 아니며 기존 회귀 조건 완화 없음. 신규 관측기의 성공은 제품 안전 FAIL을 숨기지 않는다. SA08-F01 문서 안내 반영, F02/F03 선별 실행 제한, F04/F05 후속 P0.4 감사 후보(F05 P1 설계 후보 포함). 전체 CPU 기준선은 NOT_RUN; 선별 기준선은 PASS_WITH_LIMITATIONS. P0.3 체크리스트 6의 근거 기록 완료, 마지막 분석 마감 및 동일 PR 종료 문서/최종 CI는 아직 미완료. 이 기록은 입력 head에 대한 것이며 신규 문서 커밋의 CI를 선행 주장하지 않는다.

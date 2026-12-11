@@ -14,7 +14,7 @@ Read docs/TESTING.md, tools/ci-local.sh and all .github/workflows.
 - [x] Determine isolated arm64/x86 test capability; inspect runner before use.
 - [x] Run safe static/CPU gates with exact commands and capture exit/status; document skipped architecture-specific tests.
 - [x] Investigate reproducible failures, separate inherited from new; do not weaken tests to pass.
-- [ ] Record baseline and CI run URLs or NOT_RUN with blocker.
+- [x] Record baseline and CI run URLs or NOT_RUN with blocker.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
@@ -51,3 +51,5 @@ GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 �
 2026-12-11: 단계 5 진행 중. Alzeo 원본/develop/head의 YaRN/KV blob 동일 확인, SA08-F05 합성 fixture 재현 및 KV 대조군 구현. 실제 CI 로그 확인 전 체크하지 않는다.
 
 2026-12-11: 단계 5 완료. run 48792252717 양쪽 SA08-F05 재현, 원본 동일 blob 확인, INHERITED_DEFECT_REPRODUCED / safety FAIL, KV 대조군 PASS. 제품 수정 없음, P0.4/P1 후속 후보. 다음 첫 미완료: 기준선 및 CI 근거 기록.
+
+2026-12-11: 단계 6 완료. CI-BASELINE.md에 누적 9개 CI run 및 최신 policy/양쪽 CPU/결함 재현 근거, 미실행 사유, 변경 범위 정리. 다음 첫 미완료: 소스 분석 마감 및 통합 인덱스 갱신. P0.3 종료 문서는 동일 PR #3에서 처리.
