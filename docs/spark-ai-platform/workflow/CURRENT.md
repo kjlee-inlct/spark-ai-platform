@@ -1,26 +1,32 @@
-# Current resume pointer
+# 현재 작업 재개 위치
 
-- Project: Spark AI Platform
-- Integration branch (initial role): develop
-- Active task branch: docs/git-workflow-policy for GOV-01; P0.2 reserved docs/p0.2-source-inventory (not created)
-- Active task PR: #1 for GOV-01; NONE for P0.2
-- Governance change: GOV-01, docs/git-workflow-policy, PR #1 OPEN (last observed); resolve before P0.2 starts
-- Immutable base: d4d82c196e378133670f1c8825537845974c0ce5
-- Last verified prior checkpoint: 059210eaee4416219bcc1a9cc4c688d24e87c014 (상시 위임 및 문서 규약)
-- Scope: SOURCE_ONLY
-- Active task: GOV-01 (IN_PROGRESS, policy PR pending); P0.2 queued, no inventory evidence yet
-- Plan: [GOV-01](../plans/GOV-01-git-governance/implement_plan.md); next [P0.2](../plans/P0.2-inventory/implement_plan.md)
-- Checklist: [task.md](../../../task.md)
-- Next exact action: verify PR #1 review/CI and merge automatically when all gates pass under standing SOURCE_ONLY delegation; after integration, retrieve selected P0.2 task branch recursive tree, verify completeness, enumerate tracked blobs/gitlinks with SHA and categories; produce file-level inventory and reuse/refactor classification with REVIEW for unresolved files. Separately verify historical refs/tags/LFS using local git if available; record connector limitation otherwise.
-- Blockers: full ref parity and local fsck not verified; baseline CI not run; external code license audit incomplete. No hardware approval.
-- Do not merge existing diverged branches or modify upstream code during this audit.
+- 통합 브랜치: develop (최신 역할은 원격 확인)
+- 활성 Task: P0.2 / IN_PROGRESS (파일 인벤토리 초안 작성)
+- 작업 브랜치: docs/p0.2-source-inventory
+- PR: #2 OPEN Draft
+- 기준 Merge SHA: 8d47e5e271bc4320606a4761ff4a74f232974ce3
+- 범위: SOURCE_ONLY
+- 계획: [P0.2](../plans/P0.2-inventory/implement_plan.md)
+- 체크리스트: [task.md](../../../task.md)
+- 분석 기록: [소스 분석 통합 인덱스](../audits/source-analysis/README.md), SA-01~SA-11 초기 구조. 실제 소스 검토 미완료.
+- 다음 작업: 실행/정지/정리 진입점의 실제 소스 검토, 인벤토리 독립 검증 및 부정 시험. 입력 SHA 4f28c319bbb99d0d4b53984b3989f6851591208f.
+- 차단/제약: 전체 CPU 회귀 및 운영 인증 미실행(일반 Merge 필수 아님), 전체 이력·태그·LFS 미검증, 외부 라이선스 감사 미완료.
+- GOV-01 통합 근거: Head 20325118083e519afce06d65adf8cddee4c55281, platform-ci run 48741143690 SUCCESS, PR #1 Merge 검증 완료.
 
-This document is a resume cursor, not a moving HEAD declaration. A commit cannot contain its own SHA; record prior verified checkpoint and verify current HEAD at entry. See [session log](SESSION-LOG.md).
+[Git 정책](GIT-WORKFLOW.md), [Task 경로](TASK-BRANCH-PR-MAP.md), [문서 규약](DOCUMENTATION-STANDARD.md)을 따른다. 이 커밋의 자체 SHA/PR 번호는 후속 원격 확인에서 기록한다.
 
-Routing: [TASK-BRANCH-PR-MAP.md](TASK-BRANCH-PR-MAP.md).
+P0.2는 SA-01/02/05 진입점 매핑 범위만 진행하며 상세 안전 감사는 P0.4에서 이어간다. 문서 규약 9절의 누적 보존을 적용한다.
 
-상시 위임: 정상 Task 브랜치·커밋·PR·조건 충족 Merge 자동 수행. 한국어 메시지 및 [문서 규약](DOCUMENTATION-STANDARD.md) 적용.
+최신 부분 근거: SA-01/02/05 실제 코드 줄 기록, 인벤토리 원격 대조 828/828 및 부정 사례 4/4. 다음은 나머지 진입점 매핑 및 영구 검증기/회귀시험이다.
 
-GOV-01: CI 범위 재구성, 실제 최신 platform-ci 결과 확인 후 조건 충족 Merge. 기존 전체 회귀 제외는 정책에 따른다.
+영구 인벤토리 검증기 및 단위시험 구현, 경량 CI 연결 완료. 새 CI 확인과 실행 경로/이력 감사가 남아 있다.
 
-사용자 정책 정정: 전체 CPU 회귀 및 운영 인증은 일반 Merge 필수 요소가 아님. 이전 Head 89426b9057ead27b08fc3f1a879433ac2c864714의 platform-ci PASS(run 48732644580) 확인; 정책 변경 이후 최신 Head의 필수 검사 및 검토 확인 필요.
+P0.2 서비스 템플릿 및 엔진 helper 진입점 추가 기록. 영구 검증기 포함 CI 48753745357 SUCCESS. 다음은 이력 검증 및 분석 마감, 최종 CI 확인이다.
+
+정정: 첫 미완료 항목은 upstream refs/tags, LFS/submodule/fsck 감사다. [이력 감사](../audits/GIT-HISTORY-PARITY.md)에 실제 시도 및 차단 근거를 기록했다. 다음 분석 마감 및 P0.3 전환은 아직 하지 않는다.
+
+현재 첫 미완료 이력 항목: P0.2 전용 격리 CI history-evidence 결과를 확인하고 tags/fsck/LFS pointer 근거를 평가한다. 다음 단계 보류.
+
+이력 감사 체크포인트 완료(PASS_WITH_LIMITATIONS), 실제 CI 48757178944 근거 보존. 다음 첫 미완료 항목: 소스 분석 마감 및 기존 기록 보존 검토. P0.2 유지.
+
+P0.2 분석 마감 및 기존 기록 보존 검토 완료, 체크리스트 8/8. 다음은 최신 head CI/PR 검토 및 통합; P0.3 미착수.

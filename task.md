@@ -5,8 +5,8 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
 | [x] | P0.1 | Foundation and Git baseline | DONE | — | [plan](docs/spark-ai-platform/plans/P0.1-foundation/implement_plan.md) | `docs/p0.1-foundation` | Historical direct |
-| [ ] | GOV-01 | Git governance and task routing | IN_PROGRESS | P0.1 | [plan](docs/spark-ai-platform/plans/GOV-01-git-governance/implement_plan.md) | `docs/git-workflow-policy` | #1 OPEN |
-| [ ] | P0.2 | Source inventory and history parity | TODO | P0.1,GOV-01 | [plan](docs/spark-ai-platform/plans/P0.2-inventory/implement_plan.md) | `docs/p0.2-source-inventory` | PLANNED |
+| [x] | GOV-01 | Git governance and task routing | DONE | P0.1 | [plan](docs/spark-ai-platform/plans/GOV-01-git-governance/implement_plan.md) | `docs/git-workflow-policy` | #1 MERGED |
+| [ ] | P0.2 | Source inventory and history parity | IN_PROGRESS | P0.1,GOV-01 | [plan](docs/spark-ai-platform/plans/P0.2-inventory/implement_plan.md) | `docs/p0.2-source-inventory` | #2 OPEN Draft |
 | [ ] | P0.3 | CI and CPU baseline | TODO | P0.2 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | PLANNED |
 | [ ] | P0.4 | Installer, ownership and security audit | TODO | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | PLANNED |
 | [ ] | P0.5 | External source and license audit | TODO | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | PLANNED |
@@ -29,6 +29,30 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 Branch and PR selection follows [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md). The active task branch and PR are recorded in CURRENT.md; discover live state before work.
 
-See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md) for exact routing and proposed child reservations. GOV-01 is pending integration; P0.2 audit is queued, not started.
+See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md) for exact routing and proposed child reservations. GOV-01 integrated; P0.2 active, tree snapshot and preliminary inventory recorded; source entry-point audit and independent validation pending.
 
 신규 Task는 문서 규약에 따라 계획/브랜치 예약/PR 제목을 함께 등록한다. 정상 Task Git 작업은 상시 위임 아래 자동 수행하며 신규 메시지는 한국어로 작성한다.
+
+소스 분석은 [파트별 통합 인덱스](docs/spark-ai-platform/audits/source-analysis/README.md)와 문서 규약에 따라 영구 기록한다. 분석 문서 생성은 Task 완료를 뜻하지 않는다.
+
+## Task별 소스 분석 체크포인트
+기존 Task 순서와 수용 조건을 유지한다. 분석은 별도 일괄 Phase가 아니라 해당 Task의 내부 단계이며 아래 시점에 필요한 범위만 수행한다. 각 implement_plan.md에 체크포인트를 삽입하고 P1~P8 child Task 생성 시 상속한다.
+
+| Task | 분석 파트 | 실행 시점 |
+|---|---|---|
+| P0.2 | SA-01/02/05 | 진입점 매핑 전 |
+| P0.3 | SA-08 | CI 및 CPU 시험 전 |
+| P0.4 | SA-01/02/04/05/06/09 | 설치·권한·보안 감사 전 |
+| P0.5 | SA-10 | 출처 및 라이선스 판단 전 |
+| P0.6 | SA-03/07/11 | Lane 매핑 및 ADR 전 |
+| P0.7 | SA-03/07/11 | 범위 및 수용 조건 확정 전 |
+| P1 | SA-03/07 | Recipe 및 Adapter 구현 전 |
+| P2 | SA-04/05 | 자원 정책 구현 전 |
+| P3 | SA-02/05 | Lifecycle 및 Journal 구현 전 |
+| P4 | SA-06 | 프로토콜 구현 전 |
+| P5 | SA-07/10 | Registry 및 Forge 구현 전 |
+| P6 | SA-08 | Benchmark 및 평가 구현 전 |
+| P7 | SA-09/06 | Cockpit 및 CLI 구현 전 |
+| P8 | SA-01/02/05/08/10 | 설치·복구·릴리스 준비 전 |
+
+구현 전 기존 분석과 기준 SHA를 확인하고 검증 후 변경 근거를 누적한다. 기존 기록을 삭제하거나 요약으로 대체하지 않는다.

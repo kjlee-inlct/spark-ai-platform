@@ -9,10 +9,13 @@ Comparable benchmark and constrained AI development lab.
 Spark Studio audit, Alzeo benchmark docs.
 
 ## Implementation checklist
+- [ ] 소스 분석 체크포인트 (SA-08): 각 Benchmark/Eval child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 측정 도구 및 격리.
 - [ ] Define pinned workload, quality metrics, TTFT/TPS, memory and concurrency evidence.
 - [ ] Implement tool eval and agent task fixtures.
 - [ ] Implement proposal-only Auto-Fix and optimizer with approval and isolated execution.
 - [ ] Test regression rejection, bounded retries, rollback and secret redaction.
+
+- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 Benchmark harness, evaluation reports, development lab.

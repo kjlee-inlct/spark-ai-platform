@@ -9,10 +9,13 @@ Release with verified installation, migration and recovery.
 All prior gates, installer audit and license manifest.
 
 ## Implementation checklist
+- [ ] 소스 분석 체크포인트 (SA-01, SA-02, SA-05, SA-08, SA-10): 각 설치·복구·릴리스 child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 설치, 복구, 공급망 및 검증.
 - [ ] Implement profile install/update/uninstall with explicit ownership and dry-run.
 - [ ] Verify backup/restore and failure recovery in isolated environment.
 - [ ] Obtain approval for actual GB10 install, load, stability and recovery trials.
 - [ ] Review licenses, security, release artifacts and versioned docs; certify only passed scope.
+
+- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 Release checklist, reproducible install and hardware evidence.

@@ -9,10 +9,13 @@ Introduce versioned recipe schema and engine adapter without breaking lanes.
 contracts/RECIPE.md, ENGINE.md; P0 lane map.
 
 ## Implementation checklist
+- [ ] 소스 분석 체크포인트 (SA-03, SA-07): 각 Recipe/Adapter child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진과 설정 경계.
 - [ ] Define canonical recipe digest, validation and schema fixtures.
 - [ ] Implement adapter interface and two distinct engine fixtures.
 - [ ] Wrap existing lane behavior without second runtime controller.
 - [ ] Test invalid inputs, unsupported capabilities and inherited regression.
+
+- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 Core contracts, adapters, CPU tests and compatibility docs.

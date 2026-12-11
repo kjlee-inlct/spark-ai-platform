@@ -35,3 +35,58 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 ## 2026-12-11 - 일반 Merge와 전체 검증 분리
 - 입력 89426b9057ead27b08fc3f1a879433ac2c864714; platform-ci run 48732644580 SUCCESS 관측. 사용자 지시에 따라 전체 CPU 회귀/운영 인증을 일반 Task Merge 필수 조건에서 제외.
 - 기존 ci.yml을 수동 실행 전용으로 전환하고 경량 CI 및 변경 관련 시험, 검토는 유지. Phase/Release/운영 수용은 별도 판정. 최신 Head 결과는 커밋 후 확인.
+
+## 2026-12-11 - GOV-01 통합 및 P0.2 재개 준비
+- PR #1 최신 Head 20325118083e519afce06d65adf8cddee4c55281, platform-ci run 48741143690 SUCCESS (문서/정책 단위/구조 링크/문법 모두 성공), review/thread 없음, mergeable clean.
+- 상시 위임으로 한국어 Merge commit 수행. 2026-12-11T08:14:43Z MERGED, develop SHA 8d47e5e271bc4320606a4761ff4a74f232974ce3 확인. main/baseline 및 작업 브랜치 보존.
+- 다음 Task 예약 브랜치 docs/p0.2-source-inventory에서 완료 상태와 재개 위치를 기록한다. 인벤토리 본 작업 및 전체 CPU/운영 시험은 미실행. PR 번호는 생성 후 원격 확인.
+
+## 2026-12-11 - P0.2 파일 인벤토리 초안
+- 입력 4f28c319bbb99d0d4b53984b3989f6851591208f, PR #2 Draft, 이전 platform-ci run 48743223422 SUCCESS.
+- GitHub recursive tree 조회 및 기준선 비교. 828 blobs, 57 trees, truncated=false. 경로 유일성과 수량 확인; 전체 검증기 및 실제 소스 검토 미완료.
+- SOURCE_ONLY, tag/LFS/fsck 미검증. 다음: 실행 경로 감사 및 독립 검증. 신규 CI는 커밋 후 확인.
+
+## 2026-12-11 - 파트별 소스 분석 문서 규약
+- 입력 2f1b2d61dba52d9a06060b902ff6f730deae79d3, 기존 platform-ci run 48750681125 SUCCESS.
+- 사용자 지시: 통합 인덱스와 기능별 상세 분석 문서의 상시 관리 규칙 추가. SA-01~SA-11 초기 문서 등록; 실제 소스 검토 및 시험 NOT_RUN.
+- 현재 P0.2 유지. 다음: SA-01/02/05 중심의 실행 진입점 실제 소스 검토 및 독립 인벤토리 검증. 신규 CI는 커밋 후 확인.
+
+## 2026-12-11 - Task 중간 분석 배치
+- 입력 eec9e5674fe53fc0252d34b423d7ac6a7d6d3cbc; 기존 platform-ci run 48751198347 SUCCESS.
+- 사용자 지시에 따라 Task별 분석 배치와 누적 보존 규약을 추가한다. 기존 Task 순서 및 수용 조건 유지. 실제 분석 미실행.
+
+## 2026-12-11 - P0.2 실행 진입점 부분 감사 및 인벤토리 대조
+- 입력 b9daebe61bbb82f5fbf58de06970971be5082dd0; platform-ci run 48751752956 SUCCESS.
+- SA-01/02/05에 실제 소스 줄 및 blob SHA를 누적했다. 대표 진입점 부분 검토이며 전체 안전 감사는 P0.4.
+- 저장 인벤토리와 독립 재조회 tree 828개 일치; 누락/중복/SHA/mode 변조 4개 부정 사례 거부. JavaScript 실행 근거이며 로컬 검증기 및 fsck 미실행.
+- 다음: 나머지 실행 진입점 및 영구 검증기/회귀시험, 이력 제한 확인. 운영 변경 없음.
+
+## 2026-12-11 - 영구 인벤토리 검증기 구현
+- 기준 cdb0fd0b396f67d463af007225dcbbb1cc00ae73, 직전 platform-ci run 48752258472 SUCCESS.
+- 고정 commit의 Git tree를 읽는 오프라인 검증기 및 fixture/부정 시험을 추가하고 기존 platform-ci에 연결했다. 신규 시험은 실행 결과 확인 전 NOT_RUN으로 기록한다.
+- 기존 분석 및 체크리스트 보존. 나머지 실행 경로 및 이력 검증 미완료.
+
+## 2026-12-11 - P0.2 서비스 및 공통 helper 매핑
+- 입력 134eecf46d002b3a9237d8e5dc1f67698d821288; platform-ci run 48753745357 SUCCESS (신규 검증기 포함).
+- systemd/ 25 unit + 2 launcher 후보 및 엔진 공통 helper의 실행/정지 진입점 근거를 SA-01/02/05에 누적했다. 미검토 내부 분기는 REVIEW 유지, 운영 시험 없음.
+- 재사용 매트릭스 갱신. 다음: 이력 증거 제한 및 수용 마감, 최신 CI. 기존 기록 보존.
+
+## 2026-12-11 - 순차 실행 정정 및 Git 이력 감사
+- 입력 1fcb9864c3aa0342ae91b155493bae380102175d, platform-ci run 48754384842 SUCCESS.
+- 이력 항목보다 후속 인벤토리 검증을 먼저 진행한 순서 오류를 정정하고 첫 미완료 항목으로 복귀했다. 기존 완료 증거는 유지한다.
+- 실제 upstream/origin branch 및 기준 tree 대조, tags 요청, 로컬 git ls-remote와 LFS CLI 확인. DNS/endpoint 제한으로 전체 이력 및 fsck 미완료. 상세는 [이력 감사](../audits/GIT-HISTORY-PARITY.md).
+
+## 2026-12-11 - 이력 검증 차단 해소 시도
+- 입력 929be41ec11ffad4b85213f3adbed9715bfa6e05; platform-ci 48755301870 SUCCESS.
+- 첫 미완료 이력 항목에 집중하여 P0.2 PR 전용 읽기 전용 history-evidence job, 감사 도구 및 비교 단위시험 추가. 기존 policy job은 보존.
+- 신규 CI 결과 미확인; 초기 migration manifest 및 LFS object 검증 미완료. 후속 체크리스트 진행하지 않음.
+
+## 2026-12-11 - 이력 검증 체크포인트 수용
+- 입력 f3c0ab68c13dcca24218b449802e36454e811f29; platform-ci 48757178944 SUCCESS, history-evidence 149887498958 및 policy 149887498403 성공.
+- 실제 로그 JSON 보존. 비교시험 3/3, fsck rc=0, upstream 371 refs 일치, LFS pointer 목록 없음. 스냅샷 submodule 없음. 최초 migration manifest/LFS payload/서버 전체 객체 인증은 미확인.
+- 원래 조건부 수용 범위에 따라 이력 체크 완료 PASS_WITH_LIMITATIONS. 다음 첫 미완료 분석 마감은 이번 커밋에서 수행하지 않음.
+
+## 2026-12-11 - P0.2 분석 마감
+- 입력 24475cc4743b4ce469de13f1707a7d5854ec3429; platform-ci run 48758639696 SUCCESS.
+- 21 신규, 27 수정, 삭제 0, 기존 runtime 변경 0. 11개 분석 링크 및 초기 기록 확인. [마감 근거](../audits/P0.2-CLOSURE.md).
+- 마지막 체크리스트 완료. 최신 CI/PR 통합 대기, P0.3 미착수.

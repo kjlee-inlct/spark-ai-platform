@@ -27,3 +27,25 @@ Task branch/PR map added on governance PR #1. GOV-01 pending integration; all fu
 GOV-01에서 CI 범위를 재구성하고 대소문자 충돌과 루트 목록을 수정했다. 최신 CI 검증 및 통합 대기; 전체 CPU 기준선은 P0.3.
 
 사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.
+
+GOV-01 PR #1 MERGED (8d47e5e271bc4320606a4761ff4a74f232974ce3); 최신 필수 경량 CI PASS (run 48741143690). P0.2 재개 준비. 전체 CPU/운영 인증은 별도 검증으로 미실행.
+
+P0.2: 828개 추적 파일 PATH_ONLY 인벤토리 초안 작성. 실제 소스 검토 및 독립 검증 미완료. PR #2 Draft.
+
+P0.2: 사용자 지시에 따라 파트별 소스 분석 영구 문서 구조 및 인덱스를 등록했다. SA-01~SA-11 상세 분석은 NOT_RUN이며 구현 완료가 아니다.
+
+Task별 분석 배치 및 기존 기록 보존 규칙을 추가한다. 실제 상세 분석은 미실행이며 P0.2 상태는 유지한다.
+
+P0.2: SA-01/02/05 대표 실행 진입점 부분 검토 및 원격 인벤토리 독립 대조 828/828 성공, 부정 사례 4/4 거부. 전체 호출 매핑과 영구 검증기, 이력 검증은 미완료.
+
+P0.2: 영구 인벤토리 검증기와 관련 회귀시험 구현 및 CI 연결. 실행 결과 미확인.
+
+P0.2: 영구 검증기 포함 platform-ci run 48753745357 SUCCESS. 25 unit 및 2 launcher 후보, 공통 helper 진입점 매핑 추가. 상세 안전 감사 및 내부 미확인 항목 REVIEW 유지. 이력 검증 미완료.
+
+P0.2 이력 감사 PARTIAL: upstream 3개 관측 branch 일치, 기준 tree 전체 대조 일치. tags connector 제한, 로컬 DNS 실패, LFS CLI 부재, fsck NOT_RUN. 이력 체크 미완료.
+
+P0.2 이력 감사: 격리 CI 대체 검증 경로 구현, 실행 결과 미확인. 전체 이력 parity 미검증.
+
+P0.2 이력 체크 완료 PASS_WITH_LIMITATIONS: 격리 checkout fsck 성공, upstream 371 refs 일치, LFS pointer 빈 목록. 최초 migration manifest 및 전체 서버/LFS object 인증은 미완료. 분석 마감 남음.
+
+P0.2 체크리스트 8/8 완료, PR 통합 대기. 이력 감사 PASS_WITH_LIMITATIONS 및 상세 분석 후속 범위 유지.

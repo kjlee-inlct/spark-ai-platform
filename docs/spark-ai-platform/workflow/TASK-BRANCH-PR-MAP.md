@@ -15,8 +15,8 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | ID | Branch | PR title | Prerequisites | Observed/planned state |
 |---|---|---|---|---|
 | P0.1 | `docs/p0.1-foundation` | [P0.1] docs: 기반 문서 및 기준선 | NONE | Historical direct bootstrap; do not create retroactive PR |
-| GOV-01 | `docs/git-workflow-policy` | [GOV-01] docs: Git 개발 정책 및 Task 경로 정의 | P0.1 | PR #1 OPEN (observed); existing branch exception |
-| P0.2 | `docs/p0.2-source-inventory` | [P0.2] docs: 소스 인벤토리 및 이력 일치 검증 | GOV-01,P0.1 | PLANNED |
+| GOV-01 | `docs/git-workflow-policy` | [GOV-01] docs: Git 개발 정책 및 Task 경로 정의 | P0.1 | PR #1 MERGED (observed); existing branch exception |
+| P0.2 | `docs/p0.2-source-inventory` | [P0.2] docs: 소스 인벤토리 및 이력 일치 검증 | GOV-01,P0.1 | PR #2 OPEN Draft |
 | P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2 | PLANNED |
 | P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | PLANNED |
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | PLANNED |
@@ -31,7 +31,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P7 | `feat/p7-cockpit` | [P7] feat: Cockpit 및 CLI | P6 | PLANNED umbrella |
 | P8 | `feat/p8-release` | [P8] feat: 설치 및 운영 수용 | P7 | PLANNED umbrella |
 
-P0.1 was completed as direct bootstrap commits on develop, not on its reserved historical name. GOV-01 is the active governance PR and must be resolved before normal task flow adopts this policy.
+P0.1 was completed as direct bootstrap commits on develop, not on its reserved historical name. GOV-01 PR #1 merged; normal task flow applies.
 
 ## Proposed child task reservations (not yet activated)
 These are initial names and sequential dependencies within each phase; prior phase must be accepted first. Expand task.md and individual implement_plan.md before creation, revise against audit findings through reviewed changes. Every row targets integration directly. Acceptance child closes phase only if all mandatory gates are satisfied.

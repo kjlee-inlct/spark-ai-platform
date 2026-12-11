@@ -39,3 +39,5 @@ git for-each-ref refs/heads refs/tags
 git ls-remote --heads --tags https://github.com/hasso5703/alzeo.git
 ```
 Compare captured migration inventory, not a moving upstream tip. Read docs/TESTING.md and tools/ci-local.sh before executing CPU tests in isolated environment. No installer or GPU operation authorized by this record.
+
+후속 실제 이력 검증 시도 및 제한: [GIT-HISTORY-PARITY](audits/GIT-HISTORY-PARITY.md). 기존 기록 유지.
