@@ -65,3 +65,5 @@ P0.3 3/7 완료: arm64/x86 hosted runner 관측 PASS_WITH_LIMITATIONS, run 48775
 P0.3 3/7 유지: 선별 AST/CPU fixture 시험 실행 경로 구현, 결과 미확인. SA08-F05 revision fallback 소스 관측.
 
 P0.3 4/7 완료: 선별 CPU/AST 양쪽 PASS_WITH_LIMITATIONS, run 48780755008. 전체 CPU NOT_RUN. 다음 SA08-F05 재현/분류.
+
+P0.3 4/7 유지: SA08-F05 원본 blob 동일 확인, 양쪽 재현/대조군 관측 경로 추가. 결과 미확인.

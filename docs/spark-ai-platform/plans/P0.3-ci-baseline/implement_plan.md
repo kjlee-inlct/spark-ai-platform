@@ -47,3 +47,5 @@ GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 �
 2026-12-11: 단계 4 진행 중. YaRN/KV 합성 fixture 2개 및 대상 소스 검토 완료. 기존 x86/arm probe 뒤에 선별 AST/CPU 시험 실행 경로 추가. 신규 CI 결과 확인 전 체크하지 않는다. SA08-F05는 단계 5에서 재현/분류 후보.
 
 2026-12-11: 단계 4 완료 PASS_WITH_LIMITATIONS. run 48780755008 양쪽 AST 6/6, YaRN script 성공, KV 15/15, 실제 tree 일치. 전체 회귀 및 architecture-specific 시험 제외. 다음 첫 미완료: 실패/기존 결함 분석, SA08-F05 재현.
+
+2026-12-11: 단계 5 진행 중. Alzeo 원본/develop/head의 YaRN/KV blob 동일 확인, SA08-F05 합성 fixture 재현 및 KV 대조군 구현. 실제 CI 로그 확인 전 체크하지 않는다.

@@ -61,3 +61,6 @@ CI-BASELINE.md에 YaRN/KV 합성 fixture 및 대상 코드 4개 전체 소스 �
 
 ## P0.3 선별 CPU 시험 결과
 run 48780755008 양쪽 성공. AST 6/6 및 YaRN script rc=0, KV 15/15 각각 확인. 실제 merge tree 일치. [CI 기준선 감사](../CI-BASELINE.md)에 원시 JSON 근거 누적. SA08-F05 재현은 다음 단계.
+
+## P0.3 SA08-F05 원본 비교
+Alzeo 원본/develop/P0.3의 YaRN 및 KV blob SHA 동일 확인. 재현 관측 코드 추가, 실제 결과 미확인. 안전 계약 FAIL과 관측 성공을 분리한다. [CI 기준선 감사](../CI-BASELINE.md).

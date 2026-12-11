@@ -114,3 +114,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-11 - P0.3 선별 CPU 시험 결과 수용
 입력 5e729e082f67b75a54313ec85df879831b3df1b2, run 48780755008 SUCCESS. arm 149968230179, x86 149968230524 성공. 실제 merge-ref 189990b713fc350cad87bb7694e24a5ae37ef89b 및 tree 일치 검증. 양쪽 AST 6/6, YaRN script rc=0, KV 15/15 rc=0. 전체 회귀 미실행. 체크리스트 4/7, 다음 SA08-F05 재현. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 기존 결함 재현 경로
+입력 8ca0d6bf957a91dad4407e4257d141694d9926e9, platform-ci 48789609872 SUCCESS. 원본/develop/head YaRN 및 KV blob 동일 확인. 합성 cache의 missing-revision 동작 및 안전 계약을 구분하는 관측 코드 추가. 단계 5 결과 미확인. 제품 소스/기존 시험/운영 변경 없음.

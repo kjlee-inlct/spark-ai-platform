@@ -336,3 +336,7 @@ Checkout merge-ref 189990b713fc350cad87bb7694e24a5ae37ef89b, 부모 9465969348ea
 ]
 ```
 양쪽 AST 6/6, YaRN script marker 및 rc=0, KV unittest 15/15 rc=0, skip 없음. 합산 30 unittest 및 2 script 실행(서로 다른 시험 30개라는 의미 아님). 기존 runtime 소스 변경 없음. namespace rc=1 양쪽. coverage/fuzz/browser/전체 suite/architecture-specific 시험 NOT_RUN 또는 SKIPPED_BY_POLICY(격리 및 의존성 제한); 전체 CPU 기준선은 미인증. 단계 4의 안전한 선별 실행 및 제외 기록 조건 완료. 다음 단계 5: SA08-F05 synthetic missing-revision 재현 및 inherited baseline 비교; 현재 기존 시험 실패 없음. 잠재 결함은 미재현 상태로 유지.
+
+## 단계 5 — 기존 결함 분류 및 재현 경로
+입력 8ca0d6bf957a91dad4407e4257d141694d9926e9; platform-ci 48789609872 SUCCESS. 고정 원본 Alzeo d4d82c196e378133670f1c8825537845974c0ce5, develop 9465969348eae9dc63ae82651023d92e0bc30430, P0.3 head에서 lanes/patch-yarn.py blob 8107d7d0df69b726a8fcf615afb04b30f498bba2 및 lanes/patch-kv.py blob d8ad6ff2bbe1d0db3f5e5be9b742a19ac4535cf6 일치 확인. SA08-F05는 신규 변경이 아닌 동일 원본 소스의 잠재 결함으로 분류 가능; 동적 재현 결과는 아직 미확인.
+신규 tools/p03_revision_repro.py는 위 blob SHA를 런타임에 검증하고 각 도구에 독립적인 temp cache와 존재하지 않는 revision을 전달한다. 다른 snapshot의 config 변경/backup 생성/rc/sha256/출력을 관측. YaRN 안전 계약 FAIL이 예상되는 재현 관측이며, 관측 성공과 기능 안전 PASS를 분리한다. KV는 fail-closed 대조군. 예상 불일치 시 job 실패. 기존 시험은 그대로 유지하며 실제 모델/서비스 접근 없음. 양쪽 CI 로그 확인 전 단계 5 미완료. 원본과 동일 blob을 직접 실행하므로 별도의 원본 checkout 실행을 주장하지 않는다. 후속 수정 시 관측기의 고정 blob 계약도 재검토해야 한다.

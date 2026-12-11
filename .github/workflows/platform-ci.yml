@@ -76,3 +76,7 @@ jobs:
         env:
           EXPECTED_ARCH: ${{ matrix.arch }}
         run: python3 tools/p03_cpu_baseline.py
+      - name: SA08-F05 기존 결함 재현 및 대조군 관측
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: python3 tools/p03_revision_repro.py

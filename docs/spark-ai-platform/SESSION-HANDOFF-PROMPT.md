@@ -43,3 +43,6 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.3 선별 CPU 시험 완료
 4/7 완료. 다음 첫 미완료는 재현 가능한 실패/기존 결함 분류. SA08-F05 missing-revision 합성 fixture 및 inherited baseline 비교. 기존 시험 실패 없음, 전체 회귀 미실행.
+
+## P0.3 기존 결함 재현 경로 준비
+4/7 유지. 단계 5의 최신 matrix 로그에서 YaRN safety_contract FAIL과 KV PASS 및 observation_matched를 확인한다. 원본 blob 동일 근거와 함께 기록한 뒤 다음 단계로 이동.
