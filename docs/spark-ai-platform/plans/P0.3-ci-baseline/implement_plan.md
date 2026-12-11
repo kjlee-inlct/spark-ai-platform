@@ -43,3 +43,5 @@ GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 �
 2026-12-11: 체크리스트 3 진행 중. 로컬 x86 환경 실측 및 DNS 차단 확인. PR 전용 x86/arm 환경 probe 추가, 결과 확인 전 체크하지 않는다. 다음은 해당 probe CI 결과 확인.
 
 2026-12-11: x86/arm hosted 환경 확인 완료 PASS_WITH_LIMITATIONS, run 48775073387, merge-ref tree 일치. network namespace rc=1 양쪽. 다음 첫 미완료: 안전한 정적/CPU 시험 선별 및 실행. 전체 CPU NOT_RUN.
+
+2026-12-11: 단계 4 진행 중. YaRN/KV 합성 fixture 2개 및 대상 소스 검토 완료. 기존 x86/arm probe 뒤에 선별 AST/CPU 시험 실행 경로 추가. 신규 CI 결과 확인 전 체크하지 않는다. SA08-F05는 단계 5에서 재현/분류 후보.

@@ -146,3 +146,12 @@ P0.3 PR 전용 x86/arm matrix 환경 probe를 추가한다. checkout credential 
 ```
 두 architecture 및 hosted runner, scratch 확인 성공. Python 3.12.3 / Node v22.23.5 / Git 2.56.1. bash, ss, shellcheck, docker, unshare 존재; ruff 및 PIL/coverage/hypothesis/typesafe_sdk 부재. yaml/jinja2 존재. unshare -Urn true는 양쪽 rc=1: OS network namespace 격리 미수용. docker 존재는 사용 권한 또는 격리 검증이 아니며 실행하지 않았다. 네트워크 접근·운영 서비스가 없는 순수 로직 시험만 다음 단계 후보로 선정하고 실행 전 실제 시험 소스와 부작용을 검토한다. 외부 다운로드, sudo, 실제 Docker/서비스, 전체 suite 및 미설치 의존성 시험은 별도 근거 없이는 실행하지 않는다.
 체크리스트 3은 환경 능력 및 제한을 확인하는 조건으로 완료한다. CPU 시험/전체 회귀/운영 인증 NOT_RUN. 다음은 안전한 정적/CPU 시험 선별 및 실행. 이전 로컬 관측 기록은 독립적인 이력이며 이번 수용은 위 원격 로그 및 Git API 근거에 한정한다.
+
+## 안전한 정적/CPU 시험 — 선별 및 실행 경로 준비
+입력 9dc88e588cbfa6dcf3cfcbaac3a2c317c7efad47; platform-ci 48780153988 SUCCESS. 단계 4 진행 중. 아래 4개 파일의 전체 소스를 검토했다.
+- tests/test_patch_yarn.py (34dc0c06abf698785fbd871a40c4510b9b2ba5e2): 1 script, 23–124 synthetic temp cache/CLI/cleanup, 성공 marker 확인. 개별 assert 수를 unittest 수로 환산하지 않는다.
+- tests/test_patch_kv.py (e380b58e29ec22dfcdc5303c6e2dbff569836d14): 15 unittest, 54–99 temp cache/symlink 및 CLI/inproc; 101–251 선언/거부/복구 검증.
+- lanes/patch-yarn.py (8107d7d0df69b726a8fcf615afb04b30f498bba2): 36–116 파일 선택/백업/atomic replace. 실제 모델 캐시 대신 합성 fixture 인자만 전달한다.
+- lanes/patch-kv.py (d8ad6ff2bbe1d0db3f5e5be9b742a19ac4535cf6): 42–116 local JSON read/atomic write 및 거부.
+이 범위는 표준 라이브러리 및 임시 파일만 사용하고 실제 네트워크/서비스/GPU를 호출하지 않는다. reviewed source subset이지 일반 sandbox 증명은 아니다. 신규 tools/p03_cpu_baseline.py는 기존 matrix probe 성공 후 실행, 6개 파일 AST 및 2개 시험 실행, scratch HOME/TMPDIR, 최소 환경, timeout, 종료 코드/실행 수/marker 검증, JSON 로그 출력. 외부 설치 없음. 전체 suite/coverage/fuzz/browser 및 미검토 시험은 NOT_RUN; architecture-specific 실행은 별도 보류. 실제 CI 결과 확인 전 단계 4 미완료.
+SA08-F05: patch-yarn.py 39–50에서 명시 revision의 config가 없으면 최신 snapshot으로 fallback한다. patch-kv.py의 fail-closed 동작 및 exact revision 설명과 다르다. 잘못된 snapshot 수정 가능성을 소스 관측으로 기록하고 P0.4/P1 관련 검토 후보로 연결한다. 이번 단계에서는 기존 동작 변경하지 않으며 실패 재현/분류 단계에서 합성 fixture로 확인할 예정이다.

@@ -37,3 +37,6 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.3 격리 환경 확인 완료
 3/7 완료. 첫 미완료 안전한 정적/CPU 시험 선별 및 실행. CI-BASELINE.md의 실제 JSON 및 namespace 제한을 적용한다. 전체 CPU NOT_RUN.
+
+## P0.3 CPU 시험 실행 경로 준비
+3/7 유지. 단계 4의 최신 matrix 로그에서 AST 및 YaRN/KV fixture 결과 확인. 실제 종료 코드와 실행 수를 기록한 후 단계 5로 이동.

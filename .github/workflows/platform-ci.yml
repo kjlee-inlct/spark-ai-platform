@@ -72,3 +72,7 @@ jobs:
         env:
           EXPECTED_ARCH: ${{ matrix.arch }}
         run: python3 tools/p03_runner_probe.py
+      - name: 선별 정적 검사 및 CPU fixture 시험
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: python3 tools/p03_cpu_baseline.py

@@ -108,3 +108,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-11 - P0.3 격리 환경 확인 완료
 입력 3d600480b992d8915d9d9894941e86ddaf9597a8, run 48775073387 SUCCESS, arm job 149948750593 및 x86 job 149948751055 SUCCESS. checkout merge ref 3e0316084287d4ad3f68800796a0540302af0a8b 부모 및 tree 일치 확인. 실제 JSON 보존, namespace rc=1 양쪽. 체크리스트 3/7 완료 PASS_WITH_LIMITATIONS. 다음 안전한 정적/CPU 시험; 운영 변경 없음.
+
+## 2026-12-11 - P0.3 선별 CPU 시험 실행 경로
+입력 9dc88e588cbfa6dcf3cfcbaac3a2c317c7efad47, platform-ci 48780153988 SUCCESS. 4개 파일 전체 소스 검토 후 6 AST/2 fixture 실행 경로를 기존 P0.3 matrix에 연결. SA08-F05 발견. 신규 결과 미확인, 단계 4 미완료. 운영 변경 없음.

@@ -61,3 +61,5 @@ P0.3: CI 인벤토리 2/7 완료, 4 workflow/12 job 및 부작용/자격증명 �
 P0.3 2/7 유지: 로컬 환경 실측 및 원격 runner probe 구현, 신규 CI 결과 대기. CPU 기준선 NOT_RUN.
 
 P0.3 3/7 완료: arm64/x86 hosted runner 관측 PASS_WITH_LIMITATIONS, run 48775073387. 네트워크 namespace 미수용 및 의존성 부재. CPU 기준선 NOT_RUN.
+
+P0.3 3/7 유지: 선별 AST/CPU fixture 시험 실행 경로 구현, 결과 미확인. SA08-F05 revision fallback 소스 관측.

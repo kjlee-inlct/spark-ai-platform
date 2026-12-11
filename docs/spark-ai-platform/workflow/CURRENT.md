@@ -7,7 +7,7 @@
 - 기준 Merge SHA: 9465969348eae9dc63ae82651023d92e0bc30430
 - 범위: SOURCE_ONLY
 - 계획: [P0.3](../plans/P0.3-ci-baseline/implement_plan.md)
-- 다음 작업: 첫 미완료 안전한 정적/CPU 시험 선별 및 실행. 양쪽 hosted runner 환경 확인 완료.
+- 다음 작업: 첫 미완료 안전한 정적/CPU 시험 실행 결과 확인. 선별 YaRN/KV fixture 및 AST 실행 경로 추가.
 - 제약: network namespace 미수용, 일부 의존성 부재. 신규 CPU 시험 및 운영 인증 NOT_RUN.
 - GOV-02 정정 통합 및 기존 PR #3 동기화. 이전 Task 완료 문서는 변경하지 않는다.
 
@@ -60,3 +60,5 @@ P0.2 분석 마감 및 기존 기록 보존 검토 완료, 체크리스트 8/8. 
 P0.3 최신 체크포인트: 격리 환경 확인 진행 중. 로컬 DNS 실패, 원격 x86/arm probe 결과 확인이 첫 미완료 작업. CPU 시험 미착수.
 
 P0.3 최신 체크포인트: 환경 확인 3/7 완료. run 48775073387, 양쪽 probe SUCCESS, namespace rc=1. 다음 안전한 정적/CPU 시험.
+
+P0.3 최신 체크포인트: 단계 4 진행 중, 신규 matrix CPU 시험 로그 확인. 결과 미확인.
