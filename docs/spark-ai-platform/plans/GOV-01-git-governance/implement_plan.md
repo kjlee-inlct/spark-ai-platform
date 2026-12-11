@@ -1,6 +1,6 @@
 # GOV-01 — Git governance and task routing
 
-Status: IN_PROGRESS. Dependency: P0.1. Scope: documentation only.
+Status: IN_PROGRESS. Dependency: P0.1. Scope: SOURCE_ONLY; 문서 및 사용자 승인 CI 재구성.
 Branch: docs/git-workflow-policy. PR: #1 (observed OPEN). Target: integration (develop).
 
 - [x] Define dynamic branch selection, commit/PR policy and template (commit 53545d8c6ef1def7a8ad6d646fd200243a90656c).
@@ -10,3 +10,5 @@ Branch: docs/git-workflow-policy. PR: #1 (observed OPEN). Target: integration (d
 - [ ] Record merged SHA and advance CURRENT to P0.2.
 
 No runtime operations, no server-side protection changes. If review/CI/scope gate missing, leave PR open and record blockers. P0.2 branch created only after GOV-01 integrated.
+
+- [ ] 경량 platform-ci 및 정책 검사 회귀시험 통과, 기존 CI 적용 범위 확인.

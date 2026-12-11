@@ -30,3 +30,5 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [Task branch and PR routing](workflow/TASK-BRANCH-PR-MAP.md) reserves names and PR targets; actual state must be verified live.
 
 [상시 문서 생성·갱신 규약](workflow/DOCUMENTATION-STANDARD.md) 및 [문서 템플릿](workflow/DOCUMENT-TEMPLATE.md): 모든 Agent의 지속적 문서 관리 기준.
+
+[CI 정책](workflow/CI-POLICY.md), [시험 규약](workflow/TESTING-STANDARD.md), [검증 게이트](workflow/VERIFICATION-GATES.md), [기존 CI 감사](audits/LEGACY-CI-REVIEW.md).

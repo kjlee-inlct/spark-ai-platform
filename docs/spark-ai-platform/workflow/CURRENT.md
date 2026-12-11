@@ -6,7 +6,7 @@
 - Active task PR: #1 for GOV-01; NONE for P0.2
 - Governance change: GOV-01, docs/git-workflow-policy, PR #1 OPEN (last observed); resolve before P0.2 starts
 - Immutable base: d4d82c196e378133670f1c8825537845974c0ce5
-- Last verified prior checkpoint: b1b05dc8acaa0b417f22c89dfc23b351f4119b02 (validated task routing checkpoint)
+- Last verified prior checkpoint: 059210eaee4416219bcc1a9cc4c688d24e87c014 (상시 위임 및 문서 규약)
 - Scope: SOURCE_ONLY
 - Active task: GOV-01 (IN_PROGRESS, policy PR pending); P0.2 queued, no inventory evidence yet
 - Plan: [GOV-01](../plans/GOV-01-git-governance/implement_plan.md); next [P0.2](../plans/P0.2-inventory/implement_plan.md)
@@ -20,3 +20,5 @@ This document is a resume cursor, not a moving HEAD declaration. A commit cannot
 Routing: [TASK-BRANCH-PR-MAP.md](TASK-BRANCH-PR-MAP.md).
 
 상시 위임: 정상 Task 브랜치·커밋·PR·조건 충족 Merge 자동 수행. 한국어 메시지 및 [문서 규약](DOCUMENTATION-STANDARD.md) 적용.
+
+GOV-01: CI 범위 재구성, 실제 최신 platform-ci 결과 확인 후 조건 충족 Merge. 기존 전체 회귀 제외는 정책에 따른다.

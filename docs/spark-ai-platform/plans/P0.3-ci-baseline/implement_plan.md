@@ -26,3 +26,5 @@ No tests run. develop push does not trigger inherited ci.yml.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 검증한다. 문서 PR의 경량 PASS는 전체 기준선 PASS가 아니다.

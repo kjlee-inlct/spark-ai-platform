@@ -16,3 +16,5 @@ Use [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 
 ## 사용자 상시 위임 및 문서 규약
 현재 승인된 SOURCE_ONLY Task의 브랜치 생성, 커밋·Push, PR 생성·갱신, 검토 및 조건 충족 후 통합 브랜치 Merge를 Agent가 별도 반복 확인 없이 직접 수행한다. 2026-12-11 사용자 상시 위임. CI 실패/대기/미실행, 차단 검토, 권한 부족, 충돌 또는 범위 불명확 시 Merge 금지. main 릴리스, 배포, 실제 장비 변경, 삭제, Force Push는 위임 범위 밖이다. 신규 커밋 제목/본문, PR 제목/본문, Merge 제목/본문은 한국어로 작성한다(ASCII type, Task ID, 기술 식별자 유지). 필요한 영구 문서는 자동 생성·갱신한다. [Git 정책](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md), [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md)을 준수한다.
+
+CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위별 게이트를 따른다. 불필요한 전체 회귀는 SKIPPED_BY_POLICY, 필수 검증 실패는 차단으로 기록한다.

@@ -23,3 +23,5 @@ Git workflow policy drafted on docs/git-workflow-policy; inspect live PR for ado
 Task branch/PR map added on governance PR #1. GOV-01 pending integration; all future task branch names reserved only, no new implementation or runtime evidence.
 
 상시 Git 자동 실행 위임 및 한국어 메시지, 문서 생성 규약을 GOV-01 PR에 추가했다. PR 통합 및 검증 전에는 구현 완료로 간주하지 않는다.
+
+GOV-01에서 CI 범위를 재구성하고 대소문자 충돌과 루트 목록을 수정했다. 최신 CI 검증 및 통합 대기; 전체 CPU 기준선은 P0.3.

@@ -41,3 +41,6 @@ CURRENT.md records integration branch, active task branch (or NONE), PR number/s
 - Merge: `merge(p0.2): 소스 인벤토리 검증 통합 (#N)`; 본문에 Task, PR, 주요 변경, 검증 결과를 한국어로 기록하고 merge commit 방식을 사용한다. 지원되는 API의 commit title/body를 명시적으로 지정한다. 한국어 메시지 지정이 불가능하면 다른 승인된 Git 경로를 사용하거나 차단 기록을 남긴다.
 - 브랜치 이름, Conventional Commit type/scope, Task ID, 경로 및 SHA는 ASCII 유지. 기존 역사적 커밋은 재작성하지 않는다.
 - PR/커밋/merge 결과 확인 후 실제 SHA, PR 번호, CI, 상태 및 다음 업무를 영구 문서에 기록한다. 자신을 참조하는 SHA를 만들기 위한 무한 커밋 금지. [문서 규약](DOCUMENTATION-STANDARD.md) 적용.
+
+## 변경 범위별 CI
+[CI 정책](CI-POLICY.md) 및 [검증 게이트](VERIFICATION-GATES.md)에 따라 적용되는 검사만 필수로 판단한다. 정책상 제외된 전체 회귀는 SKIPPED_BY_POLICY이며 PASS가 아니다. CI 정책 변경은 자체 검증 및 diff 검토 필수.

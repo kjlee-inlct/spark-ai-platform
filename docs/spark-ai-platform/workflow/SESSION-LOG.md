@@ -27,3 +27,7 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 SHA: b1b05dc8acaa0b417f22c89dfc23b351f4119b02; PR #1 OPEN 및 mergeable 관측. 사용자 지시에 따라 정상 SOURCE_ONLY Task의 브랜치 생성, 커밋, PR, 조건 충족 Merge를 상시 위임으로 명문화.
 - 신규 메시지 한국어 규칙, 예약 PR 제목 한국어화, 문서 생성/갱신/분류/근거/인덱스 규약과 템플릿 추가. 기존 Git 이력 재작성 없음.
 - 운영 변경 및 서버 보호 설정 변경 없음. 최신 PR CI 및 검토는 커밋 후 확인. 미충족 게이트는 Merge 차단.
+
+## 2026-12-11 - CI 범위 재구성
+- 입력 059210eaee4416219bcc1a9cc4c688d24e87c014. run 48728014513 로그 확인: 문장부호 제한, test_layout.py 루트 목록 및 대소문자 충돌 실패. Offline 외부 접촉 위반은 확인되지 않음.
+- 경량 platform-ci, 검사기와 부정 시험, 기존 CI 경로 필터 및 예약 제거, 경로 충돌 수정, 정책 문서 추가. 기존 안전 검사는 유지. 신규 검증 및 Merge는 실제 결과 확인 후.
