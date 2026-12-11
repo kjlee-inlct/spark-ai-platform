@@ -6,15 +6,17 @@
 - Active task PR: #1 for GOV-01; NONE for P0.2
 - Governance change: GOV-01, docs/git-workflow-policy, PR #1 OPEN (last observed); resolve before P0.2 starts
 - Immutable base: d4d82c196e378133670f1c8825537845974c0ce5
-- Last verified prior checkpoint: 53545d8c6ef1def7a8ad6d646fd200243a90656c (initial governance PR commit)
+- Last verified prior checkpoint: b1b05dc8acaa0b417f22c89dfc23b351f4119b02 (validated task routing checkpoint)
 - Scope: SOURCE_ONLY
 - Active task: GOV-01 (IN_PROGRESS, policy PR pending); P0.2 queued, no inventory evidence yet
 - Plan: [GOV-01](../plans/GOV-01-git-governance/implement_plan.md); next [P0.2](../plans/P0.2-inventory/implement_plan.md)
 - Checklist: [task.md](../../../task.md)
-- Next exact action: verify PR #1 review/CI and merge only if authorized; after integration, retrieve selected P0.2 task branch recursive tree, verify completeness, enumerate tracked blobs/gitlinks with SHA and categories; produce file-level inventory and reuse/refactor classification with REVIEW for unresolved files. Separately verify historical refs/tags/LFS using local git if available; record connector limitation otherwise.
+- Next exact action: verify PR #1 review/CI and merge automatically when all gates pass under standing SOURCE_ONLY delegation; after integration, retrieve selected P0.2 task branch recursive tree, verify completeness, enumerate tracked blobs/gitlinks with SHA and categories; produce file-level inventory and reuse/refactor classification with REVIEW for unresolved files. Separately verify historical refs/tags/LFS using local git if available; record connector limitation otherwise.
 - Blockers: full ref parity and local fsck not verified; baseline CI not run; external code license audit incomplete. No hardware approval.
 - Do not merge existing diverged branches or modify upstream code during this audit.
 
 This document is a resume cursor, not a moving HEAD declaration. A commit cannot contain its own SHA; record prior verified checkpoint and verify current HEAD at entry. See [session log](SESSION-LOG.md).
 
 Routing: [TASK-BRANCH-PR-MAP.md](TASK-BRANCH-PR-MAP.md).
+
+상시 위임: 정상 Task 브랜치·커밋·PR·조건 충족 Merge 자동 수행. 한국어 메시지 및 [문서 규약](DOCUMENTATION-STANDARD.md) 적용.

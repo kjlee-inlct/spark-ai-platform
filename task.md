@@ -30,3 +30,5 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 Branch and PR selection follows [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md). The active task branch and PR are recorded in CURRENT.md; discover live state before work.
 
 See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md) for exact routing and proposed child reservations. GOV-01 is pending integration; P0.2 audit is queued, not started.
+
+신규 Task는 문서 규약에 따라 계획/브랜치 예약/PR 제목을 함께 등록한다. 정상 Task Git 작업은 상시 위임 아래 자동 수행하며 신규 메시지는 한국어로 작성한다.

@@ -28,3 +28,5 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [Git workflow](workflow/GIT-WORKFLOW.md) is the normative branch discovery, commit and PR policy.
 
 [Task branch and PR routing](workflow/TASK-BRANCH-PR-MAP.md) reserves names and PR targets; actual state must be verified live.
+
+[상시 문서 생성·갱신 규약](workflow/DOCUMENTATION-STANDARD.md) 및 [문서 템플릿](workflow/DOCUMENT-TEMPLATE.md): 모든 Agent의 지속적 문서 관리 기준.

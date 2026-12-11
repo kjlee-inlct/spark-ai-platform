@@ -22,3 +22,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - Input 53545d8c6ef1def7a8ad6d646fd200243a90656c; PR #1 observed OPEN, head docs/git-workflow-policy, base develop. Add routing map, task checklist branch/PR columns, GOV-01 plan and cursor. No future refs/PRs created. No runtime tests. Verify new head and PR CI after commit; merge not assumed.
 
 - Follow-up validation of 36cda7a74ab96dd5db08b9d826c9224f56a4859a: PR #1 open/mergeable, CI queued at observation. Found malformed checklist columns from dependency text matching; corrected by exact Task ID and validated 16 rows with 8 columns. P0.2 queued TODO until GOV-01 integration. No CI pass claimed.
+
+## 2026-12-11 — 상시 Git 자동 실행 및 문서 규약
+- 입력 SHA: b1b05dc8acaa0b417f22c89dfc23b351f4119b02; PR #1 OPEN 및 mergeable 관측. 사용자 지시에 따라 정상 SOURCE_ONLY Task의 브랜치 생성, 커밋, PR, 조건 충족 Merge를 상시 위임으로 명문화.
+- 신규 메시지 한국어 규칙, 예약 PR 제목 한국어화, 문서 생성/갱신/분류/근거/인덱스 규약과 템플릿 추가. 기존 Git 이력 재작성 없음.
+- 운영 변경 및 서버 보호 설정 변경 없음. 최신 PR CI 및 검토는 커밋 후 확인. 미충족 게이트는 Merge 차단.

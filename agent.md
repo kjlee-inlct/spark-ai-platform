@@ -26,3 +26,6 @@ Codex and tools supporting AGENTS.md use root AGENTS.md. Claude Code and Gemini 
 "Continue kjlee-inlct/spark-ai-platform using the current branch/PR discovered under Git workflow. Read AGENTS.md, agent.md, rules.md, task.md and CURRENT.md, verify head, resume the active task and its implementation plan, verify, commit and manage PR under Git workflow, and update persistent handoff."
 
 Use [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md) for reserved names and routing; verify actual refs and PR numbers live before creating anything.
+
+## 사용자 상시 위임 및 문서 규약
+현재 승인된 SOURCE_ONLY Task의 브랜치 생성, 커밋·Push, PR 생성·갱신, 검토 및 조건 충족 후 통합 브랜치 Merge를 Agent가 별도 반복 확인 없이 직접 수행한다. 2026-12-11 사용자 상시 위임. CI 실패/대기/미실행, 차단 검토, 권한 부족, 충돌 또는 범위 불명확 시 Merge 금지. main 릴리스, 배포, 실제 장비 변경, 삭제, Force Push는 위임 범위 밖이다. 신규 커밋 제목/본문, PR 제목/본문, Merge 제목/본문은 한국어로 작성한다(ASCII type, Task ID, 기술 식별자 유지). 필요한 영구 문서는 자동 생성·갱신한다. [Git 정책](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md), [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md)을 준수한다.

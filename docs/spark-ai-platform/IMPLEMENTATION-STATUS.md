@@ -21,3 +21,5 @@ Agent workflow bootstrap: root agent entry points, canonical [task checklist](..
 Git workflow policy drafted on docs/git-workflow-policy; inspect live PR for adoption. No branch protections configured, no P0.2 audit progress claimed.
 
 Task branch/PR map added on governance PR #1. GOV-01 pending integration; all future task branch names reserved only, no new implementation or runtime evidence.
+
+상시 Git 자동 실행 위임 및 한국어 메시지, 문서 생성 규약을 GOV-01 PR에 추가했다. PR 통합 및 검증 전에는 구현 완료로 간주하지 않는다.
