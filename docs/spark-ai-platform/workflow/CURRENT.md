@@ -1,6 +1,20 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
+- 활성 Task: P0.3 / DONE (산출물 7/7, PR 통합 확인 필요)
+- 작업 브랜치: test/p0.3-ci-baseline
+- PR: #3 종료 산출물 수용 / 최종 CI 및 통합 대상 (실제 상태 원격 확인)
+- 기준 Merge SHA: 9465969348eae9dc63ae82651023d92e0bc30430
+- 범위: SOURCE_ONLY
+- 계획: [P0.3](../plans/P0.3-ci-baseline/implement_plan.md)
+- 다음 작업: PR #3 최종 head CI 및 diff 검토, 조건 충족 시 develop 통합. 통합 확인 후 P0.4 시작.
+- 제약: 선별 CPU PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED, SA08-F05 OPEN/안전 FAIL.
+- GOV-02 정정 통합 및 기존 PR #3 동기화. 이전 Task 완료 문서는 변경하지 않는다.
+
+## 이전 정정 및 재개 기록 (현재 지시 아님)
+# 현재 작업 재개 위치
+
+- 통합 브랜치: develop
 - 완료 Task: P0.2 / DONE, PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f
 - 정정 Task: GOV-02 / 종료 상태 정합성 정정, 이 PR 통합 전에는 P0.3 실제 작업 금지
 - 정정 브랜치: docs/gov-02-task-closure; PR 번호/통합 여부는 원격 확인
@@ -42,3 +56,19 @@ P0.2 서비스 템플릿 및 엔진 helper 진입점 추가 기록. 영구 검�
 이력 감사 체크포인트 완료(PASS_WITH_LIMITATIONS), 실제 CI 48757178944 근거 보존. 다음 첫 미완료 항목: 소스 분석 마감 및 기존 기록 보존 검토. P0.2 유지.
 
 P0.2 분석 마감 및 기존 기록 보존 검토 완료, 체크리스트 8/8. 다음은 최신 head CI/PR 검토 및 통합; P0.3 미착수.
+
+P0.3 최신 체크포인트: 격리 환경 확인 진행 중. 로컬 DNS 실패, 원격 x86/arm probe 결과 확인이 첫 미완료 작업. CPU 시험 미착수.
+
+P0.3 최신 체크포인트: 환경 확인 3/7 완료. run 48775073387, 양쪽 probe SUCCESS, namespace rc=1. 다음 안전한 정적/CPU 시험.
+
+P0.3 최신 체크포인트: 단계 4 진행 중, 신규 matrix CPU 시험 로그 확인. 결과 미확인.
+
+P0.3 최신 체크포인트: 4/7 완료, run 48780755008 양쪽 선별 시험 PASS. 전체 회귀 NOT_RUN. 다음 SA08-F05 재현 및 기준선 비교.
+
+P0.3 최신 체크포인트: 단계 5 진행 중. 원본 blob 동일 확인, 양쪽 재현 관측 코드 추가. 결과 미확인.
+
+P0.3 최신 체크포인트: 5/7 완료, run 48792252717 양쪽 재현 성공, YaRN 안전 계약 FAIL/기존 결함 OPEN. 다음 기준선 근거 정리.
+
+P0.3 최신 체크포인트: 6/7 완료, run 48792987815 재검증 및 누적 근거 정리. 마지막 분석 마감 전 task.md IN_PROGRESS 유지.
+
+P0.3 최신 종료 체크포인트: 7/7 완료. 입력 13dd02721552ff40b9c28d1afdd3c6c4c9316a77, run 48797154849 SUCCESS. 최종 head의 실제 CI/PR 상태를 원격에서 확인한다. P0.4는 통합 확인 전 착수하지 않는다.

@@ -93,3 +93,36 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 
 ## 2026-12-11 - GOV-02 종료 정합성 정정
 PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 48762593579 SUCCESS. P0.2 종료 상태를 PR #2에 포함하지 못하고 PR #3에 기록한 오류를 사용자 지시에 따라 정정한다. 별도 추적 Task GOV-02의 PR로 완료 상태와 종료 게이트를 통합하며 기존 PR #2 이력은 유지한다. PR #3는 정정 통합 후 비강제 동기화한다. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 브랜치 동기화
+기준 develop 9465969348eae9dc63ae82651023d92e0bc30430, 기존 PR #3 head be54a8c1c9820a75301ec2d324c0ecf732b8f193. 정정 완료된 develop tree를 기준으로 P0.3 자체 재개 문서 변경만 적용하여 두 부모 merge commit으로 동기화한다. 이전 Task 종료 내용은 PR diff에서 제외한다. 실제 분석/시험 미착수.
+
+## 2026-12-11 - P0.3 SA-08 시험 전 소스 분석
+입력 cc0bc3656f3b8845d72324db4a19c9f4d568b9c3, platform-ci 48767242138 SUCCESS. 9개 파일 소스 검토 및 SA08-F01~F03 등록. 상세 분석/인덱스/계획/CURRENT 갱신. 체크리스트 1/7, 다음 CI 인벤토리. 신규 시험 및 운영 변경 없음.
+
+## 2026-12-11 - P0.3 CI 인벤토리
+입력 92bddd5d34775dfd8919f2a2e207bb02b88c6330, platform-ci 48774334615 SUCCESS. 고정 ref workflow 디렉터리와 4개 정의, helper 4개 검토. CI-BASELINE.md에 12 job 및 권한/외부 쓰기 기록. TESTING.md 현행 정책 안내 추가. 실행 로직 변경 없음. 체크리스트 2/7, 다음 격리 runner 확인. 신규 CPU 시험/운영 변경 없음.
+
+## 2026-12-11 - P0.3 격리 환경 관측 준비
+입력 71897fd1cbfad48a27e38ee4edbf04d0875aab78, platform-ci 48774690076 SUCCESS. 로컬 x86_64 환경 및 DNS 실패 실측. PR 전용 read-only x86/arm probe 구현. 신규 결과 미확인, 체크리스트 3 미완료. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 격리 환경 확인 완료
+입력 3d600480b992d8915d9d9894941e86ddaf9597a8, run 48775073387 SUCCESS, arm job 149948750593 및 x86 job 149948751055 SUCCESS. checkout merge ref 3e0316084287d4ad3f68800796a0540302af0a8b 부모 및 tree 일치 확인. 실제 JSON 보존, namespace rc=1 양쪽. 체크리스트 3/7 완료 PASS_WITH_LIMITATIONS. 다음 안전한 정적/CPU 시험; 운영 변경 없음.
+
+## 2026-12-11 - P0.3 선별 CPU 시험 실행 경로
+입력 9dc88e588cbfa6dcf3cfcbaac3a2c317c7efad47, platform-ci 48780153988 SUCCESS. 4개 파일 전체 소스 검토 후 6 AST/2 fixture 실행 경로를 기존 P0.3 matrix에 연결. SA08-F05 발견. 신규 결과 미확인, 단계 4 미완료. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 선별 CPU 시험 결과 수용
+입력 5e729e082f67b75a54313ec85df879831b3df1b2, run 48780755008 SUCCESS. arm 149968230179, x86 149968230524 성공. 실제 merge-ref 189990b713fc350cad87bb7694e24a5ae37ef89b 및 tree 일치 검증. 양쪽 AST 6/6, YaRN script rc=0, KV 15/15 rc=0. 전체 회귀 미실행. 체크리스트 4/7, 다음 SA08-F05 재현. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 기존 결함 재현 경로
+입력 8ca0d6bf957a91dad4407e4257d141694d9926e9, platform-ci 48789609872 SUCCESS. 원본/develop/head YaRN 및 KV blob 동일 확인. 합성 cache의 missing-revision 동작 및 안전 계약을 구분하는 관측 코드 추가. 단계 5 결과 미확인. 제품 소스/기존 시험/운영 변경 없음.
+
+## 2026-12-11 - P0.3 기존 결함 재현 완료
+입력 db2bff93cd1f16467b0dbb9f0c915945f65b02bc, run 48792252717 SUCCESS. x86 150008111906 및 arm 150008112209 실제 로그 확인, merge-ref 801cb575a20299984cacdb6228cb02e6336f39e7 tree 일치. YaRN 다른 snapshot 변경/rc=0/안전 계약 FAIL, KV 대조군 불변/rc=1/PASS. 원본 동일 blob 근거로 기존 결함 확정 및 OPEN 유지. 체크리스트 5/7. 제품/운영 변경 없음.
+
+## 2026-12-11 - P0.3 기준선 근거 정리
+입력 15408a0f552a1b4903f7d5a47543344757d971b4, run 48792987815 SUCCESS. policy 19 tests OK 및 양쪽 AST/YaRN/KV/결함 재현 재확인, merge ref/tree 일치. 누적 CI 9건 및 미실행 사유, 15개 변경 경로 분류 기록. 체크리스트 6/7, 마지막 분석 마감 대기. 제품/운영 변경 없음.
+
+## 2026-12-11 - P0.3 동일 PR 종료 문서
+입력 13dd02721552ff40b9c28d1afdd3c6c4c9316a77, run 48797154849 SUCCESS, 양쪽 선별 시험 및 결함 재현 재확인, merge-ref tree 일치. 단계 7 분석 마감, 7/7 및 task.md/계획 DONE, CURRENT/라우팅/상태/인수인계 동기화. 최종 head CI 및 diff 검토 후 PR #3 통합 대상. 기존 결함/제한 보존, 운영 변경 없음.

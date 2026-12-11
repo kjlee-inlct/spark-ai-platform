@@ -51,3 +51,25 @@ P0.2 이력 체크 완료 PASS_WITH_LIMITATIONS: 격리 checkout fsck 성공, up
 P0.2 체크리스트 8/8 완료, PR 통합 대기. 이력 감사 PASS_WITH_LIMITATIONS 및 상세 분석 후속 범위 유지.
 
 P0.2 DONE / PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f; 통합 CI 48762593579 SUCCESS. GOV-02 종료 문서 정정으로 동일 Task PR 종료 게이트 보강. P0.3 실제 분석/시험 미착수, PR #3는 정정 통합 후 동기화.
+
+P0.3: 기존 Draft PR #3 재개 위치 설정. 실제 분석/시험 미실행. 이전 Task 완료 문서는 기준선에 이미 반영됨.
+
+P0.3: SA-08 시험 전 소스 분석 1/7 완료. 외부 쓰기 및 설치 경로와 skip 한계 식별. 신규 CPU 시험 NOT_RUN. 다음 CI 인벤토리.
+
+P0.3: CI 인벤토리 2/7 완료, 4 workflow/12 job 및 부작용/자격증명 경로 분류. 신규 CPU 시험 NOT_RUN. 다음 격리 환경 확인.
+
+P0.3 2/7 유지: 로컬 환경 실측 및 원격 runner probe 구현, 신규 CI 결과 대기. CPU 기준선 NOT_RUN.
+
+P0.3 3/7 완료: arm64/x86 hosted runner 관측 PASS_WITH_LIMITATIONS, run 48775073387. 네트워크 namespace 미수용 및 의존성 부재. CPU 기준선 NOT_RUN.
+
+P0.3 3/7 유지: 선별 AST/CPU fixture 시험 실행 경로 구현, 결과 미확인. SA08-F05 revision fallback 소스 관측.
+
+P0.3 4/7 완료: 선별 CPU/AST 양쪽 PASS_WITH_LIMITATIONS, run 48780755008. 전체 CPU NOT_RUN. 다음 SA08-F05 재현/분류.
+
+P0.3 4/7 유지: SA08-F05 원본 blob 동일 확인, 양쪽 재현/대조군 관측 경로 추가. 결과 미확인.
+
+P0.3 5/7 완료: SA08-F05 INHERITED_DEFECT_REPRODUCED, safety FAIL, KV 대조군 PASS, run 48792252717. 제품 수정 없음. 다음 기준선/CI 근거 정리.
+
+P0.3 6/7 완료: 누적 CI 근거와 실행/제외 판정 정리. 최신 입력 run 48792987815 SUCCESS. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, SA08-F05 OPEN. 마지막 분석 마감 및 동일 PR 종료 문서 대기.
+
+P0.3 DONE (산출물 7/7), SA-08 P0.3 범위 REVIEWED. 입력 run 48797154849 SUCCESS. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED, SA08-F05 OPEN. PR #3 최종 head CI/diff 및 통합 대상; 실제 통합 미확정.

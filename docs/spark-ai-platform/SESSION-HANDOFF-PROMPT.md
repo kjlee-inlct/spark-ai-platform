@@ -25,3 +25,33 @@ Task별 분석 체크포인트는 task.md와 해당 계획을 따른다. 기존 
 
 ## 최신 정정 재개 지시
 P0.2 DONE, PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f. GOV-02 정정 PR을 먼저 통합하고 P0.3 PR #3를 비강제 동기화하여 이전 Task 종료 diff를 제거한다. 이후 SA-08부터 진행. 현재 P0.3 시험/분석 미착수.
+
+## P0.3 최신 재개
+PR #3, test/p0.3-ci-baseline의 첫 미완료 SA-08 분석부터 진행한다. 이전 Task 종료 작업을 반복하지 않는다. 최신 원격 head/CI 및 계획 확인.
+
+## P0.3 분석 체크포인트
+SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 쓰기/자격증명 인벤토리부터 재개. 기존 기록 보존, 최신 head/CI 재확인.
+
+## P0.3 CI 인벤토리 완료
+첫 미완료 격리 arm64/x86 시험 환경 확인. CI-BASELINE.md의 후보/제외 조건을 적용하고 실제 환경을 확인하기 전 시험 실행 금지.
+
+## P0.3 격리 환경 확인 완료
+3/7 완료. 첫 미완료 안전한 정적/CPU 시험 선별 및 실행. CI-BASELINE.md의 실제 JSON 및 namespace 제한을 적용한다. 전체 CPU NOT_RUN.
+
+## P0.3 CPU 시험 실행 경로 준비
+3/7 유지. 단계 4의 최신 matrix 로그에서 AST 및 YaRN/KV fixture 결과 확인. 실제 종료 코드와 실행 수를 기록한 후 단계 5로 이동.
+
+## P0.3 선별 CPU 시험 완료
+4/7 완료. 다음 첫 미완료는 재현 가능한 실패/기존 결함 분류. SA08-F05 missing-revision 합성 fixture 및 inherited baseline 비교. 기존 시험 실패 없음, 전체 회귀 미실행.
+
+## P0.3 기존 결함 재현 경로 준비
+4/7 유지. 단계 5의 최신 matrix 로그에서 YaRN safety_contract FAIL과 KV PASS 및 observation_matched를 확인한다. 원본 blob 동일 근거와 함께 기록한 뒤 다음 단계로 이동.
+
+## P0.3 기존 결함 재현 완료
+5/7 완료. 첫 미완료 기준선 및 CI 검증 근거 기록. SA08-F05 기존 결함 OPEN/safety FAIL, 관측 성공을 안전 PASS로 해석하지 않는다. 전체 회귀 미실행 및 제한 보존.
+
+## P0.3 기준선 근거 정리 완료
+6/7 완료. 첫 미완료 소스 분석 마감 및 통합 인덱스 갱신. 기존 기록 및 SA08-F05 OPEN 유지. task.md 및 종료 문서를 동일 PR #3에서 완료한 후 최종 head CI/리뷰/Merge 조건 확인.
+
+## P0.3 종료 산출물 완료
+7/7 DONE. PR #3 최종 head의 필수 CI와 변경 관련 시험 및 diff를 확인하고 조건 충족 시 develop에 merge commit 방식으로 통합한다. 실제 통합 확인 후 P0.4를 시작한다. SA08-F04/F05 후속 감사, F05 OPEN/안전 FAIL, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED 유지.
