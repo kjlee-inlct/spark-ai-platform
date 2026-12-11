@@ -67,3 +67,5 @@ P0.3 3/7 유지: 선별 AST/CPU fixture 시험 실행 경로 구현, 결과 미�
 P0.3 4/7 완료: 선별 CPU/AST 양쪽 PASS_WITH_LIMITATIONS, run 48780755008. 전체 CPU NOT_RUN. 다음 SA08-F05 재현/분류.
 
 P0.3 4/7 유지: SA08-F05 원본 blob 동일 확인, 양쪽 재현/대조군 관측 경로 추가. 결과 미확인.
+
+P0.3 5/7 완료: SA08-F05 INHERITED_DEFECT_REPRODUCED, safety FAIL, KV 대조군 PASS, run 48792252717. 제품 수정 없음. 다음 기준선/CI 근거 정리.

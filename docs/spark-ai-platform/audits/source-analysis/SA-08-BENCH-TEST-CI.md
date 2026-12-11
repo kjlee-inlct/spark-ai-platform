@@ -64,3 +64,6 @@ run 48780755008 양쪽 성공. AST 6/6 및 YaRN script rc=0, KV 15/15 각각 확
 
 ## P0.3 SA08-F05 원본 비교
 Alzeo 원본/develop/P0.3의 YaRN 및 KV blob SHA 동일 확인. 재현 관측 코드 추가, 실제 결과 미확인. 안전 계약 FAIL과 관측 성공을 분리한다. [CI 기준선 감사](../CI-BASELINE.md).
+
+## P0.3 SA08-F05 동적 재현 완료
+run 48792252717, 양쪽 동일 blob 실행 및 실제 tree 일치. YaRN rc=0/다른 snapshot 수정/backup 생성, safety_contract FAIL; KV rc=1/불변, safety_contract PASS. INHERITED_DEFECT_REPRODUCED 확정, OPEN 유지. P0.4 안전 감사 및 P1 fail-closed 수용 조건 후보. [CI 기준선 감사](../CI-BASELINE.md)에 JSON 근거 누적.

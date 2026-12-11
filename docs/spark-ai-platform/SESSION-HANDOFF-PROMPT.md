@@ -46,3 +46,6 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.3 기존 결함 재현 경로 준비
 4/7 유지. 단계 5의 최신 matrix 로그에서 YaRN safety_contract FAIL과 KV PASS 및 observation_matched를 확인한다. 원본 blob 동일 근거와 함께 기록한 뒤 다음 단계로 이동.
+
+## P0.3 기존 결함 재현 완료
+5/7 완료. 첫 미완료 기준선 및 CI 검증 근거 기록. SA08-F05 기존 결함 OPEN/safety FAIL, 관측 성공을 안전 PASS로 해석하지 않는다. 전체 회귀 미실행 및 제한 보존.

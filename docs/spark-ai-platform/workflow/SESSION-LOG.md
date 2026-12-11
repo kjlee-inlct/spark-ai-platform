@@ -117,3 +117,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-11 - P0.3 기존 결함 재현 경로
 입력 8ca0d6bf957a91dad4407e4257d141694d9926e9, platform-ci 48789609872 SUCCESS. 원본/develop/head YaRN 및 KV blob 동일 확인. 합성 cache의 missing-revision 동작 및 안전 계약을 구분하는 관측 코드 추가. 단계 5 결과 미확인. 제품 소스/기존 시험/운영 변경 없음.
+
+## 2026-12-11 - P0.3 기존 결함 재현 완료
+입력 db2bff93cd1f16467b0dbb9f0c915945f65b02bc, run 48792252717 SUCCESS. x86 150008111906 및 arm 150008112209 실제 로그 확인, merge-ref 801cb575a20299984cacdb6228cb02e6336f39e7 tree 일치. YaRN 다른 snapshot 변경/rc=0/안전 계약 FAIL, KV 대조군 불변/rc=1/PASS. 원본 동일 blob 근거로 기존 결함 확정 및 OPEN 유지. 체크리스트 5/7. 제품/운영 변경 없음.
