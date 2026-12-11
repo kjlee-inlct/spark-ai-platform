@@ -1,0 +1,14 @@
+# Durable session log
+
+Append one entry per meaningful checkpoint. Never rewrite prior evidence; correct with a later entry. Record date, task, input SHA, scope, changed files, exact commands/tool observations, test results, blockers and next action. A commit cannot embed its own SHA; use prior SHA and commit subject, and record verified resulting SHA in the next checkpoint or external session report.
+
+## 2026-12-11 — foundation
+- Input: d4d82c196e378133670f1c8825537845974c0ce5; output: 5f58a90ccc880105b688684f36e5a2f6f69885a2.
+- P0.1 documentation: 18 new files, no inherited files changed; compare ahead 1, behind 0. Remote commit verified. Push CI no runs.
+- Full tags/LFS, local fsck, CPU/GPU tests not verified.
+
+## 2026-12-11 — agent workflow bootstrap
+- Input: 5f58a90ccc880105b688684f36e5a2f6f69885a2; scope documentation only.
+- Introduce agent entry points, rules, master checklist, task plans, templates and resume cursor; synchronize existing project docs.
+- P0.2 is next; no source inventory or runtime test performed by this bootstrap. Commit subject: docs: add agent-neutral task plans and persistent handoff workflow.
+- Verify output SHA/diff and CI after commit; record results in session report, not as preclaimed evidence.

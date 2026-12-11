@@ -18,3 +18,5 @@
 P0.1 기준선 및 문서 기록 (이번 작업). P0.2 파일 단위 inventory, upstream branch/태그 검증. P0.3 CI/local runner 감사 및 CPU 재현. P0.4 installer/uninstaller, systemd, Docker, sudoers, API 권한 및 외부 통신 조사. P0.5 외부 프로젝트의 기능별 소스·라이선스 감사. P0.6 기존 Lane 계약과 신규 contract의 매핑 및 ADR. P0.7 P1 최소 구현 범위 확정.
 
 향후 단계의 병렬 개발은 계약 의존성을 위반하지 않는 경우에만 허용한다. 운영 인증 없이 release-ready 또는 certified를 선언하지 않는다.
+
+Execution tracking is canonical in [task.md](../../task.md), with [per-task implementation plans](plans/README.md) and [current cursor](workflow/CURRENT.md). Roadmap is phase-level design, not duplicate checklist.

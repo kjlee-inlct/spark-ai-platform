@@ -15,3 +15,5 @@ Date: 2026-12-11. Baseline: d4d82c196e378133670f1c8825537845974c0ce5. Scope: doc
 | Hardware / operational certification | NOT CERTIFIED | no installation, GPU execution or production change |
 
 Existing Alzeo features are inherited, not newly verified. Existing divergent branches are not incorporated. Next work: P0.2-P0.5 inventory, workflow/installer safety, licensing and CPU baseline; then acceptance of P1 contracts. Keep this file current and record actual evidence in each implementation commit.
+
+Agent workflow bootstrap: root agent entry points, canonical [task checklist](../../task.md), [current cursor](workflow/CURRENT.md), per-task plans and evidence log added. P0.2 remains active; no new runtime or CPU evidence. See [session log](workflow/SESSION-LOG.md).

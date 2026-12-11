@@ -9,3 +9,6 @@ Start at the first unfinished P0 item: inventory all launch/stop/cleanup routes,
 Use source-only scope unless operator expressly authorizes real DGX activity. No actual service changes, downloads, deletion, credentials exposure or deployment. Make concrete source/docs/tests changes when authorized; use GitHub connector for non-force commits, verify branch and changed files, report CI truthfully. Keep contracts, status, roadmap and this handoff synchronized. Do not claim CPU pass proves GPU safety. Do not copy unlicensed Orchestration Stack source.
 
 End each session with exact SHA, files, test evidence, pending/blockers, next work and a durable handoff update.
+
+## Agent-neutral entry (preferred)
+Read root AGENTS.md, agent.md, rules.md, task.md, then docs/spark-ai-platform/workflow/CURRENT.md and its linked implement_plan.md. The current cursor and canonical checklist supersede stale session summaries. Record each checkpoint in workflow/SESSION-LOG.md. Use any available authorized Git tool; if unavailable report no commit. Current next task is P0.2, not runtime implementation.

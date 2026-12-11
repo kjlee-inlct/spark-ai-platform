@@ -1,0 +1,21 @@
+# Implementation plans
+
+Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. Expand later phase plans into subtasks before implementing, preserving IDs and dependencies.
+
+- [P0.1 — Foundation and Git baseline](P0.1-foundation/implement_plan.md)
+- [P0.2 — Source inventory and history parity](P0.2-inventory/implement_plan.md)
+- [P0.3 — CI and CPU baseline](P0.3-ci-baseline/implement_plan.md)
+- [P0.4 — Installer, ownership and security audit](P0.4-safety-audit/implement_plan.md)
+- [P0.5 — External source and license audit](P0.5-provenance/implement_plan.md)
+- [P0.6 — Lane mapping and ADRs](P0.6-lane-mapping/implement_plan.md)
+- [P0.7 — P1 scope and acceptance](P0.7-p1-scope/implement_plan.md)
+- [P1 — Recipe and engine adapters](P1-core/implement_plan.md)
+- [P2 — GB10 resource manager](P2-resources/implement_plan.md)
+- [P3 — Runtime and orchestration](P3-orchestration/implement_plan.md)
+- [P4 — Gateway and protocols](P4-gateway/implement_plan.md)
+- [P5 — Registry and Forge](P5-registry/implement_plan.md)
+- [P6 — Benchmark and AI Lab](P6-lab/implement_plan.md)
+- [P7 — Cockpit and CLI](P7-cockpit/implement_plan.md)
+- [P8 — Installation and operational acceptance](P8-release/implement_plan.md)
+
+Use [template](TEMPLATE.md) for new tasks. Plans are not proof of execution. Update evidence and progress alongside changes.

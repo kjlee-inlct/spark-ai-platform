@@ -21,3 +21,6 @@
 | [Integration matrix](INTEGRATION-MATRIX.md) | 원본 기능별 통합 계획 |
 
 규범 문서 간 충돌 시 운영 안전성 및 명시적 승인 경계가 우선한다. 변경 시 관련 계약·상태·인수인계를 같은 커밋에 갱신한다.
+
+## Agent-independent workflow
+Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](../../rules.md), [task.md](../../task.md), [CURRENT](workflow/CURRENT.md) and [implementation plans](plans/README.md). [Session log](workflow/SESSION-LOG.md) records evidence.

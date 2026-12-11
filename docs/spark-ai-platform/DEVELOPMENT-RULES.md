@@ -10,3 +10,5 @@
 8. Record commands, exit status, test count, environment, SHA, blockers. Do not commit credentials, raw private logs, weights, caches or host identifiers.
 9. GitHub changes: fetch head, make non-force commit, verify resulting ref and diff, inspect CI for that SHA. If CI is absent/pending, report it as such; do not infer pass. PR/merge only within authorized scope.
 10. Documents should be maintained in Korean or clear English technical terminology; preserve upstream documents and links. Future implementation must read contracts as proposals until accepted with tests.
+
+11. Follow root [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](../../rules.md) and the [task checklist](../../task.md). Checkpoint active plan, CURRENT, status and session evidence together; read remote HEAD on resume. No self-referential commit SHA claims.
