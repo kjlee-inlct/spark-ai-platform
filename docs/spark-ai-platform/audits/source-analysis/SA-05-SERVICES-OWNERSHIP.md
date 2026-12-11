@@ -72,3 +72,24 @@ systemd/, dashboard/sudoers-cockpit.template, lanes/engine-secrets.sh
 기준 commit 4f0504a6654ad79d6aa980eb912084eeed7a8227. engine-preflight.sh의 실제 PID/cgroup/timeout 분기는 [SA-04](SA-04-RESOURCES-STORAGE.md)에 기록했다. 소유권 인증이 아닌 관측이다.
 
 lanes/engine-secrets.sh / 4e25f3b2afcd10fae1037b08633761e22f3303be, 줄 10-27: api-key 읽기, 빈 값/인용부호/역슬래시/제어 문자 거부, YAML 문자열 구성, 동일 내용 chmod 600, 변경 시 umask 077 및 고정 .tmp 파일에 기록 후 mv. argv 노출 방지 의도는 소스에서 확인되나 실제 secret 파일의 디렉터리 소유권, symlink, 기존 임시 파일 권한, 동시 실행 안전성은 미검증이다. SA05-F01 후보로 등록하고 단계 3/4/6 및 P3/P7에서 검토한다. 실제 키를 조회하거나 기록하지 않았다. sudoers 전체 권한 및 기타 unit 상세 분기는 남아 있다. 시험 NOT_RUN.
+
+## 2026-12-12 / P0.4 sudoers 및 대표 unit 상세 경계 (SOURCE_REVIEWED)
+기준 commit 2150d81ddfc1b75362249389d60aaf662b66ce4f. 고정 ref에서 6개 파일을 조회하고 sudoers 명령 행을 집계했다. 기존 기록 보존.
+
+| 경로 / blob SHA | 줄 | 실제 관측 |
+|---|---|---|
+| dashboard/sudoers-cockpit.template / 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e | 16-87,88-132,133-153,154-164 | 고정 argv NOPASSWD: start/stop/restart 각 24, enable/disable 각 22, daemon-reload 1, install 21(20 unit 및 1 drop-in), pyspy 1, journalctl 1, GPU clock 4. 총 144개 명령 행. |
+| dashboard/install-dashboard.sh / c87926af58eef482f89482a012604d51b41bd19e | 35-44,85-109,124,156-157 | root 직접 실행 거부, 기존 bind/port 보존, mktemp/EXIT trap, unit 설치 이후 sudoers 렌더/visudo/설치, daemon-reload 및 enable --now, try-restart. syntax 검사와 권한 안전성은 별개. |
+| systemd/qwen38-sglang.service.template / 8def25df64d5b5d9a3f0b2c32ed69de98c0a6305 | 10-23,48,81-86 | Conflicts/After, 지정 사용자, 이름 기반 사전 제거 후 preflight/secrets, Docker GPU 실행, 이름 기반 stop 실패 무시, Restart=always. |
+| systemd/qwen38-flash.service.template / b4fc6c695ac07c0d2141a51fa8ab772beff2d928 | 10-30 | 유사한 unit 경합 선언과 이름 기반 제거, preflight, launcher, restart 예외 78. |
+| systemd/qwen38-ocr.service.template / a6dd18a4ad53901448e69246982d6fe2d8be97e2 | 4-22,60-95,97-108 | Conflicts 없음, beside preflight, 이름 필터 기반 페이지 컨테이너 제거, front/engine 병행 및 wait -n, 종료 후 정리, on-failure/78 예외. |
+| dashboard/pyspy-scheduler.sh / fb9fe1d845879205f4f3364d3993cec0fa277055 | 9-20 | 지정 경로의 py-spy 후보 탐색, Docker top에서 scheduler PID 선택, proc 상태 관측. 전체 wrapper 안전성 추가 검토. |
+
+### 위험 후보 (추가)
+- SA05-F02 (우선 검토 높음): 고정 argv는 입력 명령 제한이지만 사용자 영역 staging 파일 내용의 신뢰성까지 보장하지 않는다. privileged unit/drop-in 설치 경계에서 root 소유 검증된 생성물과 제한된 broker 계약을 요구한다. 실제 권한 상승 재현은 하지 않음. P3/P7/P8.
+- SA05-F03: 대표 unit은 이름으로 컨테이너를 제거/정지하고 오류를 무시하는 지시문이 있다. 관리 소유 ID/label/lease 확인 및 실패 후 관측을 요구한다. OCR의 이름 필터 범위도 포함. P3.
+- SA05-F04: Conflicts/After는 등록된 unit 간 관계이며 foreground/외부 Docker/동시 prepare까지의 전역 소유권 계약이 아니다. beside lane은 별도 자원 예산 필요. P2/P3.
+- SA05-F05: installer의 unit/wrapper/sudoers/enable 변경은 여러 단계로 분리된다. 실패 후 부분 설치, 권한 회수 및 rollback 검증 필요. P8.
+- SA05-F06: 진단 wrapper, kernel journal 및 GPU clock 변경 권한의 최소 권한/감사/정보 노출 검토. P7/P8.
+
+재사용 판단 REVIEW. 정확한 argv allowlist는 유용한 제한이나 내용 승인 및 단일 runtime authority를 대체하지 않는다. SA01-F04~F08, SA02-F02, SA04-F02 및 SA08-F04와 교차 검토. 실제 sudo/서비스/Docker/GPU 시험 NOT_RUN. 나머지 unit별 세부 분기와 wrapper 전체, 계정/파일 소유권 실측은 미완료.

@@ -77,3 +77,5 @@ P0.3 DONE (산출물 7/7), SA-08 P0.3 범위 REVIEWED. 입력 run 48797154849 SU
 P0.4 IN_PROGRESS (0/7): SA-01/02 대표 소스 근거 누적. 전체 감사, 신규 시험 및 운영 인증 미완료. P0.3 실제 통합 SHA 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380, 통합 CI 48799120057 SUCCESS 관측. SA08-F05 OPEN 유지.
 
 P0.4 0/7 유지: PR #5 Draft, 이전 head 4f0504a6654ad79d6aa980eb912084eeed7a8227 platform-ci 48815404381 SUCCESS. SA-04 대표 4개 파일 및 SA-05 credential helper 근거 추가, 신규 위험 후보 6개. 제품 및 운영 변경 없음. 신규 head CI 미확인.
+
+P0.4 0/7 유지: PR #5 직전 head 2150d81ddfc1b75362249389d60aaf662b66ce4f platform-ci 48817007539 SUCCESS. SA-05 sudoers/대표 unit/installer/진단 경계 및 위험 후보 5개 누적. 제품 변경 없음. 신규 CI 미확인.

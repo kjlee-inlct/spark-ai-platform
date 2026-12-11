@@ -40,3 +40,5 @@ SA-08의 CI/선별 CPU 범위 REVIEWED. [기준선 근거](../CI-BASELINE.md), S
 SA-01/02 대표 설치 및 lifecycle 경계의 실제 소스 근거 추가. 두 파트 IN_PROGRESS 유지; SA-04/05/06/09 및 나머지 설치 분기는 미완료. 위험 후보는 후속 위험 등록부에서 분류한다.
 
 P0.4 추가 부분 체크포인트: SA-04 대표 4개 파일 및 SA-05 engine-secrets 실제 소스 근거 추가. SA-04 IN_PROGRESS, SA-05 IN_PROGRESS 유지. SA-06/09 및 남은 설치/권한 분기 미완료.
+
+P0.4 SA-05 추가: sudoers 144개 명령 행 분류, 대표 unit 3개 및 installer/진단 wrapper 부분 검토. SA-05 IN_PROGRESS 유지. SA-06/09 및 남은 설치 분기 미완료.

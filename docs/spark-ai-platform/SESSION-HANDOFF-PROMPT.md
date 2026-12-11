@@ -61,3 +61,6 @@ P0.3 통합 확인 후 docs/p0.4-safety-audit에서 단계 1 진행 중. SA-01/0
 
 ## P0.4 자원 분석 체크포인트
 PR #5 Draft. 단계 1 미완료 0/7. SA-01/02/04 및 SA-05 credential 부분 근거 재사용. 다음 SA-05 sudoers/unit 상세, SA-06/09, 남은 설치 분기. 입력 head CI 48815404381 SUCCESS, 신규 head 재확인.
+
+## P0.4 권한 분석 체크포인트
+PR #5 Draft. 단계 1 미완료 0/7. SA-05 sudoers 및 대표 unit 상세 부분 근거 누적. 다음 SA-06/09 및 남은 설치/권한 분기. 직전 CI 48817007539 SUCCESS, 최신 head 재확인.
