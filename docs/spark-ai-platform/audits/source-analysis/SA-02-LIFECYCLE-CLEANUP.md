@@ -63,3 +63,6 @@ SA02-F01: unit의 boot 목표와 실제 serving 상태가 분리되므로 동일
 
 ## 2026-12-12 / P0.4 공통 lane 제거 및 복구 경계 보완
 기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. lanes/vllm-lane.sh / 52c3ba9a792b9bd2194064e2a727e225669dfe6a: 51-64 vlane_uninstall_unit (disable --now 실패 무시, unit 제거, boot 복원); 146-166 vlane_uninstall_runtime (이름 기반 컨테이너 제거, image prune, 전용 cache 제거, 공유 auth 보존 여부를 고정 unit 목록으로 판정, checkpoint 보존); 362-410 vlane_prove (기존 active lane 관측, EXIT trap, start/restart, health/restart count/생성 확인); 434-455 journal 내 key 검사, vlane_restore_lane의 stop 실패 무시 및 이전 lane start 실패 경고. SA02-F04: 공유 middleware/cache 참조 및 소유권 계약 필요 (P3/P5). SA02-F05: 검증 성공과 복구 성공 분리 및 복구 후 상태 관측 필요 (P3/P8). 후보 REVIEW, 실제 실행/복구 NOT_RUN.
+
+## 2026-12-12 / P0.4 단계 2 호출 경로 초안
+기준 6d21afdf792bc1007697ddb6d61c43c5d21196d8. cockpit.py blob 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4의 7957-7991,8099-8141,8421-8463,8534-8577,8924-8958 실제 삭제/flush/abort 경로를 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 연결했다. 재계획 및 사용 확인 보호 유지; registry 내부와 외부 동시 실행 검증 미완료. 신규 실행 시험 NOT_RUN.

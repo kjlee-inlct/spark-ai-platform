@@ -73,3 +73,6 @@ PR #5 Draft. 단계 1 미완료 0/7. SA-01/02/04/05/06/09 대표 근거 누적. 
 
 ## P0.4 단계 1 수용 완료
 PR #5 Draft, 1/7. 첫 미완료는 실행/정지/재시작/정리/다운로드/업데이트 호출 및 권한 추적. 기존 6개 파트와 공통 helper 근거 재사용, 전체 내부 분기 미검토 기록 유지. 직전 CI 48821592781 SUCCESS, 최신 head 재확인.
+
+## P0.4 단계 2 초기 산출물
+PR #5 Draft, 1/7. Runtime/Installer audit 초안 생성. 다음 UI Load orchestration, registry 삭제 내부, 나머지 installer/CLI 호출 추적 및 단계 2 수용 판정. 직전 CI 48822149544 SUCCESS; 신규 head 확인.

@@ -49,3 +49,5 @@ P0.4 SA-09 추가: cockpit 인증/CSRF/action/job, lifecycle 및 대표 agent/CL
 
 ## P0.4 단계 1 수용 (범위 한정)
 6개 지정 파트의 기존 근거 및 필요한 대표 소스와 공통 설치/권한 helper 보완을 누적했다. 단계 1 체크포인트 완료: 소유권, 실패 처리, 외부 부작용의 조사 근거 확보. 각 파트는 전체 내부 분기 및 후속 감사가 남아 IN_PROGRESS 유지. 단계 2~7의 수용 조건은 변경하지 않는다. 실제 위험 재현 및 운영 검증 NOT_RUN.
+
+P0.4 단계 2 초기 산출물: [Runtime ownership audit](../RUNTIME-OWNERSHIP-AUDIT.md), [Installer audit](../INSTALLER-AUDIT.md). 기존 상세 근거 유지, 호출 경로 추가 검토 필요.

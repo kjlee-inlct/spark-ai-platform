@@ -52,3 +52,6 @@ get.sh, install.sh, lanes/install-*.sh, dashboard/install-*.sh
 
 ## 2026-12-12 / P0.4 설치 모드 및 실패 경계 보완
 기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a: 2406-2422 side_mode의 --no-smoke/--units-only 선택 및 --no-service 제한; 2616-2645 절대 경로/문자 제한, fstab 미마운트 검사, GPU/도구 검사; 4679-4709 prepare/switch/stop/prove 및 실패 시 이전 lane 복원 시도(일부 오류 무시); 5012-5038 boot lane disable. 설치 모드의 부작용과 복구 성공 여부를 구분한다. SA01-F03/F08 보완 근거, SA-02/04/05 교차 참조. 실행 시험 NOT_RUN.
+
+## 2026-12-12 / P0.4 단계 2 fetch 경로 초안
+기준 6d21afdf792bc1007697ddb6d61c43c5d21196d8. prepare/switch/공통 vLLM/llama.cpp/TensorFold helper 및 ckpt-fetch/gguf-fetch의 실제 호출 근거를 [Installer audit](../INSTALLER-AUDIT.md)에 기록했다. blob/줄 및 권한, 변경 경계, 미검토 내부 분기 명시. 실제 다운로드 NOT_RUN.

@@ -144,3 +144,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 단계 1 소스 체크포인트 수용
 입력 c9ac08724f60703a3c9d765bb5c038caf5b65c11, PR #5 OPEN Draft, platform-ci 48821592781 SUCCESS. 공통 lanes.sh/vllm-lane.sh/install.sh 실제 조회 근거와 SA05-F07/F08, SA02-F04/F05, SA04-F06 누적. 지정 6개 파트의 소유권/실패/외부 부작용 대표 근거 확보로 단계 1 완료(1/7). 전체 파트 검토 및 단계 2~7은 미완료, 신규 시험/운영 변경 없음.
+
+## 2026-12-12 - P0.4 단계 2 호출 경로 초안
+입력 6d21afdf792bc1007697ddb6d61c43c5d21196d8, PR #5 Draft, CI 48822149544 SUCCESS. RUNTIME-OWNERSHIP-AUDIT/INSTALLER-AUDIT 생성, cockpit 삭제 및 fetch helper 실제 소스 범위 추가. 1/7 유지. UI Load, registry 내부, 나머지 installer/CLI 경로 미완료. 신규 실행 시험 NOT_RUN.
