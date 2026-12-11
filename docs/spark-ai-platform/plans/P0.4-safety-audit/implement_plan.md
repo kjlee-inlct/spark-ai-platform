@@ -38,3 +38,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 추가 부분 체크포인트: SA-05 sudoers/대표 unit/installer/진단 경계 검토. 직전 CI 48817007539 SUCCESS. 단계 1 미완료, 다음 SA-06/09 및 남은 설치/권한 분기. 신규 시험 NOT_RUN.
 
 2026-12-12 추가 부분 체크포인트: SA-06 대표 gateway 경계 검토 및 위험 후보 6개 기록. 직전 CI 48818178301 SUCCESS. 단계 1 미완료, 다음 SA-09 및 남은 설치/권한 분기. 신규 시험 NOT_RUN.
+
+2026-12-12 추가 부분 체크포인트: SA-09 대표 인증/작업/CLI 경계 및 후보 5개 기록. 직전 CI 48818892669 SUCCESS. 6개 파트 대표 근거 확보, 단계 1 미완료; 다음 남은 설치/권한 분기 및 수용 검토. 신규 시험 NOT_RUN.

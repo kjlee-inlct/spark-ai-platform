@@ -1,6 +1,6 @@
 # SA-09 - Cockpit·CLI·클라이언트
 
-상태: NOT_RUN / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P7.
+상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P7.
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
@@ -20,3 +20,25 @@ dashboard/, clients/, tools/
 
 ## 검증 및 미완료 사항
 소스 검토 및 시험 NOT_RUN. 관련 Task에서 실제 근거, 시험 명령과 결과, 결함 및 후속 작업을 갱신한다.
+
+## 2026-12-12 / P0.4 Cockpit·클라이언트 대표 경계 부분 검토 (SOURCE_REVIEWED)
+기준 commit 464dab719567e5b84909fc68a9eb7685ac66d0d9. 상태 IN_PROGRESS. 아래 실제 조회 범위만 판정한다.
+
+| 경로 / blob SHA | 줄 | 함수 및 관측 |
+|---|---|---|
+| dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | 3180-3204,9155-9232,9287-9344,9653-9666,9820-9846 | cookie_authed, session secret 생성/회전, 기억 세션 revocation, make_token/check_token, cookie: HMAC 기반 단기 12시간/기억 30일, 기억 세션 nonce, HttpOnly/SameSite=Strict, Secure 속성 없음. 단기 세션 개별 revoke 없음. |
+| dashboard/cockpit.py | 10001-10042,10218-10374,10398-10410 | POST 길이/전송 형식/인증 검사 후 body 읽기, 로그인 origin 검사 및 IP별 5회/60초 제한, key/code 인증, CSRF token 발행/검증 후 action dispatch. make_token/check_token은 kind/time/공용 secret을 사용하며 CSRF에는 개별 session 식별자를 포함하지 않음. |
+| dashboard/cockpit.py | 3055,4552,4577,5574-5598,6068-6125,9064,9088-9151 | UI 외 autofit/autoheal/zombie/boot도 start_action 호출. closed-enum params 검사, LIFE 상태 snapshot 기반 차단, JOB_LOCK nonblocking, audit, daemon thread, dry-run 또는 job.fn/subprocess argv 실행. subprocess는 별도 process group. |
+| dashboard/lifecycle.py / 39671d1ecb574593fca4513692d44f77fc282439 | 654-690 | blocked_reasons: 다른 engine의 orphan/busy 및 transition 확인, 누락 상태 기본 stopped. warn_reasons는 별도 경고. |
+| dashboard/qwen38-dashboard.service.template / 1fd6b33e8e30172f5a551b8a606c5875c3e00c6e | 14-26,30-51 | bind/agent 환경 및 cockpit 실행. sudo 사용 때문에 권한 및 mount namespace 제약의 예외가 필요하다는 설명. 실제 설치값 미관측. |
+| dashboard/install-agent.sh / 4c08e61586cdaec9e1051df9c6b8ee5fe2ca013c | 114-135,183-215,302-305,355-384 | relay bind 결정, AGENT_AUTO 선택적 권한 구성, unit 설치/활성화, dashboard 재설정 및 비인증 401 probe. |
+| clients/claude-local.py / 447fb36c0a3b55606c69eae1b6940af304bf3e76 | 64-66,109,205-235,261-262,294 | 로컬 키 읽기, 모델 조회, 기본 permission mode 및 사용자 override, 환경변수로 키 전달 후 execve. 외부 endpoint/환경 상속 전체 검토 필요. |
+
+### 위험 후보 및 후속 검증
+- SA09-F01: CSRF의 개별 세션 바인딩이 주석의 설명과 달리 token 자체에 없다. 독립 사용자/세션 간 분리 계약을 검토하고 합성 fixture로 검증한다. P7.
+- SA09-F02: 단기 세션의 개별 revoke 부재, cookie Secure 속성 미지정, secret 초기 파일 권한/실패 경계 및 proxy TLS 정책을 검토한다. P7/P8.
+- SA09-F03: JOB_LOCK은 cockpit 프로세스 내부이고 상태 snapshot은 lock 획득 전이다. CLI/외부 실행/다중 프로세스 및 누락 상태에 대한 fail-closed admission 검토. P3/P7.
+- SA09-F04: autoheal/zombie/autofit/boot의 독립 호출 주체, 자동 변경 권한 및 감사/복구 증거를 사용자 요청과 구분한다. P3/P7/P8.
+- SA09-F05: Agent 자동 승인 설정, relay/CLI 자격증명 및 endpoint 신뢰 경계, 최소 권한과 외부 요청 통제를 검토한다. P4/P7.
+
+재사용 판단 REVIEW. 기존 인증, 입력 제한, 감사, 작업 직렬화 및 dry-run 보호를 보존하고 단일 runtime authority로 통합하는 계약 검토. SA-06 relay, SA-05 sudoers와 교차 참조. 전체 action/delete/stop/실패 처리 및 다른 clients/tools 상세는 미완료. 신규 실행 시험 NOT_RUN. 실제 키/서비스/네트워크 변경 없음.

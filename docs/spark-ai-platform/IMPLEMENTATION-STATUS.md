@@ -81,3 +81,5 @@ P0.4 0/7 유지: PR #5 Draft, 이전 head 4f0504a6654ad79d6aa980eb912084eeed7a82
 P0.4 0/7 유지: PR #5 직전 head 2150d81ddfc1b75362249389d60aaf662b66ce4f platform-ci 48817007539 SUCCESS. SA-05 sudoers/대표 unit/installer/진단 경계 및 위험 후보 5개 누적. 제품 변경 없음. 신규 CI 미확인.
 
 P0.4 0/7 유지: PR #5 직전 head 5a0445d00aa2cd7e159e1070ad9338b12639377f platform-ci 48818178301 SUCCESS. SA-06 대표 gateway 인증/relay/bind/자원 경계와 위험 후보 6개 누적. 제품 변경 없음, 신규 CI 미확인.
+
+P0.4 0/7 유지: PR #5 직전 head 464dab719567e5b84909fc68a9eb7685ac66d0d9 platform-ci 48818892669 SUCCESS. SA-09 대표 인증/작업/CLI 경계 및 후보 5개 누적. 6개 파트 대표 근거 확보, 남은 설치 분기 검토 필요. 제품 변경 없음, 신규 CI 미확인.

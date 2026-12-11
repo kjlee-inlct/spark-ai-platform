@@ -14,7 +14,7 @@
 | SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | IN_PROGRESS | P0.4, P4 |
 | SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
 | SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | REVIEWED (P0.3 범위; P6 미검토) | P0.3, P6 |
-| SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | NOT_RUN | P0.4, P7 |
+| SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | IN_PROGRESS | P0.4, P7 |
 | SA-10 | 외부 소스·이미지·라이선스 | [PROVENANCE-LICENSE](SA-10-PROVENANCE-LICENSE.md) | NOT_RUN | P0.5 |
 | SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | NOT_RUN | P0.6, P0.7 |
 
@@ -44,3 +44,5 @@ P0.4 추가 부분 체크포인트: SA-04 대표 4개 파일 및 SA-05 engine-se
 P0.4 SA-05 추가: sudoers 144개 명령 행 분류, 대표 unit 3개 및 installer/진단 wrapper 부분 검토. SA-05 IN_PROGRESS 유지. SA-06/09 및 남은 설치 분기 미완료.
 
 P0.4 SA-06 추가: proxy/agent relay/vLLM auth/vectors 및 keepalive unit 대표 경계 부분 검토. SA-06 IN_PROGRESS, SA-09 및 남은 설치/권한 분기 미완료.
+
+P0.4 SA-09 추가: cockpit 인증/CSRF/action/job, lifecycle 및 대표 agent/CLI 경계 부분 소스 검토. SA-09 IN_PROGRESS. 6개 대상 파트 모두 대표 근거 누적; 남은 설치/권한 분기 및 단계 1 수용 검토 필요.

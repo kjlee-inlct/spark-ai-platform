@@ -138,3 +138,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 Gateway 대표 경계 분석
 입력 5a0445d00aa2cd7e159e1070ad9338b12639377f, PR #5 OPEN Draft, platform-ci 48818178301 SUCCESS. proxy/agent relay/vLLM auth/vectors 및 keepalive unit 실제 blob/줄 근거 누적. SA06-F01~F06 후보 등록. 0/7 유지, 다음 SA-09 및 남은 설치/권한 분기. 신규 시험/운영 변경 없음.
+
+## 2026-12-12 - P0.4 Cockpit 및 클라이언트 대표 경계 분석
+입력 464dab719567e5b84909fc68a9eb7685ac66d0d9, PR #5 OPEN Draft, platform-ci 48818892669 SUCCESS. cockpit/lifecycle/unit/agent installer/CLI 실제 blob/줄 근거 및 SA09-F01~F05 등록. 0/7 유지. 다음 남은 설치/권한 분기 및 단계 1 수용 검토. 신규 시험/운영 변경 없음.
