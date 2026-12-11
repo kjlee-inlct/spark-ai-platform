@@ -58,3 +58,6 @@ run 48775073387, arm/x86 probe SUCCESS, 실제 merge-ref tree와 head tree 일�
 
 ## P0.3 선별 CPU 시험 준비
 CI-BASELINE.md에 YaRN/KV 합성 fixture 및 대상 코드 4개 전체 소스 검토, 안전 실행 범위와 SA08-F05 revision fallback 관측을 누적했다. 신규 matrix CPU runner 구현; 결과 확인 전 NOT_RUN.
+
+## P0.3 선별 CPU 시험 결과
+run 48780755008 양쪽 성공. AST 6/6 및 YaRN script rc=0, KV 15/15 각각 확인. 실제 merge tree 일치. [CI 기준선 감사](../CI-BASELINE.md)에 원시 JSON 근거 누적. SA08-F05 재현은 다음 단계.

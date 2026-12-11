@@ -63,3 +63,5 @@ P0.3 2/7 유지: 로컬 환경 실측 및 원격 runner probe 구현, 신규 CI 
 P0.3 3/7 완료: arm64/x86 hosted runner 관측 PASS_WITH_LIMITATIONS, run 48775073387. 네트워크 namespace 미수용 및 의존성 부재. CPU 기준선 NOT_RUN.
 
 P0.3 3/7 유지: 선별 AST/CPU fixture 시험 실행 경로 구현, 결과 미확인. SA08-F05 revision fallback 소스 관측.
+
+P0.3 4/7 완료: 선별 CPU/AST 양쪽 PASS_WITH_LIMITATIONS, run 48780755008. 전체 CPU NOT_RUN. 다음 SA08-F05 재현/분류.

@@ -111,3 +111,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-11 - P0.3 선별 CPU 시험 실행 경로
 입력 9dc88e588cbfa6dcf3cfcbaac3a2c317c7efad47, platform-ci 48780153988 SUCCESS. 4개 파일 전체 소스 검토 후 6 AST/2 fixture 실행 경로를 기존 P0.3 matrix에 연결. SA08-F05 발견. 신규 결과 미확인, 단계 4 미완료. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 선별 CPU 시험 결과 수용
+입력 5e729e082f67b75a54313ec85df879831b3df1b2, run 48780755008 SUCCESS. arm 149968230179, x86 149968230524 성공. 실제 merge-ref 189990b713fc350cad87bb7694e24a5ae37ef89b 및 tree 일치 검증. 양쪽 AST 6/6, YaRN script rc=0, KV 15/15 rc=0. 전체 회귀 미실행. 체크리스트 4/7, 다음 SA08-F05 재현. 운영 변경 없음.

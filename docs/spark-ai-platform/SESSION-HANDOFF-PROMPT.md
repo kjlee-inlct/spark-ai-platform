@@ -40,3 +40,6 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.3 CPU 시험 실행 경로 준비
 3/7 유지. 단계 4의 최신 matrix 로그에서 AST 및 YaRN/KV fixture 결과 확인. 실제 종료 코드와 실행 수를 기록한 후 단계 5로 이동.
+
+## P0.3 선별 CPU 시험 완료
+4/7 완료. 다음 첫 미완료는 재현 가능한 실패/기존 결함 분류. SA08-F05 missing-revision 합성 fixture 및 inherited baseline 비교. 기존 시험 실패 없음, 전체 회귀 미실행.
