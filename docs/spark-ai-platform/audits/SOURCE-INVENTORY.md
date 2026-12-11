@@ -31,3 +31,5 @@
 | tools | 23 |
 
 다음: [재사용 매트릭스](REUSE-REFACTOR-MATRIX.md) 보강 및 실행 경로 실제 소스 검토.
+
+실제 소스 분석은 [소스 분석 통합 인덱스](source-analysis/README.md) 아래 기능별 상세 문서에서 관리한다.

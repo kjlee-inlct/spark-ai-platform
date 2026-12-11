@@ -34,3 +34,5 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [CI 정책](workflow/CI-POLICY.md), [시험 규약](workflow/TESTING-STANDARD.md), [검증 게이트](workflow/VERIFICATION-GATES.md), [기존 CI 감사](audits/LEGACY-CI-REVIEW.md).
 
 [P0.2 소스 인벤토리](audits/SOURCE-INVENTORY.md) 및 [재사용 매트릭스](audits/REUSE-REFACTOR-MATRIX.md): 입력 SHA 기준 파일 목록과 초기 분류.
+
+[소스 분석 통합 인덱스](audits/source-analysis/README.md): 기능 파트별 영구 분석 문서의 단일 진입점. 분석 작성·갱신 규칙은 문서 규약 8절.

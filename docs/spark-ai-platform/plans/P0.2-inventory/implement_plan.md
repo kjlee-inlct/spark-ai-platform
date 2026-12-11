@@ -11,6 +11,7 @@ Read BASELINE-AUDIT.md, upstream docs/repo-map.md, recursive Git tree at exact S
 ## Implementation checklist
 - [x] Retrieve tree, confirm truncated=false, distinguish blobs, trees and gitlinks; record SHA and counts.
 - [x] Create machine-readable inventory for every tracked file, with path, blob SHA, category, proposed KEEP/EXTEND/ADAPT/REFACTOR/REPLACE/DEPRECATE/REVIEW and rationale; distinguish inspected source from path-only inference.
+- [x] 소스 분석 인덱스 및 파트별 문서 구조를 등록하고 문서 규약에 연결한다 (문서 구조만 완료, 분석 미완료).
 - [ ] Map launch/stop/cleanup and key dependency entry points for P0.4; flag unresolved files REVIEW.
 - [ ] Compare captured upstream refs/tags, check LFS/submodules and git fsck when local capability exists; record incomplete evidence explicitly.
 - [ ] Validate inventory completeness against tree (no duplicate/missing paths), commit audit and update checklist.
@@ -28,3 +29,5 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
 
 GOV-01 통합 완료: 8d47e5e271bc4320606a4761ff4a74f232974ce3. 예약 브랜치 docs/p0.2-source-inventory. PR #2 Draft; 인벤토리 초안 작성.
+
+파트별 분석은 [통합 인덱스](../../audits/source-analysis/README.md) 및 [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md)에 따른다. P0.2는 실행 진입점 매핑 범위를 우선 검토하며 후속 Task의 상세 감사 범위를 선완료 처리하지 않는다.

@@ -45,3 +45,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 4f28c319bbb99d0d4b53984b3989f6851591208f, PR #2 Draft, 이전 platform-ci run 48743223422 SUCCESS.
 - GitHub recursive tree 조회 및 기준선 비교. 828 blobs, 57 trees, truncated=false. 경로 유일성과 수량 확인; 전체 검증기 및 실제 소스 검토 미완료.
 - SOURCE_ONLY, tag/LFS/fsck 미검증. 다음: 실행 경로 감사 및 독립 검증. 신규 CI는 커밋 후 확인.
+
+## 2026-12-11 - 파트별 소스 분석 문서 규약
+- 입력 2f1b2d61dba52d9a06060b902ff6f730deae79d3, 기존 platform-ci run 48750681125 SUCCESS.
+- 사용자 지시: 통합 인덱스와 기능별 상세 분석 문서의 상시 관리 규칙 추가. SA-01~SA-11 초기 문서 등록; 실제 소스 검토 및 시험 NOT_RUN.
+- 현재 P0.2 유지. 다음: SA-01/02/05 중심의 실행 진입점 실제 소스 검토 및 독립 인벤토리 검증. 신규 CI는 커밋 후 확인.

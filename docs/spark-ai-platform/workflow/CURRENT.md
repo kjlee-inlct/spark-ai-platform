@@ -8,6 +8,7 @@
 - 범위: SOURCE_ONLY
 - 계획: [P0.2](../plans/P0.2-inventory/implement_plan.md)
 - 체크리스트: [task.md](../../../task.md)
+- 분석 기록: [소스 분석 통합 인덱스](../audits/source-analysis/README.md), SA-01~SA-11 초기 구조. 실제 소스 검토 미완료.
 - 다음 작업: 실행/정지/정리 진입점의 실제 소스 검토, 인벤토리 독립 검증 및 부정 시험. 입력 SHA 4f28c319bbb99d0d4b53984b3989f6851591208f.
 - 차단/제약: 전체 CPU 회귀 및 운영 인증 미실행(일반 Merge 필수 아님), 전체 이력·태그·LFS 미검증, 외부 라이선스 감사 미완료.
 - GOV-01 통합 근거: Head 20325118083e519afce06d65adf8cddee4c55281, platform-ci run 48741143690 SUCCESS, PR #1 Merge 검증 완료.

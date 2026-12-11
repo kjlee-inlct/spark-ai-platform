@@ -18,3 +18,5 @@ Read root AGENTS.md, agent.md, rules.md, task.md, then docs/spark-ai-platform/wo
 사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.
 
 현재 GOV-01 통합 완료, P0.2 인벤토리 초안 작성, 실제 실행 경로 검토 및 독립 검증 미완료. CURRENT 및 원격 PR 상태를 기준으로 재개한다.
+
+모든 소스 분석은 [통합 인덱스](audits/source-analysis/README.md)의 파트별 상세 문서에 기록하고 문서 규약 8절을 적용한다. 미검토 파트는 NOT_RUN으로 유지한다.

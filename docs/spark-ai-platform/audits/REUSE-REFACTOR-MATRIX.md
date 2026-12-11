@@ -13,3 +13,5 @@
 | .github | REVIEW | P0.3 CI 기준선 |
 
 실제 소스의 launch/stop/cleanup 호출 연결은 다음 단계에서 검토한다. 미검토 파일을 확정 KEEP 또는 구현 완료로 해석하지 않는다.
+
+실제 소스 검토 근거는 [파트별 분석 인덱스](source-analysis/README.md)에서 연결하며 이 매트릭스는 후보 판단 요약만 유지한다.
