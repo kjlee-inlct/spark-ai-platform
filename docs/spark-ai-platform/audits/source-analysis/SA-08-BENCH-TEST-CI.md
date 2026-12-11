@@ -1,6 +1,6 @@
 # SA-08 - Benchmark·테스트·CI
 
-상태: NOT_RUN / SOURCE_ONLY. 관련 Task: P0.2, P0.3, P6.
+상태: REVIEWED (P0.3 CI/선별 CPU 범위) / SOURCE_ONLY. P6 Benchmark 미검토. 관련 Task: P0.2, P0.3, P6.
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
@@ -70,3 +70,6 @@ run 48792252717, 양쪽 동일 blob 실행 및 실제 tree 일치. YaRN rc=0/다
 
 ## P0.3 기준선 근거 정리
 run 48792987815 policy 및 양쪽 재현 재확인. CI-BASELINE.md에 전체 실행/제외 판정, 누적 run 링크, 변경 범위 기록. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, SA08-F05 OPEN/safety FAIL. 마지막 분석 마감 대기.
+
+## 2026-12-11 — P0.3 분석 마감
+입력 13dd02721552ff40b9c28d1afdd3c6c4c9316a77. [CI 기준선 감사](../CI-BASELINE.md)의 실제 근거와 run 48797154849 재검증으로 P0.3 범위 REVIEWED. 초기 NOT_RUN 기록과 이후 분석/실패 결과는 역사적 근거로 보존한다. 신규 PR 전용 환경/CPU/재현 도구는 소스 검토와 시험 관측으로 분류한다. 전체 Benchmark 및 미검토 suite는 P6 등 후속 범위로 남긴다. SA08-F01 안내 반영, F02/F03 제한 유지, F04/F05 P0.4 위험 감사 후보, F05 P1 fail-closed 후보. F05 안전 FAIL/OPEN, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED. 소스 분석 마감 완료.

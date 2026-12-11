@@ -52,3 +52,6 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.3 기준선 근거 정리 완료
 6/7 완료. 첫 미완료 소스 분석 마감 및 통합 인덱스 갱신. 기존 기록 및 SA08-F05 OPEN 유지. task.md 및 종료 문서를 동일 PR #3에서 완료한 후 최종 head CI/리뷰/Merge 조건 확인.
+
+## P0.3 종료 산출물 완료
+7/7 DONE. PR #3 최종 head의 필수 CI와 변경 관련 시험 및 diff를 확인하고 조건 충족 시 develop에 merge commit 방식으로 통합한다. 실제 통합 확인 후 P0.4를 시작한다. SA08-F04/F05 후속 감사, F05 OPEN/안전 FAIL, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED 유지.

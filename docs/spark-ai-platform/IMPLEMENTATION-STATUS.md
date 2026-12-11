@@ -71,3 +71,5 @@ P0.3 4/7 유지: SA08-F05 원본 blob 동일 확인, 양쪽 재현/대조군 관
 P0.3 5/7 완료: SA08-F05 INHERITED_DEFECT_REPRODUCED, safety FAIL, KV 대조군 PASS, run 48792252717. 제품 수정 없음. 다음 기준선/CI 근거 정리.
 
 P0.3 6/7 완료: 누적 CI 근거와 실행/제외 판정 정리. 최신 입력 run 48792987815 SUCCESS. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, SA08-F05 OPEN. 마지막 분석 마감 및 동일 PR 종료 문서 대기.
+
+P0.3 DONE (산출물 7/7), SA-08 P0.3 범위 REVIEWED. 입력 run 48797154849 SUCCESS. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED, SA08-F05 OPEN. PR #3 최종 head CI/diff 및 통합 대상; 실제 통합 미확정.

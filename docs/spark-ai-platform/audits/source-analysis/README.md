@@ -13,7 +13,7 @@
 | SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | IN_PROGRESS | P0.4, P3 |
 | SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | NOT_RUN | P0.4, P4 |
 | SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
-| SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | IN_PROGRESS | P0.3, P6 |
+| SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | REVIEWED (P0.3 범위; P6 미검토) | P0.3, P6 |
 | SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | NOT_RUN | P0.4, P7 |
 | SA-10 | 외부 소스·이미지·라이선스 | [PROVENANCE-LICENSE](SA-10-PROVENANCE-LICENSE.md) | NOT_RUN | P0.5 |
 | SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | NOT_RUN | P0.6, P0.7 |
@@ -32,3 +32,6 @@
 SA-01/02/05 주요 진입점 범위 완료, 전체 파트 IN_PROGRESS 유지. 나머지 NOT_RUN. [변경 및 보존 검토](../P0.2-CLOSURE.md). 후속 분석은 Task 배치에 따른다.
 
 P0.3 시험 전 SA-08 소스 검토 누적 완료. 상세 인벤토리 및 실행 검증은 후속 체크리스트에서 진행한다.
+
+## P0.3 마감
+SA-08의 CI/선별 CPU 범위 REVIEWED. [기준선 근거](../CI-BASELINE.md), SA08-F05 기존 결함 OPEN, 전체 CPU NOT_RUN. P6 Benchmark 및 기타 미검토 범위는 후속 분석 대상으로 유지한다. 기존 기록 보존.

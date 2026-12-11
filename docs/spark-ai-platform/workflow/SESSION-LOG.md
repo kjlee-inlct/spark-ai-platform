@@ -123,3 +123,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-11 - P0.3 기준선 근거 정리
 입력 15408a0f552a1b4903f7d5a47543344757d971b4, run 48792987815 SUCCESS. policy 19 tests OK 및 양쪽 AST/YaRN/KV/결함 재현 재확인, merge ref/tree 일치. 누적 CI 9건 및 미실행 사유, 15개 변경 경로 분류 기록. 체크리스트 6/7, 마지막 분석 마감 대기. 제품/운영 변경 없음.
+
+## 2026-12-11 - P0.3 동일 PR 종료 문서
+입력 13dd02721552ff40b9c28d1afdd3c6c4c9316a77, run 48797154849 SUCCESS, 양쪽 선별 시험 및 결함 재현 재확인, merge-ref tree 일치. 단계 7 분석 마감, 7/7 및 task.md/계획 DONE, CURRENT/라우팅/상태/인수인계 동기화. 최종 head CI 및 diff 검토 후 PR #3 통합 대상. 기존 결함/제한 보존, 운영 변경 없음.

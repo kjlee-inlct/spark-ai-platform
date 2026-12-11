@@ -1,6 +1,6 @@
 # P0.3 — CI and CPU baseline
 
-Status: IN_PROGRESS. Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
+Status: DONE (산출물 수용; PR 통합은 원격 확인). Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Reproduce inherited CPU baseline and assess CI side effects.
@@ -16,7 +16,7 @@ Read docs/TESTING.md, tools/ci-local.sh and all .github/workflows.
 - [x] Investigate reproducible failures, separate inherited from new; do not weaken tests to pass.
 - [x] Record baseline and CI run URLs or NOT_RUN with blocker.
 
-- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+- [x] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 audits/CI-BASELINE.md; sanitized test evidence.
@@ -53,3 +53,5 @@ GOV-01의 CI 변경 이후 최신 정책에 따라 전체 회귀 기준선을 �
 2026-12-11: 단계 5 완료. run 48792252717 양쪽 SA08-F05 재현, 원본 동일 blob 확인, INHERITED_DEFECT_REPRODUCED / safety FAIL, KV 대조군 PASS. 제품 수정 없음, P0.4/P1 후속 후보. 다음 첫 미완료: 기준선 및 CI 근거 기록.
 
 2026-12-11: 단계 6 완료. CI-BASELINE.md에 누적 9개 CI run 및 최신 policy/양쪽 CPU/결함 재현 근거, 미실행 사유, 변경 범위 정리. 다음 첫 미완료: 소스 분석 마감 및 통합 인덱스 갱신. P0.3 종료 문서는 동일 PR #3에서 처리.
+
+2026-12-11: 단계 7 완료, 7/7. 입력 13dd02721552ff40b9c28d1afdd3c6c4c9316a77, run 48797154849 SUCCESS. SA-08 P0.3 범위 REVIEWED, 전체 CPU NOT_RUN, SA08-F05 OPEN. 동일 PR #3 종료 문서 반영. 최종 head CI 및 diff 검토 후 통합; 다음 P0.4는 통합 확인 후 시작.
