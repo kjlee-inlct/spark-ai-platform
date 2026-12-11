@@ -29,3 +29,6 @@ GitHub branches?per_page=100 응답: origin 7개, upstream 3개. 현재 관측�
 
 ## 재개
 접근 가능한 격리 clone에서 기존 migration manifest와 refs/tags 비교, git fsck --full, LFS pointer 및 object 검증을 수행한다. 기존 [기준선 감사](../BASELINE-AUDIT.md)의 명령과 정책을 유지한다. 현재 전체 이력 parity는 미검증이며 P0.2 이력 체크는 미완료 상태를 유지한다. 운영 변경 없음.
+
+## 2026-12-11 / 차단 해소 시도: 격리 CI
+기준 929be41ec11ffad4b85213f3adbed9715bfa6e05, 기존 platform-ci 48755301870 SUCCESS. 로컬 DNS 및 connector tag 제한을 우회하기 위해 P0.2 PR에 한정된 격리 runner의 이력 근거 job을 추가한다. tools/git_history_audit.py는 공개 refs/tags 및 peeled ref를 읽고, 전체 checkout 여부, 기준 객체, HEAD 조상 관계, git fsck --full, 로컬 LFS pointer 목록을 확인한다. 모델/LFS object 다운로드 및 운영 변경은 수행하지 않는다. LFS object 무결성 및 최초 migration manifest는 여전히 미확인이다. 신규 job 실행 결과는 아직 NOT_RUN이며 기존 제한 기록은 보존한다. 전체 parity 성공으로 해석하지 않는다.

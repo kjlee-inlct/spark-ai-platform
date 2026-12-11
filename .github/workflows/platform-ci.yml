@@ -35,3 +35,17 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python3 tools/platform_ci.py --syntax --base "$BASE"
+  history-evidence:
+    if: github.event_name == 'pull_request' && github.head_ref == 'docs/p0.2-source-inventory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: 이력 감사 비교 로직 시험
+        run: python3 tests/test_git_history_audit.py
+      - name: 격리 checkout 및 공개 ref 이력 근거
+        run: python3 tools/git_history_audit.py --remote

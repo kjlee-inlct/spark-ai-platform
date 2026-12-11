@@ -75,3 +75,8 @@ Append one entry per meaningful checkpoint. Never rewrite prior evidence; correc
 - 입력 1fcb9864c3aa0342ae91b155493bae380102175d, platform-ci run 48754384842 SUCCESS.
 - 이력 항목보다 후속 인벤토리 검증을 먼저 진행한 순서 오류를 정정하고 첫 미완료 항목으로 복귀했다. 기존 완료 증거는 유지한다.
 - 실제 upstream/origin branch 및 기준 tree 대조, tags 요청, 로컬 git ls-remote와 LFS CLI 확인. DNS/endpoint 제한으로 전체 이력 및 fsck 미완료. 상세는 [이력 감사](../audits/GIT-HISTORY-PARITY.md).
+
+## 2026-12-11 - 이력 검증 차단 해소 시도
+- 입력 929be41ec11ffad4b85213f3adbed9715bfa6e05; platform-ci 48755301870 SUCCESS.
+- 첫 미완료 이력 항목에 집중하여 P0.2 PR 전용 읽기 전용 history-evidence job, 감사 도구 및 비교 단위시험 추가. 기존 policy job은 보존.
+- 신규 CI 결과 미확인; 초기 migration manifest 및 LFS object 검증 미완료. 후속 체크리스트 진행하지 않음.
