@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.5-01.md](SESSION-LOG-P0.5-01.md). 다음 부분 체크포인트부터 이 파일에 날짜/Task/입력 SHA/실제 근거/제약/다음 작업을 추가한다. 크기 기준 도달 시 다음 순번 파일을 만들고 인덱스를 갱신한다.
 
 ## 최신 체크포인트
-2026-12-13 문서 크기 정리 C: 입력 4ec329f4c8974e29d71d5352d8927adcb152a6d5, PR #6 Draft, platform-ci 49005227227 SUCCESS, 이전 SA-01 분할 원격 diff 확인. CI-BASELINE 원문 36843 bytes/672줄을 5개 주제별 상세로 분할, 원래 경로 및 기존 P0.3 FAIL/후속 P0.4 PASS/미실행 상태 보존, 재결합 EXACT. 신규 CI 및 원격 검증 대기. 다음 문서 정리 SA 통합 인덱스/SA-02, 감사 재개 P0.5-2 SA-10, 1/8 유지. 제품·시험·운영 변경 없음.
+2026-12-13 문서 크기 정리 D: 입력 468244601d91515b39ad77a2490b5535c5def9f2, PR #6 Draft, platform-ci 49005394155 SUCCESS, 이전 CI-BASELINE 분할 원격 diff 확인. SA 통합 인덱스 원문 35664 bytes/188줄을 5개 이력 구간으로 분할(정확한 bytes는 등록부), 대표 경로 및 SA-01~11 상태/링크 유지, 재결합 EXACT. 신규 CI 및 원격 검증 대기. 다음 SA-02 분할 및 최종 문서 정합성 확인, 감사 재개 P0.5-2 SA-10, 1/8 유지. 제품·시험·운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
