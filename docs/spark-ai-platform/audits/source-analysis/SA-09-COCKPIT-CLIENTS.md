@@ -42,3 +42,6 @@ dashboard/, clients/, tools/
 - SA09-F05: Agent 자동 승인 설정, relay/CLI 자격증명 및 endpoint 신뢰 경계, 최소 권한과 외부 요청 통제를 검토한다. P4/P7.
 
 재사용 판단 REVIEW. 기존 인증, 입력 제한, 감사, 작업 직렬화 및 dry-run 보호를 보존하고 단일 runtime authority로 통합하는 계약 검토. SA-06 relay, SA-05 sudoers와 교차 참조. 전체 action/delete/stop/실패 처리 및 다른 clients/tools 상세는 미완료. 신규 실행 시험 NOT_RUN. 실제 키/서비스/네트워크 변경 없음.
+
+## 2026-12-12 / P0.4 단계 2 UI Load 보완
+기준 b913c75126a4282c751a8b20653171fb6e847cce. dashboard/static/js/base.js / 9cbcfa809d7451f02ce48501f583d14989449cb4: 1184-1187,1325-1449,1548-1557,1634-1698. 실제 browser-side 순차 job orchestration, 실패 시 index 유지, 현재 step 이후 페이지 종료 중단 안내, booting 완료 메시지 확인. SA09-F06: 부분 적용 및 재시도/ready 계약 검토(P3/P7/P8), [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md). 실제 UI 시험 NOT_RUN.

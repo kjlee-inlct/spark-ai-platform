@@ -76,3 +76,6 @@ PR #5 Draft, 1/7. 첫 미완료는 실행/정지/재시작/정리/다운로드/�
 
 ## P0.4 단계 2 초기 산출물
 PR #5 Draft, 1/7. Runtime/Installer audit 초안 생성. 다음 UI Load orchestration, registry 삭제 내부, 나머지 installer/CLI 호출 추적 및 단계 2 수용 판정. 직전 CI 48822149544 SUCCESS; 신규 head 확인.
+
+## P0.4 단계 2 UI/Registry 보완
+PR #5 Draft, 1/7. UI Load/Registry 삭제 내부 근거 누적. 다음 나머지 installer/CLI 호출 경로 및 단계 2 수용 검토. 직전 CI 48824451297 SUCCESS; 최신 head 재확인.

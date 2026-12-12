@@ -19,3 +19,13 @@
 
 ## 미완료
 단계 2는 아직 완료 아님. UI Load의 실제 orchestration 순서, registry deletion 내부 및 전체 lane installer 분기, 외부 CLI/tool, scheduled workflow 연계 경로를 확인한다. 단계 3/4에서 권한/경로 인벤토리와 우회 경로를 독립 검토한다. 단계 6에서 기존 후보와 중복 없이 위험 등록부 연결. 운영 인증 NOT_CERTIFIED.
+
+## 2026-12-12 단계 2 보완: 브라우저 Load 및 registry 삭제 내부
+입력 b913c75126a4282c751a8b20653171fb6e847cce. 실제 조회 blob/줄 기준.
+
+| 경로 / blob | 줄 | 호출 및 부작용 |
+|---|---|---|
+| dashboard/static/js/base.js / 9cbcfa809d7451f02ce48501f583d14989449cb4 | 1184-1187,1325-1365,1367-1449,1548-1557,1634-1698 | runAction POST /api/action, beside/main journey 조건부 prepare/apply_pending/switch/enable/stop/start/restart. 브라우저가 독립 Job마다 202 수신 및 waitJob, 첫 실패 중단, 실패 index 재시도. stop 후 상태 대기. 페이지 종료 시 현재 step 이후 중단, 이전 변경 자동 rollback 근거 없음. 완료 메시지는 booting이며 API ready 판정 아님. |
+| dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 368-406,428-461,464-558,561-584,587-623 | revision ref 검사, symlink 대상 집합 차집합 및 own blobs 제한; repo plan의 최근 incomplete 검사, kept path/공유 refs/inode 집계/권한 확인. apply는 realpath repo rmtree, lock 폴더 제거, 개별 unlink, 공유 blob/.refs/.lock 제거 및 refs tmp/replace 순서. 전체 계획과 적용 사이 단일 transaction/lease 미확인. |
+
+SA09-F06 후보: 브라우저 orchestration의 부분 적용, job 사이 독립 요청/세션 종료, retry와 ready 판정 경계 (P3/P7/P8). SA04-F07 후보: registry 삭제의 관측-적용 간 경쟁, 최근 incomplete/refs/경로 신뢰와 lock 제거, 부분 실패 복구 계약 (P2/P3/P5). 실제 경쟁/삭제 재현 NOT_RUN. 기존 보호 기능을 보존하며 후속 위험 등록부에서 중복 검토한다. 추가 엔진 installer 및 CLI 경로 추적은 남아 있다.

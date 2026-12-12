@@ -44,3 +44,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 1 범위 한정 수용: 지정 6개 파트의 실제 대표 소스와 공통 설치/권한 helper 보완 근거 확보. 소유권/실패 처리/외부 부작용 초기 조사 충족. 전체 파트 IN_PROGRESS 유지, 나머지 호출 추적/권한/보안/위험 등록부 및 마감은 미완료. 직전 CI 48821592781 SUCCESS. 신규 실행 시험 NOT_RUN. 1/7.
 
 2026-12-12 단계 2 부분 체크포인트: Runtime/Installer audit 초기 생성 및 cockpit 삭제/fetch helper 실제 근거 기록. 1/7 유지; UI Load, registry 내부, 나머지 installer/CLI 추적 미완료. 직전 CI 48822149544 SUCCESS. 실행 시험 NOT_RUN.
+
+2026-12-12 단계 2 부분 체크포인트: UI Load/Registry 삭제 내부 근거 및 후보 2개 누적. 1/7 유지; 나머지 installer/CLI 추적 미완료. 직전 CI 48824451297 SUCCESS. 실행 시험 NOT_RUN.

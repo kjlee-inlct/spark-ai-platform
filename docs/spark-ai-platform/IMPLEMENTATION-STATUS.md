@@ -87,3 +87,5 @@ P0.4 0/7 유지: PR #5 직전 head 464dab719567e5b84909fc68a9eb7685ac66d0d9 plat
 P0.4 1/7: PR #5 직전 head c9ac08724f60703a3c9d765bb5c038caf5b65c11 platform-ci 48821592781 SUCCESS. 공통 설치/권한/복구 근거 및 후보 5개 추가. 단계 1 범위 한정 수용, 나머지 호출/권한/보안 감사 미완료. 제품 변경 없음, 신규 CI 미확인.
 
 P0.4 1/7 유지: 단계 2 호출 경로 초기 산출물 2개 생성, 삭제 및 fetch helper 근거 연결. 직전 head 6d21afdf792bc1007697ddb6d61c43c5d21196d8 CI 48822149544 SUCCESS. 신규 CI 미확인, 운영 변경 없음.
+
+P0.4 1/7 유지: UI Load/Registry 삭제 내부 실제 소스 근거와 후보 2개 누적. 직전 head b913c75126a4282c751a8b20653171fb6e847cce CI 48824451297 SUCCESS. 남은 installer/CLI 호출 경로 미완료. 신규 CI 미확인.

@@ -147,3 +147,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 단계 2 호출 경로 초안
 입력 6d21afdf792bc1007697ddb6d61c43c5d21196d8, PR #5 Draft, CI 48822149544 SUCCESS. RUNTIME-OWNERSHIP-AUDIT/INSTALLER-AUDIT 생성, cockpit 삭제 및 fetch helper 실제 소스 범위 추가. 1/7 유지. UI Load, registry 내부, 나머지 installer/CLI 경로 미완료. 신규 실행 시험 NOT_RUN.
+
+## 2026-12-12 - P0.4 단계 2 UI/Registry 상세 추적
+입력 b913c75126a4282c751a8b20653171fb6e847cce, PR #5 Draft, CI 48824451297 SUCCESS. UI Load orchestration 및 Registry 삭제 내부 소스 근거를 Runtime audit와 SA-04/09에 연결. SA09-F06/SA04-F07 후보 추가, 1/7 유지. 신규 실행 시험 NOT_RUN. 다음 installer/CLI 경로.
