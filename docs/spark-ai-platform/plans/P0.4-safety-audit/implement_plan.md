@@ -46,3 +46,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 2 부분 체크포인트: Runtime/Installer audit 초기 생성 및 cockpit 삭제/fetch helper 실제 근거 기록. 1/7 유지; UI Load, registry 내부, 나머지 installer/CLI 추적 미완료. 직전 CI 48822149544 SUCCESS. 실행 시험 NOT_RUN.
 
 2026-12-12 단계 2 부분 체크포인트: UI Load/Registry 삭제 내부 근거 및 후보 2개 누적. 1/7 유지; 나머지 installer/CLI 추적 미완료. 직전 CI 48824451297 SUCCESS. 실행 시험 NOT_RUN.
+
+2026-12-12 단계 2 부분 체크포인트: 20개 installer 진입점 및 대표 CLI/외부 도구 근거 추가. 1/7 유지; 단계 2 수용 범위 확인 및 누락 경로 검토 필요. 직전 CI 48913987912 SUCCESS. 실행 시험 NOT_RUN.

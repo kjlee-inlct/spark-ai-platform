@@ -45,3 +45,5 @@ dashboard/, clients/, tools/
 
 ## 2026-12-12 / P0.4 단계 2 UI Load 보완
 기준 b913c75126a4282c751a8b20653171fb6e847cce. dashboard/static/js/base.js / 9cbcfa809d7451f02ce48501f583d14989449cb4: 1184-1187,1325-1449,1548-1557,1634-1698. 실제 browser-side 순차 job orchestration, 실패 시 index 유지, 현재 step 이후 페이지 종료 중단 안내, booting 완료 메시지 확인. SA09-F06: 부분 적용 및 재시도/ready 계약 검토(P3/P7/P8), [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md). 실제 UI 시험 NOT_RUN.
+
+P0.4 단계 2 추가: 독립 CLI config merge/restart/SSH pair 변경을 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 연결. SA09-F07 부분 적용 및 원격 일관성 후보. 실행 NOT_RUN.

@@ -29,3 +29,17 @@
 | dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 368-406,428-461,464-558,561-584,587-623 | revision ref 검사, symlink 대상 집합 차집합 및 own blobs 제한; repo plan의 최근 incomplete 검사, kept path/공유 refs/inode 집계/권한 확인. apply는 realpath repo rmtree, lock 폴더 제거, 개별 unlink, 공유 blob/.refs/.lock 제거 및 refs tmp/replace 순서. 전체 계획과 적용 사이 단일 transaction/lease 미확인. |
 
 SA09-F06 후보: 브라우저 orchestration의 부분 적용, job 사이 독립 요청/세션 종료, retry와 ready 판정 경계 (P3/P7/P8). SA04-F07 후보: registry 삭제의 관측-적용 간 경쟁, 최근 incomplete/refs/경로 신뢰와 lock 제거, 부분 실패 복구 계약 (P2/P3/P5). 실제 경쟁/삭제 재현 NOT_RUN. 기존 보호 기능을 보존하며 후속 위험 등록부에서 중복 검토한다. 추가 엔진 installer 및 CLI 경로 추적은 남아 있다.
+
+## 2026-12-12 단계 2: 독립 CLI 및 외부 도구
+입력 6e07ce83959ef7bd4e8fe2aa790041bcb20e8a46. 실제 소스 선별 조회.
+| 파일 / blob | 줄 | 호출 및 권한 |
+|---|---|---|
+| clients/oc-fit-limits.py / 164c4260b2e419849735713fdc5c03bc144ab5d2 | 225,252-267,505-574 | 사용자 config 복수 파일 merge, rc 누적, 조건부 agent sudo restart 및 pi-gen. 개별 파일 성공과 전체 적용 별개. |
+| clients/oc-merge-limits.py / d6324ee409e58b094dbb62680c2cd193edda6cfa | 374,411-414,1384 | config replace/unlink 관련 진입점 선별 확인; 전체 permission/backup 분기 미검토. |
+| clients/pi-gen.py / d051f60c19e19e33c07391e422c5c43ca871d03f | 69-84 | config 파일 교체 및 임시 파일 정리 진입점. |
+| clients/pair.py / 4a2bb0ea269c7685621f80dc24483e0c26bd2e6f | 123-144,466-479,646-683 | local config 교체/삭제, SSH remote 실행 (strict host key), local 제거 후 remote 실패 안내; 양쪽 동시 성공 보장 아님. |
+| tools/mirror-pins.sh / 940fd1294cc26225566c2f4aca71f19a743f80f0 | 104-135,152-161 | HF snapshot download/create_repo/upload_folder/create_tag 및 파일 metadata 비교; registry imagetools create. 외부 쓰기 권한, 실제 실행 미승인. |
+| tools/check-pins.sh / 1bef47f017adad9e1d08286224f83a481fbf368e | 143-161,258-288,335,382,407,431 | 외부 HTTP 조회/credential 전달 경계. 단계 3/5 추가 검토. |
+| tools/ci-local.sh / 2b77ea76e0a8f430a7c534b090dde30b3fb41741 | 159-170,239-285 | workflow 명령 실행 및 detached worktree 생성/제거/prune 진입점. 실제 실행 없음. |
+
+SA09-F07 후보: 복수 client config의 부분 적용, agent restart 및 remote pair 변경의 일관성(P7/P8). SA01-F09 후보: mirror 외부 쓰기/별도 승인 및 provenance(P0.5/P8). 기존 위험 후보와 후속 통합 검토. 모든 CLI 하위 분기 및 workflow 상세는 미완료. 단계 2 수용 판정 전에 추가 범위 점검 필요.

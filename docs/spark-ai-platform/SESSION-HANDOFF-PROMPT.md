@@ -79,3 +79,6 @@ PR #5 Draft, 1/7. Runtime/Installer audit 초안 생성. 다음 UI Load orchestr
 
 ## P0.4 단계 2 UI/Registry 보완
 PR #5 Draft, 1/7. UI Load/Registry 삭제 내부 근거 누적. 다음 나머지 installer/CLI 호출 경로 및 단계 2 수용 검토. 직전 CI 48824451297 SUCCESS; 최신 head 재확인.
+
+## P0.4 단계 2 installer/CLI 추가
+PR #5 Draft, 1/7. 20개 installer 진입점 및 대표 CLI/외부 도구 근거 누적. 다음 단계 2 수용 범위와 남은 경로 검토. 직전 CI 48913987912 SUCCESS; 최신 head 재확인.

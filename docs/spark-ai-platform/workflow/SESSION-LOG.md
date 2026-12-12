@@ -150,3 +150,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 단계 2 UI/Registry 상세 추적
 입력 b913c75126a4282c751a8b20653171fb6e847cce, PR #5 Draft, CI 48824451297 SUCCESS. UI Load orchestration 및 Registry 삭제 내부 소스 근거를 Runtime audit와 SA-04/09에 연결. SA09-F06/SA04-F07 후보 추가, 1/7 유지. 신규 실행 시험 NOT_RUN. 다음 installer/CLI 경로.
+
+## 2026-12-12 - P0.4 단계 2 installer/CLI 추가
+입력 6e07ce83959ef7bd4e8fe2aa790041bcb20e8a46, PR #5 Draft, CI 48913987912 SUCCESS. 20개 installer 모드/변경 호출 행 및 대표 CLI/외부 도구 근거 기록. SA01-F09/SA09-F07 추가. 1/7 유지, 다음 단계 2 수용 범위 및 미검토 경로 확인. 신규 실행 시험 NOT_RUN.

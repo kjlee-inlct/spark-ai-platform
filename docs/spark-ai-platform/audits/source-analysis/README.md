@@ -53,3 +53,5 @@ P0.4 SA-09 추가: cockpit 인증/CSRF/action/job, lifecycle 및 대표 agent/CL
 P0.4 단계 2 초기 산출물: [Runtime ownership audit](../RUNTIME-OWNERSHIP-AUDIT.md), [Installer audit](../INSTALLER-AUDIT.md). 기존 상세 근거 유지, 호출 경로 추가 검토 필요.
 
 P0.4 단계 2 보완: UI Load와 Registry 삭제 내부 실제 소스 근거 누적. SA09-F06 및 SA04-F07 후보 추가. 단계 2 미완료.
+
+P0.4 단계 2 추가: 20개 installer 진입점 및 대표 CLI/외부 도구 호출 근거 누적. SA01-F09/SA09-F07 후보. 단계 2 수용 검토 미완료.
