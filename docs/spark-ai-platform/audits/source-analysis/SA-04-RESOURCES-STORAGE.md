@@ -89,3 +89,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 E4 교차 근거
 입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 694-717,978-985,1370-1422,1533-1545,2298-2305,2460-2604: room/cache/ref/target+draft 및 shared image, fetch와 stage 분리, storage 변경은 fetch-only에도 존재. SA04-F12/F13/F15 및 SA01-F17 연결. 정적 소스/문서만, 실행 제외.
+
+## P0.4-1 F-A 교차 근거
+입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. build-image.sh local base/tag/manifest, CAKE IFB 및 공유 qdisc 귀속. SA01-F27/F28. 정적 문서만.

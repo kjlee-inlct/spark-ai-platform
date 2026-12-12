@@ -56,3 +56,6 @@ servers/, dashboard/agent_relay.py
 
 ## P0.4-1 E4 교차 근거
 입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 2818-2835,2859-2929: 새 proxy ceiling 유지/legacy override+restart, client nominal limits 선행 및 이후 fit 안내. Agent 재시작과 Engine readiness 독립. SA06-F07 및 SA09 연계. 정적 소스/문서만, 실행 제외.
+
+## P0.4-1 F-A 교차 근거
+입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. dashboard health curl -s, agent loopback health 문자열 및 relay 401 일부 주소 성공. SA01-F26; host network extras 별도 승인. 정적 문서만.

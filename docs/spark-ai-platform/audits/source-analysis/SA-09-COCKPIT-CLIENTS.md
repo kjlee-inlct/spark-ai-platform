@@ -74,3 +74,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## P0.4-1 E4 교차 근거
 입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 98-111,763-812,1035-1087,2104-2125,2841-2929,2955-2956: clients-only target/window/name 갱신 및 Agent restart, fetched 취소 경계, off marker, nominal limit와 실제 pool/record 분리. SA09-F05/F09 연결. 정적 소스/문서만, 실행 제외.
+
+## P0.4-1 F-A 교차 근거
+입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. agent credential truncate migration, auto permission 상속/override, PATH 및 profile, dashboard 재설치/relay check. SA01-F26. 정적 문서만.

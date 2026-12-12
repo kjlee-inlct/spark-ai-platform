@@ -111,3 +111,6 @@ SA02-F06 (신규 상세 소스 후보 / OBSERVED_SOURCE): 탐색 결과 없음�
 
 ## P0.4-1 E4 교차 근거
 입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 106-111,179,502-579,2614-2810,2933-2964: fetched 출력과 실제 적용/serving 분리, pending 및 boot 순차 변경, 마지막 active unit 관측과 전체 rollback/lease 구분. SA02-F05/F06/F07 보강. 정적 소스/문서만, 실행 제외.
+
+## P0.4-1 F-A — 독립 설치 및 host lifecycle 교차 근거
+입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A의 dashboard/agent install enable/restart/postcheck 및 독립 CAKE/Chromium/CVE extras 설치·제거, image build/tag 경계 참조. SA02-F04/F05/F06 및 SA01-F26~F28 연결. 특히 host 정책의 이전 상태 복원과 성공 문구를 구분한다. F-B UI/자동 mutation 및 실제 caller 마감 잔여. 실행 제외.

@@ -579,3 +579,26 @@ E3 주요 분기 기록 완료. E4 및 F/G/H 교차 누락 확인 잔여. 사용
 - SA06-F07/SA09-F05/F09 연결: 2818-2835 proxy restart와 2859-2929 client/Agent/PI 변경은 Engine 재시작과 독립. clients-only에서도 Agent restart 가능(806,1081,2120); off marker 및 name-only 보호 보존. 2955-2956 conformity choose 실패를 무시하므로 installed record와 실제 선택 일치 보증 아님.
 - 모드별 부작용: fetch는 cache/ref 다운로드 허용 및 fetched에서 후속 unit/boot/client 분기 종료; clients-only는 5 target의 구성 변경/Agent restart 허용, Engine/boot 변경 분기 생략; 일반 switch는 unit/boot/client 및 일부 proxy 변경을 수행하나 target Engine 직접 stop/start는 안내/별도 caller 책임. 실제 운영, 다운로드, fixture 작성/실행 모두 제외.
 E4 주요 분기 지도 기록 완료. 다음 F SA01/02 수용 기준별 누락·호출자 연결·기존 기록 정합성 검토, G SA04/05/06/09, H 최종 검토. P0.4-1 OPEN, 5/8, MERGE_HOLD.
+
+## 2026-12-12 P0.4-1 F-A — dashboard/agent installer 및 독립 host extras
+입력 b3efe51149e6a841962e4e905cd9d4e90090d227, CI 48983489120 SUCCESS. 기존 A~E 근거 보존. 다음 파일의 실제 본문에서 설치/삭제/오류/복구 경계를 추적했다. 실행하지 않았다.
+| 경로 / blob SHA | 줄 | 확인한 경계 |
+|---|---|---|
+| dashboard/install-dashboard.sh / c87926af58eef482f89482a012604d51b41bd19e | 20-70,74-109,123-158 (159행) | root guard, 환경/기존 unit 설정 상속, 숫자 port와 IPv4/agent bind 검증, AST 검사 두 Python 파일, mtime stale 판단, sed template render 및 placeholder 검사, unit 설치→privileged wrapper 설치→visudo 검증/sudoers 설치→enable --now→try-restart→health. 단일 transaction 아님. remove 명령 출력만. |
+| dashboard/install-agent.sh / 4c08e61586cdaec9e1051df9c6b8ee5fe2ca013c | 36-135,138-166,176-240,255-305,307-364,367-404 (405행) | installed port/bind/profile 상속, OpenCode executable 및 serve 지원 검사, 0600 credential 생성/기존 비밀번호 보존, v2 username 직접 truncate rewrite, max-output/auto permission 및 PATH 구성, unit render/install/reload/enable, auth health 및 version/mtime/hash 기반 restart, dashboard 재설치 호출 및 relay 401 검사. 일부 주소 성공이면 종료 가능. |
+| tools/extras/cake-ingress/setup.sh / 2d5ca328e96bad813a9d0b5c771ba898bdd02b17 | 16-43 (49행) | default interface/대역폭 검증, helper+unit 설치/enable 및 상태 확인, uninstall stop 실패 무시 후 제거. |
+| tools/extras/cake-ingress/cake-ingress / 1746c12f3dcd06c907a5708eb96cf65432b51c64 | 28-105 | 기본 IFB, 모듈/링크/qdisc 설정, 기존 qdisc teardown, 실패 시 teardown, stop 및 상태 검사. interface/qdisc 전용 소유권 및 이전 설정 복원 없음. |
+| tools/extras/cake-ingress/cake-ingress.service.template / 925a0fa6c20be2e181f64f70aab566f7dce61f9b | 1-16 | network-online 이후 oneshot, RemainAfterExit, start/stop. |
+| tools/extras/chromium-sandbox/setup.sh / ec454099123c5fba5d3a416de3baf10ec3697fe3 | 25-46 (49행) | sysctl 존재/현재값 확인, config 설치 및 적용 후 검증, uninstall 고정값 복원 시도 실패 무시. 이전 값/파일 provenance 보존 없음. |
+| tools/extras/chromium-sandbox/99-chromium-userns.conf / 940dc9b400effeb44b00572e4acaaf02df4f9496 | 3 | host-wide unprivileged userns restriction 변경. 별도 보안 승인 필요. |
+| tools/extras/cve-2026-98432/setup.sh / 692a7ba981acaa29cc5a5076ac632ef6015017c7 | 26-64,66-98,100-129 (130행) | check/dry-run/uninstall/full 분기; check에서 일부 sysctl 조회 실패를 기본값으로 대체, dry-run은 check 실패 무시; sudo/nft syntax 사전 확인, MPTCP 이전값 조건부 저장, 별도 table/unit/drop-in/sysctl 설치, Docker rule line count 비교 및 postcheck. 실패 시 자동 전체 복구 없음. uninstall은 MPTCP만 이전값 또는 default 복원. ROOT override는 파일 경로용이며 live 명령 격리 보증 아님. |
+| tools/extras/cve-2026-98432/cve-2026-98432-nft.service / 79a635a513b56ed47435d54072ec1d3099c5854e | 1-20 | boot ordering, oneshot, nft table 적용/reload 및 stop 삭제 실패 허용. |
+| tools/extras/cve-2026-98432/99-cve-2026-98432.conf / 16154b13ec210f46d70702e37b27e30ed777006d | 2-3 | 두 sysctl 변경. |
+| tools/extras/cve-2026-98432/nftables-cve-2026-98432.conf / 4b9c87b7973fd21b989570054d7271fc66804222 | 4-7 | nftables start/reload/stop 후 별도 table 재적용, 실패 허용. |
+| images/flash-sglang/build-image.sh / 1569e2c8dbb3cd916c7ee1d93bee8252b7613db0 | 9-25,26-65,67-68 (69행) | BASE_IMAGE/TAG 필수, local inspect, manifest checksum, temp copy/cleanup, generated Dockerfile overlay, AST/string/import gates, BuildKit build/local tag 변경. digest 형식 자체 강제 및 기존 tag 소유권 확인은 이 파일에서 없음. 실제 build gate 통과를 이번에 관측한 것은 아님. |
+
+### 신규 상세 후보 및 재사용 경계
+- SA01-F26 (OBSERVED_SOURCE): dashboard installer 89-109/126-131, agent installer 138-166/299-305/358-393. unit/wrapper/sudoers/credential/relay 순차 변경과 postcheck 실패 후 부분 설치 구분. dashboard health curl -s는 HTTP 상태를 검증하지 않으며 agent health는 일부 응답 문자열 및 relay 401에 의존. 기존 visudo/AST/loopback/credential 보호는 조건부 REUSE, 전체 readiness/rollback 계약은 REFACTOR 후보. SA05/06/09 교차.
+- SA01-F27 (OBSERVED_SOURCE): 독립 host extras의 고정 경로/서비스명, qdisc/sysctl/firewall 변경, uninstall 이전 상태 복원 한계. CAKE 기존 qdisc 삭제 및 IFB 공유, Chromium 기존 정책값 미저장, CVE extra MPTCP만 복원/line count 비교 한계. 보안·네트워크 정책 변경은 명시 승인 및 소유권 계약 필요; 기본 installer 자동 실행 여부는 caller 전수에서 별도 확인. 코드의 CVE 명칭은 파일 식별자이며 외부 취약점 사실/패치 유효성 인증 아님.
+- SA01-F28 (OBSERVED_SOURCE): build-image.sh 11-25/67 local base 존재 및 checksum 보호와 실제 digest/manifest 신뢰/기존 tag 귀속을 구분. build gate 재사용 후보, provenance/lock은 후속 계약.
+F-A 상세 기록 완료. F-B는 dashboard lifecycle/action 및 자동 호출자, extras 나머지 파일/호출자, E1 세부 잔여, 최신 Blob 대조와 제외 근거. SA01/02 IN_PROGRESS 유지. 신규 fixture/실기/제품 변경 제외.

@@ -195,3 +195,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## P0.4-1 E4 교차 근거
 입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 115-123,250-307,502-579,2622-2703,2725-2835: trusted checkout eval, fixed stage privileged install, pending base/needs 및 순차 boot/legacy proxy. SA05-F08/F10 및 SA01-F25 연결. 정적 소스/문서만, 실행 제외.
+
+## P0.4-1 F-A 교차 근거
+입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. dashboard/agent unit/wrapper/sudoers/credential 순차 변경, extras host privileges 및 제거 경계. SA01-F26/F27/F28. 정적 문서만.
