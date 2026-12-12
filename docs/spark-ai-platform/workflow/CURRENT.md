@@ -1,10 +1,10 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
-- 활성 Task: P0.4 / IN_PROGRESS (7/8; 단계 1–6 및 8 DONE, 단계 7 미완료)
+- 활성 Task: P0.4 / DONE (8/8; 문서 산출물 수용, 통합 대기)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 70e3747a3652b5d2a556f74691f6761fca98f429 (CI 48995957305 SUCCESS)
+- 직전 확인 head: 223f521868ce4485494efaf98821ec96b73dd678 (CI 48998746061 SUCCESS)
 - 단계 1 최종 수용: DONE / SOURCE_ONLY, 지정 6개 SA REVIEWED (합의 범위). [근거](../audits/source-analysis/README.md). 미확인 경계 및 실제 운영 NOT_RUN 유지.
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
@@ -19,10 +19,10 @@
 - 단계 1 보완 D4: PLE/file checker/ATS 5개 본문 및 inventory blob 5/5, SA04-F12/F13/F14 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
 - 단계 1 보완 D5-A: 독립 run/prepare 및 추가 helper 8개 주요 분석, SA02-F07/SA04-F15/SA01-F18 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
 - 단계 1 보완 D5-B: registry/conformity 잔여 및 20 installer 직접 caller index, inventory gap. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
-- 현재 위치: P0.4-6 DONE. 다음 미완료 항목 P0.4-7 최종 감사.
+- 현재 위치: P0.4-7 DONE. 최종 HEAD CI 및 PR #5 통합 검증만 남음.
 - 사용자 2026-12-12 명시: P0.4-1은 정적 소스 분석 및 문서 정리만 수행한다. 실제 Engine 실행, 서비스 전환, 신규 Fixture 시험 작성/실행 및 제품 코드 수정은 범위 제외. 기존 시험 소스와 기존 결과는 근거로 조회할 수 있으며 문서 CI 상태 확인은 유지. 신규 시험이나 실기 검증은 이 단계 완료 조건이 아니며 후속 Task의 검증 후보로만 기록한다. 기존 SA08-F05 수정 및 PASS 기록 보존.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
-- MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(8/8이어도 적용). P0.5 착수 보류.
+- MERGE_HOLD: 사용자 조건부 Merge 승인 확인. 최종 HEAD 필수 CI 및 정합성/검토 조건 확인 전 유지. P0.5 착수 금지.
 
 - P0.4-8 DONE (사용자 지정, 문서 복원 범위): [외부 비교 분석 인덱스](../research/README.md) 및 상세 기록 추가. 기존 단계 1~7 판정/다음 작업/PR #5 MERGE_HOLD 유지. 근거 ae6169018272c3b738dedbe8d210bf114dc86d76 / CI 48931132991 SUCCESS. P0.5~P0.7 및 P1~P8 계획에 후속 검증을 배치했으며 P0.5 착수 아님.
 
@@ -132,3 +132,7 @@ P0.3 최신 종료 체크포인트: 7/7 완료. 입력 13dd02721552ff40b9c28d1af
 
 ## 2026-12-13 P0.4-6 위험 등록부 마감
 2026-12-13 P0.4-6 문서 마감: 입력 70e3747a3652b5d2a556f74691f6761fca98f429, platform-ci 48995957305 SUCCESS. 기존 54행 보존 및 신규 34개 상세 후보 등록, 총 88행/고유 ID 88개. 7개 SA 상세 문서의 자기 파트 명시 ID와 대조하여 누락 0, 중복 ID 0; 축약 범위는 기존 번호 범위와 함께 보존. 동일 원인 후보는 개별 경로의 차이를 유지하고 연계 ID로 통합 대응한다. 심각도와 책임 Task는 잠정 제안이며 실제 담당자 승인/위험 해결/운영 인증이 아니다. SA08-F05 기존 CLOSED/PASS_SOURCE_ONLY 및 원본 FAIL 보존, 나머지 REVIEW/NOT_RUN. 신규 Fixture/시험/제품/Engine/서비스 변경 없음. 단계 6 DONE (등록부 문서 범위), 전체 7/8, 단계 7 최종 감사 및 최신 CI 확인 남음. PR #5 Draft/MERGE_HOLD 유지; 사용자 조건부 Merge 승인 기록, 조건 충족 전 해제 금지. P0.5 미착수.
+
+
+## 2026-12-13 P0.4-7 최종 감사 마감
+2026-12-13 P0.4-7 최종 감사: 입력 223f521868ce4485494efaf98821ec96b73dd678, platform-ci 48998746061 SUCCESS. P0.4-1~6 및 8 기존 수용 근거와 Installer/Runtime/Security audit, 위험 등록부 및 재사용·외부 연구 인덱스를 대조했다. 위험 88행/고유 88, 열 형식 오류 0, 책임 Task 미등록 0; 명시 ID 누락 0은 단계 6 근거 유지. 연구 트리 18개 파일 존재(원본별 3, 비교 10, 결정 4, 인덱스 1), 이전 연구 복원 CI 및 링크/후속 계획 근거 유지. 전체 PR diff의 비문서 변경은 이전 승인 SA08-F05 3개 경로뿐이며 이번 문서 변경은 신규 시험/제품/Engine/서비스 변경 없음. 기존 FAIL 및 SA08-F05 CLOSED/PASS_SOURCE_ONLY 보존. 나머지 위험 REVIEW/NOT_RUN, 실제 운영 NOT_CERTIFIED. 미확인 caller/server/client/세부 분기, 외부 정확 revision/license 및 성능 검증 한계 보존; 전수 안전 검토나 위험 해결을 선언하지 않는다. 사용자 승인된 문서 범위에서 P0.4-7 DONE, P0.4 8/8 DONE(산출물 수용), 통합 미실행. 사용자 조건부 Merge 승인에 따라 최신 최종 head 필수 CI 성공, 문서 정합성 및 차단 검토 없음 확인 후에만 MERGE_HOLD 해제. P0.5 미착수 및 착수 금지 유지.
