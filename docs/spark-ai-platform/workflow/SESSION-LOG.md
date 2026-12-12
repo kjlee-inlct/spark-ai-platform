@@ -155,4 +155,7 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 입력 6e07ce83959ef7bd4e8fe2aa790041bcb20e8a46, PR #5 Draft, CI 48913987912 SUCCESS. 20개 installer 모드/변경 호출 행 및 대표 CLI/외부 도구 근거 기록. SA01-F09/SA09-F07 추가. 1/7 유지, 다음 단계 2 수용 범위 및 미검토 경로 확인. 신규 실행 시험 NOT_RUN.
 
 ## 2026-12-12 - P0.4 단계 2 수용
-입력 581983a35d8638d72dc6ded14ac1a218647821bc, PR #5 Draft, CI 48914617128 SUCCESS. 인벤토리/감사 문서 installer 20/20 blob 대조, 누락 0; base compare 16개 문서 전용. extras/benchmark 추가 근거 및 SA05-F09/SA09-F08 후보. 단계 2 범위 한정 완료(2/7). 다음 단계 3 인벤토리. 실제 실행 NOT_RUN.
+입력 581983a35d8638d72dc6ded14ac1a218647821bc, PR #5 Draft, CI 48914617128 SUCCESS. 인벤토리/감사 문서 installer 20/20 blob 대조, 누락 0; base compare 16개 문서 전용. 부가 도구 및 benchmark 추가 근거 및 SA05-F09/SA09-F08 후보. 단계 2 범위 한정 완료(2/7). 다음 단계 3 인벤토리. 실제 실행 NOT_RUN.
+
+## 2026-12-12 - P0.4 문서 경로 검사 정정
+입력 d15730064c80fd4df294111551169a1a688c35fb CI 48914962793 FAILURE: policy job 150439521445, tests/test_layout.py test_no_path_starts_with_a_folder_that_moved (8개 중 1 실패, rc=1). 네 문서의 축약 표현이 이전 root 경로로 해석됨. 표현만 정정, 테스트/정책/분석 근거 보존. 단계 2 소스 수용 유지, CI gate 미충족. 신규 head CI 재확인 필요.

@@ -4,7 +4,7 @@
 - 활성 Task: P0.4 / IN_PROGRESS (2/7)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 581983a35d8638d72dc6ded14ac1a218647821bc / CI 48914617128 SUCCESS
+- 직전 확인 head: d15730064c80fd4df294111551169a1a688c35fb / CI 48914962793 FAILURE (문서 경로 표현 정정, 신규 CI 확인 필요)
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
 - 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)

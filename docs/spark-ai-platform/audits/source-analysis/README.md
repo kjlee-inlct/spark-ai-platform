@@ -56,4 +56,4 @@ P0.4 단계 2 보완: UI Load와 Registry 삭제 내부 실제 소스 근거 누
 
 P0.4 단계 2 추가: 20개 installer 진입점 및 대표 CLI/외부 도구 호출 근거 누적. SA01-F09/SA09-F07 후보. 단계 2 수용 검토 미완료.
 
-P0.4 단계 2 호출 범위 수용: 20개 installer SHA 대조 및 추가 extras/benchmark 진입점 근거 확보. 각 SA 및 통합 감사 문서 IN_PROGRESS 유지, 단계 3~7 미완료.
+P0.4 단계 2 호출 범위 수용: 20개 installer SHA 대조 및 추가 부가 도구 및 benchmark 진입점 근거 확보. 각 SA 및 통합 감사 문서 IN_PROGRESS 유지, 단계 3~7 미완료.
