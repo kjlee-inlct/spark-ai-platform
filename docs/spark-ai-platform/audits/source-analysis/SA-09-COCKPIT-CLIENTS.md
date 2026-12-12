@@ -1,7 +1,7 @@
 # SA-09 - Cockpit·CLI·클라이언트
 
-상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P7.
-기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
+상태: IN_PROGRESS / SOURCE_ONLY (F/G/H 문서 정리 완료, 전체 수용 보류). 관련 Task: P0.2, P0.4, P7.
+기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 아래 날짜별 근거 및 H 종합 참조(초기 미확인 기록 보존).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
 ## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
@@ -97,3 +97,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 | 자동 관리 및 독립 CLI/agent | SA09-F04/F05/F07/F08; autoheal/zombie/autofit/boot, install/switch 및 Runtime audit | origin/audit/InvocationID/사용자 설정 보호 REUSE; 자동 권한, 설정 merge, pair/agent 원격 일관성 및 외부 호출 보강 |
 | Registry 및 video 관리 | SA02-F10/F11/F13 및 F-B2; Library plan/delete, staged cleanup | 재계획/reader 확인, loss 안내 및 lock REUSE; 관측 오류/파일 귀속/실제 종료 계약 보강 |
 미확인: 개별 client helper 전체 내부 및 간접 호출, plugin 내부, pair remote 상세 실행/권한 matcher 전체 적용, 모든 UI/API 안전 분기 전수 증명. P7 UI 기능 구현 및 P6 부하 시험과 분리한다. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.
+
+## P0.4-1 H 최종 판정
+입력 8492b53014d06f1e6432a408f8f254eee4cbfce6, CI 48990965942 SUCCESS. 해당 파트 F/G 종합 산출물은 문서 범위에서 마감. 검토된 경계 SOURCE_REVIEWED, 미확인 범위는 위 F/G 절 참조. 전체 파트 수용은 IN_PROGRESS 유지(기존 수용 조건 부분 충족). 추가 하위 분석 단계 없음. [통합 인덱스](README.md)의 H 최종 판정과 동일. 실제 운영 NOT_RUN, 신규 시험 제외. 기존 모든 근거 보존.

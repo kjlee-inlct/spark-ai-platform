@@ -1,7 +1,7 @@
 # SA-05 - Systemd·Docker·소유권·권한
 
-상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P3.
-기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
+상태: IN_PROGRESS / SOURCE_ONLY (F/G/H 문서 정리 완료, 전체 수용 보류). 관련 Task: P0.2, P0.4, P3.
+기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 아래 날짜별 근거 및 H 종합 참조(초기 미확인 기록 보존).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
 ## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
@@ -218,3 +218,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 | Docker 및 host 권한 | SA05-F07/F09; docker_session/grant 및 독립 도구 | session/실패 확인 REUSE; root-equivalent 권한 승인, broker, host 변경 원상복원 계약 |
 | Credential 및 자동 권한 경계 | SA05-F01, SA09-F05, SA02-F08/F09 | secret 검증/0600/umask 및 audit REUSE; 경로 귀속/임시 파일/자동 호출 권한 검증 |
 미확인: 실제 sudoers 적용 상태, 계정/group/socket/context, rootless/외부 daemon, 전체 독립 도구 간접 호출 및 실제 권한 회수/복구. P3/P7/P8 설계 및 운영 수용과 분리. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.
+
+## P0.4-1 H 최종 판정
+입력 8492b53014d06f1e6432a408f8f254eee4cbfce6, CI 48990965942 SUCCESS. 해당 파트 F/G 종합 산출물은 문서 범위에서 마감. 검토된 경계 SOURCE_REVIEWED, 미확인 범위는 위 F/G 절 참조. 전체 파트 수용은 IN_PROGRESS 유지(기존 수용 조건 부분 충족). 추가 하위 분석 단계 없음. [통합 인덱스](README.md)의 H 최종 판정과 동일. 실제 운영 NOT_RUN, 신규 시험 제외. 기존 모든 근거 보존.

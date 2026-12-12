@@ -1,7 +1,7 @@
 # SA-04 - GB10 자원·메모리·PLE·저장소
 
-상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P2.
-기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
+상태: IN_PROGRESS / SOURCE_ONLY (F/G/H 문서 정리 완료, 전체 수용 보류). 관련 Task: P0.2, P0.4, P2.
+기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 아래 날짜별 근거 및 H 종합 참조(초기 미확인 기록 보존).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
 ## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
@@ -112,3 +112,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 | Checkpoint/용량/입력 관측 | SA04-F10/F11/F14/F15; lanes.sh, fetch/checker, engine-inputs, registry | 존재/size/manifest/byte count 검사 REUSE; integrity/revision/physical space/실제 READY 별도 |
 | Cache/Image/삭제 | SA04-F07/F08, SA02-F10/F11; registry.py, cockpit.py | keep/reader/mount/recheck/non-force 보호 REUSE; 관측 실패와 부재 분리, lock 및 단계적 복구 보강 |
 미확인: 실제 device/driver/ATS/PLE 및 mmap/외부 writer 귀속, 전체 helper/실제 런타임 조합의 검증; 일부 간접 호출의 안전 경계. 정적 분석 근거와 실제 측정/재현을 구별한다. P2/P3/P5/P8의 구현·검증 요구로 연결하며 기존 후보 ID 유지. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.
+
+## P0.4-1 H 최종 판정
+입력 8492b53014d06f1e6432a408f8f254eee4cbfce6, CI 48990965942 SUCCESS. 해당 파트 F/G 종합 산출물은 문서 범위에서 마감. 검토된 경계 SOURCE_REVIEWED, 미확인 범위는 위 F/G 절 참조. 전체 파트 수용은 IN_PROGRESS 유지(기존 수용 조건 부분 충족). 추가 하위 분석 단계 없음. [통합 인덱스](README.md)의 H 최종 판정과 동일. 실제 운영 NOT_RUN, 신규 시험 제외. 기존 모든 근거 보존.

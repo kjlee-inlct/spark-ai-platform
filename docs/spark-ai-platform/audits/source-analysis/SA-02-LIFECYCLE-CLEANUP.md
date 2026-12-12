@@ -1,7 +1,7 @@
 # SA-02 - 실행·정지·전환·정리
 
-상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4.
-기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
+상태: IN_PROGRESS / SOURCE_ONLY (F/G/H 문서 정리 완료, 전체 수용 보류). 관련 Task: P0.2, P0.4.
+기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 아래 날짜별 근거 및 H 종합 참조(초기 미확인 기록 보존).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
 ## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
@@ -193,3 +193,6 @@ F-B2-B 문서 반영 완료. SA01/02 IN_PROGRESS. 다음 F-B2-C 독립 도구 �
 | Cache/image/runtime/PLE | F-B2-A/B: plan/apply, refs, reader/mount, pending 및 staged cleanup | 재검사/keep/대상 제한 REUSE; 관측 UNKNOWN/공유 소유권/부분 변경 계약 보강 |
 판정: **F 산출물 마감, SOURCE_REVIEWED (주요 운영 변경 경계)**. SA02-F01~F13 및 교차 근거 보존. 실제 시험 NOT_RUN.
 명시적 미확인: 일부 간접/독립 caller, 세부 분기 및 모든 자동 경로의 전수 증명, 외부 프로세스와의 실제 경쟁 및 복구 검증. 미확인 안전 경계는 H 잔여 판정에 포함하고, 실제 구현/운영 시험은 후속 승인 범위로 구분한다. 전체 파트 수용 충족 선언 아님. F의 새 하위 단계 없이 G/H만 진행.
+
+## P0.4-1 H 최종 판정
+입력 8492b53014d06f1e6432a408f8f254eee4cbfce6, CI 48990965942 SUCCESS. 해당 파트 F/G 종합 산출물은 문서 범위에서 마감. 검토된 경계 SOURCE_REVIEWED, 미확인 범위는 위 F/G 절 참조. 전체 파트 수용은 IN_PROGRESS 유지(기존 수용 조건 부분 충족). 추가 하위 분석 단계 없음. [통합 인덱스](README.md)의 H 최종 판정과 동일. 실제 운영 NOT_RUN, 신규 시험 제외. 기존 모든 근거 보존.

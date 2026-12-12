@@ -1,7 +1,7 @@
 # SA-06 - Gateway·API·프로토콜
 
-상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P4.
-기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
+상태: IN_PROGRESS / SOURCE_ONLY (F/G/H 문서 정리 완료, 전체 수용 보류). 관련 Task: P0.2, P0.4, P4.
+기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 아래 날짜별 근거 및 H 종합 참조(초기 미확인 기록 보존).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
 ## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
@@ -79,3 +79,6 @@ servers/, dashboard/agent_relay.py
 | Relay/stream/cancel | SA06-F03/F04; agent relay | Origin/Host/session 검사 REUSE; 장기 stream/timeout/resource 및 revoke 전파 보강 |
 | Readiness/management request | SA06-F07, SA02-F12/F13; install/switch, abort, smoke, video poll | proxy-first 및 미지원 처리 REUSE; HTTP 응답/실제 serving identity/부분 abort/UNKNOWN 분리 |
 미확인: 개별 server 파일과 모든 route/method별 auth/TLS/공개 예외의 전수 대조, 실제 bind/peer 및 외부 요청 상태. 특히 OCR/speech/embedding 관련 server 내부와 client별 경로의 상세 근거가 제한적이다. P4 기능 구현과는 분리하고 안전 경계 미확인은 H에 남긴다. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.
+
+## P0.4-1 H 최종 판정
+입력 8492b53014d06f1e6432a408f8f254eee4cbfce6, CI 48990965942 SUCCESS. 해당 파트 F/G 종합 산출물은 문서 범위에서 마감. 검토된 경계 SOURCE_REVIEWED, 미확인 범위는 위 F/G 절 참조. 전체 파트 수용은 IN_PROGRESS 유지(기존 수용 조건 부분 충족). 추가 하위 분석 단계 없음. [통합 인덱스](README.md)의 H 최종 판정과 동일. 실제 운영 NOT_RUN, 신규 시험 제외. 기존 모든 근거 보존.
