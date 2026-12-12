@@ -9,7 +9,7 @@ Verify exact external source provenance and permissible reuse.
 Read SOURCE-PROVENANCE.md, THIRD-PARTY-LICENSES.md, external repositories' license and source.
 
 ## Implementation checklist
-- [ ] [초기 외부 비교 분석](../../research/README.md)의 R-01~R-03 및 D-03 기록을 기준으로 실제 외부 revision, license 원문, 후보 파일/함수/줄 범위와 의존성을 대조한다. 최초 분석 SHA 미확인 부분과 이번 신규 검토를 구분하고, 허용/차단 판정 및 근거를 누적한다.
+- [x] [초기 외부 비교 분석](../../research/README.md)의 R-01~R-03 및 D-03 기록을 기준으로 실제 외부 revision, license 원문, 후보 파일/함수/줄 범위와 의존성을 대조한다. 최초 분석 SHA 미확인 부분과 이번 신규 검토를 구분하고, 허용/차단 판정 및 근거를 누적한다.
 - [ ] 소스 분석 체크포인트 (SA-10): 출처 및 라이선스 판정 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 출처, immutable revision 및 라이선스.
 - [ ] Pin external revisions and collect actual license notices.
 - [ ] Audit candidates file-by-file including dependencies/assets/models.
@@ -57,3 +57,6 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 
 
 2026-12-13 P0.5-1 부분 대조 C: 입력 e00de22205d5b904e0147253ef7e774ecccddd0f, CI 49003725910 SUCCESS, PR #6 Draft. Orchestration 잔여 6개 고정 revision 본문/Blob/선별 선언·명령 근거 기록. 누적 명시 후보 37/37 (Alzeo 6/Studio 19/Orchestration 12), 전체 함수/권리/의존성 수용 아님. 다음 Alzeo installer/Lane/systemd/diagnostic/bench/tests 기존 SA-01/02/04/05/08/09 근거 대조 및 단계 1 수용 조건 확인. 상세 감사 문서에 재개 위치 보존. 0/8 유지, 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+
+2026-12-13 P0.5-1 부분 D 및 단계 1 수용: 입력 b9677a1ac523ffe594f70d2769519603d4dfb104, CI 49003978283 SUCCESS, PR #6 Draft. Alzeo 계승/외부 비교/프로젝트 tree 3개 대조, R-01 명시 22개 경로 기준선/프로젝트 blob 22/22 동일, 7개 SA 상세 근거 연결, 추가 5개 직접 조회(Studio hostinfo/vitals/db/sparkrun_service, Alzeo sudoers 시험). A–D 누적 42개 고유 직접 조회. 단계 1 비교 근거 범위 DONE, 1/8; 파일별 권리/전이 의존성 및 미확인 경계 유지. 다음 P0.5-2 SA-10 실제 출처·이미지·pin·라이선스 근거 누적. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
