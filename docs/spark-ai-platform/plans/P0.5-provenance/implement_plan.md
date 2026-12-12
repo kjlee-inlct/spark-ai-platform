@@ -65,4 +65,4 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 2026-12-13 사용자 문서 크기 관리 지시: 입력 3c74302f94abc302a03861528e926f242e64ba63, PR #6 OPEN Draft, platform-ci 49004377530 SUCCESS. P0.5-1 DONE(1/8) 유지, 현재 문서 정리만 수행. EXTERNAL-SOURCE-AUDIT, CURRENT, SESSION-LOG, IMPLEMENTATION-STATUS의 원문을 동급 경로 상세 문서로 분할하고 기존 경로는 인덱스/최신 요약으로 유지. 원문 연속 구간 재결합 일치 확인(커밋 전), 새 CI/원격 재검증 대기. 다음 P0.5-2 SA-10. 제품/시험/운영 변경 없음.
 [감사 분할 인덱스](../../audits/EXTERNAL-SOURCE-AUDIT.md), [문서 크기 정리 현황](../../workflow/DOCUMENT-SIZE-REGISTER.md). 다음부터 상세 근거는 단계별 문서, 진행 이력은 활성 Task 로그에 기록하고 계획에는 체크리스트/현재 요약/근거 링크만 유지한다.
 
-문서 구조 정리 B: SA-01 분할 및 기존 범위 유지. [정리 현황](../../workflow/DOCUMENT-SIZE-REGISTER.md), [활성 로그](../../workflow/SESSION-LOG-P0.5-01.md). 1/8 유지.
+문서 구조 정리 C: SA-01 및 CI-BASELINE 분할. [정리 현황](../../workflow/DOCUMENT-SIZE-REGISTER.md), [활성 로그](../../workflow/SESSION-LOG-P0.5-01.md). 1/8 유지.

@@ -10,8 +10,8 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 | 문서 | 입력 bytes | 정리 방향 | 상태 |
 |---|---:|---|---|
-| [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md) | 120881 | 6개 주제별 상세, 대표 5192 bytes | SPLIT / 신규 CI 대기 |
-| [CI-BASELINE](../audits/CI-BASELINE.md) | 36843 | CI 기준/실제 시험/체크포인트 분리 | TODO |
+| [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md) | 120881 | 6개 주제별 상세, 대표 5192 bytes | SPLIT / CI 49005227227 SUCCESS |
+| [CI-BASELINE](../audits/CI-BASELINE.md) | 36843 | 5개 주제별 상세, 대표 7712 bytes | SPLIT / 신규 CI 대기 |
 | [SA 인덱스](../audits/source-analysis/README.md) | 35636 | 요약 인덱스와 P0.2~P0.4 역사 기록 분리 | TODO |
 | [SA-02](../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md) | 33046 | 호출·mutation·위험 근거 분할 | TODO |
 | [P0.4 계획](../plans/P0.4-safety-audit/implement_plan.md) | 32702 | 정식 체크리스트 보존, 상세 이력 분리 | REVIEW |
@@ -26,3 +26,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 정리 B
 2026-12-13 문서 크기 정리 B: 입력 daebf153fee8672aeb5c42922d8f9c9b6feb4397, PR #6 Draft, 이전 platform-ci 49004929732 SUCCESS. SA-01 원문 120881 bytes를 6개 주제별 연속 구간으로 분할, 대표 경로 및 상태 유지. 재결합 EXACT, 상대 링크 동일 디렉터리 유지, 원격 검증 및 신규 CI 대기. P0.5 1/8 유지, 다음 문서 정리 CI-BASELINE/SA 인덱스/SA-02; 감사 재개 P0.5-2 SA-10. 제품·시험·운영 변경 없음.
+
+## 정리 C
+2026-12-13 문서 크기 정리 C: 입력 4ec329f4c8974e29d71d5352d8927adcb152a6d5, PR #6 Draft, platform-ci 49005227227 SUCCESS, 이전 SA-01 분할 원격 diff 확인. CI-BASELINE 원문 36843 bytes/672줄을 5개 주제별 상세로 분할, 원래 경로 및 기존 P0.3 FAIL/후속 P0.4 PASS/미실행 상태 보존, 재결합 EXACT. 신규 CI 및 원격 검증 대기. 다음 문서 정리 SA 통합 인덱스/SA-02, 감사 재개 P0.5-2 SA-10, 1/8 유지. 제품·시험·운영 변경 없음.
