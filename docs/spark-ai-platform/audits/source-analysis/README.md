@@ -65,3 +65,5 @@ P0.4 단계 3 보완: Security audit에 외부 요청/credential 범주 및 pair
 P0.4 단계 3 소스 인벤토리 범위 수용: 내부 ASR/scheduler, 시스템 부가 도구 경로 및 endpoint credential 보완. SA01-F10 후보. 실제 운영 미관측, 단계 4~7 미완료.
 
 SA08-F05 사용자 승인 보완: 명시 revision fallback 제거 및 회귀시험 추가, FIX_IMPLEMENTED / VERIFICATION_PENDING. 기존 P0.3 FAIL 근거 보존. P0.4 3/7 유지.
+
+SA08-F05 후속 상태: CLOSED / SOURCE_ONLY PASS, 수정 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d CI 48921488203 SUCCESS. P0.3 원본 FAIL 보존. P0.4 단계 4 재개.

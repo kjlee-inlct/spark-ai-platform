@@ -76,3 +76,6 @@ run 48792987815 policy 및 양쪽 재현 재확인. CI-BASELINE.md에 전체 실
 
 ## 2026-12-12 — SA08-F05 사용자 승인 결함 보완 (P0.4)
 입력 dcba3cf53b638b88abbabfe282f1126fef5e3c13, CI 48920320893 SUCCESS. 원본 YaRN blob 8107d7d0df69b726a8fcf615afb04b30f498bba2의 resolve_snapshot은 명시 revision 미존재 시 newest로 fallback한다. 사용자 요청에 따라 활성 PR #5에서 최소 변경: 명시 인수 미존재/빈 인수 rc=1, patch/check/restore 공통 resolver, 인수 생략 시 기존 newest 유지. tests/test_patch_yarn.py에 15개 거부 사례(5 revision 형태 x 3 mode), cache bytes/mtime 불변, valid ref/omitted revision 양성 시험 추가. platform-ci에 YaRN/KV 관련 CPU fixture 시험 연결. 과거 재현 도구 및 P0.3 FAIL 근거 보존; 과거 도구는 원본 blob 기준이므로 수정 head의 합격 시험이 아니다. 현재 OPEN/FAIL 역사 유지, FIX_IMPLEMENTED / VERIFICATION_PENDING; 새 head CI 및 관련 시험 확인 전 CLOSED 금지. 운영 NOT_RUN.
+
+## 2026-12-12 — SA08-F05 수정 수용
+검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, source blob 5cf69ab73be203f749b240ba771693628beb6dd4, test blob 746a507bf7d39e11fb73110a0ce5144a23a845b1. platform-ci run 48921488203 / policy job 150461532851 SUCCESS. 로그: SA08-F05: 15 refusal cases, valid ref and omitted revision OK; test_patch_yarn: OK; KV 15 tests OK. 정책/구조/링크/고정 인벤토리 828개 및 변경 문법 검사 성공. 이전 P0.3 원본 재현 FAIL 보존. 현재 결함 범위 CLOSED / SOURCE_ONLY PASS (hosted x86_64); 수정 후 ARM64, 전체 회귀 및 운영 검증 NOT_RUN. 일반 경로 신뢰/동시 변경/실제 운영 cache는 별도 검토. PR #5 Draft, develop 미통합.

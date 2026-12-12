@@ -97,3 +97,7 @@ PR #5 Draft, 3/7. Security audit 소스 인벤토리 수용; 실제 권한/동�
 
 ## SA08-F05 우선 보완
 PR #5 Draft, P0.4 3/7. 사용자 승인으로 YaRN 명시 revision fail-closed 수정 및 관련 시험 CI 연결. 다음 최신 head CI/job 로그 확인, 정확한 diff 및 회귀 결과 검토, 근거 충족 시 SA08-F05 source-only CLOSED 기록 후 P0.4 단계 4 재개. 기존 FAIL/운영 NOT_CERTIFIED 보존.
+
+## SA08-F05 수정 수용 및 재개
+검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, source blob 5cf69ab73be203f749b240ba771693628beb6dd4, test blob 746a507bf7d39e11fb73110a0ce5144a23a845b1. platform-ci run 48921488203 / policy job 150461532851 SUCCESS. 로그: SA08-F05: 15 refusal cases, valid ref and omitted revision OK; test_patch_yarn: OK; KV 15 tests OK. 정책/구조/링크/고정 인벤토리 828개 및 변경 문법 검사 성공. 이전 P0.3 원본 재현 FAIL 보존. 현재 결함 범위 CLOSED / SOURCE_ONLY PASS (hosted x86_64); 수정 후 ARM64, 전체 회귀 및 운영 검증 NOT_RUN. 일반 경로 신뢰/동시 변경/실제 운영 cache는 별도 검토. PR #5 Draft, develop 미통합.
+다음 P0.4 단계 4 ownership/bypass. 최신 문서 checkpoint CI 재확인.
