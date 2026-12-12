@@ -22,3 +22,23 @@
 
 초기 단일 GB10 128GB, 64GB/멀티노드 별도 검증. 설치 profile Minimal/Standard/Multi-Model/Developer/AI Lab/Full/Custom 제안. 운영 실기와 전체 CPU 회귀는 일반 PR Merge와 구분하고 실제 인증 범위만 주장한다.
 실행 전환 preflight/drain/stop/release/start/health/generation/ready, failure rollback or BLOCKED. 각 모듈의 재사용/대체는 원본 기능 회귀와 소유권 테스트로 확인한다. [채택 추적표](FEATURE-ADOPTION-MATRIX.md), [기존 로드맵](../../PROJECT-ROADMAP.md), [아키텍처](../../ARCHITECTURE.md).
+
+## P0.4-8 재점검 B — 최초 통합 제안 복원 (2026-12-12)
+출처: 첨부 DGX Spark 비교 분석 export, 2026-12-11 13:49 응답, 4~12절. DESIGN_PROPOSED 역사 기록이며 계약 또는 신규 구현 승인 아님.
+
+| 초기 설치 Profile | 제안 구성 |
+|---|---|
+| Minimal | Runtime Manager, 단일 engine, CLI |
+| Standard | Minimal + Cockpit, native gateway |
+| Multi-Model | Standard + 자동 전환, admission |
+| Developer | Standard + Forge, benchmark |
+| AI Lab | Developer + Auto-Fix, optimizer, Agent Lab |
+| Enterprise | Multi-Model + 선택적 LiteLLM 및 사용자별 권한·관리 |
+| Full | 전체 기능 |
+| Custom | 사용자 선택 |
+
+Enterprise는 명칭이며 기업용 인증을 의미하지 않는다. 최초 운영 모드 제안: Manual, Automatic, Pinned, Priority, Scheduled, Multi-Resident, Exclusive, Development, Maintenance. 실제 허용 모드·전환 조건은 P3에서 검증하며 현재 Manual exclusive 기본 방침 유지.
+
+최초 Cockpit 메뉴 제안: Overview(장비·모델 상태), Models(검색·revision·다운로드·삭제), Recipes, Engines, Runtime, Orchestration, Gateway, Chat, Benchmark(TTFT/TPS/prefill/concurrency), Recipe Forge, AI Lab, Resources(UMA/PLE/KV/storage), Logs, Maintenance(update/backup/restore/cleanup), Settings. Beginner/Advanced 분리 후보. 관리 UI와 Lab은 동일 backend API를 사용하고 GPU/container 직접 제어 금지. P7/P8에서 수용 범위 확정.
+
+초기 계층 책임: Gateway(auth/streaming/keepalive/routing/usage), orchestration(queue/pin/TTL/drain/admission), runtime(lifecycle/ownership/container/process/health/recovery/journal), engine adapters, resource manager(UMA/GPU/CPU/NVMe/PLE/ATS/KV/CUDA/온도/전력). 다운로드는 Storage Manager, 실행은 Runtime Manager 승인. 전환 전 target compatibility/storage/image/model 확인, 기존 요청 drain, stop, release 검증 및 memory 안정화 후 start, health/generation 확인; rollback 역시 검증 없이는 성공으로 판정 금지. 새 Task/계약 추가 없이 원래 제안을 보존한다.
