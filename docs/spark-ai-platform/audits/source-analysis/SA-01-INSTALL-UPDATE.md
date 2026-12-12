@@ -485,3 +485,29 @@ P0.2 고정 inventory에서 root 4/4, lanes 46/48, systemd 27/27, dashboard 11/1
 - SA01-F15/F17 및 SA05-F01/F08 보강: 3085-3102 fetch 순차 변경, 3145-3194 credential/template/script 개별 변경, 3312-3321 secondary 실패 후 parent 진행. 기존 pin/allowlist/보존 보호는 유지.
 
 잔여: E1-B client 구성 3341-4639, proof/systemd/start/side branch 4640-6172 및 앞 구간 미검토 pin/세부 함수, text_lane_migrate plan 보호 재확인. E2-E4/F/G/H 미완료. 단계1 OPEN, 전체 5/8, MERGE_HOLD. 위험 등록부 및 병행 단계 판정 변경 없음.
+
+## 2026-12-12 P0.4-1 E1-B — root install 후반부
+입력 ec9d1cf3203d1e24501f06c5b8b837fc2a959788, CI 48979487514 SUCCESS, install.sh blob 392533e641cc49e04a7970b43ee2d03f89946a2a. 이전 세션 실제 본문 조회 근거 누적.
+| 범위 | 제어·변경·실패 경계 |
+|---|---|
+| 3360-3638 | OpenCode pinned archive SHA256 검증 후 .new/mv, 실패 시 기존 major 유지; 외부 upgrader 경로 별도, marker/plugin/bashrc 변경, 사용자 plugin 보존 시도. |
+| 3640-4247 | oc-limits/point-default 및 lane별 Python provider 동적 import, installed limit 보존, proxy 또는 foreground direct port, file key reference. |
+| 4248-4495 | generated config .new/replace, 사용자 config 최초 install 또는 merge, 여러 merge 실패 허용, deny/permissions 및 compaction/limit/default 별도 갱신. |
+| 4501-4630 | pi/omp regenerate 실패 허용, opencode-web config hash 변경 시 sudo restart, foreign launcher 보호, v1 --yolo/v2 --auto. |
+| 4640-4758 | installed.json path 확인, unit_answers/text_lane_answers 공통 port health, Bolt/Qwen4 prepare→switch→stop→proof, 실패 시 stop/switch/start 복귀 시도 실패 허용; proof는 비어 있지 않은 생성 및 ! 반복 거부, 정확한 READY/identity 확인 아님. |
+| 4761-4842 | bind/port로 cockpit URL 표시 및 로그인 코드 발급, record_install marker 삭제 후 conformity record 실패 허용; no-service에서도 apply_context_configs 실행(SA01-F19 호출 확인), 기록 후 종료. |
+| 4843-5016 | 기존 unit backup 및 chown, template 선택/esc render, Flash launcher bash -n, pending launcher/needs/base 개별 변경, apply_context_configs 후 unit_put; secondary 제외 타 unit disable. |
+| 5017-5173 | 다른 boot unit disable, proxy script/unit 변경 및 enable, deprecated drop-in 삭제, daemon-reload; secondary 종료, 일반 boot enable/note. |
+| 5174-5448 | ATS/side boot/starts-none 경로, proxy restart 및 dashboard/agent/side installer 호출(실패 허용), 신규 Qwen4 proof 실패는 die; side-boot 기록 후 exit. |
+| 5449-5568 | no-start 종료는 이전 enable/disable 및 파일 변경 이후; fingerprint/running/health/최근 loading으로 keep 판단, other stop 및 own stop/start, install-starts marker, smoke 생성 및 proxy restart/health. |
+| 5569-5965 | old image 제거 안내(명령 출력), client fit, dashboard/agent, 19 side installer 준비 상태, speech, 신규/explicit proof 선택, beside proof와 text engine 정지 후 순차 proof 분리; original engine proof 및 proxy 복귀 실패 die. |
+| 5966-6172 | 요약 상태는 proved/installed/units/unproved/failed/off 구분; 64G Bolt 및 128G recommended Qwen4 전환, fallback 시도, full 기록 exit0; startup failed/restart 증가/timeout die, 전역 rollback 아님. |
+
+### 정적 결함 후보
+- SA01-F20 (OBSERVED_SOURCE, P3/P8): install.sh:1397→lanes/lanes.sh:140-165→68-83, plan exit 2590-2608 이전 text_lane_migrate 호출, helper 내부 PLAN_ONLY 차단 없음. 조건에 따라 text-lane/text-lane-before/text-lane-sglang 기록 변경. plan의 무변경 안내와 불일치 가능. 기존 marker migration 기능은 보존, 실행 NOT_RUN.
+- SA01-F19 보강: 4825-4826 no-service에서 apply_context_configs 호출 확정. 4992-4995 service 경로도 config 변경 후 unit_put 별도, pending/failure 시 일관성 검토.
+- SA02-F05/SA05-F08/F10: 4668-4710, 5886-5965 전환 및 proof 실패 복귀 시도와 전역 transaction 구분. 4949 EXIT trap은 임시 파일/marker/keeper 정리이지 engine rollback 아님.
+- SA06-F07 (OBSERVED_SOURCE, P4/P8): 5560-5565,5955-5960 proxy health curl -s 종료코드만 확인(HTTP 오류 배제 없음). 4644-4664/4718-4758/5522-5549 common port 및 nonempty generation과 실제 target identity/정확 응답 구분. 실제 HTTP 오류/잘못된 owner 재현 NOT_RUN.
+- SA09-F05 보강: 4019-4020 deny 생성, 4264-4267 적용, 4338-4347 실패 무시, 4587/4615 auto/yolo launcher. 실제 권한 검증은 별도.
+
+E1 주요 root 제어 흐름 지도 기록 완료; 모든 세부 pin/문자열/helper 내부 검증을 완료로 승격하지 않는다. E2-E4 및 F/G/H에서 교차 호출 및 누락 검토. 단계1 OPEN, 5/8, MERGE_HOLD. 신규 fixture/제품/운영 NOT_RUN.
