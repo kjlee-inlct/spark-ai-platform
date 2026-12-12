@@ -529,3 +529,21 @@ E1 주요 root 제어 흐름 지도 기록 완료; 모든 세부 pin/문자열/h
 - SA01-F22 (OBSERVED_SOURCE, P3/P8): get.sh:93,156-169,268,346-388,409-418. --plan은 ARGS로 전달될 뿐 clone/fetch/stash/checkout/reset/channel 변경을 막지 않는다. SA01-F20과 구분. 거부/실패 안내가 전체 Git ref/worktree 무변경을 의미하지 않음.
 - SA01-F03/F07 보강: backup 및 NUL path 처리와 별개로 짧은 SHA backup branch -f, 목록 오류, 동시 변경, install 실패 후 복구 계약 검토. 실제 clone/reset/fixture NOT_RUN.
 E2 root 전체 주요 분기 기록 완료, E3/E4/F/G/H 및 E1 세부 잔여 유지. 단계1 OPEN, MERGE_HOLD.
+
+## 2026-12-12 P0.4-1 E3 — root uninstall 전체 주요 분기
+입력 37d586186c52421d55f40bc01b1f91838589985f, CI 48979921323 SUCCESS. uninstall.sh blob 87f22390a8bd451334c28477e94a1115a32b0cac, 460행 전체 본문 조회. E1-B/E2 기존 상세 기록 확인 및 보존.
+| 줄 | 소스에서 확인한 변경/보존/실패 경계 |
+|---|---|
+| 15-78 | HOME 정규화, HF_CACHE/PLE_DIR/Flash-Local marker 및 unit mount에서 경로 추출, 기본값 합산, list/yes/help/unknown 처리, lanes.sh 및 docker_session. list는 신규 Docker group 부여를 호출하지 않음. |
+| 84-136 | local image repo 및 알려진 base image/HF repo 목록, TensorFold pin 추출, Docker ID 축약 기준 중복 제거 및 모든 alias 조회, Docker info 실패 시 inventory 생략. PLE glob 및 marker SHA64 이름 필터, rm_cmd는 writable directory 관측. |
+| 138-249 | 25 unit, 3 drop-in, sudoers/wrapper, runtime 경로(env→WorkingDirectory→기본), config/backup/pair/marker/launcher/client, Docker refs/HF weights/PLE/spill/cache 조회. 실제 소유권이나 참조 배타성 검증은 아님. |
+| 250-260 | list-only는 inventory 출력 후 exit0, 이후 실제 삭제 분기 미진입. --yes와 같이 전달되어도 list가 우선. |
+| 261-310 | 고정 privileged 대상 존재 확인 후 sudo 승인 시 25 unit disable --now 및 20 container 이름 rm -f 실패 무시; GPU cap reset 실패해도 marker 삭제; unit/drop-in/sudoers/wrapper 제거 및 daemon-reload 후 PRIV_DONE=1. sudo 거부는 privileged 변경 보류; PRIV=0은 foreground 이름만 제거 시도. |
+| 317-359 | PRIV=0 또는 PRIV_DONE=1에 한해 image/video/H3 runtime 지정 하위 경로 삭제, 영상 outputs 비어 있을 때만 rmdir, 생성 frame 패턴 제거, embed/clipstral/OCR config runtime, speech venv/llama.cpp/server 삭제 및 models 유지. 환경·unit 경로를 신뢰, 이 분기에서 canonical containment/owner 검증 없음. |
+| 361-408 | repo marker 문자열이 있는 oc/claude-local launcher 제거(권한 거부와 독립); sudo 거부 시 config 유지, 그 외 --yes/TTY y/Y로 purge. client provider 제거 실패 허용, config suffix 검사 후 일반 rm -rf 또는 sudo --one-file-system fallback. |
+| 410-460 | 이미지 전체 alias, 알려진 HF repo, speech models, PLE glob/marker copy+part, spill/cache 삭제 명령은 출력만 함. PLE 경로 single quote escape 적용, 다른 path/ref 출력은 동일 수준의 escaping 확인 안 됨. 실제 명령 실행은 operator 별도 결정. |
+### 후보 및 교차 연결
+- SA01-F04/F05/F06 기존 후보 보강: 고정 이름/파일 존재, disable/rm 실패 무시, PRIV_DONE과 실제 정지 완료 구분; GPU reset 실패에도 marker 삭제, provider 제거 실패 후 key 삭제, sudo 거부에도 launcher 제거. 삭제 승인과 runtime ownership/정지 확인은 별도 계약.
+- SA01-F23 (OBSERVED_SOURCE, P2/P3/P8): 152-167,317-359,394-395. 환경·unit에서 얻은 runtime 경로, config suffix, symlink/mount 및 canonical owner 검증 차이. 삭제 범위가 알려진 하위 디렉터리로 제한된 기존 보호와 user outputs 보존 의도는 유지. 실제 삭제 실행 제외.
+- SA01-F24 (OBSERVED_SOURCE, P2/P3/P8): 95-119,410-459. Docker inventory unavailable와 empty 구분, image ID alias 및 공유 모델 참조, 출력 명령의 시점/quoting/owner 검증. PLE marker 기반 후보와 실제 파일 identity 구분. 출력은 실행/승인이 아님. SA04-F05/F07/F13 및 SA05-F03 연계.
+E3 주요 분기 기록 완료. E4 및 F/G/H 교차 누락 확인 잔여. 사용자 재확인: 문서 정리만, 신규 Fixture 작성·시험/실제 Engine/서비스 전환/제품 변경 제외이며 마감 전제 아님. SOURCE_ONLY, 단계1 OPEN, 5/8, MERGE_HOLD.

@@ -189,3 +189,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## P0.4-1 D5-A
 [SA-01](SA-01-INSTALL-UPDATE.md): run.sh pin eval/direct bind/container, conformity record lock vs 전체 mutation lock, sglang-start container patch, SA05-F02/F07/F10. 실제 권한 변경 NOT_RUN.
+
+## P0.4-1 E3 교차 근거
+[SA-01](SA-01-INSTALL-UPDATE.md) uninstall.sh 261-310,361-408: privileged 존재/승인과 실제 stop 성공 분리, 이름 기반 container 제거, GPU reset 실패 후 marker 제거, sudo 거부 및 config purge 경계. SA05-F03/F05/F06/F07 및 SA01-F23/F24 연결. 문서 전용.

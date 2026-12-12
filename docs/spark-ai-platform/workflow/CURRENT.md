@@ -103,3 +103,5 @@ P0.3 최신 체크포인트: 6/7 완료, run 48792987815 재검증 및 누적 �
 P0.3 최신 종료 체크포인트: 7/7 완료. 입력 13dd02721552ff40b9c28d1afdd3c6c4c9316a77, run 48797154849 SUCCESS. 최종 head의 실제 CI/PR 상태를 원격에서 확인한다. P0.4는 통합 확인 전 착수하지 않는다.
 
 2026-12-12 P0.4-1 E1-A: 입력 8cc000eb94dc333702aad47351869ffd785851fe / CI 48972787885 SUCCESS, 상세 기록 c3f656df9d4e5df11c583ea4ac79dcfc66c9c647. install.sh 초기화/CLI/수렴/preflight/준비/secondary 주요 분기 정적 분석, SA01-F19 후보. E1-B client/proof/systemd/start 및 앞 구간 잔여, E2-E4/F/G/H 미완료. 단계1 OPEN, 5/8, MERGE_HOLD. 신규 시험/제품/운영 변경 없음.
+
+2026-12-12 P0.4-1 E3: 입력 37d586186c52421d55f40bc01b1f91838589985f, CI 48979921323 SUCCESS. 최신 SA-01에 이미 반영된 E1-B/E2 보존 및 확인; uninstall.sh 460행 전체 주요 분기, SA01-F23/F24 상세 후보 및 교차 근거. 다음 E4 switch-model 전체 주요 분기, F/G/H 및 E1 세부 잔여. 사용자 재확인: 정적 소스 분석 및 문서 정리만; 신규 Fixture 작성/시험, 실제 Engine 실행, 서비스 전환, 제품 수정 제외(완료 조건 아님). 단계1 OPEN, 5/8, 위험 등록부/다른 단계 미변경, MERGE_HOLD.

@@ -68,3 +68,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## P0.4-1 D5-B
 [SA-01](SA-01-INSTALL-UPDATE.md): SA09-F09 후보, cockpit.py 4053-4076 registry import/cache 실패 빈 dict 및4314-4320 lifecycle guard. backend action 전수 검토 미완료. 사용자 2026-12-12 명시: P0.4-1은 정적 소스 분석 및 문서 정리만 수행한다. 실제 Engine 실행, 서비스 전환, 신규 Fixture 시험 작성/실행 및 제품 코드 수정은 범위 제외. 기존 시험 소스와 기존 결과는 근거로 조회할 수 있으며 문서 CI 상태 확인은 유지. 신규 시험이나 실기 검증은 이 단계 완료 조건이 아니며 후속 Task의 검증 후보로만 기록한다. 기존 SA08-F05 수정 및 PASS 기록 보존.
+
+## P0.4-1 E3 교차 근거
+[SA-01](SA-01-INSTALL-UPDATE.md) uninstall.sh 183-187,199-219,361-408: pair 해제 안내만, launcher marker, user config provider 제거 실패 후 key 제거 가능. SA09-F05 및 SA01-F04/F05/F06 연결. 문서 전용.

@@ -83,3 +83,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 D5-B
 [SA-01](SA-01-INSTALL-UPDATE.md): registry 22 lane metadata/ports/fits 및 conformity default parser, 20 installer caller index. 호환성/정적 metadata와 실제 자원 승인 분리. SA04-F01/F06/F15 연결.
+
+## P0.4-1 E3 교차 근거
+[SA-01](SA-01-INSTALL-UPDATE.md) uninstall.sh 30-49,84-136,229-247,429-459: mount/env/marker 기반 저장소 후보 및 dedup, unavailable/empty 구분, PLE/Flash-Local copy 삭제 명령 출력, 실제 참조·경로 귀속 별도. SA04-F05/F07/F13 및 SA01-F23/F24 연결. 문서 전용.
