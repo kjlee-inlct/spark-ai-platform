@@ -132,3 +132,5 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 외부 저장소 연구 및 초기 설계 판단은 [비교 연구 인덱스](research/README.md), 현재 프로젝트 소스 분석은 [SA 인덱스](audits/source-analysis/README.md)를 참조한다. 외부 연구 기록은 후속 Task에 배치된 실제 소스/라이선스/ADR 검증으로 보강한다. 이번 문서 추가로 P0.4 상태 또는 PR #5 MERGE_HOLD를 해제하지 않는다.
 
 P0.4-8은 최초 외부 비교 분석 보존 업무로 등록되었으며 문서 복원 범위 DONE. 기존 단계 1~7 상태와 다음 작업은 CURRENT 및 P0.4 계획을 따르고, 8/8에도 PR #5 MERGE_HOLD 유지. P0.5 착수 보류.
+
+2026-12-12 P0.4-1 보완 C1: 사용자 지시로 이 세션은 P0.4-1 소스 분석만 진행한다. 입력 ae6169018272c3b738dedbe8d210bf114dc86d76, CI 48931132991 SUCCESS. 7/20 installer(clipstral/embeddings/OCR/image/image-h3/video/speech) mode 내부 주요 변경·실패·복구 근거와 SA01-F11/F12 소스 후보 기록. 20개 parser/27 template 기존 근거 유지. 다음: 남은 13개 text installer 및 공통 helper, root 전체 분기 및 다른 SA 안전 범위. 단계 1 OPEN; 병행 단계 8 수용으로 5/8 유지, 다른 단계 판정/위험 등록부/제품/운영 변경 없음. MERGE_HOLD 유지. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md).

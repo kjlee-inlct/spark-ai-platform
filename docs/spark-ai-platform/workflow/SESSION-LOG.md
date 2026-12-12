@@ -208,3 +208,6 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 
 ## 2026-12-12 - P0.4-8 단계 등록 및 문서 복원 수용
 - 사용자 지정: 직전 외부 저장소 비교 분석 문서 보강을 P0.4-8로 등록. 입력 ae6169018272c3b738dedbe8d210bf114dc86d76; 검증 대상 ae6169018272c3b738dedbe8d210bf114dc86d76, platform-ci run 48931132991 SUCCESS, 39개 Markdown (18 신규/21 수정/0 삭제), 제품 코드 변경 없음. 단계 8 문서 복원 범위 DONE, 현재 5/8, 기존 단계 1~7 수용 및 이력 보존. 별도 브랜치/PR 없음. PR #5 Draft/MERGE_HOLD 및 P0.5 착수 보류 유지. 최초 원시 근거 일부 미확인 및 외부 파일별 재감사는 후속 계획 유지. 이 등록 커밋의 CI는 원격 확인 대상으로 남긴다.
+
+2026-12-12 P0.4-1 보완 C1: 사용자 지시로 이 세션은 P0.4-1 소스 분석만 진행한다. 입력 ae6169018272c3b738dedbe8d210bf114dc86d76, CI 48931132991 SUCCESS. 7/20 installer(clipstral/embeddings/OCR/image/image-h3/video/speech) mode 내부 주요 변경·실패·복구 근거와 SA01-F11/F12 소스 후보 기록. 20개 parser/27 template 기존 근거 유지. 다음: 남은 13개 text installer 및 공통 helper, root 전체 분기 및 다른 SA 안전 범위. 단계 1 OPEN; 병행 단계 8 수용으로 5/8 유지, 다른 단계 판정/위험 등록부/제품/운영 변경 없음. MERGE_HOLD 유지. [근거](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+병행 head 72b26dac05f7979d23fbbf5b4da65db86bfcc00b의 단계 8 수용 및 관련 10개 Markdown 변경을 보존하기 위해 최초 ref 갱신 실패 후 최신 부모에 재적용했다. 신규 CI 확인 대상.

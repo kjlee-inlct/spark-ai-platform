@@ -118,3 +118,48 @@ P0.4 단계 3 보완: gguf-fetch.py 114-151의 최초 HF_ENDPOINT 및 credential
 - stage는 start scripts/cache/view 생성과 결합 가능. template render, root 설치, daemon reload, enable, runtime start, health, rollback은 별도 증거로 구분한다. 기존 동일 내용/placeholder/보류 보호 REUSE 후보, 다중 파일 commit 및 권한 계약 REFACTOR 후보.
 
 SA01-F03/F04/F05/F06/F08, SA02-F01/F04/F05, SA05-F02/F05/F08 연결. 신규 SA05-F10은 [SA-05](SA-05-SERVICES-OWNERSHIP.md) 참조. 20개 모드별 실제 mutation·실패·복구, 전체 helper, root get/install/uninstall/switch 분기와 실제 실행 미완료. SOURCE_ONLY / NOT_RUN.
+
+## 2026-12-12 / 단계 1 보완 C1: 7개 비텍스트 Lane Installer의 모드별 내부 흐름
+
+기준 commit ae6169018272c3b738dedbe8d210bf114dc86d76, platform-ci 48931132991 SUCCESS. 사용자 지시: 이 세션은 P0.4-1 소스 분석 및 그 인수인계 문서만 수행한다. 단계 2~7의 수용, 위험 등록부 편집, 제품 수정, 신규 Task/외부 비교 연구, 운영 작업은 수행하지 않는다. 병행 작업의 기존 기록과 MERGE_HOLD는 보존한다.
+
+범위: clipstral, embeddings, ocr, image, image-h3, video, speech의 실제 소스 및 선별 공통 helper. B의 parser/생성자 지도에서 mode 내부로 확장한다. 다음 표의 full은 기본 실행이며 no-smoke는 full 또는 해당 mode의 proof 생략 옵션이지 별도 read-only mode가 아니다. 아래는 정적 SOURCE_REVIEWED이며 실행 시험 NOT_RUN.
+
+### 1. 모델·코드 설치형 3개: clipstral / embeddings / OCR
+
+| 파일 / blob | 주요 줄 및 함수 | 실제 동작 및 실패 경계 |
+|---|---|---|
+| lanes/install-clipstral.sh / 561f3c13cc5486bb9e998b8f0cf2c20b6a84a5c5 | 130-164 put_code/drop_old_code/missing_gb/fetch_model; 166-182 uninstall; 190-226 render/install/stage; 233-259 fetch/units; 263-291 image/prepare/full; 296-327 proof | 코드 디렉터리명은 소스 연결 내용 SHA 앞 12자리. stage는 지정 파일 render 후 종료. fetch는 필요한 disk 검사와 gguf-fetch.py 호출. units는 code/unit 설치, 포트 변경 시 restart 가능, 오래된 code 삭제. prepare는 image inspect/pull/tag/unpin 후 model fetch, unit 미설치. full은 prepare 동작 후 service 설치; proof는 health 및 reference vectors 검사, 기존 active면 유지, 새로 시작한 경우 EXIT stop 시도. uninstall은 disable --now 실패 무시, unit 삭제/reload, pending clear, 이름 기반 Docker 삭제 실패 무시, untag 및 code 삭제. 모델 및 image 본체 보존 의도. |
+| lanes/install-embeddings.sh / b90e91373066a6b18764596017aa3cafad864c2b | 130-164,166-182,190-226,233-262,266-294,299-330 | clipstral과 동일 구조로 별도 코드/model/port. 차이: units-only에도 256행 unpin_stale 호출(실패 무시), 즉 Docker tag 변경 가능. full/prepare는 279-280 tag/unpin. reference vectors proof는 329-330. |
+| lanes/install-ocr.sh / a43d430eeb737d4f6c5621d5261f6c4d772ebe2f | 158-186 put_code/running_code_dir/drop_old_code; 187-222 model/PDF fetch; 224-243 uninstall; 251-289 service/stage; 294-320 fetch/units; 324-349 prepare/full; 353-384 proof | stage는 지정 파일 render만. fetch는 model과 PDF wheel을 함께 준비(단순 모델 fetch가 아님). wheel 기존 marker 존재 시 skip, 신규 curl/size/SHA256 확인/zip unpack/chmod 후 기존 PDF_LIB 삭제 및 mv. units는 code/preflight/cache와 unit 설치, 포트 restart/old code 정리 가능. prepare는 image/tag/unpin 및 model/PDF, full은 service 추가. proof health/known page 검사. 제거 시 code/cache 및 unit/pending/tag, 모델 유지; cache 권한 실패는 별도 안내. |
+
+공통 데이터 흐름: pinned repo/revision/file list → disk estimate(파일 크기 기반) → isolated Python fetch → cache; 소스 파일 → 버전별 code dir → rendered unit → unit_put → daemon-reload → 필요 시 restart. stage는 세 스크립트에서 install_service보다 앞서 종료하므로 해당 함수의 code 복사/권한 적용은 하지 않는다. 단, 호출자가 지정한 출력 경로를 쓰는 작업이며 일반 read-only 아님. 세 스크립트의 stage/fetch branch는 명시적 ARM64 gate보다 앞에 있다(clipstral/embeddings 224-250, OCR 287-311); 다른 선행 검사와 helper 동작은 별도. 공통 lanes.sh d75c47ba8ab76d76bab06bbda481a70a25d92814:629-635 beside_port_moved는 기존 port가 있고 바뀌며 active일 때 sudo restart, 실패는 안내만 한다. 따라서 units-only에도 서비스 재시작이 발생할 수 있다.
+
+### 2. Native GPU Runtime형 3개: image / image-h3 / video
+
+| 파일 / blob | 주요 줄 및 함수 | mode·부작용·오류 |
+|---|---|---|
+| lanes/install-image.sh / d1031bd5b9389fd3beb809d38b54abe897eb2a72 | 148-193 uninstall; 198-250 install_service; 291-315 room/units; 320-456 venv/source/patch/runtime; 464-485 prepare/full; 493-563 proof | units-only는 preflight 복사, unit 렌더/설치, 모델 변경 marker 제거 가능(222-225), same일 때 chmod 644. no-smoke 및 older-state이면 QWEN38_KEEPS_SERVING 미설정 시 restart(244-249), 실패 안내. prepare는 venv 생성/clear, pip upgrade/wheel, git clone/fetch/checkout/patch/overlay 및 runtime 검사 후 checkpoint 이전 종료. full은 ckpt-fetch로 weights 준비 후 service 설치. proof는 다른 active unit 이름을 기록, start/restart/health/PNG 형식·크기 확인, EXIT 복원 시도. 제거는 runtime 및 unit 정리, weights 보존. |
+| lanes/install-image-h3.sh / 97ef3e1ac8f83a5392e13871a66f6da1ffa7caf4 | 181-210 uninstall; 214-246 install_service; 272-279 units; 287-417 runtime/disk/dependency; 425-467 registry/prepare/full; 472-537 proof | units-only는 runtime/weights 이전 종료, older-state 안내. prepare는 venv/pip/source/overlay 및 별도 FA4/FlashInfer 설치, 신규 FlashInfer wheel SHA 확인 및 cleanup, registry mapping 검사 후 종료. full은 model 및 text encoder fetch, unit 설치. proof는 1024 PNG 및 idle 관측, 다른 lane 재시작 시도. 제거는 runtime 및 unit, weights 유지. |
+| lanes/install-video.sh / d92ef7a70377cdb6c07aa5a0ed410eaac7fe070a | 159-197 uninstall; 207-242 install_service; 275-282 units; 289-417 runtime/disk/source/patch; 437-482 checkpoint/prepare/full; 488-585 proof | units-only는 outputs/config/preflight 및 unit 설치, runtime 전 종료. prepare는 main checkpoint를 건너뛰지만 fl2va이면 467-475 별도 Turbo adapter fetch를 시도하며 실패는 안내 후 계속. full은 variant별 allow 목록 또는 whole repo fetch, unit 설치. 모델/variant에 따라 smoke 강제 skip. proof는 health, video job poll, MP4 다운로드 및 size 검사; 생성 MP4는 남김. EXIT 다른 lane 복원 시도, 제거는 venv/source 및 pattern frame 제거, 생성 outputs/weights 보존. |
+
+세 스크립트의 Runtime 변경은 기존 venv/source에 in-place 수행된다. venv --clear, pip upgrade, editable install, git checkout/patch 등이 개별 단계이며 실패 전 변경은 남을 수 있다. 기존 wheel/source/runtime marker 및 sanity 검사, pinned source, patch check/reverse-check, 단위별 retry는 재사용 후보이나 격리 build/promotion 및 정확한 이전 runtime 복구의 증거가 아니다. image/video의 patch reverse 실패 무시 후 fetch/checkout 분기를 포함한다. video의 adapter 선택적 실패는 base 준비와 adapter 준비를 별도 상태로 해석해야 한다.
+
+### 3. Speech: 독립 CPU build/full install
+
+lanes/install-speech.sh / cc87122b36745055b31595a2e0c8a0994d334783:
+- 43-48 parser는 no-smoke/uninstall/help만 지원. 129-151 uninstall은 unit disable --now 실패 무시 후 삭제/reload, launcher와 unproved marker, venv/llama.cpp/server 삭제; models 보존.
+- 155-183 ARM64/필수 패키지 확인, host_packages 호출 실패 무시 후 도구 재검사, disk 및 두 port 확인. host_packages 내부 변경 경계는 공통 helper 후속 확인 대상.
+- 190-222 build stamp/실행 파일 존재 시 reuse; 아니면 pinned commit fetch, force checkout, 기존 build UI 삭제, CPU-only cmake build, 성공 후 stamp. 실패 전 소스/build 변경 가능.
+- 225-254 venv clear/requirements SHA 기반 pip 설치 및 stamp, server 파일 교체; requirements stamp는 실제 환경 전체 무결성 증명이 아님.
+- 256-291 pinned ASR/mmproj/Kokoro model/voices 다운로드, 기존 파일 SHA 검사, .part 이어받기 및 hash 검증 후 mv; HF_TOKEN은 지정 HF URL에 stdin header 사용. 279-283에서 선택하지 않은 ASR/mmproj 패턴 파일 제거가 voices fetch/voice validation보다 앞선다. 이전 model을 함께 보존하는 update 계약과 다름.
+- 294-328 unit/launcher 렌더 및 적용, active/changed이면 restart, SPEECH_BOOT=1 enable --now 후 no-smoke 종료. 330-378 health, TTS/ASR round trip, EXIT 임시 파일 정리 및 필요 시 stop, unproved marker 제거. proof 실패는 설치 이전 상태로 전체 복구하지 않는다.
+
+### 4. 관측된 위험 및 재사용 판단 (P0.4-1 소스 근거만)
+
+- SA01-F11 (신규 소스 후보, OBSERVED_SOURCE): clipstral/embeddings:137-142 및 OCR:171-185의 old-code 정리. 전자는 installed/pending unit 문자열만 보호하며 OCR은 MainPID cmdline 기반 running dir을 추가 보호하지만 조회 실패를 빈 결과로 처리한다. grep 불일치와 읽기 실패가 동일 삭제 경로로 합쳐진다. unit 파일 교체와 실행 프로세스가 실제 사용하는 코드/공유 참조 사이의 identity 확인 필요. 실제 오삭제 재현 NOT_RUN.
+- SA01-F12 (신규 소스 후보, OBSERVED_SOURCE): speech:197-220,227-253,275-291 및 image/image-h3/video in-place runtime 변경. speech의 force checkout/venv clear/기존 ASR 삭제 후 후속 다운로드 및 검증 실패 가능. 모델 보존형 uninstall과 update 중 기존 자원 제거를 구분. 단계별 실패, 기존 runtime/model 소유권, rollback 경계 추가 검토. 실제 장애 재현 NOT_RUN.
+- SA01-F03/F05, SA02-F05 기존 후보 보강: proof EXIT에서 다른 lane 복원은 단일 마지막 active 이름 기록(image 493-513, H3 472-489, video 495-515), start 실패 안내, stop 실패 무시. 동시에 여러 active 또는 관측 실패 시 기존 상태 복원 보증이 아니다. no-smoke/units-only도 port 또는 older-state restart 가능. 기존 보호, pinned download, placeholder 검사, 실패 로그, 모델 및 사용자 출력 보존은 조건부 REUSE.
+- SA04-F05 기존 공유 파일/삭제 경계에 old code 및 Speech 모델 교체 근거를 연결한다. OCR PDF wheel은 신규 archive hash/size 검증과 기존 marker skip을 구분하며 기존 PDF_LIB 제거 후 mv는 하나의 원자적 교체가 아니다.
+
+이번 범위: 7/20 installer mode 내부 주요 흐름 분석. helper 전체, 환경변수 및 경로 신뢰/권한/모든 분기, 실제 시험은 미완료. 남은 13개 text engine installer 및 공통 helper, root 스크립트와 다른 SA 안전 범위를 계속 조사해야 한다. 신규 후보 ID는 상세 문서에만 보존하며 단계 6 위험 등록부는 이 세션에서 갱신하지 않는다. P0.4-1 OPEN / IN_PROGRESS.

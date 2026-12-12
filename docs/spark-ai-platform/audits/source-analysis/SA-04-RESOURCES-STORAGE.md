@@ -58,3 +58,6 @@ P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 GPU/port/storag
 
 ## 2026-12-12 / 단계 1 보완 A: SA04-F09 (REVIEW, OBSERVED_SOURCE)
 입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a. flash launcher 38440b0eabdeab14eb31db0ea190176063650d1f:49-63은 기본 96 GiB 미달 시 최대 180초 대기 후에도 launch. clipstral 9c45d33a6186c72b8ef9512ca92fde601ede96c7:51, embed bcdecb07a32ee27391dbda9c4e435902135e7eef:47, OCR a6dd18a4ad53901448e69246982d6fe2d8be97e2:77은 v가 빈 경우 조건 통과. 관측 실패/부족을 admission 성공으로 해석하지 않는다. UNKNOWN/INSUFFICIENT/READY 및 승인된 예외, lease, 후속 관측 계약과 빈 값/timeout/부족/경쟁 fixture 제안(P2/P3). 기존 보호 보존. [SA-05](SA-05-SERVICES-OWNERSHIP.md). 실제 OOM/위험 재현 NOT_RUN; 단계 6 등록부에 심각도/완화/책임자/잔여 위험 연결 필요.
+
+## 2026-12-12 / P0.4-1 보완 C1
+[SA-01](SA-01-INSTALL-UPDATE.md)의 clipstral/embeddings/OCR old code 정리, OCR PDF reader 교체, speech model 패턴 제거 및 native runtime in-place 변경 근거를 SA04-F05 공유 참조/삭제 안전 경계와 연결. SA01-F11/F12 소스 후보, 실제 삭제/경쟁 NOT_RUN. IN_PROGRESS. 위험 등록부는 이 세션에서 변경하지 않음.
