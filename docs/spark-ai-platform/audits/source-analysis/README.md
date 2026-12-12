@@ -6,15 +6,15 @@
 
 | ID | 파트 | 상세 문서 | 상태 | 연계 Task |
 |---|---|---|---|---|
-| SA-01 | 설치·업데이트 | [INSTALL-UPDATE](SA-01-INSTALL-UPDATE.md) | IN_PROGRESS (F/G/H 문서 정리 완료; 전체 수용 보류) | P0.4 |
-| SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP](SA-02-LIFECYCLE-CLEANUP.md) | IN_PROGRESS (F/G/H 문서 정리 완료; 전체 수용 보류) | P0.4 |
+| SA-01 | 설치·업데이트 | [INSTALL-UPDATE](SA-01-INSTALL-UPDATE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
+| SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP](SA-02-LIFECYCLE-CLEANUP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
 | SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | NOT_RUN | P0.6, P1 |
-| SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | IN_PROGRESS (F/G/H 문서 정리 완료; 전체 수용 보류) | P0.4, P2 |
-| SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | IN_PROGRESS (F/G/H 문서 정리 완료; 전체 수용 보류) | P0.4, P3 |
-| SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | IN_PROGRESS (F/G/H 문서 정리 완료; 전체 수용 보류) | P0.4, P4 |
+| SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P2 |
+| SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P3 |
+| SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P4 |
 | SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
 | SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | REVIEWED (P0.3 범위; P6 미검토) | P0.3, P6 |
-| SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | IN_PROGRESS (F/G/H 문서 정리 완료; 전체 수용 보류) | P0.4, P7 |
+| SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P7 |
 | SA-10 | 외부 소스·이미지·라이선스 | [PROVENANCE-LICENSE](SA-10-PROVENANCE-LICENSE.md) | NOT_RUN | P0.5 |
 | SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | NOT_RUN | P0.6, P0.7 |
 
@@ -82,7 +82,8 @@ P0.4 단계 5 부분 체크포인트: workflow 4개 및 upstream update/mirror �
 - 판정: 단계 1의 소유권·실패·외부 부작용 대표 조사 수용 유지. 전체 파트 IN_PROGRESS, 실제 운영/위험 재현 NOT_RUN. 단계 6에서 위험 후보의 안정 ID/심각도/근거/완화/수용 책임자/잔여 위험/후속 Task 연결, 단계 7 분석 마감 필요. 신규 기능 변경 없음.
 - 전체 4/7 유지. 다음은 단계 5 안전 이전 제안 수용 검토. 단계 6/7 미완료. 새 문서 커밋 CI는 원격 확인 대상.
 
-## P0.4 필수 분석 마감 범위 및 재개 기준 (2026-12-12 사용자 지시)
+## P0.4 필수 분석 마감 범위 및 재개 기준 (2026-12-12 사용자 지시, 이전 게이트)
+2026-12-13 최신 정정: P0.4-1은 합의된 분석 및 문서 범위에서 DONE. 아래 전체 범위 요구와 미확인 항목은 단계 7 감사 대조 기준으로 유지한다. 최신 판정은 문서 말미의 최종 수용 정정을 참조한다.
 사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다.
 
 | 파트 | P0.4 종료 시 상태 | P0.4 필수 분석 및 후속 분리 |
@@ -169,3 +170,6 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 ## 2026-12-13 P0.4-1 H 최종 문서 마감
 검토 입력 8492b53014d06f1e6432a408f8f254eee4cbfce6, CI 48990965942 SUCCESS. 사용자 요청에 따른 F/G/H 산출물 정리 종료; F-B2-C 취소 유지, 추가 하위 단계 생성 금지. 주요 기능/호출/부작용/실패 경계, 실제 소스 근거, 재사용·재설계 판단, 미확인 범위 정리 완료. 단 기존 전체 안전 경계 수용 조건은 부분 충족이며 미확인 caller/server/client 내부 안전 범위가 존재한다. 따라서 P0.4-1 **문서 작업 종료 / 전체 수용 보류(OPEN)**, SA-01/02/04/05/06/09 IN_PROGRESS (검토 범위 SOURCE_REVIEWED), 전체 P0.4 5/8 유지. 사용자 요청의 분석 범위 동결을 전체 감사 면제나 무조건 DONE 승인으로 확대 해석하지 않는다. 추가 분석 작업을 자동 재개하지 않는다. 기존 수용 조건을 변경하려면 별도 사용자 범위 결정 필요. 실제 운영 NOT_RUN/NOT_CERTIFIED, 신규 fixture 미작성/미실행, 제품 변경 없음.
 위험 등록부 읽기 대조: 기존 54행/고유 ID 54개. 지정 6문서의 자기 파트 명시 ID(정규식 문자 그대로, 범위 축약 미확장) 77개 중 미등록 34개: SA01-F11–F28(18), SA02-F06–F13(8), SA04-F10–F15(6), SA06-F07(1), SA09-F09(1). 82는 F/G의 번호 범위 집계이며 명시 문자열 집계와 다르다. 신규 후보의 실제 분류/통합은 P0.4-6 권한 범위, 이 커밋에서 등록부/타 단계 수용을 변경하지 않는다. P0.4-7 전체 수용은 보류. 기존 SA08-F05 CLOSED/PASS 및 P0.4-8 DONE 보존. PR #5 Draft/MERGE_HOLD, P0.5 미착수.
+
+## 2026-12-13 P0.4-1 최종 수용 정정 (사용자 승인)
+입력 2b939c096b665013a4736bfef39c640b131fb3d7, CI 48994167300 SUCCESS. 사용자는 H 수용 보류 이유를 확인한 뒤, 합의한 정적 분석 및 문서 범위에서 P0.4-1 DONE으로 정정하는 제안에 진행을 승인했다. 이 판정은 이전 H의 OPEN 판단을 대체한다. P0.4-1 DONE / SOURCE_ONLY, P0.4 6/8 (단계 1–5 및 8 완료, 6/7 미완료). 지정 6개 SA 문서는 REVIEWED (합의된 P0.4-1 분석 범위); 주요 기능/호출/권한/부작용/실패, 실제 경로·blob·줄 근거, 재사용·재설계 및 미확인 범위 문서화를 수용 기준으로 한다. 전수 함수·분기 및 모든 안전 경계 검토 완료나 운영 안전성 PASS를 뜻하지 않는다. H/F/G의 미확인 caller/server/client 및 기타 세부 경계, 이전 전체 감사 요구와 근거를 삭제하지 않는다. 전체 감사 수용은 P0.4-7에서 남은 경계/위험과 함께 판정하며 미검토를 PASS로 승격하지 않는다. H의 위험 등록부 미반영 후보 34개는 P0.4-6 대조 대상; 위험 등록부 및 해당 단계 판정은 본 변경에서 유지. 신규 시험, 실기, 제품 변경 없음; 운영 NOT_RUN/NOT_CERTIFIED, 기존 SA08-F05 CLOSED/PASS 보존. 추가 F-B 단계 없음. PR #5 Draft/MERGE_HOLD, P0.5 미착수. 이번 작업은 단계 1 상태 정정만이며 단계 6/7 실행은 별도 작업이다.
