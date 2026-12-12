@@ -91,3 +91,6 @@ PR #5 Draft, 2/7. SECURITY-AUDIT 초기 생성. 다음 외부 요청/credential/
 
 ## P0.4 단계 3 외부 요청 보완
 PR #5 Draft, 2/7. 외부 요청 및 credential 범주, pair bind, sudoers 재집계 완료. 다음 내부 launcher/socket 및 누락 경로/endpoint 확인과 단계 3 수용 검토. 직전 CI 48918571086 SUCCESS; 최신 head 확인.
+
+## P0.4 단계 3 수용
+PR #5 Draft, 3/7. Security audit 소스 인벤토리 수용; 실제 권한/동적 socket 미관측. 다음 단계 4 ownership/bypass와 관측/가설 구분. 직전 CI 48919332235 SUCCESS; 신규 head 확인.

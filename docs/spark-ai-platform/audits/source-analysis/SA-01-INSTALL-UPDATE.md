@@ -57,3 +57,5 @@ get.sh, install.sh, lanes/install-*.sh, dashboard/install-*.sh
 기준 6d21afdf792bc1007697ddb6d61c43c5d21196d8. prepare/switch/공통 vLLM/llama.cpp/TensorFold helper 및 ckpt-fetch/gguf-fetch의 실제 호출 근거를 [Installer audit](../INSTALLER-AUDIT.md)에 기록했다. blob/줄 및 권한, 변경 경계, 미검토 내부 분기 명시. 실제 다운로드 NOT_RUN.
 
 P0.4 단계 2 추가: 20개 lane installer의 모드/변경 호출 행과 blob SHA를 [Installer audit](../INSTALLER-AUDIT.md)에 기록. tools/mirror-pins.sh 외부 쓰기 경계 SA01-F09 후보는 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md) 참조. 실행 NOT_RUN.
+
+P0.4 단계 3 보완: gguf-fetch.py 114-151의 최초 HF_ENDPOINT 및 credential 전달, redirect scheme/hostname/port 동일 조건을 [Security audit](../SECURITY-AUDIT.md)에 연결. SA01-F10 후보(P4/P5/P8). 외부 요청 및 재현 NOT_RUN.

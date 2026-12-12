@@ -11,7 +11,7 @@ Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashbo
 ## Implementation checklist
 - [x] 소스 분석 체크포인트 (SA-01, SA-02, SA-04, SA-05, SA-06, SA-09): 설치·권한·보안 감사 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 소유권, 실패 처리, 외부 부작용.
 - [x] Trace start/stop/restart/cleanup/download/update call paths and authority.
-- [ ] Inventory system paths, ports, sudoers, Docker socket, auth, CSRF and external requests.
+- [x] Inventory system paths, ports, sudoers, Docker socket, auth, CSRF and external requests.
 - [ ] Map ownership and bypasses; distinguish observed source from hypotheses.
 - [ ] Review scheduled workflows and upstream URLs; propose safe migration.
 - [ ] Produce risk register with severity, evidence, mitigation, acceptance owner and residual risk.
@@ -54,3 +54,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 3 부분 체크포인트: SECURITY-AUDIT 초기 생성, 시스템 경로/16개 서비스 포트/권한/인증 및 CSRF 근거. 직전 CI 48916895218 SUCCESS. 외부 요청 및 누락 범위/수용 미완료. 2/7, 운영 NOT_RUN.
 
 2026-12-12 단계 3 부분 체크포인트: 외부 요청/credential 범주 및 pair bind, sudoers 144개 독립 재집계 일치. 직전 CI 48918571086 SUCCESS. 내부 socket/누락 범위 및 수용 미완료. 2/7, 운영 NOT_RUN.
+
+2026-12-12 단계 3 수용: Security audit 시스템 경로/port/sudoers/Docker/auth/CSRF/외부 요청 및 credential, 내부 launcher/socket 근거. 입력 CI 48919332235 SUCCESS, compare 17개 문서 전용. 동적 socket/실제 권한 및 운영 시험 NOT_RUN. 단계 4~7 유지. 3/7.

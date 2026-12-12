@@ -89,3 +89,23 @@ PairServer는 servers/keepalive-proxy.py 6827에서 (BIND, PAIR_PORT)로 bind한
 sudoers blob 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e의 실제 행을 JS로 NOPASSWD 시작 행 필터 후 systemctl verb 또는 executable별 집계: start 24, stop 24, restart 24, enable 22, disable 22, daemon-reload 1, install 21, wrapper 1, journalctl 1, nvidia-smi 4. 총 144, 기존 집계 일치. 유효 권한 실측 아님.
 
 단계 3 미완료: 내부 launcher/socket, 추가 시스템 경로 및 외부 endpoint 누락 점검, 인벤토리 수용 검토. 입력 platform-ci 48918571086 SUCCESS. 신규 실행 시험 NOT_RUN.
+
+## 8. 단계 3 내부 socket 및 누락 경로 보완 / 수용
+입력 9a0cacd0ee293106db8f7eef8170fc7d423581d5. 실제 소스의 다음 범위를 확인했다.
+
+| 파일 / blob | 줄 | 관측 |
+|---|---|---|
+| systemd/qwen38-speech-launch.sh.template / bb04877f6dfe5911b09cd668c490d1d544c54b81 | 15,20-21 | ASR 127.0.0.1:ASR_PORT, front configurable, ASR URL loopback. 기본 30025. |
+| servers/speech-server.py / e5290afd7a4ecf3ddf30eeb3d7f384af54367af1 | 482-500 | host/port/asr-url defaults 127.0.0.1:30024 / 127.0.0.1:30025. |
+| images/image-sglang/scheduler-loopback.patch / 2f4c8235fe403f7ec4a367000580edf78c78b6ac | 9-16 | scheduler host loopback으로 변경, scheduler_ports[replica] 사용 분기. 고정 내부 포트는 이 근거에서 확인되지 않음. |
+| lanes/install-image.sh / d1031bd5b9389fd3beb809d38b54abe897eb2a72; lanes/install-video.sh / d92ef7a70377cdb6c07aa5a0ed410eaac7fe070a | 377,381; 360,363 | 위 patch 목록에 포함. 실제 적용 및 socket 관측 NOT_RUN. |
+| lanes/install-image-h3.sh / 97ef3e1ac8f83a5392e13871a66f6da1ffa7caf4; systemd/qwen38-image-h3.service.template / 46f84116588c998567ba1e2069d72d93b6392c42 | 160-169; 42-43 | H3는 별도 loopback bind 검증/거부 및 IPAddressAllow=localhost, IPAddressDeny=any. |
+| dashboard/qwen38-dashboard.service.template / 1fd6b33e8e30172f5a551b8a606c5875c3e00c6e | 53,57-58 | ProtectSystem=full 및 사용자 설정/systemd 경로 쓰기 예외. |
+| lanes/engine-secrets.sh / 4e25f3b2afcd10fae1037b08633761e22f3303be | 12-27 | engine-secrets.yaml, chmod 600/umask 077. |
+| tools/extras/cake-ingress/setup.sh / 2d5ca328e96bad813a9d0b5c771ba898bdd02b17 | 18,27,36-40 | /usr/local/sbin/cake-ingress, /etc/systemd/system/cake-ingress.service, /sys/class/net 조회. |
+| tools/extras/chromium-sandbox/setup.sh / ec454099123c5fba5d3a416de3baf10ec3697fe3 | 21 | /etc/sysctl.d/99-chromium-userns.conf. |
+| tools/extras/cve-2026-98432/setup.sh / 692a7ba981acaa29cc5a5076ac632ef6015017c7 | 27-31 | /etc/nft-cve-2026-98432.nft, /etc/systemd/system/cve-2026-98432-nft.service, /etc/sysctl.d/99-cve-2026-98432.conf, /etc/nft-cve-2026-98432.before, /etc/systemd/system/nftables.service.d/cve-2026-98432.conf (ROOT prefix 지원). |
+| lanes/gguf-fetch.py / ddf50023085d5a270d2e76b249ca6f20309dcf83 | 114-151 | redirect credential 재전달은 scheme/hostname/port 일치 조건. 최초 URL은 HF_ENDPOINT override이며 HF_TOKEN을 전달한다. SA01-F10 후보: 최초 endpoint 신뢰/credential scope 계약(P4/P5/P8), 실제 외부 요청 NOT_RUN. |
+
+### 단계 3 수용 판정
+시스템 경로, port/bind, sudoers, Docker socket, auth, CSRF, 외부 요청 및 credential의 소스 인벤토리 범위를 충족. 실제 설치 환경/전체 의존 라이브러리 내부 포트/동적 socket 및 effective 권한은 미관측으로 유지. P0.4 감사 전체 IN_PROGRESS, 단계 4~7 원래 조건 유지. 입력 CI 48919332235 SUCCESS, 기준 merge 대비 compare 17개 문서 전용, too_large 아님. 기존 문서의 핵심 경로/credential/port 항목 9개 문자열 대조 일치; 영문 external 문자열 없음은 한글 외부 요청 섹션으로 확인(별도 기능 시험 아님). 신규 운영/부정 시험 NOT_RUN. 다음 단계 4 ownership/bypass에서 관측과 가설을 구분한다.

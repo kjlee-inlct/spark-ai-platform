@@ -165,3 +165,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 단계 3 외부 요청 인벤토리
 입력 296b97cde17e6601f7b360f0fa57fb26face5a81, PR #5 Draft, CI 48918571086 SUCCESS. 외부 endpoint/credential 범주 및 pair bind 추가, sudoers 실제 행 144개 독립 재집계 일치. 내부 socket/누락 경로 및 수용 미완료, 2/7 유지. 외부 접속/운영 시험 NOT_RUN.
+
+## 2026-12-12 - P0.4 단계 3 수용
+입력 9a0cacd0ee293106db8f7eef8170fc7d423581d5, PR #5 Draft, CI 48919332235 SUCCESS. 내부 ASR/scheduler, 추가 시스템 경로 및 credential endpoint 근거 보완. compare 17개 문서 전용, 핵심 인벤토리 문자열 9개 확인. SA01-F10 후보. 단계 3 범위 한정 수용(3/7), 실제 운영 및 동적 socket 미관측. 다음 단계 4.

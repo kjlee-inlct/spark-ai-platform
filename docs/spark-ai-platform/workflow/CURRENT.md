@@ -1,14 +1,14 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
-- 활성 Task: P0.4 / IN_PROGRESS (2/7)
+- 활성 Task: P0.4 / IN_PROGRESS (3/7)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 296b97cde17e6601f7b360f0fa57fb26face5a81 / CI 48918571086 SUCCESS
+- 직전 확인 head: 9a0cacd0ee293106db8f7eef8170fc7d423581d5 / CI 48919332235 SUCCESS
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
 - 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)
-- 다음 작업: 단계 3 내부 launcher/socket, 추가 시스템 경로 및 endpoint 누락 확인과 수용 검토.
+- 다음 작업: 단계 4 ownership/bypass 매핑 및 실제 소스 관측과 가설 구분.
 - 제약: SA08-F05 OPEN/안전 FAIL, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 이전 기록 (현재 지시 아님)
