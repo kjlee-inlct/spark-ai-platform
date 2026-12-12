@@ -10,7 +10,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 | 문서 | 입력 bytes | 정리 방향 | 상태 |
 |---|---:|---|---|
-| [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md) | 120881 | 파트/부분별 상세, 기존 경로 인덱스 | TODO |
+| [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md) | 120881 | 6개 주제별 상세, 대표 5192 bytes | SPLIT / 신규 CI 대기 |
 | [CI-BASELINE](../audits/CI-BASELINE.md) | 36843 | CI 기준/실제 시험/체크포인트 분리 | TODO |
 | [SA 인덱스](../audits/source-analysis/README.md) | 35636 | 요약 인덱스와 P0.2~P0.4 역사 기록 분리 | TODO |
 | [SA-02](../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md) | 33046 | 호출·mutation·위험 근거 분할 | TODO |
@@ -23,3 +23,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 | [RUNTIME-OWNERSHIP-AUDIT](../audits/RUNTIME-OWNERSHIP-AUDIT.md) | 16485 | 소유권/경계/이력 분리 검토 | REVIEW |
 
 새 P0.5-2 이후 상세 근거는 단계별 분할 파일을 사용한다. 이 등록부의 문서 정리 대기 상태는 P0.5 감사 자체의 완료 판정과 분리한다. 문서 크기 기준은 사용자 지시에 따른 관리 원칙이며 자동 CI 도입은 이번 범위 아님.
+
+## 정리 B
+2026-12-13 문서 크기 정리 B: 입력 daebf153fee8672aeb5c42922d8f9c9b6feb4397, PR #6 Draft, 이전 platform-ci 49004929732 SUCCESS. SA-01 원문 120881 bytes를 6개 주제별 연속 구간으로 분할, 대표 경로 및 상태 유지. 재결합 EXACT, 상대 링크 동일 디렉터리 유지, 원격 검증 및 신규 CI 대기. P0.5 1/8 유지, 다음 문서 정리 CI-BASELINE/SA 인덱스/SA-02; 감사 재개 P0.5-2 SA-10. 제품·시험·운영 변경 없음.
