@@ -99,3 +99,6 @@ SA05-F09 후보: 독립 privileged extras의 시스템 정책 변경 및 복구 
 
 ### 단계 4 범위 수용
 기존 소스의 실행 주체/자원 관측 및 독립 경로를 위 표와 앞선 근거에 연결하고, 인증/권한 경계는 [Security audit](SECURITY-AUDIT.md)의 단계 4 절에 연결한다. 모든 가설은 재현 전 후보이며 SA08-F05만 별도 원본 재현/수정 검증 이력이 있다. 입력 compare: develop 기준 22개 변경, 제품 소스/시험/CI 변경은 사용자 승인 SA08-F05 관련 3개 경로뿐, 나머지 영구 문서. 단계 4 소스 매핑 범위 수용; 실제 우회, 경쟁, 삭제, 권한 검증 NOT_RUN. 단계 5~7 유지.
+
+## 단계 1 보완 A 연계
+[SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md)의 25 unit/2 launcher 및 추가 3 unit 근거 연결. 이름 기반 제거/variant 공통 이름, stopping marker, flash PLE 및 memory, speech child 종료, extras root oneshot. 기존 단계 2/4 범위 한정 수용은 유지하며 렌더/호출자/cleanup 안전성 및 신규 SA04-F09는 미완료. 운영 NOT_RUN.

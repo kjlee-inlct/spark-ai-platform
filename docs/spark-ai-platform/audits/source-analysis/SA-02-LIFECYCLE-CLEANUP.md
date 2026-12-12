@@ -76,3 +76,6 @@ SA02-F01: unit의 boot 목표와 실제 serving 상태가 분리되므로 동일
 상태: IN_PROGRESS / 마감 미충족. 전체 P0.4 실행·정지·전환·정리 분석 종료가 필요하다. start/stop/restart/switch/prepare/download/cleanup/delete/rollback의 UI/CLI/systemd/자동/독립 경로, 25개 unit/2개 launcher 및 공통 helper, cache/image/container/PLE 소유권, 경쟁/부분 실패/재시도/복구를 분석한다. 모든 관리 부작용 경로의 근거 또는 근거 있는 제외가 필요하다. P3/P8 구현 및 실기 시험은 별도. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
 
 추가 실제 소스: systemd/qwen38-flash-launch.sh.template / 38440b0eabdeab14eb31db0ea190176063650d1f:24,40-41,103-110. 종료 78 분기, PLE_DIR 생성 및 이름 패턴 기반 파일 제거, credential helper 및 Docker 실행 경로. SA02-F04 및 SA04-F05와 연결하여 제거 범위/소유권·실패 조건 후속 확인. 실제 실행 NOT_RUN. lanes/sglang-start.sh / c480bde799c7c0e4b94c54ca22cc4f0c2f649f1c:5-6의 entrypoint patch 연계 주석 확인; Python helper 실제 변경 및 실패 분기는 추가 검토 대상.
+
+## 2026-12-12 / 단계 1 보완 A
+[SA-05 서비스·launcher 전수 경로 대조](SA-05-SERVICES-OWNERSHIP.md) 참조. 입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a. Docker 20 unit 이름 기반 사전 제거/정지, SGLang variant 공통 이름, stopping marker 6개, flash PLE 삭제 및 memory 부족 후 launch, speech ASR/TTS wait/kill. SA02-F01/F02/F04/F05 근거 확대. 실제 렌더·설치/삭제 호출자, 내부 helper 및 전체 실패/복구 분기 미완료. IN_PROGRESS, 운영 NOT_RUN.

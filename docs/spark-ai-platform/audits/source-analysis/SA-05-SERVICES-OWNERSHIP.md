@@ -108,3 +108,56 @@ P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md) 및 [Security audi
 
 ## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
 상태: IN_PROGRESS / 마감 미충족. P0.4 서비스·권한 범위 종료가 필요하다. 25개 unit/2개 launcher, dashboard/agent/extra unit 및 privileged wrapper, sudoers 144행의 허용 대상/내용 신뢰/실패 처리, Docker daemon/context, secret 및 독립 실행/자동 재시작/권한 부여·회수. P3의 단일 runtime authority 구현은 후속. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
+
+## 2026-12-12 / P0.4 단계 1 보완 A: 서비스·launcher 전수 경로 대조
+검토 입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a, CI 48928397912 SUCCESS. P0.2 고정 인벤토리의 systemd/ 27개(25 unit + 2 launcher)를 실제 조회하여 blob 27/27 일치 확인. 추가 dashboard/extra unit 3개 실제 조회. 점검 중 병행 단계 5 수용 및 MERGE_HOLD 커밋 776e275b559634b8fb58f4e358c455bc1f3e56cb (CI 48929542980 SUCCESS)이 추가되어 비교한 7개 Markdown 변경을 보존하고 그 head를 부모로 사용한다. 제품 소스 변경 없음. 지시문 및 선별 내부 흐름 SOURCE_REVIEWED이며 전체 내부 분기/렌더/운영 검증은 아님.
+
+### 25개 unit 비교
+경로: systemd/qwen38-<이름>.service.template. 25개 User/Group은 렌더 변수. Docker형 20개는 이름 기반 사전 rm -f 및 stop(ocr은 StopPost), native 5개는 프로세스 종료 경계. '-' 지시문은 실패 무시이며 성공 보증 아님.
+
+| 이름 | blob SHA | 검토 줄 | 호출·변경·실패 경계 |
+|---|---|---|---|
+| clipstral | 9c45d33a6186c72b8ef9512ca92fde601ede96c7 | 12-14,40-52,65-70 | CPU Docker, model/memory 검사, on-failure, 78 예외 |
+| cyber-frost-35b | b3b54dd1c24aed57ddec231b805f1d2ec1cb425e | 8-17,59-61,87-94 | GPU Docker, TensorFold file helper, always, 78 예외 |
+| embed | bcdecb07a32ee27391dbda9c4e435902135e7eef | 12-14,37-48,61-66 | CPU Docker, model/memory 검사, on-failure, 78 예외 |
+| flash-local | b99527a37efde5ff4ab83863289b876ca0ed0b90 | 8-17,77-79,122-140 | GPU Docker, file helper, stopping marker, always, 78 예외 |
+| flash-unsloth | b9303893feb06e2b84dc6e76bb8b1c58f04a0115 | 8-17,72-74,92-100 | GPU Docker, llama.cpp helper, always, 78 예외 |
+| flash | b4fc6c695ac07c0d2141a51fa8ab772beff2d928 | 10-30 | GPU Docker via launch-flash.sh, always, 78 예외 |
+| image-h3 | 46f84116588c998567ba1e2069d72d93b6392c42 | 9-43,63-76 | native venv, preflight, offline, config 격리, IP loopback, on-failure, stop 60s |
+| image | 190e5e1184097ade8c7d4b312f3252eae27be99d | 8-54,75-86 | native venv, preflight, offline, config 격리, IP 렌더, on-failure, stop 60s |
+| inkling | 6c2b84d970ecb5ea48a41d5b5e8f418aecba9b86 | 8-20,72,89,101-108 | GPU Docker, preflight/secrets, readonly secret mount, always |
+| keepalive | ea00d466fe47f611cb97028077b47da82327108a | 8-9,72-76 | native proxy, Docker socket 차단, always 3s |
+| kolibri | f698036762ea7cf7dfb7d8b3095c54e5ed1db59e | 13-21,36,52-67 | GPU Docker, preflight/secrets, marker rc143, always |
+| lfm25 | 4c678025d17b63623206ada21ce7a714fdf66629 | 13-20,60,84-89 | GPU Docker, preflight/secrets, always, 137/143 |
+| lfm3 | 31e4366bc058d0587da18f5481615b11adf1e866 | 13-22,56,76-89 | GPU Docker, preflight/secrets, marker rc143, always |
+| nemotron-super | 6e7923f6bc08fe8328c2c7688fa0970313e45789 | 13-21,49,75-90 | GPU Docker, preflight/secrets, marker rc143, always |
+| nemotron | 956cef503e58d0ce96811477c06e371326aa4d76 | 13-21,53,84-99 | GPU Docker, preflight/secrets, marker rc143, always |
+| ocr | a6dd18a4ad53901448e69246982d6fe2d8be97e2 | 13-22,60-82,97-108 | GPU Docker beside, model/PDF/memory 검사, page 이름 필터 정리, on-failure, 78 예외, stop 40s |
+| ornith-122b | 05d5bd59cfbd8a02048006f30fa290e059f7f707 | 13-17,93,143-158 | GPU Docker, preflight, marker rc143, always |
+| qwen4-35b-fp8 | 7360c4fafec086abb89311ed579783d6f186620f | 13-17,56-58,84-91 | GPU Docker, TensorFold helper, always, 78 예외 |
+| qwen4-35b | e4ffd2233dff465e2cfbdb111779a11b992d8ab5 | 13-20,96,127-131 | GPU Docker, preflight/secrets, always |
+| sglang-1m | 96c9604e5ac8a444dbf612571f1343e499a2e50a | 15-23,48,80-85 | GPU Docker, qwen38-sglang 공통 이름/preflight, always |
+| sglang-64 | 5c1df5003fc0d1ab35b8ddfa5558cb94dbdabb62 | 23-31,52,85-90 | GPU Docker, qwen38-sglang 공통 이름/preflight, always |
+| sglang | 8def25df64d5b5d9a3f0b2c32ed69de98c0a6305 | 15-23,48,81-86 | GPU Docker, qwen38-sglang 공통 이름/preflight, always |
+| speech | ec2efc7b8f8cb74dcf78bd929e17499ee2fcf49c | 14-37 | native CPU, CPUAffinity, MemoryHigh/Max, launcher, on-failure, stop 20s |
+| transcribe | 2fdc634cb6a58e0d4e580a6394ca1705c338f987 | 16-20,52-54,66-74 | GPU Docker, llama.cpp helper, always, 78 예외 |
+| video | 234bcbd6b1631034d8aac7ba9e707349c477a63d | 18-35,47-58,80-100 | native venv, preflight, config 격리, IP 렌더, on-failure, stop 3600s |
+
+### 2개 launcher 내부 흐름
+| 경로 / blob | 관측 줄 및 흐름 | 안전성 및 재사용 판단 |
+|---|---|---|
+| systemd/qwen38-flash-launch.sh.template / 38440b0eabdeab14eb31db0ea190176063650d1f | 13 set -euo pipefail; 21-25 ATS rc1 및 비어 있지 않은 메시지일 때 exit78; 39-41 PLE_DIR mkdir 및 table/complete 패턴 삭제; 49-63 기본 96 GiB floor, 최대 18회 10초 대기 후 부족해도 진행; 103 secrets; 110-141 Docker exec, 110g memory/swap, host network/IPC, HF/PLE writable, config readonly, offline, patch helper mount, bind/port 렌더 | SA04-F03/F05/F09, SA02-F04, SA05-F03/F04, SA06-F01. PLE 삭제 선행과 lease, ATS/메모리 예외를 분리. 기존 파일 검증/대기/설정 격리 보존, admission 및 cleanup REFACTOR 후보. |
+| systemd/qwen38-speech-launch.sh.template / bb04877f6dfe5911b09cd668c490d1d544c54b81 | 4 set -u; 7 CUDA_VISIBLE_DEVICES 비움; 13-17 taskset ASR llama-server CPU/loopback, PID 저장; 19-24 TTS front와 ASR URL, PID 저장; 26-31 wait -n, rc 저장, 두 PID kill, wait, rc0을 1로 변경 | 한쪽 종료 시 양쪽 정리와 on-failure 재시작 의도. 부분 시작 실패, signal, child 회수/포트 소유권 검증 필요. SA02-F05/SA05-F04/SA06-F01. 기존 child 정리 조건부 REUSE. |
+
+### 추가 unit 3개
+| 경로 / blob | 줄 | 관측 및 경계 |
+|---|---|---|
+| dashboard/qwen38-dashboard.service.template / 1fd6b33e8e30172f5a551b8a606c5875c3e00c6e | 8-28,52-59 | bind/port/repo/agent 변수, AUTOHEAL=0, cockpit Python, always 3s, NoNewPrivileges=no, ProtectSystem=full, config 및 /etc/systemd/system writable. sudoers/Docker 권한 결합 확인 필요. SA05-F02/F07/F08. |
+| dashboard/opencode-web.service.template / 07553bf6fac2367b3277df1dde5e4a2c6c8a6b50 | 8-25,35-43 | HOME/PATH/env file/config, capability/auto/serve flags 렌더, loopback, always 3s, control-group kill, timeout 20s. 실제 capability/agent 권한과 relay 추가 검토. SA05-F01/SA09-F05/SA06-F03. |
+| tools/extras/cake-ingress/cake-ingress.service.template / 925a0fa6c20be2e181f64f70aab566f7dce61f9b | 7-16 | oneshot, RemainAfterExit=yes, IF/RATE_DOWN 변수, wrapper start/stop, User 미지정(시스템 unit 기본 root). 내부 변경/복구 미검토. SA05-F09. |
+
+### 횡단 판정
+- Docker 이름 기반 사전 제거가 GPU preflight보다 앞서는 경계, SGLang 3 variant의 공통 이름 및 preflight 인자 확인. 설치자가 단일 unit에 렌더하는지/동시 등록 가능한지 확인 전 독립 instance로 간주하지 않는다. SA05-F03/F04, SA02-F01/F02. 단일 identity/lease 기반 mutation 필요.
+- flash-local/kolibri/lfm3/nemotron/nemotron-super/ornith의 stopping marker와 rc 분류: marker lifetime, stale 상태, restart/실제 자원 회수 관계는 미검토. SA02-F05. 정상 종료 구분은 조건부 REUSE.
+- clipstral/embed/OCR memory 관측값이 빈 경우 통과(51/47/77), Flash 부족 후 launch. SA04-F09 후보. 기존 retry와 보호는 유지하면서 UNKNOWN/INSUFFICIENT/READY 분리 필요.
+- Native image/image-h3/video의 config/IP 제한 및 keepalive socket 차단은 조건부 REUSE. 실제 렌더/커널 enforcement, mount/caps/device, Conflicts 전체 관계, 설치·삭제 호출자, helper 내부 변경, 실패/복구 fixture는 미완료. 실제 systemctl/Docker/sudo/network/GPU/삭제 NOT_RUN. 27/27은 경로 및 blob 대조와 지시문/선별 분기 근거이지 전체 감사 완료율 아님.

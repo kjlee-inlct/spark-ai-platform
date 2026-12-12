@@ -50,3 +50,6 @@ servers/, dashboard/agent_relay.py
 
 ## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
 상태: IN_PROGRESS / 마감 미충족. P0.4 외부 통신·인증 범위 종료가 필요하다. 모든 server 진입점의 bind/listen/route/auth/TLS/credential 전달·공개 예외·relay/peer/sidecar와 direct bypass, 외부 요청 및 오류·취소·상한·관리 부작용. P4의 protocol 기능 및 신규 adapter 구현은 후속. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
+
+## 2026-12-12 / 단계 1 보완 A
+[SA-05 실제 근거](SA-05-SERVICES-OWNERSHIP.md). Flash launcher 110-141 host network/IPC 및 bind/port, speech 13-24 ASR loopback/front bind, native image-h3 IP loopback, image/video 렌더 정책, keepalive Docker socket 차단, dashboard/agent bind/loopback/capability/env 확인. SA06-F01/F02/F03 근거 확대. 실제 렌더 및 모든 server/route/auth 검증 미완료. IN_PROGRESS.
