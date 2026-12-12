@@ -99,3 +99,6 @@ SA02-F06 (신규 상세 소스 후보 / OBSERVED_SOURCE): 탐색 결과 없음�
 
 ## P0.4-1 D4
 [SA-01](SA-01-INSTALL-UPDATE.md): ple-table.py 281-335 및 installer 162-199 stale/marker cleanup, file checker 실행 차단과 실제 lifecycle ownership 분리. SA04-F13/F14 및 SA02-F06 연결. 실제 cleanup/start NOT_RUN.
+
+## P0.4-1 D5-A
+[SA-01](SA-01-INSTALL-UPDATE.md): run.sh foreground, prepare-lane.sh pending/side dispatch, install.sh marker 이전 Docker grant와 runs_beside. SA02-F07 및 SA02-F06/F05. 실제 충돌/복구 NOT_RUN.

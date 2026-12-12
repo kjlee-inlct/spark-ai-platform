@@ -186,3 +186,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## P0.4-1 D4
 [SA-01](SA-01-INSTALL-UPDATE.md): 5개 service checker 및 install/remove 호출자, shared checker 참조 및 ATS gate, PLE marker ownership. SA05-F03/F10 및 SA04-F12/F13/F14 연결. 실행 권한/실제 운영 NOT_RUN.
+
+## P0.4-1 D5-A
+[SA-01](SA-01-INSTALL-UPDATE.md): run.sh pin eval/direct bind/container, conformity record lock vs 전체 mutation lock, sglang-start container patch, SA05-F02/F07/F10. 실제 권한 변경 NOT_RUN.

@@ -368,3 +368,41 @@ tests/test_patch_yarn.py 현재 blob 746a507bf7d39e11fb73110a0ce5144a23a845b1 (P
 
 ### 기존 시험 근거
 tests/test_ple_table.py 1dbbae2bf107247537b6fbe05c1847a867c4cb8b:79-342 table selection, disk, copy/hash/corruption, empty/nonempty directory, stale marker, unrelated file, cache containment, room, mounts/named, permission, fsync, missing snapshot. tests/test_flash_ats_check.py ce879ad31fd23aff9508e9d4806ba2839e0fca71:66-344 ATS/HMM/None/UNKNOWN/timeout/launcher/install policy. tests/test_vlane_lane_files.py c90830934e1a30cfe31581f6c1c345b9dcce43dd:63-76 helper existence and secrets preflight. 시험 이름/소스 조회이며 직접 실행 NOT_RUN. D4 주요 내부 분석 기록 완료, checker 및 dashboard 실제 caller 전수/fixture 수용 미완료. 다음 D5 호출자 전수 및 root 분기. P0.4-1 OPEN.
+
+## 2026-12-12 / P0.4-1 D5-A: 독립 실행 및 추가 공통 helper
+입력 0068e40b25cdea30c56a5890c24dbde2807ce19f / CI 48956253732 SUCCESS. 최신 parent a226cc85e199630c9ef40d333f615c33617d07c3. 병행 research 변경 5개 모두 보존. D1-D4 19개 helper 근거 유지. 추가 8개 주요 내부와 선별 호출자 분석. conformity 전체 CLI/default parser 및 D5 caller 전수는 미완료.
+
+| 소스 / 실제 blob | 줄 | 변경 및 실패 경계 |
+|---|---|---|
+| lanes/run.sh / 78b89624a493a9bf4d19780db0be6f27c0b77b2f | 7-54 | set -euo pipefail, install.sh 선택 assignment grep+eval, 필수 pin 확인, class64 거부, 27b native target allowlist. none/unknown 별도 거부 없음. |
+| 동일 | 60-120 | ENGINE_BIND 숫자/점 문자 제한, loopback default; api-key/template nonempty, installed scripts 존재 및 clone 차이 안내. pinned snapshot directory, repo 전체 incomplete 및 최소 safetensors, YaRN/KV --check, image inspect. 전체 shard/digest/identity 아님. |
+| 동일 | 123-183 | 특정 sglang service/container 이름, port/SMI 충돌 관측. SMI 실패 empty 허용, ss 실패와 port free 구분 안 됨. secrets 생성/cache mkdir 후 exec docker --rm --gpus all, host network/IPC, memory100g, writable HF/cache, RO config/scripts, offline, 직접 bind/port. global lease/프록시 승인 확인 안 됨. |
+| lanes/prepare-lane.sh / a788acea32b383f0d2af3d0e6ec357466a3862dd | 30-85 | lane/target allowlist, regex unit arg/mount/image, disk check, docker inspect/pull/pin_tag, pins grep+eval. |
+| 동일 | 87-177 | installed/pending Flash launcher 선택(target 일치), ATS gate, model/image/cache/PLE 및 pin/pending rev, device별 room, image pull/tag, switch --fetch, PLE room 재확인, token map 생성. 실제 start 없이 자원 변경. |
+| 동일 | 179-278 | installed/pending 27b unit, target/rev/cache/draft, class64 제한, image pull/tag, draft fetch+YaRN/restore, target switch --fetch. target patch/template/KV는 pending apply까지 보류하나 draft patch 선행. 실패 시 선행 변경 잔존 가능. |
+| 동일 | 281-308 | 18 side lane installed unit/class64 확인 후 installer --prepare exec; flash/27b common source/docker_session/pin parse. none/unknown class 별도 제한 없음. |
+| lanes/engine-inputs.py / c3a6c4b6889e4ca5281122efe0bb713f2a6f9ad1 | 30-109 | unit/drop-in, regex script/config/ckpt/ref/image/container 목록, 존재 파일 위주, guards 5개 및 dependency/comment 제외. 누락/읽기 오류/미지원 표현이 inventory에 안 드러날 수 있음. |
+| 동일 | 112-175 | image inspect nonzero=absent, content hash/unreadable marker. running은 active/start time/mtime(정수초)/image ID, expected IDs empty면 equality 생략. inspect .Image는 Running/PID/health 증명 아님. timeout optional, CLI default none. |
+| lanes/conformity.py / 73ce683f29a63c0192a5552027a83faf59663ed7 | 197-303 | observe: installed unit/launcher regex model/context/tier/bind/port/cache/PLE/side variant, read 오류 None, 일부 값 default/누락. 실제 process 관측 아님. |
+| 동일 | 304-464 | load_record schema/choice value, invalid record None, box_since record 또는 api-key mtime, classify/plan site/recorded/never-default/old-default 및 unknown keep. --recommended site 외 choice 이동, explicit chose 우선. 추정과 승인 구분. |
+| 동일 | 496-637 | next_choices observed 일치 시 보존, recommended 삭제, repo_state git timeout20/untracked 제외, PID temp JSON/fsync/chmod644/replace. record/choose installed.json.lock flock(timeout 없음), record 없으면 choose no-op. 전체 mutation lock 아님. |
+| lanes/boxmem.py / 510af274be3da0048c212d9b0c6d81d958f26 | 20-26,45-112,129-166 | MemTotal 110/48GiB 경계, override128/64 및 meminfo path env, unknown None, compatibility allowlist, 64 heavy FP8 제외. DMI 표시 전용. 동적 admission 아님. |
+| lanes/cpu-hogs.py / b0fc1f570705ceaf8ffb311079cda86cc88ba9ba | 26-117 | proc ticks 두 시점 PID 차이, Docker name prefix IDs/cgroup engine 제외, 오류 empty/skip, PID start-time 미비교. cmdline 제어문자 제거/160자 제한은 secret redaction 아님; bench 보고서 argv 제외. |
+| lanes/sglang-start.sh / c480bde799c7c0e4b94c54ca22cc4f2f649f1c; sglang-start.py / 4bdff3128a936a454a48f0dbc7322cb763248b4c | sh11-12;py44-90 | entrypoint import spec Qwen-VL processor, exact anchor count/idempotence, fixed .alzeo-new replace/finally cleanup. 실패/mismatch 로그 및 rc0, container runtime 파일 변경. patch 수용과 boot 성공 별개. |
+
+### 호출자
+- install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a:1021 conformity verdict(실패 허용),2471 plan,2649 boxmem,2654-2668 docker_grant→run_mark→old marker cleanup→runs_beside. 충돌 검사 이전 group/파일 변경 가능. 3141-3142 fingerprint/running 실패 fallback,3171 scripts,4819 record,5477 fingerprint 재비교. 2416-2421 --no-service native/Flash 보호.
+- switch-model.sh / 2bc44c0102b505e117d60dc056b3b7416575848f:335/1018/1291/2180/2955 conformity choose. prepare-lane.sh:157/271 switch --fetch 및 side installer --prepare exec. uninstall.sh / 87f22390a8bd451334c28477e94a1115a32b0cac:309 foreground name rm 실패 무시.
+- dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:146-149 conformity import,614-620 boxmem,3448-3471 engine_inputs,3530 conformity UI,3698 image refs,5743 prepare argv. dashboard/install-dashboard.sh / c87926af58eef482f89482a012604d51b41bd19e:123 helper mtime restart. Dashboard action 전수 SA09 후속.
+- lanes.sh / d75c47ba8ab76d76bab06bbda481a70a25d92814:55-59 memory wrappers,1310-1403 marker/scan. bench/bench.sh / c897737fc805b531ee91f6d67181971154e35884:23 CPU hogs,154-165 report omits argv. root bench.sh 404 경로 정정.
+- 기존 explicit YaRN/KV check, installed script 검사, pending rev/cache, record lock/atomic write, anchor count/log 조건부 REUSE. 실제 global lease/권한/health 별개.
+
+### 상세 후보
+- SA02-F07 (OBSERVED_SOURCE): run.sh:123-183 독립 foreground의 일부 이름/port/SMI 및 unknown 허용. exclusive GPU/port/owner lease 및 CLI/service/auto 공통 승인 검토. 실제 충돌 NOT_RUN. SA02-F06/SA04-F02/F08/SA06-F01 연결.
+- SA04-F15 (OBSERVED_SOURCE): engine-inputs.py:63-109/135-175 입력/timestamp/image 관측은 전체 running identity 증거 아님. expected image unknown/absent, stopped container inspect, required file missing, same-second rewrite/omitted input fixture. 실제 오판 NOT_RUN.
+- SA01-F18 (OBSERVED_SOURCE): conformity.py:304-377/431-464/585-637 추정 old-default/choice와 실제 승인 분리. record flock 보존. malformed record/omitted observation/concurrent change/recommended override 승인 및 복구. 실제 변경 NOT_RUN.
+- SA01-F17/SA05-F10 보강: prepare_27b draft 선행 변경, sglang-start patch 실패 허용과 기능 수용 구분.
+
+### 기존 시험 조회
+tests/test_engine_inputs.py 3b503bb78eecf50b4951e08512fe9c5c6ebb6dfc:98-576 입력/guard/mtime/image/timeout/restart; test_prepare_load_wait.py 1f4715bb8fcd584745af92303c4a31963be23c07:172-282 pending revision/target patch 보류; test_run_engine_bind.py 7e23901c80c6988e0660624a84facd5b37e8e983:72-105 bind/scripts; test_sglang_start.py 8bca3c2392adfb653f5c881fb3d29bab4af8d395:58-273 anchor/atomic failure/rc0/caller; test_install_run_mark.py a80dbade5789f0f046ffea5c3820422691a4cc92:57-210 marker/PID reuse; test_conformity_classify.py 1c05b3db101d3e80aa93af463745879831e23482:159-372 classify/record; test_boxmem.py 30e983112362a83ecba16fbd06410c4d9ffa145c:54-147 class/override/compatibility. 시험 항목 조회, 직접 실행 NOT_RUN.
+D5-A 기록 완료, D5 caller 전수 미완료. 다음 D5-B lane_registry.py 및 20 installer caller mapping/누락 source 대조, root E1-E4 및 다른 SA 안전 범위. P0.4-1 OPEN.
