@@ -1,11 +1,11 @@
 # P0.4 통합 위험 등록부
 
-상태: DRAFT / SOURCE_ONLY / MERGE_HOLD. 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f, CI 48929855169 SUCCESS. 병행 단계 1 재점검의 SA04-F09 포함. 소스 상세 문서의 경로·blob·줄 근거를 링크로 참조하며 원본 분석을 보존한다. 아래 심각도 및 수용 책임 Task는 이 세션의 초기 제안이며 실제 발생 가능성·운영 영향/담당자 승인을 확정하지 않는다.
+상태: REVIEWED / SOURCE_ONLY / MERGE_HOLD (P0.4-6 문서 수용; 위험 자체 미수용). 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f, CI 48929855169 SUCCESS. 병행 단계 1 재점검의 SA04-F09 포함. 소스 상세 문서의 경로·blob·줄 근거를 링크로 참조하며 원본 분석을 보존한다. 아래 심각도 및 수용 책임 Task는 이 세션의 초기 제안이며 실제 발생 가능성·운영 영향/담당자 승인을 확정하지 않는다.
 
 ## 분류 및 수용 규칙
 H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한적 또는 조건부 영향(상태/운영 오류); 실제 재현 전 잠정 평가. REVIEW는 관측된 소스 분기와 위험 가설이며 실제 결함 재현 아님. CLOSED/PASS_SOURCE_ONLY는 명시된 fixture 범위만. Owner는 수용 책임 Task 제안이며 실제 사람/승인자는 미지정. 잔여 위험 열은 개선 후 검증할 사항이며 이미 완화된 것으로 간주하지 않는다. 동일 근본 원인 후보는 ID를 보존하고 후속 통합 계약에서 연결한다.
 
-## 등록부 (53개)
+## 등록부 (88개)
 | ID | Severity | 영향/위험 | 근거(상세 문서의 blob/줄 연결) | 완화 제안 | 수용 책임 Task | 수용 조건(제안) | 잔여 위험 | 상태 / 검증 |
 |---|---|---|---|---|---|---|---|---|
 | SA01-F01 | H | upstream origin 혼동 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): get.sh 48-63,186; cockpit.py 5474-5484 | 독립 release identity와 immutable artifact | P8 | 다른 origin/미승인 SHA 거부 | 기존 clone 전환 미검증 | REVIEW / NOT_RUN |
@@ -63,6 +63,41 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 | SA09-F07 | M | client/remote 부분 적용 | [SA-09](source-analysis/SA-09-COCKPIT-CLIENTS.md): clients/oc-fit-limits.py 505-574; clients/pair.py 646-683 | config/remote transaction | P7/P8 | 부분 실패와 remote 상태 구분 | peer 복구 | REVIEW / NOT_RUN |
 | SA09-F08 | M | agent 재개/benchmark 부하 | [SA-09](source-analysis/SA-09-COCKPIT-CLIENTS.md): tools/extras/opencode/auto-continue.js 153-193; bench/conc-check.py 72-152 | 실행 주체/부하 승인 | P6/P7 | 미승인 요청 및 부하 차단 | 실제 부하 | REVIEW / NOT_RUN |
 
+| SA01-F11 | H | 실행 코드 정리 시 조회 실패 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): clipstral/embeddings 137-142; OCR 171-185 | 실행 identity 및 공유 참조 lease; 조회 오류 차단 | P3/P8 | 조회 실패 또는 사용 중 코드 보존 | 외부 프로세스 경쟁; 연계 SA02-F10 | REVIEW / NOT_RUN |
+| SA01-F12 | H | in-place runtime 변경 중 기존 자원 손실 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): speech 197-220,227-253,275-291; image/video update | generation staging 및 rollback | P3/P8 | 중간 실패 시 이전 runtime/model 보존 | 실제 복구; 연계 SA01-F03 | REVIEW / NOT_RUN |
+| SA01-F13 | H | room/stage의 숨은 mutation | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): Flash-Local 211-225,473-492 | 읽기/준비/적용 권한 분리 | P2/P3/P8 | 무승인 choice/fetch/copy 차단 | 실제 stage 부작용; 연계 SA01-F20 | REVIEW / NOT_RUN |
+| SA01-F14 | H | TensorFold view swap 중 canonical path 소실 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): TensorFold helper 107-131 | generation별 staging 및 원자적 promotion/복구 | P3/P5 | 중단/경합 시 이전 view 복원 | filesystem 경쟁; 연계 SA04-F05 | REVIEW / NOT_RUN |
+| SA01-F15 | H | revision ref/link 부분 적용 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): ckpt-fetch.py 227-246; gguf-fetch.py 84-96,305-309 | revision 단위 lock/manifest/promotion | P3/P5 | 중간 실패 및 동시 pin에서 기존 ref 보존 | 외부 cache writer; 연계 SA01-F14 | REVIEW / NOT_RUN |
+| SA01-F16 | H | template explicit revision fallback | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): patch-template.py 233-249 | 명시 ref 누락 시 fail-closed | P1/P5 | missing/empty/dangling ref에서 no-write | 실제 template 적용; 연계 SA08-F05 (별개 경로) | REVIEW / NOT_RUN |
+| SA01-F17 | H | patch 다중 파일 부분 적용 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): template 331-332; KV 110-115; YaRN 105-119 | generation transaction 및 backup provenance | P3/P5/P8 | 부분 실패/동시 reader에서 일관성 유지 | 실제 rollback; 연계 SA05-F10 | REVIEW / NOT_RUN |
+| SA01-F18 | M | 추정 default와 승인 혼동 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): conformity.py 304-377,431-464,585-637,640-717 | 관측/권고/승인/기록 분리 | P3/P7/P8 | malformed record 및 override 명시 판정 | 실제 설치 이력; 연계 SA01-F19 | REVIEW / NOT_RUN |
+| SA01-F19 | H | no-service에서도 config 변경 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): install.sh 3235-3252,4825-4826,4992-4995 | 모드별 config mutation 승인 및 journal | P3/P8 | 기존 unit/config 조합 보존 또는 승인 | 실제 서비스 상태; 연계 SA01-F13 | REVIEW / NOT_RUN |
+| SA01-F20 | H | plan 이전 marker migration | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): install.sh 1397,2590-2608; lanes.sh 68-83,140-165 | plan 무변경 계약 | P3/P8 | plan에서 marker 변경 없음 | 기존 migration 호환; 연계 SA01-F13 | REVIEW / NOT_RUN |
+| SA01-F21 | H | origin/tag fallback provenance | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): get.sh 61-66,182-200,409-418 | immutable source 및 승인 origin | P0.5/P3/P8 | 동일명 tag 및 미승인 origin 거부 | 외부 source 상태; 연계 SA01-F01 | REVIEW / NOT_RUN |
+| SA01-F22 | H | get plan의 Git 변경 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): get.sh 93,156-169,268,346-388,409-418 | plan과 clone/fetch/stash/reset 분리 | P3/P8 | plan에서 Git ref/worktree 불변 | 기존 bootstrap 호환; 연계 SA01-F20 | REVIEW / NOT_RUN |
+| SA01-F23 | H | uninstall 경로 소유권 불명 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): uninstall.sh 152-167,317-359,394-395 | canonical root/owner/mount 검증 | P2/P3/P8 | 외부 경로 및 symlink 삭제 거부 | filesystem 경쟁; 연계 SA04-F12 | REVIEW / NOT_RUN |
+| SA01-F24 | H | Docker inventory 및 삭제 안내 불확실 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): uninstall.sh 95-119,410-459 | UNKNOWN 및 immutable image identity; 실행 승인 분리 | P2/P3/P8 | 조회 실패/공유 참조 시 삭제 안내 차단 | 외부 daemon; 연계 SA04-F08 | REVIEW / NOT_RUN |
+| SA01-F25 | H | CLI 인자 및 assignment 신뢰 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): switch-model.sh 85-123,179,199,423,2426 | typed pin 및 strict argument validation | P1/P3/P8 | 추가/잘못된 인자 및 미승인 revision 거부 | 기존 CLI 호환; 연계 SA01-F21 | REVIEW / NOT_RUN |
+| SA01-F26 | H | dashboard/agent 부분 설치 및 health 오판 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): dashboard installer 89-109,126-131; agent installer 138-166,299-305,358-393 | 권한 transaction 및 identity readiness | P3/P7/P8 | 실패 시 권한/설정 복구 및 HTTP 오류 차단 | 실제 agent 환경; 연계 SA05-F05 | REVIEW / NOT_RUN |
+| SA01-F27 | H | 독립 host extras 원상 복구 한계 | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): SA-01 F-A: CAKE/Chromium/CVE extras | 별도 승인 및 기존 설정 snapshot/owner | P3/P8 | 기존 qdisc/sysctl/firewall/정책 보존 | 실제 host 복구; CVE 유효성 미확인; 연계 SA05-F09 | REVIEW / NOT_RUN |
+| SA01-F28 | H | local base/tag provenance | [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md): build-image.sh 11-25,67 | digest/manifest 및 build lease | P5/P8 | 미검증 base/tag 및 경쟁 변경 거부 | 실제 build/registry; 연계 SA01-F21 | REVIEW / NOT_RUN |
+| SA02-F06 | H | check-then-act 및 marker 실패 | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): SA-02 D1; SA-01 lanes.sh marker/독립 호출 | 통합 lease 및 UNKNOWN 차단 | P2/P3 | 동시 요청/marker 실패/다른 UID 거부 | 외부 actor; 연계 SA02-F02 | REVIEW / NOT_RUN |
+| SA02-F07 | H | 독립 foreground 우회 | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): run.sh 123-183 (SA-01 D5-A) | GPU/port/owner 공통 admission | P2/P3 | CLI/service/auto 경합 및 관측 오류 차단 | 외부 foreground; 연계 SA02-F06 | REVIEW / NOT_RUN |
+| SA02-F08 | H | job lock과 전체 journey 불일치 | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): cockpit.py 9121-9136,5962,6168; base.js 1634-1698 | journey 단위 lease/journal | P3/P7 | 브라우저 중단/동시 호출에서 일관성 | 외부 CLI; 연계 SA09-F03 | REVIEW / NOT_RUN |
+| SA02-F09 | H | 취소 표시와 실제 종료 불일치 | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): cockpit.py 5943-5945,5998-6025,6078-6088,6116-6172 | run identity 및 종료 관측 | P3/P7 | descendant/container 잔존 시 종료 성공 금지 | 실제 process tree; 연계 SA02-F13 | REVIEW / NOT_RUN |
+| SA02-F10 | H | 삭제 직전 관측/lease 불일치 | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): cockpit.py 8217-8334,8439-8446,8548-8560,8934-8948 | immutable ID 및 reader lease | P2/P3/P5 | 조회 실패/alias 변경/reader 존재 시 거부 | 외부 reader; 연계 SA04-F07/F08 | REVIEW / NOT_RUN |
+| SA02-F11 | H | registry 삭제 및 ref 경쟁 | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): registry.py 482-488,514-525,587-623 | canonical owner 및 ref transaction | P3/P5 | 계획 후 새 참조 및 부분 실패 차단 | 외부 cache writer; 연계 SA02-F10 | REVIEW / NOT_RUN |
+| SA02-F12 | H | proxy/direct abort 부분 성공 | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): cockpit.py 1295-1355,2201-2232,7957-8020 | activation identity 및 capability/결과 분리 | P3/P4 | unsupported/partial abort를 전체 성공으로 보고 금지 | 실제 backend; 연계 SA06-F07 | REVIEW / NOT_RUN |
+| SA02-F13 | H | busy 조회 실패 및 startup sweep | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md): cockpit.py 7494-7507,7514-7523,7537-7561,10515-10530 | UNKNOWN 보존 및 run/file 귀속 | P3/P7 | deadline 이후 잔존 job 및 조회 실패에서 정리 차단 | 실제 handoff; 연계 SA02-F09 | REVIEW / NOT_RUN |
+| SA04-F10 | H | 존재/size와 integrity 혼동 | [SA-04](source-analysis/SA-04-RESOURCES-STORAGE.md): lanes.sh 683-711,810-876,948-982; SA-01 fetch/token map | manifest/hash/revision/READY 분리 | P1/P2/P5 | same-size corruption 및 wrong revision 거부 | 실제 artifact 무결성; 연계 SA04-F14 | REVIEW / NOT_RUN |
+| SA04-F11 | H | 용량 metadata/zero/UNKNOWN 혼동 | [SA-04](source-analysis/SA-04-RESOURCES-STORAGE.md): SA-01 ckpt-fetch.py 175-204; gguf-fetch.py 292-301; hf-progress.py 45-73 | reservation 및 정확한 byte/UNKNOWN 정책 | P2/P5 | zero/unknown/동시 소비 시 admission 차단 | 실제 disk full; 연계 SA04-F02 | REVIEW / NOT_RUN |
+| SA04-F12 | H | PLE replacement containment 비대칭 | [SA-04](source-analysis/SA-04-RESOURCES-STORAGE.md): SA-01 ple-table.py 61-98,165-191,264-276 | canonical mapping 및 digest/owner 검증 | P2/P5 | 외부 replacement 및 잘못된 mapping 거부 | filesystem 경쟁; 연계 SA04-F04 | REVIEW / NOT_RUN |
+| SA04-F13 | H | PLE marker/part 정리 경쟁 | [SA-04](source-analysis/SA-04-RESOURCES-STORAGE.md): SA-01 ple-table.py 281-335; installer 162-199 | generation 참조/lease 및 부분 실패 복구 | P2/P3/P5 | 공유 source/외부 owner/active reader 보존 | 실제 mount 경합; 연계 SA04-F05 | REVIEW / NOT_RUN |
+| SA04-F14 | H | file checker 불완전 및 UNKNOWN | [SA-04](source-analysis/SA-04-RESOURCES-STORAGE.md): SA-01 flash-local-files.sh 38-51,71-80; tensorfold-files.sh 23-39 | manifest 필수 목록 및 오류 구분 | P1/P2/P5 | missing link/empty index/find 오류에서 READY 금지 | 실제 시작; 연계 SA04-F10 | REVIEW / NOT_RUN |
+| SA04-F15 | H | mtime/image 관측과 실행 identity 혼동 | [SA-04](source-analysis/SA-04-RESOURCES-STORAGE.md): SA-01 engine-inputs.py 63-109,135-175 | expected input/image/generation binding | P2/P3 | unknown image/omitted input/stopped container에서 READY 금지 | 실제 runtime 관측; 연계 SA04-F10 | REVIEW / NOT_RUN |
+| SA06-F07 | H | HTTP 응답과 serving readiness 혼동 | [SA-06](source-analysis/SA-06-GATEWAY-PROTOCOLS.md): SA-01 install.sh 5560-5565,5955-5960,4644-4664,4718-4758,5522-5549; switch-model.sh 2818-2929 | HTTP status 및 target identity 검증 | P4/P8 | HTTP 오류/wrong owner에서 READY 금지 | 실제 proxy/backend; 연계 SA02-F12 | REVIEW / NOT_RUN |
+| SA09-F09 | H | registry unavailable와 빈 lane 혼동 | [SA-09](source-analysis/SA-09-COCKPIT-CLIENTS.md): cockpit.py 4053-4076,4314-4320; SA-01 D5-B | schema/version/unique target 및 UNKNOWN 차단 | P3/P7 | registry 실패 시 독립 action guard 약화 금지 | backend action 전수 미확인; 연계 SA02-F13 | REVIEW / NOT_RUN |
+
 ## 대조 및 제한
 - 현재 명시 ID를 7개 상세 문서에서 JS regex로 추출하여 등록부와 비교: 발견 48개, 누락 0개, 등록부 53개, 중복 0개. 기존 P0.4 후보 집계 47개 + 병행 SA04-F09 = 48개, 별도 SA08-F01~F04 역사적 CI 후보 4개 및 SA08-F05 수정 결함 1개 포함(총 53개). 이전 집계의 범위를 혼동하지 않는다.
 - SA08-F05 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d CI 48921488203 SUCCESS, 종료 문서 CI 48921627644 SUCCESS. 원본 FAIL은 [CI 기준선](CI-BASELINE.md)에 보존. develop 미통합.
@@ -70,3 +105,8 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 - 사용자 별도 명시 승인 전 PR #5 Draft 유지, Merge 금지. P0.5 착수 보류.
 
 - 2026-12-12 보완 B: 7693f5dfb2adb450e87d71d48d89f6493e10628f 실제 근거로 SA05-F10 추가. H 및 책임 Task는 임시 분류이며 실제 owner 수용 미완료. 기존 53개 집계는 초안 시점 역사적 기록; 현재 54개 행, 단계 1 신규 발견 전체 재대조 및 단계 6 최종 수용 미완료.
+
+## P0.4-6 최종 대조 (2026-12-13)
+2026-12-13 P0.4-6 문서 마감: 입력 70e3747a3652b5d2a556f74691f6761fca98f429, platform-ci 48995957305 SUCCESS. 기존 54행 보존 및 신규 34개 상세 후보 등록, 총 88행/고유 ID 88개. 7개 SA 상세 문서의 자기 파트 명시 ID와 대조하여 누락 0, 중복 ID 0; 축약 범위는 기존 번호 범위와 함께 보존. 동일 원인 후보는 개별 경로의 차이를 유지하고 연계 ID로 통합 대응한다. 심각도와 책임 Task는 잠정 제안이며 실제 담당자 승인/위험 해결/운영 인증이 아니다. SA08-F05 기존 CLOSED/PASS_SOURCE_ONLY 및 원본 FAIL 보존, 나머지 REVIEW/NOT_RUN. 신규 Fixture/시험/제품/Engine/서비스 변경 없음. 단계 6 DONE (등록부 문서 범위), 전체 7/8, 단계 7 최종 감사 및 최신 CI 확인 남음. PR #5 Draft/MERGE_HOLD 유지; 사용자 조건부 Merge 승인 기록, 조건 충족 전 해제 금지. P0.5 미착수.
+
+공통 계약 연결: 소유권/lease(SA02-F02/F06/F07/F08, SA09-F03), transaction/복구(SA01-F03/F12/F14/F15/F17/F19/F26, SA05-F10), plan/stage(SA01-F13/F20/F22), provenance(SA01-F01/F16/F21/F25/F28), 공유 삭제(SA01-F11/F23/F24, SA02-F10/F11, SA04-F12/F13), integrity/UNKNOWN(SA04-F10/F11/F14/F15, SA09-F09), readiness/취소(SA06-F07, SA02-F09/F12/F13). SA01-F16은 SA08-F05와 별개로 미검증이다. 미확인 안전 경계와 실제 발생 가능성은 기존 상세 문서 및 단계 7에서 유지한다.

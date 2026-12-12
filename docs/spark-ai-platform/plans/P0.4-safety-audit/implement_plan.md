@@ -14,14 +14,14 @@ Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashbo
 - [x] Inventory system paths, ports, sudoers, Docker socket, auth, CSRF and external requests.
 - [x] Map ownership and bypasses; distinguish observed source from hypotheses.
 - [x] Review scheduled workflows and upstream URLs; propose safe migration.
-- [ ] Produce risk register with severity, evidence, mitigation, acceptance owner and residual risk.
+- [x] Produce risk register with severity, evidence, mitigation, acceptance owner and residual risk.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 - [x] 최초 세 외부 저장소 상세 비교 분석 및 설계 근거 영구 보존. [연구 인덱스](../../research/README.md), R-01–R-03, C-01–C-10, D-01–D-04, 문서 규약 및 후속 계획 연결. 복원 범위 원격 검증과 CI 근거는 아래 단계 8 기록 참조.
 
 ## 최신 수용 상태 (2026-12-13)
-P0.4-1 DONE (합의된 정적 분석·문서 범위, 사용자 승인); 전체 6/8. 단계 6/7 미완료. 아래 종전 전체 안전 범위 게이트는 이력 및 단계 7 전체 감사 대조 기준으로 보존하며 단계 1의 체크 여부는 최신 수용 정정을 따른다. 미확인 경계는 검토 완료로 간주하지 않는다.
+P0.4-1 DONE (합의된 정적 분석·문서 범위, 사용자 승인); 전체 7/8. 단계 6 DONE, 단계 7 미완료. 아래 종전 전체 안전 범위 게이트는 이력 및 단계 7 전체 감사 대조 기준으로 보존하며 단계 1의 체크 여부는 최신 수용 정정을 따른다. 미확인 경계는 검토 완료로 간주하지 않는다.
 
 ## P0.4 필수 분석 마감 게이트
 사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다.
@@ -140,3 +140,7 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 
 ## 2026-12-13 P0.4-1 최종 수용 정정 (사용자 승인)
 입력 2b939c096b665013a4736bfef39c640b131fb3d7, CI 48994167300 SUCCESS. 사용자는 H 수용 보류 이유를 확인한 뒤, 합의한 정적 분석 및 문서 범위에서 P0.4-1 DONE으로 정정하는 제안에 진행을 승인했다. 이 판정은 이전 H의 OPEN 판단을 대체한다. P0.4-1 DONE / SOURCE_ONLY, P0.4 6/8 (단계 1–5 및 8 완료, 6/7 미완료). 지정 6개 SA 문서는 REVIEWED (합의된 P0.4-1 분석 범위); 주요 기능/호출/권한/부작용/실패, 실제 경로·blob·줄 근거, 재사용·재설계 및 미확인 범위 문서화를 수용 기준으로 한다. 전수 함수·분기 및 모든 안전 경계 검토 완료나 운영 안전성 PASS를 뜻하지 않는다. H/F/G의 미확인 caller/server/client 및 기타 세부 경계, 이전 전체 감사 요구와 근거를 삭제하지 않는다. 전체 감사 수용은 P0.4-7에서 남은 경계/위험과 함께 판정하며 미검토를 PASS로 승격하지 않는다. H의 위험 등록부 미반영 후보 34개는 P0.4-6 대조 대상; 위험 등록부 및 해당 단계 판정은 본 변경에서 유지. 신규 시험, 실기, 제품 변경 없음; 운영 NOT_RUN/NOT_CERTIFIED, 기존 SA08-F05 CLOSED/PASS 보존. 추가 F-B 단계 없음. PR #5 Draft/MERGE_HOLD, P0.5 미착수. 이번 작업은 단계 1 상태 정정만이며 단계 6/7 실행은 별도 작업이다.
+
+
+## 2026-12-13 P0.4-6 위험 등록부 마감
+2026-12-13 P0.4-6 문서 마감: 입력 70e3747a3652b5d2a556f74691f6761fca98f429, platform-ci 48995957305 SUCCESS. 기존 54행 보존 및 신규 34개 상세 후보 등록, 총 88행/고유 ID 88개. 7개 SA 상세 문서의 자기 파트 명시 ID와 대조하여 누락 0, 중복 ID 0; 축약 범위는 기존 번호 범위와 함께 보존. 동일 원인 후보는 개별 경로의 차이를 유지하고 연계 ID로 통합 대응한다. 심각도와 책임 Task는 잠정 제안이며 실제 담당자 승인/위험 해결/운영 인증이 아니다. SA08-F05 기존 CLOSED/PASS_SOURCE_ONLY 및 원본 FAIL 보존, 나머지 REVIEW/NOT_RUN. 신규 Fixture/시험/제품/Engine/서비스 변경 없음. 단계 6 DONE (등록부 문서 범위), 전체 7/8, 단계 7 최종 감사 및 최신 CI 확인 남음. PR #5 Draft/MERGE_HOLD 유지; 사용자 조건부 Merge 승인 기록, 조건 충족 전 해제 금지. P0.5 미착수.
