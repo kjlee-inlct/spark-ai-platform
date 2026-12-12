@@ -66,3 +66,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [감사 분할 인덱스](../../audits/EXTERNAL-SOURCE-AUDIT.md), [문서 크기 정리 현황](../../workflow/DOCUMENT-SIZE-REGISTER.md). 다음부터 상세 근거는 단계별 문서, 진행 이력은 활성 Task 로그에 기록하고 계획에는 체크리스트/현재 요약/근거 링크만 유지한다.
 
 문서 구조 정리 DONE 8/8: 원격 검증 입력 f3518bcb33d77013d7ec46c7f131f67edfd8c1a0, CI 49005918656 SUCCESS, 원문 8/8 및 상세 연결 35/35 일치. [정리 현황](../../workflow/DOCUMENT-SIZE-REGISTER.md), [활성 로그](../../workflow/SESSION-LOG-P0.5-01.md). P0.5 1/8, 다음 SA-10.
+
+P0.5-2 부분 A: [상세 근거 및 다음 파일](../../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-A.md). 1/8 유지.

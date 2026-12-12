@@ -1,7 +1,7 @@
 # SA-10 - 외부 소스·이미지·라이선스
 
-상태: NOT_RUN / SOURCE_ONLY. 관련 Task: P0.2, P0.5.
-기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
+상태: IN_PROGRESS / SOURCE_ONLY (P0.5-2 부분 A). 관련 Task: P0.2, P0.5.
+기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 39a791779dfb589afa770bad5fcfffa0d4b5566a (부분 A; 아래 초기 템플릿은 이력).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
 ## 목적 및 조사 범위
@@ -34,3 +34,6 @@ images/, LICENSE, 외부 pin 및 의존성
 | Spark Studio | 6062680394b43e487a175c55c877350929fad2b6 | e596bcb9325a9c4a1c76f3b431002fa615e14872 | MIT 원문, Copyright (c) 2026 TheAwaken1 |
 | Orchestration Stack | eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd | 없음(조회 404) | USER_REPORTED_AUTHOR_PERMISSION, 공개 고지 미확인 |
 MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외·의존성·자산은 아직 미감사. 최초 비교 당시 SHA와 신규 조회 SHA를 동일시하지 않는다.
+
+## 최신 상세 근거
+[부분 A — 계승 고지·이미지·Pin](SA-10-PROVENANCE-LICENSE-P0.5-2-A.md). 2026-12-13 P0.5-2 부분 A: 입력 39a791779dfb589afa770bad5fcfffa0d4b5566a, CI 49006246709 SUCCESS, PR #6 Draft. 계승 출처 후보 35/35 동일 blob, 10개 본문 직접 조회, 고지·overlay·pin·mirror·시험 경계 기록. SA-10 IN_PROGRESS, P0.5 1/8 유지. 다음 부분 B pin/mirror 세부 및 images/ patch/overlay 헤더, 이후 C 벤치/UI 고지와 인벤토리. 상세 [SA-10 부분 A]의 정확한 목록 참조. 제품·시험·운영 변경 없음.
