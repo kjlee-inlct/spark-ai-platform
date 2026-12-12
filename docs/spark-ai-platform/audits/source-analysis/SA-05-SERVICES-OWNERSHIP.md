@@ -198,3 +198,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## P0.4-1 F-A 교차 근거
 입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. dashboard/agent unit/wrapper/sudoers/credential 순차 변경, extras host privileges 및 제거 경계. SA01-F26/F27/F28. 정적 문서만.
+
+## P0.4-1 F-B1 교차 근거
+입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) F-B1 파일/줄 지도 참조. pending fixed stage/prev best effort/patch failure/reload failure, job process group root 생존, action lock 범위. SA05-F10 및 SA02-F08/F09. 실행 제외.

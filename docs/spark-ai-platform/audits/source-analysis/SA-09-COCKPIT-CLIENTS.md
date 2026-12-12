@@ -77,3 +77,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## P0.4-1 F-A 교차 근거
 입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. agent credential truncate migration, auto permission 상속/override, PATH 및 profile, dashboard 재설치/relay check. SA01-F26. 정적 문서만.
+
+## P0.4-1 F-B1 교차 근거
+입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) F-B1 파일/줄 지도 참조. UI base.js/lanes.js/ops.js 실제 blob 및 action/job/자동 origin, browser Load chain과 retry/cancel. SA02-F08/F09. 실행 제외.

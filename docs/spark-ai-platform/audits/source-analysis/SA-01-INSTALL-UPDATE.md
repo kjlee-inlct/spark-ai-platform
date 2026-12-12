@@ -602,3 +602,6 @@ E4 주요 분기 지도 기록 완료. 다음 F SA01/02 수용 기준별 누락�
 - SA01-F27 (OBSERVED_SOURCE): 독립 host extras의 고정 경로/서비스명, qdisc/sysctl/firewall 변경, uninstall 이전 상태 복원 한계. CAKE 기존 qdisc 삭제 및 IFB 공유, Chromium 기존 정책값 미저장, CVE extra MPTCP만 복원/line count 비교 한계. 보안·네트워크 정책 변경은 명시 승인 및 소유권 계약 필요; 기본 installer 자동 실행 여부는 caller 전수에서 별도 확인. 코드의 CVE 명칭은 파일 식별자이며 외부 취약점 사실/패치 유효성 인증 아님.
 - SA01-F28 (OBSERVED_SOURCE): build-image.sh 11-25/67 local base 존재 및 checksum 보호와 실제 digest/manifest 신뢰/기존 tag 귀속을 구분. build gate 재사용 후보, provenance/lock은 후속 계약.
 F-A 상세 기록 완료. F-B는 dashboard lifecycle/action 및 자동 호출자, extras 나머지 파일/호출자, E1 세부 잔여, 최신 Blob 대조와 제외 근거. SA01/02 IN_PROGRESS 유지. 신규 fixture/실기/제품 변경 제외.
+
+## P0.4-1 F-B1 교차 근거
+입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 UI/자동 lifecycle 실행권한 지도 및 SA02-F08/F09 참조. cockpit.py action→prepare/switch/apply_pending/fit 호출과 fixed stage/patch/reload/backup 실패 경계, browser journey의 단계별 실행 및 retry. 기존 root E1~E4 및 D5 caller 기록 보존. F-B2/F-C 잔여. 문서만.

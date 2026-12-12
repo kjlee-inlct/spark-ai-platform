@@ -59,3 +59,6 @@ servers/, dashboard/agent_relay.py
 
 ## P0.4-1 F-A 교차 근거
 입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. dashboard health curl -s, agent loopback health 문자열 및 relay 401 일부 주소 성공. SA01-F26; host network extras 별도 승인. 정적 문서만.
+
+## P0.4-1 F-B1 교차 근거
+입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) F-B1 파일/줄 지도 참조. InvocationID recovery mark 및 direct flush, autoheal/zombie restart의 proxy 연결. SA02-F08/F09. 실행 제외.

@@ -92,3 +92,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 F-A 교차 근거
 입력 b3efe51149e6a841962e4e905cd9d4e90090d227. [SA-01](SA-01-INSTALL-UPDATE.md) F-A 실제 파일 및 줄 근거 참조. build-image.sh local base/tag/manifest, CAKE IFB 및 공유 qdisc 귀속. SA01-F27/F28. 정적 문서만.
+
+## P0.4-1 F-B1 교차 근거
+입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) F-B1 파일/줄 지도 참조. LIFE snapshot vs lock, direct pool flush/memory floor abort, Library 계획과 실제 삭제 재검사. SA02-F08/F09. 실행 제외.
