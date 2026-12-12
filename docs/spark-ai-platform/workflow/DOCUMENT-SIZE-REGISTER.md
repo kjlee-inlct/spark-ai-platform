@@ -1,0 +1,25 @@
+# 영구 문서 크기 관리 현황
+
+상태: ACTIVE / SOURCE_ONLY. 사용자 지시 2026-12-13. [문서 규약 12절](DOCUMENTATION-STANDARD.md), [CURRENT](CURRENT.md). 입력 3c74302f94abc302a03861528e926f242e64ba63, recursive tree에서 신규 플랫폼 Markdown 88개 관측(truncated=false). UTF-8 byte 기준이며 변경 예정 파일의 최종 크기는 원격 검증 후 갱신한다.
+
+## 이번 정리
+EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731), IMPLEMENTATION-STATUS.md (35,684): 기존 본문을 연속 구간으로 분할하여 원문 보존; 대표 경로는 인덱스/최신 요약. 기존 상대 경로 유지, 분할 전 본문 정확 재결합 확인. 실제 신규 CI/원격 검증은 후속 체크포인트.
+
+## 기존 대형 문서 정리 대기
+아래는 입력 tree에서 관측한 기존 문서 크기이며 이번 변경에서 역사적 Task 완료를 변경하지 않는다. 32 KiB 초과를 우선하고 16 KiB 이상은 다음 갱신 시 구조 검토. 표 형식 등록부는 ID/행 보존 및 검색성에 따라 예외 또는 분할 검토.
+
+| 문서 | 입력 bytes | 정리 방향 | 상태 |
+|---|---:|---|---|
+| [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md) | 120881 | 파트/부분별 상세, 기존 경로 인덱스 | TODO |
+| [CI-BASELINE](../audits/CI-BASELINE.md) | 36843 | CI 기준/실제 시험/체크포인트 분리 | TODO |
+| [SA 인덱스](../audits/source-analysis/README.md) | 35636 | 요약 인덱스와 P0.2~P0.4 역사 기록 분리 | TODO |
+| [SA-02](../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md) | 33046 | 호출·mutation·위험 근거 분할 | TODO |
+| [P0.4 계획](../plans/P0.4-safety-audit/implement_plan.md) | 32702 | 정식 체크리스트 보존, 상세 이력 분리 | REVIEW |
+| [task.md](../../../task.md) | 31271 | 정식 체크리스트/규칙 유지, 이력 분리 및 상대 링크 검증 | REVIEW |
+| [RISK-REGISTER](../audits/RISK-REGISTER.md) | 30384 | 안정 ID/행/검색성 보존, 표 분할 필요성 평가 | REVIEW |
+| [SA-05](../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md) | 28119 | unit/launcher/권한 상세 분할 | REVIEW |
+| [SESSION-HANDOFF-PROMPT](../SESSION-HANDOFF-PROMPT.md) | 22755 | 최신 인수인계와 과거 기록 분리 | REVIEW |
+| [SECURITY-AUDIT](../audits/SECURITY-AUDIT.md) | 19125 | 경계/상세 근거 분리 검토 | REVIEW |
+| [RUNTIME-OWNERSHIP-AUDIT](../audits/RUNTIME-OWNERSHIP-AUDIT.md) | 16485 | 소유권/경계/이력 분리 검토 | REVIEW |
+
+새 P0.5-2 이후 상세 근거는 단계별 분할 파일을 사용한다. 이 등록부의 문서 정리 대기 상태는 P0.5 감사 자체의 완료 판정과 분리한다. 문서 크기 기준은 사용자 지시에 따른 관리 원칙이며 자동 CI 도입은 이번 범위 아님.

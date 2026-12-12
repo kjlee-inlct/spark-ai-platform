@@ -1,0 +1,81 @@
+# 구현 상태 P0.1~P0.3 및 GOV
+
+상태: HISTORICAL_RECORD / 원문 보존. 원본 문서 [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md), 분할 입력 commit 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob b744a41e3864e8a33d9f8b86b6cb21c105445c4a, 원래 줄 1–76. 아래 본문은 해당 범위 원문이며 현재 지시/최신 판정은 상위 문서를 따른다.
+
+---
+
+# Implementation status
+
+Date: 2026-12-11. Baseline: d4d82c196e378133670f1c8825537845974c0ce5. Scope: documentation only.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Independent repository | OBSERVED | GitHub public non-fork metadata |
+| Main/develop/baseline SHA | MATCHED at initial read | upstream main same SHA |
+| Full history/tag/LFS audit | PARTIAL | parent readable; complete refs/object validation pending |
+| P0 foundation docs | WRITTEN | this directory |
+| P0 file-level audit | PARTIAL | BASELINE-AUDIT.md source map |
+| Baseline CI | NOT RUN / NOT VERIFIED | no new execution claimed |
+| Licensing | PARTIAL | MIT base; third-party review pending |
+| P1-P8 new implementation | NOT STARTED | contracts are proposals |
+| Hardware / operational certification | NOT CERTIFIED | no installation, GPU execution or production change |
+
+Existing Alzeo features are inherited, not newly verified. Existing divergent branches are not incorporated. Next work: P0.2-P0.5 inventory, workflow/installer safety, licensing and CPU baseline; then acceptance of P1 contracts. Keep this file current and record actual evidence in each implementation commit.
+
+Agent workflow bootstrap: root agent entry points, canonical [task checklist](../../task.md), [current cursor](workflow/CURRENT.md), per-task plans and evidence log added. P0.2 remains active; no new runtime or CPU evidence. See [session log](workflow/SESSION-LOG.md).
+
+Git workflow policy drafted on docs/git-workflow-policy; inspect live PR for adoption. No branch protections configured, no P0.2 audit progress claimed.
+
+Task branch/PR map added on governance PR #1. GOV-01 pending integration; all future task branch names reserved only, no new implementation or runtime evidence.
+
+상시 Git 자동 실행 위임 및 한국어 메시지, 문서 생성 규약을 GOV-01 PR에 추가했다. PR 통합 및 검증 전에는 구현 완료로 간주하지 않는다.
+
+GOV-01에서 CI 범위를 재구성하고 대소문자 충돌과 루트 목록을 수정했다. 최신 CI 검증 및 통합 대기; 전체 CPU 기준선은 P0.3.
+
+사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.
+
+GOV-01 PR #1 MERGED (8d47e5e271bc4320606a4761ff4a74f232974ce3); 최신 필수 경량 CI PASS (run 48741143690). P0.2 재개 준비. 전체 CPU/운영 인증은 별도 검증으로 미실행.
+
+P0.2: 828개 추적 파일 PATH_ONLY 인벤토리 초안 작성. 실제 소스 검토 및 독립 검증 미완료. PR #2 Draft.
+
+P0.2: 사용자 지시에 따라 파트별 소스 분석 영구 문서 구조 및 인덱스를 등록했다. SA-01~SA-11 상세 분석은 NOT_RUN이며 구현 완료가 아니다.
+
+Task별 분석 배치 및 기존 기록 보존 규칙을 추가한다. 실제 상세 분석은 미실행이며 P0.2 상태는 유지한다.
+
+P0.2: SA-01/02/05 대표 실행 진입점 부분 검토 및 원격 인벤토리 독립 대조 828/828 성공, 부정 사례 4/4 거부. 전체 호출 매핑과 영구 검증기, 이력 검증은 미완료.
+
+P0.2: 영구 인벤토리 검증기와 관련 회귀시험 구현 및 CI 연결. 실행 결과 미확인.
+
+P0.2: 영구 검증기 포함 platform-ci run 48753745357 SUCCESS. 25 unit 및 2 launcher 후보, 공통 helper 진입점 매핑 추가. 상세 안전 감사 및 내부 미확인 항목 REVIEW 유지. 이력 검증 미완료.
+
+P0.2 이력 감사 PARTIAL: upstream 3개 관측 branch 일치, 기준 tree 전체 대조 일치. tags connector 제한, 로컬 DNS 실패, LFS CLI 부재, fsck NOT_RUN. 이력 체크 미완료.
+
+P0.2 이력 감사: 격리 CI 대체 검증 경로 구현, 실행 결과 미확인. 전체 이력 parity 미검증.
+
+P0.2 이력 체크 완료 PASS_WITH_LIMITATIONS: 격리 checkout fsck 성공, upstream 371 refs 일치, LFS pointer 빈 목록. 최초 migration manifest 및 전체 서버/LFS object 인증은 미완료. 분석 마감 남음.
+
+P0.2 체크리스트 8/8 완료, PR 통합 대기. 이력 감사 PASS_WITH_LIMITATIONS 및 상세 분석 후속 범위 유지.
+
+P0.2 DONE / PR #2 MERGED 768efaa32344a63d76ee5231b99f5cb569407b6f; 통합 CI 48762593579 SUCCESS. GOV-02 종료 문서 정정으로 동일 Task PR 종료 게이트 보강. P0.3 실제 분석/시험 미착수, PR #3는 정정 통합 후 동기화.
+
+P0.3: 기존 Draft PR #3 재개 위치 설정. 실제 분석/시험 미실행. 이전 Task 완료 문서는 기준선에 이미 반영됨.
+
+P0.3: SA-08 시험 전 소스 분석 1/7 완료. 외부 쓰기 및 설치 경로와 skip 한계 식별. 신규 CPU 시험 NOT_RUN. 다음 CI 인벤토리.
+
+P0.3: CI 인벤토리 2/7 완료, 4 workflow/12 job 및 부작용/자격증명 경로 분류. 신규 CPU 시험 NOT_RUN. 다음 격리 환경 확인.
+
+P0.3 2/7 유지: 로컬 환경 실측 및 원격 runner probe 구현, 신규 CI 결과 대기. CPU 기준선 NOT_RUN.
+
+P0.3 3/7 완료: arm64/x86 hosted runner 관측 PASS_WITH_LIMITATIONS, run 48775073387. 네트워크 namespace 미수용 및 의존성 부재. CPU 기준선 NOT_RUN.
+
+P0.3 3/7 유지: 선별 AST/CPU fixture 시험 실행 경로 구현, 결과 미확인. SA08-F05 revision fallback 소스 관측.
+
+P0.3 4/7 완료: 선별 CPU/AST 양쪽 PASS_WITH_LIMITATIONS, run 48780755008. 전체 CPU NOT_RUN. 다음 SA08-F05 재현/분류.
+
+P0.3 4/7 유지: SA08-F05 원본 blob 동일 확인, 양쪽 재현/대조군 관측 경로 추가. 결과 미확인.
+
+P0.3 5/7 완료: SA08-F05 INHERITED_DEFECT_REPRODUCED, safety FAIL, KV 대조군 PASS, run 48792252717. 제품 수정 없음. 다음 기준선/CI 근거 정리.
+
+P0.3 6/7 완료: 누적 CI 근거와 실행/제외 판정 정리. 최신 입력 run 48792987815 SUCCESS. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, SA08-F05 OPEN. 마지막 분석 마감 및 동일 PR 종료 문서 대기.
+
+P0.3 DONE (산출물 7/7), SA-08 P0.3 범위 REVIEWED. 입력 run 48797154849 SUCCESS. 선별 PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED, SA08-F05 OPEN. PR #3 최종 head CI/diff 및 통합 대상; 실제 통합 미확정.
