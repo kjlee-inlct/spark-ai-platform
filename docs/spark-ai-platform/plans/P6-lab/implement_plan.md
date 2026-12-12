@@ -9,6 +9,7 @@ Comparable benchmark and constrained AI development lab.
 Spark Studio audit, Alzeo benchmark docs.
 
 ## Implementation checklist
+- [ ] [개발 도구 비교](../../research/comparisons/DEVELOPMENT-TOOLS-COMPARISON.md) 및 [벤치마크 비교](../../research/comparisons/BENCHMARK-COMPARISON.md)를 격리된 workload/품질/rollback 시험과 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-08): 각 Benchmark/Eval child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 측정 도구 및 격리.
 - [ ] Define pinned workload, quality metrics, TTFT/TPS, memory and concurrency evidence.
 - [ ] Implement tool eval and agent task fixtures.

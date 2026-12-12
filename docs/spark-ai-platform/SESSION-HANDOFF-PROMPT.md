@@ -128,3 +128,5 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 
 ## 단계 1 보완 B 이후
 2026-12-12 단계 1 보완 B: 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 20개 installer parser/render/install/remove, systemd 27 template 주요 생성 호출자, 추가 3 unit 호출자 및 공통 helper/pending 전환 근거 기록. SA05-F10 후보 추가, 단계 6 초안 53개에 신규 후보 1개 반영(54개, 최종 대조 미완료). 단계 1 OPEN, 전체 4/7, MERGE_HOLD 유지. 다음: 20개 installer 모드별 실제 부작용/실패/복구와 공통 helper 내부, root get/install/uninstall/switch 전체 분기. 운영 NOT_RUN. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md). 최신 원격 head/CI 확인 후 재개.
+
+외부 저장소 연구 및 초기 설계 판단은 [비교 연구 인덱스](research/README.md), 현재 프로젝트 소스 분석은 [SA 인덱스](audits/source-analysis/README.md)를 참조한다. 외부 연구 기록은 후속 Task에 배치된 실제 소스/라이선스/ADR 검증으로 보강한다. 이번 문서 추가로 P0.4 상태 또는 PR #5 MERGE_HOLD를 해제하지 않는다.

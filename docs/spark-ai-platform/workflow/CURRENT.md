@@ -15,6 +15,8 @@
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 - MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(7/7이어도 적용). P0.5 착수 보류.
 
+- 병행 문서 보강(사용자 지시): [외부 비교 분석 인덱스](../research/README.md) 및 상세 기록 추가. P0.4 단계/다음 작업/PR #5 MERGE_HOLD 유지. P0.5~P0.7 및 P1~P8 계획에 후속 검증을 배치했으며 P0.5 착수 아님.
+
 ## 이전 기록 (현재 지시 아님)
 # 현재 작업 재개 위치
 

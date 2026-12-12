@@ -17,3 +17,6 @@
 | UI profiles | both MIT projects | Alzeo UI base, beginner/advanced | P7 |
 
 Exact external revision and source-level reuse decisions remain pending. No independent manager may start GPU jobs outside Runtime Manager. Existing upstream paths are reference points, not confirmation that all advertised features pass.
+
+## 상세 비교 근거 및 추적성 (2026-12-12)
+[외부 비교 분석](research/README.md), [기능 채택 추적표](research/decisions/FEATURE-ADOPTION-MATRIX.md), [소스 재사용 후보](research/decisions/SOURCE-REUSE-CANDIDATES.md)를 연결한다. 위 초기 통합 계획은 보존한다. 원본별 상세 근거, 수치의 조건, 미채택 이유 및 검증 과제를 별도 문서에서 관리한다. P0.5 exact source/license, P0.6 ADR, P0.7 Task/시험 연결은 아직 미완료.

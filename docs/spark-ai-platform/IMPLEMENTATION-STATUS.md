@@ -122,3 +122,5 @@ P0.4 4/7 (단계 1 OPEN, 단계 2~5 DONE): 단계 5 제안 범위 수용. 입력
 P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI 후보 4, 수정 결함 1). 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 상세 문서 명시 ID 48개 대조, 누락 0, 중복 0. 잠정 severity/수용 책임 Task/완화/수용 조건/잔여 위험. 단계 1 병행 신규 근거 최종 대조 전 단계 6 미완료, 4/7 유지. MERGE_HOLD.
 
 2026-12-12 단계 1 보완 B: 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 20개 installer parser/render/install/remove, systemd 27 template 주요 생성 호출자, 추가 3 unit 호출자 및 공통 helper/pending 전환 근거 기록. SA05-F10 후보 추가, 단계 6 초안 53개에 신규 후보 1개 반영(54개, 최종 대조 미완료). 단계 1 OPEN, 전체 4/7, MERGE_HOLD 유지. 다음: 20개 installer 모드별 실제 부작용/실패/복구와 공통 helper 내부, root get/install/uninstall/switch 전체 분기. 운영 NOT_RUN. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 병행 문서 보강: [외부 비교 분석](research/README.md) 초기 연구 기록 복원, P0.5~P0.7 및 P1~P8 후속 검증 연결. 외부 파일별 감사 및 운영 검증 NOT_RUN. P0.4 기존 단계 및 MERGE_HOLD 유지, P0.5 미착수.

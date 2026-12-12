@@ -9,6 +9,7 @@ Map inherited lanes and decisions into proposed contracts.
 Read audits, lanes/ scripts, systemd templates, dashboard/lifecycle.py, contracts/.
 
 ## Implementation checklist
+- [ ] [외부 비교 분석](../../research/README.md)의 C-01~C-10 및 D-01~D-04를 P0.5 검증 근거와 대조하여 채택/미채택, 단일 실행 권한, Recipe, Gateway 및 migration ADR에 연결한다. 원래 비교 기록을 보존한다.
 - [ ] 소스 분석 체크포인트 (SA-03, SA-07, SA-11): Lane 매핑 및 ADR 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진별 차이 및 기존 계약.
 - [ ] Map all lanes and unique execution/resource capabilities.
 - [ ] Identify compatibility adapters and duplicate control paths.

@@ -201,3 +201,7 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 
 ## 2026-12-12 - 단계 1 보완 B
 2026-12-12 단계 1 보완 B: 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 20개 installer parser/render/install/remove, systemd 27 template 주요 생성 호출자, 추가 3 unit 호출자 및 공통 helper/pending 전환 근거 기록. SA05-F10 후보 추가, 단계 6 초안 53개에 신규 후보 1개 반영(54개, 최종 대조 미완료). 단계 1 OPEN, 전체 4/7, MERGE_HOLD 유지. 다음: 20개 installer 모드별 실제 부작용/실패/복구와 공통 helper 내부, root get/install/uninstall/switch 전체 분기. 운영 NOT_RUN. 병행 e0f06475fd02bc6899cef773f9d34bcd077a4e63 (위험 등록부 및 진행 문서 7개, CI 48930578679 SUCCESS)를 최신 부모로 유지. [근거](../audits/source-analysis/SA-01-INSTALL-UPDATE.md). 신규 CI 확인 대상.
+
+## 2026-12-12 - 최초 외부 비교 분석 영구 보존 (문서 전용)
+- 사용자 요청으로 R-01~R-03/C-01~C-10/D-01~D-04 및 연구 인덱스를 추가하고 기존 계획/규약/출처/추적 링크를 보강. 초기 연구의 수치와 판단을 HISTORICAL_REVIEW/UPSTREAM_REPORTED로 복원; 신규 metadata만 별도 확인. 원시 최초 응답 전체, exact 최초 외부 SHA와 줄 범위는 확보되지 않았으므로 P0.5 검증 대상으로 유지.
+- 문서 작성 시작 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f; 병행 커밋 확인 후 최신 PR #5 입력 1d57c43baf55ac24c6123f3c37a9fbbda34f5c3e를 parent로 사용. 기존 P0.4 상세 감사·위험·코드·단계 수용 기록은 보존. P0.4 PR #5 Draft/MERGE_HOLD 및 P0.5 착수 보류 유지. 코드/시험/운영 변경 없음. 최신 head CI 및 원격 diff는 커밋 후 확인.
