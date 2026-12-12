@@ -192,3 +192,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## P0.4-1 E3 교차 근거
 [SA-01](SA-01-INSTALL-UPDATE.md) uninstall.sh 261-310,361-408: privileged 존재/승인과 실제 stop 성공 분리, 이름 기반 container 제거, GPU reset 실패 후 marker 제거, sudo 거부 및 config purge 경계. SA05-F03/F05/F06/F07 및 SA01-F23/F24 연결. 문서 전용.
+
+## P0.4-1 E4 교차 근거
+입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 115-123,250-307,502-579,2622-2703,2725-2835: trusted checkout eval, fixed stage privileged install, pending base/needs 및 순차 boot/legacy proxy. SA05-F08/F10 및 SA01-F25 연결. 정적 소스/문서만, 실행 제외.

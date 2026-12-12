@@ -53,3 +53,6 @@ servers/, dashboard/agent_relay.py
 
 ## 2026-12-12 / 단계 1 보완 A
 [SA-05 실제 근거](SA-05-SERVICES-OWNERSHIP.md). Flash launcher 110-141 host network/IPC 및 bind/port, speech 13-24 ASR loopback/front bind, native image-h3 IP loopback, image/video 렌더 정책, keepalive Docker socket 차단, dashboard/agent bind/loopback/capability/env 확인. SA06-F01/F02/F03 근거 확대. 실제 렌더 및 모든 server/route/auth 검증 미완료. IN_PROGRESS.
+
+## P0.4-1 E4 교차 근거
+입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 2818-2835,2859-2929: 새 proxy ceiling 유지/legacy override+restart, client nominal limits 선행 및 이후 fit 안내. Agent 재시작과 Engine readiness 독립. SA06-F07 및 SA09 연계. 정적 소스/문서만, 실행 제외.

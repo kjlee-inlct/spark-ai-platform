@@ -86,3 +86,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 E3 교차 근거
 [SA-01](SA-01-INSTALL-UPDATE.md) uninstall.sh 30-49,84-136,229-247,429-459: mount/env/marker 기반 저장소 후보 및 dedup, unavailable/empty 구분, PLE/Flash-Local copy 삭제 명령 출력, 실제 참조·경로 귀속 별도. SA04-F05/F07/F13 및 SA01-F23/F24 연결. 문서 전용.
+
+## P0.4-1 E4 교차 근거
+입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 694-717,978-985,1370-1422,1533-1545,2298-2305,2460-2604: room/cache/ref/target+draft 및 shared image, fetch와 stage 분리, storage 변경은 fetch-only에도 존재. SA04-F12/F13/F15 및 SA01-F17 연결. 정적 소스/문서만, 실행 제외.

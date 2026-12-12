@@ -108,3 +108,6 @@ SA02-F06 (신규 상세 소스 후보 / OBSERVED_SOURCE): 탐색 결과 없음�
 
 ## P0.4-1 E1-B/E2/E3 교차 근거
 [SA-01](SA-01-INSTALL-UPDATE.md)의 root install/get/uninstall 상세 기록 참조. 입력 37d586186c52421d55f40bc01b1f91838589985f. uninstall.sh 261-408: sudo 거부와 config/runtime 유지, launcher 제거 독립, disable/rm 실패 무시와 PRIV_DONE, GPU cap marker 제거. 410-459 데이터 삭제는 명령 출력만. SA02-F01/F05/F06, SA01-F23/F24 연결. E4 및 전체 마감 잔여. 문서 전용.
+
+## P0.4-1 E4 교차 근거
+입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18. [SA-01](SA-01-INSTALL-UPDATE.md) 상세 분기 참조. switch-model.sh 106-111,179,502-579,2614-2810,2933-2964: fetched 출력과 실제 적용/serving 분리, pending 및 boot 순차 변경, 마지막 active unit 관측과 전체 rollback/lease 구분. SA02-F05/F06/F07 보강. 정적 소스/문서만, 실행 제외.

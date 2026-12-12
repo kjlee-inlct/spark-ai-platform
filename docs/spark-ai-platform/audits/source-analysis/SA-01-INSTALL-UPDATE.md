@@ -547,3 +547,35 @@ E2 root 전체 주요 분기 기록 완료, E3/E4/F/G/H 및 E1 세부 잔여 유
 - SA01-F23 (OBSERVED_SOURCE, P2/P3/P8): 152-167,317-359,394-395. 환경·unit에서 얻은 runtime 경로, config suffix, symlink/mount 및 canonical owner 검증 차이. 삭제 범위가 알려진 하위 디렉터리로 제한된 기존 보호와 user outputs 보존 의도는 유지. 실제 삭제 실행 제외.
 - SA01-F24 (OBSERVED_SOURCE, P2/P3/P8): 95-119,410-459. Docker inventory unavailable와 empty 구분, image ID alias 및 공유 모델 참조, 출력 명령의 시점/quoting/owner 검증. PLE marker 기반 후보와 실제 파일 identity 구분. 출력은 실행/승인이 아님. SA04-F05/F07/F13 및 SA05-F03 연계.
 E3 주요 분기 기록 완료. E4 및 F/G/H 교차 누락 확인 잔여. 사용자 재확인: 문서 정리만, 신규 Fixture 작성·시험/실제 Engine/서비스 전환/제품 변경 제외이며 마감 전제 아님. SOURCE_ONLY, 단계1 OPEN, 5/8, MERGE_HOLD.
+
+## 2026-12-12 P0.4-1 E4 — root switch-model 주요 분기 지도
+입력 4dcecff0d2372c9beb2852aae5ab5b4a31d80f18, CI 48982407014 SUCCESS. switch-model.sh blob 2bc44c0102b505e117d60dc056b3b7416575848f, 2989행 전체 조회 및 주요 분기별 변경/실패 명령 추적. 세부 표현식의 전수 의미 검증은 별도이며 이 기록은 정적 분석이다.
+| 줄 | 대상 | 제어 및 변경 경계 |
+|---|---|---|
+| 63-192 | 공통 | target allowlist, 두 번째 인자 fetch/clients(5 target 제한), fetched 종료/commit 출력, install.sh assignment grep/eval 및 필수 pin 검사, box memory guard, docker_session, 일반 switch만 text_lane_migrate. |
+| 193-394 | Kolibri 2종 | installed unit/image 확인, target fetch, pending base hash/needs/target 검사, checkpoint+memory rewrite, fixed stage sudo install, boot disable/enable, client provider/compaction/pi 및 Agent restart. |
+| 407-665 | Nemotron/Super | target+draft 순차 fetch, 64GB memory variant, pending pose 설치 후 checkpoint/draft/memory/seqs 재검사 및 rewrite, boot 변경, client. pending 적용과 후속 rewrite는 별개. |
+| 678-817 | Flash-Local | room helper, pinned image fetch, fetched 이후 --stage(별도 installer), pending clear, boot. clients-only는 이 구간 생략하고 unit window 기반 client 갱신 및 Agent restart 가능. |
+| 828-948 | Ornith | Flash-Local 공용 image, target fetch, stage, pending clear, boot 및 client. |
+| 962-1092 | Unsloth 2종 | installer --fetch 후 image 확인 및 --stage, GGUF variant, boot, clients-only는 현 unit target/window 기반 name/limits 변경. |
+| 1102-1309 | Image/Turbo | native runtime, Turbo sampling 호환 guard, refs-main fetch, pending pose 및 model rewrite, boot 변경. |
+| 1317-1479 | Video | native runtime, cached refs/main 또는 pin, device별 용량 합산 및 allow filter fetch, pending base/needs, unit install 및 boot. |
+| 1487-1599 | H3 Image | native runtime, target+encoder 순차 fetch, pending/boot. |
+| 1605-1673 | Transcribe | GGUF fetch helper, image 검사, stage, pending clear, boot. |
+| 1682-1812 | LFM2.5 | target+draft refs-main pin, shared image, stage, pending/boot/client. |
+| 1820-1945 | LFM3 | nightly image, single target fetch, stage/pending/boot/client. |
+| 1954-2078 | Inkling | pinned image, target fetch, stage/pending/boot/client. |
+| 2087-2264 | Qwen4 2종 | clients-only에서 installed checkpoint와 요청 target 일치 검사, name-only 및 Agent restart. 일반 경로 target+draft fetch, stage, pending, boot/client. |
+| 2274-2409 | TensorFold 2종 | installer fetch/stage 및 pinned shared image, per-unit sudo install, pending clear, boot/client. |
+| 2410-2604 | 27B 6종/Flash 3종 | fetch-only MODEL_REV override, nonempty pin/ATS/installed unit, cache override 또는 installed mount, invocation image 파싱 fallback, disk room, host network writable HF mount 및 optional token, refs-main fill. |
+| 2614-2721 | patch/rewrite | checkpoint patch 선행, fixed 27B stage/model/KV/memory/revision 검사(기존 revision 존재 시), Flash quant/model/revision/bash -n 검사 및 launch install, pending clear, stale image warning. EXIT trap은 temp/stage 정리. |
+| 2725-2836 | boot/proxy | 다른 boot unit 순차 disable 후 target enable/text_lane_note/reload, legacy proxy ceiling validation 및 drop-in install/restart. 새 proxy unit은 자동 lane ceiling이므로 유지. |
+| 2841-2989 | clients/end | off marker, limits/compaction/default 변경 실패 안내, active Agent config hash 변화 시 restart, pi/omp regen(외부 분기), 마지막 active unit 안내, conformity choose 실패 무시, switch queued와 실제 serving 구분. |
+
+### E4 후보 및 계약 연결
+- SA01-F25 (OBSERVED_SOURCE): 85-123, 179, 199, 423, 2426. CLI는 첫 두 위치만 검사하는 구조, assignment eval은 신뢰한 checkout 전제, fetch-only revision override와 일반 pinned target 구분. 기존 SA01-F21 provenance 연계. 추가 인자 거부/typed pin 계약은 후속 설계 후보.
+- SA01-F17/SA02-F05/SA05-F10 보강: 502-579 pending pose 및 rewrite, 2614-2703 patch 선행/고정 stage/pending clear, 2725-2810 boot 순차 변경. 단계별 성공은 전체 원자성/rollback을 의미하지 않음. fetched 출력은 호출자 취소 경계의 신호이지 transaction commit/실제 readiness 증명 아님.
+- SA02-F06/F07: 2933-2950 마지막 active unit 문자열 관측은 복수 active owner 판정/배타 lease 아님. 고정 stage의 동시 변경 경계와 연결.
+- SA06-F07/SA09-F05/F09 연결: 2818-2835 proxy restart와 2859-2929 client/Agent/PI 변경은 Engine 재시작과 독립. clients-only에서도 Agent restart 가능(806,1081,2120); off marker 및 name-only 보호 보존. 2955-2956 conformity choose 실패를 무시하므로 installed record와 실제 선택 일치 보증 아님.
+- 모드별 부작용: fetch는 cache/ref 다운로드 허용 및 fetched에서 후속 unit/boot/client 분기 종료; clients-only는 5 target의 구성 변경/Agent restart 허용, Engine/boot 변경 분기 생략; 일반 switch는 unit/boot/client 및 일부 proxy 변경을 수행하나 target Engine 직접 stop/start는 안내/별도 caller 책임. 실제 운영, 다운로드, fixture 작성/실행 모두 제외.
+E4 주요 분기 지도 기록 완료. 다음 F SA01/02 수용 기준별 누락·호출자 연결·기존 기록 정합성 검토, G SA04/05/06/09, H 최종 검토. P0.4-1 OPEN, 5/8, MERGE_HOLD.
