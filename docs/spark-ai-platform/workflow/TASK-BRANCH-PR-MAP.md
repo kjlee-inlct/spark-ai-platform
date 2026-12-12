@@ -79,3 +79,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.
 
 P0.4-8은 상위 P0.4 내부 단계(외부 비교 분석 보존)이며 동일 브랜치 docs/p0.4-safety-audit / PR #5 Draft를 사용한다. 별도 leaf Task 브랜치/PR은 생성하지 않는다. 기존 PR #5 MERGE_HOLD 및 P0.5 착수 보류 유지.
+
+
+## 2026-12-13 P0.4 통합 전 종료 기록
+2026-12-13 통합 전 종료 체크포인트: P0.4 8/8 DONE / SOURCE_ONLY 문서 범위. 수용 head d806c0a18ffffb0145dfcfcc479a2def142dc43b, platform-ci 48999301335 SUCCESS; 기준 develop 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380. 위험 88개(87 REVIEW/NOT_RUN, SA08-F05만 CLOSED/PASS_SOURCE_ONLY), 연구 18개 문서, 기존 미확인 경계/FAIL 보존. 사용자 조건부 Merge 승인에 따라 이 종료 기록을 PR #5에 포함하고 해당 최종 head의 필수 CI 및 차단 검토/충돌 여부를 확인한 뒤 merge commit 방식으로 통합한다. 실제 Merge SHA와 결과는 아직 미발생이며 GitHub PR 기록 및 통합 커밋을 권위 있는 근거로 사용한다. 이 기록은 완료 처리의 책임을 다음 Task로 넘기지 않는다. 통합 후 P0.4 재개 금지, 활성 Task/브랜치 없음; P0.5는 TODO / 착수 금지(사용자 별도 지시 대기). 이번 변경은 문서만, 신규 시험/제품/운영 변경 없음.

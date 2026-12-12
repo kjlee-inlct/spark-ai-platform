@@ -1,6 +1,6 @@
 # P0.4 Runtime ownership audit
 
-상태: IN_PROGRESS / SOURCE_ONLY. 입력 commit 6d21afdf792bc1007697ddb6d61c43c5d21196d8. 단계 2 호출 경로 추적 초안. [파트별 근거](source-analysis/README.md). 관측된 소스 경로와 실제 운영 권한은 구분한다. 실제 실행 및 권한 실측 NOT_RUN.
+상태: REVIEWED / SOURCE_ONLY (합의된 P0.4 감사 문서 범위; 미확인 경계 보존). 입력 commit 6d21afdf792bc1007697ddb6d61c43c5d21196d8. 단계 2 호출 경로 추적 초안. [파트별 근거](source-analysis/README.md). 관측된 소스 경로와 실제 운영 권한은 구분한다. 실제 실행 및 권한 실측 NOT_RUN.
 
 | 작업 | 진입점 → 호출 경로 | 변경 권한 / 실패 경계 | 근거 |
 |---|---|---|---|
@@ -105,3 +105,6 @@ SA05-F09 후보: 독립 privileged extras의 시스템 정책 변경 및 복구 
 
 ## 단계 1 보완 B 연계
 [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md)의 switch/boot 전환 및 제거, [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md)의 pending 검증/설치/patch/reload 실패와 SA05-F10. 기존 단계 2/4 범위 수용 보존. 실제 경쟁/복구 NOT_RUN.
+
+## P0.4 최종 문서 수용
+기존 부분 분석 기록은 역사적 근거로 보존한다. [위험 등록부](RISK-REGISTER.md) 및 [상세 분석 인덱스](source-analysis/README.md)의 최신 범위와 잔여 경계를 적용한다. 실제 실행/위험 재현 NOT_RUN, 운영 NOT_CERTIFIED. 후속 완화 및 검증은 등록부의 책임 Task에 연결한다.

@@ -1,6 +1,6 @@
 # P0.4 Installer audit
 
-상태: IN_PROGRESS / SOURCE_ONLY. 입력 commit 6d21afdf792bc1007697ddb6d61c43c5d21196d8. 단계 2 초기 호출 경로. 기존 상세 근거 [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md), [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md), [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md).
+상태: REVIEWED / SOURCE_ONLY (합의된 P0.4 감사 문서 범위; 미확인 경계 보존). 입력 commit 6d21afdf792bc1007697ddb6d61c43c5d21196d8. 단계 2 초기 호출 경로. 기존 상세 근거 [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md), [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md), [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md).
 
 | 진입점 / helper | 실제 호출 및 변경 | 권한/실패 경계 | 소스 근거 |
 |---|---|---|---|
@@ -70,3 +70,6 @@ vLLM 공통 helper 직접 사용 6개 (flash-local, kolibri, lfm3, nemotron, nem
 
 ## 단계 1 보완 B 연계
 [SA-01](source-analysis/SA-01-INSTALL-UPDATE.md)의 20개 installer parser/render/install/remove 및 27 template 생성자, side_install/pending helper 근거. 전체 mode별 mutation/실패/복구는 미완료. 운영 NOT_RUN.
+
+## P0.4 최종 문서 수용
+기존 부분 분석 기록은 역사적 근거로 보존한다. [위험 등록부](RISK-REGISTER.md) 및 [상세 분석 인덱스](source-analysis/README.md)의 최신 범위와 잔여 경계를 적용한다. 실제 실행/위험 재현 NOT_RUN, 운영 NOT_CERTIFIED. 후속 완화 및 검증은 등록부의 책임 Task에 연결한다.

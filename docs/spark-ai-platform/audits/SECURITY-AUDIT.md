@@ -1,6 +1,6 @@
 # P0.4 Security audit
 
-상태: IN_PROGRESS / SOURCE_ONLY. 입력 commit 599b4d00ea2e3fbf992685127c125d677236095d. 단계 3 초기 인벤토리. 소스 기본값과 실제 렌더/설치/실행 상태를 구분한다. 실제 환경, key 값, 네트워크 접근, sudo 실행은 NOT_RUN. 기존 [파트별 분석](source-analysis/README.md) 및 [Runtime audit](RUNTIME-OWNERSHIP-AUDIT.md) 참조.
+상태: REVIEWED / SOURCE_ONLY (합의된 P0.4 감사 문서 범위; 미확인 경계 보존). 입력 commit 599b4d00ea2e3fbf992685127c125d677236095d. 단계 3 초기 인벤토리. 소스 기본값과 실제 렌더/설치/실행 상태를 구분한다. 실제 환경, key 값, 네트워크 접근, sudo 실행은 NOT_RUN. 기존 [파트별 분석](source-analysis/README.md) 및 [Runtime audit](RUNTIME-OWNERSHIP-AUDIT.md) 참조.
 
 ## 1. 시스템 경로 및 자원 (초기 목록)
 | 경로 | 용도 및 권한 경계 | 소스 근거 |
@@ -146,3 +146,6 @@ sudoers blob 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e의 실제 행을 JS로 NOP
 - [Installer audit](INSTALLER-AUDIT.md)의 origin/bootstrap/release 이전 제안과 함께 P0.5 provenance 및 P8 release에 전달.
 
 단계 5의 소스 검토와 안전 이전 제안 범위는 작성 완료. 전체 URL/의존성 license 전수 감사는 P0.5, 실제 workflow 및 updater 변경은 후속 Task. 운영 및 외부 실행 NOT_RUN.
+
+## P0.4 최종 문서 수용
+기존 부분 분석 기록은 역사적 근거로 보존한다. [위험 등록부](RISK-REGISTER.md) 및 [상세 분석 인덱스](source-analysis/README.md)의 최신 범위와 잔여 경계를 적용한다. 실제 실행/위험 재현 NOT_RUN, 운영 NOT_CERTIFIED. 후속 완화 및 검증은 등록부의 책임 Task에 연결한다.
