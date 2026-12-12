@@ -8,8 +8,8 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: 4bb69b4cd672a5d2a56d2d019c2028a349727109 / platform-ci 49002995392 SUCCESS
-- 다음: P0.5-1 잔여 후보 파일 대조. MIT 개별 허가 근거는 [출처](../SOURCE-PROVENANCE.md).
+- 직전 검증 head: 2fe61dde642725688bc703e3a233a7d4a6d115ba / platform-ci 49003260572 SUCCESS
+- 다음: P0.5-1 Orchestration launcher/guard/recipe 6개; 이후 Alzeo 범주별 SA 대조. Studio 명시 후보 조회 완료. MIT 개별 허가 근거는 [출처](../SOURCE-PROVENANCE.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 ## 이전 기록 (현재 지시 아님)
@@ -172,3 +172,6 @@ P0.3 최신 종료 체크포인트: 7/7 완료. 입력 13dd02721552ff40b9c28d1af
 
 
 2026-12-13 P0.5-1 부분 대조 A: 입력 4bb69b4cd672a5d2a56d2d019c2028a349727109, PR #6 OPEN Draft, platform-ci 49002995392 SUCCESS. 외부 고정 revision 18개 파일(각 원본 6개)의 blob/선언 행/직접 import 근거 기록. 전체 함수 및 파일별 권리 감사 아님. 0/8 유지. 다음 Studio benchmark/agent/engine 및 Orchestration launcher/guard/recipe 후보, Alzeo 기존 SA 범주 대조. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+
+2026-12-13 P0.5-1 부분 대조 B: 입력 2fe61dde642725688bc703e3a233a7d4a6d115ba, CI 49003260572 SUCCESS, PR #6 Draft. Studio 잔여 명시 후보 13개 조회 및 선언/선별 import/Blob 기록, 누적 31개(Alzeo 6/Studio 19/Orchestration 6). 사용자 지시: 각 부분 종료마다 상세 근거·잔여 파일·재개 위치를 동일 커밋에 기록. 다음 Orchestration launcher/guard/recipe 6개(정확한 목록은 감사 상세), 이후 Alzeo 범주별 SA 대조. 0/8 유지; 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
