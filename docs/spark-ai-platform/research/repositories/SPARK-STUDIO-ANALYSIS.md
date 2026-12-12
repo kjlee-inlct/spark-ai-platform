@@ -34,3 +34,15 @@ HF 모델 ID, Arena 링크, 커뮤니티 Registry를 바탕으로 레시피 가�
 
 ## 장단점 및 채택
 장점: 모델 발견·레시피 제작·실험·개발자 평가·복구 UX를 빠르게 제공. 제약: 기본 인증/노출, terminal 및 agent 자동 명령, 엔진 직접 제어권 중복, heuristic recipe/성능 개선의 품질 검증 부족. UI 및 개발 기능의 참고 대상으로 채택하며 운영 제어 기반 전체 병합은 하지 않는다. MIT가 확인된 파일만 notice 유지 및 별도 검증 후 재사용 가능. 운영/실기 미검증.
+
+## P0.4-8 재점검 C — 기존 관측 근거 복원 (2026-12-12)
+이번 대조 revision: 6062680394b43e487a175c55c877350929fad2b6. 최초 export 3절의 기능 및 제약 선별 대조.
+
+| 원본 경로 | Blob SHA | 대조 범위 |
+|---|---|---|
+| [README.md](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/README.md) | d6c58b18aa4417d32d9e89285ffbc652cb5caef4 | L5,23,52~81,498,557,931~932: 엔진, 인증 경계, UI, optimizer, cluster |
+| [recovery.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/recovery.py) | 1cef4272cabe854cbb494272448a587ec3d10f4c | 156줄, L29,32,53,72,89~111,125,138~143 |
+
+UPSTREAM_REPORTED: Zero-CDN UI는 web/vendor의 로컬 라이브러리를 사용하며 브라우저 WebGPU 추론은 서버 엔진과 별개. Cluster Manager는 SparkRun 다중 노드 상태·CPU/UMA/GPU 온도/전력 관측, readiness 및 노드 수 감소 재시도 기능을 설명한다. Optimize Speed의 10% 기본 목표와 성능 저하 시 복원은 품질 보증이 아니다. 기본 dashboard 인증 없음 및 전체 인터페이스 bind 위험 기록을 유지한다.
+SOURCE_REVIEWED(선별 선언/근거): recovery.py의 clear_finished_runs L32, _docker_containers L53, clean_containers L72, reset_registry L125, wipe_db L138. L29 prefix 기반 후보, L89~111 활성 job 확인 및 불명확한 running job skip, L142~143 DB 초기화 확인 조건. 실제 정리 실행/소유권 완전성은 검증하지 않았다.
+최초 Auto-Fix 분석에서 CLI 오류·attention backend·context 설정은 레시피 조정 후보였으나 CUDA kernel, PLE 내부 결함 및 엔진 소스 변경은 별도 개발 영역으로 판단했다. Optimize Speed의 context/batch 축소, KV 양자화, draft/parser 변경, memory utilization 증가에 따른 품질 및 안전 trade-off 역시 기존 판단으로 보존한다. 원본 기능의 자동 실행 또는 직접 통합 승인 아님. 후속 P5/P6/P7 상세 분석 유지.
