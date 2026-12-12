@@ -1,5 +1,11 @@
 # Next session handoff
 
+## 최신 인수인계 (2026-12-13)
+
+P0.4는 합의된 SOURCE_ONLY 문서 범위에서 8/8 DONE. [CURRENT](workflow/CURRENT.md)와 [종료 계획](plans/P0.4-safety-audit/implement_plan.md), 원격 PR #5를 먼저 확인한다. 활성 개발 Task 및 브랜치는 NONE. 종료 체크포인트 `6281d6510c5ae2897260e9ba2ffe67e409c53a4e`의 platform-ci 48999828446 SUCCESS 확인. 이 인수인계 정합성 갱신 head의 필수 CI/검토/충돌 조건을 확인한 뒤 사용자 승인에 따른 PR #5 통합 및 원격 검증만 수행한다. 이미 통합되었다면 P0.4를 재개하지 않는다. P0.5 TODO, 사용자 별도 지시 전 착수/브랜치 생성 금지. [위험 등록부](audits/RISK-REGISTER.md), [분석 인덱스](audits/source-analysis/README.md), [연구 인덱스](research/README.md)를 보존한다. 운영 NOT_CERTIFIED 및 신규 시험 NOT_RUN 유지.
+
+## 이전 인수인계 기록 (이력; 현재 작업 지시 아님)
+
 Continue the independent project kjlee-inlct/spark-ai-platform, discover the active branch and PR under [Git workflow](workflow/GIT-WORKFLOW.md). This is a new project combining Alzeo (base), Orchestration Stack (design reference), Spark Studio (development features), not a continuation of any earlier OrcaRouter project.
 
 First use GitHub connector to discover integration and task branch SHA and open PRs, then read and docs/spark-ai-platform/README.md, PROJECT-VISION.md, ARCHITECTURE.md, PROJECT-ROADMAP.md, BASELINE-AUDIT.md, SOURCE-PROVENANCE.md, DEVELOPMENT-RULES.md, IMPLEMENTATION-STATUS.md and contracts. Baseline upstream Alzeo SHA d4d82c196e378133670f1c8825537845974c0ce5; main and baseline branch must remain preserved unless specifically authorized. Inspect latest status rather than assuming this snapshot is current.
