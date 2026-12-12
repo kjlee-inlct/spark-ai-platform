@@ -24,3 +24,15 @@ Docker Compose로 LiteLLM(14000), llama-swap(28080), Ollama(11434), README상 pe
 
 ## 장단점 및 채택
 장점: API 중심 모델 라우팅, on-demand swapping, priority/pin/lease, adapter-aware 메모리 추정. 제약: Docker socket/host IPC 권한, 여러 제어층의 중복 가능성, 저장소 재사용 라이선스 미확인, 운영/품질 검증 부족, 추정값 일반화 위험. 설계 참조만 채택. LiteLLM/llama-swap 자체는 공식 upstream 및 독립 라이선스 확인 후 선택적 adapter로 검토. 원본 구현 직접 복사하지 않는다.
+
+## P0.4-8 재점검 C — 기존 관측 근거 복원 (2026-12-12)
+이번 대조 revision: eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd. 최초 export 2절의 기능 및 한계만 선별 재조회. 라이선스 미확인; 원본 코드 복사 없음.
+
+| 원본 경로 | Blob SHA | 대조 범위 |
+|---|---|---|
+| [README.md](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama/blob/eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd/README.md) | 905ca98dc8d07da70e19418f086060f293fb5b00 | L15~31 import, L74~84 tier, L278 exclusive, L673 memory 제약 |
+| [scripts/recipe_tool.py](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama/blob/eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd/scripts/recipe_tool.py) | 814b1bf46c471aed36862f85a9b45036e7b7587c | 413줄; 아래 함수 식별자 |
+| [llama-swap/scripts/launch-vllm-auto.sh](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama/blob/eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd/llama-swap/scripts/launch-vllm-auto.sh) | 59fc57b56de991d621ef7a046221bd71f2273620 | L64~76 기본값, L88~100 override, L137~160 구조/KV 추정, L175~247 메모리 관측/대기 |
+
+Recipe tool의 cmd_export L72, preview_or_apply L96, cmd_import L137, build_block_from_sparkrun L159, apply_stack L284, cmd_import_sparkrun L315, cmd_list L356, main L368 선언 확인. README L20,31에는 이름 충돌 거부/동일 설정 무변경, 두 설정 백업, 일반 쓰기 실패 복구, power-loss crash atomicity 미보장, trusted image 요구, writable HF cache, 단일 노드 vLLM/llama-cpp 제약이 명시된다. shell operator/hooks/mods/includes/custom mounts/local path/environment templates/embedded credentials 거부 주장은 문서 근거이며 부정 시험 재현 아님.
+Adaptive launcher 기본값 누락 복원: KV_DTYPE_BYTES=1, FP8 1 byte/BF16·FP16 2 bytes 설명(L23,66); KV batch 추정은 MAX_NUM_SEQS와 KV_BATCH_REALISTIC를 이용(L154~157). 일반 attention KV 용량 개념은 2 × layer × KV head × head dimension × context × batch × dtype bytes. 이는 일반 수식이며 Hybrid Attention, recurrent state/Mamba, PLE, MTP/DFlash2, CUDA graph, dequantization, page cache의 실제 사용량을 보증하지 않는다. GMEM_OVERRIDE 숫자 분기는 adaptive 계산을 우회(L88~100); 안전 gate로 간주하지 않는다. 기본 90초/3초 대기 설정 확인(L243~244). 최초 분석의 gateway 직접 접근 우회 및 일부 guard lock의 전역 소유권 한계는 기존 위험 판단으로 유지한다. P2/P3/P4/P5 신규 상세 분석·수용 시험은 수행하지 않았다.
