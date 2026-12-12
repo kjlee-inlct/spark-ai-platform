@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: 7ca443b84b2c367e53882e583151c978a1cd6322 / platform-ci 49005677466 SUCCESS
+- 직전 검증 head: f3518bcb33d77013d7ec46c7f131f67edfd8c1a0 / platform-ci 49005918656 SUCCESS
 - 다음: P0.5-2 SA-10 출처/이미지/pin/라이선스 분석. 단계 1 DONE (비교 근거 범위).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-13 문서 크기 정리 E: 입력 7ca443b84b2c367e53882e583151c978a1cd6322, PR #6 Draft, platform-ci 49005677466 SUCCESS, 이전 SA 통합 인덱스 분할 원격 diff 확인. SA-02 원문 33046 bytes/205줄을 4개 주제별 상세로 분할, 대표 경로 및 기존 수용/미확인 상태 유지, 재결합 EXACT. 우선 8개 문서 분할 반영 완료(신규 CI 및 최종 원격 크기/링크 정합성 검증 대기). 다음 최종 문서 정합성 확인 후 P0.5-2 SA-10 재개, 1/8 유지. 제품·시험·운영 변경 없음.
+2026-12-13 문서 크기 정리 최종 수용: 입력 f3518bcb33d77013d7ec46c7f131f67edfd8c1a0, PR #6 Draft, platform-ci 49005918656 SUCCESS. 원격 tree 전체(비절단) 신규 플랫폼 및 root 운영 Markdown 128개, 32 KiB 초과 0, 16~32 KiB 12개. 정리 시작 전 head 3c74302f94abc302a03861528e926f242e64ba63 대비 48개 변경 모두 Markdown. 원격 분할 상세 35개를 각 원본 고정 ref와 재결합하여 8/8 EXACT, 대표 인덱스 연결 35/35 확인(활성 세션 로그 후속 append 제외하고 원래 범위 동일). task.md 체크리스트 17개, P0.5 계획 8개, SA 상태 11개 동일. 우선 문서 정리 DONE 8/8, P0.5 개발 1/8 유지. 다음 P0.5-2 SA-10 출처/이미지/pin/라이선스 분석. 신규 제품/시험/운영 변경 없음. 이 종료 기록 자체의 CI는 원격 확인 대상.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

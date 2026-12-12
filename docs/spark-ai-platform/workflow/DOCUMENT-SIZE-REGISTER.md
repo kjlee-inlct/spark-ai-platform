@@ -1,11 +1,11 @@
 # 영구 문서 크기 관리 현황
 
-상태: ACTIVE / SOURCE_ONLY. 사용자 지시 2026-12-13. [문서 규약 12절](DOCUMENTATION-STANDARD.md), [CURRENT](CURRENT.md). 입력 3c74302f94abc302a03861528e926f242e64ba63, recursive tree에서 신규 플랫폼 Markdown 88개 관측(truncated=false). UTF-8 byte 기준이며 변경 예정 파일의 최종 크기는 원격 검증 후 갱신한다.
+상태: ACTIVE / SOURCE_ONLY — 우선 분할 8/8 DONE; 지속 관리. 사용자 지시 2026-12-13. [문서 규약 12절](DOCUMENTATION-STANDARD.md), [CURRENT](CURRENT.md). 입력 3c74302f94abc302a03861528e926f242e64ba63, recursive tree에서 신규 플랫폼 Markdown 88개 관측(truncated=false). UTF-8 byte 기준이며 변경 예정 파일의 최종 크기는 원격 검증 후 갱신한다.
 
-## 이번 정리
+## 최초 정리 (이력)
 EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731), IMPLEMENTATION-STATUS.md (35,684): 기존 본문을 연속 구간으로 분할하여 원문 보존; 대표 경로는 인덱스/최신 요약. 기존 상대 경로 유지, 분할 전 본문 정확 재결합 확인. 실제 신규 CI/원격 검증은 후속 체크포인트.
 
-## 기존 대형 문서 정리 대기
+## 기존 대형 문서 정리 및 검토 현황
 아래는 입력 tree에서 관측한 기존 문서 크기이며 이번 변경에서 역사적 Task 완료를 변경하지 않는다. 32 KiB 초과를 우선하고 16 KiB 이상은 다음 갱신 시 구조 검토. 표 형식 등록부는 ID/행 보존 및 검색성에 따라 예외 또는 분할 검토.
 
 | 문서 | 입력 bytes | 정리 방향 | 상태 |
@@ -13,7 +13,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 | [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md) | 120881 | 6개 주제별 상세, 대표 5192 bytes | SPLIT / CI 49005227227 SUCCESS |
 | [CI-BASELINE](../audits/CI-BASELINE.md) | 36843 | 5개 주제별 상세, 대표 7712 bytes | SPLIT / CI 49005394155 SUCCESS |
 | [SA 인덱스](../audits/source-analysis/README.md) | 35664 | 5개 이력 파일, 대표 6015 bytes | SPLIT / CI 49005677466 SUCCESS |
-| [SA-02](../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md) | 33046 | 4개 주제별 상세, 대표 4496 bytes | SPLIT / 신규 CI 대기 |
+| [SA-02](../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md) | 33046 | 4개 주제별 상세, 대표 4496 bytes | SPLIT / CI 49005918656 SUCCESS |
 | [P0.4 계획](../plans/P0.4-safety-audit/implement_plan.md) | 32702 | 정식 체크리스트 보존, 상세 이력 분리 | REVIEW |
 | [task.md](../../../task.md) | 31271 | 정식 체크리스트/규칙 유지, 이력 분리 및 상대 링크 검증 | REVIEW |
 | [RISK-REGISTER](../audits/RISK-REGISTER.md) | 30384 | 안정 ID/행/검색성 보존, 표 분할 필요성 평가 | REVIEW |
@@ -35,3 +35,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 정리 E
 2026-12-13 문서 크기 정리 E: 입력 7ca443b84b2c367e53882e583151c978a1cd6322, PR #6 Draft, platform-ci 49005677466 SUCCESS, 이전 SA 통합 인덱스 분할 원격 diff 확인. SA-02 원문 33046 bytes/205줄을 4개 주제별 상세로 분할, 대표 경로 및 기존 수용/미확인 상태 유지, 재결합 EXACT. 우선 8개 문서 분할 반영 완료(신규 CI 및 최종 원격 크기/링크 정합성 검증 대기). 다음 최종 문서 정합성 확인 후 P0.5-2 SA-10 재개, 1/8 유지. 제품·시험·운영 변경 없음.
+
+## 최종 수용 — 우선 분할 8/8
+2026-12-13 문서 크기 정리 최종 수용: 입력 f3518bcb33d77013d7ec46c7f131f67edfd8c1a0, PR #6 Draft, platform-ci 49005918656 SUCCESS. 원격 tree 전체(비절단) 신규 플랫폼 및 root 운영 Markdown 128개, 32 KiB 초과 0, 16~32 KiB 12개. 정리 시작 전 head 3c74302f94abc302a03861528e926f242e64ba63 대비 48개 변경 모두 Markdown. 원격 분할 상세 35개를 각 원본 고정 ref와 재결합하여 8/8 EXACT, 대표 인덱스 연결 35/35 확인(활성 세션 로그 후속 append 제외하고 원래 범위 동일). task.md 체크리스트 17개, P0.5 계획 8개, SA 상태 11개 동일. 우선 문서 정리 DONE 8/8, P0.5 개발 1/8 유지. 다음 P0.5-2 SA-10 출처/이미지/pin/라이선스 분석. 신규 제품/시험/운영 변경 없음. 이 종료 기록 자체의 CI는 원격 확인 대상.
+16~32 KiB 검토 대상은 아래 12개(입력 tree): task.md 31860; P0.4 계획 32702; RISK-REGISTER 30384; SA-05 28119; SESSION-HANDOFF-PROMPT 22755; SECURITY-AUDIT 19125; RUNTIME-OWNERSHIP-AUDIT 16485; SA-01 상세 02/03/04/05 각각 23270/24447/26456/17983; SESSION-LOG-HISTORY-P0.4-02 20998. 기존 원문 보존형 상세는 변경 시에만 재분할 검토한다. 자동 CI 크기 게이트 미도입. 별도 작업 확대 없이 SA-10 재개.
