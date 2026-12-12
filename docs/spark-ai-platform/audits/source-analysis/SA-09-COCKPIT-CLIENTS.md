@@ -80,3 +80,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## P0.4-1 F-B1 교차 근거
 입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) F-B1 파일/줄 지도 참조. UI base.js/lanes.js/ops.js 실제 blob 및 action/job/자동 origin, browser Load chain과 retry/cancel. SA02-F08/F09. 실행 제외.
+
+## P0.4-1 F-B2-A 교차 근거
+입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) 실제 파일/줄 근거 참조. Library plan과 실행 시 reader recheck, lose enum/upstream verdict, 부분 삭제 및 자동 abort/cleanup 표시. SA02-F10~F12. 실행 제외.

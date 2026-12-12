@@ -605,3 +605,6 @@ F-A 상세 기록 완료. F-B는 dashboard lifecycle/action 및 자동 호출자
 
 ## P0.4-1 F-B1 교차 근거
 입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 UI/자동 lifecycle 실행권한 지도 및 SA02-F08/F09 참조. cockpit.py action→prepare/switch/apply_pending/fit 호출과 fixed stage/patch/reload/backup 실패 경계, browser journey의 단계별 실행 및 retry. 기존 root E1~E4 및 D5 caller 기록 보존. F-B2/F-C 잔여. 문서만.
+
+## P0.4-1 F-B2-A 교차 근거
+입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 registry deletion plan/apply, upstream verdict 및 runtime/image 삭제/자동 abort 경계 참조. SA02-F10~F12 및 SA01-F23/F24, D5 registry 기존 근거 연결. 기존 다운로드/설치 보호와 삭제 재계획/lease 계약 분리. 문서만.

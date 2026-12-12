@@ -137,3 +137,25 @@ SA02-F06 (신규 상세 소스 후보 / OBSERVED_SOURCE): 탐색 결과 없음�
 - SA05-F10 보강: pending backup 실패 무시, fixed stage, reload 실패 후 pending 제거 및 patch 실패 retry 경계. SA09 자동 caller 및 SA06 recovery mark 연계.
 - 자동 동작 구분: autoheal/zombie/autofit/boot clock은 동일 action lock 경유, pool guard 및 memory floor는 직접 호출. direct 경로의 전체 guard/abort/sweep 분석은 F-B2에 남긴다.
 F-B1 기록 완료. F-B2 삭제 handler/registry, direct abort/sweep 및 잔여 lifecycle caller, extras 잔여, E1 세부/근거 대조 후 F-C 판정. SA01/02 IN_PROGRESS. 신규 Fixture/실기/제품 변경 제외.
+
+## 2026-12-12 P0.4-1 F-B2-A — 삭제 계획·실행 및 자동 abort/cleanup
+입력 0b21964fbcced11b00d6d0847c5b08461ef83add. CI 48985512923 FAILURE: policy job 150667940296, 기존 layout test의 이동 경로 검사에서 F-B1 상태 문서 6개에 적힌 독립 도구 축약 경로를 검출. 본 커밋에서 해당 표현만 정정하며 제품/시험 코드 변경 없음. 기존 실패 이력 유지.
+| 파일 / blob SHA | 줄 | 관측된 경계 |
+|---|---|---|
+| dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | 1286-1355,2170-2232,7957-8020 | abort는 proxy 우선, SGLang direct fallback, 다른 engine의 direct abort 미지원 명시, 일부 성공과 실패 구분. memory floor는 cooldown 시도/성공 별도 및 DRY_RUN 보호, JOB_LOCK 외부 직접 호출. manual flush는 engine별 미지원/HTTP 400 busy 거부. smoke는 local routing header 및 응답 substring 검증. |
+| 같은 파일 | 8099-8141 | stray scan 새로 수행, per-revision plan 재검사 후 blob unlink→snapshot rmtree, cache invalidation. 도중 오류 시 앞서 삭제된 항목 자동 복구 없음. partial scan의 실제 보호는 registry_snapshot 내부 판정에 의존. |
+| 같은 파일 | 8217-8334 | process cmd/fd/maps 관측 및 권한 오류 skip; unit 상태 미응답 보호, Docker timeout과 nonzero 구분, repo reader는 unit/argv/env/process 기반, runtime mount 관측은 realpath 상하위 비교 및 JSON 오류 skip. |
+| 같은 파일 | 8360-8463 | Hub revision file list 조회, partial/keep/reader guard, 최대 4 parallel upstream verdict, lose enum, reader 재검사 후 적용, disk free before/after. |
+| 같은 파일 | 8474-8505,8534-8585 | image inspect ID/tags/digests, stack name/keep guard, ancestor containers 및 unit 참조, 이름별 non-force rmi, inspect 재조회. timeout은 미확정, nonzero inspect는 gone으로 분류. |
+| 같은 파일 | 8719-8765,8883-8958 | runtime allowlist/known child paths/working-directory override, permission precheck, user/mount 재검사, speech refusal, rmtree 또는 symlink unlink, disk delta. |
+| 같은 파일 | 10515-10530 | startup frame sweep: video busy guard, 두 지정 디렉터리 이름 패턴 unlink, OSError 무시. busy 판정 함수 세부 확인 잔여. |
+| dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 368-406 | revision hash/ref guard, unreadable ref 보존, 같은 repo의 다른 snapshot 참조 제외, own blob parent 제한. |
+| 같은 파일 | 428-558 | directory access precheck, 최근 incomplete guard, keep pattern 및 shared store .refs, inode/blocks 계산, 외부 blob 보존, unreadable/empty shared refs는 shared 파일 보존. |
+| 같은 파일 | 587-623 | 계획 적용: whole repo realpath rmtree 및 symlink/lock folder 제거 또는 개별 unlink, shared blob/refs/lock 삭제 및 fixed .tmp refs rewrite. plan 자체의 동시성 lease/재검사 없음. |
+| 같은 파일 | 637-693 | upstream git/LFS hash 대조: symlink blob 이름+크기 shortcut, 최대 64MiB 내용 hash, 지정 installer rewrite 허용. identical은 cached 파일 verdict이며 upstream 전체 completeness 또는 재다운로드 보증 아님. |
+
+### 상세 후보
+- SA02-F10 (OBSERVED_SOURCE): cockpit.py 8217-8334,8439-8446,8548-8560,8934-8948; reader/mount 상태 재검사와 삭제 권한 lease 분리. process 접근 불가 및 Docker nonzero/JSON 오류, 이름 기반 image alias 변경과 inspect error의 의미 분리 필요. 기존 fail-closed timeout/keep/non-force 보호는 유지. SA04-F07/F08 및 SA02-F06/F08 연결.
+- SA02-F11 (OBSERVED_SOURCE): registry.py 482-488,514-525,587-623. 최근 incomplete/refs 기반 계획 및 own/shared 구분은 보호 기능. whole repo realpath 삭제, lock 파일 제거, refs fixed tmp 및 계획 후 새 참조 경쟁은 별도 소유권/경로/원자성 계약 후보. 기존 SA04-F05/F07/F15와 연결. 신규 시험/실제 삭제 없음.
+- SA02-F12 (OBSERVED_SOURCE): cockpit.py 1295-1355,2201-2232,7957-8020 및 F-B1 direct pool guard. proxy와 direct abort capability/partial success 구분, 관측 시점/activation binding, direct guard와 관리 job의 독립성. 자동 abort와 서비스 stop을 혼동하지 않음. SA06/04 연결.
+F-B2-A 주요 삭제 및 abort 경계 기록. 잔여: registry_snapshot partial/keep 생성, runtime table/cache path helpers, image_plan 후반, video busy/sweep, 기타 독립 도구 caller/E1 잔여 및 F-C. 실제 실행 및 신규 fixture 제외. SA01/02 IN_PROGRESS.

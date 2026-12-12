@@ -95,3 +95,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 F-B1 교차 근거
 입력 1a58881590ba0b3f12ad2503a22057d3f4b326d1. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) F-B1 파일/줄 지도 참조. LIFE snapshot vs lock, direct pool flush/memory floor abort, Library 계획과 실제 삭제 재검사. SA02-F08/F09. 실행 제외.
+
+## P0.4-1 F-B2-A 교차 근거
+입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) 실제 파일/줄 근거 참조. registry.py 368-406,464-558,587-623 shared refs 및 own blob, whole repo realpath/lock/refs rewrite; cockpit.py reader/mount/disk before-after 및 direct memory floor. SA02-F10~F12. 실행 제외.
