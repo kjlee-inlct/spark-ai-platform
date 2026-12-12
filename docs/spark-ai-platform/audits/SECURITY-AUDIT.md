@@ -1,0 +1,65 @@
+# P0.4 Security audit
+
+상태: IN_PROGRESS / SOURCE_ONLY. 입력 commit 599b4d00ea2e3fbf992685127c125d677236095d. 단계 3 초기 인벤토리. 소스 기본값과 실제 렌더/설치/실행 상태를 구분한다. 실제 환경, key 값, 네트워크 접근, sudo 실행은 NOT_RUN. 기존 [파트별 분석](source-analysis/README.md) 및 [Runtime audit](RUNTIME-OWNERSHIP-AUDIT.md) 참조.
+
+## 1. 시스템 경로 및 자원 (초기 목록)
+| 경로 | 용도 및 권한 경계 | 소스 근거 |
+|---|---|---|
+| /etc/systemd/system/ | unit 및 drop-in, sudo 설치/제거 | install.sh 1028-1045,4990-4997,5137-5156 |
+| /etc/sudoers.d/qwen38-cockpit | sudoers 렌더/설치, mode 0440 | dashboard/install-dashboard.sh 103-106 |
+| /usr/local/bin/qwen38-pyspy-scheduler | 진단 wrapper, sudo 설치 | dashboard/install-dashboard.sh 103 |
+| /run/docker.sock | Docker 접근, docker 그룹 검사 및 선택 부여 | lanes/lanes.sh 1183-1217 |
+| /var/lib/docker | docker info 실패 시 용량 검사 대체 경로, 실제 root 미관측 | install.sh 2838 |
+| /etc/fstab | mount 관측 및 설치 차단 | lanes/lanes.sh 1413; install.sh 2628-2631 |
+| ~/.config/qwen38/ | 사용자 설정/실행 파일, cockpit history/events, pending | install.sh 568; cockpit.py 61,305,313,4884 |
+| ~/.config/qwen38/api-key | API 자격증명, 생성 권한 0600 | install.sh 3151-3156 |
+| ~/.config/qwen38/cockpit-secret | HMAC secret, 생성 0600, 기존 파일 권한 미실측 | cockpit.py 9155-9177 |
+| ~/.config/qwen38/cockpit-revoked, cockpit-codes | session revocation 및 로그인 code | cockpit.py 9238,9287-9344,9667 |
+| ~/.config/qwen38/opencode-web.env | Agent 환경 파일 | dashboard/install-agent.sh 46; opencode-web.service.template 17 |
+| ~/.config/qwen38/pair.json 및 pair/ | peer 설정 및 인증서 저장 경계 | servers/keepalive-proxy.py 4476-4477; clients/pair.py 123-144 |
+| ~/.config/opencode/ | 사용자 client 및 plugin 설정 | install.sh 3555; clients/oc-fit-limits.py 505-574 |
+| ~/.cache/huggingface/ | 모델 cache 기본값, 선택적 외부 디스크 | install.sh 567,1630; lanes/vllm-lane.sh 41 |
+| ~/flashnext-ple/ | Flash PLE 기본값 | install.sh 306,1538 |
+| ~/.local/share/qwen38-image/, qwen38-image-h3/, qwen38-video/, qwen38-speech/ | host runtime, venv/source | lanes/install-image.sh 77-79; install-image-h3.sh 82-84; install-video.sh 83; install-speech.sh 60-62 |
+
+## 2. 포트 / Bind 인벤토리 (소스 기본값)
+| 서비스 | 기본 포트 | 기본 Bind 또는 경계 | 근거 |
+|---|---:|---|---|
+| main engine | 30000 | 127.0.0.1, override/기존 unit 반영 | install.sh 566,1071,1626-1656; lanes/vllm-lane.sh 39-45 |
+| keepalive | 30001 | PORT+1, 0.0.0.0, override | install.sh 1072,1662-1710; servers/keepalive-proxy.py 988-989 |
+| pair | 30002 | 별도 TLS, bind 상세 미확인 | servers/keepalive-proxy.py 4480,6783-6800 |
+| image | 30020 | 127.0.0.1 | lanes/install-image.sh 83,126 |
+| video | 30022 | 127.0.0.1, wildcard 거부, 특정 주소 경고 | lanes/install-video.sh 89,131-148 |
+| speech | 30024 | 127.0.0.1 | lanes/install-speech.sh 64,100 |
+| ASR | 30025 | speech+1, launcher bind 확인 필요 | lanes/install-speech.sh 65 |
+| image-h3 | 30026 | 127.0.0.1 | lanes/install-image-h3.sh 88,160 |
+| embeddings | 30028 | 127.0.0.1, keyless backend | lanes/install-embeddings.sh 119; systemd/qwen38-embed.service.template 60 |
+| clipstral | 30030 | 127.0.0.1, keyless backend | lanes/install-clipstral.sh 119; systemd/qwen38-clipstral.service.template 64 |
+| OCR frontend | 30032 | 127.0.0.1 | lanes/install-ocr.sh 144; systemd/qwen38-ocr.service.template 78 |
+| OCR engine | 30034 | 127.0.0.1 | lanes/install-ocr.sh 145; systemd/qwen38-ocr.service.template 94 |
+| transcribe | 30036 | 127.0.0.1, override | lanes/install-transcribe.sh 112-120 |
+| cockpit | 30090 | 127.0.0.1, override | dashboard/install-dashboard.sh 40-41 |
+| agent relay | 30091 | dashboard 기본 비활성(port 0), agent 설치 시 기본 30091, bind 연계 | dashboard/install-dashboard.sh 42-43; dashboard/install-agent.sh 60-64,114-128 |
+| opencode web | 4096 | 127.0.0.1 | dashboard/install-agent.sh 63; dashboard/opencode-web.service.template 37 |
+
+실제 포트 점유, TLS 적용, firewall, PID/owner, container namespace 및 실제 configured port는 미관측. 동일 text engine port 공유는 독점 실행 계약과 별개. 내부 scheduler/추가 socket 및 모든 bind 분기는 추가 조사 필요.
+
+## 3. 권한 인벤토리
+sudoers template blob 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e. 기존 SA-05 집계: start/stop/restart 각 24, enable/disable 각 22, daemon-reload 1, install 21, 진단 wrapper 1, journalctl 1, GPU clock 4; 총 144 명령 행. 16-164. 렌더 사용자와 실제 effective 권한 미관측. 고정 argv와 staging 내용 신뢰는 별개(SA05-F02). Docker socket 및 group grant는 lanes/lanes.sh 1183-1217, SA05-F07. 실제 sudoers, Docker context, 사용자 그룹, rootless 여부는 미관측.
+
+## 4. 인증 / CSRF 초기 인벤토리
+| 경계 | 소스 관측 | 근거 |
+|---|---|---|
+| session secret | 32 byte HMAC secret, 파일 생성 0600, 쓰기 실패 ephemeral | cockpit.py 9155-9180 |
+| session | HMAC SHA256, 기본 검사 12h, 기억 30일, 기억 token nonce | cockpit.py 9653-9666,9820-9834 |
+| cookie | HttpOnly, SameSite=Strict, Path=/, Secure 미지정 | cockpit.py 9837-9846 |
+| login code | 600s, rate limit 기존 SA-09 기록 | cockpit.py 9667-9675,10280-10338 |
+| CSRF | kind/time/HMAC, 3600s 검사, 개별 session 식별자 없음 | cockpit.py 9653-9658,10341-10351 |
+| gateway | shared key, optional client map, upstream key, optional TLS | servers/keepalive-proxy.py 1492-1680,10808-10822; SA-06 |
+| pair | 별도 TLS trust realm | servers/keepalive-proxy.py 4480,4599-4637,6783-6800; SA-06 |
+| agent relay | cookie callback, origin/host 및 upstream credential | dashboard/agent_relay.py 179-219,520-556,632-665; SA-06/09 |
+
+기존 SA09-F01/F02, SA05-F02/F07, SA06-F01~F06과 연결; 신규 확정 결함 주장 없음.
+
+## 5. 미완료
+외부 endpoint/credential/request inventory, 내부 포트/추가 경로, sudoers 정확한 재집계 및 단계 3 수용 검토가 남아 있다. 단계 4 ownership/bypass, 단계 5 workflow/upstream, 단계 6 risk register는 별도 원래 수용 조건 유지. 신규 실행 시험 NOT_RUN.

@@ -159,3 +159,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 문서 경로 검사 정정
 입력 d15730064c80fd4df294111551169a1a688c35fb CI 48914962793 FAILURE: policy job 150439521445, tests/test_layout.py test_no_path_starts_with_a_folder_that_moved (8개 중 1 실패, rc=1). 네 문서의 축약 표현이 이전 root 경로로 해석됨. 표현만 정정, 테스트/정책/분석 근거 보존. 단계 2 소스 수용 유지, CI gate 미충족. 신규 head CI 재확인 필요.
+
+## 2026-12-12 - P0.4 단계 3 초기 인벤토리
+입력 599b4d00ea2e3fbf992685127c125d677236095d, PR #5 Draft, CI 48916895218 SUCCESS. 기존 문서 경로 실패 수정 확인. SECURITY-AUDIT 초기 생성: 시스템 경로, 16개 서비스 포트, sudoers/Docker 및 인증/CSRF 근거. 외부 요청/누락 범위 및 수용 검토 미완료. 2/7 유지, 실제 운영 NOT_RUN.

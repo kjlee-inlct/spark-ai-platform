@@ -85,3 +85,6 @@ PR #5 Draft, 1/7. 20개 installer 진입점 및 대표 CLI/외부 도구 근거 
 
 ## P0.4 단계 2 수용
 PR #5 Draft, 2/7. 첫 미완료 단계 3: 시스템 경로, 포트, sudoers, Docker socket, 인증/CSRF 및 외부 요청 인벤토리. Runtime/Installer audit IN_PROGRESS, 전체 내부 분기 및 실측 미완료. 직전 CI 48914617128 SUCCESS, 신규 head 확인.
+
+## P0.4 단계 3 초기 인벤토리
+PR #5 Draft, 2/7. SECURITY-AUDIT 초기 생성. 다음 외부 요청/credential/누락 경로 및 내부 포트 보완, sudoers 재집계, 단계 3 수용. 직전 CI 48916895218 SUCCESS; 최신 head 확인.

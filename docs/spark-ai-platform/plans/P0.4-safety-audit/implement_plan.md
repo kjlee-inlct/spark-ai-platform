@@ -50,3 +50,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 2 부분 체크포인트: 20개 installer 진입점 및 대표 CLI/외부 도구 근거 추가. 1/7 유지; 단계 2 수용 범위 확인 및 누락 경로 검토 필요. 직전 CI 48913987912 SUCCESS. 실행 시험 NOT_RUN.
 
 2026-12-12 단계 2 수용: start/stop/restart/cleanup/download/update 및 authority의 실제 주요 진입점 근거를 두 감사 문서에 연결, installer 20/20 blob 대조 및 독립 부가 도구 및 benchmark 추가. 입력 CI 48914617128 SUCCESS, base diff 16개 문서 전용. 전체 분기/운영 실측/시험 NOT_RUN. 단계 3~7 원래 조건 유지. 2/7.
+
+2026-12-12 단계 3 부분 체크포인트: SECURITY-AUDIT 초기 생성, 시스템 경로/16개 서비스 포트/권한/인증 및 CSRF 근거. 직전 CI 48916895218 SUCCESS. 외부 요청 및 누락 범위/수용 미완료. 2/7, 운영 NOT_RUN.
