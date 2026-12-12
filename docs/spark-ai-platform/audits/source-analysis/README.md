@@ -59,3 +59,5 @@ P0.4 단계 2 추가: 20개 installer 진입점 및 대표 CLI/외부 도구 호
 P0.4 단계 2 호출 범위 수용: 20개 installer SHA 대조 및 추가 부가 도구 및 benchmark 진입점 근거 확보. 각 SA 및 통합 감사 문서 IN_PROGRESS 유지, 단계 3~7 미완료.
 
 P0.4 단계 3 초기 [Security audit](../SECURITY-AUDIT.md) 생성: 시스템 경로/포트/권한/인증 초기 인벤토리. 외부 요청 및 누락 범위 보완 필요.
+
+P0.4 단계 3 보완: Security audit에 외부 요청/credential 범주 및 pair bind 근거, sudoers 144개 독립 재집계 기록. 단계 3 수용 미완료.

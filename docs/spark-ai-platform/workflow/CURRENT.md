@@ -4,11 +4,11 @@
 - 활성 Task: P0.4 / IN_PROGRESS (2/7)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 599b4d00ea2e3fbf992685127c125d677236095d / CI 48916895218 SUCCESS
+- 직전 확인 head: 296b97cde17e6601f7b360f0fa57fb26face5a81 / CI 48918571086 SUCCESS
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
 - 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)
-- 다음 작업: 단계 3 외부 요청/credential/누락 경로 및 내부 포트 보완, sudoers 재집계 및 수용 검토. SECURITY-AUDIT 초기 생성.
+- 다음 작업: 단계 3 내부 launcher/socket, 추가 시스템 경로 및 endpoint 누락 확인과 수용 검토.
 - 제약: SA08-F05 OPEN/안전 FAIL, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 이전 기록 (현재 지시 아님)

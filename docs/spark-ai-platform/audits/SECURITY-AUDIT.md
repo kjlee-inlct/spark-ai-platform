@@ -63,3 +63,29 @@ sudoers template blob 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e. 기존 SA-05 집
 
 ## 5. 미완료
 외부 endpoint/credential/request inventory, 내부 포트/추가 경로, sudoers 정확한 재집계 및 단계 3 수용 검토가 남아 있다. 단계 4 ownership/bypass, 단계 5 workflow/upstream, 단계 6 risk register는 별도 원래 수용 조건 유지. 신규 실행 시험 NOT_RUN.
+
+## 6. 2026-12-12 외부 요청 및 자격증명 인벤토리 (추가)
+입력 296b97cde17e6601f7b360f0fa57fb26face5a81. 아래는 소스에서 관측한 호출이며 실제 외부 접속, 자격증명 값 읽기 및 업로드는 수행하지 않았다.
+
+| 요청 대상 | 호출 및 권한 | 소스 근거 |
+|---|---|---|
+| github.com/hasso5703/alzeo, api.github.com | Git 업데이트 및 release/tag 조회; upstream 고정 | get.sh 48,186; dashboard/cockpit.py 3609,9385-9389 |
+| GitHub OpenCode release | ARM64 binary 획득 경로 | install.sh 3385 |
+| GitHub SGLang, llama.cpp, Kokoro, FlashInfer | source clone/fetch 및 release asset 다운로드 | lanes/install-image.sh 351; install-video.sh 342; install-image-h3.sh 146,338; install-speech.sh 92,198 |
+| Hugging Face Hub | 모델 snapshot 및 revision 조회, 선택 HF_TOKEN | lanes/ckpt-fetch.py 122-147; lanes/vllm-lane.sh 339-351; install.sh 3069; dashboard/cockpit.py 8364,9374 |
+| Hugging Face 파일 다운로드 | HF_ENDPOINT override, HF_TOKEN 환경에서 Authorization, redirect handler | lanes/gguf-fetch.py 114-160; lanes/install-speech.sh 266-276 |
+| HF metadata / GitHub metadata | curl config stdin을 통한 HF_TOKEN/GITHUB_TOKEN 전달; redirect 및 rate limit 상세는 SA-08/01과 연결 | tools/check-pins.sh 141-187,322,448 |
+| Docker Hub / GHCR | registry pull token 요청, manifest/blob 조회, image pull | tools/check-pins.sh 251-289; install.sh 2998-3002 |
+| PyPI / NVIDIA PyPI | package metadata 및 wheel URL 조회 | tools/check-pins.sh 335,382,407-431 |
+| HF mirror / registry mirror | HF_TOKEN 필요, create_repo/upload_folder/create_tag 및 registry imagetools create; 외부 쓰기 별도 승인 | tools/mirror-pins.sh 98-135,152-161; SA01-F09 |
+| Peer Spark | SSH BatchMode 및 strict host key, peer HTTPS/TLS, config 변경 | clients/pair.py 408,466-479,587-637; SA-06/09 |
+| 내부 Agent 및 Engine | API key / Basic credential, override 가능한 upstream 주소 | dashboard/cockpit.py 86,103,522,1843,6512-6514,7127; dashboard/install-agent.sh 315,368; SA-06/09 |
+
+자격증명 분류: HF_TOKEN, GITHUB_TOKEN, registry pull token, Docker credential store(실제 위치/내용 미확인), box API key, gateway client/upstream key, session secret/cookie/CSRF, Agent Basic, SSH key 및 peer TLS certificate. 환경 상속, override endpoint, redirect 및 외부 쓰기는 단계 4/5의 검토 대상. Secret 값은 문서에 기록하지 않는다.
+
+## 7. 추가 포트 및 sudoers 대조
+PairServer는 servers/keepalive-proxy.py 6827에서 (BIND, PAIR_PORT)로 bind한다. 따라서 pair는 gateway BIND를 공유하고 별도 TLS trust realm을 사용한다(6783-6800). 초기 표의 bind 미확인은 이 근거로 보완. Image/Video scheduler 내부 채널은 installer의 patch 관련 381/363행에서 loopback 의도를 확인했으나 실제 내부 socket 번호/launcher 적용값은 미확인. Speech ASR launcher bind는 추가 확인 대상.
+
+sudoers blob 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e의 실제 행을 JS로 NOPASSWD 시작 행 필터 후 systemctl verb 또는 executable별 집계: start 24, stop 24, restart 24, enable 22, disable 22, daemon-reload 1, install 21, wrapper 1, journalctl 1, nvidia-smi 4. 총 144, 기존 집계 일치. 유효 권한 실측 아님.
+
+단계 3 미완료: 내부 launcher/socket, 추가 시스템 경로 및 외부 endpoint 누락 점검, 인벤토리 수용 검토. 입력 platform-ci 48918571086 SUCCESS. 신규 실행 시험 NOT_RUN.
