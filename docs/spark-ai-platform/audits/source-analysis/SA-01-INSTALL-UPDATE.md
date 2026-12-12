@@ -511,3 +511,21 @@ P0.2 고정 inventory에서 root 4/4, lanes 46/48, systemd 27/27, dashboard 11/1
 - SA09-F05 보강: 4019-4020 deny 생성, 4264-4267 적용, 4338-4347 실패 무시, 4587/4615 auto/yolo launcher. 실제 권한 검증은 별도.
 
 E1 주요 root 제어 흐름 지도 기록 완료; 모든 세부 pin/문자열/helper 내부 검증을 완료로 승격하지 않는다. E2-E4 및 F/G/H에서 교차 호출 및 누락 검토. 단계1 OPEN, 5/8, MERGE_HOLD. 신규 fixture/제품/운영 NOT_RUN.
+
+## 2026-12-12 P0.4-1 E2 — get.sh 전체 bootstrap 분기
+입력 ffafaa6db051462e49682a4c49b1cb34f64565a6, blob 024f799800a9d86d655a97a8b6ac6606447253a5, 422행 전체 조회. SOURCE_ONLY.
+| 줄 | 실제 제어·변경·실패 경계 |
+|---|---|
+| 1-50 | strict shell, main wrapper 및 HOME 정규화, sudo 거부/ALLOW_ROOT 예외. |
+| 51-119 | upstream origin 및 기본 clone 경로, this_repo 문자열 패턴(legacy substring, 현재 이름 suffix, host 제한 없음), highest_tag 가중 합산, cwd/DIR/default clone, origin 오류 출력 credential redaction. |
+| 120-150 | stable/edge 마지막 옵션 우선, channel marker 기본 stable, 나머지 ARGS 전달, write_channel 실패 허용. |
+| 151-240 | origin main fetch 및 tags fetch(후자 실패 허용), release API→remote numeric tag→local tag fallback, tag 존재 검사 및 fetch, stable rollback 안내 또는 edge origin/main. 기존 local tag 존재와 remote object 동일성 검증 별도. |
+| 241-285 | main/stable 외 branch/detached 거부 또는 FORCE_UPDATE, tracked dirty 거부 또는 stash. fetch는 이 검사 이전. |
+| 286-338 | keep_aside/against: 대상에 새로 추가된 경로 및 상위 file/symlink, directory 충돌, untracked/ignored 파일 복사 cp -pP, mktemp 백업 디렉터리, 복사 실패 시 reset 전 exit. 목록 생성 process substitution 실패 전파 및 동시 writer 보호 별도. |
+| 339-388 | detached/local stable commit backup branch -f, target branch checkout -qf/-qB, 이후 ahead 검사 및 force backup. 원래 branch/commit 보존 의도와 ref 강제 갱신 및 부분 변경 구분. |
+| 389-422 | untracked 안내, reset --hard TARGET_REF, channel 기록, cd 및 exec bash install.sh. install 실패해도 checkout/channel rollback 없음. |
+
+- SA01-F21 (OBSERVED_SOURCE, P0.5/P3/P8): get.sh:61-66,182-200,409-418 origin 문자열 허용 및 stable local tag fallback/동일명 tag 유지와 실행 대상 provenance. 기존 origin 검사/backup 보호 유지. 원본 upstream 정책은 현재 spark-ai-platform 통합 브랜치/Alzeo baseline/force 금지 정책으로 그대로 실행하지 않는다.
+- SA01-F22 (OBSERVED_SOURCE, P3/P8): get.sh:93,156-169,268,346-388,409-418. --plan은 ARGS로 전달될 뿐 clone/fetch/stash/checkout/reset/channel 변경을 막지 않는다. SA01-F20과 구분. 거부/실패 안내가 전체 Git ref/worktree 무변경을 의미하지 않음.
+- SA01-F03/F07 보강: backup 및 NUL path 처리와 별개로 짧은 SHA backup branch -f, 목록 오류, 동시 변경, install 실패 후 복구 계약 검토. 실제 clone/reset/fixture NOT_RUN.
+E2 root 전체 주요 분기 기록 완료, E3/E4/F/G/H 및 E1 세부 잔여 유지. 단계1 OPEN, MERGE_HOLD.
