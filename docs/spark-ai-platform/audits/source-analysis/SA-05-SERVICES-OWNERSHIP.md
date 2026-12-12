@@ -161,3 +161,16 @@ P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md) 및 [Security audi
 - flash-local/kolibri/lfm3/nemotron/nemotron-super/ornith의 stopping marker와 rc 분류: marker lifetime, stale 상태, restart/실제 자원 회수 관계는 미검토. SA02-F05. 정상 종료 구분은 조건부 REUSE.
 - clipstral/embed/OCR memory 관측값이 빈 경우 통과(51/47/77), Flash 부족 후 launch. SA04-F09 후보. 기존 retry와 보호는 유지하면서 UNKNOWN/INSUFFICIENT/READY 분리 필요.
 - Native image/image-h3/video의 config/IP 제한 및 keepalive socket 차단은 조건부 REUSE. 실제 렌더/커널 enforcement, mount/caps/device, Conflicts 전체 관계, 설치·삭제 호출자, helper 내부 변경, 실패/복구 fixture는 미완료. 실제 systemctl/Docker/sudo/network/GPU/삭제 NOT_RUN. 27/27은 경로 및 blob 대조와 지시문/선별 분기 근거이지 전체 감사 완료율 아님.
+
+## 2026-12-12 / 단계 1 보완 B: pending 적용과 권한 경계
+입력 7693f5dfb2adb450e87d71d48d89f6493e10628f. [SA-01](SA-01-INSTALL-UPDATE.md)의 27 template 생성자 및 [SA-02](SA-02-LIFECYCLE-CLEANUP.md) 연결. SGLang 3 variant는 install.sh:4859-4866에서 동일 UNIT_PATH의 입력 선택(실제 외부 등록 상태 미확인).
+dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:
+| 함수/줄 | 상태 전이 |
+|---|---|
+| pending_stale 4884-4900 | 설치 unit 또는 Flash launcher와 .base SHA 비교. base 부재 False, 읽기 오류/빈 파일 True. |
+| job_apply_pending 4984-5019 | src 없으면 no-update 성공. stale/Flash launcher 누락이면 pending 제거 및 실패. unit_needs timeout120, nonzero/lacks 거부. |
+| 5024-5055 | Flash 임시 copy/.prev(backup 오류 무시)/chmod/replace 후 patch; patch 실패면 새 base와 pending 유지, 실패. 성공이면 pending 삭제, restart 별도. |
+| 5056-5076 | fixed switch-stage copy/.prev(backup 오류 무시), sudo -n install, 실패 stage 제거; 성공 시 stage 제거 및 daemon-reload. |
+| 5078-5104 | patch 실패 새 base/pending 유지. 성공 후 pending clear/audit, reload 실패이면 새 unit이 디스크에 남은 상태로 실패 반환. 성공 시 restart 필요. |
+
+SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pending payload/needs/base 별도 변경 및 base hash 실패 허용; cockpit.py:4884-4900 .base 부재 시 stale=False. 검증/복사/권한 적용이 분리된 상태. base 없는 데이터 호환 의도와 별개로 identity/내용/세대 불완전 또는 검증 후 변경을 안전 승인으로 간주하지 않는다. SA05-F02/F08, SA02-F05 연계. 제안: immutable payload digest, old/new generation, explicit UNKNOWN, 동일 lease의 검증/적용, journal/단계별 복구·재관측. 기존 stale 거부/.prev/재시도 조건부 REUSE. negative fixture: missing/empty base, stage 교체, patch/reload 오류, backup 실패, partial write, 독립 CLI 경합(P3/P7/P8). 실제 권한 우회/경쟁/운영 재현 NOT_RUN.

@@ -41,6 +41,7 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 | SA05-F07 | H | Docker 그룹 부여 | [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md): lanes/lanes.sh 1183-1217 | 별도 권한 승인 및 broker | P3/P8 | 미승인 그룹 변경 거부 | root-equivalent 운영 권한 | REVIEW / NOT_RUN |
 | SA05-F08 | H | pending 부분 적용 | [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md): lanes/lanes.sh 331-358 | staging 검증 및 transaction | P3/P8 | install/touch 실패 복구 | 실제 systemd reload | REVIEW / NOT_RUN |
 | SA05-F09 | H | 독립 privileged extras | [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md): tools/extras/cake-ingress/setup.sh 17-43; chromium-sandbox/setup.sh 21-46; cve-2026-98432/setup.sh 29-128 | 별도 승인/원상 복구 계약 | P3/P8 | 기존 설정 보존 및 실패 복구 | 네트워크/kernel 실기 | REVIEW / NOT_RUN |
+| SA05-F10 | H | pending base 부재 및 다중 단계 변경 | [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md): lanes/lanes.sh 533-540; dashboard/cockpit.py 4884-4900,4984-5104 | immutable payload/generation, UNKNOWN 차단, lease/journal | P3/P7/P8 | missing base/partial write/patch-reload 실패/경합 fixture, 복구 관측 | 실제 권한/경합/운영 미검증 | REVIEW / NOT_RUN |
 | SA06-F01 | H | bind/TLS/direct 노출 | [SA-06](source-analysis/SA-06-GATEWAY-PROTOCOLS.md): servers/keepalive-proxy.py 988-989,10783-10822 | 명시 노출 정책과 rendered bind 검증 | P4/P8 | 미승인 외부 bind 거부 | 실제 firewall | REVIEW / NOT_RUN |
 | SA06-F02 | H | client/operator 역할 혼용 | [SA-06](source-analysis/SA-06-GATEWAY-PROTOCOLS.md): servers/keepalive-proxy.py 1496-1680 | route/method 및 credential scope | P4 | client key의 operator 요청 거부 | backend route 변경 | REVIEW / NOT_RUN |
 | SA06-F03 | H | relay origin/session/secret | [SA-06](source-analysis/SA-06-GATEWAY-PROTOCOLS.md): dashboard/agent_relay.py 179-219,520-556,632-665 | origin/공개 예외/응답 보호 | P4/P7 | 교차 origin·미인증·민감 응답 시험 | upstream 변경 | REVIEW / NOT_RUN |
@@ -67,3 +68,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 - SA08-F05 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d CI 48921488203 SUCCESS, 종료 문서 CI 48921627644 SUCCESS. 원본 FAIL은 [CI 기준선](CI-BASELINE.md)에 보존. develop 미통합.
 - 단계 1 병행 재점검으로 신규 ID/근거 추가 가능. 최종 위험 등록부 수용 전 모든 최신 상세 문서와 재대조, severity/owner/acceptance 재검토, source blob/line 근거 보완. 단계 6 아직 미완료. 단계 7 최종 수용 보류. 실제 위험 재현/운영 NOT_RUN (SA08-F05의 별도 fixture 제외), 운영 NOT_CERTIFIED.
 - 사용자 별도 명시 승인 전 PR #5 Draft 유지, Merge 금지. P0.5 착수 보류.
+
+- 2026-12-12 보완 B: 7693f5dfb2adb450e87d71d48d89f6493e10628f 실제 근거로 SA05-F10 추가. H 및 책임 Task는 임시 분류이며 실제 owner 수용 미완료. 기존 53개 집계는 초안 시점 역사적 기록; 현재 54개 행, 단계 1 신규 발견 전체 재대조 및 단계 6 최종 수용 미완료.

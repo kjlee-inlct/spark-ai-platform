@@ -67,3 +67,6 @@ vLLM 공통 helper 직접 사용 6개 (flash-local, kolibri, lfm3, nemotron, nem
 5. 안전 회귀 제안: upstream/신규 origin 혼동, 가변 tag/잘못된 SHA, artifact hash 불일치, dirty worktree, network error, 중복 mirror, 권한 부족, rollback 검증. 운영 및 release 실행 NOT_RUN.
 
 기존 SA01-F01/F02/F09/F10과 연결. 세부 외부 license 및 파일별 provenance는 P0.5, 실제 updater 구현/전환은 P8. 단계 5의 workflow 근거는 [Security audit](SECURITY-AUDIT.md)에 추가. 새 제품 변경 없음.
+
+## 단계 1 보완 B 연계
+[SA-01](source-analysis/SA-01-INSTALL-UPDATE.md)의 20개 installer parser/render/install/remove 및 27 template 생성자, side_install/pending helper 근거. 전체 mode별 mutation/실패/복구는 미완료. 운영 NOT_RUN.

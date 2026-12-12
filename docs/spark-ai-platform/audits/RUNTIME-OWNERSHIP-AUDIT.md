@@ -102,3 +102,6 @@ SA05-F09 후보: 독립 privileged extras의 시스템 정책 변경 및 복구 
 
 ## 단계 1 보완 A 연계
 [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md)의 25 unit/2 launcher 및 추가 3 unit 근거 연결. 이름 기반 제거/variant 공통 이름, stopping marker, flash PLE 및 memory, speech child 종료, extras root oneshot. 기존 단계 2/4 범위 한정 수용은 유지하며 렌더/호출자/cleanup 안전성 및 신규 SA04-F09는 미완료. 운영 NOT_RUN.
+
+## 단계 1 보완 B 연계
+[SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md)의 switch/boot 전환 및 제거, [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md)의 pending 검증/설치/patch/reload 실패와 SA05-F10. 기존 단계 2/4 범위 수용 보존. 실제 경쟁/복구 NOT_RUN.
