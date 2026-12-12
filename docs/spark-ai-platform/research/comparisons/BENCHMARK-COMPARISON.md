@@ -28,3 +28,9 @@ Alzeo `docs/flash-local-lane.md`의 2026-10-19/20 ASUS GX10 비교로 기록된 
 Alzeo는 실기 운영 문서와 bench 수치, Spark Studio는 자동 benchmark 및 optimize rollback/Tool Eval, Orchestration Stack은 adaptive 자원 추정과 admission 정책 중심. Spark Studio/Orchestration Stack의 동일 조건 실기 수치는 초기 기록에서 확보되지 않았다. 
 신규 P6에서는 model/checkpoint/engine/image/quant/draft/context/prompt corpus, seed, concurrency, temperature, warmup, 반복 횟수, TTFT, prefill/decode, aggregate TPS, p50/p95 latency, peak memory/available, error/quality/tool-call success, rollback 및 stability를 고정 기록. 성능이 높아도 품질/안정성 하락이면 자동 채택하지 않는다. 
 [R-01](../repositories/ALZEO-ANALYSIS.md), [R-02](../repositories/SPARK-STUDIO-ANALYSIS.md), [R-03](../repositories/ORCHESTRATION-STACK-ANALYSIS.md).
+
+## P0.4-8 재점검 E — 최초 비교 기록 보존 (2026-12-12)
+출처: 첨부 최초 DGX Spark 비교 분석 export 및 앞선 R/D 복원 기록. HISTORICAL_REVIEW 또는 DESIGN_PROPOSED(제안), 명시된 원본 수치는 UPSTREAM_REPORTED. 신규 상세 분석·시험·채택 결정 없음.
+
+최초 첨부 4.3/4.5절의 기존 누락 보고값 복원: Kolibri-1 78B(vLLM) 48.0, Ornith 1.5 122B(vLLM) 42.2~42.4, LFM2.5 24B-A2B(SGLang) 102.2, LFM3 1.7B(vLLM) 90.7, Inkling 2 Mini(SGLang) 62.6, Qwen4 35B-A3B FP8(TensorFold) 135.2, Cyber-Frost 35B FP8(TensorFold) 144.1 tok/s. 역사적 upstream 보고값이며 이 수치들의 exact revision/workload 재조회는 미완료. 단일 순위 금지.
+Flash 비교 표의 PLE 47.7/26.8 GiB는 [R-01](../repositories/ALZEO-ANALYSIS.md) 재점검 C에서 원본 L31 재확인. 원본 L40의 GSM8K 1314문제, temperature 0, 동시 8개 조건에서 132.1/114.6 tok/s, 2297/2765초 및 HumanEval 164문제 pass@1 159/161개(L41) 보고값도 함께 기록한다. 원본 측정과 독립 재현은 구별하며 P6 상세 벤치마크 미수행.
