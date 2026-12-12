@@ -7,7 +7,7 @@
 | ID | 파트 | 상세 문서 | 상태 | 연계 Task |
 |---|---|---|---|---|
 | SA-01 | 설치·업데이트 | [INSTALL-UPDATE 및 분할 상세 인덱스](SA-01-INSTALL-UPDATE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
-| SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP](SA-02-LIFECYCLE-CLEANUP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
+| SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP 및 분할 상세 인덱스](SA-02-LIFECYCLE-CLEANUP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
 | SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | NOT_RUN | P0.6, P1 |
 | SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P2 |
 | SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P3 |

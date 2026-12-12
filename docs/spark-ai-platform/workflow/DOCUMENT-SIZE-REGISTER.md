@@ -12,8 +12,8 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 |---|---:|---|---|
 | [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md) | 120881 | 6개 주제별 상세, 대표 5192 bytes | SPLIT / CI 49005227227 SUCCESS |
 | [CI-BASELINE](../audits/CI-BASELINE.md) | 36843 | 5개 주제별 상세, 대표 7712 bytes | SPLIT / CI 49005394155 SUCCESS |
-| [SA 인덱스](../audits/source-analysis/README.md) | 35664 | 5개 이력 파일, 대표 6015 bytes | SPLIT / 신규 CI 대기 |
-| [SA-02](../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md) | 33046 | 호출·mutation·위험 근거 분할 | TODO |
+| [SA 인덱스](../audits/source-analysis/README.md) | 35664 | 5개 이력 파일, 대표 6015 bytes | SPLIT / CI 49005677466 SUCCESS |
+| [SA-02](../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md) | 33046 | 4개 주제별 상세, 대표 4496 bytes | SPLIT / 신규 CI 대기 |
 | [P0.4 계획](../plans/P0.4-safety-audit/implement_plan.md) | 32702 | 정식 체크리스트 보존, 상세 이력 분리 | REVIEW |
 | [task.md](../../../task.md) | 31271 | 정식 체크리스트/규칙 유지, 이력 분리 및 상대 링크 검증 | REVIEW |
 | [RISK-REGISTER](../audits/RISK-REGISTER.md) | 30384 | 안정 ID/행/검색성 보존, 표 분할 필요성 평가 | REVIEW |
@@ -32,3 +32,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 정리 D
 2026-12-13 문서 크기 정리 D: 입력 468244601d91515b39ad77a2490b5535c5def9f2, PR #6 Draft, platform-ci 49005394155 SUCCESS, 이전 CI-BASELINE 분할 원격 diff 확인. SA 통합 인덱스 원문 35664 bytes/188줄을 5개 이력 구간으로 분할(정확한 bytes는 등록부), 대표 경로 및 SA-01~11 상태/링크 유지, 재결합 EXACT. 신규 CI 및 원격 검증 대기. 다음 SA-02 분할 및 최종 문서 정합성 확인, 감사 재개 P0.5-2 SA-10, 1/8 유지. 제품·시험·운영 변경 없음.
+
+## 정리 E
+2026-12-13 문서 크기 정리 E: 입력 7ca443b84b2c367e53882e583151c978a1cd6322, PR #6 Draft, platform-ci 49005677466 SUCCESS, 이전 SA 통합 인덱스 분할 원격 diff 확인. SA-02 원문 33046 bytes/205줄을 4개 주제별 상세로 분할, 대표 경로 및 기존 수용/미확인 상태 유지, 재결합 EXACT. 우선 8개 문서 분할 반영 완료(신규 CI 및 최종 원격 크기/링크 정합성 검증 대기). 다음 최종 문서 정합성 확인 후 P0.5-2 SA-10 재개, 1/8 유지. 제품·시험·운영 변경 없음.
