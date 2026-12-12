@@ -47,3 +47,7 @@ Start at first unchecked item after dependency verification. Update [master chec
 | Spark Studio | 6062680394b43e487a175c55c877350929fad2b6 | e596bcb9325a9c4a1c76f3b431002fa615e14872 | MIT 원문, Copyright (c) 2026 TheAwaken1 |
 | Orchestration Stack | eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd | 없음(조회 404) | USER_REPORTED_AUTHOR_PERMISSION, 공개 고지 미확인 |
 MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외·의존성·자산은 아직 미감사. 최초 비교 당시 SHA와 신규 조회 SHA를 동일시하지 않는다.
+
+
+2026-12-13 P0.5-1 부분 대조 A: 입력 4bb69b4cd672a5d2a56d2d019c2028a349727109, PR #6 OPEN Draft, platform-ci 49002995392 SUCCESS. 외부 고정 revision 18개 파일(각 원본 6개)의 blob/선언 행/직접 import 근거 기록. 전체 함수 및 파일별 권리 감사 아님. 0/8 유지. 다음 Studio benchmark/agent/engine 및 Orchestration launcher/guard/recipe 후보, Alzeo 기존 SA 범주 대조. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[감사 상세](../../audits/EXTERNAL-SOURCE-AUDIT.md).
