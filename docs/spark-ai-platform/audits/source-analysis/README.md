@@ -129,3 +129,6 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 
 ## 단계 1 보완 C1
 2026-12-12 P0.4-1 보완 C1: 사용자 지시로 P0.4-1만 진행. 입력 ae6169018272c3b738dedbe8d210bf114dc86d76 CI 48931132991 SUCCESS. 7/20 installer(clipstral/embeddings/OCR/image/image-h3/video/speech) mode 내부 주요 변경·실패·복구 경계와 SA01-F11/F12 소스 후보 기록. 기존 20개 parser/27 template 생성자 근거 유지. 나머지 13개 text installer 및 공통 helper, root 스크립트, 다른 SA 안전 범위 미완료. P0.4-1 OPEN, 병행 단계 8 수용 후 기존 5/8 유지. 위험 등록부/단계 2~7 수용/제품/운영 변경 없음. MERGE_HOLD 유지. [SA-01 상세](SA-01-INSTALL-UPDATE.md), [SA-02](SA-02-LIFECYCLE-CLEANUP.md), [SA-04](SA-04-RESOURCES-STORAGE.md).
+
+## 단계 1 보완 C2
+2026-12-12 P0.4-1 보완 C2: 입력 23604a99e945d5fcfda119813b6de7e437961ed0, CI 48931809717 SUCCESS. 나머지 13개 엔진 installer의 주요 mode 내부 변경/실패/복구 및 공통 helper 선별 근거 분석, C1 포함 20/20 주요 mode 경계 기록. SA01-F13/F14 상세 소스 후보, 기존 SA02/04/05 근거 보강. 전체 helper/root 및 다른 SA 안전 범위 미완료. 다음: 공통 fetch/patch/PLE/file-checker/cleanup helper 전수 및 root 분기. 단계 1 OPEN, 다른 단계 판정 및 위험 등록부/제품/운영 변경 없음, MERGE_HOLD 유지. [SA-01 상세](SA-01-INSTALL-UPDATE.md), [SA-02](SA-02-LIFECYCLE-CLEANUP.md), [SA-04](SA-04-RESOURCES-STORAGE.md), [SA-05](SA-05-SERVICES-OWNERSHIP.md).

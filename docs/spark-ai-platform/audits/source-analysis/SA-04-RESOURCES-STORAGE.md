@@ -61,3 +61,6 @@ P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 GPU/port/storag
 
 ## 2026-12-12 / P0.4-1 보완 C1
 [SA-01](SA-01-INSTALL-UPDATE.md)의 clipstral/embeddings/OCR old code 정리, OCR PDF reader 교체, speech model 패턴 제거 및 native runtime in-place 변경 근거를 SA04-F05 공유 참조/삭제 안전 경계와 연결. SA01-F11/F12 소스 후보, 실제 삭제/경쟁 NOT_RUN. IN_PROGRESS. 위험 등록부는 이 세션에서 변경하지 않음.
+
+## 2026-12-12 / P0.4-1 보완 C2
+[SA-01](SA-01-INSTALL-UPDATE.md) Flash-Local table/marker 정리, TensorFold view/size 검증 및 공유 image tag prune, vllm-lane.sh disk estimate와 lanes.sh 661-787 보호 경계. SA04-F05 및 SA01-F13/F14 소스 근거 확대. installed unit 문자열/marker/size를 실제 identity/소유권/경쟁 검증과 구분. ple-table.py 및 fetch/file checker 내부 후속 분석. 실제 삭제/경합 NOT_RUN.

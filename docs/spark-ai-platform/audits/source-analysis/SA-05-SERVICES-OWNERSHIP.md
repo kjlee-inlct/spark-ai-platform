@@ -174,3 +174,6 @@ dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:
 | 5078-5104 | patch 실패 새 base/pending 유지. 성공 후 pending clear/audit, reload 실패이면 새 unit이 디스크에 남은 상태로 실패 반환. 성공 시 restart 필요. |
 
 SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pending payload/needs/base 별도 변경 및 base hash 실패 허용; cockpit.py:4884-4900 .base 부재 시 stale=False. 검증/복사/권한 적용이 분리된 상태. base 없는 데이터 호환 의도와 별개로 identity/내용/세대 불완전 또는 검증 후 변경을 안전 승인으로 간주하지 않는다. SA05-F02/F08, SA02-F05 연계. 제안: immutable payload digest, old/new generation, explicit UNKNOWN, 동일 lease의 검증/적용, journal/단계별 복구·재관측. 기존 stale 거부/.prev/재시도 조건부 REUSE. negative fixture: missing/empty base, stage 교체, patch/reload 오류, backup 실패, partial write, 독립 CLI 경합(P3/P7/P8). 실제 권한 우회/경쟁/운영 재현 NOT_RUN.
+
+## 2026-12-12 / P0.4-1 보완 C2
+[SA-01](SA-01-INSTALL-UPDATE.md)의 13개 installer와 vllm-lane.sh 39-46,70-142,146-208,278-455, lanes.sh 661-787, tensorfold-lane.sh 97-131/201-217. bind/port 상속, client/agent 변경, sudo cache cleanup, shared auth/checker/tag/installed unit 보호 및 proof journal key 검사. SA05-F02/F03/F08 근거 보강, sibling assignment eval 및 staging 변경 경계. 실제 권한/운영 NOT_RUN, P0.4-1 OPEN.

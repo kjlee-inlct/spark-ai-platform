@@ -86,3 +86,6 @@ uninstall.sh / 87f22390a8bd451334c28477e94a1115a32b0cac:265-309 privileged 대�
 
 ## 2026-12-12 / P0.4-1 보완 C1: 7개 installer의 lifecycle 경계
 [SA-01 모드 내부 흐름](SA-01-INSTALL-UPDATE.md), 입력 ae6169018272c3b738dedbe8d210bf114dc86d76. clipstral/embeddings/OCR는 units-only도 beside_port_moved(629-635)를 통해 active port 변경 시 restart 가능. image는 no-smoke/older-state 및 QWEN38_KEEPS_SERVING 미설정 시 restart(244-249). speech는 full/no-smoke 공통으로 active/changed restart 및 SPEECH_BOOT enable --now(322-328). image/image-h3/video proof는 마지막 관측 active unit만 복원 시도하고 stop/start 실패를 무시 또는 안내한다. 기존 SA02-F05의 실패 및 복구 경계 보강. SA01-F11/F12 소스 후보 연결. 실제 실행 NOT_RUN, 전체 lifecycle 미완료. 이 세션은 단계 1만 진행.
+
+## 2026-12-12 / P0.4-1 보완 C2
+[SA-01](SA-01-INSTALL-UPDATE.md) 13개 installer 및 vllm-lane.sh 51-142,362-455, transcribe 247-319의 unit 제거/boot 복원/client 변경/agent restart 및 proof EXIT 복원. 단일 마지막 active unit 관측, stop 오류 무시 및 start 실패 안내는 이전 generation/전체 서비스 회복 보증 아님. SA02-F05 근거 확대. Flash-Local stage/room, TensorFold view 교체는 SA01-F13/F14와 연결. 운영 NOT_RUN, 단계 1 OPEN.
