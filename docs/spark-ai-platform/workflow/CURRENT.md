@@ -4,13 +4,13 @@
 - 활성 Task: P0.4 / IN_PROGRESS (4/7; 단계 1 재점검 병행)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 776e275b559634b8fb58f4e358c455bc1f3e56cb / CI 48929542980 SUCCESS
+- 직전 확인 head: 7693f5dfb2adb450e87d71d48d89f6493e10628f / CI 48929855169 SUCCESS
 - 단계 1 재점검: 6개 지정 상세 문서, blob 31/31 동일, 선별 줄 범위 8개 재조회. [근거](../audits/source-analysis/README.md). 전체 파트 IN_PROGRESS.
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
 - 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)
 - 단계 1 보완 A: systemd 27/27 경로/blob 대조, 지시문 및 launcher 선별 흐름; 추가 unit 3개. [SA-05](../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).
-- 다음 작업: 단계 1 SA-01/02 installer 모드·helper 및 unit/launcher 렌더·설치 호출자, 제거·복구 분기. 병행 단계 6 위험 등록부 작성/신규 SA04-F09 포함 및 단계 7 최종 대조.
+- 다음 작업: 병행 단계 1 안전 범위 보완 유지; 단계 6 위험 등록부 초안 53개 작성, 최신 신규 근거/ID/수용 책임/심각도 최종 대조 및 단계 7 준비.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 - MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(7/7이어도 적용). P0.5 착수 보류.
 
