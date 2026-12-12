@@ -39,3 +39,17 @@ GB10 unified memory는 CPU/GPU 합산 자원이며 PLE file RSS와 page cache/al
 
 ## 장단점 및 선택
 장점: GB10 전용 실행 레시피, pin/provenance, 실제 운영 측정, 서비스 제어·인증 및 recovery 단서, 성숙한 테스트. 제약: 모델별 하드코딩 Lane, 단일 텍스트 실행 중심, installer/updater 권한·경로 결합, 모델 자동 전환 및 공통 Recipe 추상화 부족, 원본 네트워크/설치 정책의 독립 프로젝트 검토 필요. 원본 기능을 삭제하지 않고 단일 Runtime Manager/adapter로 점진 분리하는 기반으로 채택. MIT 원문 보존. 실제 운영 수용 미완료.
+
+## P0.4-8 재점검 C — 기존 관측 근거 복원 (2026-12-12)
+이번 대조 revision: 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4 (계승 기준선과 별개). 최초 분석 export의 4절과 선별 대조. 수치 자체는 UPSTREAM_REPORTED, 실행 시험 NOT_RUN.
+
+| 원본 경로 | Blob SHA | 대조 범위 |
+|---|---|---|
+| [README.md](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/README.md) | 431563a0d8b2b5b234652539064a11b89c4e3ae5 | L68: 약 1424 GB |
+| [docs/install.md](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/docs/install.md) | 1a8919bf11af56687c685441dd4208046b55fc28 | L38: 1555 GB, 외부 cache 1588 GB, decimal GB; L188 Cockpit 설치 및 sudoers |
+| [docs/flash-local-lane.md](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/docs/flash-local-lane.md) | 2d1b52b305b78904766e06ac8fa22a68991b6430 | L5,30~50: QAD, checkpoint/PLE/weight/KV/boot/성능/품질 비교 |
+| [dashboard/lifecycle.py](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/dashboard/lifecycle.py) | 39671d1ecb574593fca4513692d44f77fc282439 | 1786줄, 아래 함수 위치 확인 |
+
+Lifecycle 기존 관측의 소스 식별자: parse_kolibri_boot_log L132, parse_nemotron_boot_log L189, parse_flash_local_boot_log L239, parse_llamacpp_boot_log L296, parse_tensorfold_boot_log L330, parse_boot_log L476, derive_state L547, blocked_reasons L654, warn_reasons L686, eta_for L740, record_boot L780, record_pool L851, pool_shortfall L863. 함수 선언 및 위치 확인이며 내부 전체 분기 수용이 아니다. 최초 부팅 단계 개념은 start → weight/draft loading → KV allocation → CUDA graph → warmup → ready; 엔진마다 다르고 공통 실제 상태 enum과 동일하다고 단정하지 않는다.
+
+Flash-Next 비교에서 초기 기록과 원본 L30~43의 checkpoint 135.3/102.3 GB, PLE 47.7/26.8 GiB, weight 81.31/70.32 GiB, KV 467328/921090~984833 tokens, later boot 12~15분/약 5분30초, decode 43.8/47.4, 동시 8개 123.7/106.6, 32K prefill 1617/2141, 100K 1638/2079 tok/s, GSM8K 97.49/97.64%, HumanEval 96.95/98.17% 일치. 두 체크포인트와 KV dtype이 달라 순수 엔진 비교 아님. 최초 설치 경로 목록 중 /usr/local/bin 및 ~/.local/bin은 HISTORICAL_REVIEW로 보존, 이번 설치 부작용 재검증 범위 아님. 기존 Lane 수량 차이는 [인덱스](../README.md)의 재점검 A 참조. C-09 상세 비교/재현은 P6, 출처·라이선스 감사는 P0.5에 남긴다.
