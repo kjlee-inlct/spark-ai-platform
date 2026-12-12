@@ -245,3 +245,50 @@ C1+C2 합계 20/20 주요 installer mode 내부 경계 기록 완료(정적 분�
 - lanes/engine-secrets.sh (4e25f3b2afcd10fae1037b08633761e22f3303be):10-27 set -euo pipefail, api-key 읽기, empty/quote/backslash/control 거부, 동일 YAML chmod600, 그 외 umask077 고정 .engine-secrets.yaml.tmp 후 mv. 기존 tmp 파일/symlink/동시 writer 및 디렉터리 소유권 검증은 이 함수에서 확인되지 않음. SA05-F01 기존 후보 근거.
 
 D1은 공통 Shell 함수의 주요 동작 범위 기록이다. 호출자 전수 및 각 외부 helper 내부, 동적 fixture 검증은 미완료. 실제 설치/권한 부여/서비스/삭제/다운로드 NOT_RUN.
+
+## 2026-12-12 / P0.4-1 보완 D2: Checkpoint Fetch 및 진행률 Helper
+입력 ddaee8e7a4ab4745c149c9e0d59d0bc5a483a1b5, CI 48940154074 SUCCESS. 3개 파일 전체 본문 정적 조회, 직접 호출자 선별 및 기존 fixture 목록 확인. 기존 분석과 연결하며 위험 등록부/다른 단계/제품 변경은 하지 않는다.
+
+### ckpt-fetch.py (afb117c839171bc4c57dd5426521ee2191b73fbf, 292줄)
+| 함수/줄 | 처리 및 실패 경계 |
+|---|---|
+| 53-67 progress/reporting | 인접 hf-progress.py 동적 import, 초기 예외는 nullcontext. 진행률은 fetch 권한/성공 판단 아님. |
+| 70-119 allowed/complete | allow pattern, index shard 존재, index 없는 split의 전체 part 존재, diffusion model_index/config 및 특수 unindexed 파일 검사. index JSON 오류 false. index 없으면 최소 weight 하나 존재. 존재 검사이지 전체 manifest/hash/경로 containment 증명 아님. |
+| 122-150 download/whole_here | snapshot_download, CDN 크기 오류 문자열과 Xet disable 조건에 한해 Xet 임시 활성 및 finally 복원. offline-first local_files_only + complete, 예외는 None. |
+| 153-204 left_to_fetch/disk_left/room | Hub metadata timeout20 및 revision blob byte 추정, 5%/최대1GB 여유, statvfs 또는 caller GiB. metadata 불가 시 caller free와 repo 전체 blob 크기 기반 fallback. free=0/empty 동일 취급, free 미제공 및 metadata 불가면 검사 생략; disk unknown도 허용 가능. 실제 예약 아님. |
+| 207-224 pinned | 선택적 PATH=SHA256 검증, lowercase64, 존재 및 streaming SHA256, 불일치 거부. rel containment/부모 symlink는 여기서 확인하지 않음. 전체 파일에 자동 적용되지 않음. |
+| 227-246 refs_main | pin은 요청 rev와 반환 snapshot SHA 일치 시에만 갱신, fill은 기존 40hex ref 보존, mode 없음은 변경 없음. direct open(w), lock/atomic replace/기존 ref target 검증 없음. |
+| 249-287 main | repo/rev/allow/옵션 parsing → offline-first → room → 최대5회 download(10초 간격) → 선택적 hash → refs/main → path 출력. online download 성공 뒤 complete 재호출 없음. snapshot_download 내부 검증 계약과 별개. 이미 내려받은 파일은 후속 hash/ref 실패 시 남음. |
+
+### gguf-fetch.py (ddf50023085d5a270d2e76b249ca6f20309dcf83, 315줄)
+| 함수/줄 | 처리 및 실패 경계 |
+|---|---|
+| 47-69,278-289 spec/main validation | owner/name, full40 commit, relative path components(absolute/empty/dot/dotdot 거부), SHA256 또는 git blob OID, positive size. 중복 dest와 상충 digest/size, resolved parent containment는 별도 확인 없음. |
+| 72-96 repo_dir/whole/link | Hub cache 구조, existing blob은 isfile+size만 확인, relative symlink를 PID tmp 생성 및 os.replace. 개별 link atomic, snapshot 전체 atomic 아님. |
+| 99-135 free_bytes/partial/url/redirect | statvfs, partial 오류 0, HF_ENDPOINT 또는 기본 HTTPS; 최초 request에 token 전달. redirect는 scheme/hostname/port 동일한 경우만 token 복사. 기존 SA01-F10 credential boundary 유지. |
+| 138-173 download | Range resume, 200이면 overwrite, 206이면 append, 416은 반환 후 size 검사, oversize part 삭제/재시작, 401/403/404 즉시 거부. 응답 Content-Range 자체 검증은 없음; 최종 size/hash 보호가 신규 다운로드에 적용. |
+| 176-248 digest/git_oid/blob_lock/fetch_one | repo+digest 단위 flock(명시적 timeout 없음), lock 안에서 existing size 재확인, incomplete 다운로드 최대5회, exact size, SHA256 또는 git blob SHA1 검사, mismatch part 제거, chmod644 및 replace. 기존 blob은 hash 재검사 없음. 기존 cache의 소유권/symlink/다른 mutation 주체가 같은 lock을 준수하는지 별도 검증 필요. |
+| 251-310 reporting/main | optional progress thread, todo size 검사, HF_HUB_OFFLINE이면 missing 거부, digest별 missing byte 합계와 free 검사 후 순차 fetch. 마지막에 각 file size 확인 및 link. 같은 snapshot의 다중 파일 link 중단/경쟁 시 일부 link만 적용될 수 있음. |
+
+### hf-progress.py (daae721fc4f880bb3fea953aa27ebe81686a4369, 148줄)
+25-43 Hub metadata LFS sha256/git blob ID 중복 제거 및 unsized count. 45-73 blob bytes 및 최신 mtime incomplete 하나를 선택해 size로 cap, 조회 실패는 0/skip. 76-110 decimal GB/MB/s, byte percent/ETA, daemon watcher 예외 안내. 117-147 HfApi model_info/allow filter/metadata; thread 종료 stop 및 join5초. reporting metadata 호출에는 명시 timeout 인자가 없음(라이브러리 기본값 의존). 100% byte count는 hash, snapshot link, 모든 unsized 파일, 다운로드 완료/승인 증거가 아니다. progress 실패가 다운로드 자체를 막지 않는 설계는 조건부 REUSE.
+
+### 직접 호출자 및 mutation 경계 (선별 조회)
+| 호출자 / blob | 줄 | 전달 및 변경 범위 |
+|---|---|---|
+| install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a | 3082-3096 | dl_fetch, script 존재 확인, optional progress RO, writable HF, container token env, refs-main fill. |
+| switch-model.sh / 2bc44c0102b505e117d60dc056b3b7416575848f | 231,458,711,858,1180-1182,1420,1539-1544,1715,1850,1984,2156,2602 | Kolibri/Nemotron/Flash-Local/Ornith/27b 및 Flash/기타 text container fetch, Image/Video/H3 venv fetch, offline-first. 일부 need/free, pin/fill/allow. 978/1615/2298은 Unsloth/Transcribe/TensorFold installer --fetch 위임. 106-110 fetched exit 이전까지 실제 cache/ref 변경 가능. |
+| lanes/prepare-lane.sh / a788acea32b383f0d2af3d0e6ec357466a3862dd | 251-255 | draft fetch, --rm --init --network host, ckpt_fetch_user, token env, writable cache, fill, 실패 die. |
+| lanes/vllm-lane.sh / 52c3ba9a792b9bd2194064e2a727e225669dfe6a | 339-352 | common fetch: --rm --network host, user mapping, RO scripts, writable HF, optional refs/sha256/allow, offline-first. 이 호출에는 --init 없음. |
+| lanes/llamacpp-lane.sh / ba299950062bf26e24872190610983a634eb3315; tensorfold-lane.sh / 4d1eb15a7150aca97403fdeea413c456ddee2949 | 51-56;78-83 | host python3 -I, HF_TOKEN export, gguf-fetch. |
+| lanes/install-image.sh / d1031bd5b9389fd3beb809d38b54abe897eb2a72; install-image-h3.sh / 97ef3e1ac8f83a5392e13871a66f6da1ffa7caf4; install-video.sh / d92ef7a70377cdb6c07aa5a0ed410eaac7fe070a | 479-481;458-463;460-463 | venv, HF_HOME, timeout30, Xet disabled, pin, H3/Video allow, H3 encoder offline-first; video prepare skips main checkpoint. |
+| lanes/install-clipstral.sh / 561f3c13cc5486bb9e998b8f0cf2c20b6a84a5c5; install-embeddings.sh / b90e91373066a6b18764596017aa3cafad864c2b; install-ocr.sh / a43d430eeb737d4f6c5621d5261f6c4d772ebe2f | 159-163;159-163;199-202 | host python3 -I, pinned file list, gguf-fetch; failure die. |
+
+### 신규 상세 소스 후보
+- SA01-F15 (OBSERVED_SOURCE): ckpt-fetch.py:227-246 refs/main 직접 쓰기 및 gguf-fetch.py:84-96,305-309 개별 snapshot link 변경. Blob lock과 revision 전체 promotion/rollback을 구별한다. 동시 pin/fill, interruption, 기존 valid ref/target missing, 여러 link 중간 실패, 동일 dest 상충 spec fixture 필요. 기존 full commit pin 및 per-blob lock/atomic replace 보호 보존. 실제 경합 NOT_RUN.
+- SA04-F11 (OBSERVED_SOURCE): ckpt-fetch.py:175-204 및 gguf-fetch.py:292-301, hf-progress.py:45-73. metadata/df unknown과 실제 zero free, partial byte estimate, 다른 revision blob 합계, 동시 용량 소비 구분. 기존 disk precheck/재개는 조건부 REUSE, reservation/UNKNOWN policy는 후속 계약. 실제 disk full NOT_RUN.
+- SA04-F10 보강: gguf-fetch.py:76-81,215-217,305-308 existing size-only, 신규 fetch hash 검증과 구분. ckpt-fetch.py:269-287 offline complete 및 선택적 hash와 online 성공 경로의 검증 수준 분리. hf-progress percent와 integrity 구분.
+- SA01-F10/SA05-F02 보강: HF_ENDPOINT 초기 token 전달 및 same-origin redirect, host/container cache 쓰기와 rootless mapping. ckpt-fetch pinned rel/gguf path lexical 검증과 resolved path ownership의 차이. 실제 외부 요청 및 경로 변조 NOT_RUN.
+
+### 기존 검증 근거 인덱스
+실제 fixture 소스의 test method 이름 조회: tests/test_ckpt_fetch.py (969f14cdd73c1c7ffff201fab08d7c6fee0fb591) 139-416 offline/shard/allow/hash/retry/Xet/room/refs, tests/test_ckpt_whole.py (eec79ae27af0379caaf749abc5f9bfdcec6ce29b) 8개 layout/partial 일치, tests/test_hf_progress.py (7a4395257cafc8374fd6aa5f256923e01439558c) 29개 byte/metadata/watch/caller, tests/test_one_fetch.py (feea65abc95e2f003a221547c3c9819a97220be1) 7개 caller 구조, tests/test_switch_fetch_only.py (408dab6e96091f13b79756c50793cd93f038ea75) 15개 mode, tests/test_rootless_ckpt_fetch_user.py (a92ec910bcfeeca29152d6ebb8146bb22d2a2017) 6개 mapping/caller, dashboard/tests/test_cockpit_fetch.py (c695503d0b15e786be6f298ce5b9a66f2f18f0d3) 14개 fetch/catalog 관측. 정확한 test_gguf_fetch.py 경로는 404 및 고정 inventory에 없음; 다른 파일에 있는 GGUF 시험 전수 확인은 보류. 테스트 이름 조회는 테스트 실행이나 수용 증거가 아니다. D2 실제 시험 NOT_RUN. 다음 D3 patch-yarn.py/patch-kv.py/patch-template.py/build-token-map.py, D4 PLE/file checker, D5 호출자 전수/root/다른 SA 안전 범위. P0.4-1 OPEN.

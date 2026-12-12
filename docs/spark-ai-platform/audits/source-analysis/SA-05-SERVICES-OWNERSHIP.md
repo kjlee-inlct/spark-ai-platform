@@ -180,3 +180,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## 2026-12-12 / P0.4-1 보완 D1
 [SA-01](SA-01-INSTALL-UPDATE.md): lanes.sh 24-31 rootless mapping, 1063-1217 docker session/relaunch/grant 및 1263-1299 host_packages. group membership 추가는 root-equivalent 권한 변경이며 relaunch 실패 후에도 남음; APT install/update 재시도는 host 변경. SA05-F07 및 SA01-F03 보강. lanes/engine-secrets.sh 4e25f3b2afcd10fae1037b08633761e22f3303be:10-27 key 검증/600/umask077 및 고정 tmp 경계로 SA05-F01 보강. lanes.sh 316-358/533-550 pending 및 install 실패, SA05-F10 기존 근거 유지. [SA-04](SA-04-RESOURCES-STORAGE.md)의 preflight 관측과 실제 자원 권한 분리. 실제 group/apt/secret/서비스 변경 NOT_RUN.
+
+## 2026-12-12 / P0.4-1 D2
+[SA-01](SA-01-INSTALL-UPDATE.md): gguf-fetch.py 114-151 HF_ENDPOINT 초기 credential 및 redirect same-origin, 200-248 blob lock/권한/replace, ckpt-fetch.py 207-246 선택적 hash와 ref 직접 쓰기, caller host/container 권한 분리. SA05-F02 및 SA01-F10/F15 연계. 실제 외부 요청/권한 변경 NOT_RUN.
