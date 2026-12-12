@@ -159,3 +159,26 @@ F-B1 기록 완료. F-B2 삭제 handler/registry, direct abort/sweep 및 잔여 
 - SA02-F11 (OBSERVED_SOURCE): registry.py 482-488,514-525,587-623. 최근 incomplete/refs 기반 계획 및 own/shared 구분은 보호 기능. whole repo realpath 삭제, lock 파일 제거, refs fixed tmp 및 계획 후 새 참조 경쟁은 별도 소유권/경로/원자성 계약 후보. 기존 SA04-F05/F07/F15와 연결. 신규 시험/실제 삭제 없음.
 - SA02-F12 (OBSERVED_SOURCE): cockpit.py 1295-1355,2201-2232,7957-8020 및 F-B1 direct pool guard. proxy와 direct abort capability/partial success 구분, 관측 시점/activation binding, direct guard와 관리 job의 독립성. 자동 abort와 서비스 stop을 혼동하지 않음. SA06/04 연결.
 F-B2-A 주요 삭제 및 abort 경계 기록. 잔여: registry_snapshot partial/keep 생성, runtime table/cache path helpers, image_plan 후반, video busy/sweep, 기타 독립 도구 caller/E1 잔여 및 F-C. 실제 실행 및 신규 fixture 제외. SA01/02 IN_PROGRESS.
+
+## 2026-12-12 P0.4-1 F-B2-B — Registry 관측 완전성·삭제 대상 식별·자동 정리
+입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2, CI 48985940240 SUCCESS. F-B2-A의 문서 경로 정정에 대한 기존 CI 성공 확인. 직전 세션의 실제 소스 조회 결과를 기존 후보와 대조해 기록한다.
+| 파일 / blob SHA | 줄 | 관측된 경계 |
+|---|---|---|
+| dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | 5550-5564,9478-9497,9500-9544 | 고정 unit 목록에서 읽기 오류를 빈 문자열로 대체, cache realpath dedup 및 hub 존재 확인. pin 재조회 결과의 missed를 partial로 사용; partial이면 모든 stray 삭제 거부. 개별 cache scan OSError는 skip하고 partial에 추가하지 않음. installed unit revision 문자열 보호. |
+| 같은 파일 | 9550-9627 | Docker tag/digest listing, target checkpoint/draft/allow/parts 및 H3 encoder 관측, video refs/main, pin/parts 누락 unknown. 여러 cache에서 complete 후보 발견 가능; 현재 installed unit이 실제 읽는 cache의 identity 증명과 구분. |
+| 같은 파일 | 8152-8208,8337-8348 | library-keep 이름/digest/ID 보호 및 scan 기반 enum, keep 파일 OSError는 빈 dict; scan enum exception은 거부. 별도 lane의 부분 모델 keep은 target complete 판정 및 allowlist 의존. |
+| 같은 파일 | 8504-8526 | image unit 참조, unique size 조회, local built tag prefix 또는 registry inspect 성공으로 obtainable 판단, DockerRootDir 미조회 시 '/' mount fallback. 재생성 recipe/digest 동일성 보증 아님. |
+| 같은 파일 | 8638-8716 | realpath dedup; Flash PLE unit mount/default의 패턴 파일과 완료 marker(본체 존재 시), Flash-Local mount/chosen/default 및 TABLE_COPIES 64hex 목록, regular/non-symlink file 및 .part, 목록 마지막. compile cache는 mount directory/ancestor 보존하되 unit read 실패 시 mount 목록 없음; speech WorkingDirectory 기반 child 목록. |
+| 같은 파일 | 4887-4898,4955-4981 | pending .base 없으면 stale=False; 기존 base read/hash 오류는 stale=True. patch 대상은 PENDING_UNITS, source read 실패/--model-path 부재는 성공 no-op. target 기본값 및 revision main fallback, shell helper 호출 timeout 300. |
+| 같은 파일 | 7494-7523,7526-7571,10515-10530 | video list 조회 예외 시 busy=False, individual poll unknown; handoff watcher generation/run change/terminal/missing 또는 deadline 후 staged unlink, turbo 해제, lock release; startup sweep는 busy guard 이후 두 폴더의 패턴 삭제. |
+| 같은 파일 | 1350-1363 | proxy 실패 뒤 vLLM/llama.cpp/TensorFold direct abort 미지원 거부, 나머지 SGLang direct 호출; F-B2-A abort 마지막 분기 보강. |
+| dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 113-160,185-255 | cache/pin regex 추출, image rows parsing/engine name filtering; safetensors index 및 split/component/extra/GGUF 존재 검사. 파일 크기/hash의 실제 무결성 인증 아님. |
+| 같은 파일 | 307-362,696-716 | incomplete 최근 mtime, stat 오류 skip, repo bytes st_ino dedup(논리 st_size), revision bytes dev+inode dedup, classify 최초 revision→pin var 및 repo membership, pinned/pin-elsewhere/stray/unmanaged. 물리 blocks/공유 store 및 실제 reader 증명과 구분. |
+
+### 기존 후보 대조 및 추가 관측
+- SA02-F10/F11 및 SA04-F07/F08/F15 보강: partial의 명시 보호는 유지하되 unreadable cache/unit/keep와 실제 부재를 구별해야 한다. library-keep OSError와 missing의 동일 반환, registry cache scan skip이 partial에 미반영, installed unit revision 검색의 불완전성은 동일 관측 계약 문제로 연결한다. 신규 중복 ID 생성하지 않음.
+- SA04-F05/F10/F12/F13 보강: PLE 이름/manifest 및 non-symlink 보호, compile-cache mount 폴더 보존, snapshot existence 검사와 canonical owner/hash/physical usage의 구분. image obtainable prefix/registry inspect는 재현성 또는 provenance 인증 아님(SA01-F28).
+- SA05-F10/SA02-F05 보강: pending base가 없는 legacy/불완전 상태와 정상 일치 구별, patch no-op 성공과 실제 patch 검증 분리. 기존 stale hash 및 retry 보호 유지.
+- SA02-F13 (OBSERVED_SOURCE): cockpit.py 7494-7507/7514-7523/7537-7561/10515-10530. admission/startup sweep의 조회 실패=not busy와 poll unknown 처리 차이, handoff deadline 이후 lane job 잔존 가능성과 staged 파일 정리. 상태 UNKNOWN이면 보존하는 정책 및 run identity/파일 귀속, lock release와 실제 종료 구분 필요. SA02-F09/SA09 안전 경계 연결. 실제 위험 재현 없음.
+- SA02-F12 보강: abort 마지막 unsupported/fallback 분기 확인. 기존 proxy-first 보호 유지.
+F-B2-B 문서 반영 완료. SA01/02 IN_PROGRESS. 다음 F-B2-C 독립 도구 실제 호출자/잔여 plugin 및 E1 세부, F-C 수용 조건 대조. 신규 시험/실기/제품 변경 제외.

@@ -65,3 +65,6 @@ servers/, dashboard/agent_relay.py
 
 ## P0.4-1 F-B2-A 교차 근거
 입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) 실제 파일/줄 근거 참조. cockpit.py 1286-1355/2170-2232/7957-8020 proxy-first abort/fallback 및 unsupported direct engine, partial response, smoke local header. SA02-F12. 실행 제외.
+
+## P0.4-1 F-B2-B 교차 근거
+입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. video list 오류의 busy=False vs poll unknown, abort direct fallback 마지막 분기. SA02-F12/F13. 실행 제외.

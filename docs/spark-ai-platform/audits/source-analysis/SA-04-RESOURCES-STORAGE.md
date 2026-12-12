@@ -98,3 +98,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 F-B2-A 교차 근거
 입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) 실제 파일/줄 근거 참조. registry.py 368-406,464-558,587-623 shared refs 및 own blob, whole repo realpath/lock/refs rewrite; cockpit.py reader/mount/disk before-after 및 direct memory floor. SA02-F10~F12. 실행 제외.
+
+## P0.4-1 F-B2-B 교차 근거
+입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. registry partial의 cache 오류 누락, keep read 오류, PLE manifest/compile mount 보호와 경로 귀속, snapshot existence/논리 bytes vs integrity/physical usage. 기존 SA04-F05/F07/F08/F10/F12/F13/F15, SA02-F10/F11 보강. 실행 제외.

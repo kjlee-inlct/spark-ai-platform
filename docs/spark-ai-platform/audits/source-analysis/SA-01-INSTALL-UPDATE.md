@@ -608,3 +608,6 @@ F-A 상세 기록 완료. F-B는 dashboard lifecycle/action 및 자동 호출자
 
 ## P0.4-1 F-B2-A 교차 근거
 입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 registry deletion plan/apply, upstream verdict 및 runtime/image 삭제/자동 abort 경계 참조. SA02-F10~F12 및 SA01-F23/F24, D5 registry 기존 근거 연결. 기존 다운로드/설치 보호와 삭제 재계획/lease 계약 분리. 문서만.
+
+## P0.4-1 F-B2-B 교차 근거
+입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 registry/keep/cache/PLE/pending/image/자동 cleanup 내부 근거. SA02-F10~F13, SA04-F05/F10/F12/F13, SA05-F10 및 SA01-F28 연결. install.sh 3573-3585의 auto-continue major migration 직접 호출 확인(기존 E1-B 보존); plugin 내부/독립 도구 전체 caller 및 E1 세부는 F-B2-C. 문서만.

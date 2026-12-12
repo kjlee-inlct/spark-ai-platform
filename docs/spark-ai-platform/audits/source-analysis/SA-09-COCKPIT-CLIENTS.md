@@ -83,3 +83,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## P0.4-1 F-B2-A 교차 근거
 입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) 실제 파일/줄 근거 참조. Library plan과 실행 시 reader recheck, lose enum/upstream verdict, 부분 삭제 및 자동 abort/cleanup 표시. SA02-F10~F12. 실행 제외.
+
+## P0.4-1 F-B2-B 교차 근거
+입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. video admission/startup sweep/handoff timeout 및 staged file/lock 정리, registry unknown/partial 표시. SA02-F13 및 F10/F11. 실행 제외.

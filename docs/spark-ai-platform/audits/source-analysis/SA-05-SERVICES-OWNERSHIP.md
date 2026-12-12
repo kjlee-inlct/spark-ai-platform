@@ -204,3 +204,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## P0.4-1 F-B2-A 교차 근거
 입력 0b21964fbcced11b00d6d0847c5b08461ef83add. [SA-02](SA-02-LIFECYCLE-CLEANUP.md) 실제 파일/줄 근거 참조. cockpit.py 8217-8334 접근 불가 process 및 Docker timeout/nonzero/inspect JSON, image alias와 owner; registry.py whole repo/lock 및 runtime path. SA02-F10/F11. 실행 제외.
+
+## P0.4-1 F-B2-B 교차 근거
+입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. unit read 오류 및 pending .base 부재/patch no-op, image obtainable/alias, compile mount 경계. SA05-F10 및 SA02-F10/F11/F13 연결. 실행 제외.
