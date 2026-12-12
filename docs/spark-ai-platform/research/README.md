@@ -53,3 +53,21 @@ P0.5에서 정확한 external SHA/라이선스/파일별 근거를 확보하고 
 
 ## P0.4-8 업무 등록 (2026-12-12)
 사용자 지정에 따라 초기 비교 기록 복원 작업은 [P0.4-8](../plans/P0.4-safety-audit/implement_plan.md)으로 추적한다. 복원 산출물 검증 커밋 ae6169018272c3b738dedbe8d210bf114dc86d76, platform-ci 48931132991 SUCCESS. 이는 최초 기록 복원 범위의 완료이며 P0.5 이후 실제 외부 파일별 검증 또는 운영 수용 완료가 아니다.
+
+## P0.4-8 재점검 A (2026-12-12)
+범위: 첨부 최초 분석 기록(2026-12-12 13:37:55 export, 2,209줄) 보존성과 기존 사실의 선별 대조만. C-01~10 신규 상세 분석은 위 연계 Task에서 수행한다. P0.4-1~7 및 후속 계획/판정은 변경하지 않는다. 기존 P0.4-8 DONE은 복원 범위의 판정으로 보존한다.
+
+### 원본 선별 재조회
+아래는 기존 인덱스에 기록된 immutable revision에서 이번 직접 조회한 파일이다. 최신 HEAD 재확인 또는 최초 조사 시점과 동일 revision이라는 증거는 아니다. 줄 번호는 이번 반환 본문 기준. 외부 코드 복사 없이 관측만 기록한다.
+
+| 원본 | 파일 | Blob SHA | 확인된 기존 분석 |
+|---|---|---|---|
+| Alzeo (위 56c3b64...) | [docs/gb10-memory.md](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/docs/gb10-memory.md) | 93362b28c9d3aad6091b0c7af4789a8e90b523ad | L7,31,35: 25~40 GB transient 및 cgroup 한계는 UPSTREAM_REPORTED, 독립 실측 아님 |
+| Alzeo | [docs/architecture.md](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/docs/architecture.md) | 2712c15b1689cd14c29933aca0043a4fe9cb987d | L9: 128 GB pool의 18 Lane 교대 설명; 초기 README 21 Lane 주장과 집계 범위/시점 대조 필요, 동일 수치로 확정하지 않음 |
+| Spark Studio (위 6062680...) | [oomguard.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/oomguard.py) | f2481cf3508b61e2f3d4a4fe0dc44043aecbfec5 | L34,57: protect_self, deprioritize; OOM 우선순위 조정, 메모리 상한 보장 아님 |
+| Spark Studio | [recipe_guard.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/recipe_guard.py) | 9c456d049c6d5433087a1841afff50ec49357f18 | L40,58,103,121,165,182,193: context 검사, lint, snapshot 조회·복원 함수 존재 |
+| Orchestration (위 eb75d14...) | [launch-vllm-auto.sh](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama/blob/eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd/llama-swap/scripts/launch-vllm-auto.sh) | 59fc57b56de991d621ef7a046221bd71f2273620 | L64~76: 기존 R-03의 주요 기본값 및 KV_DTYPE_BYTES=1 확인; L37~49 override/prelaunch 옵션 설명 |
+| Orchestration | [gpu_admission.py](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama/blob/eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd/LiteLLM/gpu_admission.py) | f48193f2d928137c92a0fc06654e5b20a6ca614f | L11,15,19,81,147: 오류 타입, GPUAdmission, GPULease 존재; 동시성 안전성은 미검증 |
+
+### 보존성 재점검 중 발견한 누락 후보
+D-01의 최초 가중치별 정성 점수표, D-04의 설치 Profile 중 Enterprise 및 세부 UI 메뉴, 최초 모델 전환 정책 목록이 축약되어 있다. 기존 결정을 변경하지 않고 해당 문서에 역사적 제안으로 누적할 대상이다. 첨부의 가중 종합 점수는 재계산 검토가 필요하며 원래 기록과 정정값을 분리한다. R-01~03 및 나머지 C/D 전체 보존성 대조는 미완료. 실제 실행/라이선스 감사/함수 전수 감사 NOT_RUN. 
