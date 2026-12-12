@@ -65,3 +65,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 4 부분 체크포인트: Runtime/GPU/port/storage 관측과 가설 분리, SA04-F08 후보. 입력 fd3faf30ba7ea241a98c654d993ba1657762b80a CI 48921627644 SUCCESS. 단계 4 미완료, 3/7 유지. 운영 NOT_RUN.
 
 2026-12-12 단계 4 수용: 소유권/독립 실행/권한·인증 경계의 소스 관측과 가설 분리 및 목표 식별자 계약. 입력 f2debf6925235253462bf4bf1dfacf193d0a9101 CI 48923459230 SUCCESS, compare 22개 경로(SA08-F05 승인 변경 3개 및 문서). 실제 우회/운영 NOT_RUN. 4/7, 단계 5~7 유지.
+
+2026-12-12 단계 5 부분 체크포인트: workflow 4개 및 upstream update/mirror 실제 소스 근거와 안전 이전 제안. SA08-F06 후보. 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f CI 48925708592 SUCCESS. 최종 수용 검토 및 신규 CI 미확인. 4/7 유지. 외부 실행 NOT_RUN.

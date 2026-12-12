@@ -125,3 +125,24 @@ sudoers blob 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e의 실제 행을 JS로 NOP
 | Peer | 기존 단계 3 별도 TLS trust realm | peer 권한과 local operator 권한 분리 검토. SA06-F06 |
 
 기존 방어 기능을 제거하지 않는다. 목표 권한 모델은 operator/client/agent/peer/automation 별도 role, 자원별 변경 승인, credential scope 및 감사 증거를 분리한다. 실제 privilege escalation, 인증 우회 및 network 시험 NOT_RUN. 단계 4 소스 매핑 범위 완료, 전체 감사 IN_PROGRESS.
+
+## 10. 단계 5 workflow 실행 및 외부 쓰기 경계
+입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f, CI 48925708592 SUCCESS. 4개 workflow 실제 trigger/permissions/runner/외부 호출을 재조회했다.
+
+| Workflow / blob | 실제 trigger 및 권한 | 관측 및 이전 요구 |
+|---|---|---|
+| .github/workflows/platform-ci.yml / 78383a21827adfbb80f7ff2d8d1f5092f2c0a36e | pull_request, main/develop push, manual; contents:read | checkout persist-credentials:false, policy + 조건부 history/probe; YaRN/KV 회귀 포함. P0.2/P0.3 historical jobs branch-gated, 원본 blob 재현과 현재 시험 분리 유지. |
+| .github/workflows/ci.yml / 701f0e3880ba5246bbf01657e9c7ecb6eaaf86f3 | manual only; contents:read; hosted ARM64 | pinned SGLang source/OpenCode release, pip, browser setup sudo apt/keyring 등 외부 및 runner 변경. 실제 DGX 실행 금지, full CPU 별도. |
+| .github/workflows/nightly.yml / 5a80a03e9c82d0dd4a05d4703ac0cd268a378875 | manual only; contents:read; hosted ARM64 | checkout 기본 credential persistence, setup-node, pip 의존성, one-process 시험. 제목/설명 nightly와 실제 schedule 불일치. |
+| .github/workflows/pin-watch.yml / 5df6ad0ffdfc216425f8e158df9962f04c228836 | manual only; contents:read, issues:write; hosted x86 | GITHUB_TOKEN으로 외부 metadata, 600s 후 재시도, GH_TOKEN으로 label create --force 및 issue create. 현재 GITHUB_REPOSITORY 대상으로 쓰기. issue 조회 실패를 echo 0으로 해석, 조회-생성 사이 동시성 및 출력 게시 경계 검토. |
+
+현재 schedule trigger 없음. 기존 설명의 daily/nightly 문구는 역사적이며 자동 실행 증거 아님. SA08-F01/F03/F04 및 SA01-F09 연결; SA08-F06 후보: pin-watch issue dedup 조회 실패/동시 실행/출력 게시의 부작용, P8 및 CI 후속. 실제 issue/label 변경 및 외부 실행 NOT_RUN.
+
+### 안전 이전 제안 (미구현)
+- 기존 manual-only 정책 유지; 자동 schedule 활성화 별도 승인. 경량 PR gate와 외부 네트워크 의존 watch 분리.
+- 외부 조회 job의 token/권한 최소화, checkout persist-credentials:false 및 action immutable pin 검토. 외부 request와 repository write를 분리하고, write job은 확인된 대상 repo/승인된 event에서만 허용. 외부 응답/로그를 게시하기 전 redaction 및 구조화. UNKNOWN/403/429/timeout과 실제 삭제를 분리한다.
+- issue 조회 실패 시 쓰기 금지, 동시 실행 제어 및 중복 판정 재검증. 수동 dry-run/report-only 우선; 별도 승인 없이 schedule, issue/label, mirror, 배포 변경 금지.
+- fixture로 wrong repository, missing token, lookup failure, malformed response, duplicate/concurrent event, credential leakage를 검증한 후 실제 외부 호출 승인. 기존 workflow 및 시험을 무조건 삭제하지 않는다.
+- [Installer audit](INSTALLER-AUDIT.md)의 origin/bootstrap/release 이전 제안과 함께 P0.5 provenance 및 P8 release에 전달.
+
+단계 5의 소스 검토와 안전 이전 제안 범위는 작성 완료. 전체 URL/의존성 license 전수 감사는 P0.5, 실제 workflow 및 updater 변경은 후속 Task. 운영 및 외부 실행 NOT_RUN.

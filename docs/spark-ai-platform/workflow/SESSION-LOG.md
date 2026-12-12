@@ -181,3 +181,6 @@ P0.4 3/7 유지; 단계 4 ownership/bypass 재개.
 
 ## 2026-12-12 - P0.4 단계 4 수용
 입력 f2debf6925235253462bf4bf1dfacf193d0a9101, PR #5 Draft, CI 48923459230 SUCCESS. 자원 식별자 목표 및 실제 관측/가설, 권한/인증 독립 경계 매핑. compare 22개 경로, SA08-F05 승인 변경 3개 및 문서. 단계 4 범위 한정 수용(4/7). 실제 우회 및 운영 NOT_RUN. 다음 단계 5 workflow/upstream.
+
+## 2026-12-12 - P0.4 단계 5 이전 정책 초안
+입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f, PR #5 Draft, CI 48925708592 SUCCESS. 4개 workflow trigger/권한 및 upstream update/mirror 근거 재조회, 안전 이전 제안. SA08-F06 후보. 4/7 유지, 최종 수용 검토 남음. 외부 쓰기/운영 NOT_RUN.

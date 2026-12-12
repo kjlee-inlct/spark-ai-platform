@@ -49,3 +49,21 @@ vLLM 공통 helper 직접 사용 6개 (flash-local, kolibri, lfm3, nemotron, nem
 
 ## 2026-12-12 단계 2 수용 범위
 입력 581983a35d8638d72dc6ded14ac1a218647821bc. 인벤토리 20개 lane installer와 위 표의 blob SHA 대조 20/20 일치(누락 0). 전체 진입점/주요 호출 분기 수준의 근거이며 전체 내부 분기 시험은 아님. 독립 extras 및 image build는 [Runtime audit](RUNTIME-OWNERSHIP-AUDIT.md)에 추가했다. 다음 단계 3 권한/경로/외부 요청 인벤토리. 운영 실행 NOT_RUN.
+
+## 2026-12-12 단계 5: upstream 업데이트 및 안전 이전
+입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f, CI 48925708592 SUCCESS. 소스에서 실제 조회한 경로:
+| 파일 / blob | 줄 | 관측 / 이전 요구 |
+|---|---|---|
+| get.sh / 024f799800a9d86d655a97a8b6ac6606447253a5 | 3-13,48-63,186,262-267,345-409 | 기존 bootstrap 도메인, Alzeo repo identity/구 이름 허용, release API, stash 및 reset. 신규 플랫폼 repo와 namespace를 분리해야 한다. |
+| dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | 3609,5474-5484,9385-9389 | Alzeo release/tag 조회 및 upstream main의 get.sh를 shell로 실행하도록 안내. 단순 표시 변경만으로 update authority가 바뀌지 않는다. |
+| install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a | 68,4808 | upstream bootstrap 안내 및 attribution. 실행 안내와 역사적 attribution을 구분. |
+| tools/mirror-pins.sh / 940fd1294cc26225566c2f4aca71f19a743f80f0 | 39-41,78-99,124-127,139-161,172-192 | 목적지 설정, dated license conclusion 조건, model upload/tag 및 image index copy. 실제 외부 쓰기 미승인. |
+
+### 안전 이전 제안 (미구현)
+1. 독립 플랫폼 origin과 immutable upstream baseline을 유지하고 upstream은 비교/선별 port 전용. upstream push 비활성화는 권장 설정이며 실측되지 않음. 기존 이력/태그/저작권 표시는 보존한다.
+2. 배포 대상 identity/release namespace를 명시하고 release metadata, 설치 안내, bootstrap 및 updater를 하나의 계약으로 전환. 신규 플랫폼 release artifact가 검증되기 전 upstream shell 안내를 신규 플랫폼 자동 업데이트로 해석하지 않는다. branch main의 가변 raw script 대신 승인된 immutable commit/artifact hash 및 서명 검증 정책을 설계한다.
+3. 기존 upstream clone/dirty worktree/설정/서비스를 자동 전환하지 않는다. read-only discovery → plan → 사용자 승인 → 독립 staging 및 검증 → 별도 운영 적용/복구 절차. 원본 origin 불일치, provenance 미확인, dirty/conflict 및 rollback 불가이면 차단.
+4. model repo/revision/file hash, OCI digest/platform manifest, wheel/source pin은 별도 provenance 레코드. mirror 목적지와 원본의 대응, 재배포 허용 및 실제 digest 확인 후에만 pin 변경. P0.5 license gate 선행, 외부 쓰기는 별도 승인. URL 문자열 일괄 치환 금지.
+5. 안전 회귀 제안: upstream/신규 origin 혼동, 가변 tag/잘못된 SHA, artifact hash 불일치, dirty worktree, network error, 중복 mirror, 권한 부족, rollback 검증. 운영 및 release 실행 NOT_RUN.
+
+기존 SA01-F01/F02/F09/F10과 연결. 세부 외부 license 및 파일별 provenance는 P0.5, 실제 updater 구현/전환은 P8. 단계 5의 workflow 근거는 [Security audit](SECURITY-AUDIT.md)에 추가. 새 제품 변경 없음.

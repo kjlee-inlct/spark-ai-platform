@@ -108,3 +108,5 @@ P0.4 3/7 유지, 단계 4 재개.
 P0.4 3/7 유지: 단계 4 초기 소유권 매핑, SA04-F08 후보 추가. 입력 fd3faf30ba7ea241a98c654d993ba1657762b80a CI 48921627644 SUCCESS (SA08-F05 종료 문서 포함). 신규 CI 미확인. 실제 운영 NOT_RUN.
 
 P0.4 4/7: 단계 4 소스 소유권/독립 권한 매핑 범위 수용. 입력 f2debf6925235253462bf4bf1dfacf193d0a9101 CI 48923459230 SUCCESS. develop 대비 22개 경로, SA08-F05 승인 소스/시험/CI 이외 문서. 실제 우회/경쟁 검증 NOT_RUN. 신규 CI 미확인.
+
+P0.4 4/7 유지: 단계 5 workflow/upstream 안전 이전 초안, SA08-F06 후보. 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f CI 48925708592 SUCCESS. 신규 CI 및 단계 5 수용 검토 미완료. 실제 외부 실행 NOT_RUN.

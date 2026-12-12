@@ -107,3 +107,6 @@ PR #5 Draft, 3/7. SA08-F05 종료 CI 48921627644 SUCCESS. Runtime/GPU/port/stora
 
 ## P0.4 단계 4 수용
 PR #5 Draft, 4/7. Runtime/Security audit에 소유권/독립 권한/인증 경계 및 목표 식별자 계약 기록. 다음 단계 5 scheduled workflow/upstream URL 및 안전 이전 제안. 직전 CI 48923459230 SUCCESS, 신규 head 확인.
+
+## P0.4 단계 5 부분 체크포인트
+PR #5 Draft, 4/7. Installer/Security audit에 workflow/upstream 안전 이전 제안 추가. SA08-F06 후보. 다음 최신 CI와 단계 5 수용 검토 후 단계 6 risk register. 직전 CI 48925708592 SUCCESS.
