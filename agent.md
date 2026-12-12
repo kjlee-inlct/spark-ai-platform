@@ -13,7 +13,7 @@ Repository: kjlee-inlct/spark-ai-platform; discover active branch from CURRENT a
 
 ## Session algorithm
 BOOT: verify repository, branch, head, permission, dirty tree and active plan. If local git exists, use git status --short, git branch --show-current, git rev-parse HEAD, git fetch origin; never reset uncommitted work. Remote-only agents read branch SHA and compare. Follow [Git workflow](docs/spark-ai-platform/workflow/GIT-WORKFLOW.md) to discover or create task branch and PR.
-SELECT: choose CURRENT task if actionable; otherwise resolve dependency/blocker or select next eligible checklist entry. Read existing source before edits. Identify inputs, scope, expected outputs and tests.
+SELECT: choose CURRENT task if actionable; otherwise resolve dependency/blocker or select next eligible checklist entry. If CURRENT records no active task and an explicit user hold on starting the next task, do not automatically select it or create a branch/PR; verify any pending closure only within the authorized scope. Read existing source before edits. Identify inputs, scope, expected outputs and tests.
 EXECUTE: perform smallest complete slice; inspect actual outputs; preserve unrelated work. If missing evidence, record blocker and continue independent safe work where possible.
 VERIFY: run appropriate static/CPU/fake tests; compare changes and safety boundaries. Distinguish no-run from failure and pass.
 CHECKPOINT: update canonical checklist and CURRENT, active plan progress/evidence, status, session log and handoff when changed. Commit source/tests/docs together using non-force Git operation; verify remote HEAD and CI for the exact commit.

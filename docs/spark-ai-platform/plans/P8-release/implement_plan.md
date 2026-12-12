@@ -9,6 +9,7 @@ Release with verified installation, migration and recovery.
 All prior gates, installer audit and license manifest.
 
 ## Implementation checklist
+- [ ] [보안 비교](../../research/comparisons/SECURITY-COMPARISON.md)와 [통합 전략](../../research/decisions/INTEGRATION-STRATEGY.md)을 설치·복구·운영 수용에 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-01, SA-02, SA-05, SA-08, SA-10): 각 설치·복구·릴리스 child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 설치, 복구, 공급망 및 검증.
 - [ ] Implement profile install/update/uninstall with explicit ownership and dry-run.
 - [ ] Verify backup/restore and failure recovery in isolated environment.

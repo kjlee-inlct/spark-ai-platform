@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(REPO_DIR, "lanes/patch-yarn.py")
@@ -35,6 +36,48 @@ def run(base: str, repo: str, rev: str) -> str:
 def run_mode(mode: str, base: str, repo: str, rev: str):
     return subprocess.run([sys.executable, SCRIPT, mode, base, repo, rev],
                           capture_output=True, text=True)
+
+
+def test_missing_revision(base: str) -> None:
+    """All three modes must refuse an explicit missing revision without any writes."""
+    repo = "org/refusal"
+    sha = "a" * 40
+    present = Path(make_fixture(base, repo, sha, nested=True))
+    run(base, repo, sha)  # a restorable snapshot exposes erroneous restore too
+    other = Path(make_fixture(base, repo, "c" * 40, nested=False))
+    root = present.parent.parent.parent
+    refs = root / "refs"
+    refs.mkdir()
+    (refs / "dangling").write_text("b" * 40, encoding="utf-8")
+    (refs / "empty").write_text("", encoding="utf-8")
+    (refs / "main").write_text(sha, encoding="utf-8")
+
+    def tree():
+        return {str(p.relative_to(root)): (p.read_bytes(), p.stat().st_mtime_ns)
+                for p in root.rglob("*") if p.is_file()}
+
+    before = tree()
+    for revision in ("b" * 40, "unknown-ref", "dangling", "empty", ""):
+        for mode in ([], ["--check"], ["--restore"]):
+            result = subprocess.run([sys.executable, SCRIPT, *mode, base, repo, revision],
+                                    capture_output=True, text=True)
+            assert result.returncode == 1, (mode, revision, result.returncode,
+                                            result.stdout, result.stderr)
+            assert tree() == before, (mode, revision, "cache changed")
+    # A valid named ref still resolves the requested snapshot.
+    result = run_mode("--check", base, repo, "main")
+    assert result.returncode == 2 and sha in result.stdout, result
+    assert tree() == before
+    # Omission, not an empty explicit argument, retains the old latest policy.
+    os.utime(present, (1, 1))
+    os.utime(other, (2, 2))
+    before_present = present.read_bytes()
+    result = subprocess.run([sys.executable, SCRIPT, base, repo],
+                            capture_output=True, text=True)
+    assert result.returncode == 0 and "c" * 40 in result.stdout, result
+    assert json.loads(other.read_text())["max_position_embeddings"] == 1010000
+    assert present.read_bytes() == before_present
+    print("SA08-F05: 15 refusal cases, valid ref and omitted revision OK")
 
 
 def main() -> None:
@@ -119,6 +162,7 @@ def main() -> None:
         r = run_mode("--restore", base, "org/pick", "c" * 40)
         assert r.returncode == 0 and ("c" * 40)[:12] in r.stdout, r.stdout
         assert json.load(open(p2))["text_config"]["max_position_embeddings"] == 262144
+        test_missing_revision(base)
         print("test_patch_yarn: OK")
     finally:
         shutil.rmtree(base, ignore_errors=True)

@@ -31,6 +31,10 @@ jobs:
           if [ -f docs/spark-ai-platform/audits/source-inventory.json ]; then
             python3 tools/source_inventory.py
           fi
+      - name: 명시적 모델 리비전 안전 회귀시험
+        run: |
+          python3 tests/test_patch_yarn.py
+          python3 tests/test_patch_kv.py
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

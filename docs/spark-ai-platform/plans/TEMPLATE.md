@@ -25,3 +25,5 @@ Follow [문서 규약](../workflow/DOCUMENTATION-STANDARD.md) and standing Git d
 ## 종료 문서 게이트
 - [ ] 수용 조건 충족 근거와 task.md/계획 DONE, CURRENT/상태/세션 로그/라우팅/인수인계를 동일 Task PR에 반영한다. 실제 Merge SHA 및 MERGED 상태는 발생 전 기록하지 않는다.
 - [ ] 종료 문서가 포함된 최종 head의 CI 및 diff 검토 후 Merge하고 원격 PR 및 통합 ref를 확인한다. 다음 Task에 이전 종료 변경을 전가하지 않는다.
+
+외부 저장소 기능을 참조하는 경우 [비교 분석 인덱스](../research/README.md)의 해당 R/C/D ID와 검증된 revision, 라이선스, 채택 근거 및 관련 시험을 구현 전 체크포인트에 연결한다. 기존 계획·근거 보존.

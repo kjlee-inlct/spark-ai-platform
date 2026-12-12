@@ -9,6 +9,7 @@ Close Phase 0 and define minimal P1 slice.
 Read P0 evidence, roadmap and contract drafts.
 
 ## Implementation checklist
+- [ ] [기능 채택 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md)의 각 기능을 Task, 계약, 수용시험 및 라이선스/미확인 근거에 연결한다. 후속 Task 계획에 해당 비교 재검토 시점을 명시한다.
 - [ ] 소스 분석 체크포인트 (SA-03, SA-07, SA-11): P1 범위 및 수용 조건 확정 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 계약과 구현의 차이.
 - [ ] Review all P0 gates and unresolved blockers; do not waive mandatory gates silently.
 - [ ] Specify two distinct engine fixtures, schema and adapter acceptance tests.

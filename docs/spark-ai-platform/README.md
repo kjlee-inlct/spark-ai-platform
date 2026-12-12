@@ -1,6 +1,6 @@
 # Spark AI Platform — 독립 프로젝트 개발 문서
 
-상태: Phase 0 / 설계 기준선 수립 / 운영 미인증 (2026-12-11).
+상태: Phase 0 / P0.4 문서 감사 8/8 DONE / 운영 미인증 (2026-12-13). 실제 PR 통합 상태와 다음 작업 허용 여부는 [CURRENT](workflow/CURRENT.md) 및 원격 PR을 확인한다.
 
 이 디렉터리는 신규 프로젝트의 규범 문서다. 저장소 루트 README 및 기존 docs는 Alzeo 기준선 자료이며 신규 플랫폼의 구현 완료를 뜻하지 않는다. 기존 동작과 저작권 고지를 유지한다.
 
@@ -40,3 +40,10 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [Git 이력 및 기준선 일치 감사](audits/GIT-HISTORY-PARITY.md): 원격 ref/tree 대조 및 로컬 검증 제약.
 
 [P0.2 분석 마감 및 변경 검토](audits/P0.2-CLOSURE.md): 검토 범위, 보존 근거 및 후속 연결.
+
+[외부 저장소 비교 분석 통합 인덱스](research/README.md): 최초 세 원본 저장소의 상세 조사, 기능별 비교, 선정/채택/재사용 판단 및 후속 검증. 현재 개발 저장소의 SA 분석과 구분한다.
+
+초기 외부 비교 연구의 영구 복원 업무: [P0.4-8](plans/P0.4-safety-audit/implement_plan.md). 후속 정밀 검증은 기존 P0.5 이후 계획에 따른다.
+
+## P0.4 감사 산출물
+[종료 계획](plans/P0.4-safety-audit/implement_plan.md), [설치 감사](audits/INSTALLER-AUDIT.md), [실행 소유권 감사](audits/RUNTIME-OWNERSHIP-AUDIT.md), [보안 감사](audits/SECURITY-AUDIT.md), [위험 등록부](audits/RISK-REGISTER.md) 및 [재사용·재설계 매트릭스](audits/REUSE-REFACTOR-MATRIX.md). 문서 수용은 위험 해결이나 실기 인증이 아니다.

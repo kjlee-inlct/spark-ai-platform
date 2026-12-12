@@ -9,6 +9,7 @@ Stable gateway with explicit protocol capabilities.
 contracts/GATEWAY.md; servers/keepalive-proxy.py.
 
 ## Implementation checklist
+- [ ] [Gateway 비교](../../research/comparisons/GATEWAY-COMPARISON.md)를 인증/프로토콜/SSE/cancel/lease 시험에 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-06): 각 프로토콜 child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: Proxy, API 및 오류 경로.
 - [ ] Preserve native keepalive and auth semantics.
 - [ ] Define OpenAI, Anthropic and Ollama endpoint coverage.

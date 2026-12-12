@@ -25,3 +25,16 @@
 | Lifecycle 및 Cleanup | REVIEW | [SA-02](source-analysis/SA-02-LIFECYCLE-CLEANUP.md), 여러 제어 진입점과 공통 helper |
 | Systemd 및 소유권 | REVIEW | [SA-05](source-analysis/SA-05-SERVICES-OWNERSHIP.md), 이름 기반 정리 및 종료 방식 차이 |
 | 인벤토리 검증기 | KEEP | 신규 Python 검증기 CI 성공; 고정 스냅샷 기준 |
+
+## P0.4 최종 재사용 판단 연결
+입력 d806c0a18ffffb0145dfcfcc479a2def142dc43b. 아래는 기존 상세 분석의 후보 판단을 연결한 요약이며 ADR 또는 구현 승인 아님.
+
+| 영역 | 조건부 재사용 | 재설계 및 후속 Task |
+|---|---|---|
+| 설치/업데이트 | 기존 pin, 검사, 보존/backup 보호 | 승인된 provenance, plan/stage 분리, transaction/rollback: P0.5/P3/P8 |
+| Lifecycle/소유권 | 관측, allowlist, stop wait, 제한된 lock | 단일 authority, durable lease/journal 및 UNKNOWN 차단: P2/P3/P7 |
+| PLE/저장소 | 개별 hash/fsync/rename 및 disk 검사 | manifest, generation, 공유 reader/owner, reservation: P1/P2/P5 |
+| Gateway/Cockpit | proxy-first, 인증 및 입력 제한 보호 | role/route, readiness identity, 취소/CSRF 및 job 수명: P3/P4/P7 |
+| CI/연구 | 기존 경량 검증 및 비교 근거 | 외부 license/revision 및 ADR 확인: P0.5/P0.6/P0.7; 격리 검증 P6/P8 |
+
+[위험 등록부](RISK-REGISTER.md), [상세 분석](source-analysis/README.md), [외부 기능 채택 추적표](../research/decisions/FEATURE-ADOPTION-MATRIX.md)를 후속 계획의 근거로 사용한다. 미확인 범위는 KEEP 또는 PASS로 승격하지 않는다.

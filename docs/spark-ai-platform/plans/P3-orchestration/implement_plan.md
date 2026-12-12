@@ -9,6 +9,7 @@ Single runtime authority and request orchestration.
 contracts/RUNTIME.md, ORCHESTRATION.md; P2 resource gates.
 
 ## Implementation checklist
+- [ ] [오케스트레이션 비교](../../research/comparisons/ORCHESTRATION-COMPARISON.md)를 단일 authority/lease/queue/rollback 계약에 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-02, SA-05): 각 Lifecycle/Journal child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 단일 관리자, 경합 및 복구.
 - [ ] Define durable state/journal, leases and reconciliation.
 - [ ] Implement start/stop/switch with preflight, drain and verified release.
