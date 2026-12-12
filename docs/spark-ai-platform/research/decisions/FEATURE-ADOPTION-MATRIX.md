@@ -20,3 +20,33 @@
 | F12 | 원본 설치/안전·release | Alzeo, C-10 | 운영 검증 별도 | P8: 승인/복구/실기 |
 
 미채택: 세 실행 관리자 동시 제어, unlicensed source 복사, 무조건적 upstream merge, 무제한 shell/host 권한, 모델 동시 실행 보장, 전체 weight 다운로드, 성능 단일 수치로 품질 인증. 단계·시험은 계획이며 실제 완료가 아님. [기존 통합 매트릭스](../../INTEGRATION-MATRIX.md)와 P0.6/P0.7에서 정합화.
+
+## P0.4-8 재점검 D — 최초 기능별 채택 판단의 세분화 복원 (2026-12-12)
+출처: 첨부 DGX Spark 비교 분석 export, 최초 응답 8절 및 2026-12-11 13:49 응답 2/10/16절. 아래는 당시 제안 23개 항목을 기존 F01~F12에 대응한 역사적 기록이다. 새 F ID, Task, 우선순위, 계약 또는 재사용 승인 추가 없음. 최초 제안의 통합 표현은 현재의 안전·라이선스 경계를 대체하지 않는다.
+
+| 최초 기능 영역 | 참고 원본 | 당시 제안 | 기존 추적 ID |
+|---|---|---|---|
+| 설치 시스템 | Alzeo | 유지·범용화 | F01/F12 |
+| 시스템 상태 관리 | Alzeo | 유지 | F03/F11 |
+| Lifecycle State Machine | Alzeo | 확장 | F03 |
+| 메모리 보호 | Alzeo + Orchestration | 공통 정책 개발 | F02 |
+| 모델 다운로드 | Alzeo | 범용 모델 지원 | F01/F07 |
+| PLE 관리 | Alzeo | 엔진별 모듈화 | F02 |
+| Cockpit UI | Alzeo | 유지·확장 | F10 |
+| API Gateway | Alzeo + Orchestration | 다중 프로토콜 | F05/F06 |
+| 모델 자동 전환 | Orchestration | 신규 통합 | F03/F04 |
+| GPU Admission | Orchestration | 신규 통합 | F04 |
+| 모델 우선순위 | Orchestration | 신규 통합 | F04 |
+| Model Pinning | Orchestration | 신규 통합 | F04 |
+| Adaptive Launcher | Orchestration | 모델별 profile로 확장 | F02 |
+| Recipe Forge | Spark Studio | 통합 | F07 |
+| Recipe Registry | Spark Studio | 통합 | F07 |
+| SparkRun 연동 | Spark Studio | 통합 | F07 |
+| Benchmark | Studio + Alzeo | 통합 | F08 |
+| Tool Calling 평가 | Spark Studio | 통합 | F08 |
+| AI Auto-Fix | Spark Studio | 통합 | F09 |
+| AI Optimize Speed | Spark Studio | 통합 | F09 |
+| Agent Lab | Spark Studio | 통합 | F08 |
+| 인증/보안 및 CI/회귀 | Alzeo(인증), Alzeo + Studio(CI) | 강화 및 통합 | F05/F10/F12, 관련 Task 시험 |
+
+원래 제안의 마지막 두 항목(인증·보안, CI·회귀)은 표에서 한 행으로 묶었으므로 원래 기능 영역은 23개, 대응 행은 22개다. 실제 구현에서는 Orchestration 원본 코드를 복사하지 않고 독립 구현, Studio는 라이선스 검증 후 선별, Alzeo 기존 기능은 호환·회귀를 보존한다. LiteLLM은 사용자별 API Key/라우팅/사용량 관리에 유리하지만 의존성 및 GB10 보호 계층이 추가되어 기본 native gateway를 대체하지 않는 선택적 확장이다. llama-swap도 독립 실행 제어권을 갖는 형태는 미채택한다. 상세 결정 및 검증은 기존 연계 Task에서 수행한다.
