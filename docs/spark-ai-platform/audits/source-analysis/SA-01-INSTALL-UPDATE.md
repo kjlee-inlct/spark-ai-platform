@@ -406,3 +406,49 @@ tests/test_ple_table.py 1dbbae2bf107247537b6fbe05c1847a867c4cb8b:79-342 table se
 ### 기존 시험 조회
 tests/test_engine_inputs.py 3b503bb78eecf50b4951e08512fe9c5c6ebb6dfc:98-576 입력/guard/mtime/image/timeout/restart; test_prepare_load_wait.py 1f4715bb8fcd584745af92303c4a31963be23c07:172-282 pending revision/target patch 보류; test_run_engine_bind.py 7e23901c80c6988e0660624a84facd5b37e8e983:72-105 bind/scripts; test_sglang_start.py 8bca3c2392adfb653f5c881fb3d29bab4af8d395:58-273 anchor/atomic failure/rc0/caller; test_install_run_mark.py a80dbade5789f0f046ffea5c3820422691a4cc92:57-210 marker/PID reuse; test_conformity_classify.py 1c05b3db101d3e80aa93af463745879831e23482:159-372 classify/record; test_boxmem.py 30e983112362a83ecba16fbd06410c4d9ffa145c:54-147 class/override/compatibility. 시험 항목 조회, 직접 실행 NOT_RUN.
 D5-A 기록 완료, D5 caller 전수 미완료. 다음 D5-B lane_registry.py 및 20 installer caller mapping/누락 source 대조, root E1-E4 및 다른 SA 안전 범위. P0.4-1 OPEN.
+
+## 2026-12-12 / P0.4-1 D5-B: Registry, 설정 parser 및 Installer 호출 인덱스
+입력 594bc279aaca0e879f1a11f6f2a97c36edd9f465 / CI 48964633856 SUCCESS. parent c7ad94ef126f8e0a16e3c10648351a5d2c5a4a67. D5-A 이후 병행 research/comparisons 10개 변경 보존. 사용자 2026-12-12 명시: P0.4-1은 정적 소스 분석 및 문서 정리만 수행한다. 실제 Engine 실행, 서비스 전환, 신규 Fixture 시험 작성/실행 및 제품 코드 수정은 범위 제외. 기존 시험 소스와 기존 결과는 근거로 조회할 수 있으며 문서 CI 상태 확인은 유지. 신규 시험이나 실기 검증은 이 단계 완료 조건이 아니며 후속 Task의 검증 후보로만 기록한다. 기존 SA08-F05 수정 및 PASS 기록 보존.
+
+### Registry / conformity 잔여 범위
+- lanes/lane_registry.py 2359d5456e19f589bab3fd5ccf46c2060ee0772a:1-214 전체. 22개 lane, unit/installer/flags/kind/engine/b12x/targets/heavy_64/served/provider/ports/fits_64/title 데이터, TEXT_PORT=30000. 206-214 lanes(**fields)는 exact 필드 필터(unknown key는 예외), targets()는 dict comprehension(중복 target은 뒤 항목 우선). 자체 mutation/실행/권한 승인 없음. 기본값/호환성 및 routing metadata와 실제 자원 소유권 분리. speech flags=False는 on-demand installer machinery 미사용 의미이며 일반 CLI flag 부재 의미 아님.
+- docstring의 runtime 미사용 설명과 현재 caller가 다름: dashboard/cockpit.py 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:4053-4076 on_demand_lanes() dynamic import, installer != install.sh로 20개 side unit 매핑, 프로세스 내 최초 1회 cache, exception이면 빈 dict; 4314-4320 collect_lifecycle의 미설치 unit 제외 guard. 이는 화면/상태 관측 경계이며 backend action 승인 전체 증거 아님.
+- SA09-F09 (OBSERVED_SOURCE 후보): registry unavailable와 on-demand lane 없음이 같은 빈 dict로 귀결, guard 약화 가능. 실제 Start action 및 backend 독립 unit 검증은 SA09 후속에서 확인. registry version/schema/unique targets/unit 및 UNKNOWN 표현 검토. 실제 실행/신규 시험은 범위 제외.
+- lanes/conformity.py 73ce683f29a63c0192a5552027a83faf59663ed7:1-196,640-717 잔여 조회로 D5-A 주요 함수와 연결. 83-120 old-default 조회, installer_defaults는 첫 regex default, targets는 assignment/case regex, _side는 미일치 KeyError. 147-193 dynamic boxmem import 및 recommended: 64만 native, 그 외 1m; repo_dir 인자와 _box_class의 module REPO 경계 차이. parser는 shell 평가기 아님. 640-717 CLI record/choose/plan/verdict allowlist, --chose KNOB=VALUE 검증 및 중복 마지막 우선. verdict 예외 keep error rc0(보존), choose 예외 note rc0(설치 이력 미기록 가능), plan/record 예외는 전파. 기존 SA01-F18 보강, 실제 운영 변경 없음.
+
+### 20개 Installer의 직접 Helper 참조 인덱스
+고정 입력에서 20개 전체 파일을 읽고 공통 함수명/라인을 추출했다. 아래는 소문자 함수 참조 중심으로 C1/C2 내부 분석과 연결한다. 문자열/정의/간접 호출은 별도 해석 필요하며 이 목록만으로 모든 runtime 분기나 외부 호출자를 검증했다고 하지 않는다. blob 및 mode 근거는 C1/C2와 일치.
+| Installer (lanes/install-*.sh) | admission/session | 설치/준비/fetch | 제거/공유 및 proof |
+|---|---|---|---|
+| clipstral | box_mem_class/lane_fits75, docker_session77 | unit_put210, beside_port_moved219, pin_tag276 | pin_untag177, unpin_stale277 |
+| embeddings | class/fits74, session76 | unit_put210, port219, pin_tag279 | pin_untag177, unpin_stale256/280 |
+| ocr | class/fits66, session68 | unit_put273, port282, pin_tag334 | pin_untag235, unpin_stale335 |
+| image | class/fits72, session74 | unit_put226, host_packages269 | text_lane_migrate151/give_back168 |
+| image-h3 | class/fits77, session79 | unit_put232, host_packages265 | give_back195 |
+| video | class/fits78, session80 | unit_put225, host_packages263 | migrate162/give_back179 |
+| speech | host_packages165 | 직접 설치/서비스, C1 294-328 | 직접 제거 C1 129-151 |
+| flash-local | class/fits88, session90 | vlane_engine_env143, fetch150/539, template290, service_files443, put_unit458, preflight496, room498, pin522 | uninstall_unit173/clients174/runtime178, untag179, stale523, prove551 |
+| kolibri | class/fits77, session79 | env139, service156, put163, preflight174, room175, fetch220 | uninstall143/144/147, prune166, prove233 |
+| lfm3 | class/fits69, session71 | env102, service131, put138, preflight155, room156, pin176, fetch187 | uninstall106/107/109, untag110, stale177, prove196 |
+| nemotron | session67, class117 | env126, service143, put151, preflight162, room163, fetch209/210 | uninstall130/131/134, prune154, prove219 |
+| nemotron-super | class/fits70, session72 | env117, service134, put142, preflight153, room154, fetch181/182 | uninstall121/122/125, prune145, prove191 |
+| ornith-122b | class/fits69, session71 | env102, template143, service154, put164, preflight186, room188, template_if_cached191, pin209, fetch218 | uninstall106/107/110, untag111, stale210, prove228 |
+| inkling | class/fits72, session74 | env100, slane_service129, put132, fetch144, preflight156, room157, pin177 | uninstall104/105/slane106, stale178, prove197 |
+| lfm25 | class/fits70, session72 | env104, slane_service131, put134, fetch145/146, preflight158, room159, pin179 | uninstall108/109/slane110, stale180, prove199 |
+| qwen4-35b | class/fits79, session81 | env147, slane_service178, put183, fetch194/195, slane_start202, preflight208, room209, pin229 | uninstall151/152/slane153, stale230, prove249 |
+| flash-unsloth | class/fits89, session91 | env265, llane_path274/335/336, template275, service352, put357, missing366, fetch368/369, preflight397, room400, pin421 | uninstall280/281/llane283, stale422, prove442 |
+| transcribe | class/fits75, session77 | vlane_text_cache126, llane_path128, service166, unit_put169, missing181, fetch182, preflight204, room206, pin225 | uninstall137/llane139, stale226, 직접 proof C2 |
+| cyber-frost-35b | class/fits73, session75 | env169, tlane_service184/render186/214, put189, missing198/221, fetch204/253, view212/254, preflight219, room222, image235, pin244 | uninstall173/174/tlane176, stale245, prove264 |
+| qwen4-35b-fp8 | class/fits72, session74 | env169, tlane_service184/render186/214, put189, missing198/221, fetch204/253, view212/254, preflight219, room222, image235, pin244 | uninstall173/174/tlane176, stale245, prove264 |
+
+### 변경 및 실패 관계 연결
+- vlane/llane/slane/tlane 공통 service/render/fetch/room/uninstall/prove의 D1/C2/D2-D4 근거 참조. 13개 엔진 중 Transcribe는 직접 proof와 unit_put 사용. 비텍스트 7개는 별도 직접 파일/서비스/runtime 경로를 갖는다(C1).
+- unit_put/pending의 개별 변경 및 실패 전파 SA05-F10, tag/prune/공유 참조 SA04-F05/SA05-F03, proof/restore SA02-F05, stage/prepare 실제 mutation SA01-F13, TensorFold view swap SA01-F14. D5-B는 caller 위치를 보완하며 기존 후보를 중복 생성하지 않는다.
+- 기존 시험 소스: tests/test_lane_registry.py 875251e11333786589b94d1f236deafc9a4a88c6:886-1763 field/boxmem/units/installers/flags/targets/providers/prepare/uninstall/ports/guards/sudoers/CI/cockpit consistency;1788-1889 parser failure 및 exception expiry. tests/test_conformity_recommended.py b34334841edc4f7e44c8533e07cde3b09ae0d3f8:81-143 default/knob/old-default/CHANGELOG. 정적 근거만 사용.
+
+### Source Inventory 대조 (D5-B 추가 전 6개 SA 문서 기준)
+P0.2 고정 inventory에서 root 4/4, lanes 46/48, systemd 27/27, dashboard 11/15, clients 2/19, servers 3/12의 **원본 blob SHA 문자열** 발견(총 93/125). 이는 범위/내용 검증 완료율이 아니다. 이전 62/125는 6개 SA와 3개 audit 문서를 대상으로 한 다른 corpus이므로 직접 증감 비교 금지. lanes missing 두 개는 이번 lane_registry 추가 및 patch-yarn의 현재 수정 blob 5cf69ab73be203f749b240ba771693628beb6dd4로 기존 baseline 8107d7d0df69b726a8fcf615afb04b30f498bba2와 구분(SA08-F05). 원본 inventory 수정 금지.
+- Dashboard 미언급: engine_metrics.py, engines.py, ocr_view.py, recipes.py.
+- Clients 미언급: oc-fit-limits.py, oc-flash-local.py, oc-flash-unsloth.py, oc-inkling.py, oc-kolibri.py, oc-lfm25.py, oc-lfm3.py, oc-limits.sh, oc-merge-limits.py, oc-nemotron.py, oc-ornith.py, oc-point-default.py, oc-qwen4-35b.py, oc-tensorfold.py, pair-probe.py, pair.py, pi-gen.py.
+- Servers 미언급: clipstral-server.py, clipstral_model.py, cpu_layers.py, ocr-server.py, ocr_models.py, ocr_pages.py, pplx-server.py, pplx_model.py, speech-server.py.
+- 경로/sha 언급 여부는 gap indicator; root E1-E4 전체 branch 및 Dashboard/clients/servers 안전 경계 G에서 실제 함수/호출/실패 검토. D5-B 직접 caller index 완료, D5 전체 외부/동적 간접 caller 검토는 root 및 G에서 연결. P0.4-1 OPEN. 신규 시험/운영 검증은 이 단계의 blocker가 아니다.

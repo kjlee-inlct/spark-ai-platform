@@ -4,7 +4,7 @@
 - 활성 Task: P0.4 / IN_PROGRESS (5/8; 기존 단계 1~7 병행 작업 유지)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: a226cc85e199630c9ef40d333f615c33617d07c3 (병행 research 변경); D4 CI 48956253732 SUCCESS
+- 직전 확인 head: c7ad94ef126f8e0a16e3c10648351a5d2c5a4a67 (D5-B 입력 CI 48964633856 SUCCESS)
 - 단계 1 재점검: 6개 지정 상세 문서, blob 31/31 동일, 선별 줄 범위 8개 재조회. [근거](../audits/source-analysis/README.md). 전체 파트 IN_PROGRESS.
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
@@ -18,7 +18,9 @@
 - 단계 1 보완 D3: patch/token map 4개 본문 및 선별 호출자, SA01-F16/F17 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
 - 단계 1 보완 D4: PLE/file checker/ATS 5개 본문 및 inventory blob 5/5, SA04-F12/F13/F14 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
 - 단계 1 보완 D5-A: 독립 run/prepare 및 추가 helper 8개 주요 분석, SA02-F07/SA04-F15/SA01-F18 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
-- 다음 작업(P0.4-1 세션 한정): D5-B lane_registry 및 20 installer caller mapping/누락 source, root 전체 분기, SA-04/05/06/09 안전 범위. 다른 단계 유지.
+- 단계 1 보완 D5-B: registry/conformity 잔여 및 20 installer 직접 caller index, inventory gap. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+- 다음 작업(P0.4-1 세션 한정): E1 root install 전체 분기, E2-E4, G 안전 범위 및 외부/간접 caller 연결. 다른 단계 유지.
+- 사용자 2026-12-12 명시: P0.4-1은 정적 소스 분석 및 문서 정리만 수행한다. 실제 Engine 실행, 서비스 전환, 신규 Fixture 시험 작성/실행 및 제품 코드 수정은 범위 제외. 기존 시험 소스와 기존 결과는 근거로 조회할 수 있으며 문서 CI 상태 확인은 유지. 신규 시험이나 실기 검증은 이 단계 완료 조건이 아니며 후속 Task의 검증 후보로만 기록한다. 기존 SA08-F05 수정 및 PASS 기록 보존.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 - MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(8/8이어도 적용). P0.5 착수 보류.
 

@@ -102,3 +102,6 @@ SA02-F06 (신규 상세 소스 후보 / OBSERVED_SOURCE): 탐색 결과 없음�
 
 ## P0.4-1 D5-A
 [SA-01](SA-01-INSTALL-UPDATE.md): run.sh foreground, prepare-lane.sh pending/side dispatch, install.sh marker 이전 Docker grant와 runs_beside. SA02-F07 및 SA02-F06/F05. 실제 충돌/복구 NOT_RUN.
+
+## P0.4-1 D5-B
+[SA-01](SA-01-INSTALL-UPDATE.md)의 20 installer caller 인덱스와 SA02-F05/F06/F07, prepare/run 및 registry 상태 경계 연결. 사용자 2026-12-12 명시: P0.4-1은 정적 소스 분석 및 문서 정리만 수행한다. 실제 Engine 실행, 서비스 전환, 신규 Fixture 시험 작성/실행 및 제품 코드 수정은 범위 제외. 기존 시험 소스와 기존 결과는 근거로 조회할 수 있으며 문서 CI 상태 확인은 유지. 신규 시험이나 실기 검증은 이 단계 완료 조건이 아니며 후속 Task의 검증 후보로만 기록한다. 기존 SA08-F05 수정 및 PASS 기록 보존.

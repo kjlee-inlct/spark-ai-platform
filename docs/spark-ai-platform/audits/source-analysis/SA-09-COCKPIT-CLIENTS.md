@@ -65,3 +65,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## P0.4-1 D3
 [SA-01](SA-01-INSTALL-UPDATE.md): patch-template.py 111-155 role/reminder/tool-reference 변환,233-249 revision fallback 및331-332 output write. cockpit.py 4956-4978 공통 patch 호출과 SA05-F10 pending 실패 경계. template 역할 표현과 실제 client 권한 구분. SA01-F16/F17, SA09-F03/F04 연결. 운영 NOT_RUN.
+
+## P0.4-1 D5-B
+[SA-01](SA-01-INSTALL-UPDATE.md): SA09-F09 후보, cockpit.py 4053-4076 registry import/cache 실패 빈 dict 및4314-4320 lifecycle guard. backend action 전수 검토 미완료. 사용자 2026-12-12 명시: P0.4-1은 정적 소스 분석 및 문서 정리만 수행한다. 실제 Engine 실행, 서비스 전환, 신규 Fixture 시험 작성/실행 및 제품 코드 수정은 범위 제외. 기존 시험 소스와 기존 결과는 근거로 조회할 수 있으며 문서 CI 상태 확인은 유지. 신규 시험이나 실기 검증은 이 단계 완료 조건이 아니며 후속 Task의 검증 후보로만 기록한다. 기존 SA08-F05 수정 및 PASS 기록 보존.

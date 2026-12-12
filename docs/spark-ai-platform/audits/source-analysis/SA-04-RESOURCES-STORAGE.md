@@ -80,3 +80,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 D5-A
 [SA-01](SA-01-INSTALL-UPDATE.md): engine-inputs 발견 입력/mtime/image 관측 SA04-F15, boxmem class vs admission SA04-F01/F06, CPU hogs/SMI unknown. 실제 runtime NOT_RUN.
+
+## P0.4-1 D5-B
+[SA-01](SA-01-INSTALL-UPDATE.md): registry 22 lane metadata/ports/fits 및 conformity default parser, 20 installer caller index. 호환성/정적 metadata와 실제 자원 승인 분리. SA04-F01/F06/F15 연결.
