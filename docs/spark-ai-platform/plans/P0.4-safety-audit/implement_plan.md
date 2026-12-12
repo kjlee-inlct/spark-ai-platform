@@ -13,7 +13,7 @@ Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashbo
 - [x] Trace start/stop/restart/cleanup/download/update call paths and authority.
 - [x] Inventory system paths, ports, sudoers, Docker socket, auth, CSRF and external requests.
 - [x] Map ownership and bypasses; distinguish observed source from hypotheses.
-- [ ] Review scheduled workflows and upstream URLs; propose safe migration.
+- [x] Review scheduled workflows and upstream URLs; propose safe migration.
 - [ ] Produce risk register with severity, evidence, mitigation, acceptance owner and residual risk.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
@@ -75,3 +75,7 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 1 재점검: 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f, CI 48925708592 SUCCESS. 지정 6개 상세 문서의 명시 경로/blob 31/31 일치, 선별 실제 줄 범위 8개 재조회. 초기 템플릿과 최신 검토 상태를 구분하고 기존 근거 보존. 전체 파트 IN_PROGRESS, 단계 1 범위 한정 수용 및 P0.4 4/7 유지. 실제 운영/위험 재현 NOT_RUN. 단계 5 부분 기록 보존, 다음 안전 이전 제안 수용 검토, 단계 6/7 미완료. [근거](../../audits/source-analysis/README.md).
 
 2026-12-12 사용자 범위 정정: 사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다. 기준 입력 dbc35cbbea416ed50db04de6ed3318f9716693a4 CI 48927622094 SUCCESS. 후보 그룹 125개 중 고정 인벤토리 Blob 문자열 62개 발견/63개 미발견(검토율 아님), 상세 근거 및 경계 보완을 재개한다. 다음: SA-01/02 운영 mutation 경로 및 unit/launcher의 누락 후보부터 실제 소스 대조. 단계 5 수용 보류. 신규 운영 시험 NOT_RUN.
+
+## 2026-12-12 병행 작업 및 Merge hold
+사용자 지시 2026-12-12: 다른 세션에서 P0.4-1 재점검 중. 이 세션은 단계 5~7의 독립 가능한 작업을 진행하되, 단계 1 재수용과 신규 위험/근거 대조가 끝나기 전에는 단계 7 최종 수용 및 Task DONE을 강제하지 않는다. 7/7 달성하더라도 PR #5 Merge 금지, Draft 유지, 사용자 별도 명시 승인까지 MERGE_HOLD. 기존 상시 Merge 위임에 대한 이 PR 한정 예외이며 다음 P0.5 착수/통합도 보류. 각 커밋 직전 최신 PR head를 확인하고 non-force CAS로 병행 기록을 보존한다.
+단계 5 수용: 4개 workflow의 실제 trigger/권한/runner/외부 쓰기 및 upstream bootstrap/release/mirror 이전 제안을 Installer/Security audit에 기록했고 해당 문서 commit 000418f76e2061e24113c5243b63482b5796f26c CI 48927291392 SUCCESS를 다른 세션의 재점검 기록과 대조했다. 최신 입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a CI 48928397912 SUCCESS, 병행 diff 13개 문서 경로, 단계 5 산출물 변경 없음. 단계 5는 소스 검토/제안 범위로 수용한다(단계 1 OPEN, 4/7). 실제 workflow/updater/mirror 실행 NOT_RUN. 단계 6 위험 등록부는 현재 발견된 위험 기준으로 시작하며 단계 1 신규 후보를 병합하기 전 최종 수용하지 않는다.
