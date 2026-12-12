@@ -182,3 +182,14 @@ F-B2-A 주요 삭제 및 abort 경계 기록. 잔여: registry_snapshot partial/
 - SA02-F13 (OBSERVED_SOURCE): cockpit.py 7494-7507/7514-7523/7537-7561/10515-10530. admission/startup sweep의 조회 실패=not busy와 poll unknown 처리 차이, handoff deadline 이후 lane job 잔존 가능성과 staged 파일 정리. 상태 UNKNOWN이면 보존하는 정책 및 run identity/파일 귀속, lock release와 실제 종료 구분 필요. SA02-F09/SA09 안전 경계 연결. 실제 위험 재현 없음.
 - SA02-F12 보강: abort 마지막 unsupported/fallback 분기 확인. 기존 proxy-first 보호 유지.
 F-B2-B 문서 반영 완료. SA01/02 IN_PROGRESS. 다음 F-B2-C 독립 도구 실제 호출자/잔여 plugin 및 E1 세부, F-C 수용 조건 대조. 신규 시험/실기/제품 변경 제외.
+
+## P0.4-1 F 마감 — Lifecycle 분석 산출물
+입력 800b98044a611621227a0d4a0a83369172f4a211, CI 48987847346 SUCCESS.
+| 범위 | 누적 실제 근거 | 후속 설계 판단 |
+|---|---|---|
+| CLI 및 root | A~E4: switch/prepare/run/uninstall, mode별 변화/복구 | 명시 옵션과 사전 검사 REUSE; 전역 owner 및 rollback REFACTOR |
+| systemd/launcher | A~D: 25 unit/2 launcher 및 공통 helper | 단위 실행 계약 조건부 REUSE; 독립 실행·재시작 통합 authority 필요 |
+| UI/자동 | F-B1: action table, browser journey, job lock, autoheal/zombie/autofit/boot 및 direct guard | allowlist/lock/InvocationID 조건부 REUSE; 전역 lease·실패/취소 상태 REFACTOR |
+| Cache/image/runtime/PLE | F-B2-A/B: plan/apply, refs, reader/mount, pending 및 staged cleanup | 재검사/keep/대상 제한 REUSE; 관측 UNKNOWN/공유 소유권/부분 변경 계약 보강 |
+판정: **F 산출물 마감, SOURCE_REVIEWED (주요 운영 변경 경계)**. SA02-F01~F13 및 교차 근거 보존. 실제 시험 NOT_RUN.
+명시적 미확인: 일부 간접/독립 caller, 세부 분기 및 모든 자동 경로의 전수 증명, 외부 프로세스와의 실제 경쟁 및 복구 검증. 미확인 안전 경계는 H 잔여 판정에 포함하고, 실제 구현/운영 시험은 후속 승인 범위로 구분한다. 전체 파트 수용 충족 선언 아님. F의 새 하위 단계 없이 G/H만 진행.

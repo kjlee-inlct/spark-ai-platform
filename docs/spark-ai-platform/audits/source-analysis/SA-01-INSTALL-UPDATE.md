@@ -611,3 +611,15 @@ F-A 상세 기록 완료. F-B는 dashboard lifecycle/action 및 자동 호출자
 
 ## P0.4-1 F-B2-B 교차 근거
 입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 registry/keep/cache/PLE/pending/image/자동 cleanup 내부 근거. SA02-F10~F13, SA04-F05/F10/F12/F13, SA05-F10 및 SA01-F28 연결. install.sh 3573-3585의 auto-continue major migration 직접 호출 확인(기존 E1-B 보존); plugin 내부/독립 도구 전체 caller 및 E1 세부는 F-B2-C. 문서만.
+
+## P0.4-1 F 마감 — 설치·업데이트 분석 산출물
+입력 800b98044a611621227a0d4a0a83369172f4a211, CI 48987847346 SUCCESS. 사용자 진행 범위 조정: F-B2-C를 별도 분석 단계로 추가하지 않는다. A~F-B2-B 근거는 보존한다.
+| 범위 | 누적 실제 근거 | 후속 설계 판단 |
+|---|---|---|
+| Root 4개 | E1~E4: bootstrap/update/install/uninstall/switch 주요 분기, 파일 및 권한 변경, 실패/복구 | 기존 옵션/검사 조건부 REUSE; plan/no-service 의미 및 transaction/rollback REFACTOR |
+| Lane installer 20개 | C/D5: mode/caller/helper 및 설치·준비·복구 | pin/검사/준비 분리 조건부 REUSE; 통합 authority REFACTOR |
+| Fetch/build/patch/helper | D1~D5, E1~E4, F-A: cache/PLE/refs/image 및 patch | hash/manifest/필수 파일 검사 REUSE; identity/경합/원자성 보강 |
+| Dashboard/agent 및 host 독립 도구 | F-A, F-B1/B2: 설정/권한/서비스/health/삭제 | allowlist/visudo/credential 보호 REUSE; 부분 실패/복구 계약 보강 |
+| 외부 bootstrap/update/mirror | E2 및 기존 SA08 단계5 근거 | 고정 provenance 및 변경 승인 계약 필요 |
+판정: **F 산출물 마감, SOURCE_REVIEWED (주요 운영 변경 경계)**. 기존 SA01-F01~F28 근거와 SA02/04/05/08/09 교차 링크 유지. 실제 시험 NOT_RUN.
+명시적 미확인: E1 세부 행/일부 간접 helper 분기, 독립 도구의 전체 caller 역추적, OpenCode plugin 내부, 나머지 외부 bootstrap 세부 경로. 이 범위는 검토 완료로 표시하지 않는다. plugin의 일반 기능은 P7, 출처/라이선스는 P0.5, 설치/권한 관련 미확인 안전 경계는 H에서 잔여 상태로 명시한다. 기존 전체 파트 수용 게이트를 충족했다고 단정하지 않는다. F 이후 새로운 하위 분석 단계 생성 금지; G/H만 진행.

@@ -159,3 +159,6 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 2026-12-12 P0.4-1 F-B2-A: 입력 0b21964fbcced11b00d6d0847c5b08461ef83add, CI 48985512923 FAILURE(layout 검사: F-B1 상태 문서 6개 이동 경로 축약 표현). 해당 표현만 정정, 테스트/제품 변경 없음. cockpit/registry 삭제 계획·실행, reader/mount, shared refs, abort/flush/smoke/startup sweep 주요 근거 및 SA02-F10~F12 후보 기록. 다음 F-B2-B registry_snapshot/runtime helpers/image_plan/video busy 및 독립 도구 호출자와 E1 잔여, F-C/G/H. 단계1 OPEN, 5/8, MERGE_HOLD. 신규 시험/실기/제품 변경 제외, 위험 등록부 및 다른 단계 미변경.
 
 2026-12-12 P0.4-1 F-B2-B: 입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2, CI 48985940240 SUCCESS(이전 문서 경로 정정 확인). 직전 실제 registry/PLE/cache/image/pending/video busy 및 cleanup 분석을 영구 문서에 반영; 기존 SA02-F10~F12/SA04/05 후보 보강, 신규 SA02-F13. 다음 F-B2-C 독립 도구 호출자/plugin 및 E1 세부 잔여, F-C/G/H. 단계1 OPEN, 5/8, MERGE_HOLD. 문서 전용, 신규 시험/실기/제품 변경 제외, 위험 등록부/다른 단계 미변경.
+
+## 2026-12-12 P0.4-1 F 마감 및 범위 동결
+입력 800b98044a611621227a0d4a0a83369172f4a211, CI 48987847346 SUCCESS. 최신 P0.4-8 계획 표기 정정 보존. 사용자 요청에 따라 F-B2-C 별도 진행 취소, A~F-B2-B 분석 기록 보존. F 산출물(SA-01/02 주요 mutation 경계/재사용 판단/잔여 범위) 정리 완료. 이후 G(4개 안전 범위 정리), H(최종 근거/정합성/수용 판정)만 진행하며 새 하위 단계 생성 금지. 기존 전체 수용 조건은 역사 및 현재 판정 기준으로 보존하고 미확인 안전 범위를 REVIEWED 또는 PASS로 승격하지 않는다. F 산출물 완료와 전체 파트 수용 구분; SA01/02 상태 IN_PROGRESS 유지, H에서 실제 근거 및 명시적 미확인으로 최종 판정. 신규 시험/제품/운영 제외, 위험 등록부/타 단계 미변경. 단계1 OPEN, 5/8, MERGE_HOLD.
