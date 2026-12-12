@@ -18,6 +18,8 @@ Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashbo
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
+- [x] P0.4-8: 최초 세 외부 저장소 상세 비교 분석 및 설계 근거 영구 보존. [연구 인덱스](../../research/README.md), R-01~R-03, C-01~C-10, D-01~D-04, 문서 규약 및 후속 계획 연결. 복원 범위 원격 검증과 CI 근거는 아래 단계 8 기록 참조.
+
 ## P0.4 필수 분석 마감 게이트
 사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다.
 [파트별 필수 마감 범위 및 누락 후보](../../audits/source-analysis/README.md)를 단계 1 재수용과 단계 7 종료에 적용한다. SA-01/02 전체, SA-04/05/06/09 P0.4 안전 범위와 SA-08 단계 5 범위의 소스 근거/분기/권한/부작용/실패/위험 및 제외 근거를 확인한다. 이후 단계에서 실제 변경이 발견되면 기존 수용도 재검토한다. 기존 체크리스트 및 이전 기록은 삭제하지 않는다.
@@ -85,3 +87,10 @@ Start at first unchecked item after dependency verification. Update [master chec
 P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI 후보 4, 수정 결함 1). 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 상세 문서 명시 ID 48개 대조, 누락 0, 중복 0. 잠정 severity/수용 책임 Task/완화/수용 조건/잔여 위험. 단계 1 병행 신규 근거 최종 대조 전 단계 6 미완료, 4/7 유지. MERGE_HOLD.
 
 2026-12-12 단계 1 보완 B: 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 20개 installer parser/render/install/remove, systemd 27 template 주요 생성 호출자, 추가 3 unit 호출자 및 공통 helper/pending 전환 근거 기록. SA05-F10 후보 추가, 단계 6 초안 53개에 신규 후보 1개 반영(54개, 최종 대조 미완료). 단계 1 OPEN, 전체 4/7, MERGE_HOLD 유지. 다음: 20개 installer 모드별 실제 부작용/실패/복구와 공통 helper 내부, root get/install/uninstall/switch 전체 분기. 운영 NOT_RUN. [근거](../../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+## P0.4-8 — 최초 외부 비교 분석 영구 보존 (2026-12-12 사용자 지정)
+- 상태: DONE / SOURCE_ONLY 문서 복원 범위. 작업 브랜치 및 PR은 상위 P0.4와 동일: docs/p0.4-safety-audit, PR #5 Draft.
+- 산출물: [연구 인덱스](../../research/README.md), 신규 18개 및 기존 보강 21개 Markdown 파일. 원본별 분석 3, 기능 비교 10, 결정 근거 4, 인덱스 1. 문서 규약 11절, P0.5~P0.7/P1~P8 계획 연결.
+- 수용 근거: 커밋 ae6169018272c3b738dedbe8d210bf114dc86d76, parent 1d57c43baf55ac24c6123f3c37a9fbbda34f5c3e, 원격 diff 39개 Markdown, 삭제/제품 코드/CI 설정 변경 0. platform-ci run 48931132991 SUCCESS (정책/구조·링크/인벤토리/명시 revision 안전 회귀/문법 검사); 선택적 history-evidence/p03-runner-probe SKIPPED.
+- 범위 제한: 최초 원시 응답 전체 및 정확한 당시 외부 SHA/줄 범위 일부 미확인. 이번 조회 메타데이터와 초기 복원 기록 분리. 실제 외부 파일별 재감사, 라이선스 허용 판단, 정식 ADR 및 운영 인증은 P0.5 이후 기존 계획 유지. P0.4-8 완료는 해당 후속 Task 완료를 뜻하지 않는다.
+- 기존 단계 1~7 및 과거 7개 기준 수용 기록 보존. 단계 8 추가 후 현재 5/8; P0.4 상위 Task IN_PROGRESS. 단계 7 최종 수용 시 신규 단계 8의 링크/근거도 대조한다. 단계 8은 병행 문서 작업으로 수행했으며 별도 브랜치/PR을 생성하지 않는다. PR #5 MERGE_HOLD는 8/8이어도 사용자 별도 명시 승인 전 유지. P0.5 착수 보류.

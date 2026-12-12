@@ -1,7 +1,7 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
-- 활성 Task: P0.4 / IN_PROGRESS (4/7; 단계 1 재점검 병행)
+- 활성 Task: P0.4 / IN_PROGRESS (5/8; 기존 단계 1~7 병행 작업 유지)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
 - 직전 확인 head: e0f06475fd02bc6899cef773f9d34bcd077a4e63 / CI 48930578679 SUCCESS
@@ -13,9 +13,9 @@
 - 단계 1 보완 B: 20개 installer parser 및 27 template 생성 호출자, pending 전환; [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md), SA05-F10.
 - 다음 작업: 20개 installer 모드별 부작용/실패/복구 및 공통 helper 내부, root get/install/uninstall/switch 전체 분기. 병행 단계 6 등록부 초안 54개, 신규 근거/ID/책임/심각도 최종 대조 및 단계 7 준비.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
-- MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(7/7이어도 적용). P0.5 착수 보류.
+- MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(8/8이어도 적용). P0.5 착수 보류.
 
-- 병행 문서 보강(사용자 지시): [외부 비교 분석 인덱스](../research/README.md) 및 상세 기록 추가. P0.4 단계/다음 작업/PR #5 MERGE_HOLD 유지. P0.5~P0.7 및 P1~P8 계획에 후속 검증을 배치했으며 P0.5 착수 아님.
+- P0.4-8 DONE (사용자 지정, 문서 복원 범위): [외부 비교 분석 인덱스](../research/README.md) 및 상세 기록 추가. 기존 단계 1~7 판정/다음 작업/PR #5 MERGE_HOLD 유지. 근거 ae6169018272c3b738dedbe8d210bf114dc86d76 / CI 48931132991 SUCCESS. P0.5~P0.7 및 P1~P8 계획에 후속 검증을 배치했으며 P0.5 착수 아님.
 
 ## 이전 기록 (현재 지시 아님)
 # 현재 작업 재개 위치

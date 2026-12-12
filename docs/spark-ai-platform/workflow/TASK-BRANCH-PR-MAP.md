@@ -77,3 +77,5 @@ These are initial names and sequential dependencies within each phase; prior pha
 
 ## PR tracking record
 For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.
+
+P0.4-8은 상위 P0.4 내부 단계(외부 비교 분석 보존)이며 동일 브랜치 docs/p0.4-safety-audit / PR #5 Draft를 사용한다. 별도 leaf Task 브랜치/PR은 생성하지 않는다. 기존 PR #5 MERGE_HOLD 및 P0.5 착수 보류 유지.
