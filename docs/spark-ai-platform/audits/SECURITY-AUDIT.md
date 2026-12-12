@@ -109,3 +109,19 @@ sudoers blob 2aa858a7c2c33ed445b9aa6fdf3ae05f7907756e의 실제 행을 JS로 NOP
 
 ### 단계 3 수용 판정
 시스템 경로, port/bind, sudoers, Docker socket, auth, CSRF, 외부 요청 및 credential의 소스 인벤토리 범위를 충족. 실제 설치 환경/전체 의존 라이브러리 내부 포트/동적 socket 및 effective 권한은 미관측으로 유지. P0.4 감사 전체 IN_PROGRESS, 단계 4~7 원래 조건 유지. 입력 CI 48919332235 SUCCESS, 기준 merge 대비 compare 17개 문서 전용, too_large 아님. 기존 문서의 핵심 경로/credential/port 항목 9개 문자열 대조 일치; 영문 external 문자열 없음은 한글 외부 요청 섹션으로 확인(별도 기능 시험 아님). 신규 운영/부정 시험 NOT_RUN. 다음 단계 4 ownership/bypass에서 관측과 가설을 구분한다.
+
+## 9. 단계 4 권한/인증 경계 매핑
+입력 f2debf6925235253462bf4bf1dfacf193d0a9101. 아래는 실제 확인한 코드 분기와 후속 가설을 구분한 기록이다. 우회 성공을 재현하지 않았다.
+
+| 경계 | OBSERVED_SOURCE | HYPOTHESIS / 기존 위험 |
+|---|---|---|
+| 사용자 → Docker | lanes/lanes.sh d75c47ba8ab76d76bab06bbda481a70a25d92814:1183-1217. socket/group 검사 및 기본 grant=yes, sudo group 부여 | 관리 앱의 권한 제한과 daemon 권한 별개; 별도 승인 및 제한 broker 필요. SA05-F07 |
+| 사용자 → privileged unit | cockpit.py 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:5067-5077, sudo install stage/daemon-reload 별도 실행 | 고정 argv만으로 stage 내용 및 소유권 신뢰를 보장하지 않음. SA05-F02/F08 |
+| Gateway → engine | servers/keepalive-proxy.py bc2de50ed1c94f623475da4e550037740924ba8d:1496-1680. optional client map/upstream key, 공개 route 및 client allowlist, shared key 모드 | direct engine 경로 및 operator/client 역할 분리 검토. SA06-F01/F02 |
+| Direct vLLM | servers/vllm_engine_auth.py 551098e29beb6a9fb8cf9fa9d31941cf84b5ddbe:23-64. key digest, Bearer, health/metrics 및 OPTIONS 예외 | 실제 engine route/namespace에 따른 예외 범위 확인 필요. SA06-F05 |
+| Sidecar | 기존 단계 3 loopback/keyless 및 scheduler 제한 근거 | loopback은 동일 host actor 인증 자체가 아님. SA06-F01/F02/F05와 교차 검토 |
+| Cockpit | cockpit.py 10240-10278,10341-10351. body 앞 인증, login origin 검사, CSRF kind/time/HMAC 검증 | session binding 및 역할/권한 분리 검토. SA09-F01/F02 |
+| Agent relay | dashboard/agent_relay.py ffd095efcde3bcf119f4d779bd14b43325c3cf3d:179-219,520-556,632-665. origin gate, cookie, 제한 public GET, upstream Basic 주입, scrub, stream timeout 없음 | upstream 직접 경로/세션 변경/장시간 연결과 agent 권한 검토. SA06-F03/F04, SA09-F05 |
+| Peer | 기존 단계 3 별도 TLS trust realm | peer 권한과 local operator 권한 분리 검토. SA06-F06 |
+
+기존 방어 기능을 제거하지 않는다. 목표 권한 모델은 operator/client/agent/peer/automation 별도 role, 자원별 변경 승인, credential scope 및 감사 증거를 분리한다. 실제 privilege escalation, 인증 우회 및 network 시험 NOT_RUN. 단계 4 소스 매핑 범위 완료, 전체 감사 IN_PROGRESS.

@@ -82,3 +82,20 @@ SA05-F09 후보: 독립 privileged extras의 시스템 정책 변경 및 복구 
 | Image | cockpit.py 487-518,8474-8526,8534-8577. run은 rc/ok 기록; image_plan의 ps -a 출력은 상태 확인 없이 사용, 삭제 후 inspect에서 rc=None만 별도 거부하고 gone=not answered | SA04-F08 신규 후보: 일반 nonzero 오류와 실제 부재를 혼동할 가능성. 부정 fixture 및 실제 삭제 없는 검증 필요. |
 
 위 관측은 코드 분기 확인이며 실제 충돌/삭제/권한 우회 재현이 아니다. Docker 조회 실패의 의미를 PRESENT/ABSENT/UNKNOWN으로 분리하는 계약을 후속 P2/P3/P5에서 검토한다. UNKNOWN에서는 변경 금지; 기존 보호 기능 보존. 다음 단계 4: 권한/인증 우회 경계와 소유권 식별자/증거 매트릭스 확대. 단계 4 미완료.
+
+## 2026-12-12 단계 4: 소유권 식별자 및 독립 권한 경계
+입력 f2debf6925235253462bf4bf1dfacf193d0a9101, CI 48923459230 SUCCESS. 아래 목표 계약은 설계 제안이며 기존 구현으로 주장하지 않는다.
+
+| 자원 | 현재 관측 근거 | 목표 식별자/변경 전 확인 | 독립 경로 및 기존 위험 |
+|---|---|---|---|
+| Unit / process | unit 상태, lifecycle snapshot | machine/boot ID, unit, invocation ID, PID 시작 시각, cgroup, generation | systemctl, installer, systemd Restart; SA05-F03/F04, SA09-F03/F04 |
+| Container / image | 이름, inspect ID, tag/digest | daemon/context identity, full container ID, image digest, 관리 label, generation | 직접 Docker, foreground, name 기반 cleanup; SA02-F02, SA05-F03/F07, SA04-F08 |
+| GPU / port | nvidia-smi PID/comm, cgroup, ss | device identity, PID/starttime, namespace, socket inode/address, admission lease | 외부 process, Docker, 독립 CLI; SA04-F02, SA02-F02 |
+| Repository / blob | repo/revision, ref, reader/mount 관측 | canonical root, device/inode, revision/digest, 공유 참조 및 reader lease | 직접 fetch/patch/delete, 공유 cache; SA04-F07, SA02-F03 |
+| PLE / runtime | path, mount, table/manifest, process | mount identity, canonical path, content hash, generation, runtime lease | 독립 prepare 및 사용자 FS; SA04-F04/F05/F07 |
+| Job / authorization | JOB_LOCK, origin, session, enum | actor/role, request ID, operation ID, resource binding, expiry, durable journal | 브라우저 다중 job, agent, CLI; SA09-F03/F04/F06/F07/F08 |
+
+권한은 관측의 성공 또는 이름 일치만으로 부여하지 않는다. 목표 계약은 UNKNOWN/STALE/CONFLICT에서 변경 거부, 변경 전 증거 재검증 및 동일 lease 내 실행, 완료 후 독립 관측, 실패 시 journal 기반 정리. 실제 운영 인증 및 lease 구현은 후속 Task 대상이다.
+
+### 단계 4 범위 수용
+기존 소스의 실행 주체/자원 관측 및 독립 경로를 위 표와 앞선 근거에 연결하고, 인증/권한 경계는 [Security audit](SECURITY-AUDIT.md)의 단계 4 절에 연결한다. 모든 가설은 재현 전 후보이며 SA08-F05만 별도 원본 재현/수정 검증 이력이 있다. 입력 compare: develop 기준 22개 변경, 제품 소스/시험/CI 변경은 사용자 승인 SA08-F05 관련 3개 경로뿐, 나머지 영구 문서. 단계 4 소스 매핑 범위 수용; 실제 우회, 경쟁, 삭제, 권한 검증 NOT_RUN. 단계 5~7 유지.

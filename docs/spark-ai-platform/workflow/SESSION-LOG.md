@@ -178,3 +178,6 @@ P0.4 3/7 유지; 단계 4 ownership/bypass 재개.
 
 ## 2026-12-12 - P0.4 단계 4 초기 매핑
 입력 fd3faf30ba7ea241a98c654d993ba1657762b80a, PR #5 Draft, CI 48921627644 SUCCESS. SA08-F05 종료 CI 확인. Runtime/GPU/port/storage 관측과 가설 분리, SA04-F08 후보. 3/7 유지. 다음 권한/인증 우회 및 식별자/증거 매트릭스. 운영 NOT_RUN.
+
+## 2026-12-12 - P0.4 단계 4 수용
+입력 f2debf6925235253462bf4bf1dfacf193d0a9101, PR #5 Draft, CI 48923459230 SUCCESS. 자원 식별자 목표 및 실제 관측/가설, 권한/인증 독립 경계 매핑. compare 22개 경로, SA08-F05 승인 변경 3개 및 문서. 단계 4 범위 한정 수용(4/7). 실제 우회 및 운영 NOT_RUN. 다음 단계 5 workflow/upstream.

@@ -104,3 +104,6 @@ PR #5 Draft, P0.4 3/7. 사용자 승인으로 YaRN 명시 revision fail-closed �
 
 ## P0.4 단계 4 초기 매핑
 PR #5 Draft, 3/7. SA08-F05 종료 CI 48921627644 SUCCESS. Runtime/GPU/port/storage 매핑 및 SA04-F08 후보 추가. 다음 권한/인증 우회, 식별자/증거 매트릭스 및 수용 검토. 최신 head CI 확인.
+
+## P0.4 단계 4 수용
+PR #5 Draft, 4/7. Runtime/Security audit에 소유권/독립 권한/인증 경계 및 목표 식별자 계약 기록. 다음 단계 5 scheduled workflow/upstream URL 및 안전 이전 제안. 직전 CI 48923459230 SUCCESS, 신규 head 확인.

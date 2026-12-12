@@ -98,3 +98,5 @@ lanes/engine-secrets.sh / 4e25f3b2afcd10fae1037b08633761e22f3303be, 줄 10-27: a
 기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. lanes/lanes.sh / d75c47ba8ab76d76bab06bbda481a70a25d92814: 331-358 unit_put (동일 내용, pending, 의존성 변경, sudo install/touch, 개별 실패 반환); 1165-1217 docker_session/docker_grant (socket 오류 및 group 확인, DOCKER_GRANT=no 거부, 기본 yes에서 sudo usermod 후 그룹 확인과 재실행). SA05-F07: Docker 그룹 부여는 root-equivalent 권한 경계로 별도 승인 및 broker 설계 검토 (P3/P8). SA05-F08: pending/설치/mtime 변경의 부분 실패 및 복구 계약 검토 (P3/P8). 실제 sudo, group 변경, Docker 실행 NOT_RUN.
 
 P0.4 단계 2 추가: 독립 privileged extras의 설치/제거 및 시스템 정책 변경을 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 기록. SA05-F09 후보(P3/P8). 실제 시스템 변경 NOT_RUN.
+
+P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md) 및 [Security audit](../SECURITY-AUDIT.md)에 현재 관측/독립 권한 경계와 목표 식별자 계약 연결. 기존 후보 유지, 실제 권한 시험 NOT_RUN.

@@ -12,7 +12,7 @@ Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashbo
 - [x] 소스 분석 체크포인트 (SA-01, SA-02, SA-04, SA-05, SA-06, SA-09): 설치·권한·보안 감사 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 소유권, 실패 처리, 외부 부작용.
 - [x] Trace start/stop/restart/cleanup/download/update call paths and authority.
 - [x] Inventory system paths, ports, sudoers, Docker socket, auth, CSRF and external requests.
-- [ ] Map ownership and bypasses; distinguish observed source from hypotheses.
+- [x] Map ownership and bypasses; distinguish observed source from hypotheses.
 - [ ] Review scheduled workflows and upstream URLs; propose safe migration.
 - [ ] Produce risk register with severity, evidence, mitigation, acceptance owner and residual risk.
 
@@ -63,3 +63,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 기존 체크리스트 3/7 유지, 단계 4 재개.
 
 2026-12-12 단계 4 부분 체크포인트: Runtime/GPU/port/storage 관측과 가설 분리, SA04-F08 후보. 입력 fd3faf30ba7ea241a98c654d993ba1657762b80a CI 48921627644 SUCCESS. 단계 4 미완료, 3/7 유지. 운영 NOT_RUN.
+
+2026-12-12 단계 4 수용: 소유권/독립 실행/권한·인증 경계의 소스 관측과 가설 분리 및 목표 식별자 계약. 입력 f2debf6925235253462bf4bf1dfacf193d0a9101 CI 48923459230 SUCCESS, compare 22개 경로(SA08-F05 승인 변경 3개 및 문서). 실제 우회/운영 NOT_RUN. 4/7, 단계 5~7 유지.
