@@ -1,0 +1,35 @@
+# D-03 - 소스 재사용 후보 및 허용 경계
+
+- 상태: ACTIVE (초기 비교 기록 복원; 외부 소스 재감사 미완료)
+- 관련 Task: P0.5, P0.6
+- 복원 기준: 2026-12-12, 최초 프로젝트 선정 대화의 보존된 분석 기록. 정확한 당시 외부 revision/줄 범위가 없는 내용은 HISTORICAL_REVIEW로 한정한다. 신규 실행 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+| 원본 | 경로/기능 후보 | 초기 판정 | 필요한 근거 |
+|---|---|---|---|
+| Alzeo | Lane scripts, systemd templates, installer/update/uninstall | KEEP/ADAPT 후보 | inherited MIT/기능/호출권한 |
+| Alzeo | lifecycle.py, keepalive-proxy.py | EXTEND/REFACTOR 후보 | state/auth/SSE/ownership 회귀 |
+| Alzeo | ckpt-fetch.py, gguf-fetch.py, engine preflight/ATS | KEEP/ADAPT 후보 | revision/hash/PLE/경계 |
+| Alzeo | cockpit, diagnostics, bench, tests | KEEP/EXTEND 후보 | 안전/호환/검증 |
+| Spark Studio | forge.py, registry.py, recipe_guard.py | MIT 감사 후 ADAPT 가능 | 실제 license/commit/파일/의존성 |
+| Spark Studio | bench.py, benchy.py, tooleval.py, taskbench.py | 감사 후 ADAPT 가능 | fixture/벤치 조건/데이터 |
+| Spark Studio | agents.py, recipe_brain.py, agentlab.py | 격리 제안 기능 후보 | terminal/CLI/로그 권한 분리 |
+| Spark Studio | oomguard.py, recovery.py, doctor.py | 설계 및 감사 후보 | 실제 소유권/권한/복구 |
+| Orchestration Stack | gpu_admission.py 및 hooks, launcher, recipe import | DESIGN_ONLY / 코드 복사 BLOCKED | 라이선스 원문 및 명시적 허가 없으면 독립 구현 |
+| 공식 upstream | LiteLLM, llama-swap, SparkRun, engines | DEPENDENCY 후보 | 개별 라이선스·버전·보안·호환 |
+
+P0.5에서 각 후보에 immutable revision, source path/blob/줄, SPDX/notice, 수정 내용, dependency/assets/model terms, test evidence를 기록한다. 원본 전체 복사나 고유 소스 표현 재현을 허용하지 않는다. 이 문서는 승인 목록이 아니다. [원본 출처](../../SOURCE-PROVENANCE.md), [라이선스](../../THIRD-PARTY-LICENSES.md), [SA-10](../../audits/source-analysis/SA-10-PROVENANCE-LICENSE.md).
+
+## P0.4-8 재점검 D — 기존 재사용 후보 경로와 확인 근거 연결 (2026-12-12)
+출처: 첨부 최초 분석 2.3/2.5/2.6/3.3/3.6/4.8절 및 13:49 응답의 라이선스·통합 제안. 기존 후보를 구체화할 뿐 파일별 허용 확정은 P0.5에 남긴다.
+
+| 원본 | 기존 후보의 구체 경로 또는 식별자 | 참조 및 한계 |
+|---|---|---|
+| Alzeo | dashboard/lifecycle.py: derive_state, parse_boot_log, eta_for, pool_shortfall | [R-01](../repositories/ALZEO-ANALYSIS.md)의 재점검 C: blob 및 선언 위치 확인, 내부 전체 계약 미감사 |
+| Alzeo | servers/keepalive-proxy.py, lanes/engine-preflight.sh, lanes/flash-ats-check.sh, lanes/ckpt-fetch.py, lanes/gguf-fetch.py | R-01 기존 경로 후보, 이 재점검에서 해당 파일의 신규 재사용 허용 판단 없음 |
+| Studio | oomguard.py: protect_self, deprioritize; recipe_guard.py: lint, snapshot_file, file_snapshot_restore | [연구 인덱스](../README.md)의 재점검 A: blob 및 선언 위치 확인 |
+| Studio | recovery.py: clear_finished_runs, clean_containers, reset_registry, wipe_db | [R-02](../repositories/SPARK-STUDIO-ANALYSIS.md)의 재점검 C; prefix/confirmation만으로 소유권·안전 완전성 입증 불가 |
+| Studio | server.py, runners.py, docker_recipe.py, engine_images.py, forge.py, recipe_brain.py, registry.py, recommend.py, agents.py, agentlab.py, hermes_terminal.py, bench.py, benchy.py, tooleval.py, taskbench.py | R-02 최초 파일 지도. 실제 재사용 대상 확정 및 의존성·자산 라이선스 확인은 후속 |
+| Orchestration | LiteLLM/gpu_admission.py: GPUAdmission, GPULease; LiteLLM/gpu_priority_hook.py, headroom_hook.py, complexity_hook.py, priority_hook.py, pin_guard.py | [연구 인덱스](../README.md)의 재점검 A에서 admission 선언 확인; hooks는 최초 경로 후보, 직접 코드 복사 BLOCKED |
+| Orchestration | llama-swap/scripts/launch-vllm-auto.sh, guard-large-model.sh, guard-flashnext-memory.sh; scripts/recipe_tool.py: build_block_from_sparkrun, apply_stack, cmd_import_sparkrun; scripts/recipe.sh, pin-model.sh | [R-03](../repositories/ORCHESTRATION-STACK-ANALYSIS.md)의 재점검 C에서 launcher 및 converter 확인; 나머지는 역사적 후보, 모두 DESIGN_ONLY |
+
+공식 LiteLLM/llama-swap/SparkRun의 별도 upstream 의존성 검토와 Orchestration 프로젝트 소스 재사용은 구분한다. 이 표의 식별자는 원본 탐색 및 후속 근거 추적용이며 구현·복사 권한을 부여하지 않는다. MIT 메타데이터와 개별 파일/의존성/모델/자산의 실제 라이선스 조건 역시 구분한다. 실행 및 라이선스 전수 감사 NOT_RUN.

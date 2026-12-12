@@ -9,7 +9,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.2 | Source inventory and history parity | DONE | P0.1,GOV-01 | [plan](docs/spark-ai-platform/plans/P0.2-inventory/implement_plan.md) | `docs/p0.2-source-inventory` | #2 MERGED |
 | [x] | GOV-02 | Task closure consistency correction | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/GOV-02-task-closure/implement_plan.md) | `docs/gov-02-task-closure` | Merge 대상 |
 | [x] | P0.3 | CI and CPU baseline | DONE | P0.2,GOV-02 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | #3 종료 산출물 수용 / 통합 대상 (원격 확인) |
-| [ ] | P0.4 | Installer, ownership and security audit | TODO | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | PLANNED |
+| [ ] | P0.4 | Installer, ownership and security audit | IN_PROGRESS | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 Draft |
 | [ ] | P0.5 | External source and license audit | TODO | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | PLANNED |
 | [ ] | P0.6 | Lane mapping and ADRs | TODO | P0.3,P0.4,P0.5 | [plan](docs/spark-ai-platform/plans/P0.6-lane-mapping/implement_plan.md) | `docs/p0.6-lane-mapping` | PLANNED |
 | [ ] | P0.7 | P1 scope and acceptance | TODO | P0.6 | [plan](docs/spark-ai-platform/plans/P0.7-p1-scope/implement_plan.md) | `docs/p0.7-p1-scope` | PLANNED |
@@ -59,3 +59,35 @@ See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 구현 전 기존 분석과 기준 SHA를 확인하고 검증 후 변경 근거를 누적한다. 기존 기록을 삭제하거나 요약으로 대체하지 않는다.
 
 종료 규칙: 해당 Task PR의 최종 head에서 DONE/8개(또는 해당 계획의 전체) 체크 및 상태 문서를 일치시킨다. DONE은 수용된 작업 산출물 상태이며 PR 통합 여부는 별도 필드와 원격 PR 기록으로 구분한다. 미발생 merge SHA 또는 MERGED 상태는 예측 기록하지 않는다. GOV-02의 완료 표시는 이 정정 PR의 수용 대상이며 통합 결과는 원격 확인한다.
+
+P0.4 사용자 승인 결함 보완: SA08-F05 SOURCE_ONLY CLOSED / PASS (수정 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, CI 48921488203 SUCCESS); P0.3 원본 FAIL 이력 보존. P0.4 3/7 유지, 다음 단계 4. 운영 미인증.
+
+2026-12-12 최신 P0.4: 4/7, 위 SA08-F05 종료 시점 3/7은 역사적 기록. 단계 1 재점검 [근거](docs/spark-ai-platform/audits/source-analysis/README.md). PR #5 Draft, 단계 5 부분 기록 수용 검토 다음, 단계 6/7 미완료.
+
+2026-12-12 P0.4 범위 정정: 사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다. [필수 마감 범위](docs/spark-ai-platform/audits/source-analysis/README.md). 단계 1의 미완료 분석부터 진행한다.
+
+사용자 지시 2026-12-12: 다른 세션에서 P0.4-1 재점검 중. 이 세션은 단계 5~7의 독립 가능한 작업을 진행하되, 단계 1 재수용과 신규 위험/근거 대조가 끝나기 전에는 단계 7 최종 수용 및 Task DONE을 강제하지 않는다. 7/7 달성하더라도 PR #5 Merge 금지, Draft 유지, 사용자 별도 명시 승인까지 MERGE_HOLD. 기존 상시 Merge 위임에 대한 이 PR 한정 예외이며 다음 P0.5 착수/통합도 보류. 각 커밋 직전 최신 PR head를 확인하고 non-force CAS로 병행 기록을 보존한다.
+단계 5 소스 검토/이전 제안 수용, 현재 4/7 (단계 1 OPEN, 단계 2~5 DONE). 단계 6/7 진행 중에도 병행 근거 보존 및 최종 수용 재대조.
+
+2026-12-12 P0.4 단계 1 보완 A: 입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a, CI 48928397912 SUCCESS. systemd 25 unit/2 launcher 실제 조회 및 고정 인벤토리 blob 27/27 일치, 추가 unit 3개 조회. SA-05에 지시문·선별 launcher 내부 및 위험 근거 누적, SA04-F09 후보 추가. 단계 1 OPEN, 전체 4/7(병행 단계 5 수용 유지), 운영 NOT_RUN. 다음 단계 1: SA-01/02 installer 모드·helper 및 unit/launcher 렌더·설치 호출자, 제거·복구 분기. 병행 단계 6 위험 등록부에 신규 후보 최종 대조 필요. MERGE_HOLD 유지. [근거](docs/spark-ai-platform/audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).
+
+2026-12-12 단계 1 보완 B: 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 20개 installer parser/render/install/remove, systemd 27 template 주요 생성 호출자, 추가 3 unit 호출자 및 공통 helper/pending 전환 근거 기록. SA05-F10 후보 추가, 단계 6 초안 53개에 신규 후보 1개 반영(54개, 최종 대조 미완료). 단계 1 OPEN, 전체 4/7, MERGE_HOLD 유지. 다음: 20개 installer 모드별 실제 부작용/실패/복구와 공통 helper 내부, root get/install/uninstall/switch 전체 분기. 운영 NOT_RUN. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+## 외부 비교 분석 체크포인트 (2026-12-12)
+[외부 연구 인덱스](docs/spark-ai-platform/research/README.md) 및 [채택 추적표](docs/spark-ai-platform/research/decisions/FEATURE-ADOPTION-MATRIX.md)를 추가한다. P0.5: R-01~03/D-03 exact source/license, P0.6: C-01~10/D-01~04 비교 및 ADR, P0.7: 기능/계약/Task/검증 추적, P1~P8: 각 계획의 관련 기능 구현 전 재검토. 기존 Task ID, 완료 상태, 의존성 및 기존 수용 조건 유지. P0.4의 단계 변경 없음, PR #5 MERGE_HOLD 및 P0.5 착수 보류 유지.
+
+2026-12-12 사용자 지정: [P0.4-8](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) 최초 외부 비교 분석 영구 보존을 상위 P0.4의 8번째 내부 단계로 등록. 문서 복원 범위 DONE (커밋 ae6169018272c3b738dedbe8d210bf114dc86d76, CI 48931132991 SUCCESS). 기존 단계 1~7 및 역사적 7개 기준 기록 보존, 현재 5/8. P0.4 IN_PROGRESS, PR #5 Draft/MERGE_HOLD(8/8에도 적용), P0.5 착수 보류. 별도 브랜치/PR 없음. 외부 정밀 재감사는 후속 계획 유지.
+
+2026-12-12 P0.4-1 보완 C1: 사용자 지시로 이 세션은 P0.4-1 소스 분석만 진행한다. 입력 ae6169018272c3b738dedbe8d210bf114dc86d76, CI 48931132991 SUCCESS. 7/20 installer(clipstral/embeddings/OCR/image/image-h3/video/speech) mode 내부 주요 변경·실패·복구 근거와 SA01-F11/F12 소스 후보 기록. 20개 parser/27 template 기존 근거 유지. 다음: 남은 13개 text installer 및 공통 helper, root 전체 분기 및 다른 SA 안전 범위. 단계 1 OPEN; 병행 단계 8 수용으로 5/8 유지, 다른 단계 판정/위험 등록부/제품/운영 변경 없음. MERGE_HOLD 유지. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 보완 C2: 입력 23604a99e945d5fcfda119813b6de7e437961ed0, CI 48931809717 SUCCESS. 나머지 13개 엔진 installer의 주요 mode 내부 변경/실패/복구 및 공통 helper 선별 근거 분석, C1 포함 20/20 주요 mode 경계 기록. SA01-F13/F14 상세 소스 후보, 기존 SA02/04/05 근거 보강. 전체 helper/root 및 다른 SA 안전 범위 미완료. 다음: 공통 fetch/patch/PLE/file-checker/cleanup helper 전수 및 root 분기. 단계 1 OPEN, 다른 단계 판정 및 위험 등록부/제품/운영 변경 없음, MERGE_HOLD 유지. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 보완 D1: 입력 154616739c9f13f6aa0aa501674f5398d8198a52, CI 48932661517 SUCCESS. 이전 미커밋 분석과 재조회 결과를 SA-01/02/04/05에 누적. lanes.sh 주요 함수 그룹, sglang/llamacpp helper, engine-preflight/secrets 분석, SA02-F06/SA04-F10 상세 소스 후보. C2의 vLLM/TensorFold 근거 유지. 호출자 전수 및 Python helper/PLE/file checker/root/다른 SA 안전 범위 미완료. 다음 D2: ckpt-fetch.py/gguf-fetch.py 및 patch/helper 내부. 단계 1 OPEN, 위험 등록부 및 다른 단계 판정/제품/운영 미변경, MERGE_HOLD. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 보완 D2: 입력 ddaee8e7a4ab4745c149c9e0d59d0bc5a483a1b5, CI 48940154074 SUCCESS. ckpt-fetch/gguf-fetch/hf-progress 3개 전체 본문과 직접 호출자 선별, 기존 fixture 이름 조회. SA01-F15/SA04-F11 상세 소스 후보 및 기존 F10 보강. 실제 다운로드/fixture 실행 NOT_RUN, GGUF 관련 시험 위치 전수 미완료. 다음 D3 patch/helper, D4 PLE/file checker, D5 호출자 및 root/다른 SA 안전 범위. 단계 1 OPEN, 위험 등록부 및 다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 보완 D3: 입력 cb03f9272a9b358e46d0599d5843ea2905986d03, 병행 head ce7c5f99340c5089f1a474f79e65766c573e71d7 CI 48951472261 SUCCESS. patch-yarn/patch-kv/patch-template/build-token-map 4개 본문, 선별 호출자 및 7개 fixture 파일 조회. SA01-F16/F17 상세 후보, SA04-F10 및 SA05-F10/SA09 근거 보강. SA08-F05 CLOSED/PASS 유지. 병행 research 변경 보존. 실제 patch/fixture 실행 NOT_RUN. 다음 D4 PLE/file-checker, D5 호출자/root 및 다른 SA 안전 범위. 단계 1 OPEN, 위험 등록부/다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 보완 D4: 입력 7fe342b3477ffdc3fb44b224f6fb5a59a8a89aaf, CI 48951742335 SUCCESS. PLE/file checker/ATS 5개 본문 및 inventory blob 5/5, 선별 호출자/서비스/시험 3개. SA04-F12/F13/F14 상세 소스 후보, 기존 SA04-F03/F04/F05/F10 근거 보강. 실제 PLE copy/delete/ATS/fixture NOT_RUN. 다음 D5 공통 helper 호출자 전수, root 분기 및 다른 SA 안전 범위. 단계 1 OPEN, 위험 등록부/다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 D5-A: 입력 0068e40b25cdea30c56a5890c24dbde2807ce19f CI 48956253732 SUCCESS; parent a226cc85e199630c9ef40d333f615c33617d07c3. 독립 run/prepare 및 추가 helper 8개 주요 내부/호출 경계, fixture 7개 조회. SA02-F07/SA04-F15/SA01-F18 후보. 병행 research 변경 5개 보존. D5 caller 전수/conformity CLI/default parser 미완료. 다음 D5-B lane_registry 및 20 installer caller mapping, root 및 다른 SA 안전 범위. 실제 실행/fixture NOT_RUN, 단계1 OPEN, 위험 등록부/다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](docs/spark-ai-platform/audits/source-analysis/SA-01-INSTALL-UPDATE.md).

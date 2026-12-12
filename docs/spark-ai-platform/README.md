@@ -40,3 +40,7 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [Git 이력 및 기준선 일치 감사](audits/GIT-HISTORY-PARITY.md): 원격 ref/tree 대조 및 로컬 검증 제약.
 
 [P0.2 분석 마감 및 변경 검토](audits/P0.2-CLOSURE.md): 검토 범위, 보존 근거 및 후속 연결.
+
+[외부 저장소 비교 분석 통합 인덱스](research/README.md): 최초 세 원본 저장소의 상세 조사, 기능별 비교, 선정/채택/재사용 판단 및 후속 검증. 현재 개발 저장소의 SA 분석과 구분한다.
+
+초기 외부 비교 연구의 영구 복원 업무: [P0.4-8](plans/P0.4-safety-audit/implement_plan.md). 후속 정밀 검증은 기존 P0.5 이후 계획에 따른다.

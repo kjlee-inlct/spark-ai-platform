@@ -55,3 +55,96 @@ SA-08 시험 전 분석 완료. 첫 미완료 CI job/trigger/dependency/외부 �
 
 ## P0.3 종료 산출물 완료
 7/7 DONE. PR #3 최종 head의 필수 CI와 변경 관련 시험 및 diff를 확인하고 조건 충족 시 develop에 merge commit 방식으로 통합한다. 실제 통합 확인 후 P0.4를 시작한다. SA08-F04/F05 후속 감사, F05 OPEN/안전 FAIL, 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED 유지.
+
+## P0.4 최신 재개
+P0.3 통합 확인 후 docs/p0.4-safety-audit에서 단계 1 진행 중. SA-01/02 부분 근거를 재사용하고 SA-04/05/06/09 및 남은 설치 분기를 검토한다. 0/7, SOURCE_ONLY. 최신 원격 PR/head/CI 확인.
+
+## P0.4 자원 분석 체크포인트
+PR #5 Draft. 단계 1 미완료 0/7. SA-01/02/04 및 SA-05 credential 부분 근거 재사용. 다음 SA-05 sudoers/unit 상세, SA-06/09, 남은 설치 분기. 입력 head CI 48815404381 SUCCESS, 신규 head 재확인.
+
+## P0.4 권한 분석 체크포인트
+PR #5 Draft. 단계 1 미완료 0/7. SA-05 sudoers 및 대표 unit 상세 부분 근거 누적. 다음 SA-06/09 및 남은 설치/권한 분기. 직전 CI 48817007539 SUCCESS, 최신 head 재확인.
+
+## P0.4 Gateway 분석 체크포인트
+PR #5 Draft. 단계 1 미완료 0/7. SA-06 대표 인증 및 relay 경계 누적. 다음 SA-09와 남은 설치/권한 분기, 이후 단계 1 수용 검토. 직전 CI 48818178301 SUCCESS, 최신 head 재확인.
+
+## P0.4 Cockpit 분석 체크포인트
+PR #5 Draft. 단계 1 미완료 0/7. SA-01/02/04/05/06/09 대표 근거 누적. 다음 남은 설치/권한 분기 및 단계 1 수용 검토. 직전 CI 48818892669 SUCCESS, 최신 head 재확인.
+
+## P0.4 단계 1 수용 완료
+PR #5 Draft, 1/7. 첫 미완료는 실행/정지/재시작/정리/다운로드/업데이트 호출 및 권한 추적. 기존 6개 파트와 공통 helper 근거 재사용, 전체 내부 분기 미검토 기록 유지. 직전 CI 48821592781 SUCCESS, 최신 head 재확인.
+
+## P0.4 단계 2 초기 산출물
+PR #5 Draft, 1/7. Runtime/Installer audit 초안 생성. 다음 UI Load orchestration, registry 삭제 내부, 나머지 installer/CLI 호출 추적 및 단계 2 수용 판정. 직전 CI 48822149544 SUCCESS; 신규 head 확인.
+
+## P0.4 단계 2 UI/Registry 보완
+PR #5 Draft, 1/7. UI Load/Registry 삭제 내부 근거 누적. 다음 나머지 installer/CLI 호출 경로 및 단계 2 수용 검토. 직전 CI 48824451297 SUCCESS; 최신 head 재확인.
+
+## P0.4 단계 2 installer/CLI 추가
+PR #5 Draft, 1/7. 20개 installer 진입점 및 대표 CLI/외부 도구 근거 누적. 다음 단계 2 수용 범위와 남은 경로 검토. 직전 CI 48913987912 SUCCESS; 최신 head 재확인.
+
+## P0.4 단계 2 수용
+PR #5 Draft, 2/7. 첫 미완료 단계 3: 시스템 경로, 포트, sudoers, Docker socket, 인증/CSRF 및 외부 요청 인벤토리. Runtime/Installer audit IN_PROGRESS, 전체 내부 분기 및 실측 미완료. 직전 CI 48914617128 SUCCESS, 신규 head 확인.
+
+## P0.4 단계 3 초기 인벤토리
+PR #5 Draft, 2/7. SECURITY-AUDIT 초기 생성. 다음 외부 요청/credential/누락 경로 및 내부 포트 보완, sudoers 재집계, 단계 3 수용. 직전 CI 48916895218 SUCCESS; 최신 head 확인.
+
+## P0.4 단계 3 외부 요청 보완
+PR #5 Draft, 2/7. 외부 요청 및 credential 범주, pair bind, sudoers 재집계 완료. 다음 내부 launcher/socket 및 누락 경로/endpoint 확인과 단계 3 수용 검토. 직전 CI 48918571086 SUCCESS; 최신 head 확인.
+
+## P0.4 단계 3 수용
+PR #5 Draft, 3/7. Security audit 소스 인벤토리 수용; 실제 권한/동적 socket 미관측. 다음 단계 4 ownership/bypass와 관측/가설 구분. 직전 CI 48919332235 SUCCESS; 신규 head 확인.
+
+## SA08-F05 우선 보완
+PR #5 Draft, P0.4 3/7. 사용자 승인으로 YaRN 명시 revision fail-closed 수정 및 관련 시험 CI 연결. 다음 최신 head CI/job 로그 확인, 정확한 diff 및 회귀 결과 검토, 근거 충족 시 SA08-F05 source-only CLOSED 기록 후 P0.4 단계 4 재개. 기존 FAIL/운영 NOT_CERTIFIED 보존.
+
+## SA08-F05 수정 수용 및 재개
+검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, source blob 5cf69ab73be203f749b240ba771693628beb6dd4, test blob 746a507bf7d39e11fb73110a0ce5144a23a845b1. platform-ci run 48921488203 / policy job 150461532851 SUCCESS. 로그: SA08-F05: 15 refusal cases, valid ref and omitted revision OK; test_patch_yarn: OK; KV 15 tests OK. 정책/구조/링크/고정 인벤토리 828개 및 변경 문법 검사 성공. 이전 P0.3 원본 재현 FAIL 보존. 현재 결함 범위 CLOSED / SOURCE_ONLY PASS (hosted x86_64); 수정 후 ARM64, 전체 회귀 및 운영 검증 NOT_RUN. 일반 경로 신뢰/동시 변경/실제 운영 cache는 별도 검토. PR #5 Draft, develop 미통합.
+다음 P0.4 단계 4 ownership/bypass. 최신 문서 checkpoint CI 재확인.
+
+## P0.4 단계 4 초기 매핑
+PR #5 Draft, 3/7. SA08-F05 종료 CI 48921627644 SUCCESS. Runtime/GPU/port/storage 매핑 및 SA04-F08 후보 추가. 다음 권한/인증 우회, 식별자/증거 매트릭스 및 수용 검토. 최신 head CI 확인.
+
+## P0.4 단계 4 수용
+PR #5 Draft, 4/7. Runtime/Security audit에 소유권/독립 권한/인증 경계 및 목표 식별자 계약 기록. 다음 단계 5 scheduled workflow/upstream URL 및 안전 이전 제안. 직전 CI 48923459230 SUCCESS, 신규 head 확인.
+
+## P0.4 단계 5 부분 체크포인트
+PR #5 Draft, 4/7. Installer/Security audit에 workflow/upstream 안전 이전 제안 추가. SA08-F06 후보. 다음 최신 CI와 단계 5 수용 검토 후 단계 6 risk register. 직전 CI 48925708592 SUCCESS.
+
+## P0.4 단계 1 재점검
+단계 1 재점검: 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f, CI 48925708592 SUCCESS. 지정 6개 상세 문서의 명시 경로/blob 31/31 일치, 선별 실제 줄 범위 8개 재조회. 초기 템플릿과 최신 검토 상태를 구분하고 기존 근거 보존. 전체 파트 IN_PROGRESS, 단계 1 범위 한정 수용 및 P0.4 4/7 유지. 실제 운영/위험 재현 NOT_RUN. 단계 5 부분 기록 보존, 다음 안전 이전 제안 수용 검토, 단계 6/7 미완료. [근거](audits/source-analysis/README.md). 새 head CI 재확인.
+
+## P0.4 단계 1 필수 범위 보완 재개
+사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다. [마감 기준](audits/source-analysis/README.md). 우선 SA-01/02 unit/launcher 및 설치/정리 모드·helper를 실제 소스 기준으로 보완하고 SA-04/05/06/09 안전 범위의 누락을 대조한다. 단계 5 부분 기록 유지, 수용 보류. 신규 CI 원격 확인.
+
+## 병행 세션 및 Merge hold
+사용자 지시 2026-12-12: 다른 세션에서 P0.4-1 재점검 중. 이 세션은 단계 5~7의 독립 가능한 작업을 진행하되, 단계 1 재수용과 신규 위험/근거 대조가 끝나기 전에는 단계 7 최종 수용 및 Task DONE을 강제하지 않는다. 7/7 달성하더라도 PR #5 Merge 금지, Draft 유지, 사용자 별도 명시 승인까지 MERGE_HOLD. 기존 상시 Merge 위임에 대한 이 PR 한정 예외이며 다음 P0.5 착수/통합도 보류. 각 커밋 직전 최신 PR head를 확인하고 non-force CAS로 병행 기록을 보존한다.
+단계 5 수용, 4/7. 다음 단계 6 위험 등록부 초안; 단계 1 병행 근거 및 신규 위험과 최종 대조. 입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a CI 48928397912 SUCCESS. 새 head 확인.
+
+## 단계 1 보완 A 이후
+2026-12-12 P0.4 단계 1 보완 A: 입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a, CI 48928397912 SUCCESS. systemd 25 unit/2 launcher 실제 조회 및 고정 인벤토리 blob 27/27 일치, 추가 unit 3개 조회. SA-05에 지시문·선별 launcher 내부 및 위험 근거 누적, SA04-F09 후보 추가. 단계 1 OPEN, 전체 4/7(병행 단계 5 수용 유지), 운영 NOT_RUN. 다음 단계 1: SA-01/02 installer 모드·helper 및 unit/launcher 렌더·설치 호출자, 제거·복구 분기. 병행 단계 6 위험 등록부에 신규 후보 최종 대조 필요. MERGE_HOLD 유지. [근거](audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md). 최신 head/CI 확인 후 재개.
+
+P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI 후보 4, 수정 결함 1). 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 상세 문서 명시 ID 48개 대조, 누락 0, 중복 0. 잠정 severity/수용 책임 Task/완화/수용 조건/잔여 위험. 단계 1 병행 신규 근거 최종 대조 전 단계 6 미완료, 4/7 유지. MERGE_HOLD.
+
+## 단계 1 보완 B 이후
+2026-12-12 단계 1 보완 B: 입력 7693f5dfb2adb450e87d71d48d89f6493e10628f CI 48929855169 SUCCESS. 20개 installer parser/render/install/remove, systemd 27 template 주요 생성 호출자, 추가 3 unit 호출자 및 공통 helper/pending 전환 근거 기록. SA05-F10 후보 추가, 단계 6 초안 53개에 신규 후보 1개 반영(54개, 최종 대조 미완료). 단계 1 OPEN, 전체 4/7, MERGE_HOLD 유지. 다음: 20개 installer 모드별 실제 부작용/실패/복구와 공통 helper 내부, root get/install/uninstall/switch 전체 분기. 운영 NOT_RUN. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md). 최신 원격 head/CI 확인 후 재개.
+
+외부 저장소 연구 및 초기 설계 판단은 [비교 연구 인덱스](research/README.md), 현재 프로젝트 소스 분석은 [SA 인덱스](audits/source-analysis/README.md)를 참조한다. 외부 연구 기록은 후속 Task에 배치된 실제 소스/라이선스/ADR 검증으로 보강한다. 이번 문서 추가로 P0.4 상태 또는 PR #5 MERGE_HOLD를 해제하지 않는다.
+
+P0.4-8은 최초 외부 비교 분석 보존 업무로 등록되었으며 문서 복원 범위 DONE. 기존 단계 1~7 상태와 다음 작업은 CURRENT 및 P0.4 계획을 따르고, 8/8에도 PR #5 MERGE_HOLD 유지. P0.5 착수 보류.
+
+2026-12-12 P0.4-1 보완 C1: 사용자 지시로 이 세션은 P0.4-1 소스 분석만 진행한다. 입력 ae6169018272c3b738dedbe8d210bf114dc86d76, CI 48931132991 SUCCESS. 7/20 installer(clipstral/embeddings/OCR/image/image-h3/video/speech) mode 내부 주요 변경·실패·복구 근거와 SA01-F11/F12 소스 후보 기록. 20개 parser/27 template 기존 근거 유지. 다음: 남은 13개 text installer 및 공통 helper, root 전체 분기 및 다른 SA 안전 범위. 단계 1 OPEN; 병행 단계 8 수용으로 5/8 유지, 다른 단계 판정/위험 등록부/제품/운영 변경 없음. MERGE_HOLD 유지. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+## P0.4-1 보완 C2 이후
+2026-12-12 P0.4-1 보완 C2: 입력 23604a99e945d5fcfda119813b6de7e437961ed0, CI 48931809717 SUCCESS. 나머지 13개 엔진 installer의 주요 mode 내부 변경/실패/복구 및 공통 helper 선별 근거 분석, C1 포함 20/20 주요 mode 경계 기록. SA01-F13/F14 상세 소스 후보, 기존 SA02/04/05 근거 보강. 전체 helper/root 및 다른 SA 안전 범위 미완료. 다음: 공통 fetch/patch/PLE/file-checker/cleanup helper 전수 및 root 분기. 단계 1 OPEN, 다른 단계 판정 및 위험 등록부/제품/운영 변경 없음, MERGE_HOLD 유지. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md). 최신 head/CI 재확인 후 단계 1만 재개.
+
+## P0.4-1 보완 D1 이후
+2026-12-12 P0.4-1 보완 D1: 입력 154616739c9f13f6aa0aa501674f5398d8198a52, CI 48932661517 SUCCESS. 이전 미커밋 분석과 재조회 결과를 SA-01/02/04/05에 누적. lanes.sh 주요 함수 그룹, sglang/llamacpp helper, engine-preflight/secrets 분석, SA02-F06/SA04-F10 상세 소스 후보. C2의 vLLM/TensorFold 근거 유지. 호출자 전수 및 Python helper/PLE/file checker/root/다른 SA 안전 범위 미완료. 다음 D2: ckpt-fetch.py/gguf-fetch.py 및 patch/helper 내부. 단계 1 OPEN, 위험 등록부 및 다른 단계 판정/제품/운영 미변경, MERGE_HOLD. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md). 최신 원격 head/CI 재확인 후 단계 1만 재개.
+
+2026-12-12 P0.4-1 보완 D2: 입력 ddaee8e7a4ab4745c149c9e0d59d0bc5a483a1b5, CI 48940154074 SUCCESS. ckpt-fetch/gguf-fetch/hf-progress 3개 전체 본문과 직접 호출자 선별, 기존 fixture 이름 조회. SA01-F15/SA04-F11 상세 소스 후보 및 기존 F10 보강. 실제 다운로드/fixture 실행 NOT_RUN, GGUF 관련 시험 위치 전수 미완료. 다음 D3 patch/helper, D4 PLE/file checker, D5 호출자 및 root/다른 SA 안전 범위. 단계 1 OPEN, 위험 등록부 및 다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 보완 D3: 입력 cb03f9272a9b358e46d0599d5843ea2905986d03, 병행 head ce7c5f99340c5089f1a474f79e65766c573e71d7 CI 48951472261 SUCCESS. patch-yarn/patch-kv/patch-template/build-token-map 4개 본문, 선별 호출자 및 7개 fixture 파일 조회. SA01-F16/F17 상세 후보, SA04-F10 및 SA05-F10/SA09 근거 보강. SA08-F05 CLOSED/PASS 유지. 병행 research 변경 보존. 실제 patch/fixture 실행 NOT_RUN. 다음 D4 PLE/file-checker, D5 호출자/root 및 다른 SA 안전 범위. 단계 1 OPEN, 위험 등록부/다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 보완 D4: 입력 7fe342b3477ffdc3fb44b224f6fb5a59a8a89aaf, CI 48951742335 SUCCESS. PLE/file checker/ATS 5개 본문 및 inventory blob 5/5, 선별 호출자/서비스/시험 3개. SA04-F12/F13/F14 상세 소스 후보, 기존 SA04-F03/F04/F05/F10 근거 보강. 실제 PLE copy/delete/ATS/fixture NOT_RUN. 다음 D5 공통 helper 호출자 전수, root 분기 및 다른 SA 안전 범위. 단계 1 OPEN, 위험 등록부/다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+
+2026-12-12 P0.4-1 D5-A: 입력 0068e40b25cdea30c56a5890c24dbde2807ce19f CI 48956253732 SUCCESS; parent a226cc85e199630c9ef40d333f615c33617d07c3. 독립 run/prepare 및 추가 helper 8개 주요 내부/호출 경계, fixture 7개 조회. SA02-F07/SA04-F15/SA01-F18 후보. 병행 research 변경 5개 보존. D5 caller 전수/conformity CLI/default parser 미완료. 다음 D5-B lane_registry 및 20 installer caller mapping, root 및 다른 SA 안전 범위. 실제 실행/fixture NOT_RUN, 단계1 OPEN, 위험 등록부/다른 단계/제품/운영 미변경, MERGE_HOLD. [근거](audits/source-analysis/SA-01-INSTALL-UPDATE.md).

@@ -9,6 +9,7 @@ Implement resource observations and fail-closed GB10 policy.
 contracts/RESOURCE.md; memory/ATS and storage audits.
 
 ## Implementation checklist
+- [ ] [자원 비교](../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md)를 엔진별 memory/PLE/ATS 및 stale/pressure 시험과 대조한다.
 - [ ] 소스 분석 체크포인트 (SA-04, SA-05): 각 자원 정책 child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: GB10 관측, 메모리, 저장소.
 - [ ] Define observation freshness and ownership evidence.
 - [ ] Implement fixed/adaptive/profiled estimates, ATS/PLE and storage checks.

@@ -1,8 +1,13 @@
 # SA-06 - Gateway·API·프로토콜
 
-상태: NOT_RUN / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P4.
+상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P4.
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
+
+## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
+SOURCE_REVIEWED (대표 범위), 전체 파트 IN_PROGRESS. 검토 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f. 후속 상세 감사: [Security audit](../SECURITY-AUDIT.md). 단계 1 범위 수용은 전체 함수/분기 분석 또는 실제 안전 시험 PASS가 아니다. 운영 및 위험 재현 NOT_RUN. [재점검 근거](README.md).
+
+아래 초기 템플릿의 미확인/NOT_RUN 문구는 작성 당시 역사적 기록이다. 최신 판정은 본 절과 날짜별 후속 근거를 따른다. 기존 기록은 보존한다.
 
 ## 목적 및 조사 범위
 servers/, dashboard/agent_relay.py
@@ -20,3 +25,31 @@ servers/, dashboard/agent_relay.py
 
 ## 검증 및 미완료 사항
 소스 검토 및 시험 NOT_RUN. 관련 Task에서 실제 근거, 시험 명령과 결과, 결함 및 후속 작업을 갱신한다.
+
+## 2026-12-12 / P0.4 Gateway 대표 경계 부분 검토 (SOURCE_REVIEWED)
+기준 commit 5a0445d00aa2cd7e159e1070ad9338b12639377f. 상태 IN_PROGRESS. 실제 소스의 아래 범위만 판정한다.
+
+| 경로 / blob SHA | 줄 | 함수 및 관측 |
+|---|---|---|
+| servers/keepalive-proxy.py / bc2de50ed1c94f623475da4e550037740924ba8d | 988-989,1135,1496-1680,6524-6525,6680-6690,10585-10673,10783-10822 | BIND 기본 0.0.0.0, upstream 기본 loopback:30000, port 기본 30001. 선택 client-key map의 잘못된 설정은 시작 거부, Bearer/x-api-key 정규화, upstream credential 교체, identity wall/engine door의 공개 경로 차이, GET 경로 정규화 및 검사 후 relay, 연결 상한, 선택 TLS. |
+| servers/keepalive-proxy.py | 4480,4599-4637,6783-6800 | 별도 pair port 기본 30002, peer certificate 검증 모드 및 TLS socket. 전체 peer admission/route/forwarding은 추가 검토. |
+| dashboard/agent_relay.py / ffd095efcde3bcf119f4d779bd14b43325c3cf3d | 53-62,127-136,179-219,520-556,632-665,787-814 | Host/Origin 비교 및 cookie callback, 제한된 공개 GET 예외, Basic credential 주입, body 64 MiB 상한/길이 검사, WebSocket 분기, secret 응답 scrub 조건, upstream 연결 후 read timeout 해제, streaming 중 session 재검사. |
+| servers/vllm_engine_auth.py / 551098e29beb6a9fb8cf9fa9d31941cf84b5ddbe | 23-64 | RequireKey: 키 파일 SHA256 digest, constant-time 비교, HTTP/WebSocket 거부, OPTIONS/health/metrics 및 metrics 하위 경로 예외. |
+| servers/vectors_server.py / 7127c71cd02fc7690e8c284e2756bf3a71fe5cca | 23-27,154-179,269-277,346-360 | 요청 크기/입력/token/image 상한, 기본 loopback bind이지만 --host 설정 가능. 자체 key 미구현이라는 소스 설명은 전체 handler 검토 필요. |
+| systemd/qwen38-keepalive.service.template / ea00d466fe47f611cb97028077b47da82327108a | 15,22-23,61 | silence/hold 환경 설정, 렌더된 bind, ProtectHostname. 실제 설치값은 미관측. |
+
+### 위험 후보 및 후속 검증
+- SA06-F01: 코드 기본 bind와 설치 렌더 결과를 구별하고 direct engine/sidecar 접근 및 TLS 정책을 확인한다. P4/P8.
+- SA06-F02: client identity wall와 shared key 및 upstream credential 교체 사이 권한 분리, route/method별 allowlist와 backend 변경 시 검증 필요. P4.
+- SA06-F03: relay의 Origin/Host 및 session callback 신뢰 경계, 공개 예외, secret 응답 변형/오류 경로 검토. SA-09와 연결. P4/P7.
+- SA06-F04: relay의 upstream 무기한 read 대기와 session 재검사 시점, stream/WebSocket 취소 및 리소스 상한 검증. P4/P7.
+- SA06-F05: vLLM middleware와 proxy의 공개 경로/OPTIONS 예외 및 loopback sidecar의 실제 bind 정책 정합성 검토. P4.
+- SA06-F06: pair port 별도 trust realm의 certificate lifecycle, peer authorization, 재전송 및 외부 요청 경계 검토. P4/P8.
+
+재사용 판단 REVIEW. 기존 인증/크기 제한/경로 정규화/TLS/credential scrub 로직을 보존하되 완전한 정책 수용으로 간주하지 않는다. 전체 10823줄 proxy 및 1084줄 relay의 세부 분기, 다른 servers, 실제 인증·네트워크 시험 NOT_RUN. 실제 키/네트워크 요청/운영 변경 없음.
+
+## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
+상태: IN_PROGRESS / 마감 미충족. P0.4 외부 통신·인증 범위 종료가 필요하다. 모든 server 진입점의 bind/listen/route/auth/TLS/credential 전달·공개 예외·relay/peer/sidecar와 direct bypass, 외부 요청 및 오류·취소·상한·관리 부작용. P4의 protocol 기능 및 신규 adapter 구현은 후속. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
+
+## 2026-12-12 / 단계 1 보완 A
+[SA-05 실제 근거](SA-05-SERVICES-OWNERSHIP.md). Flash launcher 110-141 host network/IPC 및 bind/port, speech 13-24 ASR loopback/front bind, native image-h3 IP loopback, image/video 렌더 정책, keepalive Docker socket 차단, dashboard/agent bind/loopback/capability/env 확인. SA06-F01/F02/F03 근거 확대. 실제 렌더 및 모든 server/route/auth 검증 미완료. IN_PROGRESS.

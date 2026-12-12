@@ -1,0 +1,73 @@
+# 외부 저장소 비교 분석 통합 인덱스
+
+- 상태: ACTIVE / SOURCE_ONLY / 초기 분석 복원
+- 관련 Task: P0.5, P0.6, P0.7 및 P1~P8
+- 현재 프로젝트의 선택 기준선: Alzeo d4d82c196e378133670f1c8825537845974c0ce5.
+- 이번 문서 복원 입력 프로젝트 SHA: 7693f5dfb2adb450e87d71d48d89f6493e10628f. P0.4 기존 감사 범위 및 Merge 보류 유지.
+
+## 근거 구분 및 출처
+HISTORICAL_REVIEW는 최초 대화의 저장소 메타데이터, README/tree/선별 소스 검토를 복원한 기록이다. 당시 원시 응답 전체와 외부 commit/blob SHA, 정확한 줄 범위가 남아 있지 않은 부분은 재구성한 요약이며 완전한 소스 감사가 아니다. UPSTREAM_REPORTED는 원본 문서의 수치/지원 주장으로 실제 시험 재현이 아니다. METADATA_VERIFIED는 이번 조회의 GitHub 메타데이터만 의미한다. DESIGN_PROPOSED는 신규 플랫폼 선택/후보, TEST_VERIFIED는 실제 시험 근거가 있을 때만 사용한다. 모든 외부 수치에 대해 이번 실제 실행은 NOT_RUN. 최초 분석과 신규 조회를 동일 revision으로 간주하지 않는다.
+
+| 원본 | 이번 확인 default HEAD (METADATA_VERIFIED) | 라이선스 메타데이터 | 조회 시 stars/forks |
+|---|---|---|---|
+| [Alzeo](https://github.com/hasso5703/alzeo) | 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4 | MIT | 299/28 |
+| [Spark Studio](https://github.com/TheAwaken1/Spark-Studio) | 6062680394b43e487a175c55c877350929fad2b6 | MIT | 72/13 |
+| [Orchestration Stack](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama) | eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd | null (미확인) | 48/12 |
+
+위 HEAD는 2026-12-12 조회값일 뿐 최초 분석 소스의 SHA를 증명하지 않으며 도입 승인도 아니다. Alzeo 기준선은 현재 upstream HEAD와 다르다. 라이선스 원문 및 외부 파일별 근거는 P0.5에서 검증한다. GitHub 공개 여부만으로 코드 재사용 권한을 부여하지 않는다.
+
+## 원본별 분석
+| ID | 문서 | 범위 |
+|---|---|---|
+| R-01 | [Alzeo](repositories/ALZEO-ANALYSIS.md) | 설치, Lane, PLE, 운영 관리, API, benchmark |
+| R-02 | [Spark Studio](repositories/SPARK-STUDIO-ANALYSIS.md) | Forge, Registry, 엔진, AI Lab, 복구 |
+| R-03 | [Orchestration Stack](repositories/ORCHESTRATION-STACK-ANALYSIS.md) | LiteLLM, llama-swap, GPU admission, adaptive memory |
+
+## 기능별 비교
+| ID | 문서 | 연계 |
+|---|---|---|
+| C-01 | [아키텍처](comparisons/ARCHITECTURE-COMPARISON.md) | P0.6/P1/P3 |
+| C-02 | [기능](comparisons/FEATURE-COMPARISON.md) | P0.6/P0.7 |
+| C-03 | [엔진](comparisons/ENGINE-COMPARISON.md) | P1 |
+| C-04 | [자원 관리](comparisons/RESOURCE-MANAGEMENT-COMPARISON.md) | P2 |
+| C-05 | [오케스트레이션](comparisons/ORCHESTRATION-COMPARISON.md) | P3 |
+| C-06 | [Gateway](comparisons/GATEWAY-COMPARISON.md) | P4 |
+| C-07 | [Recipe/Registry](comparisons/RECIPE-REGISTRY-COMPARISON.md) | P5 |
+| C-08 | [개발 도구](comparisons/DEVELOPMENT-TOOLS-COMPARISON.md) | P6/P7 |
+| C-09 | [Benchmark](comparisons/BENCHMARK-COMPARISON.md) | P6 |
+| C-10 | [보안/운영](comparisons/SECURITY-COMPARISON.md) | P0.4/P7/P8 |
+
+## 판단 근거
+| ID | 문서 |
+|---|---|
+| D-01 | [기반 프로젝트 선정](decisions/BASE-PROJECT-SELECTION.md) |
+| D-02 | [기능 채택 추적표](decisions/FEATURE-ADOPTION-MATRIX.md) |
+| D-03 | [소스 재사용 후보](decisions/SOURCE-REUSE-CANDIDATES.md) |
+| D-04 | [통합 전략](decisions/INTEGRATION-STRATEGY.md) |
+
+## 관리 경계
+이 영역은 외부 저장소 비교 연구의 단일 탐색 지점이다. 현재 개발 저장소의 실제 파일/함수 분석은 [SA 인덱스](../audits/source-analysis/README.md), 채택 요약은 [통합 매트릭스](../INTEGRATION-MATRIX.md), 출처 및 라이선스 승인 근거는 [출처](../SOURCE-PROVENANCE.md)와 [라이선스](../THIRD-PARTY-LICENSES.md), 규범 설계는 [아키텍처](../ARCHITECTURE.md) 및 후속 ADR/계약이 담당한다. 연구 문서는 계약이나 구현 완료를 의미하지 않는다. 상세 기록은 날짜·revision·범위별로 추가하고 삭제하거나 덮어쓰지 않는다.
+
+## 후속 확인
+P0.5에서 정확한 external SHA/라이선스/파일별 근거를 확보하고 P0.6에서 비교 및 ADR을 정합화한다. P0.7에서 채택 항목의 Task/계약/검증 연결을 확인한다. P1~P8에서 관련 C/D 및 SA 근거를 필요한 시점에 재검토한다. 이번 복원은 P0.4의 기존 단계 수용, 완료 상태, Merge 보류 및 P0.5 착수 보류를 변경하지 않는다.
+
+## P0.4-8 업무 등록 (2026-12-12)
+사용자 지정에 따라 초기 비교 기록 복원 작업은 [P0.4-8](../plans/P0.4-safety-audit/implement_plan.md)으로 추적한다. 복원 산출물 검증 커밋 ae6169018272c3b738dedbe8d210bf114dc86d76, platform-ci 48931132991 SUCCESS. 이는 최초 기록 복원 범위의 완료이며 P0.5 이후 실제 외부 파일별 검증 또는 운영 수용 완료가 아니다.
+
+## P0.4-8 재점검 A (2026-12-12)
+범위: 첨부 최초 분석 기록(2026-12-12 13:37:55 export, 2,209줄) 보존성과 기존 사실의 선별 대조만. C-01~10 신규 상세 분석은 위 연계 Task에서 수행한다. P0.4-1~7 및 후속 계획/판정은 변경하지 않는다. 기존 P0.4-8 DONE은 복원 범위의 판정으로 보존한다.
+
+### 원본 선별 재조회
+아래는 기존 인덱스에 기록된 immutable revision에서 이번 직접 조회한 파일이다. 최신 HEAD 재확인 또는 최초 조사 시점과 동일 revision이라는 증거는 아니다. 줄 번호는 이번 반환 본문 기준. 외부 코드 복사 없이 관측만 기록한다.
+
+| 원본 | 파일 | Blob SHA | 확인된 기존 분석 |
+|---|---|---|---|
+| Alzeo (위 56c3b64...) | [docs/gb10-memory.md](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/docs/gb10-memory.md) | 93362b28c9d3aad6091b0c7af4789a8e90b523ad | L7,31,35: 25~40 GB transient 및 cgroup 한계는 UPSTREAM_REPORTED, 독립 실측 아님 |
+| Alzeo | [docs/architecture.md](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/docs/architecture.md) | 2712c15b1689cd14c29933aca0043a4fe9cb987d | L9: 128 GB pool의 18 Lane 교대 설명; 초기 README 21 Lane 주장과 집계 범위/시점 대조 필요, 동일 수치로 확정하지 않음 |
+| Spark Studio (위 6062680...) | [oomguard.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/oomguard.py) | f2481cf3508b61e2f3d4a4fe0dc44043aecbfec5 | L34,57: protect_self, deprioritize; OOM 우선순위 조정, 메모리 상한 보장 아님 |
+| Spark Studio | [recipe_guard.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/recipe_guard.py) | 9c456d049c6d5433087a1841afff50ec49357f18 | L40,58,103,121,165,182,193: context 검사, lint, snapshot 조회·복원 함수 존재 |
+| Orchestration (위 eb75d14...) | [launch-vllm-auto.sh](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama/blob/eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd/llama-swap/scripts/launch-vllm-auto.sh) | 59fc57b56de991d621ef7a046221bd71f2273620 | L64~76: 기존 R-03의 주요 기본값 및 KV_DTYPE_BYTES=1 확인; L37~49 override/prelaunch 옵션 설명 |
+| Orchestration | [gpu_admission.py](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama/blob/eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd/LiteLLM/gpu_admission.py) | f48193f2d928137c92a0fc06654e5b20a6ca614f | L11,15,19,81,147: 오류 타입, GPUAdmission, GPULease 존재; 동시성 안전성은 미검증 |
+
+### 보존성 재점검 중 발견한 누락 후보
+D-01의 최초 가중치별 정성 점수표, D-04의 설치 Profile 중 Enterprise 및 세부 UI 메뉴, 최초 모델 전환 정책 목록이 축약되어 있다. 기존 결정을 변경하지 않고 해당 문서에 역사적 제안으로 누적할 대상이다. 첨부의 가중 종합 점수는 재계산 검토가 필요하며 원래 기록과 정정값을 분리한다. R-01~03 및 나머지 C/D 전체 보존성 대조는 미완료. 실제 실행/라이선스 감사/함수 전수 감사 NOT_RUN. 

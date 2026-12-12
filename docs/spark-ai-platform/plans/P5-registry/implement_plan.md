@@ -9,6 +9,7 @@ Registry, secure imports and Recipe Forge.
 contracts/RECIPE.md; external source audit.
 
 ## Implementation checklist
+- [ ] [Recipe/Registry 비교](../../research/comparisons/RECIPE-REGISTRY-COMPARISON.md)와 [재사용 후보](../../research/decisions/SOURCE-REUSE-CANDIDATES.md)를 schema/import/Forge/activation 검증에 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-07, SA-10): 각 Registry/Forge child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 불변성, 출처 및 설정.
 - [ ] Define immutable registry and revisions.
 - [ ] Implement dry-run SparkRun import with strict schema/argv constraints.

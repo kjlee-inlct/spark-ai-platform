@@ -1,8 +1,13 @@
 # SA-04 - GB10 자원·메모리·PLE·저장소
 
-상태: NOT_RUN / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P2.
+상태: IN_PROGRESS / SOURCE_ONLY. 관련 Task: P0.2, P0.4, P2.
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
+
+## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
+SOURCE_REVIEWED (대표 범위), 전체 파트 IN_PROGRESS. 검토 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f. 후속 상세 감사: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md). 단계 1 범위 수용은 전체 함수/분기 분석 또는 실제 안전 시험 PASS가 아니다. 운영 및 위험 재현 NOT_RUN. [재점검 근거](README.md).
+
+아래 초기 템플릿의 미확인/NOT_RUN 문구는 작성 당시 역사적 기록이다. 최신 판정은 본 절과 날짜별 후속 근거를 따른다. 기존 기록은 보존한다.
 
 ## 목적 및 조사 범위
 lanes/boxmem.py, lanes/engine-preflight.sh, lanes/flash-ats-check.sh, lanes/ple-table.py
@@ -20,3 +25,58 @@ lanes/boxmem.py, lanes/engine-preflight.sh, lanes/flash-ats-check.sh, lanes/ple-
 
 ## 검증 및 미완료 사항
 소스 검토 및 시험 NOT_RUN. 관련 Task에서 실제 근거, 시험 명령과 결과, 결함 및 후속 작업을 갱신한다.
+
+## 2026-12-12 / P0.4 자원 경계 부분 검토 (SOURCE_REVIEWED)
+기준 commit 4f0504a6654ad79d6aa980eb912084eeed7a8227. 상태 IN_PROGRESS. 실제 파일을 읽되 아래 범위만 판정한다.
+
+| 경로 / blob SHA | 줄 | 함수 및 관측 |
+|---|---|---|
+| lanes/boxmem.py / 510af274be3da0048c212d9b0c6d81d41d958f26 | 24-26,45-65,74-112,129-162 | mem_total/mem_class/fits/target_fits: MemTotal 110/48 GiB 경계, 64 GB allowlist, 환경변수와 CLI class override. 용량 등급은 현재 가용 자원이나 소유권 증명이 아니다. |
+| lanes/engine-preflight.sh / e0087ccea2029c0754867fb1420b5a9ae82f1f67 | 41-48,56-97,109-147,152-220 | nvidia-smi PID/메모리 관측, docker inspect와 cgroup 문자열 비교, remnant 분류, orphan_gib 추정, 기본 2048 MiB/16 GiB 초과 시 대기, timeout 후 거부. 숫자 아닌 메모리 값은 제외한다. beside 모드에서는 살아 있는 PID를 remnant로 분류하지 않는다. |
+| lanes/flash-ats-check.sh / d9f5e43919383884d2c241ee1a70908f204ae828 | 19-32 | 첫 GPU addressing mode 조회, HMM/None만 rc=1, ATS 및 조회 실패/미보고는 rc=0. |
+| lanes/ple-table.py / 0dc953032a773a4019c4c8d39a5d5862a29016b8 | 61-112,129-136,165-215,245-277,281-335 | index의 ngram shard resolve, 파일명 해시 형태 검사, 복사 위치/디스크 검사, replacement blob containment, plan/mounts/named, copy의 SHA256/fsync/rename, manifest 기반 stale unlink. mounts는 크기만 검사한다. |
+
+### 위험 후보 및 후속 검증
+- SA04-F01: class override와 정적 allowlist는 시험/호환성 힌트로만 사용하고 P2 실제 자원 수용과 분리한다.
+- SA04-F02: preflight의 N/A 제외 및 orphan 추정, PID/cgroup 관측 시점, 다른 프로세스/동시 시작에 대한 전역 lease 부재를 검토한다. rc=0은 독점 보증 아님. P2/P3.
+- SA04-F03: ATS 미보고/timeout에서도 rc=0인 호환성 경로는 ATS 확인 완료로 해석하지 않는다. P2 fail-closed admission 검토.
+- SA04-F04: table_files의 resolve 및 blob basename 검사는 replacement의 부모 containment 검사보다 약하다. index 경로/외부 symlink 합성 fixture로 경계 검증 필요. P2/P5.
+- SA04-F05: mounts 크기 일치와 copy SHA256 확인의 차이, manifest/고정 .part 경로 및 동시 writer/중단/외부 파일 소유권 검토. P2/P3/P8.
+
+재사용 판단 REVIEW. 관측 로직과 mutation(copy/unlink)을 분리한다. 기존 엔진/사용자 파일을 변경하지 않았다. 실제 GPU/ATS/PLE 성능 및 위 위험의 재현 시험 NOT_RUN. SA-05와 preflight 근거 공유. SA08-F05 기존 결함과 별도로 추적한다.
+
+## 2026-12-12 / P0.4 설치 자원 검사 보완
+기준 commit c9ac08724f60703a3c9d765bb5c038caf5b65c11. install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a: 2616-2645 경로 검사, fstab 미마운트 거부, nvidia-smi 조회 실패 거부, GPU 이름이 GB10과 일치하지 않아도 경고 후 진행. SA04-F06: 호환성 경고와 자원 admission 분리 (P2). 장치 실측/재현 NOT_RUN.
+
+## 2026-12-12 / P0.4 단계 2 Registry 삭제 보완
+기준 b913c75126a4282c751a8b20653171fb6e847cce. dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202: 368-406,428-461,464-558,561-584,587-623. revision/whole repo plan, 공유 .refs, inode 및 권한 검사, 실제 rmtree/unlink/refs replace. SA04-F07: 최근 incomplete 기반 관측과 실제 삭제 간 경쟁, lock 파일 제거 및 부분 실패/경로 신뢰 검토(P2/P3/P5). [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md). 실제 삭제 시험 NOT_RUN.
+
+P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 GPU/port/storage 관측과 가설 분리. SA04-F08 후보: cockpit.py 487-518,8474-8526,8534-8577 Docker nonzero 조회 및 삭제 확인 경계. 실제 재현 NOT_RUN. 후속 P2/P3/P5.
+
+## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
+상태: IN_PROGRESS / 마감 미충족. P0.4 자원 안전 범위 종료가 필요하다. GPU/ATS/PLE/host memory 및 disk/cache/image의 사전 검사, UNKNOWN/오류 분류, 공유 참조/삭제/lock/경쟁/소유권과 권한. P2의 resource scheduler 구현, telemetry 및 실기 성능은 후속. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
+
+## 2026-12-12 / 단계 1 보완 A: SA04-F09 (REVIEW, OBSERVED_SOURCE)
+입력 c4d5874c1f5240ca8d130ddd07ee4ec8fe894e9a. flash launcher 38440b0eabdeab14eb31db0ea190176063650d1f:49-63은 기본 96 GiB 미달 시 최대 180초 대기 후에도 launch. clipstral 9c45d33a6186c72b8ef9512ca92fde601ede96c7:51, embed bcdecb07a32ee27391dbda9c4e435902135e7eef:47, OCR a6dd18a4ad53901448e69246982d6fe2d8be97e2:77은 v가 빈 경우 조건 통과. 관측 실패/부족을 admission 성공으로 해석하지 않는다. UNKNOWN/INSUFFICIENT/READY 및 승인된 예외, lease, 후속 관측 계약과 빈 값/timeout/부족/경쟁 fixture 제안(P2/P3). 기존 보호 보존. [SA-05](SA-05-SERVICES-OWNERSHIP.md). 실제 OOM/위험 재현 NOT_RUN; 단계 6 등록부에 심각도/완화/책임자/잔여 위험 연결 필요.
+
+## 2026-12-12 / P0.4-1 보완 C1
+[SA-01](SA-01-INSTALL-UPDATE.md)의 clipstral/embeddings/OCR old code 정리, OCR PDF reader 교체, speech model 패턴 제거 및 native runtime in-place 변경 근거를 SA04-F05 공유 참조/삭제 안전 경계와 연결. SA01-F11/F12 소스 후보, 실제 삭제/경쟁 NOT_RUN. IN_PROGRESS. 위험 등록부는 이 세션에서 변경하지 않음.
+
+## 2026-12-12 / P0.4-1 보완 C2
+[SA-01](SA-01-INSTALL-UPDATE.md) Flash-Local table/marker 정리, TensorFold view/size 검증 및 공유 image tag prune, vllm-lane.sh disk estimate와 lanes.sh 661-787 보호 경계. SA04-F05 및 SA01-F13/F14 소스 근거 확대. installed unit 문자열/marker/size를 실제 identity/소유권/경쟁 검증과 구분. ple-table.py 및 fetch/file checker 내부 후속 분석. 실제 삭제/경합 NOT_RUN.
+
+## 2026-12-12 / P0.4-1 보완 D1: cache 및 GPU 관측 경계
+lanes/lanes.sh d75c47ba8ab76d76bab06bbda481a70a25d92814:810-876 checkpoint 검사에서 ref 해석 및 index shard exists(), 970-982 draft config+단일 shard 이상, 948-961 H3 encoder 후보 중 하나의 shard 존재. 683-711 token map nonempty+size 이름으로 reuse. 400-532 unit_needs에서 인식하는 형식의 dependency 관측, 963-1049 disk estimate. SA04-F10 (상세 소스 후보 / OBSERVED_SOURCE): EXISTS/COMPLETE/INTEGRITY_VERIFIED/REVISION_VERIFIED/실행 READY 분리. size/hash/manifest/revision 및 token map identity 미입증 상태를 전체 무결성으로 승격 금지. SA04-F05/F06 연계. 실제 corruption NOT_RUN.
+lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 defaults 60초/2048MiB/16GiB, 56-98 registry 또는 installed unit 기반 llama.cpp 이름, timeout Docker inspect 일부 결과 수용; 109-147 cgroup ID/comm/cmdline 및 beside 예외; 152-181 SMI timeout 실패 반환, malformed PID/MiB/N/A skip, /proc 조회 실패 별도 UNKNOWN 미출력; 184-191 orphan memory 추정 및 MemAvailable 표시; 193-220 잔류/추정 임계 초과 또는 SMI 실패 대기 후 거부, 그 외 시작 허용(다른 프로그램 GPU 사용은 안내). SA04-F02/F09 보강: 관측 불완전/미분류 및 memory accounting 오류와 clean 상태를 구분; 실제 lease/독점 확보 아님. SMI timeout/partial rows/N/A, /proc unreadable, Docker partial, meminfo 오류, competing process fixture 필요. 기존 timeout/잔류 guard는 조건부 REUSE. 실제 GPU/경합 NOT_RUN.
+
+## 2026-12-12 / P0.4-1 D2
+[SA-01](SA-01-INSTALL-UPDATE.md)의 3개 fetch/progress helper 근거: SA04-F10 existing size/exists와 신규 hash 및 byte count 구분, SA04-F11 disk metadata/zero/unknown/partial/동시 소비 후보. 실제 시험 NOT_RUN.
+
+## P0.4-1 D3
+[SA-01](SA-01-INSTALL-UPDATE.md): token map 생성 검증과 기존 size filename reuse identity 차이, patch source revision 및 backup provenance. SA04-F10 보강. 실제 검증 NOT_RUN.
+
+## P0.4-1 D4
+[SA-01 상세](SA-01-INSTALL-UPDATE.md)의 SA04-F12 table containment/mapping, SA04-F13 marker/참조/경합, SA04-F14 file checker UNKNOWN/필수 목록 후보를 주 근거로 연결. ATS unknown 기존 정책 SA04-F03, backing file과 shard copy 구분 SA04-F04/F05, size/hash SA04-F10 보강. 실제 PLE/GPU/삭제 NOT_RUN.
+
+## P0.4-1 D5-A
+[SA-01](SA-01-INSTALL-UPDATE.md): engine-inputs 발견 입력/mtime/image 관측 SA04-F15, boxmem class vs admission SA04-F01/F06, CPU hogs/SMI unknown. 실제 runtime NOT_RUN.
