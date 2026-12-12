@@ -4,7 +4,7 @@
 - 활성 Task: P0.4 / IN_PROGRESS (5/8; 기존 단계 1~7 병행 작업 유지)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: ce7c5f99340c5089f1a474f79e65766c573e71d7 / CI 48951472261 SUCCESS
+- 직전 확인 head: 7fe342b3477ffdc3fb44b224f6fb5a59a8a89aaf / CI 48951742335 SUCCESS
 - 단계 1 재점검: 6개 지정 상세 문서, blob 31/31 동일, 선별 줄 범위 8개 재조회. [근거](../audits/source-analysis/README.md). 전체 파트 IN_PROGRESS.
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
@@ -16,7 +16,8 @@
 - 단계 1 보완 D1: 공통 Shell helper 주요 함수 및 preflight/secrets, SA02-F06/SA04-F10 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
 - 단계 1 보완 D2: fetch/progress helper 3개 본문 및 선별 호출자, SA01-F15/SA04-F11 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
 - 단계 1 보완 D3: patch/token map 4개 본문 및 선별 호출자, SA01-F16/F17 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
-- 다음 작업(P0.4-1 세션 한정): D4 PLE/file checker, D5 호출자 전수/root 전체 분기, SA-04/05/06/09 안전 범위. 다른 단계 유지.
+- 단계 1 보완 D4: PLE/file checker/ATS 5개 본문 및 inventory blob 5/5, SA04-F12/F13/F14 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+- 다음 작업(P0.4-1 세션 한정): D5 호출자 전수/root 전체 분기, SA-04/05/06/09 안전 범위. 다른 단계 유지.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 - MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(8/8이어도 적용). P0.5 착수 보류.
 

@@ -96,3 +96,6 @@ SA02-F06 (신규 상세 소스 후보 / OBSERVED_SOURCE): 탐색 결과 없음�
 
 ## P0.4-1 D3
 [SA-01](SA-01-INSTALL-UPDATE.md)의 YaRN/KV/template 순차 변경 및 backup/restore, pending 적용 후 patch 실패를 SA02-F05/SA01-F17과 연결. 실제 rollback NOT_RUN.
+
+## P0.4-1 D4
+[SA-01](SA-01-INSTALL-UPDATE.md): ple-table.py 281-335 및 installer 162-199 stale/marker cleanup, file checker 실행 차단과 실제 lifecycle ownership 분리. SA04-F13/F14 및 SA02-F06 연결. 실제 cleanup/start NOT_RUN.

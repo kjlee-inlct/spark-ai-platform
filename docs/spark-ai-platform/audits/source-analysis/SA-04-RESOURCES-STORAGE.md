@@ -74,3 +74,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 D3
 [SA-01](SA-01-INSTALL-UPDATE.md): token map 생성 검증과 기존 size filename reuse identity 차이, patch source revision 및 backup provenance. SA04-F10 보강. 실제 검증 NOT_RUN.
+
+## P0.4-1 D4
+[SA-01 상세](SA-01-INSTALL-UPDATE.md)의 SA04-F12 table containment/mapping, SA04-F13 marker/참조/경합, SA04-F14 file checker UNKNOWN/필수 목록 후보를 주 근거로 연결. ATS unknown 기존 정책 SA04-F03, backing file과 shard copy 구분 SA04-F04/F05, size/hash SA04-F10 보강. 실제 PLE/GPU/삭제 NOT_RUN.

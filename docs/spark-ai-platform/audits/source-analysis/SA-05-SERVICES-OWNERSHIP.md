@@ -183,3 +183,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## 2026-12-12 / P0.4-1 D2
 [SA-01](SA-01-INSTALL-UPDATE.md): gguf-fetch.py 114-151 HF_ENDPOINT 초기 credential 및 redirect same-origin, 200-248 blob lock/권한/replace, ckpt-fetch.py 207-246 선택적 hash와 ref 직접 쓰기, caller host/container 권한 분리. SA05-F02 및 SA01-F10/F15 연계. 실제 외부 요청/권한 변경 NOT_RUN.
+
+## P0.4-1 D4
+[SA-01](SA-01-INSTALL-UPDATE.md): 5개 service checker 및 install/remove 호출자, shared checker 참조 및 ATS gate, PLE marker ownership. SA05-F03/F10 및 SA04-F12/F13/F14 연결. 실행 권한/실제 운영 NOT_RUN.

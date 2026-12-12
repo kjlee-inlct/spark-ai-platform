@@ -326,3 +326,45 @@ D1은 공통 Shell 함수의 주요 동작 범위 기록이다. 호출자 전수
 
 ### 기존 fixture 조회
 tests/test_patch_yarn.py 현재 blob 746a507bf7d39e11fb73110a0ce5144a23a845b1 (P0.2 inventory와 다른 SA08-F05 수정 버전):41-80 명시 missing/ref/omission 15 refusal 및 cache tree 불변,89-165 patch/restore/check/backup. tests/test_patch_kv.py e380b58e29ec22dfcdc5303c6e2dbff569836d14:101-234 15개 선언/거부/idempotence/ref/YaRN 순서. tests/test_patch_template.py f8323a2e261abfac46a355b32942aa98b231a64f:68-194 anchor/marker/render/idempotence/exact present/newer decoy/unknown options/ambient env; explicit missing refusal 입증 없음. tests/test_patch_template_default_kept.py 9208d30d4d6fdedae8b8f5a04513dff66d66b9c6 7개 default. tests/test_build_token_map_doc.py 77de52c9ed28f5fb2ef4a89bdbb3337134d3506c:16 shape 계산. tests/test_install_token_map_rev.py b7256eed07fadf7522ffd8d97adf0853cdde82fa:46-71 5개 ref/reuse/missing/failure. tests/test_vlane_template.py 092a5f87686905cacd2ebcfb3639d06f6c7bdd94:44-55 3개 caller. 조회이며 직접 실행 NOT_RUN. SA08-F05 검증 기록 유지. D3 주요 내부 분석 기록 완료, caller 전수/외부 입력/실기 수용 미완료. 다음 D4 PLE/file-checker, D5 호출자, root 분기 및 SA-04/05/06/09. P0.4-1 OPEN.
+
+## 2026-12-12 / P0.4-1 보완 D4: PLE 및 실행 전 File Checker
+입력 7fe342b3477ffdc3fb44b224f6fb5a59a8a89aaf, CI 48951742335 SUCCESS. 고정 P0.2 inventory와 5개 helper의 실제 blob 5/5 일치, 전체 본문 조회. 직접 호출자/서비스/기존 시험 선별 조회. Flash SGLang의 PLE backing file과 Flash FP4-Local의 n-gram shard copy는 별개 자원으로 취급한다.
+
+### lanes/ple-table.py (0dc953032a773a4019c4c8d39a5d5862a29016b8, 340줄)
+| 함수/줄 | 관측된 변경 및 실패 경계 |
+|---|---|
+| 61-76 table_files | index weight_map의 .ngram_embedding. tensor 참조 파일을 추출, resolve 후 file+64hex basename 확인, 부재/형식 오류 rc2. 원본 repository blobs directory 아래인지 확인하지 않음(165-191 replacement와 차이). |
+| 79-98 where | none은 in-place, 명시 dir은 제한 문자/절대 경로 및 resolved HF cache와 동일/하위 거부. default는 blobs/home st_dev 비교 후 home/flash-local-ple, 이 default에는 동일 containment 검사를 적용하지 않음. 조상 디렉터리/다른 소유자/마운트 변경 및 check-use 차이는 별개. |
+| 101-120 kept/keep_list/sha256 | marker .qwen38-ple-copies의 64hex 이름만 채택, OSError는 empty, 고정 .part→rename; digest streaming. marker의 owner/generation/참조 인증 아님. |
+| 123-162 existing/whole_copy/writable_folder | 기존 부모, size 일치 여부, mkdir/access W_OK+X_OK, read-only/uid 진단. writable이면 uid 일치 강제 없음. whole_copy는 hash 검사 아님. |
+| 165-191 replacement | target blob명 검사, replacement repo/rev/file에서 resolve, 해당 repo blobs 하위와 basename 검사; missing+replace-sha256+mounts/named는 예상 경로 반환. 이미 존재하면 replace_sha256 인자와 resolved basename 직접 일치 검사 없음. target blob이 실제 table에 존재하는지 별도 거부 없음. |
+| 194-215 room | 선택 folder 및 기존 checkpoint 기준 missing size 또는 need-gb estimate, free>=need+1GiB. replacement 반영 전 계산, 실제 copy에서 다시 검사. 예약 아님. |
+| 218-263 CLI/check/room/plan | 6 action 및 replace digest 형태 검증. check는 명시 dir에서만 where 검사. plan은 조회; snapshot index 부재 rc2. main serving 목록에서 replacement 적용. |
+| 264-280 mounts/named/in-place | copy folder에서는 mounts가 missing size 거부, named는 부재 허용; in-place replacement mount는 즉시 출력, 예상 파일 부재 시에도 mounts가 출력할 수 있음. 모두 RO bind 문자열. size/경로 출력과 integrity/실행 승인 구분. |
+| 281-328 copy | mkdir/access, marker read, 예상 destination의 empty directory 제거(내용 있으면 거부); 실제 copy 전 marker에 이름 추가. existing size+SHA 일치 시 reuse. 매 파일 free 확인, fixed .part copyfile, file fsync, SHA256 mismatch part unlink/refusal, rename 및 directory fsync. 좋은 단일 파일 내구성 보호. fixed part/marker, symlink와 동시 writer, 전체 generation transaction 및 보호 참조는 별개. |
+| 329-335 stale cleanup | marker의 ours-keep 이름 및 .part 중 is_file unlink, 최종 marker 교체. 기존 실행/다른 unit/외부 소유자/동시 작업 참조 확인 없음. |
+
+### 실행 전 checker (모든 본문)
+| 파일 / blob | 줄 및 처리 |
+|---|---|
+| lanes/flash-local-files.sh / 69879f6115560ea06db894af4daa17c81799f827 | 24-69 index file nonempty, index weight_map의 각 shard nonempty; table copy의 original blob 또는 다른 repo의 동일 basename 검색 후 size 비교. Python 파싱 오류는 index 출력으로 차단하지만 interpreter 실패/기타 오류가 빈 stdout으로 귀결될 수 있음. 71-80 first_missing pipeline stdout만 판정, 기본30회 추가 retry*3초, missing이면78, 빈 결과0. 인자 없음/빈 index weight_map도 별도 거부 없음. |
+| lanes/llamacpp-files.sh / d04ffcf9427b8fe73d60c87c578f680161ba4be2 | 19-44 unit/target 필수, file 인자 없음78, 각 file -f/-s 검사, 동일 retry/78. SHA/size pin은 실행 전 검증하지 않음. |
+| lanes/tensorfold-files.sh / 74511f665897ace40c723e7d0fda0688b3e3f505 | 17-45 model/drafter directory 및 nonempty config, find의 기존 symlink 각각 -f/-s. find stderr 폐기 및 status 미사용; symlink 0개/필수 link 자체 누락은 별도 검증 없음. 동일 retry/78. |
+| lanes/flash-ats-check.sh / d9f5e43919383884d2c241ee1a70908f204ae828 | 19-32 SMI timeout 기본10초, 첫 addressing_mode만 trim. ATS 성공, HMM/None rc1 및 이유, unknown/timeout/기타는 engine decides rc0. 실제 ATS/PLE 배타적 소유권 인증 아님. |
+
+### 호출 경계 (실제 blob 및 줄)
+- install-flash-local.sh / be99cb7a26c2a3953b51efa677df41952a338731:162-199 uninstall은 installed mount/선택/기본 folder의 marker에서 64hex 이름 및 .part 삭제 후 marker/rmdir; 211-225 choice direct write/delete;344-398 lane_table copy/mount/named fallback 및 MTP replacement;439-458 checker 설치;469-473 room;477-492 stage에서 template/MTP/copy 및 checker 생성. C2의 SA01-F13 유지. marker 삭제는 runtime 참조 및 folder identity 검증과 분리.
+- llamacpp-lane.sh / ba299950062bf26e24872190610983a634eb3315:77-97 checker install/shared unit grep 제거; install-flash-unsloth.sh / 679fd52e4d775f73f0c9afb18c3fc5a1b885e236:390-397; install-transcribe.sh / 36f8b7e9c6952558993b0598a4966aae906fb7da:198-204 stage checker 및 preflight.
+- tensorfold-lane.sh / 4d1eb15a7150aca97403fdeea413c456ddee2949:193-210 shared checker; install-cyber-frost-35b.sh / 1ea5bf531b991a6b544932bcbf0fd8f256664dd4 및 install-qwen4-35b-fp8.sh / 83768b343d0d7f99e26b1356e551259fdd23baf0:213-219 stage/preflight.
+- systemd/qwen38-flash-local.service.template b99527a37efde5ff4ab83863289b876ca0ed0b90:77, flash-unsloth b9303893feb06e2b84dc6e76bb8b1c58f04a0115:72, transcribe 2fdc634cb6a58e0d4e580a6394ca1705c338f987:52, cyber-frost b3b54dd1c24aed57ddec231b805f1d2ec1cb425e:59, qwen4-35b-fp8 7360c4fafec086abb89311ed579783d6f186620f:56: ExecStart의 checker missing→78 보호. 정확한 template 위치 systemd/이며 lanes/flash-local.service.template 조회 404는 경로 정정 완료.
+- lanes.sh d75c47ba8ab76d76bab06bbda481a70a25d92814:789-798 flash_cannot_start는 rc1+nonempty만 cannot; install.sh 392533e641cc49e04a7970b43ee2d03f89946a2a:2675/3293 ATS gate,3177-3178 checker copy,2812-2867 PLE backing disk estimate,4935/4951 render/mkdir; systemd/qwen38-flash-launch.sh.template 38440b0eabdeab14eb31db0ea190176063650d1f:21-25 ATS,39-41 mkdir/pattern rm,114 writable /ple. 기존 SA04-F03/F04 근거.
+- dashboard/cockpit.py 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:5197-5225 llama/TensorFold startability, TensorFold에는 symlink nonempty 목록 조건(쉘 checker와 차이),5257-5275 Flash-Local checker 및 mount size/replacement 관측. 8635-8684 PLE 목록: realpath dedup, backing pattern 및 default, copy marker 이름과 non-symlink file 필터; 실제 Delete action 재검토는 후속 SA09. 목록과 삭제 승인 구분.
+
+### 상세 소스 후보
+- SA04-F12 (OBSERVED_SOURCE): ple-table.py:61-98/165-191/264-276. 원본 table blob containment와 replacement containment 비대칭, default folder 및 explicit dir 검사 차이, resolved identity/expected replacement digest 및 target mapping 검증. marker와 pathname만 소유권으로 해석 금지. 실제 변조/삭제 NOT_RUN.
+- SA04-F13 (OBSERVED_SOURCE): ple-table.py:281-335 marker 선행 기록 및 고정 part, stale unlink; installer:162-199 marker 기반 제거. 개별 fsync/hash/rename 보호를 보존하되 generation별 참조/lease/공유 source protection, symlink/외부 소유자 및 부분 실패 검토. 기존 SA04-F04/F05 및 SA01-F14 연계. 실제 경합 NOT_RUN.
+- SA04-F14 (OBSERVED_SOURCE): flash-local-files.sh:38-51/71-80 stdout-based checker, tensorfold-files.sh:23-39 existing link 검사/find 오류 및 필수 link 부재; llama nonempty만 검사. UNKNOWN/INCOMPLETE/READY 분리, manifest 기반 파일 목록 및 digest 정책 검토. malformed/empty index, Python failure, find failure, missing required link, zero symlinks, same-size corrupted file fixture. SA04-F10 및 SA02-F06 연결. 실제 시작/장애 NOT_RUN.
+- ATS unknown 허용은 기존 의도 및 fixture를 유지하고 SA04-F03의 승인 경계에 연결. 정책 변경은 하지 않음.
+
+### 기존 시험 근거
+tests/test_ple_table.py 1dbbae2bf107247537b6fbe05c1847a867c4cb8b:79-342 table selection, disk, copy/hash/corruption, empty/nonempty directory, stale marker, unrelated file, cache containment, room, mounts/named, permission, fsync, missing snapshot. tests/test_flash_ats_check.py ce879ad31fd23aff9508e9d4806ba2839e0fca71:66-344 ATS/HMM/None/UNKNOWN/timeout/launcher/install policy. tests/test_vlane_lane_files.py c90830934e1a30cfe31581f6c1c345b9dcce43dd:63-76 helper existence and secrets preflight. 시험 이름/소스 조회이며 직접 실행 NOT_RUN. D4 주요 내부 분석 기록 완료, checker 및 dashboard 실제 caller 전수/fixture 수용 미완료. 다음 D5 호출자 전수 및 root 분기. P0.4-1 OPEN.
