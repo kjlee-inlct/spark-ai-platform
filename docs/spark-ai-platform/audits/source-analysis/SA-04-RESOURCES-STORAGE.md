@@ -4,6 +4,11 @@
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
+## 최신 검토 상태 — P0.4 단계 1 재점검 (2026-12-12)
+SOURCE_REVIEWED (대표 범위), 전체 파트 IN_PROGRESS. 검토 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f. 후속 상세 감사: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md). 단계 1 범위 수용은 전체 함수/분기 분석 또는 실제 안전 시험 PASS가 아니다. 운영 및 위험 재현 NOT_RUN. [재점검 근거](README.md).
+
+아래 초기 템플릿의 미확인/NOT_RUN 문구는 작성 당시 역사적 기록이다. 최신 판정은 본 절과 날짜별 후속 근거를 따른다. 기존 기록은 보존한다.
+
 ## 목적 및 조사 범위
 lanes/boxmem.py, lanes/engine-preflight.sh, lanes/flash-ats-check.sh, lanes/ple-table.py
 

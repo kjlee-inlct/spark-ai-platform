@@ -110,3 +110,6 @@ PR #5 Draft, 4/7. Runtime/Security audit에 소유권/독립 권한/인증 경�
 
 ## P0.4 단계 5 부분 체크포인트
 PR #5 Draft, 4/7. Installer/Security audit에 workflow/upstream 안전 이전 제안 추가. SA08-F06 후보. 다음 최신 CI와 단계 5 수용 검토 후 단계 6 risk register. 직전 CI 48925708592 SUCCESS.
+
+## P0.4 단계 1 재점검
+단계 1 재점검: 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f, CI 48925708592 SUCCESS. 지정 6개 상세 문서의 명시 경로/blob 31/31 일치, 선별 실제 줄 범위 8개 재조회. 초기 템플릿과 최신 검토 상태를 구분하고 기존 근거 보존. 전체 파트 IN_PROGRESS, 단계 1 범위 한정 수용 및 P0.4 4/7 유지. 실제 운영/위험 재현 NOT_RUN. 단계 5 부분 기록 보존, 다음 안전 이전 제안 수용 검토, 단계 6/7 미완료. [근거](audits/source-analysis/README.md). 새 head CI 재확인.

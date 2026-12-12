@@ -61,3 +61,5 @@ See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 종료 규칙: 해당 Task PR의 최종 head에서 DONE/8개(또는 해당 계획의 전체) 체크 및 상태 문서를 일치시킨다. DONE은 수용된 작업 산출물 상태이며 PR 통합 여부는 별도 필드와 원격 PR 기록으로 구분한다. 미발생 merge SHA 또는 MERGED 상태는 예측 기록하지 않는다. GOV-02의 완료 표시는 이 정정 PR의 수용 대상이며 통합 결과는 원격 확인한다.
 
 P0.4 사용자 승인 결함 보완: SA08-F05 SOURCE_ONLY CLOSED / PASS (수정 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, CI 48921488203 SUCCESS); P0.3 원본 FAIL 이력 보존. P0.4 3/7 유지, 다음 단계 4. 운영 미인증.
+
+2026-12-12 최신 P0.4: 4/7, 위 SA08-F05 종료 시점 3/7은 역사적 기록. 단계 1 재점검 [근거](docs/spark-ai-platform/audits/source-analysis/README.md). PR #5 Draft, 단계 5 부분 기록 수용 검토 다음, 단계 6/7 미완료.
