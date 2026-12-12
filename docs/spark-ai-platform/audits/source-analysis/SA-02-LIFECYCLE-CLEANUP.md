@@ -71,3 +71,8 @@ SA02-F01: unit의 boot 목표와 실제 serving 상태가 분리되므로 동일
 
 ## 2026-12-12 / P0.4 단계 2 호출 경로 초안
 기준 6d21afdf792bc1007697ddb6d61c43c5d21196d8. cockpit.py blob 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4의 7957-7991,8099-8141,8421-8463,8534-8577,8924-8958 실제 삭제/flush/abort 경로를 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 연결했다. 재계획 및 사용 확인 보호 유지; registry 내부와 외부 동시 실행 검증 미완료. 신규 실행 시험 NOT_RUN.
+
+## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
+상태: IN_PROGRESS / 마감 미충족. 전체 P0.4 실행·정지·전환·정리 분석 종료가 필요하다. start/stop/restart/switch/prepare/download/cleanup/delete/rollback의 UI/CLI/systemd/자동/독립 경로, 25개 unit/2개 launcher 및 공통 helper, cache/image/container/PLE 소유권, 경쟁/부분 실패/재시도/복구를 분석한다. 모든 관리 부작용 경로의 근거 또는 근거 있는 제외가 필요하다. P3/P8 구현 및 실기 시험은 별도. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
+
+추가 실제 소스: systemd/qwen38-flash-launch.sh.template / 38440b0eabdeab14eb31db0ea190176063650d1f:24,40-41,103-110. 종료 78 분기, PLE_DIR 생성 및 이름 패턴 기반 파일 제거, credential helper 및 Docker 실행 경로. SA02-F04 및 SA04-F05와 연결하여 제거 범위/소유권·실패 조건 후속 확인. 실제 실행 NOT_RUN. lanes/sglang-start.sh / c480bde799c7c0e4b94c54ca22cc4f0c2f649f1c:5-6의 entrypoint patch 연계 주석 확인; Python helper 실제 변경 및 실패 분기는 추가 검토 대상.

@@ -1,15 +1,15 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
-- 활성 Task: P0.4 / IN_PROGRESS (4/7)
+- 활성 Task: P0.4 / IN_PROGRESS (3/7; 단계 1 보완 재개)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 000418f76e2061e24113c5243b63482b5796f26c / CI 48927291392 SUCCESS
+- 직전 확인 head: dbc35cbbea416ed50db04de6ed3318f9716693a4 / CI 48927622094 SUCCESS
 - 단계 1 재점검: 6개 지정 상세 문서, blob 31/31 동일, 선별 줄 범위 8개 재조회. [근거](../audits/source-analysis/README.md). 전체 파트 IN_PROGRESS.
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
 - 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)
-- 다음 작업: 단계 5 workflow/upstream 안전 이전 제안 수용 검토 및 신규 CI 확인.
+- 다음 작업: 단계 1 SA-01/02 전체 및 SA-04/05/06/09 안전 범위의 누락 경로 보완. 우선 25개 unit/2개 launcher와 설치/정리 모드·helper. [마감 기준](../audits/source-analysis/README.md). 단계 5 부분 결과 보존 및 수용 보류.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 이전 기록 (현재 지시 아님)

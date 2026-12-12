@@ -47,3 +47,6 @@ servers/, dashboard/agent_relay.py
 - SA06-F06: pair port 별도 trust realm의 certificate lifecycle, peer authorization, 재전송 및 외부 요청 경계 검토. P4/P8.
 
 재사용 판단 REVIEW. 기존 인증/크기 제한/경로 정규화/TLS/credential scrub 로직을 보존하되 완전한 정책 수용으로 간주하지 않는다. 전체 10823줄 proxy 및 1084줄 relay의 세부 분기, 다른 servers, 실제 인증·네트워크 시험 NOT_RUN. 실제 키/네트워크 요청/운영 변경 없음.
+
+## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
+상태: IN_PROGRESS / 마감 미충족. P0.4 외부 통신·인증 범위 종료가 필요하다. 모든 server 진입점의 bind/listen/route/auth/TLS/credential 전달·공개 예외·relay/peer/sidecar와 direct bypass, 외부 요청 및 오류·취소·상한·관리 부작용. P4의 protocol 기능 및 신규 adapter 구현은 후속. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.

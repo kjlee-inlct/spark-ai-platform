@@ -63,3 +63,5 @@ See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 P0.4 사용자 승인 결함 보완: SA08-F05 SOURCE_ONLY CLOSED / PASS (수정 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, CI 48921488203 SUCCESS); P0.3 원본 FAIL 이력 보존. P0.4 3/7 유지, 다음 단계 4. 운영 미인증.
 
 2026-12-12 최신 P0.4: 4/7, 위 SA08-F05 종료 시점 3/7은 역사적 기록. 단계 1 재점검 [근거](docs/spark-ai-platform/audits/source-analysis/README.md). PR #5 Draft, 단계 5 부분 기록 수용 검토 다음, 단계 6/7 미완료.
+
+2026-12-12 P0.4 범위 정정: 사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다. [필수 마감 범위](docs/spark-ai-platform/audits/source-analysis/README.md). 단계 1의 미완료 분석부터 진행한다.

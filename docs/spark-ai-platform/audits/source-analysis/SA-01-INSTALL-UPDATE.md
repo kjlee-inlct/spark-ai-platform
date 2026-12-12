@@ -64,3 +64,6 @@ get.sh, install.sh, lanes/install-*.sh, dashboard/install-*.sh
 P0.4 단계 2 추가: 20개 lane installer의 모드/변경 호출 행과 blob SHA를 [Installer audit](../INSTALLER-AUDIT.md)에 기록. tools/mirror-pins.sh 외부 쓰기 경계 SA01-F09 후보는 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md) 참조. 실행 NOT_RUN.
 
 P0.4 단계 3 보완: gguf-fetch.py 114-151의 최초 HF_ENDPOINT 및 credential 전달, redirect scheme/hostname/port 동일 조건을 [Security audit](../SECURITY-AUDIT.md)에 연결. SA01-F10 후보(P4/P5/P8). 외부 요청 및 재현 NOT_RUN.
+
+## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
+상태: IN_PROGRESS / 마감 미충족. 전체 P0.4 설치·업데이트 분석 종료가 필요하다. 4개 root 진입점 중 설치/업데이트/제거 경계, 20개 lane installer의 모드별 분기, dashboard installer, 공통 fetch/build/patch/helper 및 독립 extras, 외부 bootstrap/update/mirror의 호출·파일 변경·권한·실패/복구. 공유 호출은 SA-02/04/05/08/09의 실제 근거를 연결한다. 이름/Blob 대조만으로 종료하지 않는다. P8 구현/실기 시험과 분석 완료는 분리한다. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.

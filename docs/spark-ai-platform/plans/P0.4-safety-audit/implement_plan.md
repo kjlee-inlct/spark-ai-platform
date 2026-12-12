@@ -9,7 +9,7 @@ Audit all operational mutation paths before runtime refactor.
 Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashboard/, servers/.
 
 ## Implementation checklist
-- [x] 소스 분석 체크포인트 (SA-01, SA-02, SA-04, SA-05, SA-06, SA-09): 설치·권한·보안 감사 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 소유권, 실패 처리, 외부 부작용.
+- [ ] 소스 분석 체크포인트 (SA-01, SA-02, SA-04, SA-05, SA-06, SA-09): 설치·권한·보안 감사 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 소유권, 실패 처리, 외부 부작용.
 - [x] Trace start/stop/restart/cleanup/download/update call paths and authority.
 - [x] Inventory system paths, ports, sudoers, Docker socket, auth, CSRF and external requests.
 - [x] Map ownership and bypasses; distinguish observed source from hypotheses.
@@ -17,6 +17,10 @@ Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashbo
 - [ ] Produce risk register with severity, evidence, mitigation, acceptance owner and residual risk.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+
+## P0.4 필수 분석 마감 게이트
+사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다.
+[파트별 필수 마감 범위 및 누락 후보](../../audits/source-analysis/README.md)를 단계 1 재수용과 단계 7 종료에 적용한다. SA-01/02 전체, SA-04/05/06/09 P0.4 안전 범위와 SA-08 단계 5 범위의 소스 근거/분기/권한/부작용/실패/위험 및 제외 근거를 확인한다. 이후 단계에서 실제 변경이 발견되면 기존 수용도 재검토한다. 기존 체크리스트 및 이전 기록은 삭제하지 않는다.
 
 ## Deliverables
 audits/RUNTIME-OWNERSHIP-AUDIT.md, INSTALLER-AUDIT.md, SECURITY-AUDIT.md, RISK-REGISTER.md.
@@ -69,3 +73,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 5 부분 체크포인트: workflow 4개 및 upstream update/mirror 실제 소스 근거와 안전 이전 제안. SA08-F06 후보. 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f CI 48925708592 SUCCESS. 최종 수용 검토 및 신규 CI 미확인. 4/7 유지. 외부 실행 NOT_RUN.
 
 2026-12-12 단계 1 재점검: 입력 cb2b5ca1da40ae780598014b2ed6bef98a9b580f, CI 48925708592 SUCCESS. 지정 6개 상세 문서의 명시 경로/blob 31/31 일치, 선별 실제 줄 범위 8개 재조회. 초기 템플릿과 최신 검토 상태를 구분하고 기존 근거 보존. 전체 파트 IN_PROGRESS, 단계 1 범위 한정 수용 및 P0.4 4/7 유지. 실제 운영/위험 재현 NOT_RUN. 단계 5 부분 기록 보존, 다음 안전 이전 제안 수용 검토, 단계 6/7 미완료. [근거](../../audits/source-analysis/README.md).
+
+2026-12-12 사용자 범위 정정: 사용자 지시: SA-01/02는 P0.4에서 전체 소스 감사 범위를 마감하고, SA-04/05/06/09는 P0.4 관련 안전 경계 전체를 마감한다. 기존 대표 근거와 단계 2~4 수용 기록은 보존하되 단계 1을 보완 OPEN으로 되돌린다(현재 3/7, 이전 4/7은 역사적 범위 수용). 단계 5 부분 결과도 보존. 후속 P2~P8 구현/실기 및 별도 승인과 소스 감사 종료를 혼동하지 않는다. 기준 입력 dbc35cbbea416ed50db04de6ed3318f9716693a4 CI 48927622094 SUCCESS. 후보 그룹 125개 중 고정 인벤토리 Blob 문자열 62개 발견/63개 미발견(검토율 아님), 상세 근거 및 경계 보완을 재개한다. 다음: SA-01/02 운영 mutation 경로 및 unit/launcher의 누락 후보부터 실제 소스 대조. 단계 5 수용 보류. 신규 운영 시험 NOT_RUN.

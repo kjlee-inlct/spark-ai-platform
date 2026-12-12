@@ -54,3 +54,8 @@ dashboard/, clients/, tools/
 P0.4 단계 2 추가: 독립 CLI config merge/restart/SSH pair 변경을 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 연결. SA09-F07 부분 적용 및 원격 일관성 후보. 실행 NOT_RUN.
 
 P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입점을 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 기록. SA09-F08 후보(P6/P7). 실제 부하 NOT_RUN.
+
+## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
+상태: IN_PROGRESS / 마감 미충족. P0.4 관리 UI·CLI 안전 범위 종료가 필요하다. Cockpit의 모든 mutation action 및 내부 자동 호출, 브라우저 orchestration, dashboard/agent installer 및 CLI/config 변경·원격 pair·agent 권한·로그인/CSRF/실패/복구. P7의 UI 기능/UX 구현은 후속. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
+
+추가 실제 소스: dashboard/cockpit-code.py / e54c069a3784b4691a1cbed326b971336c1a2137:71-92,95-131. 실행 사용자/설정 경로 확인, lock 파일 O_NOFOLLOW 및 0600, 읽기 오류의 빈 목록 처리, mkstemp/replace, 실패 시 임시 파일 정리. SA09-F01/F02 관련 발급·소비 연계와 파일 오류 계약 검토 필요. clients/oc-permissions.py / cb9f794aa848e736847aa393ca2821db36892b6c:20-24 문자열 정규화 및 wildcard 매칭 경계; 호출자 및 실제 권한 적용은 미검토. SA09-F05 연결. 코드 발급/실제 권한 변경 NOT_RUN.

@@ -105,3 +105,6 @@ lanes/engine-secrets.sh / 4e25f3b2afcd10fae1037b08633761e22f3303be, 줄 10-27: a
 P0.4 단계 2 추가: 독립 privileged extras의 설치/제거 및 시스템 정책 변경을 [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 기록. SA05-F09 후보(P3/P8). 실제 시스템 변경 NOT_RUN.
 
 P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md) 및 [Security audit](../SECURITY-AUDIT.md)에 현재 관측/독립 권한 경계와 목표 식별자 계약 연결. 기존 후보 유지, 실제 권한 시험 NOT_RUN.
+
+## P0.4 필수 마감 범위 (2026-12-12 사용자 지시)
+상태: IN_PROGRESS / 마감 미충족. P0.4 서비스·권한 범위 종료가 필요하다. 25개 unit/2개 launcher, dashboard/agent/extra unit 및 privileged wrapper, sudoers 144행의 허용 대상/내용 신뢰/실패 처리, Docker daemon/context, secret 및 독립 실행/자동 재시작/권한 부여·회수. P3의 단일 runtime authority 구현은 후속. [범위 및 검증 기준](README.md). 기존 분석 근거 유지. 위험 등록부와 단계 7 확인 전 REVIEWED로 전환하지 않는다.
