@@ -62,3 +62,6 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## 2026-12-12 / 단계 1 보완 B
 [SA-05 pending 적용](SA-05-SERVICES-OWNERSHIP.md)의 pending_stale/job_apply_pending 실제 흐름과 SA05-F10, SA09-F03/F04 교차 연결. [SA-01](SA-01-INSTALL-UPDATE.md)의 dashboard/install-agent render/sudo install/reload/enable 경계. 전체 관리 action 및 agent 권한 미완료. 운영 NOT_RUN.
+
+## P0.4-1 D3
+[SA-01](SA-01-INSTALL-UPDATE.md): patch-template.py 111-155 role/reminder/tool-reference 변환,233-249 revision fallback 및331-332 output write. cockpit.py 4956-4978 공통 patch 호출과 SA05-F10 pending 실패 경계. template 역할 표현과 실제 client 권한 구분. SA01-F16/F17, SA09-F03/F04 연결. 운영 NOT_RUN.

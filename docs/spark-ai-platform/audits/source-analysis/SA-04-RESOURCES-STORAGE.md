@@ -71,3 +71,6 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## 2026-12-12 / P0.4-1 D2
 [SA-01](SA-01-INSTALL-UPDATE.md)의 3개 fetch/progress helper 근거: SA04-F10 existing size/exists와 신규 hash 및 byte count 구분, SA04-F11 disk metadata/zero/unknown/partial/동시 소비 후보. 실제 시험 NOT_RUN.
+
+## P0.4-1 D3
+[SA-01](SA-01-INSTALL-UPDATE.md): token map 생성 검증과 기존 size filename reuse identity 차이, patch source revision 및 backup provenance. SA04-F10 보강. 실제 검증 NOT_RUN.

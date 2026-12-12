@@ -292,3 +292,37 @@ D1은 공통 Shell 함수의 주요 동작 범위 기록이다. 호출자 전수
 
 ### 기존 검증 근거 인덱스
 실제 fixture 소스의 test method 이름 조회: tests/test_ckpt_fetch.py (969f14cdd73c1c7ffff201fab08d7c6fee0fb591) 139-416 offline/shard/allow/hash/retry/Xet/room/refs, tests/test_ckpt_whole.py (eec79ae27af0379caaf749abc5f9bfdcec6ce29b) 8개 layout/partial 일치, tests/test_hf_progress.py (7a4395257cafc8374fd6aa5f256923e01439558c) 29개 byte/metadata/watch/caller, tests/test_one_fetch.py (feea65abc95e2f003a221547c3c9819a97220be1) 7개 caller 구조, tests/test_switch_fetch_only.py (408dab6e96091f13b79756c50793cd93f038ea75) 15개 mode, tests/test_rootless_ckpt_fetch_user.py (a92ec910bcfeeca29152d6ebb8146bb22d2a2017) 6개 mapping/caller, dashboard/tests/test_cockpit_fetch.py (c695503d0b15e786be6f298ce5b9a66f2f18f0d3) 14개 fetch/catalog 관측. 정확한 test_gguf_fetch.py 경로는 404 및 고정 inventory에 없음; 다른 파일에 있는 GGUF 시험 전수 확인은 보류. 테스트 이름 조회는 테스트 실행이나 수용 증거가 아니다. D2 실제 시험 NOT_RUN. 다음 D3 patch-yarn.py/patch-kv.py/patch-template.py/build-token-map.py, D4 PLE/file checker, D5 호출자 전수/root/다른 SA 안전 범위. P0.4-1 OPEN.
+
+## 2026-12-12 / P0.4-1 보완 D3: Patch 및 Token Map Helper
+입력 cb03f9272a9b358e46d0599d5843ea2905986d03, CI 48950335186 SUCCESS. 병행 head ce7c5f99340c5089f1a474f79e65766c573e71d7, CI 48951472261 SUCCESS. D2 이후 병행 research/README.md 및 decisions/BASE-PROJECT-SELECTION.md, INTEGRATION-STRATEGY.md 추가 내용 보존. 4개 helper 본문과 직접 호출자 선별 조회. 제품 및 위험 등록부 미변경.
+
+| 파일 / 실제 blob | 함수/줄 | 관측된 변경 및 실패 경계 |
+|---|---|---|
+| lanes/patch-yarn.py / 5cf69ab73be203f749b240ba771693628beb6dd4 | 38-54 resolve_snapshot | explicit revision 빈 값 거부, ref 해석 후 exact config 부재 거부. omission만 newest mtime 선택. SA08-F05 보호 유지. |
+| 동일 | 57-86 is_patched/check | max_position_embeddings==1010000만 patched 판정. check는 변경 없이 native/backup 존재/backup 없음 구분(0/2/3). rope 전체 및 backup digest 검증 아님. |
+| 동일 | 87-120 restore/patch | backup 존재 시 shutil.move로 소비; backup 없으면 copy, root/nested config YaRN key merge, fixed .tmp-yarn 후 replace. backup provenance/동시 writer 및 target/draft 전체 transaction은 별개. snapshot symlink 교체로 원본 blob 보존 의도. |
+| lanes/patch-kv.py / d8ad6ff2bbe1d0db3f5e5be9b742a19ac4535cf6 | 42-64 snapshot/read/write | 명시 rev/ref 및 config 존재 검사, fallback 없음, fixed .tmp-kv 후 replace. |
+| 동일 | 67-116 state/main | ModelOpt 및 기존 scheme/algo 사전 compatibility 검사. 타 scheme/algo 거부(3), check absent(2), declared no-op. hf_quant_config 먼저, config.json 다음에 변경. 중간 실패 시 부분 변경 가능. hf_quant_config 부재 시 config만 처리. YaRN restore가 KV 선언을 되돌릴 수 있어 YaRN 뒤 적용. |
+| lanes/patch-template.py / f370b679ba4ffedd64099d9d946689cb5c3cdb13 | 173-214 gguf_template | magic/version2,3, metadata key/type 및 header template 추출. tensor 미조회. 구조체 short read 거부, 문자열 길이/array count/중첩 명시 상한 없음. |
+| 동일 | 217-251 main source | --gguf 또는 cached snapshot, rev/ref 해석. explicit revision template 부재 시 newest fallback(233-249), 빈 explicit revision도 newest 선택. YaRN exact-only 계약과 다름. |
+| 동일 | 258-319 patch selection | 5개 이름 allowlist, LEAN_DEFAULT 또는 기존 marker로 선택 보존, anchor 한 번 치환/marker 기반 already present/tool-reference 불필요 분기. unknown anchor 출력 전 거부. marker는 전체 Jinja 동작 검증 아님. system/developer 중간 메시지를 user 역할 reminder로 변환(111-132), tool reference text marker(141-155); 실제 권한과 역할 의미 검증 별개. |
+| 동일 | 324-333 output | 동일 내용 mtime 유지, 변경이면 직접 open(w), atomic replace/backup 없음. source/output 경로 및 동시 reader/writer 경계. |
+| lanes/build-token-map.py / 0cd791b50d74147e0c3ddb87fcdf298c518f066e | 62-107 tokenizer/ranking | AutoTokenizer.from_pretrained(snapshot,use_fast=True), merges order 또는 token id fallback, 명시 local_files_only 없음. tokenizer/source digest binding 별개. |
+| 동일 | 110-181 corpus/inputs | corpus 반복 weight, JSONL invalid JSON skip/plain text chunk, size>=1024 및 vocab 미만, specials/added tokens, corpus counts. JSONL line/repeat 상한 없음. |
+| 동일 | 183-240 build/write | unique/range/count/specials 확인, sorted ids, fixed .tmp torch.save, weights_only=True readback count/range, replace. readback 전체 동등성 및 manifest identity 검증 없음. |
+| 동일 | 242-260 report | corpus coverage 및 누락 token decode 출력 가능. corpus 유래 로그 경계, 성능/품질 주장은 실기 수용과 구분. |
+
+### 직접 호출자 (blob 및 줄)
+- install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a:3127 token map;3192 template;3213-3217 target YaRN(kept custom model은 rev 생략)/draft explicit;3247-3251 restore;3257/3262 KV. target/draft/template 독립 변경 및 omission과 exact generation 선택 구별.
+- switch-model.sh / 2bc44c0102b505e117d60dc056b3b7416575848f:2614 patch_served_checkpoint. lanes.sh / d75c47ba8ab76d76bab06bbda481a70a25d92814:564-596 YaRN/restore→선택 KV→template, 각 실패 die;683-711 size filename nonempty reuse, ref 해석, missing snapshot skip 성공, container writable cache/config.
+- lanes/prepare-lane.sh / a788acea32b383f0d2af3d0e6ec357466a3862dd:173 token map,259-261 draft YaRN/restore. vllm-lane.sh / 52c3ba9a792b9bd2194064e2a727e225669dfe6a:191-208 cached template/options/env; llamacpp-lane.sh / ba299950062bf26e24872190610983a634eb3315:64-72 GGUF template.
+- dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:4956-4978 patch_waiting_checkpoint→공통 helper; 5024-5104 이미 적용된 unit/launcher 이후 patch 실패는 SA05-F10 연결.
+
+### 상세 소스 후보
+- SA01-F16 (OBSERVED_SOURCE): patch-template.py:233-249 explicit missing/empty revision fallback으로 다른 snapshot template 선택 가능. 기존 SA08-F05 YaRN CLOSED/PASS와 별개. valid ref/commit, missing/empty/dangling, newer decoy, no-write refusal 및 omission policy fixture 제안. 실제 잘못된 template 적용 NOT_RUN.
+- SA01-F17 (OBSERVED_SOURCE): template:331-332 직접 truncate/write, KV:110-115 순차 두 config 교체, YaRN:105-119 backup/replace 및 restore 소비. 부분 실패/동시 reader/writer 및 이전 generation 복원 경계. 기존 anchor refusal/no-op/개별 replace는 REUSE 후보, transaction/provenance REFACTOR 후보. 실제 장애 NOT_RUN.
+- SA04-F10 보강: build-token-map.py:155-240 생성 검증과 lanes.sh:683-711 size filename nonempty reuse 구분. 모델/tokenizer/revision/corpus/algorithm/version/digest manifest, corpus 로그 최소화 및 bounds/offline contract 검토.
+- SA09-F03/F04, SA05-F10 연결: pending apply와 patch 순서/실패, template role 표현과 실제 API/tool 권한 구별.
+
+### 기존 fixture 조회
+tests/test_patch_yarn.py 현재 blob 746a507bf7d39e11fb73110a0ce5144a23a845b1 (P0.2 inventory와 다른 SA08-F05 수정 버전):41-80 명시 missing/ref/omission 15 refusal 및 cache tree 불변,89-165 patch/restore/check/backup. tests/test_patch_kv.py e380b58e29ec22dfcdc5303c6e2dbff569836d14:101-234 15개 선언/거부/idempotence/ref/YaRN 순서. tests/test_patch_template.py f8323a2e261abfac46a355b32942aa98b231a64f:68-194 anchor/marker/render/idempotence/exact present/newer decoy/unknown options/ambient env; explicit missing refusal 입증 없음. tests/test_patch_template_default_kept.py 9208d30d4d6fdedae8b8f5a04513dff66d66b9c6 7개 default. tests/test_build_token_map_doc.py 77de52c9ed28f5fb2ef4a89bdbb3337134d3506c:16 shape 계산. tests/test_install_token_map_rev.py b7256eed07fadf7522ffd8d97adf0853cdde82fa:46-71 5개 ref/reuse/missing/failure. tests/test_vlane_template.py 092a5f87686905cacd2ebcfb3639d06f6c7bdd94:44-55 3개 caller. 조회이며 직접 실행 NOT_RUN. SA08-F05 검증 기록 유지. D3 주요 내부 분석 기록 완료, caller 전수/외부 입력/실기 수용 미완료. 다음 D4 PLE/file-checker, D5 호출자, root 분기 및 SA-04/05/06/09. P0.4-1 OPEN.
