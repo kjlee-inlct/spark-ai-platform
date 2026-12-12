@@ -1,6 +1,20 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
+- 활성 Task: P0.5 / IN_PROGRESS (0/8)
+- 작업 브랜치: docs/p0.5-source-provenance
+- PR: NONE (신규 Draft PR 준비; 원격 확인)
+- 기준 SHA: 5c5bfa09c519ea8690ab0dab507be0e5300f8426
+- 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
+- 범위: SOURCE_ONLY / 문서 및 정적 감사
+- [계획](../plans/P0.5-provenance/implement_plan.md)
+- 다음: P0.5-1 D-03 후보 파일/함수/줄/의존성 대조. MIT 개별 허가 근거는 [출처](../SOURCE-PROVENANCE.md).
+- 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
+
+## 이전 기록 (현재 지시 아님)
+# 현재 작업 재개 위치
+
+- 통합 브랜치: develop
 - 완료 Task: P0.4 / DONE (8/8, SOURCE_ONLY 문서 산출물 수용)
 - 활성 개발 Task: NONE
 - 활성 개발 브랜치: NONE (종료 PR #5의 작업 브랜치 docs/p0.4-safety-audit)

@@ -23,3 +23,7 @@ Exact external revision and source-level reuse decisions remain pending. No inde
 
 ## P0.4 감사 연계 (2026-12-13)
 [위험 등록부](audits/RISK-REGISTER.md)의 88개 위험 및 책임 Task, [재사용·재설계 매트릭스](audits/REUSE-REFACTOR-MATRIX.md)의 조건부 후보를 기존 후속 계획에서 참조한다. 신규 채택 결정, ADR, 시험 또는 구현 완료를 주장하지 않는다.
+
+
+## 2026-12-13 P0.5 — MIT 개별 허가 확인
+사용자는 Orchestration Stack 개발자가 전체 재사용을 MIT 조건으로 허가했다고 명시했다 (USER_REPORTED_AUTHOR_PERMISSION). 공개 저장소의 라이선스 metadata는 null이고 고정 revision eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd의 LICENSE 조회는 404, recursive tree 138항목/truncated=false에서 LICENSE/LICENCE/COPYING/NOTICE/COPYRIGHT 이름은 발견되지 않았다. 공개 라이선스 게시와 개별 허가를 구분한다. 기존 DESIGN_ONLY/SOURCE_COPY_BLOCKED 판정은 이 신규 근거에 따라 권리자가 소유한 코드에 한해 MIT 재사용 후보로 대체한다. 승인 원문 및 권리자 범위는 직접 검증되지 않았으므로 실제 복사·공개 배포 전 보존된 허가 원문, 저작권자와 MIT 고지, 파일별 제3자 권리 및 출처를 확인한다. 독립 구현은 선택지이며 강제하지 않는다. 기술 채택은 P0.6 이후, 제품 변경 없음. 기존 분석 및 판정 이력 보존.

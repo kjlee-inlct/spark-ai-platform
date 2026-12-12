@@ -181,3 +181,6 @@ P0.4 단계 6 초안: 위험 등록부 53개(현재 P0.4 후보 48, 역사 CI �
 
 ## 2026-12-13 P0.4 통합 전 종료 기록
 2026-12-13 통합 전 종료 체크포인트: P0.4 8/8 DONE / SOURCE_ONLY 문서 범위. 수용 head d806c0a18ffffb0145dfcfcc479a2def142dc43b, platform-ci 48999301335 SUCCESS; 기준 develop 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380. 위험 88개(87 REVIEW/NOT_RUN, SA08-F05만 CLOSED/PASS_SOURCE_ONLY), 연구 18개 문서, 기존 미확인 경계/FAIL 보존. 사용자 조건부 Merge 승인에 따라 이 종료 기록을 PR #5에 포함하고 해당 최종 head의 필수 CI 및 차단 검토/충돌 여부를 확인한 뒤 merge commit 방식으로 통합한다. 실제 Merge SHA와 결과는 아직 미발생이며 GitHub PR 기록 및 통합 커밋을 권위 있는 근거로 사용한다. 이 기록은 완료 처리의 책임을 다음 Task로 넘기지 않는다. 통합 후 P0.4 재개 금지, 활성 Task/브랜치 없음; P0.5는 TODO / 착수 금지(사용자 별도 지시 대기). 이번 변경은 문서만, 신규 시험/제품/운영 변경 없음.
+
+
+2026-12-13 P0.5 착수: 사용자 진행 승인으로 기존 착수 보류 해제. PR #5 MERGED, develop 5c5bfa09c519ea8690ab0dab507be0e5300f8426, 통합 platform-ci 49001461437 SUCCESS. 기존 P0.5 브랜치 동일 SHA에서 재개. P0.5-1 부분 근거: 3개 LICENSE 원문 조회 및 Orchestration tree/개별 MIT 허가 사용자 확인. 0/8, 다음 D-03 후보 파일/함수/줄/의존성 대조. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED. 이 변경의 CI/PR은 원격 확인.

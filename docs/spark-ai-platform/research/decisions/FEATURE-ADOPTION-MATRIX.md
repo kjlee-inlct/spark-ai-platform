@@ -50,3 +50,7 @@
 | 인증/보안 및 CI/회귀 | Alzeo(인증), Alzeo + Studio(CI) | 강화 및 통합 | F05/F10/F12, 관련 Task 시험 |
 
 원래 제안의 마지막 두 항목(인증·보안, CI·회귀)은 표에서 한 행으로 묶었으므로 원래 기능 영역은 23개, 대응 행은 22개다. 실제 구현에서는 Orchestration 원본 코드를 복사하지 않고 독립 구현, Studio는 라이선스 검증 후 선별, Alzeo 기존 기능은 호환·회귀를 보존한다. LiteLLM은 사용자별 API Key/라우팅/사용량 관리에 유리하지만 의존성 및 GB10 보호 계층이 추가되어 기본 native gateway를 대체하지 않는 선택적 확장이다. llama-swap도 독립 실행 제어권을 갖는 형태는 미채택한다. 상세 결정 및 검증은 기존 연계 Task에서 수행한다.
+
+
+## 2026-12-13 P0.5 — MIT 개별 허가 확인
+사용자는 Orchestration Stack 개발자가 전체 재사용을 MIT 조건으로 허가했다고 명시했다 (USER_REPORTED_AUTHOR_PERMISSION). 공개 저장소의 라이선스 metadata는 null이고 고정 revision eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd의 LICENSE 조회는 404, recursive tree 138항목/truncated=false에서 LICENSE/LICENCE/COPYING/NOTICE/COPYRIGHT 이름은 발견되지 않았다. 공개 라이선스 게시와 개별 허가를 구분한다. 기존 DESIGN_ONLY/SOURCE_COPY_BLOCKED 판정은 이 신규 근거에 따라 권리자가 소유한 코드에 한해 MIT 재사용 후보로 대체한다. 승인 원문 및 권리자 범위는 직접 검증되지 않았으므로 실제 복사·공개 배포 전 보존된 허가 원문, 저작권자와 MIT 고지, 파일별 제3자 권리 및 출처를 확인한다. 독립 구현은 선택지이며 강제하지 않는다. 기술 채택은 P0.6 이후, 제품 변경 없음. 기존 분석 및 판정 이력 보존.

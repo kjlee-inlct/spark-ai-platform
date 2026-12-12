@@ -5,3 +5,17 @@ Initial project direction: MIT for newly authored platform code where permitted.
 Orchestration Stack has no declared license in previously retrieved repository metadata. Do not copy code, tests, distinctive text, or assets without compatible permission. Independently implement behavior from functional requirements and official dependency documentation; record design provenance. Public availability is not permission to redistribute.
 
 Before each integration record component, version/SHA, path, license identifier, copyright, notice location, distribution scope, obligations and reviewer. Separately examine container image packages, CUDA/NVIDIA terms, model licenses, quantized weights, drafts, tokenizers, UI assets and benchmark datasets. Unknown or incompatible terms block distribution. This is an engineering compliance checklist, not a completed legal audit.
+
+
+## 2026-12-13 P0.5 — MIT 개별 허가 확인
+사용자는 Orchestration Stack 개발자가 전체 재사용을 MIT 조건으로 허가했다고 명시했다 (USER_REPORTED_AUTHOR_PERMISSION). 공개 저장소의 라이선스 metadata는 null이고 고정 revision eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd의 LICENSE 조회는 404, recursive tree 138항목/truncated=false에서 LICENSE/LICENCE/COPYING/NOTICE/COPYRIGHT 이름은 발견되지 않았다. 공개 라이선스 게시와 개별 허가를 구분한다. 기존 DESIGN_ONLY/SOURCE_COPY_BLOCKED 판정은 이 신규 근거에 따라 권리자가 소유한 코드에 한해 MIT 재사용 후보로 대체한다. 승인 원문 및 권리자 범위는 직접 검증되지 않았으므로 실제 복사·공개 배포 전 보존된 허가 원문, 저작권자와 MIT 고지, 파일별 제3자 권리 및 출처를 확인한다. 독립 구현은 선택지이며 강제하지 않는다. 기술 채택은 P0.6 이후, 제품 변경 없음. 기존 분석 및 판정 이력 보존.
+
+
+## 2026-12-13 P0.5-1 부분 근거
+| 원본 | 고정 revision | LICENSE blob | 판정 |
+|---|---|---|---|
+| Alzeo 계승 | d4d82c196e378133670f1c8825537845974c0ce5 | 2caa5f9146b42ea44412061fe38c27d82fac6119 | MIT 원문, Copyright (c) 2026 hasso5703 |
+| Alzeo 비교 | 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4 | 2caa5f9146b42ea44412061fe38c27d82fac6119 | 동일 MIT 원문 |
+| Spark Studio | 6062680394b43e487a175c55c877350929fad2b6 | e596bcb9325a9c4a1c76f3b431002fa615e14872 | MIT 원문, Copyright (c) 2026 TheAwaken1 |
+| Orchestration Stack | eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd | 없음(조회 404) | USER_REPORTED_AUTHOR_PERMISSION, 공개 고지 미확인 |
+MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외·의존성·자산은 아직 미감사. 최초 비교 당시 SHA와 신규 조회 SHA를 동일시하지 않는다.
