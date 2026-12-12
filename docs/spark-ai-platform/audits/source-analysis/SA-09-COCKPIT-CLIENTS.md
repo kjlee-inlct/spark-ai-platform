@@ -86,3 +86,14 @@ P0.4 단계 2 추가: 독립 Agent 자동 재개 및 benchmark API 호출 진입
 
 ## P0.4-1 F-B2-B 교차 근거
 입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. video admission/startup sweep/handoff timeout 및 staged file/lock 정리, registry unknown/partial 표시. SA02-F13 및 F10/F11. 실행 제외.
+
+## P0.4-1 G 마감 — 안전 범위 분석 산출물
+입력 49bc0aae72e79aea71cf2dfd82b8fb878ec695db, CI 48988082315 SUCCESS. F 마감 및 범위 동결을 적용한다. 아래는 기존 실제 소스 근거의 종합 및 후속 설계 판단이며 신규 소스 전수 조사/시험 결과가 아니다.
+
+| 안전 경계 | 기존 근거 | 재사용 및 보강 판단 |
+|---|---|---|
+| Login/session/CSRF/credential | SA09-F01/F02/F05; cockpit/code, agent installer 및 relay | 코드 발급 lock, session/Origin 검증, credential 보호 조건부 REUSE; 사용자별 binding/revoke/TLS/권한 정책 보강 |
+| UI mutation 및 job orchestration | SA09-F03/F06/F09, SA02-F08/F09; action table, base/lanes/ops 및 lifecycle | allowlist/lock/개별 job 결과/재시도 UI REUSE; 전체 journey/외부 실행/UNKNOWN/rollback 계약 REFACTOR |
+| 자동 관리 및 독립 CLI/agent | SA09-F04/F05/F07/F08; autoheal/zombie/autofit/boot, install/switch 및 Runtime audit | origin/audit/InvocationID/사용자 설정 보호 REUSE; 자동 권한, 설정 merge, pair/agent 원격 일관성 및 외부 호출 보강 |
+| Registry 및 video 관리 | SA02-F10/F11/F13 및 F-B2; Library plan/delete, staged cleanup | 재계획/reader 확인, loss 안내 및 lock REUSE; 관측 오류/파일 귀속/실제 종료 계약 보강 |
+미확인: 개별 client helper 전체 내부 및 간접 호출, plugin 내부, pair remote 상세 실행/권한 matcher 전체 적용, 모든 UI/API 안전 분기 전수 증명. P7 UI 기능 구현 및 P6 부하 시험과 분리한다. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.

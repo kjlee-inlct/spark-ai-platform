@@ -207,3 +207,14 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## P0.4-1 F-B2-B 교차 근거
 입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. unit read 오류 및 pending .base 부재/patch no-op, image obtainable/alias, compile mount 경계. SA05-F10 및 SA02-F10/F11/F13 연결. 실행 제외.
+
+## P0.4-1 G 마감 — 안전 범위 분석 산출물
+입력 49bc0aae72e79aea71cf2dfd82b8fb878ec695db, CI 48988082315 SUCCESS. F 마감 및 범위 동결을 적용한다. 아래는 기존 실제 소스 근거의 종합 및 후속 설계 판단이며 신규 소스 전수 조사/시험 결과가 아니다.
+
+| 안전 경계 | 기존 근거 | 재사용 및 보강 판단 |
+|---|---|---|
+| Unit/launcher 및 container lifecycle | SA05-F03/F04; 25 unit/2 launcher 및 SA02 호출 지도 | Conflicts/After/stop 및 preflight 조건부 REUSE; 이름 기반 관리에서 identity/lease 및 외부 실행 통제 REFACTOR |
+| sudoers/staging/privileged wrapper | SA05-F02/F05/F06/F08/F10; 144행 분류, unit_put, pending/apply 및 installer | 정확한 argv 제한/visudo/hash/.prev REUSE; 승인된 payload/내용 신뢰, 원자성/부분 실패/회수 계약 필요 |
+| Docker 및 host 권한 | SA05-F07/F09; docker_session/grant 및 독립 도구 | session/실패 확인 REUSE; root-equivalent 권한 승인, broker, host 변경 원상복원 계약 |
+| Credential 및 자동 권한 경계 | SA05-F01, SA09-F05, SA02-F08/F09 | secret 검증/0600/umask 및 audit REUSE; 경로 귀속/임시 파일/자동 호출 권한 검증 |
+미확인: 실제 sudoers 적용 상태, 계정/group/socket/context, rootless/외부 daemon, 전체 독립 도구 간접 호출 및 실제 권한 회수/복구. P3/P7/P8 설계 및 운영 수용과 분리. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.

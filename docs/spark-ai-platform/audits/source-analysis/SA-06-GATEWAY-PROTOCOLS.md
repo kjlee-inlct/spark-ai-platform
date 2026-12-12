@@ -68,3 +68,14 @@ servers/, dashboard/agent_relay.py
 
 ## P0.4-1 F-B2-B 교차 근거
 입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. video list 오류의 busy=False vs poll unknown, abort direct fallback 마지막 분기. SA02-F12/F13. 실행 제외.
+
+## P0.4-1 G 마감 — 안전 범위 분석 산출물
+입력 49bc0aae72e79aea71cf2dfd82b8fb878ec695db, CI 48988082315 SUCCESS. F 마감 및 범위 동결을 적용한다. 아래는 기존 실제 소스 근거의 종합 및 후속 설계 판단이며 신규 소스 전수 조사/시험 결과가 아니다.
+
+| 안전 경계 | 기존 근거 | 재사용 및 보강 판단 |
+|---|---|---|
+| Engine/proxy/sidecar bind 및 direct bypass | SA06-F01/F05; unit/launcher 및 auth middleware, vectors | loopback 및 공개 예외/route 구분 REUSE; 렌더된 endpoint와 실제 접근 정책 검증 |
+| Client identity/credential, pair 및 upstream | SA06-F02/F06; proxy/peer 및 Security audit | key 검증/peer 분리 조건부 REUSE; route별 권한 및 credential 교체, certificate/peer lifecycle 보강 |
+| Relay/stream/cancel | SA06-F03/F04; agent relay | Origin/Host/session 검사 REUSE; 장기 stream/timeout/resource 및 revoke 전파 보강 |
+| Readiness/management request | SA06-F07, SA02-F12/F13; install/switch, abort, smoke, video poll | proxy-first 및 미지원 처리 REUSE; HTTP 응답/실제 serving identity/부분 abort/UNKNOWN 분리 |
+미확인: 개별 server 파일과 모든 route/method별 auth/TLS/공개 예외의 전수 대조, 실제 bind/peer 및 외부 요청 상태. 특히 OCR/speech/embedding 관련 server 내부와 client별 경로의 상세 근거가 제한적이다. P4 기능 구현과는 분리하고 안전 경계 미확인은 H에 남긴다. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.

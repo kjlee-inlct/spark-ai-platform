@@ -101,3 +101,14 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 
 ## P0.4-1 F-B2-B 교차 근거
 입력 1198c4f94474c89899c6fc794d7f9622bad2ecb2. [SA-02](SA-02-LIFECYCLE-CLEANUP.md)의 실제 파일/줄 근거 참조. registry partial의 cache 오류 누락, keep read 오류, PLE manifest/compile mount 보호와 경로 귀속, snapshot existence/논리 bytes vs integrity/physical usage. 기존 SA04-F05/F07/F08/F10/F12/F13/F15, SA02-F10/F11 보강. 실행 제외.
+
+## P0.4-1 G 마감 — 안전 범위 분석 산출물
+입력 49bc0aae72e79aea71cf2dfd82b8fb878ec695db, CI 48988082315 SUCCESS. F 마감 및 범위 동결을 적용한다. 아래는 기존 실제 소스 근거의 종합 및 후속 설계 판단이며 신규 소스 전수 조사/시험 결과가 아니다.
+
+| 안전 경계 | 기존 근거 | 재사용 및 보강 판단 |
+|---|---|---|
+| GB10 class, ATS, GPU/host memory admission | SA04-F01/F02/F03/F06/F09; boxmem.py, engine-preflight.sh, flash launcher, installer | 정적 호환성/잔류 검사와 대기 조건부 REUSE; 실제 admission과 UNKNOWN/INSUFFICIENT/READY, owner/lease REFACTOR |
+| PLE backing/copy, mount, manifest, 경로 | SA04-F04/F05/F12/F13; ple-table.py 및 SA01/02 | hash/목록/대상 제한 REUSE; canonical identity, 외부 경로, shared refs 및 writer ownership 보강 |
+| Checkpoint/용량/입력 관측 | SA04-F10/F11/F14/F15; lanes.sh, fetch/checker, engine-inputs, registry | 존재/size/manifest/byte count 검사 REUSE; integrity/revision/physical space/실제 READY 별도 |
+| Cache/Image/삭제 | SA04-F07/F08, SA02-F10/F11; registry.py, cockpit.py | keep/reader/mount/recheck/non-force 보호 REUSE; 관측 실패와 부재 분리, lock 및 단계적 복구 보강 |
+미확인: 실제 device/driver/ATS/PLE 및 mmap/외부 writer 귀속, 전체 helper/실제 런타임 조합의 검증; 일부 간접 호출의 안전 경계. 정적 분석 근거와 실제 측정/재현을 구별한다. P2/P3/P5/P8의 구현·검증 요구로 연결하며 기존 후보 ID 유지. G 산출물 완료, 전체 안전 범위 수용은 H에서 판정. 운영 NOT_RUN.
