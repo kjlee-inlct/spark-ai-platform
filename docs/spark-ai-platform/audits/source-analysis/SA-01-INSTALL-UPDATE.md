@@ -212,3 +212,36 @@ Flash-Local 세부 오류 분류(동일 blob): 313-342 config.json 없음(stage 
 - SA05-F02/F08 기존 권한/변경 경계 보강: sibling assignment eval(Nemotron-Super:93, Ornith:95), stage file render와 shared script 변경, YAML credential 생성 및 sudo install/reload/agent restart가 연결된다. 신뢰된 checkout 전제와 실제 입력 검증을 분리한다.
 
 C1+C2 합계 20/20 주요 installer mode 내부 경계 기록 완료(정적 분석 하위 체크포인트만). 전체 SA-01/02 REVIEWED 아님. 다음은 공통 helper/patch/fetch/PLE/file-checker 내부 전수 및 root install/get/uninstall/switch 전체 분기, SA-04/05/06/09 누락 안전 범위. 신규 후보는 상세 문서만 기록하고 위험 등록부 미변경. 실제 build/fetch/install/delete/서비스/부하 NOT_RUN. P0.4-1 OPEN.
+
+## 2026-12-12 / P0.4-1 보완 D1: 공통 Shell Helper 내부 경계
+입력 154616739c9f13f6aa0aa501674f5398d8198a52, CI 48932661517 SUCCESS. 직전 세션의 미커밋 실제 소스 조회 및 이번 재조회 결과를 누적한다. C2의 주요 함수 근거 보존. P0.4-1만 수행.
+
+### lanes/lanes.sh (d75c47ba8ab76d76bab06bbda481a70a25d92814, 1425줄)
+| 줄 / 함수 그룹 | 입력, 실제 처리 및 실패 경계 |
+|---|---|
+| 24-31 ckpt_fetch_user; 36-59 source 초기화 | Docker SecurityOptions rootless이면 0:0, 오류/그 외 host UID:GID. proxy 설정 존재 시 loopback NO_PROXY 추가. memory class override 64/128만 허용, boxmem.py 위임. context 및 실제 mapping 인증 아님. |
+| 68-246 text_lane_note/last/migrate/back/home/ready/give_back | 4개 허용 text unit, 현재/이전/SGLang 기록을 개별 파일에 직접 씀. legacy image/video/kolibri link 최대 4단계 탐색 및 mtime migration. enabled/기록/파일 존재 및 prepared 기준으로 복귀 후보 선택, 준비된 후보 없으면 안내 후 성공 반환, 있으면 sudo enable(실제 start 별도). |
+| 261-289 bolt_ready/text_lane_prepared | unit 형식/image inspect, Flash token map 존재 또는 draft cache, repo/rev의 checkpoint 존재. 서비스 health/identity, hash 검증 아님. |
+| 298-359 unit_put_waits/unit_checkpoint_rev/unit_put | PENDING_FORCE 우선, old empty/unknown-only 및 new needs이면 pending. old unknown+known missing 혼합은 보류 조건에 해당하지 않음. 동일 내용 clear, 변경 시 clear가 sudo install보다 앞섬; dependency/comment-only 비교의 grep/cat 오류를 빈 결과로 합침, install 후 이전 mtime 복구 실패 반환. 보호 정책 REUSE 후보, multi-file 상태 및 실패 복구 REFACTOR 후보. |
+| 364-532 docker_probe/unit_path_needs/unit_needs | Docker timeout, unreadable unit은 문자열 출력+rc0; HF cache 접근 오류 unknown, digest/tag inspect 실패 뒤 Docker info로 missing/unknown 분리; model/draft/path/checkpoint index, table bind copy 크기/대체 blob, inline preflight, --mount source 및 view broken symlink 탐색. 파싱 대상 없는 경우/grep 오류/일부 find 오류가 빈 출력 가능. 출력은 관측된 needs 목록이지 전체 admission 증명 아님. |
+| 533-550 pending_put/says/clear | 고정 tmp copy/mv, needs/base 별도 갱신, base hash 오류 허용; Flash launcher pending이 있으면 unit clear 생략. 기존 SA05-F10 참조. |
+| 564-596 patch_served_checkpoint | 27b 1M flag에 따라 YaRN 적용 또는 restore, arete/daisyrose KV patch, 마지막 chat template patch. 각 실패 die. 앞 단계 성공 후 뒤 단계 실패는 전체 rollback 없음. 실제 patch 구현은 D2 이후. |
+| 600-654 lane_serving/stopped/serves_older/stale_since/beside_port_moved | 고정 18개 GPU lane 중 처음 active/activating/reloading 반환. stopped는 deactivating 최대90초 대기, inactive:success 또는 failed:signal/timeout+Restart always, timestamp>0 확인. mtime 비교와 active state로 old generation 추정, stat/조회 실패와 false 구분 제한. port 변경 active restart, 실패 안내. |
+| 661-672,718-787 image prune/pin/unpin | C2의 실제 installed unit/ancestor/tag 보호 기록 유지. Docker 실패/참조 미확인을 별도 상태로 보완 필요. |
+| 683-711 flash_token_map | 이름 token-map-<size>.pt가 nonempty면 repo/revision/hash 확인 없이 reuse. ref 해석 후 snapshot 부재면 skip 성공. Docker --rm --init, HF 및 CONFIG writable, repo RO, optional corpus. map 구축 실패 반환. build-token-map.py 내부 후속. |
+| 789-808 flash_cannot_start/engine_image | ATS helper rc1+nonempty 사유만 차단 사유로 인식, 기타 반환은 false. engine image는 SGLang command 직전 줄 추출. 실제 ATS/helper 별도 검토. |
+| 810-886 ckpt_cached/ckpt_served/ckpt_snap_cached/unit_hf_cache | refs/<rev> 또는 snapshot, index weight_map 존재, diffusion allow 및 shard 열거, 일부 model의 추가 파일, exists()만 검사. JSON 오류는 false; ref read는 try 앞에 위치. H3 allow는 installer 문자열 추출. HF cache 첫 mount regex 추출. |
+| 891-982 context/variant/encoder/draft | llama.cpp context/slots 추출, Unsloth/Qwen4 variant 및 size를 소스/unit 문자열로 추정, 일부 정보 부재 시 default/0. H3 encoder는 후보 3개 중 index shard 존재 하나면 성공. draft는 config+하나 이상의 safetensors 존재 확인. |
+| 963-1049 existing/free_gb_at/video_first_start_caches/runtime_room_gb/ckpt_room_gb/room_per_disk | 기존 부모 경로, df 값, du apparent size, wheel marker+git HEAD, cache 용량 estimate, device별 합산. 누락 free는 0으로 차단하는 room_per_disk, 용량 estimate 및 mount 상태와 실제 예약은 별개. |
+| 1063-1217 docker session/relaunch/grant | 허용 signal ignore 복원, account/current group 차이, sg/env/setsid 및 /proc environment 확인, argv/특정 env 문자 제한, nested sg exec. Docker socket permission 오류와 group 확인 후 DOCKER_GRANT=no 거부 또는 sudo usermod -aG docker, 확인/재실행. 실패 후 group 변경은 남을 수 있음. |
+| 1223-1249 snap/toolkit/engine diagnostics | DockerRootDir/runtimes 경로, dpkg query, context endpoint 출력. 일부 오류 empty/?; diagnostic은 운영 승인 증명 아님. |
+| 1263-1299 host_packages | 세션 환경 marker 1회 시도, sudo ticket/tty 검사, apt-get install lock timeout, sudo 환경 거부 fallback, lock/권한 분류, apt update 후 install 재시도. 실패 전 설치/업데이트 변경은 유지될 수 있음. |
+| 1310-1403 run_mark/forget_run_mark/runs_beside | PID+proc start time JSON tmp/replace, stale marker 삭제; 부모 chain 제외, 같은 UID/HOME의 switch/prepare 및 install --prepare 감지. /proc/JSON 오류 skip, 전체 Python 오류 true 처리. marker 생성 실패도 성공 반환. 상호 배제 lock 아님. |
+| 1406-1424 unmounted_disk_of/lane_ip_deny | realpath -m, fstab mount prefix와 mountpoint 검사, fstab 읽기 오류는 빈 결과 가능. loopback bind에 any deny 반환, 기타 빈 값. 실제 systemd 정책 적용은 unit 분석과 결합. |
+
+### 추가 공통 helper
+- lanes/sglang-lane.sh (2168737865e247b8d1fe946211b8799081131cc7):22-39 vLLM helper source 및 preflight/secrets 복사, shared start file 후 YAML 생성; 47-55 start.sh/.py 각각 고정 .new→mv, 실패 시 해당 .new 삭제/거부. 두 파일 단일 transaction 아님. 61-72 이름 container rm 실패 무시, tag/cache 삭제(필요 시 sudo), checkpoint 보존.
+- lanes/llamacpp-lane.sh (ba299950062bf26e24872190610983a634eb3315):25-45 blob/path 및 size 기반 missing; 51-56 host Python gguf-fetch/HF token; 64-72 template options/env 분리 후 patch; 77-83 공통 file checker 복사; 88-104 container 제거/tag 정리/installed unit grep 기반 공유 checker 보존 및 model 유지. C2의 vllm-lane.sh/tensorfold-lane.sh 근거와 연결.
+- lanes/engine-secrets.sh (4e25f3b2afcd10fae1037b08633761e22f3303be):10-27 set -euo pipefail, api-key 읽기, empty/quote/backslash/control 거부, 동일 YAML chmod600, 그 외 umask077 고정 .engine-secrets.yaml.tmp 후 mv. 기존 tmp 파일/symlink/동시 writer 및 디렉터리 소유권 검증은 이 함수에서 확인되지 않음. SA05-F01 기존 후보 근거.
+
+D1은 공통 Shell 함수의 주요 동작 범위 기록이다. 호출자 전수 및 각 외부 helper 내부, 동적 fixture 검증은 미완료. 실제 설치/권한 부여/서비스/삭제/다운로드 NOT_RUN.

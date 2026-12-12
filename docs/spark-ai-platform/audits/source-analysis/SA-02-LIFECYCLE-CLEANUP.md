@@ -89,3 +89,7 @@ uninstall.sh / 87f22390a8bd451334c28477e94a1115a32b0cac:265-309 privileged 대�
 
 ## 2026-12-12 / P0.4-1 보완 C2
 [SA-01](SA-01-INSTALL-UPDATE.md) 13개 installer 및 vllm-lane.sh 51-142,362-455, transcribe 247-319의 unit 제거/boot 복원/client 변경/agent restart 및 proof EXIT 복원. 단일 마지막 active unit 관측, stop 오류 무시 및 start 실패 안내는 이전 generation/전체 서비스 회복 보증 아님. SA02-F05 근거 확대. Flash-Local stage/room, TensorFold view 교체는 SA01-F13/F14와 연결. 운영 NOT_RUN, 단계 1 OPEN.
+
+## 2026-12-12 / P0.4-1 보완 D1: 복구 및 작업 관측
+lanes/lanes.sh d75c47ba8ab76d76bab06bbda481a70a25d92814:68-246 현재/이전 lane 파일별 기록, legacy migration, 준비된 후보 탐색 및 enable만 수행; 600-654 최초 active 후보/stop 상태/mtime 추정 및 port restart. SA02-F01/F05 보강. 1310-1403 run_mark/runs_beside는 PID+시작 시각으로 PID 재사용을 구별하고 자기/부모 프로세스를 제외하지만, marker 실패 성공 반환 및 /proc 관측 실패 skip, 전체 Python 오류 무시, 다른 모든 변경 진입점을 포괄하지 않음.
+SA02-F06 (신규 상세 소스 후보 / OBSERVED_SOURCE): 탐색 결과 없음과 배타 실행 권한 획득을 구분한다. 동시 check-then-act, marker 생성 실패, PID 조회 오류, 다른 UID/HOME 및 독립 직접 명령의 fixture 필요. 기존 관측 기능은 조건부 REUSE, lease/lock 여부는 호출자 전수 이후 판단. 실제 race NOT_RUN. [SA-01](SA-01-INSTALL-UPDATE.md).

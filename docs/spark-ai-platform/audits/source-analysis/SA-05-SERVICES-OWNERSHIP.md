@@ -177,3 +177,6 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 
 ## 2026-12-12 / P0.4-1 보완 C2
 [SA-01](SA-01-INSTALL-UPDATE.md)의 13개 installer와 vllm-lane.sh 39-46,70-142,146-208,278-455, lanes.sh 661-787, tensorfold-lane.sh 97-131/201-217. bind/port 상속, client/agent 변경, sudo cache cleanup, shared auth/checker/tag/installed unit 보호 및 proof journal key 검사. SA05-F02/F03/F08 근거 보강, sibling assignment eval 및 staging 변경 경계. 실제 권한/운영 NOT_RUN, P0.4-1 OPEN.
+
+## 2026-12-12 / P0.4-1 보완 D1
+[SA-01](SA-01-INSTALL-UPDATE.md): lanes.sh 24-31 rootless mapping, 1063-1217 docker session/relaunch/grant 및 1263-1299 host_packages. group membership 추가는 root-equivalent 권한 변경이며 relaunch 실패 후에도 남음; APT install/update 재시도는 host 변경. SA05-F07 및 SA01-F03 보강. lanes/engine-secrets.sh 4e25f3b2afcd10fae1037b08633761e22f3303be:10-27 key 검증/600/umask077 및 고정 tmp 경계로 SA05-F01 보강. lanes.sh 316-358/533-550 pending 및 install 실패, SA05-F10 기존 근거 유지. [SA-04](SA-04-RESOURCES-STORAGE.md)의 preflight 관측과 실제 자원 권한 분리. 실제 group/apt/secret/서비스 변경 NOT_RUN.

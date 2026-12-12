@@ -4,7 +4,7 @@
 - 활성 Task: P0.4 / IN_PROGRESS (5/8; 기존 단계 1~7 병행 작업 유지)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 23604a99e945d5fcfda119813b6de7e437961ed0 / CI 48931809717 SUCCESS
+- 직전 확인 head: 154616739c9f13f6aa0aa501674f5398d8198a52 / CI 48932661517 SUCCESS
 - 단계 1 재점검: 6개 지정 상세 문서, blob 31/31 동일, 선별 줄 범위 8개 재조회. [근거](../audits/source-analysis/README.md). 전체 파트 IN_PROGRESS.
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
@@ -13,7 +13,8 @@
 - 단계 1 보완 B: 20개 installer parser 및 27 template 생성 호출자, pending 전환; [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md), SA05-F10.
 - 단계 1 보완 C1: 7/20 installer 주요 mode 내부 분석, SA01-F11/F12 상세 문서 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
 - 단계 1 보완 C2: 20/20 installer 주요 mode 내부 경계 기록, SA01-F13/F14 소스 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
-- 다음 작업(P0.4-1 세션 한정): 공통 fetch/patch/PLE/file-checker/cleanup helper 전수 및 root install/get/uninstall/switch 전체 분기, SA-04/05/06/09 안전 범위. 다른 단계의 병행 작업 유지.
+- 단계 1 보완 D1: 공통 Shell helper 주요 함수 및 preflight/secrets, SA02-F06/SA04-F10 후보. [SA-01](../audits/source-analysis/SA-01-INSTALL-UPDATE.md).
+- 다음 작업(P0.4-1 세션 한정): D2 Python fetch/patch 및 PLE/file-checker, 공통 helper 호출자, root 전체 분기 및 SA-04/05/06/09 안전 범위. 다른 단계의 병행 작업 유지.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 - MERGE_HOLD: 사용자 별도 명시 승인 전 PR #5 Draft 유지 및 Merge 금지(8/8이어도 적용). P0.5 착수 보류.
 
