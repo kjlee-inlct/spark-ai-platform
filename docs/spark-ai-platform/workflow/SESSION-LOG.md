@@ -168,3 +168,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 
 ## 2026-12-12 - P0.4 단계 3 수용
 입력 9a0cacd0ee293106db8f7eef8170fc7d423581d5, PR #5 Draft, CI 48919332235 SUCCESS. 내부 ASR/scheduler, 추가 시스템 경로 및 credential endpoint 근거 보완. compare 17개 문서 전용, 핵심 인벤토리 문자열 9개 확인. SA01-F10 후보. 단계 3 범위 한정 수용(3/7), 실제 운영 및 동적 socket 미관측. 다음 단계 4.
+
+## 2026-12-12 - SA08-F05 결함 보완
+사용자 명시 요청, 활성 PR #5에서 SOURCE_ONLY 최소 수정. 입력 dcba3cf53b638b88abbabfe282f1126fef5e3c13, CI 48920320893 SUCCESS. lanes/patch-yarn.py 명시 revision 누락 시 거부, 기존 생략 동작 보존. tests/test_patch_yarn.py 15개 거부 및 양성 시험, platform-ci YaRN/KV fixture 연결. 기존 재현 FAIL 근거 유지. 신규 head CI 및 관련 시험 미확인, OPEN / VERIFICATION_PENDING. P0.4 3/7, 단계 4 재개 전 검증.

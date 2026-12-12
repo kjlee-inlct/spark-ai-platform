@@ -17,8 +17,9 @@ no-op. --check reports without touching anything.
 
 Usage: patch-yarn.py [--restore | --check] <hf_cache_dir> <repo_id> [revision]
 When a revision is given (sha or ref name), that exact cached snapshot is
-used; otherwise the newest one is (same selection rules as
-patch-template.py). Exit codes: 0 clean (patched, restored, or not patched),
+used; a missing explicit revision is refused without modifying another snapshot.
+Only omission of the revision selects the newest cached config. Exit codes:
+0 clean (patched, restored, or not patched), 1 usage or missing snapshot,
 2 patched with a backup waiting (--check only), 3 patched with no backup
 (the cache was hand-patched: re-download that checkpoint's config.json).
 Field-tested on the reference box since 2026-08-22: a
@@ -36,15 +37,17 @@ NATIVE_WINDOW = 262144
 
 def resolve_snapshot(hf_cache: str, repo: str, revision: str | None) -> str:
     repo_dir = f"{hf_cache}/hub/models--{repo.replace('/', '--')}"
-    if revision:
+    if revision is not None:
+        if not revision:
+            sys.exit("empty explicit revision: omit the argument to select the newest cached snapshot")
         ref_file = f"{repo_dir}/refs/{revision}"
         if os.path.isfile(ref_file):  # ref name (e.g. 'main') -> resolve to the sha
             revision = open(ref_file, encoding="utf-8").read().strip()
         cand = f"{repo_dir}/snapshots/{revision}/config.json"
         if os.path.isfile(cand):
             return cand
-        print(f"note: pinned revision {revision[:12]} has no config.json snapshot, "
-              "falling back to the newest one")
+        sys.exit(f"no cached config.json for {repo} @ {revision[:12]} under {hf_cache}: "
+                 "fetch the requested checkpoint first; no fallback")
     hits = glob.glob(f"{repo_dir}/snapshots/*/config.json")
     if not hits:
         sys.exit(f"cached config.json not found for {repo} under {hf_cache}. Run the checkpoint download first")

@@ -56,3 +56,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 3 부분 체크포인트: 외부 요청/credential 범주 및 pair bind, sudoers 144개 독립 재집계 일치. 직전 CI 48918571086 SUCCESS. 내부 socket/누락 범위 및 수용 미완료. 2/7, 운영 NOT_RUN.
 
 2026-12-12 단계 3 수용: Security audit 시스템 경로/port/sudoers/Docker/auth/CSRF/외부 요청 및 credential, 내부 launcher/socket 근거. 입력 CI 48919332235 SUCCESS, compare 17개 문서 전용. 동적 socket/실제 권한 및 운영 시험 NOT_RUN. 단계 4~7 유지. 3/7.
+
+2026-12-12 사용자 승인 추가 작업 SA08-F05: 명시 revision fallback 제거/회귀시험/경량 CI 연결. 기존 7개 체크리스트 변경 없음(3/7). 관련 시험 및 신규 CI 확인 후 결함 수용, 이후 단계 4 재개. 입력 dcba3cf53b638b88abbabfe282f1126fef5e3c13 CI 48920320893 SUCCESS. 기존 P0.3 FAIL 보존.

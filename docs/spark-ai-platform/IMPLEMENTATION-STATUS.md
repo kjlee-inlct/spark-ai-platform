@@ -99,3 +99,5 @@ P0.4 2/7 유지: 단계 3 SECURITY-AUDIT 초기 생성. 직전 head 599b4d00ea2e
 P0.4 2/7 유지: 단계 3 외부 요청/credential 및 pair bind 근거, sudoers 144개 재집계 일치. 직전 head 296b97cde17e6601f7b360f0fa57fb26face5a81 CI 48918571086 SUCCESS. 내부 socket/누락 범위 및 수용 미완료. 신규 CI 미확인.
 
 P0.4 3/7: 단계 3 소스 보안 인벤토리 범위 수용. 직전 head 9a0cacd0ee293106db8f7eef8170fc7d423581d5 CI 48919332235 SUCCESS, compare 17개 문서 전용. SA01-F10 후보 추가. 신규 CI 미확인, 실제 운영 NOT_RUN.
+
+SA08-F05: 사용자 승인으로 P0.4 활성 PR에서 YaRN explicit revision fail-closed 보완 및 관련 회귀시험/경량 CI 연결. 입력 dcba3cf53b638b88abbabfe282f1126fef5e3c13 CI 48920320893 SUCCESS. 신규 시험/CI 미확인, OPEN / FIX_IMPLEMENTED / VERIFICATION_PENDING. P0.4 3/7 유지.

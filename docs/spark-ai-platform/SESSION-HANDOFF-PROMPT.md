@@ -94,3 +94,6 @@ PR #5 Draft, 2/7. 외부 요청 및 credential 범주, pair bind, sudoers 재집
 
 ## P0.4 단계 3 수용
 PR #5 Draft, 3/7. Security audit 소스 인벤토리 수용; 실제 권한/동적 socket 미관측. 다음 단계 4 ownership/bypass와 관측/가설 구분. 직전 CI 48919332235 SUCCESS; 신규 head 확인.
+
+## SA08-F05 우선 보완
+PR #5 Draft, P0.4 3/7. 사용자 승인으로 YaRN 명시 revision fail-closed 수정 및 관련 시험 CI 연결. 다음 최신 head CI/job 로그 확인, 정확한 diff 및 회귀 결과 검토, 근거 충족 시 SA08-F05 source-only CLOSED 기록 후 P0.4 단계 4 재개. 기존 FAIL/운영 NOT_CERTIFIED 보존.

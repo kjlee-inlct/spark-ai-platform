@@ -63,3 +63,5 @@ P0.4 단계 3 초기 [Security audit](../SECURITY-AUDIT.md) 생성: 시스템 �
 P0.4 단계 3 보완: Security audit에 외부 요청/credential 범주 및 pair bind 근거, sudoers 144개 독립 재집계 기록. 단계 3 수용 미완료.
 
 P0.4 단계 3 소스 인벤토리 범위 수용: 내부 ASR/scheduler, 시스템 부가 도구 경로 및 endpoint credential 보완. SA01-F10 후보. 실제 운영 미관측, 단계 4~7 미완료.
+
+SA08-F05 사용자 승인 보완: 명시 revision fallback 제거 및 회귀시험 추가, FIX_IMPLEMENTED / VERIFICATION_PENDING. 기존 P0.3 FAIL 근거 보존. P0.4 3/7 유지.
