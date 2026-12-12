@@ -18,3 +18,22 @@
 | 인증/권한 | auth/sudoers | 기본 auth 없음 | socket/프록시 | fail-closed |
 
 이는 초기 기능 조사 결과이지 완전한 feature support 인증이 아니다. 세부 근거는 R 문서 및 C-03~C-10, 실제 도입 결정 및 후속 Task는 [D-02](../decisions/FEATURE-ADOPTION-MATRIX.md).
+
+## P0.4-8 재점검 E — 최초 비교 기록 보존 (2026-12-12)
+출처: 첨부 최초 DGX Spark 비교 분석 export 및 앞선 R/D 복원 기록. HISTORICAL_REVIEW 또는 DESIGN_PROPOSED(제안), 명시된 원본 수치는 UPSTREAM_REPORTED. 신규 상세 분석·시험·채택 결정 없음.
+
+최초 첨부 10절의 목적별 정성 평가(5점 척도)는 다음과 같다. 실제 측정이나 현재 채택 확정 점수가 아니다.
+
+| 평가 항목 | Orchestration | Studio | Alzeo |
+|---|---:|---:|---:|
+| 멀티 모델 자동 전환 | 5 | 2 | 3 |
+| API 통합/라우팅 | 5 | 3 | 4 |
+| 커스텀 레시피 유연성 | 5 | 5 | 3 |
+| 개발/오류 분석 | 3 | 5 | 3 |
+| 성능 최적화 도구 | 3 | 5 | 4 |
+| GB10 특화 운영 | 4 | 4 | 5 |
+| 모델 재현성 설계 | 3 | 3 | 5 |
+| 기본 보안 설계 | 3 | 1 | 4 |
+| Flash-Next 자료 가치 | 4 | 3 | 5 |
+
+이 표는 [D-01](../decisions/BASE-PROJECT-SELECTION.md)의 별도 가중 선정표와 구분한다. 최초 첨부 8절의 P0/P1/P2 우선순위는 이전 OrcaRouter/Blazux 환경 관점의 평가로, 현재 독립 플랫폼의 Phase/Task 번호와 무관하다. 현 Task 순서 변경 없음.
