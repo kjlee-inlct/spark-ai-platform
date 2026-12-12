@@ -45,3 +45,5 @@ lanes/boxmem.py, lanes/engine-preflight.sh, lanes/flash-ats-check.sh, lanes/ple-
 
 ## 2026-12-12 / P0.4 단계 2 Registry 삭제 보완
 기준 b913c75126a4282c751a8b20653171fb6e847cce. dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202: 368-406,428-461,464-558,561-584,587-623. revision/whole repo plan, 공유 .refs, inode 및 권한 검사, 실제 rmtree/unlink/refs replace. SA04-F07: 최근 incomplete 기반 관측과 실제 삭제 간 경쟁, lock 파일 제거 및 부분 실패/경로 신뢰 검토(P2/P3/P5). [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md). 실제 삭제 시험 NOT_RUN.
+
+P0.4 단계 4: [Runtime audit](../RUNTIME-OWNERSHIP-AUDIT.md)에 GPU/port/storage 관측과 가설 분리. SA04-F08 후보: cockpit.py 487-518,8474-8526,8534-8577 Docker nonzero 조회 및 삭제 확인 경계. 실제 재현 NOT_RUN. 후속 P2/P3/P5.

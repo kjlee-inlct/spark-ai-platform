@@ -61,3 +61,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 2026-12-12 추가 결함 작업 수용: 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, source blob 5cf69ab73be203f749b240ba771693628beb6dd4, test blob 746a507bf7d39e11fb73110a0ce5144a23a845b1. platform-ci run 48921488203 / policy job 150461532851 SUCCESS. 로그: SA08-F05: 15 refusal cases, valid ref and omitted revision OK; test_patch_yarn: OK; KV 15 tests OK. 정책/구조/링크/고정 인벤토리 828개 및 변경 문법 검사 성공. 이전 P0.3 원본 재현 FAIL 보존. 현재 결함 범위 CLOSED / SOURCE_ONLY PASS (hosted x86_64); 수정 후 ARM64, 전체 회귀 및 운영 검증 NOT_RUN. 일반 경로 신뢰/동시 변경/실제 운영 cache는 별도 검토. PR #5 Draft, develop 미통합.
 기존 체크리스트 3/7 유지, 단계 4 재개.
+
+2026-12-12 단계 4 부분 체크포인트: Runtime/GPU/port/storage 관측과 가설 분리, SA04-F08 후보. 입력 fd3faf30ba7ea241a98c654d993ba1657762b80a CI 48921627644 SUCCESS. 단계 4 미완료, 3/7 유지. 운영 NOT_RUN.

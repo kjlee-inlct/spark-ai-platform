@@ -101,3 +101,6 @@ PR #5 Draft, P0.4 3/7. 사용자 승인으로 YaRN 명시 revision fail-closed �
 ## SA08-F05 수정 수용 및 재개
 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, source blob 5cf69ab73be203f749b240ba771693628beb6dd4, test blob 746a507bf7d39e11fb73110a0ce5144a23a845b1. platform-ci run 48921488203 / policy job 150461532851 SUCCESS. 로그: SA08-F05: 15 refusal cases, valid ref and omitted revision OK; test_patch_yarn: OK; KV 15 tests OK. 정책/구조/링크/고정 인벤토리 828개 및 변경 문법 검사 성공. 이전 P0.3 원본 재현 FAIL 보존. 현재 결함 범위 CLOSED / SOURCE_ONLY PASS (hosted x86_64); 수정 후 ARM64, 전체 회귀 및 운영 검증 NOT_RUN. 일반 경로 신뢰/동시 변경/실제 운영 cache는 별도 검토. PR #5 Draft, develop 미통합.
 다음 P0.4 단계 4 ownership/bypass. 최신 문서 checkpoint CI 재확인.
+
+## P0.4 단계 4 초기 매핑
+PR #5 Draft, 3/7. SA08-F05 종료 CI 48921627644 SUCCESS. Runtime/GPU/port/storage 매핑 및 SA04-F08 후보 추가. 다음 권한/인증 우회, 식별자/증거 매트릭스 및 수용 검토. 최신 head CI 확인.

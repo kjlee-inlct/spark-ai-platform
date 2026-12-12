@@ -67,3 +67,5 @@ P0.4 단계 3 소스 인벤토리 범위 수용: 내부 ASR/scheduler, 시스템
 SA08-F05 사용자 승인 보완: 명시 revision fallback 제거 및 회귀시험 추가, FIX_IMPLEMENTED / VERIFICATION_PENDING. 기존 P0.3 FAIL 근거 보존. P0.4 3/7 유지.
 
 SA08-F05 후속 상태: CLOSED / SOURCE_ONLY PASS, 수정 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d CI 48921488203 SUCCESS. P0.3 원본 FAIL 보존. P0.4 단계 4 재개.
+
+P0.4 단계 4 초기 소유권 매핑: Runtime/GPU/port/storage의 관측과 가설 분리, SA04-F08 후보 추가. SA08-F05 수정 종료 문서 CI 성공. 단계 4 미완료.

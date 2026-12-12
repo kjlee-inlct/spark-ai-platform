@@ -4,11 +4,11 @@
 - 활성 Task: P0.4 / IN_PROGRESS (3/7)
 - 작업 브랜치: docs/p0.4-safety-audit
 - PR: #5 OPEN Draft (원격 확인)
-- 직전 확인 head: 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d / CI 48921488203 SUCCESS
+- 직전 확인 head: fd3faf30ba7ea241a98c654d993ba1657762b80a / CI 48921627644 SUCCESS
 - 기준 Merge SHA: 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380
 - 범위: SOURCE_ONLY
 - 계획: [P0.4](../plans/P0.4-safety-audit/implement_plan.md)
-- 다음 작업: 단계 4 ownership/bypass 매핑 및 실제 소스 관측과 가설 구분. SA08-F05 수정 수용 완료.
+- 다음 작업: 단계 4 권한/인증 우회 및 소유권 식별자/증거 매트릭스 확대. Runtime/GPU/port/storage 초기 매핑 완료.
 - 제약: SA08-F05 SOURCE_ONLY CLOSED/PASS (P0.3 기존 FAIL 보존, develop 미통합), 전체 CPU NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 이전 기록 (현재 지시 아님)

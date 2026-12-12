@@ -69,3 +69,16 @@ SA05-F09 후보: 독립 privileged extras의 시스템 정책 변경 및 복구 
 - 원래 요구 start/stop/restart/cleanup/download/update 및 authority를 기존 표와 추가 근거에 연결했다. 20개 lane installer 인벤토리와 문서의 blob SHA 문자열 일치 20/20 (원격 JSON 및 감사 문서 JS 비교, 누락 0).
 - 기준 merge 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380 대비 입력 head compare: ahead, 16개 변경, 모두 프로젝트 문서 또는 task.md, too_large 아님. 입력 head platform-ci 48914617128 SUCCESS.
 - 단계 2 호출 경로 추적 범위 수용. 전체 함수/분기 전수 증명, extras 내부 및 외부 workflow 상세, 실측 권한, 실제 경쟁/삭제/복구 시험은 미완료. 단계 3~7 원래 조건 유지. 감사 문서 자체 IN_PROGRESS. 기존 SA08-F05 OPEN/FAIL 및 운영 NOT_CERTIFIED 유지.
+
+## 2026-12-12 단계 4: 소유권 및 독립 실행 경계 초기 매핑
+입력 fd3faf30ba7ea241a98c654d993ba1657762b80a, platform-ci 48921627644 SUCCESS. SA08-F05 수정 수용 문서 CI 성공 확인. 관측(OBSERVED_SOURCE)과 위험 가설(HYPOTHESIS)을 구분하며 실제 실행은 NOT_RUN.
+
+| 자원/경계 | OBSERVED_SOURCE (blob 및 줄) | HYPOTHESIS / 기존 위험 연결 |
+|---|---|---|
+| Cockpit admission | dashboard/cockpit.py 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4:310,5962,9088-9151. LIFE snapshot은 JOB_LOCK 획득 전, process-local lock 및 daemon thread. dashboard/lifecycle.py 39671d1ecb574593fca4513692d44f77fc282439:654-683, 없는 state는 stopped, orphan/busy/transition 검사 | snapshot stale/독립 CLI 및 systemd 재시작과 경쟁 가능. SA09-F03/F04/F06, SA05-F04. |
+| GPU | lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:41-48,83-97,109-147,152-220. PID/comm/cmdline, Docker ID/cgroup, remnant/other 구분, nonnumeric memory 제외, threshold 및 driver 실패 대기 | 관측은 lease 아님; 미확인 holder 및 다른 프로그램의 메모리와 실제 admission 구분 필요. SA04-F02, SA05-F04. |
+| Foreground/port | lanes/run.sh 78b89624a493a9bf4d19780db0be6f27c0b77b2f:120-150. unit/name/ss/GPU 검사 후 별도 docker run, GPU query 오류를 빈 출력으로 처리하는 분기 | query 실패와 GPU idle 구분 및 check-to-start 경쟁 검증 필요. SA02-F02, SA04-F02. |
+| Repo/storage | cockpit.py 8263-8303,8883-8958. unit, Docker inspect, process/mount 조회; runtime delete 전 재관측. docker_unanswered는 rc=None에 한정 | 외부 경쟁 및 비정상 종료 코드의 불완전 관측 분류. SA04-F07. |
+| Image | cockpit.py 487-518,8474-8526,8534-8577. run은 rc/ok 기록; image_plan의 ps -a 출력은 상태 확인 없이 사용, 삭제 후 inspect에서 rc=None만 별도 거부하고 gone=not answered | SA04-F08 신규 후보: 일반 nonzero 오류와 실제 부재를 혼동할 가능성. 부정 fixture 및 실제 삭제 없는 검증 필요. |
+
+위 관측은 코드 분기 확인이며 실제 충돌/삭제/권한 우회 재현이 아니다. Docker 조회 실패의 의미를 PRESENT/ABSENT/UNKNOWN으로 분리하는 계약을 후속 P2/P3/P5에서 검토한다. UNKNOWN에서는 변경 금지; 기존 보호 기능 보존. 다음 단계 4: 권한/인증 우회 경계와 소유권 식별자/증거 매트릭스 확대. 단계 4 미완료.

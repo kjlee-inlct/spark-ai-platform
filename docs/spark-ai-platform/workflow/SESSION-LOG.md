@@ -175,3 +175,6 @@ PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 4876259357
 ## 2026-12-12 - SA08-F05 수정 검증 및 종료
 검증 head 25fdf4a75de4552d4840c436e45fbc2a0f79bd9d, source blob 5cf69ab73be203f749b240ba771693628beb6dd4, test blob 746a507bf7d39e11fb73110a0ce5144a23a845b1. platform-ci run 48921488203 / policy job 150461532851 SUCCESS. 로그: SA08-F05: 15 refusal cases, valid ref and omitted revision OK; test_patch_yarn: OK; KV 15 tests OK. 정책/구조/링크/고정 인벤토리 828개 및 변경 문법 검사 성공. 이전 P0.3 원본 재현 FAIL 보존. 현재 결함 범위 CLOSED / SOURCE_ONLY PASS (hosted x86_64); 수정 후 ARM64, 전체 회귀 및 운영 검증 NOT_RUN. 일반 경로 신뢰/동시 변경/실제 운영 cache는 별도 검토. PR #5 Draft, develop 미통합.
 P0.4 3/7 유지; 단계 4 ownership/bypass 재개.
+
+## 2026-12-12 - P0.4 단계 4 초기 매핑
+입력 fd3faf30ba7ea241a98c654d993ba1657762b80a, PR #5 Draft, CI 48921627644 SUCCESS. SA08-F05 종료 CI 확인. Runtime/GPU/port/storage 관측과 가설 분리, SA04-F08 후보. 3/7 유지. 다음 권한/인증 우회 및 식별자/증거 매트릭스. 운영 NOT_RUN.
