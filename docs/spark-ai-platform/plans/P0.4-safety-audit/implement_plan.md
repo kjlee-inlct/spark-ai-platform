@@ -10,7 +10,7 @@ Read install.sh, get.sh, uninstall.sh, switch-model.sh, lanes/, systemd/, dashbo
 
 ## Implementation checklist
 - [x] 소스 분석 체크포인트 (SA-01, SA-02, SA-04, SA-05, SA-06, SA-09): 설치·권한·보안 감사 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 소유권, 실패 처리, 외부 부작용.
-- [ ] Trace start/stop/restart/cleanup/download/update call paths and authority.
+- [x] Trace start/stop/restart/cleanup/download/update call paths and authority.
 - [ ] Inventory system paths, ports, sudoers, Docker socket, auth, CSRF and external requests.
 - [ ] Map ownership and bypasses; distinguish observed source from hypotheses.
 - [ ] Review scheduled workflows and upstream URLs; propose safe migration.
@@ -48,3 +48,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-12 단계 2 부분 체크포인트: UI Load/Registry 삭제 내부 근거 및 후보 2개 누적. 1/7 유지; 나머지 installer/CLI 추적 미완료. 직전 CI 48824451297 SUCCESS. 실행 시험 NOT_RUN.
 
 2026-12-12 단계 2 부분 체크포인트: 20개 installer 진입점 및 대표 CLI/외부 도구 근거 추가. 1/7 유지; 단계 2 수용 범위 확인 및 누락 경로 검토 필요. 직전 CI 48913987912 SUCCESS. 실행 시험 NOT_RUN.
+
+2026-12-12 단계 2 수용: start/stop/restart/cleanup/download/update 및 authority의 실제 주요 진입점 근거를 두 감사 문서에 연결, installer 20/20 blob 대조 및 독립 extras/benchmark 추가. 입력 CI 48914617128 SUCCESS, base diff 16개 문서 전용. 전체 분기/운영 실측/시험 NOT_RUN. 단계 3~7 원래 조건 유지. 2/7.

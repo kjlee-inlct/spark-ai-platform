@@ -46,3 +46,6 @@
 | video | d92ef7a70377cdb6c07aa5a0ed410eaac7fe070a | 53-75,165-242,275-477,508-569 |
 
 vLLM 공통 helper 직접 사용 6개 (flash-local, kolibri, lfm3, nemotron, nemotron-super, ornith), SGLang 3개, llama.cpp 2개, TensorFold 2개, host image/video 3개, embedding/clipstral/OCR 3개, speech 1개. 합계 20. prepare는 공통 의미의 read-only 작업이 아니다. Nemotron-super 165-178은 Nemotron --prepare 위임 및 image 확인 후 종료, 실제 checkpoint fetch는 181-182. Kolibri/Nemotron은 docker build, image/video는 host venv/package/git, speech는 host package/download 및 service 변경. SA01-F03/F08 및 SA02-F03의 보완 근거. 실제 실행 NOT_RUN.
+
+## 2026-12-12 단계 2 수용 범위
+입력 581983a35d8638d72dc6ded14ac1a218647821bc. 인벤토리 20개 lane installer와 위 표의 blob SHA 대조 20/20 일치(누락 0). 전체 진입점/주요 호출 분기 수준의 근거이며 전체 내부 분기 시험은 아님. 독립 extras 및 image build는 [Runtime audit](RUNTIME-OWNERSHIP-AUDIT.md)에 추가했다. 다음 단계 3 권한/경로/외부 요청 인벤토리. 운영 실행 NOT_RUN.

@@ -43,3 +43,29 @@ SA09-F06 후보: 브라우저 orchestration의 부분 적용, job 사이 독립 
 | tools/ci-local.sh / 2b77ea76e0a8f430a7c534b090dde30b3fb41741 | 159-170,239-285 | workflow 명령 실행 및 detached worktree 생성/제거/prune 진입점. 실제 실행 없음. |
 
 SA09-F07 후보: 복수 client config의 부분 적용, agent restart 및 remote pair 변경의 일관성(P7/P8). SA01-F09 후보: mirror 외부 쓰기/별도 승인 및 provenance(P0.5/P8). 기존 위험 후보와 후속 통합 검토. 모든 CLI 하위 분기 및 workflow 상세는 미완료. 단계 2 수용 판정 전에 추가 범위 점검 필요.
+
+## 2026-12-12 단계 2 최종 호출 범위 보완 및 수용
+입력 581983a35d8638d72dc6ded14ac1a218647821bc. 인벤토리와 비교하여 아래 독립 변경 진입점의 실제 관련 행을 선별 조회했다.
+
+| 파일 / blob | 줄 | 호출 및 권한 |
+|---|---|---|
+| tools/extras/cake-ingress/setup.sh / 2d5ca328e96bad813a9d0b5c771ba898bdd02b17 | 17-19,36-43 | sudo 설치/삭제/enable --now/status, 별도 네트워크 제어 서비스 |
+| tools/extras/cake-ingress/cake-ingress.service.template / 925a0fa6c20be2e181f64f70aab566f7dce61f9b | 12-13 | 별도 start/stop helper 호출 |
+| tools/extras/chromium-sandbox/setup.sh / ec454099123c5fba5d3a416de3baf10ec3697fe3 | 21-46 | sudo sysctl config 설치/제거/적용 및 값 확인; uninstall의 고정 복원값 검토 |
+| tools/extras/cve-2026-98432/setup.sh / 692a7ba981acaa29cc5a5076ac632ef6015017c7 | 29-78,82-97,100-128 | dry-run/check/uninstall, sudo nft 검사, 설정/서비스/drop-in 설치, sysctl 및 service 변경, 사전 상태 일부 저장; 부분 적용과 복구 검토 |
+| images/flash-sglang/build-image.sh / 1569e2c8dbb3cd916c7ee1d93bee8252b7613db0 | 18,67 | staging cleanup, Docker build |
+| tools/extras/opencode/auto-continue.js / 489db43ad0b975beacc9d7d8a530e6d62a78efa9 | 72,91,153-193 | Agent event에서 독립 session prompt 재개 |
+| tools/extras/opencode/auto-continue-v2.js / f22c167e0e8bdd687c31aae92225c666d0da9989 | 94,131-135,150-202 | Agent v2 event에서 session prompt 재개 |
+| bench/bench-matrix.sh / 3bb4a6c8bdc5152e65f907d1710bffb598305557 | 23-28 | API 확인 및 benchmark 실행 진입점 |
+| bench/bench.sh / c897737fc805b531ee91f6d67181971154e35884 | 9-29 | health 관측, CPU 관측, key를 환경에 전달하는 benchmark |
+| bench/needle.sh / 335256088c61daefabeeea49e327f52155217d81 | 43-51 | 모델 조회 및 API 부하 시작 |
+| bench/bench-agent.py / f501c39918d4be221ac4d28acea0651727bfa161 | 126-176 | API 및 연속 요청 |
+| bench/bench-systemone.py / e30cff5e5f176cd669f069b331e5b5f2f954857c | 204-206,366,414,491,925 | 외부 조회/cache, API 요청, 결과 파일 |
+| bench/conc-check.py / e0183c726acb08c638b79134da225fba8bb60b3c | 72-79,105-115,141-152 | 동시 API 부하 및 모델 조회 |
+
+SA05-F09 후보: 독립 privileged extras의 시스템 정책 변경 및 복구 범위(P3/P8). SA09-F08 후보: 독립 Agent 재개/benchmark의 실행 주체·부하·승인 계약(P6/P7). 기존 위험과 후속 중복 검토. 실제 부가 도구/benchmark/네트워크 변경 NOT_RUN.
+
+### 단계 2 수용 근거
+- 원래 요구 start/stop/restart/cleanup/download/update 및 authority를 기존 표와 추가 근거에 연결했다. 20개 lane installer 인벤토리와 문서의 blob SHA 문자열 일치 20/20 (원격 JSON 및 감사 문서 JS 비교, 누락 0).
+- 기준 merge 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380 대비 입력 head compare: ahead, 16개 변경, 모두 프로젝트 문서 또는 task.md, too_large 아님. 입력 head platform-ci 48914617128 SUCCESS.
+- 단계 2 호출 경로 추적 범위 수용. 전체 함수/분기 전수 증명, extras 내부 및 외부 workflow 상세, 실측 권한, 실제 경쟁/삭제/복구 시험은 미완료. 단계 3~7 원래 조건 유지. 감사 문서 자체 IN_PROGRESS. 기존 SA08-F05 OPEN/FAIL 및 운영 NOT_CERTIFIED 유지.

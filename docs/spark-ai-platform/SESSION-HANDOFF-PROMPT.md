@@ -82,3 +82,6 @@ PR #5 Draft, 1/7. UI Load/Registry 삭제 내부 근거 누적. 다음 나머지
 
 ## P0.4 단계 2 installer/CLI 추가
 PR #5 Draft, 1/7. 20개 installer 진입점 및 대표 CLI/외부 도구 근거 누적. 다음 단계 2 수용 범위와 남은 경로 검토. 직전 CI 48913987912 SUCCESS; 최신 head 재확인.
+
+## P0.4 단계 2 수용
+PR #5 Draft, 2/7. 첫 미완료 단계 3: 시스템 경로, 포트, sudoers, Docker socket, 인증/CSRF 및 외부 요청 인벤토리. Runtime/Installer audit IN_PROGRESS, 전체 내부 분기 및 실측 미완료. 직전 CI 48914617128 SUCCESS, 신규 head 확인.

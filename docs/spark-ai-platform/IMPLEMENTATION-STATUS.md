@@ -91,3 +91,5 @@ P0.4 1/7 유지: 단계 2 호출 경로 초기 산출물 2개 생성, 삭제 및
 P0.4 1/7 유지: UI Load/Registry 삭제 내부 실제 소스 근거와 후보 2개 누적. 직전 head b913c75126a4282c751a8b20653171fb6e847cce CI 48824451297 SUCCESS. 남은 installer/CLI 호출 경로 미완료. 신규 CI 미확인.
 
 P0.4 1/7 유지: 20개 installer 진입점 및 대표 CLI/외부 도구 근거 추가, 후보 2개 누적. 직전 head 6e07ce83959ef7bd4e8fe2aa790041bcb20e8a46 CI 48913987912 SUCCESS. 단계 2 수용 검토 미완료. 신규 CI 미확인.
+
+P0.4 2/7: 단계 2 호출 경로 추적 범위 수용. 20/20 installer SHA 대조, 독립 extras/benchmark 근거 및 후보 2개 누적. 직전 head 581983a35d8638d72dc6ded14ac1a218647821bc CI 48914617128 SUCCESS, diff 16개 문서 전용. 신규 CI 미확인, 실제 운영 변경 없음.
