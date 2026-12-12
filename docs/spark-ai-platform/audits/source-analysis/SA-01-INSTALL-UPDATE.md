@@ -452,3 +452,36 @@ P0.2 고정 inventory에서 root 4/4, lanes 46/48, systemd 27/27, dashboard 11/1
 - Clients 미언급: oc-fit-limits.py, oc-flash-local.py, oc-flash-unsloth.py, oc-inkling.py, oc-kolibri.py, oc-lfm25.py, oc-lfm3.py, oc-limits.sh, oc-merge-limits.py, oc-nemotron.py, oc-ornith.py, oc-point-default.py, oc-qwen4-35b.py, oc-tensorfold.py, pair-probe.py, pair.py, pi-gen.py.
 - Servers 미언급: clipstral-server.py, clipstral_model.py, cpu_layers.py, ocr-server.py, ocr_models.py, ocr_pages.py, pplx-server.py, pplx_model.py, speech-server.py.
 - 경로/sha 언급 여부는 gap indicator; root E1-E4 전체 branch 및 Dashboard/clients/servers 안전 경계 G에서 실제 함수/호출/실패 검토. D5-B 직접 caller index 완료, D5 전체 외부/동적 간접 caller 검토는 root 및 G에서 연결. P0.4-1 OPEN. 신규 시험/운영 검증은 이 단계의 blocker가 아니다.
+
+## 2026-12-12 / P0.4-1 E1-A: root install 초기화·수렴·준비 (부분 체크포인트)
+입력 8cc000eb94dc333702aad47351869ffd785851fe, 직전 platform-ci 48972787885 SUCCESS. install.sh blob 392533e641cc49e04a7970b43ee2d03f89946a2a. 전체 파일 조회 및 주요 분기 인덱싱, 아래 구간 실제 본문 정적 검토. 제품 변경/신규 fixture/운영 실행 NOT_RUN. E1 전체 완료가 아니다.
+
+| 줄 | 제어 흐름 및 실제 변경·실패 경계 |
+|---|---|
+| 12-82 | strict shell 및 ERR 안내는 rollback 아님; put_whole 고정 .new 후 mv, 실패 시 정리; digest image inspect; HOME/PATH 정규화; sudo 호출 거부, 직접 root ALLOW_ROOT 예외. 기존 SA01-F03/SA05-F02 연결. |
+| 86-156 | explicit env snapshot, 일부 side context/effort unset; SECONDARY 27b/flash allowlist, UNITS_ONLY는 secondary 전용. |
+| 157-565 | 이미지·모델 pin, model choice 9개, Flash checkpoint별 quantization/MoE/draft 및 tier 분리. 환경 override는 immutable pin과 구별; 구체적 pin/flag 검증 잔여. |
+| 566-995 | lanes.sh source, memory class 실패 none; parser 22 lane with/no(27b/flash 포함), plan/recommended/no-start/no-service/client flags, legacy warmup 무시, unknown 거부. plan+no-service 거부, target allowlist; 991 docker_session은 plan exit 이전이며 group session 재실행 가능(새 group 부여는 이후 docker_grant). |
+| 1019-1100 | conformity verdict 실패 허용, unreadable unit 경고 후 기본값 가능; enabled 조회 및 bind loopback/all-interface allowlist. 기본 proxy 0.0.0.0, engine 127.0.0.1. |
+| 1123-1428 | side boot 각각 독립 flag, explicit MODEL_CHOICE/recommended 예외, 64G Nemotron 예외; 128G 신규 Qwen4 선택 및 1369 marker 생성(PLAN_ONLY 제외), 1397 text_lane_migrate 호출, 1402-1405 boot marker 보정. 실제 시작과 boot 추정 구분. |
+| 1429-1471 | STARTS_NONE boot/beside/stopped, 두 text unit enabled면 27b 추종 안내; secondary 자신의 unit만 선택. 독립 상태 관측으로 global owner 증명 아님. |
+| 1472-1623 | Flash launcher regex(legacy vLLM 포함) port/cache/model/revision/tier/PLE/token map/replay 관측; 모델 선택 없으면 Flash pin 재선택. 27b known target pin, custom KEEP_MODEL_VERBATIM 및 다운로드/템플릿 생략; draft repo/quant/rev/depth 보존 또는 conformity default 이동. 설치 revision 관측과 새 pin 적용 구분. |
+| 1624-1821 | explicit env 우선, installed port/cache/bind 유지, recommended/default 이동; port 숫자 및 문자열 동일 비교, 범위/정규화는 여기서 확인 안 됨. OpenCode marker/major/checksum 검증. 64G Flash/1m/FP8/foreground 제한, none은 이후 preflight에서 거부. |
+| 1821-2002 | with/no 상충 거부, side with 및 all-weights는 no-start/no-service와 상충. no-start는 전체 mutation 금지 아님. |
+| 2035-2419 | lane_wanted memory fit 및 off marker 제거(PLAN_ONLY 제외), serving lane 예외, STARTS_NONE 분리; side_mode all/explicit/begun이면 no-smoke, 그 외 units-only. side_install 2280-2321 pending needs/runtime 기록, unknown 항목 필터, units-only 후 조건에 따라 본 installer 재호출. no-service 1m/Flash 거부. |
+| 2467-2608 | conformity plan 실패해도 계속, claude-local launcher repair/직접 write 및 foreign marker 보호, cockpit mtime/audit 최근 4000행 job 추정 후 restart 가능. plan은 2607 exit; 이전 호출 helper의 mutation 여부를 별도 확인해야 함. |
+| 2610-2698 | aarch64, 절대 경로 문자 제한, fstab mount 검사, nvidia-smi 및 tool 존재. non-GB10은 경고, memory none 거부(2650). Docker grant 및 run_mark/old marker 정리 후 runs_beside 검사; ATS 실패 시 신규 Flash 거부 또는 units-only. |
+| 2698-2870 | side boot/starts-none 및 준비 여부로 units-only, pending unit_needs 임시 render 및 WAITS_LOAD, cache mkdir, disk estimate/기존 blob 차감, PLE glob 존재 및 device 합산; Docker root 조회 실패 기본 경로. 관측과 reservation 구분. |
+| 2871-2948 | port 점유 시 지정 container args/legacy binding 또는 proxy unit active 확인; listener PID와 container owner 직접 대조 없음, ss 실패와 free 구분 미확인. sudo 인증/keeper, launcher repair 및 cockpit restart. |
+| 2949-3144 | host packages 설치 실패 허용, units-only도 image pin/unpin 호출; pull digest 재사용, GPU probe는 출력 GPU 행 존재로 성공(3027-3039), fetch host-network/cache RW/HF_TOKEN 전달 및 refs-main fill; target/draft 순차 변경, serving override는 별도 inspect, token map, 이후 fingerprint/running 조회. |
+| 3145-3266 | api-key 신규 생성 또는 기존 재사용, 공통 script 개별 교체 및 secrets, custom/template/units-only 분기; apply_context_configs target/draft 순차 YaRN patch/restore, Arete/DaisyRose KV patch. native no-service 기존 1m unit은 경고 후 restore 가능(3235-3252); unit 미변경으로 다음 start 불일치 위험. 실제 실행 위치는 E1-B에서 연결. |
+| 3276-3340 | secondary 재귀 bash, 일부 env 제거 및 공통 bind/cache 전달, fresh target 또는 units-only, 실패 시 parent 계속; no-opencode marker/owned launcher/generated config 제거. |
+
+### 상세 후보 및 기존 위험 연결
+- SA01-F19 (OBSERVED_SOURCE, 후속 P3/P8): install.sh:3235-3252 explicit native no-service에서 기존 1m unit 유지와 checkpoint restore가 분리됨. 기존 warning은 보호 안내이나 실행 차단/transaction은 아니다. apply_context_configs 실제 호출 분기 추가 추적 필요. SA01-F03/F18 및 SA05-F10 연결. 실제 장애 NOT_RUN.
+- SA02-F06/SA05-F07 기존 후보 보강: 1369/1404 marker, 2056/2065 off marker 제거, 2656 docker_grant, 2660-2666 run marker 및 충돌 확인 순서. 991 docker_session은 group 재실행이며 신규 권한 부여와 구분. 전체 lock/승인 계약 별도.
+- SA04-F11/F15 및 SA02-F01 보강: 2801-2867 disk/cache/device 추정, 2871-2918 이름/args 기반 port 허용, 3027-3039 GPU probe stdout과 rc 분리. 실제 owner/health/reservation 증명 아님.
+- SA06-F01 및 SA09-F04 보강: 1071-1088/1638-1669 bind 수렴, 2541-2585 mtime/audit tail 기반 cockpit restart. job 관측 실패와 부재 구분 필요.
+- SA01-F15/F17 및 SA05-F01/F08 보강: 3085-3102 fetch 순차 변경, 3145-3194 credential/template/script 개별 변경, 3312-3321 secondary 실패 후 parent 진행. 기존 pin/allowlist/보존 보호는 유지.
+
+잔여: E1-B client 구성 3341-4639, proof/systemd/start/side branch 4640-6172 및 앞 구간 미검토 pin/세부 함수, text_lane_migrate plan 보호 재확인. E2-E4/F/G/H 미완료. 단계1 OPEN, 전체 5/8, MERGE_HOLD. 위험 등록부 및 병행 단계 판정 변경 없음.
