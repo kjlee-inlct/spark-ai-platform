@@ -62,3 +62,7 @@
 
 ## 2026-12-13 — P0.5-3 부분 B
 2026-12-13 P0.5-3 부분 B: 입력 2e0576e96b83c4a453665124a077a57da18b6e77, CI 49051917838 SUCCESS, PR #6 Draft. Studio/Orchestration 12개 파일 실제 의존성 선언 대조, LiteLLM base digest 및 version-only/floating 참조 구분. 다음 부분 C Alzeo engine pin, 이후 D 공식 upstream 고정 라이선스. 2/8 유지, 신규 시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-3 부분 C
+2026-12-13 P0.5-3 부분 C: 입력 85c06096e71c66801f0e63d837a5ddb739229cfb, CI 49052169499 SUCCESS, PR #6 Draft. 계승 root/20 lane installer 및 관련 24개 본문 조회, 10개 engine full digest와 선별 source commit/package pin 및 고지 연결. 다음 부분 D 공식 upstream 고정 LICENSE. 2/8 유지, 실제 registry/asset 검증 및 운영 변경 없음.

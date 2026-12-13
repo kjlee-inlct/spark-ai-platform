@@ -24,3 +24,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [외부 저장소 pin/notice Manifest](audits/external-repository-pins.json), [부분 A 상세](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md). 이전 정책 및 역사적 근거 보존; 현재 고정 ref는 manifest를 따른다. 공식 의존성 고정/파일별 권리 감사 미완료.
 
 [부분 B — 실제 의존성 선언](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-B.md). 고정 digest 선언/버전 조건/floating 참조 구분; 실제 채택 및 권리 미확정.
+
+[부분 C — 계승 Engine pin](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-C.md). 선언과 실제 운영/권리 검증 구분.
