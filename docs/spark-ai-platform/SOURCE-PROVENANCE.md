@@ -52,3 +52,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [P0.5-4 B3a](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3a.md): Studio Python 4/18 공식 비교 고지; 실제 설치 및 전이 권리 미확정.
 
 [P0.5-4 B3b](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3b.md): Studio Python 9/18 공식 비교 고지; 실제 설치 및 전이 권리 미확정.
+
+[P0.5-4 B3c](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3c.md): Python 13/18 원문, openpyxl metadata만 확인, 실제 설치 및 전이 권리 미확정.
