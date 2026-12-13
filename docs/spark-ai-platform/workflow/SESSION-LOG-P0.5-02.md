@@ -12,3 +12,7 @@
 
 ## 2026-12-13 — P0.5-4 C1
 2026-12-13 P0.5-4 C1: 입력 2a402adc193a40836dcfd7ca1fa44dcefcdc3f14, platform-ci 49100773305 SUCCESS, PR #6 Draft. Orchestration 0.19.0 고정 tree 138항목/120 blob 재확인, LiteLLM 핵심 Python 8개 이전 원문 조사 및 blob 대조 보존. 공개 LICENSE 없음, USER_REPORTED_AUTHOR_PERMISSION 유지, 제3자 권리 미확정. 다음 C2 나머지 코드/구성/테스트 및 외부 참조 선별. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 C2a
+2026-12-13 P0.5-4 C2a: 입력 6784694375d3ba988a0e41bf8840f532f2e5f427, platform-ci 49111503149 SUCCESS, PR #6 Draft. Orchestration 구성/patch/recipe/HANDOFF 10개 고정 본문 조회 및 C1 blob 대조 10/10. LiteLLM digest·Headroom 0.37.0, CUDA/OS/floating engine 및 vLLM patch·GGUF·ruamel.yaml 권리 경계 기록. 다음 C2b 테스트/launch/recipe 선별 및 C 수용. 3/8 유지, 제품/시험/운영 변경 없음.

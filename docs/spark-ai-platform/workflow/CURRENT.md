@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: 2a402adc193a40836dcfd7ca1fa44dcefcdc3f14 / platform-ci 49100773305 SUCCESS
-- 다음: P0.5-4 C2 Orchestration 나머지 선별 파일 감사. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C1.md).
+- 직전 검증 head: 6784694375d3ba988a0e41bf8840f532f2e5f427 / platform-ci 49111503149 SUCCESS
+- 다음: P0.5-4 C2b Orchestration 테스트/launch/recipe 선별 감사. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2a.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-13 P0.5-4 C1: 입력 2a402adc193a40836dcfd7ca1fa44dcefcdc3f14, platform-ci 49100773305 SUCCESS, PR #6 Draft. Orchestration 0.19.0 고정 tree 138항목/120 blob 재확인, LiteLLM 핵심 Python 8개 이전 원문 조사 및 blob 대조 보존. 공개 LICENSE 없음, USER_REPORTED_AUTHOR_PERMISSION 유지, 제3자 권리 미확정. 다음 C2 나머지 코드/구성/테스트 및 외부 참조 선별. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 C2a: 입력 6784694375d3ba988a0e41bf8840f532f2e5f427, platform-ci 49111503149 SUCCESS, PR #6 Draft. Orchestration 구성/patch/recipe/HANDOFF 10개 고정 본문 조회 및 C1 blob 대조 10/10. LiteLLM digest·Headroom 0.37.0, CUDA/OS/floating engine 및 vLLM patch·GGUF·ruamel.yaml 권리 경계 기록. 다음 C2b 테스트/launch/recipe 선별 및 C 수용. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

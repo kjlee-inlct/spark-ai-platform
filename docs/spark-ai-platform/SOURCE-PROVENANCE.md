@@ -62,3 +62,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [B3 및 Studio B 정적 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3-ACCEPTANCE.md): 18/18 선언 대조, 17 원문 및 1 metadata. 배포 권리 미수용.
 
 [P0.5-4 C1](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C1.md): Orchestration 고정 인벤토리, LiteLLM 8개 원문 근거; 사용자 보고 MIT 허가 및 제3자 권리 제한 유지.
+
+[P0.5-4 C2a](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2a.md): 구성/patch/recipe 10개 근거, image·runtime patch·모델 권리 별도.
