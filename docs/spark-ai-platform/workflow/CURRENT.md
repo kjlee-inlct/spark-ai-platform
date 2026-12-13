@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: c417da129b6e678c33241920c7d97053818cbabf / platform-ci 49117188883 SUCCESS
-- 다음: P0.5-4 D2 TensorFold 및 LiteLLM/vLLM 하위 권리. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D1.md).
+- 직전 검증 head: 26a450f126c3db935079c46b8d2fd1f22c48049b / platform-ci 49130971980 SUCCESS
+- 다음: P0.5-4 D2b TensorFold 잔여 고지. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D2a.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-14 P0.5-4 D1: 입력 c417da129b6e678c33241920c7d97053818cbabf, platform-ci 49117188883 SUCCESS, PR #6 Draft. SGLang gateway LICENSE symlink raw blob ../LICENSE 확인(두 고정 ref 동일 mode/blob), llama.cpp 잔여 7개 고지/생성 스크립트 직접 조회 및 기존 manifest blob 7/7 대조. 다음 D2 TensorFold 하위 고지 및 LiteLLM/vLLM 권리 경계. 3/8 유지, artifact-source 및 배포 권리 미확정, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 D2a: 입력 26a450f126c3db935079c46b8d2fd1f22c48049b, platform-ci 49130971980 SUCCESS. TensorFold 고정 ref 고지 13개 본문 조회, 기존 mobile/fixture blob 6/6 일치, LICENSES 14개 및 THIRD_PARTY_NOTICES 42개 하위 제목 인덱스 조사. 별도 모델 라이선스 5개 사본 확인. 다음 D2b 잔여 LICENSES 및 상세 고지 대조, LiteLLM/vLLM 이후. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

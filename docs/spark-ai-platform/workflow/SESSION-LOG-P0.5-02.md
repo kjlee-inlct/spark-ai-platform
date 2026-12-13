@@ -24,3 +24,7 @@
 
 ## 2026-12-14 — P0.5-4 D1
 2026-12-14 P0.5-4 D1: 입력 c417da129b6e678c33241920c7d97053818cbabf, platform-ci 49117188883 SUCCESS, PR #6 Draft. SGLang gateway LICENSE symlink raw blob ../LICENSE 확인(두 고정 ref 동일 mode/blob), llama.cpp 잔여 7개 고지/생성 스크립트 직접 조회 및 기존 manifest blob 7/7 대조. 다음 D2 TensorFold 하위 고지 및 LiteLLM/vLLM 권리 경계. 3/8 유지, artifact-source 및 배포 권리 미확정, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 D2a
+2026-12-14 P0.5-4 D2a: 입력 26a450f126c3db935079c46b8d2fd1f22c48049b, platform-ci 49130971980 SUCCESS. TensorFold 고정 ref 고지 13개 본문 조회, 기존 mobile/fixture blob 6/6 일치, LICENSES 14개 및 THIRD_PARTY_NOTICES 42개 하위 제목 인덱스 조사. 별도 모델 라이선스 5개 사본 확인. 다음 D2b 잔여 LICENSES 및 상세 고지 대조, LiteLLM/vLLM 이후. 3/8 유지, 제품/시험/운영 변경 없음.
