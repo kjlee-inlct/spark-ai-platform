@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.5-02.md](SESSION-LOG-P0.5-02.md). 이전 로그: [SESSION-LOG-P0.5-01.md](SESSION-LOG-P0.5-01.md) (B3d1까지 원문 보존). 다음 부분 체크포인트부터 이 파일에 날짜/Task/입력 SHA/실제 근거/제약/다음 작업을 추가한다. 크기 기준 도달 시 다음 순번 파일을 만들고 인덱스를 갱신한다.
 
 ## 최신 체크포인트
-2026-12-14 P0.5-4 D3d: 입력 d79a3985dfc83b64c1a53292e1a8ab47f56125e3, platform-ci 49132826569 SUCCESS. headroom-ai 0.37.0 tag/고지/SBOM 및 PyPI ARM64 hash 선언, gguf 0.19.0 비교 소스 MIT, ruamel.yaml 0.19.1 PyPI MIT metadata 확인. Source/실제 wheel 및 전이 권리 미수용. 다음 D3e Kolibri/Mamba/FlashInfer. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 D3e: 입력 88592045a1390a94ba000970e2314009879e89dd, platform-ci 49164906616 SUCCESS. Aleph Alpha 1.0.0 및 FlashInfer 0.6.8.post1 tag, Mamba/causal-conv1d 비교 ref, root/하위 고지 및 package 선언 조사. CUTLASS DSL 4.7.0 proprietary metadata와 CUTLASS BSD source 구분. PyPI 4개 wheel hash 선언 확보, 실제 artifact/source binding 미수용. 다음 D3 정합성 검토. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
