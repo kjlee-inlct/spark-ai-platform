@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: 674a28d1d9f8cdc1f199347f492d06fcfe4a6c7c / platform-ci 49065598014 SUCCESS
-- 다음: P0.5-4 B2 Studio vendor 공식 고지 대조. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B1.md).
+- 직전 검증 head: aff0dbbf44134cf34099de1eaf0647bdc494d509 / platform-ci 49068542754 SUCCESS
+- 다음: P0.5-4 B3 Studio Python 직접 의존성. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B2.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-13 P0.5-4 부분 B1: 입력 674a28d1d9f8cdc1f199347f492d06fcfe4a6c7c, platform-ci 49065598014 SUCCESS, PR #6 Draft. Studio 0.4.0 고정 tree 329항목, vendor 133개/10그룹 경로·blob manifest, xterm 고지 2개 및 JS/CSS 3개, 기타 vendor 대표 헤더 10개 직접 조회. xterm 실제 버전 미확정; Monaco/폰트/Font Awesome 등 별도 권리와 고지 누락 가능성 기록. 다음 B2 공식 vendor 원문 및 버전 대조, B3 Python 18개 선언 검토. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 부분 B2: 입력 aff0dbbf44134cf34099de1eaf0647bdc494d509, platform-ci 49068542754 SUCCESS, PR #6 Draft. 공식 release ref 7개와 비교 ref 4개, 비절단 tree 11개, root/추가 고지 13개 직접 확인. js-yaml/DOMPurify/Font Awesome CSS 동일 blob, Font Awesome 폰트 8개 불일치. xterm 고지 2개 동일, 실제 JS 버전 UNKNOWN. Monaco ThirdPartyNotices 및 Marked Markdown 고지 별도. 다음 B3 Studio Python 직접 의존성 18개. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

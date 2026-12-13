@@ -46,3 +46,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [P0.5-4 A2](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A2.md): Lobe SVG 8/8 정규화 일치 및 MIT 고지, simple-evals MIT 비교 고지 확인; package-source 결합/상표/데이터 권리 미확정.
 
 [P0.5-4 B1](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B1.md): Studio vendor 133개 경로 및 별도 고지; 실제 배포 권리 미확정.
+
+[P0.5-4 B2](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B2.md): vendor 공식 고지 및 파일 대조; Font Awesome 폰트 8개 불일치, Monaco/Marked 별도 고지, 실제 배포 권리 미확정.

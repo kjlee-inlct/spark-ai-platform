@@ -94,3 +94,7 @@
 
 ## 2026-12-13 — P0.5-4 부분 B1
 2026-12-13 P0.5-4 부분 B1: 입력 674a28d1d9f8cdc1f199347f492d06fcfe4a6c7c, platform-ci 49065598014 SUCCESS, PR #6 Draft. Studio 0.4.0 고정 tree 329항목, vendor 133개/10그룹 경로·blob manifest, xterm 고지 2개 및 JS/CSS 3개, 기타 vendor 대표 헤더 10개 직접 조회. xterm 실제 버전 미확정; Monaco/폰트/Font Awesome 등 별도 권리와 고지 누락 가능성 기록. 다음 B2 공식 vendor 원문 및 버전 대조, B3 Python 18개 선언 검토. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 부분 B2
+2026-12-13 P0.5-4 부분 B2: 입력 aff0dbbf44134cf34099de1eaf0647bdc494d509, platform-ci 49068542754 SUCCESS, PR #6 Draft. 공식 release ref 7개와 비교 ref 4개, 비절단 tree 11개, root/추가 고지 13개 직접 확인. js-yaml/DOMPurify/Font Awesome CSS 동일 blob, Font Awesome 폰트 8개 불일치. xterm 고지 2개 동일, 실제 JS 버전 UNKNOWN. Monaco ThirdPartyNotices 및 Marked Markdown 고지 별도. 다음 B3 Studio Python 직접 의존성 18개. 3/8 유지, 제품/시험/운영 변경 없음.
