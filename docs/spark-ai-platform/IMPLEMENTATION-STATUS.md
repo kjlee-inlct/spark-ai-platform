@@ -13,7 +13,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-14 P0.5-4 D3e: 입력 88592045a1390a94ba000970e2314009879e89dd, platform-ci 49164906616 SUCCESS. Aleph Alpha 1.0.0 및 FlashInfer 0.6.8.post1 tag, Mamba/causal-conv1d 비교 ref, root/하위 고지 및 package 선언 조사. CUTLASS DSL 4.7.0 proprietary metadata와 CUTLASS BSD source 구분. PyPI 4개 wheel hash 선언 확보, 실제 artifact/source binding 미수용. 다음 D3 정합성 검토. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 D 수용: 입력 917ff308896b38f6a1af2aa85f13522fc160e20e, platform-ci 49165169759 SUCCESS. D1~D3e 문서 9/9 tree blob·감사 인덱스·계획 링크 일치, 감사 상대 링크 누락 0. D 정적 선별 범위 DONE_WITH_LIMITATIONS, SOURCE-PROVENANCE/THIRD-PARTY-LICENSES 통합 연결, 실제 채택/배포 미수용. 다음 E1 모델/recipe 인벤토리. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

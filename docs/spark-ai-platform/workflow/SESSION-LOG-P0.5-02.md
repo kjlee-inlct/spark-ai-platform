@@ -56,3 +56,7 @@
 
 ## 2026-12-14 — P0.5-4 D3e
 2026-12-14 P0.5-4 D3e: 입력 88592045a1390a94ba000970e2314009879e89dd, platform-ci 49164906616 SUCCESS. Aleph Alpha 1.0.0 및 FlashInfer 0.6.8.post1 tag, Mamba/causal-conv1d 비교 ref, root/하위 고지 및 package 선언 조사. CUTLASS DSL 4.7.0 proprietary metadata와 CUTLASS BSD source 구분. PyPI 4개 wheel hash 선언 확보, 실제 artifact/source binding 미수용. 다음 D3 정합성 검토. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 D 수용
+2026-12-14 P0.5-4 D 수용: 입력 917ff308896b38f6a1af2aa85f13522fc160e20e, platform-ci 49165169759 SUCCESS. D1~D3e 문서 9/9 tree blob·감사 인덱스·계획 링크 일치, 감사 상대 링크 누락 0. D 정적 선별 범위 DONE_WITH_LIMITATIONS, SOURCE-PROVENANCE/THIRD-PARTY-LICENSES 통합 연결, 실제 채택/배포 미수용. 다음 E1 모델/recipe 인벤토리. 3/8 유지, 제품/시험/운영 변경 없음.

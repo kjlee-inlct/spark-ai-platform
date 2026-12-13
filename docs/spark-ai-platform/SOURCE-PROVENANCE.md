@@ -66,3 +66,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [P0.5-4 C2a](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2a.md): 구성/patch/recipe 10개 근거, image·runtime patch·모델 권리 별도.
 
 [P0.5-4 C2b 및 C 정적 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2b-ACCEPTANCE.md): 31/120 선별 본문, myllmbox 외부 recipe 별도 권리, 미조회/배포 보류 유지.
+
+[P0.5-4 D 정적 범위 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D-ACCEPTANCE.md): D1~D3e 9개 상세 및 제한, Engine/패키지/컨테이너 권리 경계와 후속 게이트. 실제 채택/배포 미수용; E 모델/데이터/자산 조사 계속.

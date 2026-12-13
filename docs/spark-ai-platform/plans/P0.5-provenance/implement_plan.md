@@ -131,3 +131,5 @@ P0.5-4 D3c: [상세 및 D3d 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0
 P0.5-4 D3d: [상세 및 D3e 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D3d.md). 3/8 유지.
 
 P0.5-4 D3e: [상세 및 D3 정합성 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D3e.md). 3/8 유지.
+
+P0.5-4 D: [정적 범위 수용 및 E1 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D-ACCEPTANCE.md). DONE_WITH_LIMITATIONS, 3/8 유지.
