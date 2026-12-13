@@ -36,3 +36,7 @@
 
 ## 2026-12-14 — P0.5-4 D2c
 2026-12-14 P0.5-4 D2c: 입력 d0e31cd2afb9c3685205f6e2effc39e93455707e, platform-ci 49131473221 SUCCESS. LiteLLM 고정 ref 6개 및 Orchestration 선언/patch 6개 조회. Enterprise workspace/package 및 runtime COPY 확인, Terraform 고지 불완전, 외부 bjk110 patch 비교 ref/SPDX 및 root LICENSE 404 기록. 다음 D3 floating engine/추가 도구 및 package/image 권리. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 D3a
+2026-12-14 P0.5-4 D3a: 입력 c5cfa4df0afcaabf347a9e21c0abd023c39657f1, platform-ci 49131942662 SUCCESS, 직전 diff Markdown 8개. Floating engine/build 선언 및 Go 고지 생성, SparkRun vendor pin, moby profile 원본 blob 일치, OCI Relay 원본 LICENSE 일치 확인. 다음 D3b bjk110/myllmbox 추가 출처. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.

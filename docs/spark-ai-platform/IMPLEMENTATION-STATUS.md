@@ -13,7 +13,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-14 P0.5-4 D2c: 입력 d0e31cd2afb9c3685205f6e2effc39e93455707e, platform-ci 49131473221 SUCCESS. LiteLLM 고정 ref 6개 및 Orchestration 선언/patch 6개 조회. Enterprise workspace/package 및 runtime COPY 확인, Terraform 고지 불완전, 외부 bjk110 patch 비교 ref/SPDX 및 root LICENSE 404 기록. 다음 D3 floating engine/추가 도구 및 package/image 권리. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 D3a: 입력 c5cfa4df0afcaabf347a9e21c0abd023c39657f1, platform-ci 49131942662 SUCCESS, 직전 diff Markdown 8개. Floating engine/build 선언 및 Go 고지 생성, SparkRun vendor pin, moby profile 원본 blob 일치, OCI Relay 원본 LICENSE 일치 확인. 다음 D3b bjk110/myllmbox 추가 출처. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

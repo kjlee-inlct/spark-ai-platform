@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: d0e31cd2afb9c3685205f6e2effc39e93455707e / platform-ci 49131473221 SUCCESS
-- 다음: P0.5-4 D3 floating 및 추가 의존성. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D2c.md).
+- 직전 검증 head: c5cfa4df0afcaabf347a9e21c0abd023c39657f1 / platform-ci 49131942662 SUCCESS
+- 다음: P0.5-4 D3b 추가 patch/recipe 출처. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D3a.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-14 P0.5-4 D2c: 입력 d0e31cd2afb9c3685205f6e2effc39e93455707e, platform-ci 49131473221 SUCCESS. LiteLLM 고정 ref 6개 및 Orchestration 선언/patch 6개 조회. Enterprise workspace/package 및 runtime COPY 확인, Terraform 고지 불완전, 외부 bjk110 patch 비교 ref/SPDX 및 root LICENSE 404 기록. 다음 D3 floating engine/추가 도구 및 package/image 권리. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 D3a: 입력 c5cfa4df0afcaabf347a9e21c0abd023c39657f1, platform-ci 49131942662 SUCCESS, 직전 diff Markdown 8개. Floating engine/build 선언 및 Go 고지 생성, SparkRun vendor pin, moby profile 원본 blob 일치, OCI Relay 원본 LICENSE 일치 확인. 다음 D3b bjk110/myllmbox 추가 출처. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
