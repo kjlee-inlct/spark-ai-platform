@@ -26,3 +26,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [부분 B — 실제 의존성 선언](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-B.md). 고정 digest 선언/버전 조건/floating 참조 구분; 실제 채택 및 권리 미확정.
 
 [부분 C — 계승 Engine pin](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-C.md). 선언과 실제 운영/권리 검증 구분.
+
+[부분 D1 — 계승 upstream 원문](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D1.md), [고지 인덱스](audits/external-dependency-pins-D1.json). 실제 source pin 4개; image/전이 권리 미확정.

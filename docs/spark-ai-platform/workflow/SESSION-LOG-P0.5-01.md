@@ -66,3 +66,7 @@
 
 ## 2026-12-13 — P0.5-3 부분 C
 2026-12-13 P0.5-3 부분 C: 입력 85c06096e71c66801f0e63d837a5ddb739229cfb, CI 49052169499 SUCCESS, PR #6 Draft. 계승 root/20 lane installer 및 관련 24개 본문 조회, 10개 engine full digest와 선별 source commit/package pin 및 고지 연결. 다음 부분 D 공식 upstream 고정 LICENSE. 2/8 유지, 실제 registry/asset 검증 및 운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-3 부분 D1
+2026-12-13 P0.5-3 부분 D1: 입력 b5cb394bbcee366f6330899ad9993202a980aee4, CI 49052520411 SUCCESS, PR #6 Draft. 계승 실제 source pin 4개 commit/tree 및 root LICENSE 4/4, 선택 하위 고지 포함 16개 ref/path 직접 확인. 고정 의존성 고지 인덱스 생성; gateway LICENSE byte/본문 경계 및 TensorFold 하위 고지 후속 확인. 다음 D2 LiteLLM/vLLM tag resolve 및 고정 LICENSE, D3 미고정 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
