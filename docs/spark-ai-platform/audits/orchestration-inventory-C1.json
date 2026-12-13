@@ -1,0 +1,852 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "repository": "mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama",
+  "revision": "eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd",
+  "tree_entries": 138,
+  "tree_truncated": false,
+  "blob_count": 120,
+  "scope": "Path inventory only; selected C1 bodies observed in preceding session; no rights clearance",
+  "records": [
+    {
+      "path": ".env.sample",
+      "blob_sha": "55d352b535392387d85ec5398600d8c19ae7db7f",
+      "bytes": 242,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": ".github/workflows/auto-build-spark.yml",
+      "blob_sha": "50c2a4a424d70f1a71c77b510658936c88447cdc",
+      "bytes": 1853,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": ".github/workflows/docker-publish.yml",
+      "blob_sha": "b429b078da68ece6a74ba8f68c95df765aa186aa",
+      "bytes": 1939,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": ".github/workflows/sonarqube.yml",
+      "blob_sha": "53dafe487cbcba5e1ffc45cf3d79c8f9d5c5280b",
+      "bytes": 2068,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": ".gitignore",
+      "blob_sha": "717c1900cba0c2eae23c6551fe32481f18bee924",
+      "bytes": 985,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "blob_sha": "a5155211a5f75c7c247538fb2a632c89fe3a5445",
+      "bytes": 36601,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "HANDOFF.md",
+      "blob_sha": "b0df503f6cd22b5376e052e31ec889912d8e47b4",
+      "bytes": 11031,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/HEADROOM.md",
+      "blob_sha": "7ee3ae528fa96b4e45350b3a7f24e686e77ef0b9",
+      "bytes": 1903,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/anthropic_header_strip.py",
+      "blob_sha": "977be6d7f1e32da6c62630f0ba53981120850363",
+      "bytes": 10327,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/complexity_hook.py",
+      "blob_sha": "ad003d9b8e8bb99fa244f9535eec71f95a4ecd7a",
+      "bytes": 6221,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/gpu_admission.py",
+      "blob_sha": "f48193f2d928137c92a0fc06654e5b20a6ca614f",
+      "bytes": 7951,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/gpu_priority_hook.py",
+      "blob_sha": "2f814762b92b2ca8da68aad5a20e1a937222e6b8",
+      "bytes": 12089,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/headroom_hook.py",
+      "blob_sha": "fda972e86f2284e6998bc7fc659c1bba101c848e",
+      "bytes": 1671,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/litellm.Dockerfile",
+      "blob_sha": "7ee123e8d1163c561044b6ee391204d5f7df1845",
+      "bytes": 527,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/logging.yaml",
+      "blob_sha": "de827fbfa85f616f24290c3dc377b524a5ff61b5",
+      "bytes": 744,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/pin/pinned_model.txt",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/pin_guard.py",
+      "blob_sha": "748c0115bf83bd8216f5543409f0533f6ce5fe43",
+      "bytes": 2408,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/priority_hook.py",
+      "blob_sha": "3b52405b7531d626eea2a07a1df5bbb7a21ea6e1",
+      "bytes": 3487,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/router.json",
+      "blob_sha": "3adcbfb2d494211bc03b350161a3f45d37c56be7",
+      "bytes": 2295,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "LiteLLM/zonos_fmt.py",
+      "blob_sha": "d39c5c14db4bea7014165013a5b9df7fd1711857",
+      "bytes": 11438,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "MODEL-CLEANUP-PLAN.md",
+      "blob_sha": "804cb0d9c384f24e9f1968ab6eb7d6873b51bb07",
+      "bytes": 7413,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "QWEN38-UNCENSORED-SETUP.md",
+      "blob_sha": "af7b2ca4229c5b45aed77c4e8c218966d6b02405",
+      "bytes": 3160,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "905ca98dc8d07da70e19418f086060f293fb5b00",
+      "bytes": 31234,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "SSD-DEEPSEEK-SETUP.md",
+      "blob_sha": "4c8645a2cf5edbb95e9eba056151000e4f76b1c7",
+      "bytes": 7006,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "TUTORIAL.md",
+      "blob_sha": "5804466ae5a17827894ce814d572d1891299731f",
+      "bytes": 36493,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "VERSION",
+      "blob_sha": "1cf0537c34385c81dd797cc51be2a589e17118e9",
+      "bytes": 7,
+      "body_observed": true,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "benchmark-models.sh",
+      "blob_sha": "4745ab0f8599d1c547e5ad3c325e81d83294b77c",
+      "bytes": 107904,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "build_and_push.sh",
+      "blob_sha": "d2f5b37f36e4aad524d0059fe4584f54897b1ef0",
+      "bytes": 3380,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "combine.py",
+      "blob_sha": "1c31aaf0e8194bfad79c4373affde1267a1fc456",
+      "bytes": 935,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "data/benchmarks.sqlite",
+      "blob_sha": "283c78b06fe7c6263d51487a08bd7fe20eaae43c",
+      "bytes": 23670784,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama.code-workspace",
+      "blob_sha": "876a1499c09dc083612f43c53c0ae71b9c30c5b1",
+      "bytes": 60,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docker-compose.yml",
+      "blob_sha": "8b52da65a84956a9ae6972575cca2dd49a72fb3c",
+      "bytes": 19391,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docker-compose.yml.sample",
+      "blob_sha": "1e872eb4c27012fd2446119904271f32bc3eafa2",
+      "bytes": 12894,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/CLAUDE-reference.md",
+      "blob_sha": "4a64b61e7a93c5477c5afaa7bb3dabc370969da0",
+      "bytes": 6600,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/GLM-5.3-FLASH-RAM-REQUIREMENTS.md",
+      "blob_sha": "e1776547f4a9acf1a2ab6d6c52707a02375a1551",
+      "bytes": 4284,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/GLM-5.3-FLASH-RECIPE.md",
+      "blob_sha": "a3d975331ee3385a8d2a035a4a8b6153964fed31",
+      "bytes": 5061,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/GLM-5.3-flash-benchmark-results-v2.md",
+      "blob_sha": "145419aaa546f9aa837c7bf9cdd40bb58efadad8",
+      "bytes": 15824,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/GLM-5.3-flash-benchmark-results.md",
+      "blob_sha": "e5793edffaf18aaa51d2c667c23a45ee4c2c9bfd",
+      "bytes": 9850,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/LOCAL-MEDIA-ROUTING.md",
+      "blob_sha": "0aab78dc010d70db7eec073a52f03fd0b5f734ba",
+      "bytes": 3592,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/PRIORITY.md",
+      "blob_sha": "5e4442c68c5c64128baf8d75c2d016caee178ab7",
+      "bytes": 14157,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/QWEN38-FLASHNEXT-HIBANA.md",
+      "blob_sha": "35d3c04358db9a8f6edddb083cf11c91e6bf58bf",
+      "bytes": 6014,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/QWEN38-FP8-GB10.md",
+      "blob_sha": "2c9bebadf1f7f92cb2faa67298c2a67d83f52af9",
+      "bytes": 8872,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "docs/TUTORIAL-PRIORITY-GB10.md",
+      "blob_sha": "28f6fc89b150db0927538494b509cc6394715321",
+      "bytes": 11232,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "download_models.sh",
+      "blob_sha": "aa2f4386d4f28448b56bb8b7bad7d44169679e4b",
+      "bytes": 920,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "ds4-0731-container/Dockerfile",
+      "blob_sha": "b99a857d7213952f8fadb46c150fb0aa8a995f3a",
+      "bytes": 224,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "ds4-0731-container/base-image.txt",
+      "blob_sha": "3d9206b7024581f194337d00929df0fe65e332c8",
+      "bytes": 72,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "ds4-0731-container/build.json",
+      "blob_sha": "772058abfb2c644a67f021cca2c6f7eb01d99d93",
+      "bytes": 264,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-cpp/llama-cpp.Dockerfile",
+      "blob_sha": "9ae2c24936b63b4892bcbafaff4bd747b2c72c3e",
+      "bytes": 1489,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/config.yaml.sample",
+      "blob_sha": "5dabadfa1a8848b4ea13e98abea5cbac81c725bc",
+      "bytes": 63078,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/llama-swap.Dockerfile",
+      "blob_sha": "b2958a63ea670dac03f20b1e4a7963a4bb00f430",
+      "bytes": 851,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/guard-flashnext-memory.sh",
+      "blob_sha": "5d5faddb908e014a94f3a12edf96c48b42eeaea2",
+      "bytes": 1654,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/guard-large-model.sh",
+      "blob_sha": "531d51f4b07d970850c44b638f91d9332a16d0e0",
+      "bytes": 3616,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-deepseek-0731.sh",
+      "blob_sha": "24a02a034cff0270aedebf2d834598eea144e08b",
+      "bytes": 660,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-glm53-flash.sh",
+      "blob_sha": "3b1a350dbf97dca731f27d9d50b87ceebb1a4f2f",
+      "bytes": 3624,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen35-122b-hybrid.sh",
+      "blob_sha": "7d088e65489252213897e61b1555cd1dbac6dd6f",
+      "bytes": 6372,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen35-122b.sh",
+      "blob_sha": "ab7ec5174abe97148ae45adc85ada498bc02fea4",
+      "bytes": 3968,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen38-dflash2.sh",
+      "blob_sha": "0b007c68c3591d8f69b1f5a53ab0a091f9ccce0e",
+      "bytes": 1286,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen38-hibana.sh",
+      "blob_sha": "4c5c7ab91b85f719a23ad10f88a2633953952489",
+      "bytes": 2180,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen38-huihui-fp8.sh",
+      "blob_sha": "8e7bdf973e80d0818c8d0489f4e6125976d2312a",
+      "bytes": 2635,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen38-ssd.sh",
+      "blob_sha": "68c68d4cdd0c15999c6a9130e139c891d9c19960",
+      "bytes": 1528,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen38-uncensored-dflash2.sh",
+      "blob_sha": "c0fb6ee1a81f8f1cc5537e79aa0d3ec1efa82eeb",
+      "bytes": 1526,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen4-35b-a3b-fp8.sh",
+      "blob_sha": "961c2d4bc89a16838c28c00f9557b369946338d0",
+      "bytes": 2715,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-qwen4-35b-a3b-nvfp4-dflash2.sh",
+      "blob_sha": "7b2900ca7cef1c659c6ad52926b3383cae13c6c3",
+      "bytes": 4066,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/launch-vllm-auto.sh",
+      "blob_sha": "59fc57b56de991d621ef7a046221bd71f2273620",
+      "bytes": 15484,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/lib-wait-mem-stable.sh",
+      "blob_sha": "b3e44071bfb213f6de0a57686b25654d89101c35",
+      "bytes": 2859,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/patch-qwen35-nvfp4-runtime.sh",
+      "blob_sha": "d7ea88a92071da1c1d098c591aa60ced658e006a",
+      "bytes": 6258,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "llama-swap/scripts/run-bench-all.sh",
+      "blob_sha": "bbdd4b60e9ec4b4112536dfa1248e117d893aa22",
+      "bytes": 2607,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "mamba_vllm.Dockerfile",
+      "blob_sha": "c74be4648b277d95f31c9bd7ef8a1ea866c31ceb",
+      "bytes": 300,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "ollama/ollama.Dockerfile",
+      "blob_sha": "f8ca3ecca6a7dbe81bf4394380019f95a536c5a1",
+      "bytes": 167,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "overnight-qwen38-benchmark.sh",
+      "blob_sha": "cdb5cda609a3ae020066a3fcbcf5a0e6b3181a8c",
+      "bytes": 5753,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "overnight.sh",
+      "blob_sha": "88ad113bca9c9f0d87702dd2174c8ca284d47879",
+      "bytes": 1519,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "parse_metrics.py",
+      "blob_sha": "30228c1c0ec90c856054b2c254882d9ec0762c23",
+      "bytes": 2412,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "parse_results.py",
+      "blob_sha": "7e77bb544e04d74140cf303b2aee3d2cfbdd9635",
+      "bytes": 899,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "patch_binary.py",
+      "blob_sha": "b7acdeb4d009b55390723235d1dad99b3992011e",
+      "bytes": 1407,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "patch_gguf.py",
+      "blob_sha": "f3e7cc47a353066c215d28044ab8355b64514aee",
+      "bytes": 1116,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "ram_watcher.sh",
+      "blob_sha": "8228513debe7aeba47753a2c8fce2a3169a1ede3",
+      "bytes": 1297,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "recipes/DeepSeek-V4-Flash-IQ2XXS-DS4.yaml",
+      "blob_sha": "a77e087876e8da9385e200cdda914ae046bb4312",
+      "bytes": 229,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "recipes/Qwen3.5-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_M.yaml",
+      "blob_sha": "d813fbcda7c0f9969dd2a8d169a2a15db5bcf134",
+      "bytes": 1108,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/backup-litellm-db.sh",
+      "blob_sha": "29b076ff00a5864b7b2d48a7e83872a55d072dc3",
+      "bytes": 980,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/create-priority-keys.sh",
+      "blob_sha": "fcc3cdc421cdf561041a9a398f93bf98650a684e",
+      "bytes": 1036,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/ds4-mem-watchdog.sh",
+      "blob_sha": "d29d93ac78eff5da44e6223066f474bad47b7d94",
+      "bytes": 1373,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/pin-model.sh",
+      "blob_sha": "e725327822f410db0f4862137686ba363f1b5b17",
+      "bytes": 674,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/recipe.sh",
+      "blob_sha": "cdde30e5bca8af82317b2975f7da35f869fae57f",
+      "bytes": 384,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/recipe_tool.py",
+      "blob_sha": "814b1bf46c471aed36862f85a9b45036e7b7587c",
+      "bytes": 19358,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/refresh-openrouter-aliases.py",
+      "blob_sha": "fa9a100d6be702096b50a768fc691b60a0a5ba13",
+      "bytes": 10880,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/revert-default-alias.sh",
+      "blob_sha": "9c04a8a2604c643f1b2529d2d2c64fe9e3db050d",
+      "bytes": 455,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/start-ds4-deepseek.sh",
+      "blob_sha": "dc10dbbcf59e892e6e7de3892e34367f82181126",
+      "bytes": 2292,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/test-priority.sh",
+      "blob_sha": "4ac3c83b9295c90ae7a673157a28d4b6cc39378f",
+      "bytes": 164,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/test_priority.py",
+      "blob_sha": "4dc1f091ef40c2dfeccc691f930bce853309df48",
+      "bytes": 18025,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/update-vllm-upstream.sh",
+      "blob_sha": "c6e0e33a896166d89de4b824001fa37c3ba19f66",
+      "bytes": 1828,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "scripts/validate-priority.sh",
+      "blob_sha": "e90d9728e57237556c7c9a8bb0c80354ad1a9a34",
+      "bytes": 1630,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup-dflash-pq.sh",
+      "blob_sha": "db0c26899b7ef4f5c55f6acb0d3e3c2ddfaa6595",
+      "bytes": 1031,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/README.md",
+      "blob_sha": "8d57e174ef2e260537a21632a0391ac9f3c76ea6",
+      "bytes": 5269,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/check-model-sync.py",
+      "blob_sha": "97690000b7905bdd4496107bd9fa733ca37ccbcd",
+      "bytes": 2309,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/download-deepseek-0731.py",
+      "blob_sha": "f4a9c3ec1dd967f69dff07d551295047687c2f2b",
+      "bytes": 3034,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/download-models.sh",
+      "blob_sha": "2ad61916f1bd1d5f3bbe8dbf77e8bebbd3cd1b48",
+      "bytes": 9211,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/download-qwen38-uncensored.py",
+      "blob_sha": "48a879e70c317f50a9bdbf216e76858b8cf6972b",
+      "bytes": 3453,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/rewrite-registry.sh",
+      "blob_sha": "7dd88bdb5bdbcd65b49e44a0504cd14969287031",
+      "bytes": 4138,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/setup-deepseek-0731.sh",
+      "blob_sha": "05990491ba4c2852c2a636e16550cfd7bc3f073b",
+      "bytes": 793,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/setup-flashnext.sh",
+      "blob_sha": "bc6b31b14049f64ae604c0f4bf8af75c943c0a76",
+      "bytes": 1153,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "setup/setup.sh",
+      "blob_sha": "3a829bf4eeb18baebdc695473aa1d1e630131d2f",
+      "bytes": 19082,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "test-all-models.sh",
+      "blob_sha": "9827b86189a43d6dd6b898568c928c6e2f228b4f",
+      "bytes": 7504,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "test-model.sh",
+      "blob_sha": "2ab65e3fca1986443a67faa729e016d077799df4",
+      "bytes": 6241,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/smoke_model_api.py",
+      "blob_sha": "464a609519f1f07f15d2b04179ab00989e82518f",
+      "bytes": 2106,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/smoke_qwen38_uncensored.py",
+      "blob_sha": "cf85d5f5be900704ec586cb05539ccfc8177aba6",
+      "bytes": 4111,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_anthropic_header_strip.py",
+      "blob_sha": "1a7a8d3b12cf490a391420aceedf2c6e6653aede",
+      "bytes": 6280,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_gpu_admission.py",
+      "blob_sha": "427a02ba4e6ad09a42d7c919e3f756ca3a00ec52",
+      "bytes": 9837,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_gpu_lease_renewal.py",
+      "blob_sha": "f7d7f5f662b944f7638612d0dfc078bf53577060",
+      "bytes": 1040,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_gpu_priority_hook.py",
+      "blob_sha": "41cad49bc99f13c0f947003174d2df696de19dbb",
+      "bytes": 10632,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_large_model_guard.py",
+      "blob_sha": "0f0d8ee9bb813353699d3679366e863e0445de59",
+      "bytes": 3093,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_priority_hook.py",
+      "blob_sha": "edb5753e214ef43018627d07777266d6beef8f95",
+      "bytes": 4783,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_priority_integration.py",
+      "blob_sha": "ffabc185016a5f4544a675f1dfa7ee1718cbc00d",
+      "bytes": 6057,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_priority_probe.py",
+      "blob_sha": "fece5a051be52327a45cb4e8e814131427ad018e",
+      "bytes": 12308,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_qwen38_huihui_fp8.py",
+      "blob_sha": "b04b32ea4e29bca2b416102469f567c164b7eccc",
+      "bytes": 2382,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_qwen4_nvfp4_launcher.py",
+      "blob_sha": "714610ae937aaed894cc88ad21232242a95cf736",
+      "bytes": 2467,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_recipe_tool.py",
+      "blob_sha": "9ec9e2fe57256311837cc42b827b74ea6d380ade",
+      "bytes": 6153,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "tests/test_zonos_fmt.py",
+      "blob_sha": "ee30e78f9e23c9d7c304c3e2388905ad732ae8ab",
+      "bytes": 16710,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "vllm/hibana-flashnext/compose.yaml",
+      "blob_sha": "94c714a0cf0380b55ac6bc478e01d301131d9b6f",
+      "bytes": 2450,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "vllm/kolibri/Dockerfile",
+      "blob_sha": "e9f8d56576515e07b704290a3eb8937918f92d81",
+      "bytes": 405,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "vllm/vllm.Dockerfile",
+      "blob_sha": "2c46a4d6ef4cec1dba42b8c78a934a8e0b0b76b7",
+      "bytes": 801,
+      "body_observed": false,
+      "rights": "PENDING_FILE_RIGHTS_OR_ARTIFACT_BINDING"
+    }
+  ]
+}

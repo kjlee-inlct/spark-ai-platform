@@ -13,7 +13,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-13 P0.5-4 B3 수용: 입력 128a99ec6baefc121159eb6b02e499e9092f5e70, platform-ci 49096431774 SUCCESS, PR #6 Draft. requirements.txt 18/18 선언-근거 자동 대조 일치, sse-starlette/HTTPX BSD-3-Clause 원문 재확인. 17 원문+openpyxl metadata 1(원문 재시도 이번 미실행, 보류 유지). 정적 조사 범위 B 완료, 배포 수용 아님. 다음 C Orchestration. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 C1: 입력 2a402adc193a40836dcfd7ca1fa44dcefcdc3f14, platform-ci 49100773305 SUCCESS, PR #6 Draft. Orchestration 0.19.0 고정 tree 138항목/120 blob 재확인, LiteLLM 핵심 Python 8개 이전 원문 조사 및 blob 대조 보존. 공개 LICENSE 없음, USER_REPORTED_AUTHOR_PERMISSION 유지, 제3자 권리 미확정. 다음 C2 나머지 코드/구성/테스트 및 외부 참조 선별. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
