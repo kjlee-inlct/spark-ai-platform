@@ -13,7 +13,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-14 P0.5-4 D2a: 입력 26a450f126c3db935079c46b8d2fd1f22c48049b, platform-ci 49130971980 SUCCESS. TensorFold 고정 ref 고지 13개 본문 조회, 기존 mobile/fixture blob 6/6 일치, LICENSES 14개 및 THIRD_PARTY_NOTICES 42개 하위 제목 인덱스 조사. 별도 모델 라이선스 5개 사본 확인. 다음 D2b 잔여 LICENSES 및 상세 고지 대조, LiteLLM/vLLM 이후. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 D2b: 입력 b4ec77f73b232df1ed563029d65dbb1185d02869, platform-ci 49131251154 SUCCESS. TensorFold 잔여 LICENSES 8개 직접 조회 및 directory blob 8/8 일치, 누적 14/14 경로(13 unique blob). THIRD_PARTY_NOTICES 후반 선별 대조, 모델/fixture/파생 코드/빌드 권리 별도 보류. 다음 D2c LiteLLM/vLLM 하위 권리 및 실제 선언 대조. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

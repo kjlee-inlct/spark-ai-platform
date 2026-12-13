@@ -28,3 +28,7 @@
 
 ## 2026-12-14 — P0.5-4 D2a
 2026-12-14 P0.5-4 D2a: 입력 26a450f126c3db935079c46b8d2fd1f22c48049b, platform-ci 49130971980 SUCCESS. TensorFold 고정 ref 고지 13개 본문 조회, 기존 mobile/fixture blob 6/6 일치, LICENSES 14개 및 THIRD_PARTY_NOTICES 42개 하위 제목 인덱스 조사. 별도 모델 라이선스 5개 사본 확인. 다음 D2b 잔여 LICENSES 및 상세 고지 대조, LiteLLM/vLLM 이후. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 D2b
+2026-12-14 P0.5-4 D2b: 입력 b4ec77f73b232df1ed563029d65dbb1185d02869, platform-ci 49131251154 SUCCESS. TensorFold 잔여 LICENSES 8개 직접 조회 및 directory blob 8/8 일치, 누적 14/14 경로(13 unique blob). THIRD_PARTY_NOTICES 후반 선별 대조, 모델/fixture/파생 코드/빌드 권리 별도 보류. 다음 D2c LiteLLM/vLLM 하위 권리 및 실제 선언 대조. 3/8 유지, 제품/시험/운영 변경 없음.
