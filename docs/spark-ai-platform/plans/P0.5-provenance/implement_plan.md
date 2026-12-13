@@ -10,7 +10,7 @@ Read SOURCE-PROVENANCE.md, THIRD-PARTY-LICENSES.md, external repositories' licen
 
 ## Implementation checklist
 - [x] [초기 외부 비교 분석](../../research/README.md)의 R-01~R-03 및 D-03 기록을 기준으로 실제 외부 revision, license 원문, 후보 파일/함수/줄 범위와 의존성을 대조한다. 최초 분석 SHA 미확인 부분과 이번 신규 검토를 구분하고, 허용/차단 판정 및 근거를 누적한다.
-- [ ] 소스 분석 체크포인트 (SA-10): 출처 및 라이선스 판정 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 출처, immutable revision 및 라이선스.
+- [x] 소스 분석 체크포인트 (SA-10): 출처 및 라이선스 판정 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 출처, immutable revision 및 라이선스.
 - [ ] Pin external revisions and collect actual license notices.
 - [ ] Audit candidates file-by-file including dependencies/assets/models.
 - [ ] Classify reuse, independent implementation, dependency or blocked; no unlicensed copying.
@@ -70,3 +70,6 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 P0.5-2 부분 A: [상세 근거 및 다음 파일](../../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-A.md). 1/8 유지.
 
 P0.5-2 부분 B: [상세 근거 및 다음 파일](../../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-B.md). 1/8 유지.
+
+2026-12-13 P0.5-2 부분 C 및 단계 2 수용: 입력 d9dbfac4c0420fcffb6c58ec7541d17fdd89d62e, CI 49050684439 SUCCESS, PR #6 Draft. Benchmark/UI 고지 9개 본문 조회, A–C 고유 34개, 인벤토리 47/47 blob 동일. SA-10 REVIEWED(출처·고정 참조·고지 분석 범위), P0.5 2/8. 외부 원문·파일별 권리 미완료, 다음 P0.5-3 pin/notice manifest. 제품/시험/운영 변경 없음.
+[부분 C 상세](../../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-C.md).

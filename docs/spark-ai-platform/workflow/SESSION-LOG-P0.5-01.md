@@ -50,3 +50,7 @@
 
 ## 2026-12-13 — SA-10 부분 B
 2026-12-13 P0.5-2 부분 B: 입력 62f000b46c08f4a3178d2625b7e20f1e3c362107, CI 49006672599 SUCCESS, PR #6 Draft. Pin/Mirror·이미지 patch/overlay 18개 고유 경로 본문 조회, 날짜 기반 mirror 허용 조건과 이미지 권리 gate 차이, KDA/patch 출처 및 미확인 경계 기록. 다음 부분 C bench/UI 고지 및 인벤토리 대조. SA-10 IN_PROGRESS, 1/8, 신규 시험/복제/빌드/운영 변경 없음.
+
+
+## 2026-12-13 — SA-10 부분 C 및 단계 2 수용
+2026-12-13 P0.5-2 부분 C 및 단계 2 수용: 입력 d9dbfac4c0420fcffb6c58ec7541d17fdd89d62e, CI 49050684439 SUCCESS, PR #6 Draft. Benchmark/UI 고지 9개 본문 조회, A–C 고유 34개, 인벤토리 47/47 blob 동일. SA-10 REVIEWED(출처·고정 참조·고지 분석 범위), P0.5 2/8. 외부 원문·파일별 권리 미완료, 다음 P0.5-3 pin/notice manifest. 제품/시험/운영 변경 없음.

@@ -15,7 +15,7 @@
 | SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
 | SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | REVIEWED (P0.3 범위; P6 미검토) | P0.3, P6 |
 | SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P7 |
-| SA-10 | 외부 소스·이미지·라이선스 | [PROVENANCE-LICENSE](SA-10-PROVENANCE-LICENSE.md) | IN_PROGRESS (부분 A/B) | P0.5 |
+| SA-10 | 외부 소스·이미지·라이선스 | [PROVENANCE-LICENSE](SA-10-PROVENANCE-LICENSE.md) | REVIEWED (P0.5-2 범위) | P0.5 |
 | SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | NOT_RUN | P0.6, P0.7 |
 
 ## 운영 방법
@@ -32,7 +32,7 @@
 - P0.2 주요 진입점 및 이력 감사: 기존 수용 범위 유지. [변경 및 보존 검토](../P0.2-CLOSURE.md).
 - P0.3 SA-08: REVIEWED (CI/선별 CPU 범위), PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, P6 Benchmark 상세 미검토. [CI 기준선](../CI-BASELINE.md). SA08-F05의 원본 FAIL 및 후속 P0.4 CLOSED/PASS_SOURCE_ONLY 별도 보존.
 - P0.4: DONE 8/8, PR #5 MERGED, develop 5c5bfa09c519ea8690ab0dab507be0e5300f8426 / CI 49001461437 SUCCESS. SA-01/02/04/05/06/09 REVIEWED는 사용자 승인된 정적 분석/문서 범위에 한정한다. 미확인 caller/server/client 및 세부 분기, 과거 수용 보류와 범위 정정은 아래 이력에서 확인한다. 위험 88개(87 REVIEW/NOT_RUN, SA08-F05만 CLOSED/PASS_SOURCE_ONLY), 운영 NOT_CERTIFIED. [위험 등록부](../RISK-REGISTER.md), [종료 근거](SA-INDEX-HISTORY-05-P0.4-CLOSURE.md).
-- P0.5: IN_PROGRESS 1/8, PR #6 Draft, 다음 SA-10(P0.5-2). [외부 소스 감사](../EXTERNAL-SOURCE-AUDIT.md), [CURRENT](../../workflow/CURRENT.md). SA-10 부분 A/B 진행, 상세 근거는 SA-10 대표 문서에서 탐색한다.
+- P0.5: IN_PROGRESS 2/8, PR #6 Draft, SA-10 REVIEWED (분석 범위), 다음 P0.5-3. [외부 감사](../EXTERNAL-SOURCE-AUDIT.md), [CURRENT](../../workflow/CURRENT.md).
 
 ## 분할 원문 및 인덱스
 분할 입력 commit 468244601d91515b39ad77a2490b5535c5def9f2, 원본 blob 62fee5e1be16c50a8a6c06e422fb435cb5940392. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/468244601d91515b39ad77a2490b5535c5def9f2/docs/spark-ai-platform/audits/source-analysis/README.md). 기존 188줄을 연속 구간으로 보존하고 재결합 EXACT 확인. 기존 대표 경로, SA ID 11개, 상대 링크 및 기존 분석 상태 유지. 분할 상세와 대표 문서에서 증거를 함께 검색한다. 다음부터 인덱스는 최신 상태 및 링크만 갱신하며 상세 진행 이력은 해당 SA/Task 문서 및 활성 세션 로그로 누적한다.
