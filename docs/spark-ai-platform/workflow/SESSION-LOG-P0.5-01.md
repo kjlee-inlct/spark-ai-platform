@@ -82,3 +82,7 @@
 
 ## 2026-12-13 — P0.5-3 수용
 2026-12-13 P0.5-3 수용: 입력 1791201c24008c2193620273aca8fa5bea1d81b2, platform-ci 49059210701 SUCCESS, PR #6 Draft. A–D3 상세 6개 및 JSON manifest 4개 대조, 고유 repository/revision 16개, tree 83517항목, 고지 후보 85개, 구조 오류 0. 고정 비교 ref 및 고지 수집 범위 DONE, 3/8. 실제 채택/배포 권리 및 artifact-source 결합 미확정. 다음 P0.5-4 A: Alzeo 파일별 고지 및 제3자 코드/자산 대조. 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 부분 A1
+2026-12-13 P0.5-4 부분 A1: 입력 081b9e7d50b353ca425fc934e6e73853a2c5fc09, platform-ci 49060934810 SUCCESS, PR #6 Draft. Alzeo 계승 25개 경로 tree 대조(프로젝트 26/25 동일), 고지 8/8 manifest 및 비교 ref 일치, 12개 본문 직접 조회. SGLang MMLUEval 원본 구간 동일, HumanEval MIT 및 Ornith LICENSE/source asset pin 확인. Lobe 원본 버전/데이터셋/생성 이미지/상표/아바타 권리 미확정. 다음 A2 Lobe 및 simple-evals 원본 고지 대조. 3/8 유지, 제품/시험/운영 변경 없음.

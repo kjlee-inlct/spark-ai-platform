@@ -40,3 +40,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [부분 D2 — LiteLLM/vLLM release 고지](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D2.md), [고지 인덱스](audits/external-dependency-pins-D2.json). LiteLLM enterprise/는 별도 권한 조건; MIT 일괄 적용 금지. artifact-source 결합 미검증.
 
 [부분 D3 — 공식 비교 ref](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D3.md), [고지 인덱스](audits/external-dependency-pins-D3.json). [단계 3 수용 및 제한](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-ACCEPTANCE.md): 비교 revision 및 고지 수집 DONE, 실제 권리/채택 및 artifact-source 결합 미확정. 이전 정책과 허가 조건 유지.
+
+[P0.5-4 A1 파일별 권리 근거](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A1.md): SGLang 원본 구간, HumanEval/Ornith 고지 확인; UI 자산 및 dataset 권리 별도. 신규 배포 승인 없음.
