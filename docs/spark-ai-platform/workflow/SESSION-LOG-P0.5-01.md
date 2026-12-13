@@ -110,3 +110,7 @@
 
 ## 2026-12-13 — P0.5-4 B3c
 2026-12-13 P0.5-4 B3c: 입력 ce6321793fc963b12b6ec0c9c434a8f25f374bbc, platform-ci 49077467175 SUCCESS, PR #6 Draft. Python 공식 비교 LICENSE 4개 추가, openpyxl 3.1.5 공식 문서/PyPI MIT 확인(원문 접근 실패). 누적 13/18 원문, 1/18 metadata, 4/18 미조회. 다음 B3d llama-benchy/ddgs/scipy/lxml. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 B3d1
+2026-12-13 P0.5-4 B3d1: 입력 b32163b02d9640088bbd4eb844808c29f7289cc8, platform-ci 49078174878 SUCCESS, PR #6 Draft. 이전 세션 SciPy/lxml 고정 LICENSE 원문 2개 복원 기록. 누적 15/18 원문, openpyxl 1 metadata, ddgs/llama-benchy 2 미확인. 다음 B3d2 정확한 upstream/고지 확인 및 B3 정합성. 3/8 유지, 제품/시험/운영 변경 없음.

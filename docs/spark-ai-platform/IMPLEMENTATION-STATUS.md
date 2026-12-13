@@ -13,7 +13,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-13 P0.5-4 B3c: 입력 ce6321793fc963b12b6ec0c9c434a8f25f374bbc, platform-ci 49077467175 SUCCESS, PR #6 Draft. Python 공식 비교 LICENSE 4개 추가, openpyxl 3.1.5 공식 문서/PyPI MIT 확인(원문 접근 실패). 누적 13/18 원문, 1/18 metadata, 4/18 미조회. 다음 B3d llama-benchy/ddgs/scipy/lxml. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 B3d1: 입력 b32163b02d9640088bbd4eb844808c29f7289cc8, platform-ci 49078174878 SUCCESS, PR #6 Draft. 이전 세션 SciPy/lxml 고정 LICENSE 원문 2개 복원 기록. 누적 15/18 원문, openpyxl 1 metadata, ddgs/llama-benchy 2 미확인. 다음 B3d2 정확한 upstream/고지 확인 및 B3 정합성. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
