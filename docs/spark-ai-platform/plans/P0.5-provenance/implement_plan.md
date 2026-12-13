@@ -113,3 +113,5 @@ P0.5-4 C1: [상세 및 C2 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5
 P0.5-4 C2a: [상세 및 C2b 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2a.md). 3/8 유지.
 
 P0.5-4 C2b 및 C: [정적 범위 수용 및 D 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2b-ACCEPTANCE.md). 3/8 유지.
+
+P0.5-4 D1: [상세 및 D2 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D1.md). 3/8 유지.
