@@ -125,3 +125,5 @@ P0.5-4 D2c: [상세 및 D3 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.
 P0.5-4 D3a: [상세 및 D3b 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D3a.md). 3/8 유지.
 
 P0.5-4 D3b: [상세 및 D3c 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D3b.md). 3/8 유지.
+
+P0.5-4 D3c: [상세 및 D3d 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D3c.md). 3/8 유지.
