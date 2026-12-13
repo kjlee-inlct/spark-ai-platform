@@ -48,3 +48,7 @@
 
 ## 2026-12-14 — P0.5-4 D3c
 2026-12-14 P0.5-4 D3c: 입력 dc6309ef25476c1b55c7ce0163c8a572d7ca4d70, platform-ci 49132603889 SUCCESS. 추가 도구 3개 고정 tree 2/142/680 항목, 비절단. spark-arena-cli GPLv2 및 source 미포함 release, gum MIT, tool-eval-bench MIT/Typed Decisions Apache-2.0 별도 고지와 manifest 확인. 다음 D3d Python package. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 D3d
+2026-12-14 P0.5-4 D3d: 입력 d79a3985dfc83b64c1a53292e1a8ab47f56125e3, platform-ci 49132826569 SUCCESS. headroom-ai 0.37.0 tag/고지/SBOM 및 PyPI ARM64 hash 선언, gguf 0.19.0 비교 소스 MIT, ruamel.yaml 0.19.1 PyPI MIT metadata 확인. Source/실제 wheel 및 전이 권리 미수용. 다음 D3e Kolibri/Mamba/FlashInfer. 3/8 유지, 제품/시험/운영 변경 없음.
