@@ -39,3 +39,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 ## 최종 수용 — 우선 분할 8/8
 2026-12-13 문서 크기 정리 최종 수용: 입력 f3518bcb33d77013d7ec46c7f131f67edfd8c1a0, PR #6 Draft, platform-ci 49005918656 SUCCESS. 원격 tree 전체(비절단) 신규 플랫폼 및 root 운영 Markdown 128개, 32 KiB 초과 0, 16~32 KiB 12개. 정리 시작 전 head 3c74302f94abc302a03861528e926f242e64ba63 대비 48개 변경 모두 Markdown. 원격 분할 상세 35개를 각 원본 고정 ref와 재결합하여 8/8 EXACT, 대표 인덱스 연결 35/35 확인(활성 세션 로그 후속 append 제외하고 원래 범위 동일). task.md 체크리스트 17개, P0.5 계획 8개, SA 상태 11개 동일. 우선 문서 정리 DONE 8/8, P0.5 개발 1/8 유지. 다음 P0.5-2 SA-10 출처/이미지/pin/라이선스 분석. 신규 제품/시험/운영 변경 없음. 이 종료 기록 자체의 CI는 원격 확인 대상.
 16~32 KiB 검토 대상은 아래 12개(입력 tree): task.md 31860; P0.4 계획 32702; RISK-REGISTER 30384; SA-05 28119; SESSION-HANDOFF-PROMPT 22755; SECURITY-AUDIT 19125; RUNTIME-OWNERSHIP-AUDIT 16485; SA-01 상세 02/03/04/05 각각 23270/24447/26456/17983; SESSION-LOG-HISTORY-P0.4-02 20998. 기존 원문 보존형 상세는 변경 시에만 재분할 검토한다. 자동 CI 크기 게이트 미도입. 별도 작업 확대 없이 SA-10 재개.
+
+2026-12-13 P0.5-4 B3d2: SESSION-LOG-P0.5-01.md 15625 bytes 보존, 신규 SESSION-LOG-P0.5-02.md 활성화 및 인덱스 갱신. 기존 본문 이동/삭제 없음. task.md 체크리스트 및 최신 포인터만 갱신.

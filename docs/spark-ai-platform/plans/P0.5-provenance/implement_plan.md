@@ -103,3 +103,5 @@ P0.5-4 B3b: [상세 및 B3c 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0
 P0.5-4 B3c: [상세 및 B3d 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3c.md). 3/8 유지.
 
 P0.5-4 B3d1: [상세 및 B3d2 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d1.md). 3/8 유지.
+
+P0.5-4 B3d2: [상세 및 B3 수용 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d2.md). 3/8 유지.
