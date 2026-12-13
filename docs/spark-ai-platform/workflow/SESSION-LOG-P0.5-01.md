@@ -78,3 +78,7 @@
 
 ## 2026-12-13 — P0.5-3 부분 D3
 2026-12-13 P0.5-3 부분 D3: 입력 8be5aece0ebea382fc0daa82b81c0ea51b6df17e, CI 49057692793 SUCCESS, PR #6 Draft. 공식 비교 ref/root 고지 5/5, 비절단 tree 5개/5268항목, 이름 후보 15개 중 본문 14개 blob 일치. llama-swap LICENSE.md 확인, Ollama ISC/MIT 및 SparkRun Apache-2.0/OCI Relay 고지, eugr BSD-3-Clause/Apache-2.0 예외 기록. 다음 A–D3 단계 3 수용 대조. 2/8 유지, artifact-source UNVERIFIED, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-3 수용
+2026-12-13 P0.5-3 수용: 입력 1791201c24008c2193620273aca8fa5bea1d81b2, platform-ci 49059210701 SUCCESS, PR #6 Draft. A–D3 상세 6개 및 JSON manifest 4개 대조, 고유 repository/revision 16개, tree 83517항목, 고지 후보 85개, 구조 오류 0. 고정 비교 ref 및 고지 수집 범위 DONE, 3/8. 실제 채택/배포 권리 및 artifact-source 결합 미확정. 다음 P0.5-4 A: Alzeo 파일별 고지 및 제3자 코드/자산 대조. 제품/시험/운영 변경 없음.
