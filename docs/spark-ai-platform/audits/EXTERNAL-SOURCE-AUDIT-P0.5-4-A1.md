@@ -1,8 +1,8 @@
 # P0.5-4 부분 A1 — Alzeo Benchmark/UI 파일별 권리
 
-2026-12-13 P0.5-4 부분 A1: 입력 081b9e7d50b353ca425fc934e6e73853a2c5fc09, platform-ci 49060934810 SUCCESS, PR #6 Draft. Alzeo 계승 25개 경로 tree 대조(프로젝트 26/25 동일), 고지 8/8 manifest 및 비교 ref 일치, 12개 본문 직접 조회. SGLang MMLUEval 원본 구간 동일, HumanEval MIT 및 Ornith LICENSE/source asset pin 확인. Lobe 원본 버전/데이터셋/생성 이미지/상표/아바타 권리 미확정. 다음 A2 Lobe 및 simple-evals 원본 고지 대조. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 부분 A1: 입력 081b9e7d50b353ca425fc934e6e73853a2c5fc09, platform-ci 49060934810 SUCCESS, PR #6 Draft. Alzeo 계승 26개 경로 tree 대조(프로젝트 26/26 동일), 고지 8/8 manifest 및 비교 ref 일치, 12개 본문 직접 조회. SGLang MMLUEval 원본 구간 동일, HumanEval MIT 및 Ornith LICENSE/source asset pin 확인. Lobe 원본 버전/데이터셋/생성 이미지/상표/아바타 권리 미확정. 다음 A2 Lobe 및 simple-evals 원본 고지 대조. 3/8 유지, 제품/시험/운영 변경 없음.
 
-[단계 3 수용](EXTERNAL-SOURCE-AUDIT-P0.5-3-ACCEPTANCE.md), [SA-10 C](source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-C.md). 원본 hasso5703/alzeo@d4d82c196e378133670f1c8825537845974c0ce5, 비교 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4 및 프로젝트 입력 tree 모두 비절단. 아래 25개 경로의 blob을 비교했다. 12개 텍스트 본문 직접 조회(LICENSE 및 고지 8개, README/mmlu/humaneval/credits 4개). SVG/PNG/WebP binary 재해시 또는 변환 재현 없음.
+[단계 3 수용](EXTERNAL-SOURCE-AUDIT-P0.5-3-ACCEPTANCE.md), [SA-10 C](source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-C.md). 원본 hasso5703/alzeo@d4d82c196e378133670f1c8825537845974c0ce5, 비교 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4 및 프로젝트 입력 tree 모두 비절단. 아래 26개 경로의 blob을 비교했다. 12개 텍스트 본문 직접 조회(LICENSE 및 고지 8개, README/mmlu/humaneval/credits 4개). SVG/PNG/WebP binary 재해시 또는 변환 재현 없음.
 
 | 경로 | 계승 blob | 프로젝트 동일 | 비교 ref 동일 | 권리 검토 |
 |---|---|---|---|---|
