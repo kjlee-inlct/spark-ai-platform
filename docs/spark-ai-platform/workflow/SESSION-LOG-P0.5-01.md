@@ -98,3 +98,7 @@
 
 ## 2026-12-13 — P0.5-4 부분 B2
 2026-12-13 P0.5-4 부분 B2: 입력 aff0dbbf44134cf34099de1eaf0647bdc494d509, platform-ci 49068542754 SUCCESS, PR #6 Draft. 공식 release ref 7개와 비교 ref 4개, 비절단 tree 11개, root/추가 고지 13개 직접 확인. js-yaml/DOMPurify/Font Awesome CSS 동일 blob, Font Awesome 폰트 8개 불일치. xterm 고지 2개 동일, 실제 JS 버전 UNKNOWN. Monaco ThirdPartyNotices 및 Marked Markdown 고지 별도. 다음 B3 Studio Python 직접 의존성 18개. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 B3a
+2026-12-13 P0.5-4 B3a: 입력 419c129dde85ff9113299a668b7b6bcbe4ad8b2b, platform-ci 49074184290 SUCCESS, PR #6 Draft. Studio Python 18개 선언 중 4개 공식 비교 LICENSE 본문 조회 근거 보존. Uvicorn 조회 오류, 나머지 13개 미조회. 설치 버전/전이 lock 미확정. 다음 B3b Uvicorn 및 huggingface_hub/MCP/python-multipart/hf_transfer. 3/8 유지, 제품/시험/운영 변경 없음.

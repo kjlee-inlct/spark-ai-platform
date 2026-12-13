@@ -95,3 +95,5 @@ P0.5-4 부분 A2: [상세 및 B 재개 위치](../../audits/EXTERNAL-SOURCE-AUDI
 P0.5-4 부분 B1: [상세 및 B2 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B1.md). 3/8 유지.
 
 P0.5-4 부분 B2: [상세 및 B3 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B2.md). 3/8 유지.
+
+P0.5-4 B3a: [상세 및 B3b 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3a.md). 3/8 유지.

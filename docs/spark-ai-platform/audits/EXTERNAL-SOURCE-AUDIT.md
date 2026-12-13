@@ -20,4 +20,4 @@ P0.5-2 SA-10 REVIEWED. [부분 A](source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-
 [부분 A](EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md), [pin/notice Manifest](external-repository-pins.json). [부분 B](EXTERNAL-SOURCE-AUDIT-P0.5-3-B.md). [부분 C](EXTERNAL-SOURCE-AUDIT-P0.5-3-C.md). [부분 D1](EXTERNAL-SOURCE-AUDIT-P0.5-3-D1.md). [부분 D2](EXTERNAL-SOURCE-AUDIT-P0.5-3-D2.md). [부분 D3](EXTERNAL-SOURCE-AUDIT-P0.5-3-D3.md), [D3 manifest](external-dependency-pins-D3.json). [단계 3 수용](EXTERNAL-SOURCE-AUDIT-P0.5-3-ACCEPTANCE.md). 다음 P0.5-4 A.
 
 ## P0.5-4 진행
-[부분 A1](EXTERNAL-SOURCE-AUDIT-P0.5-4-A1.md). [부분 A2](EXTERNAL-SOURCE-AUDIT-P0.5-4-A2.md). [부분 B1](EXTERNAL-SOURCE-AUDIT-P0.5-4-B1.md), [vendor 인벤토리](studio-vendor-inventory-B1.json). [부분 B2](EXTERNAL-SOURCE-AUDIT-P0.5-4-B2.md). 다음 B3.
+[부분 A1](EXTERNAL-SOURCE-AUDIT-P0.5-4-A1.md). [부분 A2](EXTERNAL-SOURCE-AUDIT-P0.5-4-A2.md). [부분 B1](EXTERNAL-SOURCE-AUDIT-P0.5-4-B1.md), [vendor 인벤토리](studio-vendor-inventory-B1.json). [부분 B2](EXTERNAL-SOURCE-AUDIT-P0.5-4-B2.md). [B3a](EXTERNAL-SOURCE-AUDIT-P0.5-4-B3a.md). 다음 B3b.
