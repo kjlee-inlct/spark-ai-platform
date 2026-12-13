@@ -32,3 +32,7 @@
 
 ## 2026-12-14 — P0.5-4 D2b
 2026-12-14 P0.5-4 D2b: 입력 b4ec77f73b232df1ed563029d65dbb1185d02869, platform-ci 49131251154 SUCCESS. TensorFold 잔여 LICENSES 8개 직접 조회 및 directory blob 8/8 일치, 누적 14/14 경로(13 unique blob). THIRD_PARTY_NOTICES 후반 선별 대조, 모델/fixture/파생 코드/빌드 권리 별도 보류. 다음 D2c LiteLLM/vLLM 하위 권리 및 실제 선언 대조. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 D2c
+2026-12-14 P0.5-4 D2c: 입력 d0e31cd2afb9c3685205f6e2effc39e93455707e, platform-ci 49131473221 SUCCESS. LiteLLM 고정 ref 6개 및 Orchestration 선언/patch 6개 조회. Enterprise workspace/package 및 runtime COPY 확인, Terraform 고지 불완전, 외부 bjk110 patch 비교 ref/SPDX 및 root LICENSE 404 기록. 다음 D3 floating engine/추가 도구 및 package/image 권리. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
