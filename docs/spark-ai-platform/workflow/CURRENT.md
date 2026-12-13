@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: 39a791779dfb589afa770bad5fcfffa0d4b5566a / platform-ci 49006246709 SUCCESS
-- 다음: P0.5-2 SA-10 부분 B — pin/mirror 및 images/ 출처. [정확한 재개 목록](../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-A.md).
+- 직전 검증 head: 62f000b46c08f4a3178d2625b7e20f1e3c362107 / platform-ci 49006672599 SUCCESS
+- 다음: P0.5-2 SA-10 부분 C — bench/UI 고지 및 인벤토리. [정확한 재개 목록](../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-B.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-13 P0.5-2 부분 A: 입력 39a791779dfb589afa770bad5fcfffa0d4b5566a, CI 49006246709 SUCCESS, PR #6 Draft. 계승 출처 후보 35/35 동일 blob, 10개 본문 직접 조회, 고지·overlay·pin·mirror·시험 경계 기록. SA-10 IN_PROGRESS, P0.5 1/8 유지. 다음 부분 B pin/mirror 세부 및 images/ patch/overlay 헤더, 이후 C 벤치/UI 고지와 인벤토리. 상세 [SA-10 부분 A]의 정확한 목록 참조. 제품·시험·운영 변경 없음.
+2026-12-13 P0.5-2 부분 B: 입력 62f000b46c08f4a3178d2625b7e20f1e3c362107, CI 49006672599 SUCCESS, PR #6 Draft. Pin/Mirror·이미지 patch/overlay 18개 고유 경로 본문 조회, 날짜 기반 mirror 허용 조건과 이미지 권리 gate 차이, KDA/patch 출처 및 미확인 경계 기록. 다음 부분 C bench/UI 고지 및 인벤토리 대조. SA-10 IN_PROGRESS, 1/8, 신규 시험/복제/빌드/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

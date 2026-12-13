@@ -1,6 +1,6 @@
 # SA-10 - 외부 소스·이미지·라이선스
 
-상태: IN_PROGRESS / SOURCE_ONLY (P0.5-2 부분 A). 관련 Task: P0.2, P0.5.
+상태: IN_PROGRESS / SOURCE_ONLY (P0.5-2 부분 A/B). 관련 Task: P0.2, P0.5.
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 39a791779dfb589afa770bad5fcfffa0d4b5566a (부분 A; 아래 초기 템플릿은 이력).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
@@ -37,3 +37,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 
 ## 최신 상세 근거
 [부분 A — 계승 고지·이미지·Pin](SA-10-PROVENANCE-LICENSE-P0.5-2-A.md). 2026-12-13 P0.5-2 부분 A: 입력 39a791779dfb589afa770bad5fcfffa0d4b5566a, CI 49006246709 SUCCESS, PR #6 Draft. 계승 출처 후보 35/35 동일 blob, 10개 본문 직접 조회, 고지·overlay·pin·mirror·시험 경계 기록. SA-10 IN_PROGRESS, P0.5 1/8 유지. 다음 부분 B pin/mirror 세부 및 images/ patch/overlay 헤더, 이후 C 벤치/UI 고지와 인벤토리. 상세 [SA-10 부분 A]의 정확한 목록 참조. 제품·시험·운영 변경 없음.
+
+[부분 B — Pin/Mirror 및 이미지 출처](SA-10-PROVENANCE-LICENSE-P0.5-2-B.md). 2026-12-13 P0.5-2 부분 B: 입력 62f000b46c08f4a3178d2625b7e20f1e3c362107, CI 49006672599 SUCCESS, PR #6 Draft. Pin/Mirror·이미지 patch/overlay 18개 고유 경로 본문 조회, 날짜 기반 mirror 허용 조건과 이미지 권리 gate 차이, KDA/patch 출처 및 미확인 경계 기록. 다음 부분 C bench/UI 고지 및 인벤토리 대조. SA-10 IN_PROGRESS, 1/8, 신규 시험/복제/빌드/운영 변경 없음.
