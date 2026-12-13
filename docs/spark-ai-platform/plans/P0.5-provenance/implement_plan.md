@@ -105,3 +105,5 @@ P0.5-4 B3c: [상세 및 B3d 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0
 P0.5-4 B3d1: [상세 및 B3d2 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d1.md). 3/8 유지.
 
 P0.5-4 B3d2: [상세 및 B3 수용 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d2.md). 3/8 유지.
+
+P0.5-4 B3 및 Studio B: [정적 범위 수용 및 제한](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3-ACCEPTANCE.md). 다음 C, 3/8 유지.

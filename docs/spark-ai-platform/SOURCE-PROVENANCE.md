@@ -58,3 +58,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [P0.5-4 B3d1](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d1.md): Python 15/18 원문, lxml 별도 고지 및 실제 native wheel 권리 미확정.
 
 [P0.5-4 B3d2](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d2.md): Python 17/18 원문, openpyxl metadata only; 실제 버전/전이 권리 미확정.
+
+[B3 및 Studio B 정적 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3-ACCEPTANCE.md): 18/18 선언 대조, 17 원문 및 1 metadata. 배포 권리 미수용.

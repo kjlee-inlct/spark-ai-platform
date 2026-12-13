@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.5-02.md](SESSION-LOG-P0.5-02.md). 이전 로그: [SESSION-LOG-P0.5-01.md](SESSION-LOG-P0.5-01.md) (B3d1까지 원문 보존). 다음 부분 체크포인트부터 이 파일에 날짜/Task/입력 SHA/실제 근거/제약/다음 작업을 추가한다. 크기 기준 도달 시 다음 순번 파일을 만들고 인덱스를 갱신한다.
 
 ## 최신 체크포인트
-2026-12-13 P0.5-4 B3d2: 입력 8b79f177a79c13a8613fdc23985ff583faa2f82e, platform-ci 49093838962 SUCCESS, PR #6 Draft. llama-benchy/ddgs 공식 pyproject 및 LICENSE 2개 확인, 누적 17/18 원문, openpyxl metadata only. ddgs 선택 mcp extra와 Studio mcp<2 충돌 가능성(기본 설치 충돌 단정 금지). 다음 B3 수용 대조 및 openpyxl/BSD 재확인. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 B3 수용: 입력 128a99ec6baefc121159eb6b02e499e9092f5e70, platform-ci 49096431774 SUCCESS, PR #6 Draft. requirements.txt 18/18 선언-근거 자동 대조 일치, sse-starlette/HTTPX BSD-3-Clause 원문 재확인. 17 원문+openpyxl metadata 1(원문 재시도 이번 미실행, 보류 유지). 정적 조사 범위 B 완료, 배포 수용 아님. 다음 C Orchestration. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
