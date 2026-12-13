@@ -16,3 +16,7 @@
 
 ## 2026-12-13 — P0.5-4 C2a
 2026-12-13 P0.5-4 C2a: 입력 6784694375d3ba988a0e41bf8840f532f2e5f427, platform-ci 49111503149 SUCCESS, PR #6 Draft. Orchestration 구성/patch/recipe/HANDOFF 10개 고정 본문 조회 및 C1 blob 대조 10/10. LiteLLM digest·Headroom 0.37.0, CUDA/OS/floating engine 및 vLLM patch·GGUF·ruamel.yaml 권리 경계 기록. 다음 C2b 테스트/launch/recipe 선별 및 C 수용. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 C2b 수용
+2026-12-13 P0.5-4 C2b: 입력 2b9575a39e143544cd2f78deb468cba0062a23f4, platform-ci 49115799843 SUCCESS, PR #6 Draft. 테스트/launcher/recipe/benchmark 11개 본문 및 blob 11/11 대조, 누적 31/120 선별 본문. myllmbox 외부 recipe 명시 출처 및 spark-arena-cli v0.1.0 추가 D/E 연결. C 정적 선별 범위 DONE_WITH_LIMITATIONS, 미조회 89개와 권리 보류 명시. 다음 D 외부 Engine/패키지/컨테이너. 3/8 유지, 제품/시험/운영 변경 없음.

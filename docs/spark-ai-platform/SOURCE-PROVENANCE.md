@@ -64,3 +64,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [P0.5-4 C1](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C1.md): Orchestration 고정 인벤토리, LiteLLM 8개 원문 근거; 사용자 보고 MIT 허가 및 제3자 권리 제한 유지.
 
 [P0.5-4 C2a](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2a.md): 구성/patch/recipe 10개 근거, image·runtime patch·모델 권리 별도.
+
+[P0.5-4 C2b 및 C 정적 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-C2b-ACCEPTANCE.md): 31/120 선별 본문, myllmbox 외부 recipe 별도 권리, 미조회/배포 보류 유지.
