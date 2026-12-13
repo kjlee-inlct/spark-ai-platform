@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.5-01.md](SESSION-LOG-P0.5-01.md). 다음 부분 체크포인트부터 이 파일에 날짜/Task/입력 SHA/실제 근거/제약/다음 작업을 추가한다. 크기 기준 도달 시 다음 순번 파일을 만들고 인덱스를 갱신한다.
 
 ## 최신 체크포인트
-2026-12-13 P0.5-3 부분 A: 입력 d4cbc7af807f678565f3f09ce13089fe0f3d8c3e, CI 49051686982 SUCCESS, PR #6 Draft. 세 원본 4개 고정 ref tree 및 root MIT 원문 재확인, JSON pin/notice manifest 생성. Orchestration 사용자 보고 MIT 허가와 공개 고지 부재 분리. 다음 부분 B 실제 upstream 참조·버전/tag/digest 대조. 2/8 유지, 신규 시험/운영 변경 없음.
+2026-12-13 P0.5-3 부분 B: 입력 2e0576e96b83c4a453665124a077a57da18b6e77, CI 49051917838 SUCCESS, PR #6 Draft. Studio/Orchestration 12개 파일 실제 의존성 선언 대조, LiteLLM base digest 및 version-only/floating 참조 구분. 다음 부분 C Alzeo engine pin, 이후 D 공식 upstream 고정 라이선스. 2/8 유지, 신규 시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

@@ -58,3 +58,7 @@
 
 ## 2026-12-13 — P0.5-3 부분 A
 2026-12-13 P0.5-3 부분 A: 입력 d4cbc7af807f678565f3f09ce13089fe0f3d8c3e, CI 49051686982 SUCCESS, PR #6 Draft. 세 원본 4개 고정 ref tree 및 root MIT 원문 재확인, JSON pin/notice manifest 생성. Orchestration 사용자 보고 MIT 허가와 공개 고지 부재 분리. 다음 부분 B 실제 upstream 참조·버전/tag/digest 대조. 2/8 유지, 신규 시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-3 부분 B
+2026-12-13 P0.5-3 부분 B: 입력 2e0576e96b83c4a453665124a077a57da18b6e77, CI 49051917838 SUCCESS, PR #6 Draft. Studio/Orchestration 12개 파일 실제 의존성 선언 대조, LiteLLM base digest 및 version-only/floating 참조 구분. 다음 부분 C Alzeo engine pin, 이후 D 공식 upstream 고정 라이선스. 2/8 유지, 신규 시험/운영 변경 없음.

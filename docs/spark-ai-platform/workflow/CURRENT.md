@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: d4cbc7af807f678565f3f09ce13089fe0f3d8c3e / platform-ci 49051686982 SUCCESS
-- 다음: P0.5-3 부분 B 실제 upstream 참조 대조. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md).
+- 직전 검증 head: 2e0576e96b83c4a453665124a077a57da18b6e77 / platform-ci 49051917838 SUCCESS
+- 다음: P0.5-3 부분 C Alzeo engine pin. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-B.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-13 P0.5-3 부분 A: 입력 d4cbc7af807f678565f3f09ce13089fe0f3d8c3e, CI 49051686982 SUCCESS, PR #6 Draft. 세 원본 4개 고정 ref tree 및 root MIT 원문 재확인, JSON pin/notice manifest 생성. Orchestration 사용자 보고 MIT 허가와 공개 고지 부재 분리. 다음 부분 B 실제 upstream 참조·버전/tag/digest 대조. 2/8 유지, 신규 시험/운영 변경 없음.
+2026-12-13 P0.5-3 부분 B: 입력 2e0576e96b83c4a453665124a077a57da18b6e77, CI 49051917838 SUCCESS, PR #6 Draft. Studio/Orchestration 12개 파일 실제 의존성 선언 대조, LiteLLM base digest 및 version-only/floating 참조 구분. 다음 부분 C Alzeo engine pin, 이후 D 공식 upstream 고정 라이선스. 2/8 유지, 신규 시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

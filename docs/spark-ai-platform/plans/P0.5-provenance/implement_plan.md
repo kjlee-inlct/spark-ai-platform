@@ -75,3 +75,5 @@ P0.5-2 부분 B: [상세 근거 및 다음 파일](../../audits/source-analysis/
 [부분 C 상세](../../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-C.md).
 
 P0.5-3 부분 A: [상세 및 다음 목록](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md), [pin/notice manifest](../../audits/external-repository-pins.json). 2/8 유지.
+
+P0.5-3 부분 B: [상세 및 다음 목록](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-B.md). 2/8 유지.
