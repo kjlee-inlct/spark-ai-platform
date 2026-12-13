@@ -102,3 +102,7 @@
 
 ## 2026-12-13 — P0.5-4 B3a
 2026-12-13 P0.5-4 B3a: 입력 419c129dde85ff9113299a668b7b6bcbe4ad8b2b, platform-ci 49074184290 SUCCESS, PR #6 Draft. Studio Python 18개 선언 중 4개 공식 비교 LICENSE 본문 조회 근거 보존. Uvicorn 조회 오류, 나머지 13개 미조회. 설치 버전/전이 lock 미확정. 다음 B3b Uvicorn 및 huggingface_hub/MCP/python-multipart/hf_transfer. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 B3b
+2026-12-13 P0.5-4 B3b: 입력 79512a95dd78dae661e5fd6aebdfaa8500e5ad00, platform-ci 49075961294 SUCCESS, PR #6 Draft. Studio Python 공식 비교 LICENSE 5개 추가 조회, 누적 9/18. Uvicorn canonical repo 재조회 성공, python-multipart master 422 후 main 조회 성공. 설치 버전/전이 lock 미확정. 다음 B3c psutil/PyYAML/pypdf/openpyxl/python-docx. 3/8 유지, 제품/시험/운영 변경 없음.

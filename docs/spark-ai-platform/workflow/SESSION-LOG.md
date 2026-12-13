@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.5-01.md](SESSION-LOG-P0.5-01.md). 다음 부분 체크포인트부터 이 파일에 날짜/Task/입력 SHA/실제 근거/제약/다음 작업을 추가한다. 크기 기준 도달 시 다음 순번 파일을 만들고 인덱스를 갱신한다.
 
 ## 최신 체크포인트
-2026-12-13 P0.5-4 B3a: 입력 419c129dde85ff9113299a668b7b6bcbe4ad8b2b, platform-ci 49074184290 SUCCESS, PR #6 Draft. Studio Python 18개 선언 중 4개 공식 비교 LICENSE 본문 조회 근거 보존. Uvicorn 조회 오류, 나머지 13개 미조회. 설치 버전/전이 lock 미확정. 다음 B3b Uvicorn 및 huggingface_hub/MCP/python-multipart/hf_transfer. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 B3b: 입력 79512a95dd78dae661e5fd6aebdfaa8500e5ad00, platform-ci 49075961294 SUCCESS, PR #6 Draft. Studio Python 공식 비교 LICENSE 5개 추가 조회, 누적 9/18. Uvicorn canonical repo 재조회 성공, python-multipart master 422 후 main 조회 성공. 설치 버전/전이 lock 미확정. 다음 B3c psutil/PyYAML/pypdf/openpyxl/python-docx. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
