@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 최신 상태: IN_PROGRESS 2/8, PR #6 Draft, 다음 P0.5-3 pin/notice manifest. [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 최신 상태: IN_PROGRESS 2/8, PR #6 Draft, 다음 P0.5-3 A–D3 수용 조건 대조. [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -11,7 +11,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.2 | Source inventory and history parity | DONE | P0.1,GOV-01 | [plan](docs/spark-ai-platform/plans/P0.2-inventory/implement_plan.md) | `docs/p0.2-source-inventory` | #2 MERGED |
 | [x] | GOV-02 | Task closure consistency correction | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/GOV-02-task-closure/implement_plan.md) | `docs/gov-02-task-closure` | Merge 대상 |
 | [x] | P0.3 | CI and CPU baseline | DONE | P0.2,GOV-02 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | #3 종료 산출물 수용 / 통합 대상 (원격 확인) |
-| [x] | P0.4 | Installer, ownership and security audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 종료 수용 / 조건부 통합 (원격 PR 확인) |
+| [x] | P0.4 | Installer, ownership and security audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 MERGED |
 | [ ] | P0.5 | External source and license audit | IN_PROGRESS | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | #6 OPEN Draft |
 | [ ] | P0.6 | Lane mapping and ADRs | TODO | P0.3,P0.4,P0.5 | [plan](docs/spark-ai-platform/plans/P0.6-lane-mapping/implement_plan.md) | `docs/p0.6-lane-mapping` | PLANNED |
 | [ ] | P0.7 | P1 scope and acceptance | TODO | P0.6 | [plan](docs/spark-ai-platform/plans/P0.7-p1-scope/implement_plan.md) | `docs/p0.7-p1-scope` | PLANNED |
@@ -25,7 +25,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [ ] | P8 | Installation and operational acceptance | TODO | P7 | [plan](docs/spark-ai-platform/plans/P8-release/implement_plan.md) | `feat/p8-release` | Umbrella; child PRs planned |
 
 ## P0.4 최신 내부 단계 상태 (2026-12-13)
-8/8 — P0.4 DONE (SOURCE_ONLY 문서 범위). 종료 근거는 PR #5에 포함; 실제 통합은 원격 확인. P0.5 TODO / 착수 보류. [계획](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md).
+8/8 — P0.4 DONE (SOURCE_ONLY 문서 범위). 종료 근거는 PR #5에 포함; 통합 완료. P0.5 IN_PROGRESS. [계획](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md).
 
 ## Completion rules
 - DONE requires checked plan acceptance steps, evidence and commit verification; a blocked gate remains unchecked.

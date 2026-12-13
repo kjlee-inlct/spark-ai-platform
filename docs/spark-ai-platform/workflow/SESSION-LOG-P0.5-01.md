@@ -74,3 +74,7 @@
 
 ## 2026-12-13 — P0.5-3 부분 D2
 2026-12-13 P0.5-3 부분 D2: 입력 48ad1710b67bcffbdf9f606905147e257b1a9f5d, CI 49053028105 SUCCESS, PR #6 Draft. LiteLLM v1.108.0/vLLM v0.20.0/v0.29.0 tag→commit 3/3 및 root LICENSE, 하위 고지 포함 9개 ref/path 조회. LiteLLM Enterprise 예외 및 vLLM 별도 MIT 고지 기록. artifact-source 결합 미검증. 다음 D3 floating 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-3 부분 D3
+2026-12-13 P0.5-3 부분 D3: 입력 8be5aece0ebea382fc0daa82b81c0ea51b6df17e, CI 49057692793 SUCCESS, PR #6 Draft. 공식 비교 ref/root 고지 5/5, 비절단 tree 5개/5268항목, 이름 후보 15개 중 본문 14개 blob 일치. llama-swap LICENSE.md 확인, Ollama ISC/MIT 및 SparkRun Apache-2.0/OCI Relay 고지, eugr BSD-3-Clause/Apache-2.0 예외 기록. 다음 A–D3 단계 3 수용 대조. 2/8 유지, artifact-source UNVERIFIED, 제품/시험/운영 변경 없음.

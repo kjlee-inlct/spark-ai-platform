@@ -83,3 +83,5 @@ P0.5-3 부분 C: [상세 및 다음 목록](../../audits/EXTERNAL-SOURCE-AUDIT-P
 P0.5-3 부분 D1: [상세 및 다음 목록](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D1.md). 2/8 유지.
 
 P0.5-3 부분 D2: [상세 및 다음 목록](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D2.md). 2/8 유지.
+
+P0.5-3 부분 D3: [상세 근거 및 다음 수용 대조](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D3.md). 2/8 유지.
