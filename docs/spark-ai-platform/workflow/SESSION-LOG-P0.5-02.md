@@ -40,3 +40,7 @@
 
 ## 2026-12-14 — P0.5-4 D3a
 2026-12-14 P0.5-4 D3a: 입력 c5cfa4df0afcaabf347a9e21c0abd023c39657f1, platform-ci 49131942662 SUCCESS, 직전 diff Markdown 8개. Floating engine/build 선언 및 Go 고지 생성, SparkRun vendor pin, moby profile 원본 blob 일치, OCI Relay 원본 LICENSE 일치 확인. 다음 D3b bjk110/myllmbox 추가 출처. 3/8 유지, artifact-source 및 배포 보류, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 D3b
+2026-12-14 P0.5-4 D3b: 입력 f422328891e9122b120a07cc59a2809ab8daacfd, platform-ci 49132334238 SUCCESS. bjk110/myllmbox 고정 recursive tree 26/7 항목, 비절단, 고지 이름 후보 없음 및 metadata license null. 7개 선별 본문과 tree/기존 launcher SHA 대조, bjk110 파일 SPDX Apache-2.0 및 myllmbox recipe/image/model 권리 분리. 다음 D3c 추가 도구. 3/8 유지, 채택/배포 보류, 제품/시험/운영 변경 없음.
