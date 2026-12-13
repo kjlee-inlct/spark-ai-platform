@@ -17,4 +17,4 @@ P0.5-2 SA-10 REVIEWED. [부분 A](source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-
 | [P0.5-1 부분 대조 D 및 수용](EXTERNAL-SOURCE-AUDIT-P0.5-1-D.md) | 90–132 | 6,785 |
 
 ## P0.5-3 진행
-[부분 A](EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md), [pin/notice Manifest](external-repository-pins.json). [부분 B](EXTERNAL-SOURCE-AUDIT-P0.5-3-B.md). [부분 C](EXTERNAL-SOURCE-AUDIT-P0.5-3-C.md). [부분 D1](EXTERNAL-SOURCE-AUDIT-P0.5-3-D1.md). 다음 D2 LiteLLM/vLLM 고정 LICENSE.
+[부분 A](EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md), [pin/notice Manifest](external-repository-pins.json). [부분 B](EXTERNAL-SOURCE-AUDIT-P0.5-3-B.md). [부분 C](EXTERNAL-SOURCE-AUDIT-P0.5-3-C.md). [부분 D1](EXTERNAL-SOURCE-AUDIT-P0.5-3-D1.md). [부분 D2](EXTERNAL-SOURCE-AUDIT-P0.5-3-D2.md). 다음 D3 floating 공식 비교 ref.

@@ -13,7 +13,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-13 P0.5-3 부분 D1: 입력 b5cb394bbcee366f6330899ad9993202a980aee4, CI 49052520411 SUCCESS, PR #6 Draft. 계승 실제 source pin 4개 commit/tree 및 root LICENSE 4/4, 선택 하위 고지 포함 16개 ref/path 직접 확인. 고정 의존성 고지 인덱스 생성; gateway LICENSE byte/본문 경계 및 TensorFold 하위 고지 후속 확인. 다음 D2 LiteLLM/vLLM tag resolve 및 고정 LICENSE, D3 미고정 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-3 부분 D2: 입력 48ad1710b67bcffbdf9f606905147e257b1a9f5d, CI 49053028105 SUCCESS, PR #6 Draft. LiteLLM v1.108.0/vLLM v0.20.0/v0.29.0 tag→commit 3/3 및 root LICENSE, 하위 고지 포함 9개 ref/path 조회. LiteLLM Enterprise 예외 및 vLLM 별도 MIT 고지 기록. artifact-source 결합 미검증. 다음 D3 floating 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

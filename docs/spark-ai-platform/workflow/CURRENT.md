@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: b5cb394bbcee366f6330899ad9993202a980aee4 / platform-ci 49052520411 SUCCESS
-- 다음: P0.5-3 부분 D2 LiteLLM/vLLM tag 및 고정 LICENSE. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D1.md).
+- 직전 검증 head: 48ad1710b67bcffbdf9f606905147e257b1a9f5d / platform-ci 49053028105 SUCCESS
+- 다음: P0.5-3 부분 D3 floating 공식 비교 ref. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D2.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-13 P0.5-3 부분 D1: 입력 b5cb394bbcee366f6330899ad9993202a980aee4, CI 49052520411 SUCCESS, PR #6 Draft. 계승 실제 source pin 4개 commit/tree 및 root LICENSE 4/4, 선택 하위 고지 포함 16개 ref/path 직접 확인. 고정 의존성 고지 인덱스 생성; gateway LICENSE byte/본문 경계 및 TensorFold 하위 고지 후속 확인. 다음 D2 LiteLLM/vLLM tag resolve 및 고정 LICENSE, D3 미고정 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-3 부분 D2: 입력 48ad1710b67bcffbdf9f606905147e257b1a9f5d, CI 49053028105 SUCCESS, PR #6 Draft. LiteLLM v1.108.0/vLLM v0.20.0/v0.29.0 tag→commit 3/3 및 root LICENSE, 하위 고지 포함 9개 ref/path 조회. LiteLLM Enterprise 예외 및 vLLM 별도 MIT 고지 기록. artifact-source 결합 미검증. 다음 D3 floating 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

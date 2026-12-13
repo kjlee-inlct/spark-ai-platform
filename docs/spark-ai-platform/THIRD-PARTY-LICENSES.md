@@ -28,3 +28,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [부분 C — 계승 Engine pin](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-C.md). 선언과 실제 운영/권리 검증 구분.
 
 [부분 D1 — 계승 upstream 원문](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D1.md), [고지 인덱스](audits/external-dependency-pins-D1.json). 실제 source pin 4개; image/전이 권리 미확정.
+
+[부분 D2 — LiteLLM/vLLM release 고지](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D2.md), [고지 인덱스](audits/external-dependency-pins-D2.json). LiteLLM enterprise/는 별도 권한 조건; MIT 일괄 적용 금지. artifact-source 결합 미검증.

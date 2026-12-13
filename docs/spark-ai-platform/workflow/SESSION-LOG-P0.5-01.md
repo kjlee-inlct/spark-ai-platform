@@ -70,3 +70,7 @@
 
 ## 2026-12-13 — P0.5-3 부분 D1
 2026-12-13 P0.5-3 부분 D1: 입력 b5cb394bbcee366f6330899ad9993202a980aee4, CI 49052520411 SUCCESS, PR #6 Draft. 계승 실제 source pin 4개 commit/tree 및 root LICENSE 4/4, 선택 하위 고지 포함 16개 ref/path 직접 확인. 고정 의존성 고지 인덱스 생성; gateway LICENSE byte/본문 경계 및 TensorFold 하위 고지 후속 확인. 다음 D2 LiteLLM/vLLM tag resolve 및 고정 LICENSE, D3 미고정 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-3 부분 D2
+2026-12-13 P0.5-3 부분 D2: 입력 48ad1710b67bcffbdf9f606905147e257b1a9f5d, CI 49053028105 SUCCESS, PR #6 Draft. LiteLLM v1.108.0/vLLM v0.20.0/v0.29.0 tag→commit 3/3 및 root LICENSE, 하위 고지 포함 9개 ref/path 조회. LiteLLM Enterprise 예외 및 vLLM 별도 MIT 고지 기록. artifact-source 결합 미검증. 다음 D3 floating 공식 비교 ref. 2/8 유지, 제품/시험/운영 변경 없음.
