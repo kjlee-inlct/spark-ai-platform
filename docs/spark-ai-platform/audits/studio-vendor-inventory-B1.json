@@ -1,0 +1,1004 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "repository": "TheAwaken1/Spark-Studio",
+  "revision": "6062680394b43e487a175c55c877350929fad2b6",
+  "tree_entries": 329,
+  "tree_truncated": false,
+  "scope": "Vendor path inventory and selected header evidence; not distribution clearance",
+  "records": [
+    {
+      "path": "web/vendor/chart.umd.min.js",
+      "blob_sha": "4c59ad2f9a978966de767e52406a8621e4bdb167",
+      "bytes": 205889,
+      "group": "chart.umd.min.js",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/css/all.min.css",
+      "blob_sha": "45072b309e1482071b68c33d4ba7203bfa837499",
+      "bytes": 103009,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-brands-400.ttf",
+      "blob_sha": "1fbb1f7c32d46f5dcb89a50e10d00878ed43f1a1",
+      "bytes": 209128,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-brands-400.woff2",
+      "blob_sha": "5d28021697ff1f32507b1bcbcbf9e6a41d0ac99f",
+      "bytes": 117852,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-regular-400.ttf",
+      "blob_sha": "549d68dc023ff6e31b8774d784c2cfcc231e7976",
+      "bytes": 67860,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-regular-400.woff2",
+      "blob_sha": "18400d7fad27fc52cfbabbda495b871bd912d045",
+      "bytes": 25392,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-solid-900.ttf",
+      "blob_sha": "bb2a8695653cd2839e3e52266c124c5dba1ca995",
+      "bytes": 420332,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+      "blob_sha": "758dd4f6070c7cb399334ae997ae9ff6523d3b55",
+      "bytes": 156400,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-v4compatibility.ttf",
+      "blob_sha": "8c5864c42fa295c7620ac149b478e66b668affe6",
+      "bytes": 10832,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fontawesome/webfonts/fa-v4compatibility.woff2",
+      "blob_sha": "f94bec22756c48039ad405859f0d0e542033c1b2",
+      "bytes": 4792,
+      "group": "fontawesome",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/fonts.css",
+      "blob_sha": "42cbf51a001a561fca5c1d47625661a3e37b7209",
+      "bytes": 1409,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/inter-latin-400.woff2",
+      "blob_sha": "33002f12853a3d37d7b7eba39623fae3bca94a3b",
+      "bytes": 23692,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/inter-latin-500.woff2",
+      "blob_sha": "03aaea1ce7dcce7ccef4cf7fc116a904d50aa204",
+      "bytes": 24368,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/inter-latin-600.woff2",
+      "blob_sha": "fb50a02b2af82000d87d8c8b8161aa254b3b1593",
+      "bytes": 24304,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/inter-latin-700.woff2",
+      "blob_sha": "12b51d7709cff88edbe49b94412d240b90126ee3",
+      "bytes": 24352,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/jetbrains-mono-latin-400.woff2",
+      "blob_sha": "585887339efd032b6b715466ae72d86e306bec79",
+      "bytes": 21168,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/jetbrains-mono-latin-500.woff2",
+      "blob_sha": "be878e68fa71bc1f08894c0882d07adbe485ef99",
+      "bytes": 21832,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/jetbrains-mono-latin-600.woff2",
+      "blob_sha": "59c24e7cb8bdff26638068aac0afff3dcbe9b2c1",
+      "bytes": 21860,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/fonts/jetbrains-mono-latin-700.woff2",
+      "blob_sha": "3a4e333fc9316f9989e16af6788bf1fc788c7084",
+      "bytes": 21908,
+      "group": "fonts",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/highlight/atom-one-dark.min.css",
+      "blob_sha": "5344ee38193d6636b4538bd44ff1042bedaca4d5",
+      "bytes": 856,
+      "group": "highlight",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/highlight/highlight.min.js",
+      "blob_sha": "5442f21b9492aef97232208676ed3855a96a767b",
+      "bytes": 124980,
+      "group": "highlight",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/js-yaml.min.js",
+      "blob_sha": "bdd8eef542b332e118cbe97bbac011b446723c1c",
+      "bytes": 39430,
+      "group": "js-yaml.min.js",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/marked.min.js",
+      "blob_sha": "a91afe795f791efdc9d2d925656944f51f0b3b79",
+      "bytes": 35479,
+      "group": "marked.min.js",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/base/browser/ui/codicons/codicon/codicon.ttf",
+      "blob_sha": "27ee4c68caef1cd22342f481420d6dbda1648012",
+      "bytes": 80340,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/base/worker/workerMain.js",
+      "blob_sha": "2538bd6b41c17a54e44158a75b8f6959599e0a9a",
+      "bytes": 376515,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/abap/abap.js",
+      "blob_sha": "024d0dfb478c9b1f9a0ec0b1034c6fbd90f3cc74",
+      "bytes": 14986,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/apex/apex.js",
+      "blob_sha": "c93096159637ba884a9ea5ee174f6d8a58ba25ed",
+      "bytes": 4775,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/azcli/azcli.js",
+      "blob_sha": "c3fd2db3da9103d42f0e112d4280e93c3486e331",
+      "bytes": 1673,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/bat/bat.js",
+      "blob_sha": "0e57eb12150f892153875366637256a302c10ccf",
+      "bytes": 2666,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/bicep/bicep.js",
+      "blob_sha": "ff2c9e755dd940929ee3a17288be1d47b464e58c",
+      "bytes": 3361,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/cameligo/cameligo.js",
+      "blob_sha": "2a8d6cbe852a3b81c87662e2ba1cbb92741a88b9",
+      "bytes": 3016,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/clojure/clojure.js",
+      "blob_sha": "d4a95205485927e469a21b00fdbb64b71af276a6",
+      "bytes": 10472,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/coffee/coffee.js",
+      "blob_sha": "0cff1982bec55f5304f035dae168766bc4004294",
+      "bytes": 4417,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/cpp/cpp.js",
+      "blob_sha": "a02b84dc9fc33b2c123b14929d0453c30eaa8b29",
+      "bytes": 6121,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/csharp/csharp.js",
+      "blob_sha": "fa8ffa923ae47383bd909bc50af0f24c17540604",
+      "bytes": 5351,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/csp/csp.js",
+      "blob_sha": "619b5d265dfd44aca8d6f1e0ceeab5a0ac2c9096",
+      "bytes": 2240,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/css/css.js",
+      "blob_sha": "42d77ef56761b65ffb377a90bba04c09aaa4c07e",
+      "bytes": 5331,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/cypher/cypher.js",
+      "blob_sha": "c7f4e36275475e0330e596e26170820066069439",
+      "bytes": 4212,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/dart/dart.js",
+      "blob_sha": "768601e6b2feba39923416b60514a1f4bc1b7481",
+      "bytes": 5073,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/dockerfile/dockerfile.js",
+      "blob_sha": "58e73bbc328c862e357c78e232e1de4b5dc1e603",
+      "bytes": 2704,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/ecl/ecl.js",
+      "blob_sha": "2a9dc3bda0da3e15100ebccb5322e26dffdbfbd2",
+      "bytes": 6163,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/elixir/elixir.js",
+      "blob_sha": "522797aaeb0336f6f499745cec29b65d3ded72fa",
+      "bytes": 11084,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/flow9/flow9.js",
+      "blob_sha": "6f7364922947afb95b682ee5ea2aff97ca0fb977",
+      "bytes": 2635,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/freemarker2/freemarker2.js",
+      "blob_sha": "7b944b20528485e0b3790d810aab3ff4a3b72216",
+      "bytes": 17149,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/fsharp/fsharp.js",
+      "blob_sha": "7f3a8fff19c77ed8496b94d91165ecaf58f7a012",
+      "bytes": 3810,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/go/go.js",
+      "blob_sha": "e8524fc4febde63dcf578024be1d814e1fa7230c",
+      "bytes": 3476,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/graphql/graphql.js",
+      "blob_sha": "93e0b8000ce5299be41c2fbd4656f0fe55a7bf76",
+      "bytes": 3089,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/handlebars/handlebars.js",
+      "blob_sha": "ca8daa6326941439c1fc795fdc906b5feb36b49c",
+      "bytes": 7827,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/hcl/hcl.js",
+      "blob_sha": "a7880e5be341c5fb1e1dd2b11c2f849e58f65d7f",
+      "bytes": 4411,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/html/html.js",
+      "blob_sha": "a84a490d0fad498ec6235a1c7a58799369e27dab",
+      "bytes": 6055,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/ini/ini.js",
+      "blob_sha": "81d22d0e0d78e8fd48c48efc4357ebdc2bc3ac77",
+      "bytes": 1922,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/java/java.js",
+      "blob_sha": "da5861d0379c3d426c662fa99bbdc8fb47bb23c0",
+      "bytes": 4044,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/javascript/javascript.js",
+      "blob_sha": "509b0145813c31aa5f41a3351213ea132b6fb5ef",
+      "bytes": 7137,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/julia/julia.js",
+      "blob_sha": "ccae22201b00e0fc533df3fb209e0c49a29aab60",
+      "bytes": 8052,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/kotlin/kotlin.js",
+      "blob_sha": "344f1199af3f16d447a877392331ca4ded85ad40",
+      "bytes": 4266,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/less/less.js",
+      "blob_sha": "ae1779e781ff88156d6d0c063fe80e5cccc84e53",
+      "bytes": 4721,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/lexon/lexon.js",
+      "blob_sha": "1d280edd42b217b56e54fe3c71dc9d71c2ff468e",
+      "bytes": 3262,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/liquid/liquid.js",
+      "blob_sha": "5122f0d4e24816bdfd6bdd339cc2de2f197b7ef7",
+      "bytes": 5005,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/lua/lua.js",
+      "blob_sha": "89f9edefd90a013b58226daaf004562d0f08b1fe",
+      "bytes": 2944,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/m3/m3.js",
+      "blob_sha": "e09f5da583029ad8d678268c03ef027f2e6f1db2",
+      "bytes": 3636,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/markdown/markdown.js",
+      "blob_sha": "5e7e8ed8805c33d8a07341e16dbd56abf9dff83a",
+      "bytes": 4619,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/mdx/mdx.js",
+      "blob_sha": "04fdab3f2372ec57278a5e887e3dbcdb4b35fa5a",
+      "bytes": 5916,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/mips/mips.js",
+      "blob_sha": "fb4aae6768b7243688d4e015e7612522b8887df0",
+      "bytes": 3402,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/msdax/msdax.js",
+      "blob_sha": "e1eaa2d9fe84a42e10ad12c710cbc9c7a86af652",
+      "bytes": 5737,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/mysql/mysql.js",
+      "blob_sha": "641d6c00891d15a9a85813f7833ee100817ff716",
+      "bytes": 12099,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/objective-c/objective-c.js",
+      "blob_sha": "7514880b498470896fce5947a4b22ed94a2f1372",
+      "bytes": 3239,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/pascal/pascal.js",
+      "blob_sha": "2421ea22be3219bab4fa0c0c162a22bc1db2cb56",
+      "bytes": 3822,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/pascaligo/pascaligo.js",
+      "blob_sha": "0b00b28ea7fe828217b9501352789182d454d1a7",
+      "bytes": 2833,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/perl/perl.js",
+      "blob_sha": "18994d8784939074d2d71823de10ee77cfa33c13",
+      "bytes": 9078,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/pgsql/pgsql.js",
+      "blob_sha": "b36f4bd601d5c5972478921152705afe18d8698e",
+      "bytes": 14289,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/php/php.js",
+      "blob_sha": "3f6f4df3d538cff7f4c996fb4ded9ac4926c261f",
+      "bytes": 8848,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/pla/pla.js",
+      "blob_sha": "2406451dcc877702d96b39f41dfd21be629acce1",
+      "bytes": 2504,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/postiats/postiats.js",
+      "blob_sha": "db2352876a77af0d2b125c6f557933d0b1a835d8",
+      "bytes": 8687,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/powerquery/powerquery.js",
+      "blob_sha": "d954759f3be5f22b70db72014e12ab2c005f999b",
+      "bytes": 17774,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/powershell/powershell.js",
+      "blob_sha": "9a79198363ecf50299bef54e83635c84c7690b2f",
+      "bytes": 4104,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/protobuf/protobuf.js",
+      "blob_sha": "73416c9fe1fa0428f34f549261de482eead8fb9d",
+      "bytes": 9877,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/pug/pug.js",
+      "blob_sha": "6c30515d6fd5a9c21c5f74ff62675feed80ab245",
+      "bytes": 5649,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/python/python.js",
+      "blob_sha": "e0f6d1d70776681e5c17cfe468134acc5fe1725c",
+      "bytes": 5239,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/qsharp/qsharp.js",
+      "blob_sha": "af8a12443b0103c4a72d82146f31135923454aef",
+      "bytes": 4016,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/r/r.js",
+      "blob_sha": "83a99ad64c4026de1ef7ea32120b22cc3248d82f",
+      "bytes": 3948,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/razor/razor.js",
+      "blob_sha": "4c88e04b8fc928e79cce8e7146be8a30437b524a",
+      "bytes": 9821,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/redis/redis.js",
+      "blob_sha": "a05b831ada2193c3d875d1b01d93725bfb3b1c1c",
+      "bytes": 4381,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/redshift/redshift.js",
+      "blob_sha": "1f5f41f84721ae9dad4d54aea2300829096e1a4c",
+      "bytes": 12631,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/restructuredtext/restructuredtext.js",
+      "blob_sha": "c53e36e3e6caff4ea894e6bdf0641eb906d23b4f",
+      "bytes": 4740,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/ruby/ruby.js",
+      "blob_sha": "5560b3c8449d03a3dffd129cad763c8e9a7576db",
+      "bytes": 9327,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/rust/rust.js",
+      "blob_sha": "94c4a549aaece7ef969c3f1caebbb633442dab7d",
+      "bytes": 4983,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/sb/sb.js",
+      "blob_sha": "1b50684c9cca5184a2b8d7137bda2df93851e15f",
+      "bytes": 2648,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/scala/scala.js",
+      "blob_sha": "cb6af1fa0a2ec2f8230a6190dd22c90de06484cf",
+      "bytes": 8143,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/scheme/scheme.js",
+      "blob_sha": "0fac52837baa0a9b6610d6d7b0aa0e776d2cad41",
+      "bytes": 2594,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/scss/scss.js",
+      "blob_sha": "e13608a61c7aaa61062432509a903ffccca26fdf",
+      "bytes": 7232,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/shell/shell.js",
+      "blob_sha": "abc329d3e10ac1e0e6c23544c5ee4811f454d7f9",
+      "bytes": 3898,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/solidity/solidity.js",
+      "blob_sha": "c7504cda85d4a1b047e4acf7fe25b0c2a994eb99",
+      "bytes": 19428,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/sophia/sophia.js",
+      "blob_sha": "5df126fc378ae81f159743937cbb9146e6901894",
+      "bytes": 3591,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/sparql/sparql.js",
+      "blob_sha": "05d0c3d88ad477675648abd296324c0a790b5300",
+      "bytes": 3379,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/sql/sql.js",
+      "blob_sha": "581b931377725131552643910322f3bd798bd927",
+      "bytes": 11118,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/st/st.js",
+      "blob_sha": "688dc4a230ae05e4c849a78ac914398bc0252993",
+      "bytes": 8222,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/swift/swift.js",
+      "blob_sha": "230963b3b009582c3ccbbaf4f555de3523e5ae41",
+      "bytes": 5997,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/systemverilog/systemverilog.js",
+      "blob_sha": "abf47e67442686ace1fc952f38d133a9aa41e4c0",
+      "bytes": 8444,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/tcl/tcl.js",
+      "blob_sha": "0f01f54e1112b58e4dbbad922472f284106a40f3",
+      "bytes": 4392,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/twig/twig.js",
+      "blob_sha": "a36b87b18c3e874fe71ad4546e52fcca378db65b",
+      "bytes": 6796,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/typescript/typescript.js",
+      "blob_sha": "6680cee127ca9172b69189937b83d54ac3bf792b",
+      "bytes": 6460,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/typespec/typespec.js",
+      "blob_sha": "af748bb9e18c2bf6ef19ba049f19688da10269d4",
+      "bytes": 3627,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/vb/vb.js",
+      "blob_sha": "0863ac1b792bb15f31c1a30d531856806026671c",
+      "bytes": 6610,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/wgsl/wgsl.js",
+      "blob_sha": "ad8669f06e85610c4d5a06bbb67bcaac42f4329f",
+      "bytes": 8146,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/xml/xml.js",
+      "blob_sha": "645cfeba67cfdd8518f6959da1750030a6a9e56f",
+      "bytes": 3452,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/basic-languages/yaml/yaml.js",
+      "blob_sha": "d88092645a9ce7908b9a1fceb7a483da9925a86d",
+      "bytes": 5056,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/editor/editor.main.css",
+      "blob_sha": "9cfce46afc241f4ae0661074ae272944a0e89977",
+      "bytes": 131858,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/editor/editor.main.js",
+      "blob_sha": "1c50d96f92c22f1779f29db5f2bb59046aec1fe3",
+      "bytes": 3765734,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/css/cssMode.js",
+      "blob_sha": "f6e6002be7f8b7f927f971b0ab1d7195bbd7d61d",
+      "bytes": 33094,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/css/cssWorker.js",
+      "blob_sha": "823cea76616a3911fe2421d67d02e6c7e3ac245a",
+      "bytes": 778035,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/html/htmlMode.js",
+      "blob_sha": "4e097419d1e0312d71485ac3e936956fb9e459c1",
+      "bytes": 33634,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/html/htmlWorker.js",
+      "blob_sha": "d3fed1f756e909f58b5a805ff1fb771ae6ebdeed",
+      "bytes": 449070,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/json/jsonMode.js",
+      "blob_sha": "ddc82af413cda3daeadfffb74d727e7370831c9f",
+      "bytes": 42545,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/json/jsonWorker.js",
+      "blob_sha": "1f9736ab48543a355aa4dd1d03a2979f9581e4ef",
+      "bytes": 131177,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/typescript/tsMode.js",
+      "blob_sha": "1df599200d7842bfe23610399680544cf3f60e95",
+      "bytes": 23919,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/language/typescript/tsWorker.js",
+      "blob_sha": "d3f9efb44b446dafafd6f5fede05baa9b5a13e69",
+      "bytes": 5749518,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/loader.js",
+      "blob_sha": "cccabaeb00dc1ab1efc5911b641c85b6c41d1170",
+      "bytes": 30051,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.de.js",
+      "blob_sha": "f16a9ba932bb4c05adecd26c45744d72649a32ba",
+      "bytes": 120403,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.es.js",
+      "blob_sha": "76fc67c3ca5b6729c9ad2ba31df77098946a0f21",
+      "bytes": 121103,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.fr.js",
+      "blob_sha": "50186d3eb9ef124b5dbafecc0c188843c6dd0951",
+      "bytes": 133603,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.it.js",
+      "blob_sha": "dc39fbd83dd710a3e1e7c0f7e21fb82fd21ea042",
+      "bytes": 122620,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.ja.js",
+      "blob_sha": "0f971097b025cecb622e1d24a7a6295d6d21c9bf",
+      "bytes": 257580,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.ko.js",
+      "blob_sha": "c6bb83bbf3c8aba1346a36d651fea1983dbb5fec",
+      "bytes": 210939,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.ru.js",
+      "blob_sha": "852cb3bbba017a5a6ce2c904add07374c2638a91",
+      "bytes": 541057,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.zh-cn.js",
+      "blob_sha": "8c81c71145a5d4545c82ae5a4a7412625d096c58",
+      "bytes": 157933,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/monaco/vs/nls.messages.zh-tw.js",
+      "blob_sha": "d7190c3a6a48765068385743fb0941a679fd54b7",
+      "bytes": 161693,
+      "group": "monaco",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/purify.min.js",
+      "blob_sha": "a30c02bf51487ebd21a280e6483879c958bd8af8",
+      "bytes": 21496,
+      "group": "purify.min.js",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/qrcode.js",
+      "blob_sha": "76889b589ec831dd9b791601f6592793356ce9cd",
+      "bytes": 56694,
+      "group": "qrcode.js",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/xterm/LICENSE.addon-fit",
+      "blob_sha": "8f17892587d52dd56778621115c26675cc7f8971",
+      "bytes": 1103,
+      "group": "xterm",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/xterm/LICENSE.xterm",
+      "blob_sha": "4472336c9f3dee53c82f951cff3d9ddbadc65614",
+      "bytes": 1261,
+      "group": "xterm",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/xterm/addon-fit.js",
+      "blob_sha": "9b25be35bbc0a6826b769e9bbc09f0d8ea1816e4",
+      "bytes": 1521,
+      "group": "xterm",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/xterm/xterm.css",
+      "blob_sha": "819654e4537eeb7b64364249e52274b7197b9c8a",
+      "bytes": 7112,
+      "group": "xterm",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    },
+    {
+      "path": "web/vendor/xterm/xterm.js",
+      "blob_sha": "e47e2ddd2c3d71e006008a9a948aacf64cade1d6",
+      "bytes": 488663,
+      "group": "xterm",
+      "rights": "PENDING_FILE_OR_ARTIFACT_BINDING"
+    }
+  ],
+  "groups": [
+    {
+      "group": "chart.umd.min.js",
+      "version": "4.4.6",
+      "license": "MIT",
+      "files": 1
+    },
+    {
+      "group": "fontawesome",
+      "version": "6.5.2",
+      "license": "CC-BY-4.0 icons / OFL-1.1 fonts / MIT code",
+      "files": 9
+    },
+    {
+      "group": "fonts",
+      "version": "UNKNOWN",
+      "license": "UNKNOWN; Fontsource attribution only",
+      "files": 9
+    },
+    {
+      "group": "highlight",
+      "version": "11.10.0",
+      "license": "BSD-3-Clause JS; theme separately",
+      "files": 2
+    },
+    {
+      "group": "js-yaml.min.js",
+      "version": "4.1.0",
+      "license": "MIT",
+      "files": 1
+    },
+    {
+      "group": "marked.min.js",
+      "version": "12.0.2",
+      "license": "MIT",
+      "files": 1
+    },
+    {
+      "group": "monaco",
+      "version": "0.52.0 loader",
+      "license": "MIT loader; bundled notices unresolved",
+      "files": 103
+    },
+    {
+      "group": "purify.min.js",
+      "version": "3.1.6",
+      "license": "Apache-2.0 / MPL-2.0 header",
+      "files": 1
+    },
+    {
+      "group": "qrcode.js",
+      "version": "UNKNOWN",
+      "license": "MIT header",
+      "files": 1
+    },
+    {
+      "group": "xterm",
+      "version": "UNKNOWN",
+      "license": "MIT local notices",
+      "files": 5
+    }
+  ]
+}

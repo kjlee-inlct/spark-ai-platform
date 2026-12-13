@@ -13,7 +13,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-13 P0.5-4 부분 A2: 입력 f8240048dcd2e0eb428162907f429058ece325e9, platform-ci 49065193135 SUCCESS, PR #6 Draft. Lobe package tag 3개 package.json 및 LICENSE 확인, SVG 8/8 정규화 일치(6개 선언 tag, 2개 비교 SHA). simple-evals 고정 비교 LICENSE 계승 동일 blob. tag→commit 및 npm artifact 무결성 미확인, 상표/데이터 권리 별도. A 범위 정적 대조 기록 완료; 다음 B Studio xterm/직접 의존성. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 부분 B1: 입력 674a28d1d9f8cdc1f199347f492d06fcfe4a6c7c, platform-ci 49065598014 SUCCESS, PR #6 Draft. Studio 0.4.0 고정 tree 329항목, vendor 133개/10그룹 경로·blob manifest, xterm 고지 2개 및 JS/CSS 3개, 기타 vendor 대표 헤더 10개 직접 조회. xterm 실제 버전 미확정; Monaco/폰트/Font Awesome 등 별도 권리와 고지 누락 가능성 기록. 다음 B2 공식 vendor 원문 및 버전 대조, B3 Python 18개 선언 검토. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

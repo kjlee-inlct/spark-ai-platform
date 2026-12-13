@@ -90,3 +90,7 @@
 
 ## 2026-12-13 — P0.5-4 부분 A2
 2026-12-13 P0.5-4 부분 A2: 입력 f8240048dcd2e0eb428162907f429058ece325e9, platform-ci 49065193135 SUCCESS, PR #6 Draft. Lobe package tag 3개 package.json 및 LICENSE 확인, SVG 8/8 정규화 일치(6개 선언 tag, 2개 비교 SHA). simple-evals 고정 비교 LICENSE 계승 동일 blob. tag→commit 및 npm artifact 무결성 미확인, 상표/데이터 권리 별도. A 범위 정적 대조 기록 완료; 다음 B Studio xterm/직접 의존성. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 부분 B1
+2026-12-13 P0.5-4 부분 B1: 입력 674a28d1d9f8cdc1f199347f492d06fcfe4a6c7c, platform-ci 49065598014 SUCCESS, PR #6 Draft. Studio 0.4.0 고정 tree 329항목, vendor 133개/10그룹 경로·blob manifest, xterm 고지 2개 및 JS/CSS 3개, 기타 vendor 대표 헤더 10개 직접 조회. xterm 실제 버전 미확정; Monaco/폰트/Font Awesome 등 별도 권리와 고지 누락 가능성 기록. 다음 B2 공식 vendor 원문 및 버전 대조, B3 Python 18개 선언 검토. 3/8 유지, 제품/시험/운영 변경 없음.
