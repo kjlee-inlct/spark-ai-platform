@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "audit_input_commit": "d4cbc7af807f678565f3f09ce13089fe0f3d8c3e",
+  "observed_date": "2026-12-13",
+  "scope": "P0.5-3 comparison repository pins; not runtime dependency lock or redistribution clearance",
+  "historical_first_review_revision": "UNKNOWN",
+  "records": [
+    {
+      "id": "ALZEO_INHERITED",
+      "repository": "hasso5703/alzeo",
+      "revision": "d4d82c196e378133670f1c8825537845974c0ce5",
+      "tree_entries": 808,
+      "tree_truncated": false,
+      "root_license": {
+        "path": "LICENSE",
+        "blob_sha": "2caa5f9146b42ea44412061fe38c27d82fac6119",
+        "identifier": "MIT",
+        "copyright": "Copyright (c) 2026 hasso5703",
+        "notice_text": "MIT License\n\nCopyright (c) 2026 hasso5703\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "evidence": "DIRECT_FIXED_REF_FILE"
+      },
+      "notice_paths": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "2caa5f9146b42ea44412061fe38c27d82fac6119",
+          "bytes": 1066
+        },
+        {
+          "path": "bench/evals/LICENSE-SGLANG",
+          "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+          "bytes": 11346
+        },
+        {
+          "path": "bench/evals/LICENSE-SIMPLE-EVALS",
+          "blob_sha": "91ba98f3a21392ddd8c0e375f1f01e6d85d9e623",
+          "bytes": 1063
+        },
+        {
+          "path": "dashboard/static/img/NOTICE.md",
+          "blob_sha": "d1c652acdf07002afa3ecd1036265b900af179e6",
+          "bytes": 1821
+        },
+        {
+          "path": "dashboard/static/img/logos/LICENSE-lobe-icons.txt",
+          "blob_sha": "1dd53d2a9d99e5f91113831a850276ef530cb9d2",
+          "bytes": 1064
+        },
+        {
+          "path": "dashboard/static/img/logos/LICENSE-ornith.txt",
+          "blob_sha": "de7c6aef52bdb9971a992c20a61d0fb7a17ed6a5",
+          "bytes": 1073
+        },
+        {
+          "path": "dashboard/static/img/logos/NOTICE.md",
+          "blob_sha": "dd19167c3552b358ccbb31d82785e8c6a0223663",
+          "bytes": 3985
+        },
+        {
+          "path": "docs/licenses.md",
+          "blob_sha": "5160b78205ac6cea0845903810d90c3e420b94cc",
+          "bytes": 24553
+        }
+      ],
+      "permission": {
+        "status": "ROOT_MIT_NOTICE_VERIFIED",
+        "scope": "subject to file-specific and third-party rights"
+      },
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "id": "ALZEO_COMPARISON",
+      "repository": "hasso5703/alzeo",
+      "revision": "56c3b64d7d5c8728bbc2ee8361f7553fef3658d4",
+      "tree_entries": 809,
+      "tree_truncated": false,
+      "root_license": {
+        "path": "LICENSE",
+        "blob_sha": "2caa5f9146b42ea44412061fe38c27d82fac6119",
+        "identifier": "MIT",
+        "copyright": "Copyright (c) 2026 hasso5703",
+        "notice_text": "MIT License\n\nCopyright (c) 2026 hasso5703\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "evidence": "DIRECT_FIXED_REF_FILE"
+      },
+      "notice_paths": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "2caa5f9146b42ea44412061fe38c27d82fac6119",
+          "bytes": 1066
+        },
+        {
+          "path": "bench/evals/LICENSE-SGLANG",
+          "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+          "bytes": 11346
+        },
+        {
+          "path": "bench/evals/LICENSE-SIMPLE-EVALS",
+          "blob_sha": "91ba98f3a21392ddd8c0e375f1f01e6d85d9e623",
+          "bytes": 1063
+        },
+        {
+          "path": "dashboard/static/img/NOTICE.md",
+          "blob_sha": "d1c652acdf07002afa3ecd1036265b900af179e6",
+          "bytes": 1821
+        },
+        {
+          "path": "dashboard/static/img/logos/LICENSE-lobe-icons.txt",
+          "blob_sha": "1dd53d2a9d99e5f91113831a850276ef530cb9d2",
+          "bytes": 1064
+        },
+        {
+          "path": "dashboard/static/img/logos/LICENSE-ornith.txt",
+          "blob_sha": "de7c6aef52bdb9971a992c20a61d0fb7a17ed6a5",
+          "bytes": 1073
+        },
+        {
+          "path": "dashboard/static/img/logos/NOTICE.md",
+          "blob_sha": "dd19167c3552b358ccbb31d82785e8c6a0223663",
+          "bytes": 3985
+        },
+        {
+          "path": "docs/licenses.md",
+          "blob_sha": "5160b78205ac6cea0845903810d90c3e420b94cc",
+          "bytes": 24553
+        }
+      ],
+      "permission": {
+        "status": "ROOT_MIT_NOTICE_VERIFIED",
+        "scope": "subject to file-specific and third-party rights"
+      },
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "id": "STUDIO_COMPARISON",
+      "repository": "TheAwaken1/Spark-Studio",
+      "revision": "6062680394b43e487a175c55c877350929fad2b6",
+      "tree_entries": 329,
+      "tree_truncated": false,
+      "root_license": {
+        "path": "LICENSE",
+        "blob_sha": "e596bcb9325a9c4a1c76f3b431002fa615e14872",
+        "identifier": "MIT",
+        "copyright": "Copyright (c) 2026 TheAwaken1",
+        "notice_text": "MIT License\n\nCopyright (c) 2026 TheAwaken1\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "evidence": "DIRECT_FIXED_REF_FILE"
+      },
+      "notice_paths": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "e596bcb9325a9c4a1c76f3b431002fa615e14872",
+          "bytes": 1067
+        },
+        {
+          "path": "web/vendor/xterm/LICENSE.addon-fit",
+          "blob_sha": "8f17892587d52dd56778621115c26675cc7f8971",
+          "bytes": 1103
+        },
+        {
+          "path": "web/vendor/xterm/LICENSE.xterm",
+          "blob_sha": "4472336c9f3dee53c82f951cff3d9ddbadc65614",
+          "bytes": 1261
+        }
+      ],
+      "permission": {
+        "status": "ROOT_MIT_NOTICE_VERIFIED",
+        "scope": "subject to file-specific and third-party rights"
+      },
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "id": "ORCHESTRATION_COMPARISON",
+      "repository": "mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama",
+      "revision": "eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd",
+      "tree_entries": 138,
+      "tree_truncated": false,
+      "root_license": null,
+      "notice_paths": [],
+      "permission": {
+        "status": "USER_REPORTED_AUTHOR_PERMISSION",
+        "terms": "MIT",
+        "public_notice": "NO_DECLARED_LICENSE_FOUND",
+        "original_permission_evidence": "NOT_DIRECTLY_VERIFIED",
+        "scope": "author-owned materials only; third-party rights separately audited"
+      },
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    }
+  ]
+}

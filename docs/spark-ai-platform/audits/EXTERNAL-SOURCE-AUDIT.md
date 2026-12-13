@@ -15,3 +15,6 @@ P0.5-2 SA-10 REVIEWED. [부분 A](source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-
 | [P0.5-1 부분 대조 B](EXTERNAL-SOURCE-AUDIT-P0.5-1-B.md) | 48–73 | 4,870 |
 | [P0.5-1 부분 대조 C](EXTERNAL-SOURCE-AUDIT-P0.5-1-C.md) | 74–89 | 3,196 |
 | [P0.5-1 부분 대조 D 및 수용](EXTERNAL-SOURCE-AUDIT-P0.5-1-D.md) | 90–132 | 6,785 |
+
+## P0.5-3 진행
+[부분 A](EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md), [pin/notice Manifest](external-repository-pins.json). 다음 부분 B 실제 upstream 의존성 참조.

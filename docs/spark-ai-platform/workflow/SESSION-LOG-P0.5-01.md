@@ -54,3 +54,7 @@
 
 ## 2026-12-13 — SA-10 부분 C 및 단계 2 수용
 2026-12-13 P0.5-2 부분 C 및 단계 2 수용: 입력 d9dbfac4c0420fcffb6c58ec7541d17fdd89d62e, CI 49050684439 SUCCESS, PR #6 Draft. Benchmark/UI 고지 9개 본문 조회, A–C 고유 34개, 인벤토리 47/47 blob 동일. SA-10 REVIEWED(출처·고정 참조·고지 분석 범위), P0.5 2/8. 외부 원문·파일별 권리 미완료, 다음 P0.5-3 pin/notice manifest. 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-3 부분 A
+2026-12-13 P0.5-3 부분 A: 입력 d4cbc7af807f678565f3f09ce13089fe0f3d8c3e, CI 49051686982 SUCCESS, PR #6 Draft. 세 원본 4개 고정 ref tree 및 root MIT 원문 재확인, JSON pin/notice manifest 생성. Orchestration 사용자 보고 MIT 허가와 공개 고지 부재 분리. 다음 부분 B 실제 upstream 참조·버전/tag/digest 대조. 2/8 유지, 신규 시험/운영 변경 없음.

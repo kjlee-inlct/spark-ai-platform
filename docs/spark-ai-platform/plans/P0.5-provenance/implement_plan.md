@@ -73,3 +73,5 @@ P0.5-2 부분 B: [상세 근거 및 다음 파일](../../audits/source-analysis/
 
 2026-12-13 P0.5-2 부분 C 및 단계 2 수용: 입력 d9dbfac4c0420fcffb6c58ec7541d17fdd89d62e, CI 49050684439 SUCCESS, PR #6 Draft. Benchmark/UI 고지 9개 본문 조회, A–C 고유 34개, 인벤토리 47/47 blob 동일. SA-10 REVIEWED(출처·고정 참조·고지 분석 범위), P0.5 2/8. 외부 원문·파일별 권리 미완료, 다음 P0.5-3 pin/notice manifest. 제품/시험/운영 변경 없음.
 [부분 C 상세](../../audits/source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-2-C.md).
+
+P0.5-3 부분 A: [상세 및 다음 목록](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md), [pin/notice manifest](../../audits/external-repository-pins.json). 2/8 유지.

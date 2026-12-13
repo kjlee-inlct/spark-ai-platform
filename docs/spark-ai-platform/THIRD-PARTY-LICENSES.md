@@ -19,3 +19,6 @@ Before each integration record component, version/SHA, path, license identifier,
 | Spark Studio | 6062680394b43e487a175c55c877350929fad2b6 | e596bcb9325a9c4a1c76f3b431002fa615e14872 | MIT 원문, Copyright (c) 2026 TheAwaken1 |
 | Orchestration Stack | eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd | 없음(조회 404) | USER_REPORTED_AUTHOR_PERMISSION, 공개 고지 미확인 |
 MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외·의존성·자산은 아직 미감사. 최초 비교 당시 SHA와 신규 조회 SHA를 동일시하지 않는다.
+
+## P0.5-3 현재 고정 근거
+[외부 저장소 pin/notice Manifest](audits/external-repository-pins.json), [부분 A 상세](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-A.md). 이전 정책 및 역사적 근거 보존; 현재 고정 ref는 manifest를 따른다. 공식 의존성 고정/파일별 권리 감사 미완료.
