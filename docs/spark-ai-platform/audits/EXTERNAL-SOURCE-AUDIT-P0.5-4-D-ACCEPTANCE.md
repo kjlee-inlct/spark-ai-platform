@@ -30,7 +30,7 @@
 | D3a floating | llama-swap/Ollama/SparkRun/registry/eugr, moby 원본 blob 및 OCI LICENSE 일치 | actual installed ref, OCI content hash, bundled Go/Python/JS/native 고지 |
 | D3b patch/recipe | bjk110 SPDX Apache-2.0, myllmbox image digest 선언 일치 | 전체 repo 권리 미확정, raw master, 실제 image/source, 파생 모델 |
 | D3c CLI/benchmark | GPLv2 release tree README/LICENSE만, gum MIT, tool-eval-bench MIT 및 Typed Decisions Apache-2.0 | GPL 대응 소스/배포 조건, 실제 실행 버전, 업로드 승인, dataset/font 별도 |
-| D3d Python | Headroom Apache-2.0/NOTICE/SBOM, gguf MIT, ruamel.yaml metadata only | resolved extras/Rust/Go/native closure, proprietary/UNKNOWN SBOM 항목, ruamel 원문 |
+| D3d Python | Headroom Apache-2.0/NOTICE/SBOM, gguf MIT, ruamel.yaml metadata only | resolved optional dependencies 및 Rust·Go·native closure, proprietary/UNKNOWN SBOM 항목, ruamel 원문 |
 | D3e Engine | Aleph Alpha/FlashInfer 고정 tag, Mamba/causal 비교, CUTLASS C++ BSD vs DSL proprietary metadata | wheel/cubin source binding, license-files 제거 효과, NVIDIA EULA, actual package versions |
 
 공통: 공용 저장소/metadata/tag/digest 선언/비교 SHA/사용자 보고 허가는 실제 채택 및 재배포 권한을 증명하지 않는다. P0.5-5에서 후보별 reuse/independent implementation/dependency/blocked 분류, P0.5-7에서 gate/matrix 반영. 이후 실제 통합 전 immutable source/path/blob, author/notice/변경 이력, package/image digest와 SBOM/라이선스, 계약/모델 조건 및 검증 기록을 확보해야 한다. UNKNOWN·METADATA_ONLY·DOC_REPORTED·USER_REPORTED_AUTHOR_PERMISSION·artifact-source UNVERIFIED를 권리 수용으로 승격하지 않는다.
@@ -50,3 +50,6 @@ D 정적 선별 조사 DONE_WITH_LIMITATIONS. P0.5-4의 전체 체크박스는 E
 | E 수용 | 후보 인벤토리/근거/보류 및 A~E 연결 검증. 전체 단계 4 체크박스 수용 판단 후 P0.5-5. |
 
 이 순서는 기존 체크리스트 범위의 작업 분할이며 수용 조건을 완화하지 않는다.
+
+## CI 보정 이력
+2026-12-14 CI 보정: 입력 02eb3c7127b0286d9844eaaad209a28ab6650963, platform-ci 49165400441 FAILURE, policy job 151243632577. 문서/경로 검사 PASS, 정책 회귀 6/6 PASS, test_layout.py 7/8 PASS (exit 1). D 수용 문서 33행의 Python 선택 의존성 설명에 포함된 경로형 문자열이 이동 경로 검사에 검출됨. 설명 표현만 수정, 정책/시험/제품 코드 변경 없음. 후속 검사 SKIPPED, 신규 CI 확인 필요. E1 재개 위치 및 3/8 유지.
