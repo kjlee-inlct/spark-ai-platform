@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.5-02.md](SESSION-LOG-P0.5-02.md). 이전 로그: [SESSION-LOG-P0.5-01.md](SESSION-LOG-P0.5-01.md) (B3d1까지 원문 보존). 다음 부분 체크포인트부터 이 파일에 날짜/Task/입력 SHA/실제 근거/제약/다음 작업을 추가한다. 크기 기준 도달 시 다음 순번 파일을 만들고 인덱스를 갱신한다.
 
 ## 최신 체크포인트
-2026-12-14 P0.5-4 E1a: 입력 05b93016e47ce66e4f057aa3813ee5717f342be3, platform-ci 49165572931 SUCCESS (직전 문서 CI 보정 확인). Orchestration 모델 다운로드 및 export recipe 8개 본문·C1 blob 대조 8/8, 모델 repo ID 20개 고유 직접 선언, 2개 model revision pin 선언. 실제 다운로드/권리 미확인. 다음 E1b config/launcher 및 기존 A/B/D 후보 통합. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 E1b: 입력 9f76c2e239bd443946d3c641c820daae994abdca, platform-ci 49175684524 SUCCESS. Orchestration config 및 launcher 12개 본문/C1 blob 12/12 대조. config의 활성 alias와 주석 후보, local model/adapter/template, snapshot 및 파생 checkpoint를 구분. 다음 E1c A/B/D 모델·데이터·자산 후보 통합. 3/8 유지, 실제 권리/설치 미확인, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

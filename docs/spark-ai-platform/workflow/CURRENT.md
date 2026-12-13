@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: 05b93016e47ce66e4f057aa3813ee5717f342be3 / platform-ci 49165572931 SUCCESS
-- 다음: P0.5-4 E1b config/launcher 인벤토리. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1a.md).
+- 직전 검증 head: 9f76c2e239bd443946d3c641c820daae994abdca / platform-ci 49175684524 SUCCESS
+- 다음: P0.5-4 E1c 후보 통합. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1b.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-14 P0.5-4 E1a: 입력 05b93016e47ce66e4f057aa3813ee5717f342be3, platform-ci 49165572931 SUCCESS (직전 문서 CI 보정 확인). Orchestration 모델 다운로드 및 export recipe 8개 본문·C1 blob 대조 8/8, 모델 repo ID 20개 고유 직접 선언, 2개 model revision pin 선언. 실제 다운로드/권리 미확인. 다음 E1b config/launcher 및 기존 A/B/D 후보 통합. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-14 P0.5-4 E1b: 입력 9f76c2e239bd443946d3c641c820daae994abdca, platform-ci 49175684524 SUCCESS. Orchestration config 및 launcher 12개 본문/C1 blob 12/12 대조. config의 활성 alias와 주석 후보, local model/adapter/template, snapshot 및 파생 checkpoint를 구분. 다음 E1c A/B/D 모델·데이터·자산 후보 통합. 3/8 유지, 실제 권리/설치 미확인, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
