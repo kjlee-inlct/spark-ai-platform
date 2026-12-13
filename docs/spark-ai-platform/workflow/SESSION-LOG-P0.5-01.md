@@ -86,3 +86,7 @@
 
 ## 2026-12-13 — P0.5-4 부분 A1
 2026-12-13 P0.5-4 부분 A1: 입력 081b9e7d50b353ca425fc934e6e73853a2c5fc09, platform-ci 49060934810 SUCCESS, PR #6 Draft. Alzeo 계승 26개 경로 tree 대조(프로젝트 26/26 동일), 고지 8/8 manifest 및 비교 ref 일치, 12개 본문 직접 조회. SGLang MMLUEval 원본 구간 동일, HumanEval MIT 및 Ornith LICENSE/source asset pin 확인. Lobe 원본 버전/데이터셋/생성 이미지/상표/아바타 권리 미확정. 다음 A2 Lobe 및 simple-evals 원본 고지 대조. 3/8 유지, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-13 — P0.5-4 부분 A2
+2026-12-13 P0.5-4 부분 A2: 입력 f8240048dcd2e0eb428162907f429058ece325e9, platform-ci 49065193135 SUCCESS, PR #6 Draft. Lobe package tag 3개 package.json 및 LICENSE 확인, SVG 8/8 정규화 일치(6개 선언 tag, 2개 비교 SHA). simple-evals 고정 비교 LICENSE 계승 동일 blob. tag→commit 및 npm artifact 무결성 미확인, 상표/데이터 권리 별도. A 범위 정적 대조 기록 완료; 다음 B Studio xterm/직접 의존성. 3/8 유지, 제품/시험/운영 변경 없음.

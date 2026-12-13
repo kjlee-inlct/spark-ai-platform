@@ -8,14 +8,14 @@
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: 081b9e7d50b353ca425fc934e6e73853a2c5fc09 / platform-ci 49060934810 SUCCESS
-- 다음: P0.5-4 A2 Lobe/simple-evals 원본 고지. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A1.md).
+- 직전 검증 head: f8240048dcd2e0eb428162907f429058ece325e9 / platform-ci 49065193135 SUCCESS
+- 다음: P0.5-4 B Studio xterm 및 직접 의존성. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A2.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-13 P0.5-4 부분 A1: 입력 081b9e7d50b353ca425fc934e6e73853a2c5fc09, platform-ci 49060934810 SUCCESS, PR #6 Draft. Alzeo 계승 26개 경로 tree 대조(프로젝트 26/26 동일), 고지 8/8 manifest 및 비교 ref 일치, 12개 본문 직접 조회. SGLang MMLUEval 원본 구간 동일, HumanEval MIT 및 Ornith LICENSE/source asset pin 확인. Lobe 원본 버전/데이터셋/생성 이미지/상표/아바타 권리 미확정. 다음 A2 Lobe 및 simple-evals 원본 고지 대조. 3/8 유지, 제품/시험/운영 변경 없음.
+2026-12-13 P0.5-4 부분 A2: 입력 f8240048dcd2e0eb428162907f429058ece325e9, platform-ci 49065193135 SUCCESS, PR #6 Draft. Lobe package tag 3개 package.json 및 LICENSE 확인, SVG 8/8 정규화 일치(6개 선언 tag, 2개 비교 SHA). simple-evals 고정 비교 LICENSE 계승 동일 blob. tag→commit 및 npm artifact 무결성 미확인, 상표/데이터 권리 별도. A 범위 정적 대조 기록 완료; 다음 B Studio xterm/직접 의존성. 3/8 유지, 제품/시험/운영 변경 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

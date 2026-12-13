@@ -89,3 +89,5 @@ P0.5-3 부분 D3: [상세 근거 및 다음 수용 대조](../../audits/EXTERNAL
 P0.5-3 DONE (3/8): [수용 근거 및 P0.5-4 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-ACCEPTANCE.md).
 
 P0.5-4 부분 A1: [상세 및 A2 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A1.md). 3/8 유지.
+
+P0.5-4 부분 A2: [상세 및 B 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A2.md). 3/8 유지.

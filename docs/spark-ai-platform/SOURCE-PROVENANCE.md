@@ -42,3 +42,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [부분 D3 — 공식 비교 ref](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-D3.md), [고지 인덱스](audits/external-dependency-pins-D3.json). [단계 3 수용 및 제한](audits/EXTERNAL-SOURCE-AUDIT-P0.5-3-ACCEPTANCE.md): 비교 revision 및 고지 수집 DONE, 실제 권리/채택 및 artifact-source 결합 미확정. 이전 정책과 허가 조건 유지.
 
 [P0.5-4 A1 파일별 권리 근거](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A1.md): SGLang 원본 구간, HumanEval/Ornith 고지 확인; UI 자산 및 dataset 권리 별도. 신규 배포 승인 없음.
+
+[P0.5-4 A2](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-A2.md): Lobe SVG 8/8 정규화 일치 및 MIT 고지, simple-evals MIT 비교 고지 확인; package-source 결합/상표/데이터 권리 미확정.
