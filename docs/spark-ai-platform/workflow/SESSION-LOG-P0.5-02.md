@@ -87,3 +87,8 @@
 ## 2026-12-14 — P0.5-5 재사용 경로 분류
 2026-12-14 P0.5-5: 입력 b29d73b3adc413582d6cca8e80510712669a3f31, platform-ci 49199901137 SUCCESS. D-03 초기 10개 후보 그룹 및 단계 4 잔여 권리를 재사용 경로 24개 그룹으로 분류(REUSE 9, INDEPENDENT 2, DEPENDENCY 5, BLOCKED 8). 후보 분류 DONE, 실제 채택/복사/배포 승인 아님. P0.5 5/8, 다음 P0.5-6 분기 브랜치 출처 감사. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 분류](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md).
+
+
+## 2026-12-14 — P0.5-6 분기 출처 감사
+2026-12-14 P0.5-6: 입력 581d6aee97d59cb74aceac42c306ee8c826ac256, platform-ci 49200223278 SUCCESS. 원격 branch 11개 compare, 실제 diverged 2개 upstream head 및 MIT LICENSE blob 일치. 고유 commit 12개/변경 경로 39개 기록, develop 동일 경로 비교 ABSENT 28/DIFFERENT 11/MATCH 0. 분기 출처 감사 DONE (정적 범위), merge/cherry-pick 없음. P0.5 6/8, 다음 P0.5-7 라이선스 게이트 및 통합 매트릭스. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-6.md).
