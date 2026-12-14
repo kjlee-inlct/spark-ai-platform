@@ -137,3 +137,5 @@ P0.5-4 D: [정적 범위 수용 및 E1 재개 위치](../../audits/EXTERNAL-SOUR
 P0.5-4 E1a: [다운로드/recipe 인벤토리 및 E1b 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1a.md). 3/8 유지.
 
 P0.5-4 E1b: [config/launcher 인벤토리 및 E1c 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1b.md). 3/8 유지.
+
+P0.5-4 E1c: [후보 통합 및 E2/E3/E4 인계](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1c.md). E1 인벤토리 범위 완료, 3/8 유지.

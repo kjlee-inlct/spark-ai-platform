@@ -72,3 +72,8 @@
 
 ## 2026-12-14 — P0.5-4 E1b
 2026-12-14 P0.5-4 E1b: 입력 9f76c2e239bd443946d3c641c820daae994abdca, platform-ci 49175684524 SUCCESS. Orchestration config 및 launcher 12개 본문/C1 blob 12/12 대조. config의 활성 alias와 주석 후보, local model/adapter/template, snapshot 및 파생 checkpoint를 구분. 다음 E1c A/B/D 모델·데이터·자산 후보 통합. 3/8 유지, 실제 권리/설치 미확인, 제품/시험/운영 변경 없음.
+
+
+## 2026-12-14 — P0.5-4 E1c
+2026-12-14 P0.5-4 E1c: 입력 a616a27dd37da2df5f1441368860315eca90a950, platform-ci 49176182032 SUCCESS. 기존 E1a/E1b 및 A/B/D 감사 근거의 모델·데이터·자산 후보를 통합하고 E2/E3/E4 인계 목록을 기록했다. E1 인벤토리 범위 완료, 권리 수용은 미완료. 다음 E2 모델·토크나이저·파생물 권리. 3/8 유지, 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1c.md).
