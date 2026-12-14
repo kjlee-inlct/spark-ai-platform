@@ -62,3 +62,6 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [P0.5-4 D 정적 범위 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-D-ACCEPTANCE.md): D1~D3e 9개 상세 및 제한, Engine/패키지/컨테이너 권리 경계와 후속 게이트. 실제 채택/배포 미수용; E 모델/데이터/자산 조사 계속.
 
 [단계 4 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md) 및 [단계 5 재사용 경로 분류](audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md): 최신 정적 분류 기준. 미확인 권리와 실제 채택 전 검증 조건은 유지하며 본 분류를 배포 승인으로 해석하지 않는다.
+
+## P0.5-7 채택 전 검증
+[권리 게이트 G1~G8 및 후보별 적용표](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 실제 채택 전 적용한다. 미확인 권리의 차단 해제는 개별 근거·재분류·검토 기록이 필요하다. 기존 사용자 보고 허가와 별도 권리 조건을 유지한다. 정적 감사 완료는 배포 승인 아님.

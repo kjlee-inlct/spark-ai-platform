@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.5-02.md](SESSION-LOG-P0.5-02.md). 이전 로그: [SESSION-LOG-P0.5-01.md](SESSION-LOG-P0.5-01.md) (B3d1까지 원문 보존). 다음 부분 체크포인트부터 이 파일에 날짜/Task/입력 SHA/실제 근거/제약/다음 작업을 추가한다. 크기 기준 도달 시 다음 순번 파일을 만들고 인덱스를 갱신한다.
 
 ## 최신 체크포인트
-2026-12-14 P0.5-6: 입력 581d6aee97d59cb74aceac42c306ee8c826ac256, platform-ci 49200223278 SUCCESS. 원격 branch 11개 compare, 실제 diverged 2개 upstream head 및 MIT LICENSE blob 일치. 고유 commit 12개/변경 경로 39개 기록, develop 동일 경로 비교 ABSENT 28/DIFFERENT 11/MATCH 0. 분기 출처 감사 DONE (정적 범위), merge/cherry-pick 없음. P0.5 6/8, 다음 P0.5-7 라이선스 게이트 및 통합 매트릭스. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+2026-12-14 P0.5-7: 입력 16e3745705c2ee53a3a418434602732498ad6dd7, platform-ci 49202225422 SUCCESS. 단계 5 후보 24개, D-02 F01~F12 및 역사적 분기 2개를 채택 전 권리 게이트 8종과 후속 Task에 연결. 통합/재사용 매트릭스 및 라이선스·검증 정책 갱신. 정적 게이트 정의 DONE, 실제 게이트 통과/채택 승인 아님. P0.5 7/8, 다음 P0.5-8 최종 정합성 검증 및 마감. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
