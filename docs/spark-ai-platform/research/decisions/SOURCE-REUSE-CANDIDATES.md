@@ -33,3 +33,23 @@ P0.5에서 각 후보에 immutable revision, source path/blob/줄, SPDX/notice, 
 | Orchestration | llama-swap/scripts/launch-vllm-auto.sh, guard-large-model.sh, guard-flashnext-memory.sh; scripts/recipe_tool.py: build_block_from_sparkrun, apply_stack, cmd_import_sparkrun; scripts/recipe.sh, pin-model.sh | [R-03](../repositories/ORCHESTRATION-STACK-ANALYSIS.md)의 재점검 C에서 launcher 및 converter 확인; 나머지는 역사적 후보, 모두 DESIGN_ONLY |
 
 공식 LiteLLM/llama-swap/SparkRun의 별도 upstream 의존성 검토와 Orchestration 프로젝트 소스 재사용은 구분한다. 이 표의 식별자는 원본 탐색 및 후속 근거 추적용이며 구현·복사 권한을 부여하지 않는다. MIT 메타데이터와 개별 파일/의존성/모델/자산의 실제 라이선스 조건 역시 구분한다. 실행 및 라이선스 전수 감사 NOT_RUN.
+
+
+## 2026-12-13 P0.5 — MIT 개별 허가 확인
+사용자는 Orchestration Stack 개발자가 전체 재사용을 MIT 조건으로 허가했다고 명시했다 (USER_REPORTED_AUTHOR_PERMISSION). 공개 저장소의 라이선스 metadata는 null이고 고정 revision eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd의 LICENSE 조회는 404, recursive tree 138항목/truncated=false에서 LICENSE/LICENCE/COPYING/NOTICE/COPYRIGHT 이름은 발견되지 않았다. 공개 라이선스 게시와 개별 허가를 구분한다. 기존 DESIGN_ONLY/SOURCE_COPY_BLOCKED 판정은 이 신규 근거에 따라 권리자가 소유한 코드에 한해 MIT 재사용 후보로 대체한다. 승인 원문 및 권리자 범위는 직접 검증되지 않았으므로 실제 복사·공개 배포 전 보존된 허가 원문, 저작권자와 MIT 고지, 파일별 제3자 권리 및 출처를 확인한다. 독립 구현은 선택지이며 강제하지 않는다. 기술 채택은 P0.6 이후, 제품 변경 없음. 기존 분석 및 판정 이력 보존.
+
+
+2026-12-13 P0.5-1 부분 대조 A: 입력 4bb69b4cd672a5d2a56d2d019c2028a349727109, PR #6 OPEN Draft, platform-ci 49002995392 SUCCESS. 외부 고정 revision 18개 파일(각 원본 6개)의 blob/선언 행/직접 import 근거 기록. 전체 함수 및 파일별 권리 감사 아님. 0/8 유지. 다음 Studio benchmark/agent/engine 및 Orchestration launcher/guard/recipe 후보, Alzeo 기존 SA 범주 대조. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[감사 상세](../../audits/EXTERNAL-SOURCE-AUDIT.md).
+
+
+2026-12-13 P0.5-1 부분 대조 B: 입력 2fe61dde642725688bc703e3a233a7d4a6d115ba, CI 49003260572 SUCCESS, PR #6 Draft. Studio 잔여 명시 후보 13개 조회 및 선언/선별 import/Blob 기록, 누적 31개(Alzeo 6/Studio 19/Orchestration 6). 사용자 지시: 각 부분 종료마다 상세 근거·잔여 파일·재개 위치를 동일 커밋에 기록. 다음 Orchestration launcher/guard/recipe 6개(정확한 목록은 감사 상세), 이후 Alzeo 범주별 SA 대조. 0/8 유지; 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+
+2026-12-13 P0.5-1 부분 대조 C: 입력 e00de22205d5b904e0147253ef7e774ecccddd0f, CI 49003725910 SUCCESS, PR #6 Draft. Orchestration 잔여 6개 고정 revision 본문/Blob/선별 선언·명령 근거 기록. 누적 명시 후보 37/37 (Alzeo 6/Studio 19/Orchestration 12), 전체 함수/권리/의존성 수용 아님. 다음 Alzeo installer/Lane/systemd/diagnostic/bench/tests 기존 SA-01/02/04/05/08/09 근거 대조 및 단계 1 수용 조건 확인. 상세 감사 문서에 재개 위치 보존. 0/8 유지, 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+
+2026-12-13 P0.5-1 부분 D 및 단계 1 수용: 입력 b9677a1ac523ffe594f70d2769519603d4dfb104, CI 49003978283 SUCCESS, PR #6 Draft. Alzeo 계승/외부 비교/프로젝트 tree 3개 대조, R-01 명시 22개 경로 기준선/프로젝트 blob 22/22 동일, 7개 SA 상세 근거 연결, 추가 5개 직접 조회(Studio hostinfo/vitals/db/sparkrun_service, Alzeo sudoers 시험). A–D 누적 42개 고유 직접 조회. 단계 1 비교 근거 범위 DONE, 1/8; 파일별 권리/전이 의존성 및 미확인 경계 유지. 다음 P0.5-2 SA-10 실제 출처·이미지·pin·라이선스 근거 누적. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-14 최신 분류
+[단계 5 등록부](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md)를 최신 후보 분류 기준으로 사용한다. 초기 표의 역사적 판단과 사용자 보고 MIT 허가 근거는 보존한다. 신규 실제 채택/복사/배포 승인은 아니다.

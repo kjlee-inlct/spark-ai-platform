@@ -38,3 +38,6 @@
 | CI/연구 | 기존 경량 검증 및 비교 근거 | 외부 license/revision 및 ADR 확인: P0.5/P0.6/P0.7; 격리 검증 P6/P8 |
 
 [위험 등록부](RISK-REGISTER.md), [상세 분석](source-analysis/README.md), [외부 기능 채택 추적표](../research/decisions/FEATURE-ADOPTION-MATRIX.md)를 후속 계획의 근거로 사용한다. 미확인 범위는 KEEP 또는 PASS로 승격하지 않는다.
+
+## P0.5-7 권리 경계 연결
+[단계 5 후보 분류](EXTERNAL-SOURCE-AUDIT-P0.5-5.md) 및 [단계 7 게이트](EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 후속 재사용/리팩토링 검토에 적용한다. 기존 안전 감사 후보는 유지하며 권리 및 실제 채택 조건을 별도 충족한다.

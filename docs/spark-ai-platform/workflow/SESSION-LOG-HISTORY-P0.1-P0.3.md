@@ -1,0 +1,134 @@
+# 세션 로그 P0.1~P0.3 및 GOV
+
+상태: HISTORICAL_RECORD / 원문 보존. 원본 문서 [SESSION-LOG.md](SESSION-LOG.md), 분할 입력 commit 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob a32b07ab45382bf3e6d37a1947c6db7661104998, 원래 줄 1–129. 아래 본문은 해당 범위 원문이며 현재 지시/최신 판정은 상위 문서를 따른다.
+
+---
+
+# Durable session log
+
+Append one entry per meaningful checkpoint. Never rewrite prior evidence; correct with a later entry. Record date, task, input SHA, scope, changed files, exact commands/tool observations, test results, blockers and next action. A commit cannot embed its own SHA; use prior SHA and commit subject, and record verified resulting SHA in the next checkpoint or external session report.
+
+## 2026-12-11 — foundation
+- Input: d4d82c196e378133670f1c8825537845974c0ce5; output: 5f58a90ccc880105b688684f36e5a2f6f69885a2.
+- P0.1 documentation: 18 new files, no inherited files changed; compare ahead 1, behind 0. Remote commit verified. Push CI no runs.
+- Full tags/LFS, local fsck, CPU/GPU tests not verified.
+
+## 2026-12-11 — agent workflow bootstrap
+- Input: 5f58a90ccc880105b688684f36e5a2f6f69885a2; scope documentation only.
+- Introduce agent entry points, rules, master checklist, task plans, templates and resume cursor; synchronize existing project docs.
+- P0.2 is next; no source inventory or runtime test performed by this bootstrap. Commit subject: docs: add agent-neutral task plans and persistent handoff workflow.
+- Verify output SHA/diff and CI after commit; record results in session report, not as preclaimed evidence.
+
+## 2026-12-11 — Git workflow policy
+- Input: 8315cbf644e6451055995deac3ff72fddff1fd6f; scope documentation only. Previous bootstrap commit verified (26 additions, 5 modifications; no push CI).
+- Branch discovery, commit conventions, PR gates, resume cursor and PR template added on docs/git-workflow-policy. P0.2 remains next; no runtime/CPU tests performed.
+- At initial read no open PR; branch metadata protected=false. No server-side settings changed. Verify policy PR and CI live; merge only as authorized.
+
+## 2026-12-11 — task branch and PR reservations
+- Input 53545d8c6ef1def7a8ad6d646fd200243a90656c; PR #1 observed OPEN, head docs/git-workflow-policy, base develop. Add routing map, task checklist branch/PR columns, GOV-01 plan and cursor. No future refs/PRs created. No runtime tests. Verify new head and PR CI after commit; merge not assumed.
+
+- Follow-up validation of 36cda7a74ab96dd5db08b9d826c9224f56a4859a: PR #1 open/mergeable, CI queued at observation. Found malformed checklist columns from dependency text matching; corrected by exact Task ID and validated 16 rows with 8 columns. P0.2 queued TODO until GOV-01 integration. No CI pass claimed.
+
+## 2026-12-11 — 상시 Git 자동 실행 및 문서 규약
+- 입력 SHA: b1b05dc8acaa0b417f22c89dfc23b351f4119b02; PR #1 OPEN 및 mergeable 관측. 사용자 지시에 따라 정상 SOURCE_ONLY Task의 브랜치 생성, 커밋, PR, 조건 충족 Merge를 상시 위임으로 명문화.
+- 신규 메시지 한국어 규칙, 예약 PR 제목 한국어화, 문서 생성/갱신/분류/근거/인덱스 규약과 템플릿 추가. 기존 Git 이력 재작성 없음.
+- 운영 변경 및 서버 보호 설정 변경 없음. 최신 PR CI 및 검토는 커밋 후 확인. 미충족 게이트는 Merge 차단.
+
+## 2026-12-11 - CI 범위 재구성
+- 입력 059210eaee4416219bcc1a9cc4c688d24e87c014. run 48728014513 로그 확인: 문장부호 제한, test_layout.py 루트 목록 및 대소문자 충돌 실패. Offline 외부 접촉 위반은 확인되지 않음.
+- 경량 platform-ci, 검사기와 부정 시험, 기존 CI 경로 필터 및 예약 제거, 경로 충돌 수정, 정책 문서 추가. 기존 안전 검사는 유지. 신규 검증 및 Merge는 실제 결과 확인 후.
+
+## 2026-12-11 - 일반 Merge와 전체 검증 분리
+- 입력 89426b9057ead27b08fc3f1a879433ac2c864714; platform-ci run 48732644580 SUCCESS 관측. 사용자 지시에 따라 전체 CPU 회귀/운영 인증을 일반 Task Merge 필수 조건에서 제외.
+- 기존 ci.yml을 수동 실행 전용으로 전환하고 경량 CI 및 변경 관련 시험, 검토는 유지. Phase/Release/운영 수용은 별도 판정. 최신 Head 결과는 커밋 후 확인.
+
+## 2026-12-11 - GOV-01 통합 및 P0.2 재개 준비
+- PR #1 최신 Head 20325118083e519afce06d65adf8cddee4c55281, platform-ci run 48741143690 SUCCESS (문서/정책 단위/구조 링크/문법 모두 성공), review/thread 없음, mergeable clean.
+- 상시 위임으로 한국어 Merge commit 수행. 2026-12-11T08:14:43Z MERGED, develop SHA 8d47e5e271bc4320606a4761ff4a74f232974ce3 확인. main/baseline 및 작업 브랜치 보존.
+- 다음 Task 예약 브랜치 docs/p0.2-source-inventory에서 완료 상태와 재개 위치를 기록한다. 인벤토리 본 작업 및 전체 CPU/운영 시험은 미실행. PR 번호는 생성 후 원격 확인.
+
+## 2026-12-11 - P0.2 파일 인벤토리 초안
+- 입력 4f28c319bbb99d0d4b53984b3989f6851591208f, PR #2 Draft, 이전 platform-ci run 48743223422 SUCCESS.
+- GitHub recursive tree 조회 및 기준선 비교. 828 blobs, 57 trees, truncated=false. 경로 유일성과 수량 확인; 전체 검증기 및 실제 소스 검토 미완료.
+- SOURCE_ONLY, tag/LFS/fsck 미검증. 다음: 실행 경로 감사 및 독립 검증. 신규 CI는 커밋 후 확인.
+
+## 2026-12-11 - 파트별 소스 분석 문서 규약
+- 입력 2f1b2d61dba52d9a06060b902ff6f730deae79d3, 기존 platform-ci run 48750681125 SUCCESS.
+- 사용자 지시: 통합 인덱스와 기능별 상세 분석 문서의 상시 관리 규칙 추가. SA-01~SA-11 초기 문서 등록; 실제 소스 검토 및 시험 NOT_RUN.
+- 현재 P0.2 유지. 다음: SA-01/02/05 중심의 실행 진입점 실제 소스 검토 및 독립 인벤토리 검증. 신규 CI는 커밋 후 확인.
+
+## 2026-12-11 - Task 중간 분석 배치
+- 입력 eec9e5674fe53fc0252d34b423d7ac6a7d6d3cbc; 기존 platform-ci run 48751198347 SUCCESS.
+- 사용자 지시에 따라 Task별 분석 배치와 누적 보존 규약을 추가한다. 기존 Task 순서 및 수용 조건 유지. 실제 분석 미실행.
+
+## 2026-12-11 - P0.2 실행 진입점 부분 감사 및 인벤토리 대조
+- 입력 b9daebe61bbb82f5fbf58de06970971be5082dd0; platform-ci run 48751752956 SUCCESS.
+- SA-01/02/05에 실제 소스 줄 및 blob SHA를 누적했다. 대표 진입점 부분 검토이며 전체 안전 감사는 P0.4.
+- 저장 인벤토리와 독립 재조회 tree 828개 일치; 누락/중복/SHA/mode 변조 4개 부정 사례 거부. JavaScript 실행 근거이며 로컬 검증기 및 fsck 미실행.
+- 다음: 나머지 실행 진입점 및 영구 검증기/회귀시험, 이력 제한 확인. 운영 변경 없음.
+
+## 2026-12-11 - 영구 인벤토리 검증기 구현
+- 기준 cdb0fd0b396f67d463af007225dcbbb1cc00ae73, 직전 platform-ci run 48752258472 SUCCESS.
+- 고정 commit의 Git tree를 읽는 오프라인 검증기 및 fixture/부정 시험을 추가하고 기존 platform-ci에 연결했다. 신규 시험은 실행 결과 확인 전 NOT_RUN으로 기록한다.
+- 기존 분석 및 체크리스트 보존. 나머지 실행 경로 및 이력 검증 미완료.
+
+## 2026-12-11 - P0.2 서비스 및 공통 helper 매핑
+- 입력 134eecf46d002b3a9237d8e5dc1f67698d821288; platform-ci run 48753745357 SUCCESS (신규 검증기 포함).
+- systemd/ 25 unit + 2 launcher 후보 및 엔진 공통 helper의 실행/정지 진입점 근거를 SA-01/02/05에 누적했다. 미검토 내부 분기는 REVIEW 유지, 운영 시험 없음.
+- 재사용 매트릭스 갱신. 다음: 이력 증거 제한 및 수용 마감, 최신 CI. 기존 기록 보존.
+
+## 2026-12-11 - 순차 실행 정정 및 Git 이력 감사
+- 입력 1fcb9864c3aa0342ae91b155493bae380102175d, platform-ci run 48754384842 SUCCESS.
+- 이력 항목보다 후속 인벤토리 검증을 먼저 진행한 순서 오류를 정정하고 첫 미완료 항목으로 복귀했다. 기존 완료 증거는 유지한다.
+- 실제 upstream/origin branch 및 기준 tree 대조, tags 요청, 로컬 git ls-remote와 LFS CLI 확인. DNS/endpoint 제한으로 전체 이력 및 fsck 미완료. 상세는 [이력 감사](../audits/GIT-HISTORY-PARITY.md).
+
+## 2026-12-11 - 이력 검증 차단 해소 시도
+- 입력 929be41ec11ffad4b85213f3adbed9715bfa6e05; platform-ci 48755301870 SUCCESS.
+- 첫 미완료 이력 항목에 집중하여 P0.2 PR 전용 읽기 전용 history-evidence job, 감사 도구 및 비교 단위시험 추가. 기존 policy job은 보존.
+- 신규 CI 결과 미확인; 초기 migration manifest 및 LFS object 검증 미완료. 후속 체크리스트 진행하지 않음.
+
+## 2026-12-11 - 이력 검증 체크포인트 수용
+- 입력 f3c0ab68c13dcca24218b449802e36454e811f29; platform-ci 48757178944 SUCCESS, history-evidence 149887498958 및 policy 149887498403 성공.
+- 실제 로그 JSON 보존. 비교시험 3/3, fsck rc=0, upstream 371 refs 일치, LFS pointer 목록 없음. 스냅샷 submodule 없음. 최초 migration manifest/LFS payload/서버 전체 객체 인증은 미확인.
+- 원래 조건부 수용 범위에 따라 이력 체크 완료 PASS_WITH_LIMITATIONS. 다음 첫 미완료 분석 마감은 이번 커밋에서 수행하지 않음.
+
+## 2026-12-11 - P0.2 분석 마감
+- 입력 24475cc4743b4ce469de13f1707a7d5854ec3429; platform-ci run 48758639696 SUCCESS.
+- 21 신규, 27 수정, 삭제 0, 기존 runtime 변경 0. 11개 분석 링크 및 초기 기록 확인. [마감 근거](../audits/P0.2-CLOSURE.md).
+- 마지막 체크리스트 완료. 최신 CI/PR 통합 대기, P0.3 미착수.
+
+## 2026-12-11 - GOV-02 종료 정합성 정정
+PR #2 merge 768efaa32344a63d76ee5231b99f5cb569407b6f, develop push CI 48762593579 SUCCESS. P0.2 종료 상태를 PR #2에 포함하지 못하고 PR #3에 기록한 오류를 사용자 지시에 따라 정정한다. 별도 추적 Task GOV-02의 PR로 완료 상태와 종료 게이트를 통합하며 기존 PR #2 이력은 유지한다. PR #3는 정정 통합 후 비강제 동기화한다. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 브랜치 동기화
+기준 develop 9465969348eae9dc63ae82651023d92e0bc30430, 기존 PR #3 head be54a8c1c9820a75301ec2d324c0ecf732b8f193. 정정 완료된 develop tree를 기준으로 P0.3 자체 재개 문서 변경만 적용하여 두 부모 merge commit으로 동기화한다. 이전 Task 종료 내용은 PR diff에서 제외한다. 실제 분석/시험 미착수.
+
+## 2026-12-11 - P0.3 SA-08 시험 전 소스 분석
+입력 cc0bc3656f3b8845d72324db4a19c9f4d568b9c3, platform-ci 48767242138 SUCCESS. 9개 파일 소스 검토 및 SA08-F01~F03 등록. 상세 분석/인덱스/계획/CURRENT 갱신. 체크리스트 1/7, 다음 CI 인벤토리. 신규 시험 및 운영 변경 없음.
+
+## 2026-12-11 - P0.3 CI 인벤토리
+입력 92bddd5d34775dfd8919f2a2e207bb02b88c6330, platform-ci 48774334615 SUCCESS. 고정 ref workflow 디렉터리와 4개 정의, helper 4개 검토. CI-BASELINE.md에 12 job 및 권한/외부 쓰기 기록. TESTING.md 현행 정책 안내 추가. 실행 로직 변경 없음. 체크리스트 2/7, 다음 격리 runner 확인. 신규 CPU 시험/운영 변경 없음.
+
+## 2026-12-11 - P0.3 격리 환경 관측 준비
+입력 71897fd1cbfad48a27e38ee4edbf04d0875aab78, platform-ci 48774690076 SUCCESS. 로컬 x86_64 환경 및 DNS 실패 실측. PR 전용 read-only x86/arm probe 구현. 신규 결과 미확인, 체크리스트 3 미완료. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 격리 환경 확인 완료
+입력 3d600480b992d8915d9d9894941e86ddaf9597a8, run 48775073387 SUCCESS, arm job 149948750593 및 x86 job 149948751055 SUCCESS. checkout merge ref 3e0316084287d4ad3f68800796a0540302af0a8b 부모 및 tree 일치 확인. 실제 JSON 보존, namespace rc=1 양쪽. 체크리스트 3/7 완료 PASS_WITH_LIMITATIONS. 다음 안전한 정적/CPU 시험; 운영 변경 없음.
+
+## 2026-12-11 - P0.3 선별 CPU 시험 실행 경로
+입력 9dc88e588cbfa6dcf3cfcbaac3a2c317c7efad47, platform-ci 48780153988 SUCCESS. 4개 파일 전체 소스 검토 후 6 AST/2 fixture 실행 경로를 기존 P0.3 matrix에 연결. SA08-F05 발견. 신규 결과 미확인, 단계 4 미완료. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 선별 CPU 시험 결과 수용
+입력 5e729e082f67b75a54313ec85df879831b3df1b2, run 48780755008 SUCCESS. arm 149968230179, x86 149968230524 성공. 실제 merge-ref 189990b713fc350cad87bb7694e24a5ae37ef89b 및 tree 일치 검증. 양쪽 AST 6/6, YaRN script rc=0, KV 15/15 rc=0. 전체 회귀 미실행. 체크리스트 4/7, 다음 SA08-F05 재현. 운영 변경 없음.
+
+## 2026-12-11 - P0.3 기존 결함 재현 경로
+입력 8ca0d6bf957a91dad4407e4257d141694d9926e9, platform-ci 48789609872 SUCCESS. 원본/develop/head YaRN 및 KV blob 동일 확인. 합성 cache의 missing-revision 동작 및 안전 계약을 구분하는 관측 코드 추가. 단계 5 결과 미확인. 제품 소스/기존 시험/운영 변경 없음.
+
+## 2026-12-11 - P0.3 기존 결함 재현 완료
+입력 db2bff93cd1f16467b0dbb9f0c915945f65b02bc, run 48792252717 SUCCESS. x86 150008111906 및 arm 150008112209 실제 로그 확인, merge-ref 801cb575a20299984cacdb6228cb02e6336f39e7 tree 일치. YaRN 다른 snapshot 변경/rc=0/안전 계약 FAIL, KV 대조군 불변/rc=1/PASS. 원본 동일 blob 근거로 기존 결함 확정 및 OPEN 유지. 체크리스트 5/7. 제품/운영 변경 없음.
+
+## 2026-12-11 - P0.3 기준선 근거 정리
+입력 15408a0f552a1b4903f7d5a47543344757d971b4, run 48792987815 SUCCESS. policy 19 tests OK 및 양쪽 AST/YaRN/KV/결함 재현 재확인, merge ref/tree 일치. 누적 CI 9건 및 미실행 사유, 15개 변경 경로 분류 기록. 체크리스트 6/7, 마지막 분석 마감 대기. 제품/운영 변경 없음.
+
+## 2026-12-11 - P0.3 동일 PR 종료 문서
+입력 13dd02721552ff40b9c28d1afdd3c6c4c9316a77, run 48797154849 SUCCESS, 양쪽 선별 시험 및 결함 재현 재확인, merge-ref tree 일치. 단계 7 분석 마감, 7/7 및 task.md/계획 DONE, CURRENT/라우팅/상태/인수인계 동기화. 최종 head CI 및 diff 검토 후 PR #3 통합 대상. 기존 결함/제한 보존, 운영 변경 없음.

@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "audit_input_commit": "b5cb394bbcee366f6330899ad9993202a980aee4",
+  "observed_date": "2026-12-13",
+  "scope": "P0.5-3 official dependency fixed source refs; no runtime authorization",
+  "records": [
+    {
+      "repository": "sgl-project/sglang",
+      "revision": "e00930c5489053f26d86b179cee0d087f846acbb",
+      "reference_kind": "INHERITED_SOURCE_PIN_DECLARED",
+      "root_license": "Apache-2.0",
+      "tree_entries": 11362,
+      "tree_truncated": false,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+          "bytes": 11346,
+          "mode": "100644"
+        },
+        {
+          "path": "docs/LICENSE",
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "mode": "100644"
+        },
+        {
+          "path": "python/sglang/kernels/aot/LICENSE",
+          "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+          "bytes": 11346,
+          "mode": "100644"
+        },
+        {
+          "path": "python/sglang/kernels/jit/csrc/deep_select/vendor/LICENSE",
+          "blob_sha": "5c48bdc9f6ef95f725096ff5434012da927b516f",
+          "bytes": 1065,
+          "mode": "100644"
+        },
+        {
+          "path": "python/sglang/kernels/ops/attention/flash_attn/cute/LICENSE",
+          "blob_sha": "5860e4b33f3d9d85fc636137c559331d51783a5b",
+          "bytes": 1558,
+          "mode": "100644"
+        },
+        {
+          "path": "sgl-model-gateway/LICENSE",
+          "blob_sha": "ea5b60640b01f74e295037aa8a6b7d4ea278a739",
+          "bytes": 10,
+          "mode": "120000"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "docs/LICENSE",
+        "python/sglang/kernels/jit/csrc/deep_select/vendor/LICENSE",
+        "python/sglang/kernels/ops/attention/flash_attn/cute/LICENSE",
+        "sgl-model-gateway/LICENSE"
+      ],
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+        "url": "https://github.com/sgl-project/sglang/blob/e00930c5489053f26d86b179cee0d087f846acbb/LICENSE"
+      },
+      "scope": "source notice only; image/wheel linkage and third-party rights unverified"
+    },
+    {
+      "repository": "sgl-project/sglang",
+      "revision": "49f1a44ee348373d29c9292ea36cd45f054ba18a",
+      "reference_kind": "INHERITED_SOURCE_PIN_DECLARED",
+      "root_license": "Apache-2.0",
+      "tree_entries": 14042,
+      "tree_truncated": false,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+          "bytes": 11346,
+          "mode": "100644"
+        },
+        {
+          "path": "docs/LICENSE",
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "mode": "100644"
+        },
+        {
+          "path": "python/sglang/kernels/aot/LICENSE",
+          "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+          "bytes": 11346,
+          "mode": "100644"
+        },
+        {
+          "path": "python/sglang/kernels/jit/csrc/deep_select/vendor/LICENSE",
+          "blob_sha": "5c48bdc9f6ef95f725096ff5434012da927b516f",
+          "bytes": 1065,
+          "mode": "100644"
+        },
+        {
+          "path": "python/sglang/kernels/ops/attention/flash_attn/cute/LICENSE",
+          "blob_sha": "5860e4b33f3d9d85fc636137c559331d51783a5b",
+          "bytes": 1558,
+          "mode": "100644"
+        },
+        {
+          "path": "sgl-model-gateway/LICENSE",
+          "blob_sha": "ea5b60640b01f74e295037aa8a6b7d4ea278a739",
+          "bytes": 10,
+          "mode": "120000"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE"
+      ],
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "9c422689c8f5c317c7c65153b1209349ec57007e",
+        "url": "https://github.com/sgl-project/sglang/blob/49f1a44ee348373d29c9292ea36cd45f054ba18a/LICENSE"
+      },
+      "scope": "source notice only; image/wheel linkage and third-party rights unverified"
+    },
+    {
+      "repository": "ggml-org/llama.cpp",
+      "revision": "6c59c40076c00eab49754dc955d7652d93f9e125",
+      "reference_kind": "INHERITED_SOURCE_PIN_DECLARED",
+      "root_license": "MIT",
+      "tree_entries": 4063,
+      "tree_truncated": false,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "e7dca554bcb802f98408383a864404e3aa4eacca",
+          "bytes": 1078,
+          "mode": "100644"
+        },
+        {
+          "path": "cmake/license.cmake",
+          "blob_sha": "de066603ba5e99d0ae4633647e69ef435f6824fd",
+          "bytes": 1445,
+          "mode": "100644"
+        },
+        {
+          "path": "gguf-py/LICENSE",
+          "blob_sha": "76f67efdc6470081b512a8db5bf2b1d4962d9c3c",
+          "bytes": 1072,
+          "mode": "100644"
+        },
+        {
+          "path": "licenses/LICENSE-jsonhpp",
+          "blob_sha": "b5a10275c1cdff6d2d1b4d84f51922d42499dec5",
+          "bytes": 1075,
+          "mode": "100644"
+        },
+        {
+          "path": "tools/ui/src/lib/vendors/big-integer/LICENSE",
+          "blob_sha": "3ce22da38ff6f4c76047a72094eb431619df2b72",
+          "bytes": 1234,
+          "mode": "100644"
+        },
+        {
+          "path": "tools/ui/src/lib/vendors/decimal.js/LICENCE.md",
+          "blob_sha": "57740b9d4d86aedf5d518f2f363d5cf192c54127",
+          "bytes": 1104,
+          "mode": "100644"
+        },
+        {
+          "path": "tools/ui/src/lib/vendors/nerdamer-prime/LICENSE",
+          "blob_sha": "1a62b421bd34fcdfad484de50d955e3065230787",
+          "bytes": 1073,
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/cpp-httplib/LICENSE",
+          "blob_sha": "3e5ed359a2bb16f52c383745c25f14bb7a81c9e4",
+          "bytes": 1075,
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/hash/rotate-bits/LICENSE.md",
+          "blob_sha": "4a07c57f26755bfe13453ad4a23f8ebb8b3d3d92",
+          "bytes": 1088,
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/hash/sha256/LICENSE",
+          "blob_sha": "950b19483ab03709fc810c59a76c24666b99dab2",
+          "bytes": 41,
+          "mode": "100644"
+        },
+        {
+          "path": "vendor/hash/xxhash/LICENSE",
+          "blob_sha": "e4c5da7234eca7baad9a46f0b144e49ccad2e500",
+          "bytes": 1389,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "gguf-py/LICENSE",
+        "vendor/hash/sha256/LICENSE",
+        "vendor/hash/xxhash/LICENSE"
+      ],
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "e7dca554bcb802f98408383a864404e3aa4eacca",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/6c59c40076c00eab49754dc955d7652d93f9e125/LICENSE"
+      },
+      "scope": "source notice only; image/wheel linkage and third-party rights unverified"
+    },
+    {
+      "repository": "MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark",
+      "revision": "9d5ad0d9143afea23876a37e557eddc2b4670fc4",
+      "reference_kind": "INHERITED_SOURCE_PIN_DECLARED",
+      "root_license": "Apache-2.0",
+      "tree_entries": 16569,
+      "tree_truncated": false,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "mode": "100644"
+        },
+        {
+          "path": "NOTICE",
+          "blob_sha": "1b813c9ebfa20f0ac957969e4dc049e531821b4f",
+          "bytes": 754,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/NOTICE",
+          "blob_sha": "50e45b9ac90ea00ca45ab7afbdf3590b696e53d1",
+          "bytes": 356,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/build/voice/NOTICE.txt",
+          "blob_sha": "35fd94a3aff0503563efbedb279c9874d7b3b749",
+          "bytes": 1189,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/mobile/vendor/braces/LICENSE",
+          "blob_sha": "9af4a67d206f24ecdbb5fdff2839041ca0bbd346",
+          "bytes": 1091,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/mobile/vendor/decode-uri-component/LICENSE",
+          "blob_sha": "8dbcd5316fa58e19e4ce1b736f0357c9a81d5279",
+          "bytes": 1139,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/mobile/vendor/node-forge/LICENSE",
+          "blob_sha": "2b48a95b25f7467d267257a7c3ba9ebd4f9fd8ed",
+          "bytes": 17972,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/mobile/vendor/sprintf-js/LICENSE",
+          "blob_sha": "663ac52e4d8cd9eaf2a25080f3d0545f798b877c",
+          "bytes": 1518,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/mobile/vendor/tensorfold-kokoro-phonemizer/LICENSE",
+          "blob_sha": "814d6fdf8bc13feebd6f503bf1c3580c22d8af54",
+          "bytes": 1067,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/app/src/components/notice-accessibility.test.tsx",
+          "blob_sha": "c406e0dea4f8a8ccbcd81cc356cc51f5674f8603",
+          "bytes": 3868,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/web/LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/web/NOTICE",
+          "blob_sha": "e9836e0b3a1d1b36d0e073a7a5ee2b51579dfdb6",
+          "bytes": 2154,
+          "mode": "100644"
+        },
+        {
+          "path": "TensorFold/zig/src/server/fixtures/deepseek_v41_encoder/LICENSE",
+          "blob_sha": "c1f7a78e89e4e4dc7b86664c3b3c76eb5eee1785",
+          "bytes": 1065,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "NOTICE",
+        "TensorFold/LICENSE",
+        "TensorFold/NOTICE",
+        "TensorFold/web/NOTICE",
+        "TensorFold/app/build/voice/NOTICE.txt"
+      ],
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "url": "https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark/blob/9d5ad0d9143afea23876a37e557eddc2b4670fc4/LICENSE"
+      },
+      "scope": "source notice only; image/wheel linkage and third-party rights unverified"
+    }
+  ]
+}

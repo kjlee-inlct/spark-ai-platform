@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "audit_input_commit": "48ad1710b67bcffbdf9f606905147e257b1a9f5d",
+  "observed_date": "2026-12-13",
+  "scope": "P0.5-3 version tag source comparison; not an image or wheel provenance attestation",
+  "records": [
+    {
+      "repository": "BerriAI/litellm",
+      "observed_tag": "v1.108.0",
+      "revision": "b48077ff9ef6b14dd3f188d020ee7f40e2c5ebca",
+      "tag_object_type": "commit",
+      "reference_kind": "DECLARED_VERSION_SOURCE_COMPARISON",
+      "tree_entries": 17141,
+      "tree_truncated": false,
+      "root_license": "MIT_WITH_ENTERPRISE_EXCEPTION",
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "3bfef5bae9b48c334acf426d5b7f21bc1913aab9",
+          "bytes": 1419,
+          "mode": "100644"
+        },
+        {
+          "path": "enterprise/LICENSE.md",
+          "blob_sha": "c8607439adfe19df15cf78a04e5964237a89b9bc",
+          "bytes": 2223,
+          "mode": "100644"
+        },
+        {
+          "path": "license_cache.json",
+          "blob_sha": "dc061b48f4f9634da6d30a792e0e4bf30efe6f73",
+          "bytes": 72782,
+          "mode": "100644"
+        },
+        {
+          "path": "litellm-proxy-extras/LICENSE",
+          "blob_sha": "3bfef5bae9b48c334acf426d5b7f21bc1913aab9",
+          "bytes": 1419,
+          "mode": "100644"
+        },
+        {
+          "path": "terraform/provider/LICENSE",
+          "blob_sha": "967d4ac9b42751c871b1295b3bcb12e54be82784",
+          "bytes": 1610,
+          "mode": "100644"
+        },
+        {
+          "path": "tests/code_coverage_tests/license_cache.json",
+          "blob_sha": "e7b1157a2405bd149aee005b8339eca19426054e",
+          "bytes": 49245,
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/ui/tests/proxy-admin/license.spec.ts",
+          "blob_sha": "37a0e324f272162cadf4cd6aa94e24cf32b4b73e",
+          "bytes": 1584,
+          "mode": "100644"
+        },
+        {
+          "path": "ui/litellm-dashboard/src/utils/licenseUtils.test.ts",
+          "blob_sha": "58ab69c5c2122dccac691289eb0cb44c6571d4e7",
+          "bytes": 2270,
+          "mode": "100644"
+        },
+        {
+          "path": "ui/litellm-dashboard/src/utils/licenseUtils.ts",
+          "blob_sha": "2db5bc60f79fa7dd4c882bf33b098c93e97b1c82",
+          "bytes": 1259,
+          "mode": "100644"
+        },
+        {
+          "path": "vscode-extension/LICENSE",
+          "blob_sha": "dd11dc523500992ecbce9bffb20f532b884c094c",
+          "bytes": 1065,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "enterprise/LICENSE.md",
+        "terraform/provider/LICENSE",
+        "vscode-extension/LICENSE",
+        "litellm-proxy-extras/LICENSE",
+        "license_cache.json"
+      ],
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "3bfef5bae9b48c334acf426d5b7f21bc1913aab9",
+        "url": "https://github.com/BerriAI/litellm/blob/b48077ff9ef6b14dd3f188d020ee7f40e2c5ebca/LICENSE"
+      },
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "repository": "vllm-project/vllm",
+      "observed_tag": "v0.20.0",
+      "revision": "88d34c6409e9fb3c7b8ca0c04756f061d2099eb1",
+      "tag_object_type": "commit",
+      "reference_kind": "DECLARED_VERSION_SOURCE_COMPARISON",
+      "tree_entries": 5282,
+      "tree_truncated": false,
+      "root_license": "Apache-2.0",
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE"
+      ],
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "url": "https://github.com/vllm-project/vllm/blob/88d34c6409e9fb3c7b8ca0c04756f061d2099eb1/LICENSE"
+      },
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "repository": "vllm-project/vllm",
+      "observed_tag": "v0.29.0",
+      "revision": "98dff2a81d747d1dba01a47f939f48c3526d4206",
+      "tag_object_type": "commit",
+      "reference_kind": "DECLARED_VERSION_SOURCE_COMPARISON",
+      "tree_entries": 7706,
+      "tree_truncated": false,
+      "root_license": "Apache-2.0",
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "mode": "100644"
+        },
+        {
+          "path": "vllm/third_party/flash_linear_attention/LICENSE",
+          "blob_sha": "559c4d95cdff5c448233984c1a43417b77cd97d6",
+          "bytes": 1085,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "vllm/third_party/flash_linear_attention/LICENSE"
+      ],
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "url": "https://github.com/vllm-project/vllm/blob/98dff2a81d747d1dba01a47f939f48c3526d4206/LICENSE"
+      },
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    }
+  ]
+}

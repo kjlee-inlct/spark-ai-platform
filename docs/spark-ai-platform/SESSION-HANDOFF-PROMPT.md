@@ -1,6 +1,10 @@
 # Next session handoff
 
-## 최신 인수인계 (2026-12-13)
+## 최신 인수인계 (2026-12-14)
+
+P0.5는 사용자 승인된 SOURCE_ONLY 정적 감사 범위에서 8/8 DONE(단계 4 제한 수용). [CURRENT](workflow/CURRENT.md), [종료 근거](audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md) 및 원격 PR #6을 확인한다. 최종 종료 head의 필수 CI/검토/충돌 조건 충족 후 merge commit 통합하고 develop SHA 및 CI를 검증한다. 통합되었다면 P0.5를 반복하지 말고 P0.6의 [첫 미완료 체크리스트](plans/P0.6-lane-mapping/implement_plan.md)를 재개한다. [G1~G8 권리 게이트](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)는 실제 채택 전 적용한다. 운영 NOT_CERTIFIED, 신규 제품 시험 NOT_RUN.
+
+## 이전 최신 인수인계 (2026-12-13; 이력)
 
 P0.4는 합의된 SOURCE_ONLY 문서 범위에서 8/8 DONE. [CURRENT](workflow/CURRENT.md)와 [종료 계획](plans/P0.4-safety-audit/implement_plan.md), 원격 PR #5를 먼저 확인한다. 활성 개발 Task 및 브랜치는 NONE. 종료 체크포인트 `6281d6510c5ae2897260e9ba2ffe67e409c53a4e`의 platform-ci 48999828446 SUCCESS 확인. 이 인수인계 정합성 갱신 head의 필수 CI/검토/충돌 조건을 확인한 뒤 사용자 승인에 따른 PR #5 통합 및 원격 검증만 수행한다. 이미 통합되었다면 P0.4를 재개하지 않는다. P0.5 TODO, 사용자 별도 지시 전 착수/브랜치 생성 금지. [위험 등록부](audits/RISK-REGISTER.md), [분석 인덱스](audits/source-analysis/README.md), [연구 인덱스](research/README.md)를 보존한다. 운영 NOT_CERTIFIED 및 신규 시험 NOT_RUN 유지.
 

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "audit_input_commit": "8be5aece0ebea382fc0daa82b81c0ea51b6df17e",
+  "observed_date": "2026-12-13",
+  "scope": "P0.5-3 floating source comparison only; not adoption or artifact attestation",
+  "records": [
+    {
+      "repository": "mostlygeek/llama-swap",
+      "observed_branch": "main",
+      "revision": "8f8413de8d3e1ae71ea4c461dc7d638523e37fd9",
+      "reference_kind": "FLOATING_SOURCE_COMPARISON_ONLY",
+      "tree_entries": 1351,
+      "tree_truncated": false,
+      "root_license": "MIT",
+      "root_license_evidence": {
+        "path": "LICENSE.md",
+        "blob_sha": "6dbacecf76aeb0b0006d4841932983c9944ecab8",
+        "url": "https://github.com/mostlygeek/llama-swap/blob/8f8413de8d3e1ae71ea4c461dc7d638523e37fd9/LICENSE.md"
+      },
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob_sha": "6dbacecf76aeb0b0006d4841932983c9944ecab8",
+          "bytes": 1075,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE.md"
+      ],
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "repository": "ollama/ollama",
+      "observed_branch": "main",
+      "revision": "1d3e7b7cc6b70af7816cf832f30f6901d66a06bb",
+      "reference_kind": "FLOATING_SOURCE_COMPARISON_ONLY",
+      "tree_entries": 2150,
+      "tree_truncated": false,
+      "root_license": "MIT",
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "8e3dc978a7ca8c53f56bbedc5b558116140fc02e",
+        "url": "https://github.com/ollama/ollama/blob/1d3e7b7cc6b70af7816cf832f30f6901d66a06bb/LICENSE"
+      },
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "8e3dc978a7ca8c53f56bbedc5b558116140fc02e",
+          "bytes": 1058,
+          "mode": "100644"
+        },
+        {
+          "path": "app/dialog/LICENSE",
+          "blob_sha": "75bff9f67445e78a2415b973a61b42ac9d1bd5a7",
+          "bytes": 750,
+          "mode": "100644"
+        },
+        {
+          "path": "cmake/generate_go_license.cmake",
+          "blob_sha": "5bb4b8293f08babb334299d6a64885243adc0fce",
+          "bytes": 3038,
+          "mode": "100644"
+        },
+        {
+          "path": "cmd/bench/prompts/LICENSE",
+          "blob_sha": "4f14854c3243516f3de1487a60f14882874d7e3a",
+          "bytes": 1083,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "app/dialog/LICENSE",
+        "cmd/bench/prompts/LICENSE"
+      ],
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "repository": "spark-arena/sparkrun",
+      "observed_branch": "main",
+      "revision": "593e3920ca2f74b8aa1cd59446ccbc4eeb307307",
+      "reference_kind": "FLOATING_SOURCE_COMPARISON_ONLY",
+      "tree_entries": 1246,
+      "tree_truncated": false,
+      "root_license": "Apache-2.0",
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "0811bcca04752935b5624041d8caca0c3ae4a93d",
+        "url": "https://github.com/spark-arena/sparkrun/blob/593e3920ca2f74b8aa1cd59446ccbc4eeb307307/LICENSE"
+      },
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "0811bcca04752935b5624041d8caca0c3ae4a93d",
+          "bytes": 10763,
+          "mode": "100644"
+        },
+        {
+          "path": "sparkrun-openclaw-plugin/LICENSE",
+          "blob_sha": "0811bcca04752935b5624041d8caca0c3ae4a93d",
+          "bytes": 10763,
+          "mode": "100644"
+        },
+        {
+          "path": "src/sparkrun/orchestration/executors/seccomp/LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "mode": "100644"
+        },
+        {
+          "path": "src/sparkrun/plugins/lil/LICENSE",
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "mode": "100644"
+        },
+        {
+          "path": "src/sparkrun/plugins/oci_relay/COPYRIGHT",
+          "blob_sha": "ebf2252e081bb2f0975433f7328811e8eaca7da1",
+          "bytes": 113,
+          "mode": "100644"
+        },
+        {
+          "path": "src/sparkrun/plugins/oci_relay/LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "sparkrun-openclaw-plugin/LICENSE",
+        "src/sparkrun/orchestration/executors/seccomp/LICENSE",
+        "src/sparkrun/plugins/lil/LICENSE",
+        "src/sparkrun/plugins/oci_relay/COPYRIGHT",
+        "src/sparkrun/plugins/oci_relay/LICENSE"
+      ],
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "repository": "spark-arena/recipe-registry",
+      "observed_branch": "main",
+      "revision": "2fa1e7e17c9549d50738156b0ad09198c1a342a8",
+      "reference_kind": "FLOATING_SOURCE_COMPARISON_ONLY",
+      "tree_entries": 138,
+      "tree_truncated": false,
+      "root_license": "MIT",
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "6b269484c470a40fde22db3de7ef9974e1077bbf",
+        "url": "https://github.com/spark-arena/recipe-registry/blob/2fa1e7e17c9549d50738156b0ad09198c1a342a8/LICENSE"
+      },
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "6b269484c470a40fde22db3de7ef9974e1077bbf",
+          "bytes": 1072,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE"
+      ],
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    },
+    {
+      "repository": "eugr/spark-vllm-docker",
+      "observed_branch": "main",
+      "revision": "cac2c3a92d1f2077976f5f7dfe9b4d97becb9337",
+      "reference_kind": "FLOATING_SOURCE_COMPARISON_ONLY",
+      "tree_entries": 383,
+      "tree_truncated": false,
+      "root_license": "MIT",
+      "root_license_evidence": {
+        "path": "LICENSE",
+        "blob_sha": "025ec78b7b83679234e075ea047bc955b2eb7f4a",
+        "url": "https://github.com/eugr/spark-vllm-docker/blob/cac2c3a92d1f2077976f5f7dfe9b4d97becb9337/LICENSE"
+      },
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "blob_sha": "025ec78b7b83679234e075ea047bc955b2eb7f4a",
+          "bytes": 1075,
+          "mode": "100644"
+        },
+        {
+          "path": "mods/inkling-sm12-paged-kv/vendor/inkling_sm120_fa4/LICENSE",
+          "blob_sha": "5860e4b33f3d9d85fc636137c559331d51783a5b",
+          "bytes": 1558,
+          "mode": "100644"
+        },
+        {
+          "path": "tests/fixtures/b12x-cache-integrity/LICENSE",
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "mode": "100644"
+        }
+      ],
+      "directly_read_paths": [
+        "LICENSE",
+        "mods/inkling-sm12-paged-kv/vendor/inkling_sm120_fa4/LICENSE",
+        "tests/fixtures/b12x-cache-integrity/LICENSE"
+      ],
+      "artifact_source_binding": "UNVERIFIED",
+      "adoption": "NOT_AUTHORIZED_BY_THIS_MANIFEST"
+    }
+  ]
+}
