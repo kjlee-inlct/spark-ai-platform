@@ -46,3 +46,5 @@
 | [P0.4 범위·누락 후보·이전 수용 게이트](SA-INDEX-HISTORY-03-P0.4-GATES.md) | 85–122 | 7067 |
 | [P0.4 부분 분석 A~F-B2-B](SA-INDEX-HISTORY-04-P0.4-CHECKPOINTS.md) | 123–163 | 11854 |
 | [P0.4 F/G/H·수용 정정·위험·종료](SA-INDEX-HISTORY-05-P0.4-CLOSURE.md) | 164–188 | 8289 |
+
+2026-12-14 P0.6-4: 기존 SA-01/02/03/05/06/09 근거 재사용, 43개 고유 명시 path/blob 일치, 추가 선별 조회. [Adapter 및 제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md). SA 상태 및 이전 실패/미확인 범위 유지; 신규 시험 NOT_RUN.

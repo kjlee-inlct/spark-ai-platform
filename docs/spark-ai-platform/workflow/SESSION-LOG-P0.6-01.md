@@ -38,3 +38,7 @@ P0.6-3 부분 진행: 입력 7d1641e1ad38e40a623d27856b189173b46e2e52, platform-
 ## 2026-12-14 — P0.6-3 수용
 P0.6-3 DONE (정적 실행/자원 매핑 범위): 입력 45690edb075f013e617948ff8a19ef7eef2faaa6, platform-ci 49224057018 SUCCESS. 22개 Lane unit 본문 및 추가 template/launcher 4개 선별 조회, 29/29 switch target의 registry 지도·boxmem·switch parser 일치, 64GB 허용 Lane 3개 및 heavy target 2개 제한 확인. 실행 인자·preflight·stop·engine별 자원 계약 및 UNKNOWN 기록. P0.6 3/7, 다음 P0.6-4 호환 Adapter 및 중복 제어 경로. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 근거](../audits/LANE-CONTRACT-MAP-P0.6-3-EXECUTION.md). 기존 선언 지도 유지. 제품 변경 없음.
+
+## 2026-12-14 — P0.6-4 수용
+P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998eca7da86e390b4ef5636741a964e0fe995, platform-ci 49224497604 SUCCESS. 22/22 Lane을 8개 Adapter 군에 연결, 12개 주요 제어 경로군 및 목표 권한·위험·후속 책임 기록. 기존 명시 path/blob 43/43 일치. P0.6 4/7, 다음 P0.6-5 ADR 4종 상세 작성·수용. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 근거](../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md). 원격에서 이미 완료된 단계 3 및 CI를 확인한 뒤 이어서 진행. 기존 권리 게이트·위험·P0.8 TODO 유지, ADR PROPOSED 유지.

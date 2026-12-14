@@ -2,6 +2,10 @@
 
 ## 최신 인수인계 (2026-12-14)
 
+P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998eca7da86e390b4ef5636741a964e0fe995, platform-ci 49224497604 SUCCESS. 22/22 Lane을 8개 Adapter 군에 연결, 12개 주요 제어 경로군 및 목표 권한·위험·후속 책임 기록. 기존 명시 path/blob 43/43 일치. P0.6 4/7, 다음 P0.6-5 ADR 4종 상세 작성·수용. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [Adapter 및 제어권 지도](audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [단계 3 근거](audits/LANE-CONTRACT-MAP-P0.6-3-EXECUTION.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
+
+## P0.6-2 SA-11 인수인계 (이력)
+
 P0.6-2 DONE (SA-03/07/11 정적 체크포인트), P0.6 2/7. SA-11 제품 문서 12개·계약 6종·ADR 입력 4종 대조, SA11-GAP01~05를 후속 기존 단계에 연결. 문서 21 Lane vs registry 22 선언 차이 및 OCR/CPU side-service, 실행권한·Gateway·증거 경계 기록. 다음 P0.6-3 전체 Lane 실행/자원 기능 매핑. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [SA-11](audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
 
 ## P0.6-2 SA-07 인수인계 (이력)
