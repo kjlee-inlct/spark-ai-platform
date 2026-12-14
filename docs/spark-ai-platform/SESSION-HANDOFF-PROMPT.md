@@ -2,6 +2,10 @@
 
 ## 최신 인수인계 (2026-12-14)
 
+P0.6-2 DONE (SA-03/07/11 정적 체크포인트), P0.6 2/7. SA-11 제품 문서 12개·계약 6종·ADR 입력 4종 대조, SA11-GAP01~05를 후속 기존 단계에 연결. 문서 21 Lane vs registry 22 선언 차이 및 OCR/CPU side-service, 실행권한·Gateway·증거 경계 기록. 다음 P0.6-3 전체 Lane 실행/자원 기능 매핑. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [SA-11](audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
+
+## P0.6-2 SA-07 인수인계 (이력)
+
 P0.6 1/7, 단계 2 부분 진행: SA-03/07 REVIEWED. SA-07 실제 파일 4개 조회, 기존 Recipe 2 Lane/1 engine/9 builtin과 Registry 22 Lane 경계, identity/검증/관측/activation/증거 계약 입력 SA07-GAP01~05 기록. 다음 SA-11 문서·계약 정합성. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [SA-07](audits/source-analysis/SA-07-REGISTRY-RECIPES.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
 
 ## P0.6-2 SA-03 인수인계 (이력)

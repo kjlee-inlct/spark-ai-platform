@@ -1,6 +1,6 @@
 # P0.6 — Lane mapping and ADRs
 
-Status: IN_PROGRESS (1/7; second item partial — SA-03/07 reviewed). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (2/7; source checkpoint DONE). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Map inherited lanes and decisions into proposed contracts.
@@ -10,7 +10,7 @@ Read audits, lanes/ scripts, systemd templates, dashboard/lifecycle.py, contract
 
 ## Implementation checklist
 - [x] [외부 비교 분석](../../research/README.md)의 C-01~C-10 및 D-01~D-04를 P0.5 검증 근거와 대조하여 채택/미채택, 단일 실행 권한, Recipe, Gateway 및 migration ADR에 연결한다. 원래 비교 기록을 보존한다.
-- [ ] 소스 분석 체크포인트 (SA-03, SA-07, SA-11): Lane 매핑 및 ADR 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진별 차이 및 기존 계약.
+- [x] 소스 분석 체크포인트 (SA-03, SA-07, SA-11): Lane 매핑 및 ADR 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진별 차이 및 기존 계약.
 - [ ] Map all lanes and unique execution/resource capabilities.
 - [ ] Identify compatibility adapters and duplicate control paths.
 - [ ] Write ADRs for Alzeo base, single authority, universal recipe and gateway.
@@ -34,6 +34,8 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 2026-12-14: 입력 ebc3e4611b37dd28676297fe348ccae8e6984672 / platform-ci 49204640098 SUCCESS. P0.6 1/7, 단계 2 부분 진행: SA-03 REVIEWED (엔진 공통 helper 6개 관련 범위 직접 검토, 기존 lanes/경로+blob 39/39 동일 확인). Registry 22개 Lane 선언, 엔진별 준비/실행/관측 경계 및 Adapter 계약 차이 기록. 다음 SA-07 registry/recipe, 이후 SA-11. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [SA-03 상세](../../audits/source-analysis/SA-03-ENGINE-ADAPTERS.md). 기존 체크리스트 유지.
 
 2026-12-14: 입력 1697db7ba218203686830191ecfe8c1795986d15 / platform-ci 49213244430 SUCCESS. P0.6 1/7, 단계 2 부분 진행: SA-03/07 REVIEWED. SA-07 실제 파일 4개 조회, 기존 Recipe 2 Lane/1 engine/9 builtin과 Registry 22 Lane 경계, identity/검증/관측/activation/증거 계약 입력 SA07-GAP01~05 기록. 다음 SA-11 문서·계약 정합성. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [SA-07 상세](../../audits/source-analysis/SA-07-REGISTRY-RECIPES.md). 기존 체크리스트 유지.
+
+2026-12-14: 입력 ea5c0000e2b7f6640a74b95af758815eae53faa1 / platform-ci 49215657226 SUCCESS. P0.6-2 DONE (SA-03/07/11 정적 체크포인트), P0.6 2/7. SA-11 제품 문서 12개·계약 6종·ADR 입력 4종 대조, SA11-GAP01~05를 후속 기존 단계에 연결. 문서 21 Lane vs registry 22 선언 차이 및 OCR/CPU side-service, 실행권한·Gateway·증거 경계 기록. 다음 P0.6-3 전체 Lane 실행/자원 기능 매핑. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [SA-11 상세 및 단계 2 수용](../../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md). 단계 3~7 미완료 유지.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

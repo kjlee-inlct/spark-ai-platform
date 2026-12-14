@@ -26,3 +26,7 @@ P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515
 ## 2026-12-14 — P0.6-2 SA-07 검토
 입력 `1697db7ba218203686830191ecfe8c1795986d15`, platform-ci 49213244430 SUCCESS. P0.6 1/7, 단계 2 부분 진행: SA-03/07 REVIEWED. SA-07 실제 파일 4개 조회, 기존 Recipe 2 Lane/1 engine/9 builtin과 Registry 22 Lane 경계, identity/검증/관측/activation/증거 계약 입력 SA07-GAP01~05 기록. 다음 SA-11 문서·계약 정합성. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 근거](../audits/source-analysis/SA-07-REGISTRY-RECIPES.md). 실제 관련 줄 조회 및 계약 대조, 기존 감사/위험 근거 재사용, 문서만 갱신. P0.8 TODO 유지.
+
+## 2026-12-14 — P0.6-2 SA-11 및 단계 수용
+입력 `ea5c0000e2b7f6640a74b95af758815eae53faa1`, platform-ci 49215657226 SUCCESS. P0.6-2 DONE (SA-03/07/11 정적 체크포인트), P0.6 2/7. SA-11 제품 문서 12개·계약 6종·ADR 입력 4종 대조, SA11-GAP01~05를 후속 기존 단계에 연결. 문서 21 Lane vs registry 22 선언 차이 및 OCR/CPU side-service, 실행권한·Gateway·증거 경계 기록. 다음 P0.6-3 전체 Lane 실행/자원 기능 매핑. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 근거](../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md). 6개 계약 및 4개 ADR 초안의 상태 변경 없음. 기존 위험·권리 게이트 및 P0.8 TODO 보존. 다음 Lane map 단계 3.
