@@ -1,6 +1,6 @@
 # SA-10 - 외부 소스·이미지·라이선스
 
-상태: REVIEWED / SOURCE_ONLY (P0.5-2 분석 범위; 권리 미확인 유지).
+상태: REVIEWED / SOURCE_ONLY (P0.5 정적 분석 범위; 권리 미확인 유지).
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 39a791779dfb589afa770bad5fcfffa0d4b5566a (부분 A; 아래 초기 템플릿은 이력).
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
@@ -41,3 +41,6 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [부분 B — Pin/Mirror 및 이미지 출처](SA-10-PROVENANCE-LICENSE-P0.5-2-B.md). 2026-12-13 P0.5-2 부분 B: 입력 62f000b46c08f4a3178d2625b7e20f1e3c362107, CI 49006672599 SUCCESS, PR #6 Draft. Pin/Mirror·이미지 patch/overlay 18개 고유 경로 본문 조회, 날짜 기반 mirror 허용 조건과 이미지 권리 gate 차이, KDA/patch 출처 및 미확인 경계 기록. 다음 부분 C bench/UI 고지 및 인벤토리 대조. SA-10 IN_PROGRESS, 1/8, 신규 시험/복제/빌드/운영 변경 없음.
 
 [부분 C — Benchmark/UI 및 인벤토리](SA-10-PROVENANCE-LICENSE-P0.5-2-C.md). 2026-12-13 P0.5-2 부분 C 및 단계 2 수용: 입력 d9dbfac4c0420fcffb6c58ec7541d17fdd89d62e, CI 49050684439 SUCCESS, PR #6 Draft. Benchmark/UI 고지 9개 본문 조회, A–C 고유 34개, 인벤토리 47/47 blob 동일. SA-10 REVIEWED(출처·고정 참조·고지 분석 범위), P0.5 2/8. 외부 원문·파일별 권리 미완료, 다음 P0.5-3 pin/notice manifest. 제품/시험/운영 변경 없음.
+
+## P0.5-8 최종 수용
+[최종 정합성 및 종료](../EXTERNAL-SOURCE-AUDIT-P0.5-8.md), [후속 채택 게이트](../EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 입력 f13ca8fa7091ee46131eafc2d8781343d0de84ba의 저장 근거 및 선별 인덱스 링크를 대조했다. 기존 P0.5-2 분석 근거와 실패 이력 유지, 단계 4 제한 수용과 실제 권리 미확정/채택 차단 유지. 신규 제품 소스 및 시험 없음. SA-03/07/11의 후속 검토는 P0.6 책임이다.

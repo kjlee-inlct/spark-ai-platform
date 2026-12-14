@@ -20,7 +20,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | GOV-02 | `docs/gov-02-task-closure` | [GOV-02] docs: Task 종료 정합성 정정 | P0.2 | 정정 PR 통합 대상 |
 | P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2,GOV-02 | PR #3 종료 산출물 수용 / 통합 대상 (원격 확인) |
 | P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | DONE / PR #5 MERGED |
-| P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | IN_PROGRESS / PR #6 Draft |
+| P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 종료 수용·통합 대상 (원격 확인) |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | PLANNED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | PLANNED |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.7 | PLANNED umbrella |
@@ -89,3 +89,7 @@ P0.4-8은 상위 P0.4 내부 단계(외부 비교 분석 보존)이며 동일 �
 
 
 2026-12-13 P0.5-1 부분 대조 A: 입력 4bb69b4cd672a5d2a56d2d019c2028a349727109, PR #6 OPEN Draft, platform-ci 49002995392 SUCCESS. 외부 고정 revision 18개 파일(각 원본 6개)의 blob/선언 행/직접 import 근거 기록. 전체 함수 및 파일별 권리 감사 아님. 0/8 유지. 다음 Studio benchmark/agent/engine 및 Orchestration launcher/guard/recipe 후보, Alzeo 기존 SA 범주 대조. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-14 P0.5 통합 전 종료
+2026-12-14 P0.5-8: 입력 f13ca8fa7091ee46131eafc2d8781343d0de84ba, platform-ci 49202488501 SUCCESS. PR #6은 develop 기준 53 commits ahead/0 behind, 105개 변경(Markdown 99/감사 JSON 6), 삭제 및 제품 변경 없음. manifest 6/6 JSON parse, pin 16개/고지 85개/구조 오류 0, 후보 ID 24/24 및 게이트 8개, 선별 문서 상대 링크 160/160 유효. SA-10 및 감사 인덱스·인수인계 최신화. P0.5 DONE 8/8 (단계 4 제한 수용 포함), 실제 채택 권리 게이트 미통과 및 운영 NOT_CERTIFIED. 신규 제품 시험 NOT_RUN. 최종 종료 commit의 CI/검토 후 PR #6 통합; 이후 P0.6 첫 체크리스트.
+[최종 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md). 실제 Merge 결과는 원격 PR 기록 참조.

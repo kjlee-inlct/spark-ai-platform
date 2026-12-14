@@ -1,6 +1,6 @@
 # P0.5 — External source and license audit
 
-Status: IN_PROGRESS. Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
+Status: DONE (SOURCE_ONLY audit deliverables; PR integration subject to live gates). Dependencies: P0.2. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Verify exact external source provenance and permissible reuse.
@@ -17,7 +17,7 @@ Read SOURCE-PROVENANCE.md, THIRD-PARTY-LICENSES.md, external repositories' licen
 - [x] Review diverged branches for provenance without merging. [분기 출처 근거](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-6.md).
 - [x] Record license gates and integration matrix updates. [게이트 및 추적](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md).
 
-- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+- [x] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 audits/EXTERNAL-SOURCE-AUDIT.md; provenance/license manifests.
@@ -29,7 +29,7 @@ audits/EXTERNAL-SOURCE-AUDIT.md; provenance/license manifests.
 Every unchecked item requires evidence before DONE. Verify exact input SHA, diff and appropriate negative/regression checks; preserve inherited behavior and unrelated files. Revert only owned changes through non-force commit if needed. Record actual test commands, exit code and unresolved checks. For future phases expand concrete subtasks and test cases before implementing.
 
 ## Evidence / blockers
-MIT metadata for base/Studio; Orchestration license unresolved.
+[최종 수용](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md). Orchestration 개별 허가 원문 및 제3자 권리, 실제 artifact/source, 모델·데이터·자산 권리 미확정; [G1~G8 채택 전 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md) 유지. 초기 MIT metadata 및 공개 Orchestration 라이선스 미확인 이력 보존.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
@@ -150,3 +150,5 @@ P0.5-5 DONE (5/8): [재사용 경로 분류](../../audits/EXTERNAL-SOURCE-AUDIT-
 P0.5-6 DONE (6/8): [분기 출처 감사](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-6.md). 실제 merge 없음. 다음 P0.5-7.
 
 P0.5-7 DONE (7/8): [게이트 및 통합 추적](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 실제 채택 승인 아님. 다음 P0.5-8.
+
+P0.5-8 DONE (8/8): [최종 정합성 검증 및 종료 근거](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md). PR #6 최종 head CI/검토 후 통합; 다음 P0.6.

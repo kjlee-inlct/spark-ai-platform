@@ -1,6 +1,6 @@
 # 외부 소스 감사 — P0.5
 
-상태: IN_PROGRESS / SOURCE_ONLY, P0.5-1~3 DONE, P0.5-4 DONE_WITH_LIMITATIONS, P0.5-5~7 DONE (7/8), 단계 1 직접 조회 42개. 현재 Task의 상세 감사 인덱스. [계획](../plans/P0.5-provenance/implement_plan.md), [D-03](../research/decisions/SOURCE-REUSE-CANDIDATES.md), [출처](../SOURCE-PROVENANCE.md), [라이선스](../THIRD-PARTY-LICENSES.md).
+상태: DONE / SOURCE_ONLY, P0.5-1~3 DONE, P0.5-4 DONE_WITH_LIMITATIONS, P0.5-5~8 DONE (8/8), 단계 1 직접 조회 42개. 현재 Task의 상세 감사 인덱스. [계획](../plans/P0.5-provenance/implement_plan.md), [D-03](../research/decisions/SOURCE-REUSE-CANDIDATES.md), [출처](../SOURCE-PROVENANCE.md), [라이선스](../THIRD-PARTY-LICENSES.md).
 
 단계 1의 A–D 근거는 아래 상세 파일에 보존한다. 단계 2 이후 신규 근거는 해당 단계의 별도 파일로 작성하고 이 인덱스의 링크/최신 상태만 갱신한다. 기존 파일을 삭제하거나 내용 요약으로 대체하지 않는다. 실제 권리·전이 의존성·모델·자산 검토는 후속 단계에서 수행하며 운영 NOT_CERTIFIED.
 
@@ -30,3 +30,6 @@ P0.5-2 SA-10 REVIEWED. [부분 A](source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-
 
 ## P0.5-7 수용
 [라이선스 게이트 및 통합 추적](EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 다음 P0.5-8.
+
+## P0.5-8 최종 수용
+[정합성 검증 및 통합 전 종료](EXTERNAL-SOURCE-AUDIT-P0.5-8.md). 실제 채택/배포 권리는 G1~G8에 이관, 다음 P0.6.
