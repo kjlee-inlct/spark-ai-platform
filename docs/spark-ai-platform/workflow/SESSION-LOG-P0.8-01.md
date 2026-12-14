@@ -6,3 +6,6 @@
 - 사용자 요청: 세부 계획 검토 결과의 문서 수정 및 분할. [상위 계획](../plans/P0.8-phase-closure/implement_plan.md), [공통 규칙](../plans/P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [외부 갱신](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [템플릿](../plans/TEMPLATE.md). 15개 기존 체크포인트/35개 child/8개 Phase 유지. P3 admission, P5 이전 provider는 검토 후보(확정 API 아님), 후속 계획의 선행 보강 및 -6/-7 구분. R-01~03 읽기 전용 관측 책임을 -1부터 명확화, 포팅/자동화 제외.
 - 계획 및 task.md/인수인계 과거 이력 분할. 원본 고정 SHA/Blob/줄/이동 범위 및 재결합 EXACT 검사, 기존 체크리스트/상태 및 상대 링크 의미 유지. [크기 등록부](DOCUMENT-SIZE-REGISTER.md). 새 제품/fixture/시험/외부 조회 없음. 원격 diff/CI 확인 대상.
 - P0.8 TODO 0/15 유지. 실제 P0.8-1 미착수. 다음 P0.8-1 선행 수용/입력·외부 관측. P1 착수 미충족, 제품/실기 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-15 — 준비 문서 layout 정정
+- 입력 e88aeedd8eb23d8f4eaa310a84918eeae1704417, PR #9 Draft, CI 49385750100 FAILURE. policy job 151996209579의 저장소 구조 및 링크 회귀시험에서 root TASK-HISTORY-01/02.md 허용 목록 위반 1건. 해당 파일을 workflow/로 이동, 링크 15개 재기준화 및 역변환 EXACT, 두 번째 파일 byte 동일. 원래 분할 기록/FAIL 및 검사 유지. 신규 CI 대기. P0.8 0/15, 다음 P0.8-1; 제품 시험 NOT_RUN.

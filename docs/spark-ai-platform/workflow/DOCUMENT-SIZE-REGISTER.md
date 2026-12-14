@@ -48,7 +48,9 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 | 대표 문서 | 이전 bytes | 변경 예정 bytes | 상세 |
 |---|---:|---:|---|
 | [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md) | 16390 | 13123 | [규칙](../plans/P0.8-phase-closure/PLANNING-RULES.md), [갱신](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [완료 기준](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md) |
-| [task.md](../../../task.md) | 32244 | 8859 | [이력 1](../../../TASK-HISTORY-01.md), [이력 2](../../../TASK-HISTORY-02.md) |
+| [task.md](../../../task.md) | 32244 | 8859 | [이력 1](TASK-HISTORY-01.md), [이력 2](TASK-HISTORY-02.md) |
 | [인수인계](../SESSION-HANDOFF-PROMPT.md) | 30598 | 3478 | [이력 1](../SESSION-HANDOFF-HISTORY-01.md), [이력 2](../SESSION-HANDOFF-HISTORY-02.md) |
 
 신규/이동 상세의 크기: PLANNING-RULES.md 9839 bytes; UPSTREAM-REVIEW-PLAN.md 3707 bytes; CHECKPOINT-ACCEPTANCE.md 6005 bytes; TASK-HISTORY-01.md 13776 bytes; TASK-HISTORY-02.md 10555 bytes; SESSION-HANDOFF-HISTORY-01.md 9092 bytes; SESSION-HANDOFF-HISTORY-02.md 18065 bytes. 16 KiB 이상 원문 이력은 추가 append 없이 보존하고 필요 시 재분할한다. 원격 diff 및 CI는 커밋 후 확인한다.
+
+2026-12-15 분할 위치 정정: 입력 e88aeedd8eb23d8f4eaa310a84918eeae1704417, CI 49385750100 FAILURE, policy job 151996209579 / tests/test_layout.py::test_approved_files_and_a_folder_per_role (root의 TASK-HISTORY-01/02.md 2개). 두 파일을 workflow/로 이동, 이력 1 상대 링크 15개만 docs/spark-ai-platform/ → ../ 재기준화(역변환 EXACT), 이력 2 byte 동일. 원본/최초 분할 blob 및 기록 보존. 이력 1 13476 bytes, 이력 2 10555 bytes. root 허용 목록/CI/제품 코드 변경 없음. 재검증은 신규 head에서 확인.
