@@ -2,6 +2,10 @@
 
 ## 최신 인수인계 (2026-12-14)
 
+P0.6 1/7, 단계 2 부분 진행: SA-03 REVIEWED (엔진 공통 helper 6개 관련 범위 직접 검토, 기존 lanes/경로+blob 39/39 동일 확인). Registry 22개 Lane 선언, 엔진별 준비/실행/관측 경계 및 Adapter 계약 차이 기록. 다음 SA-07 registry/recipe, 이후 SA-11. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [SA-03](audits/source-analysis/SA-03-ENGINE-ADAPTERS.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
+
+## P0.6-1 수용 인수인계 (이력)
+
 P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515d6fdd97f05a75ffa29dffa1731f5, platform-ci 49204272578 SUCCESS. C/D 14개·F01~F12·후보 24개·G1~G8 역매핑 정합성 확인, 누락/중복 후보 0. 예정 ADR 4개 입력 초안 생성(PROPOSED, 최종 작성/수용은 단계 5). 실제 권리 미통과/차단 및 기존 분기 판정 유지. 다음 P0.6-2 SA-03/07/11 소스 분석. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [계획](plans/P0.6-lane-mapping/implement_plan.md), [기술 선정](INTEGRATION-MATRIX.md). P0.8 TODO 및 순서 유지.
 
 ## P0.6 착수 인수인계 (이력)

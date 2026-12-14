@@ -1,6 +1,6 @@
 # P0.6 — Lane mapping and ADRs
 
-Status: IN_PROGRESS (1/7; first item DONE). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (1/7; second item partial — SA-03 reviewed). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Map inherited lanes and decisions into proposed contracts.
@@ -30,6 +30,8 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 2026-12-14: P0.6 0/7 (첫 체크리스트 부분 진행): C-01~C-10 및 D-01~D-04 14/14 입력과 ADR 예정 번호·기술 방향 연결. F01~F12별 상세 채택/제외·권리 게이트 대조 및 첫 체크리스트 수용 판단 남음. SA-03/07/11, Lane 매핑, ADR 파일, migration 미착수. 제품 변경 없음; 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [비교 입력 추적](../../INTEGRATION-MATRIX.md). 실제 권리 G1~G8 미통과 상태 유지. 신규 제품 시험 없음. 기존 체크리스트·수용 기준 변경 없음.
 
 2026-12-14: P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515d6fdd97f05a75ffa29dffa1731f5, platform-ci 49204272578 SUCCESS. C/D 14개·F01~F12·후보 24개·G1~G8 역매핑 정합성 확인, 누락/중복 후보 0. 예정 ADR 4개 입력 초안 생성(PROPOSED, 최종 작성/수용은 단계 5). 실제 권리 미통과/차단 및 기존 분기 판정 유지. 다음 P0.6-2 SA-03/07/11 소스 분석. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [기능별 선정 및 ADR 입력](../../INTEGRATION-MATRIX.md). 단계 5~7은 미완료 유지.
+
+2026-12-14: 입력 ebc3e4611b37dd28676297fe348ccae8e6984672 / platform-ci 49204640098 SUCCESS. P0.6 1/7, 단계 2 부분 진행: SA-03 REVIEWED (엔진 공통 helper 6개 관련 범위 직접 검토, 기존 lanes/경로+blob 39/39 동일 확인). Registry 22개 Lane 선언, 엔진별 준비/실행/관측 경계 및 Adapter 계약 차이 기록. 다음 SA-07 registry/recipe, 이후 SA-11. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [SA-03 상세](../../audits/source-analysis/SA-03-ENGINE-ADAPTERS.md). 기존 체크리스트 유지.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

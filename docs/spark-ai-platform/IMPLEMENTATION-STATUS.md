@@ -8,7 +8,7 @@
 | P0.4 | DONE 8/8, PR #5 MERGED | develop 5c5bfa09c519ea8690ab0dab507be0e5300f8426 / CI 49001461437 SUCCESS |
 | P0.5 | DONE 8/8, PR #6 MERGED | [최종 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), 단계 4 DONE_WITH_LIMITATIONS, 실제 채택 게이트 유지 |
 | SA08-F05 | CLOSED / PASS_SOURCE_ONLY | 원래 FAIL 이력 보존 |
-| P0.6 | IN_PROGRESS 1/7 (다음 SA-03/07/11) | [계획](plans/P0.6-lane-mapping/implement_plan.md), [비교 입력](INTEGRATION-MATRIX.md) |
+| P0.6 | IN_PROGRESS 1/7 (SA-03 검토, 다음 SA-07/11) | [계획](plans/P0.6-lane-mapping/implement_plan.md), [비교 입력](INTEGRATION-MATRIX.md) |
 | P0.7 | TODO | P1 최소 범위 및 수용 조건 |
 | P0.8 | TODO / 계획 등록 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
 | P1~P8 | TODO | P0.8 통합 후 순차 착수 |
@@ -16,7 +16,7 @@
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-14: P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515d6fdd97f05a75ffa29dffa1731f5, platform-ci 49204272578 SUCCESS. C/D 14개·F01~F12·후보 24개·G1~G8 역매핑 정합성 확인, 누락/중복 후보 0. 예정 ADR 4개 입력 초안 생성(PROPOSED, 최종 작성/수용은 단계 5). 실제 권리 미통과/차단 및 기존 분기 판정 유지. 다음 P0.6-2 SA-03/07/11 소스 분석. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+2026-12-14: P0.6 1/7, 단계 2 부분 진행: SA-03 REVIEWED (엔진 공통 helper 6개 관련 범위 직접 검토, 기존 lanes/경로+blob 39/39 동일 확인). Registry 22개 Lane 선언, 엔진별 준비/실행/관측 경계 및 Adapter 계약 차이 기록. 다음 SA-07 registry/recipe, 이후 SA-11. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [SA-03](audits/source-analysis/SA-03-ENGINE-ADAPTERS.md).
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
