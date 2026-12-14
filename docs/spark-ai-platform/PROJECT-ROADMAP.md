@@ -24,3 +24,5 @@ P0.1 기준선 및 문서 기록 (이번 작업). P0.2 파일 단위 inventory, 
 Execution tracking is canonical in [task.md](../../task.md), with [per-task implementation plans](plans/README.md) and [current cursor](workflow/CURRENT.md). Roadmap is phase-level design, not duplicate checklist.
 
 Phase 수용 조건은 해당 Phase의 별도 검증 목표이며 개별 Task PR Merge 조건과 동일하지 않다. 전체 CPU 회귀/운영 인증 미실행 자체는 일반 PR Merge 차단 사유가 아니다.
+
+각 Phase 종료 시 [다음 Phase 계획 재평가](workflow/AUTONOMOUS-DEVELOPMENT.md)를 수행한다. 실제 구현·검증 결과와 다음 계획의 차이만 보완하고 현재 Phase 수용/통합과 다음 Phase READY 판정을 구분한다. P0.8에서 정한 상세 계획도 매 전환에서 실제 근거에 맞춰 갱신하며 기존 승인/안전/검증 경계는 유지한다.

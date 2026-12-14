@@ -4,6 +4,7 @@
 - 직전 완료: P0.7 DONE 7/7, PR #8 MERGED, 최종 head 8a525f3a3f4f68e2906682d05b11cae1ff78989e / CI 49381518965 SUCCESS. [종료 보고서](../audits/P0.7-CLOSURE.md), [이력 로그](SESSION-LOG-P0.7-01.md). P0.6 및 이전 통합 기록 유지.
 - 다음 Task: P0.8 TODO 0/15, `docs/p0.8-phase-closure` 생성 확인. 기준 SHA 4c59987b62eb156a2bba320f8767c4088ffc1c35. PR #9 OPEN Draft. 준비 문서 분할 CI 49385750100 FAILURE(root layout), 이력 파일 위치 정정. 실제 단계 1 미착수. 신규 head/CI는 원격 확인.
 - [상위 계획](../plans/P0.8-phase-closure/implement_plan.md), [공통 규칙](../plans/P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [외부 갱신](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [현재 로그](SESSION-LOG-P0.8-01.md).
+- 공통 정책 보강: [자율 개발·Phase 전환](AUTONOMOUS-DEVELOPMENT.md), 계획/실패/변경/재개 판단 및 다음 Phase 계획 재평가. P0.8 기존 단계에 연결; 실제 수행 미착수.
 - 다음 정확 업무: P0.8-1 입력 기준선 및 선행 수용, 기존 P0/GOV 근거와 세 저장소의 읽기 전용 관측을 확인. 기존 근거 재사용, 전수 감사 반복 금지. P1 실제 구현/활성화는 P0.8 수용·통합 후. 제품/fixture/GB10 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 권리·위험·승인 게이트 유지.
 - 이전 P0.7 재개 기록: [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/4c59987b62eb156a2bba320f8767c4088ffc1c35/docs/spark-ai-platform/workflow/CURRENT.md); 상세는 [종료 보고서](../audits/P0.7-CLOSURE.md)와 해당 계획/로그.
 

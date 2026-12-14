@@ -9,3 +9,7 @@
 
 ## 2026-12-15 — 준비 문서 layout 정정
 - 입력 e88aeedd8eb23d8f4eaa310a84918eeae1704417, PR #9 Draft, CI 49385750100 FAILURE. policy job 151996209579의 저장소 구조 및 링크 회귀시험에서 root TASK-HISTORY-01/02.md 허용 목록 위반 1건. 해당 파일을 workflow/로 이동, 링크 15개 재기준화 및 역변환 EXACT, 두 번째 파일 byte 동일. 원래 분할 기록/FAIL 및 검사 유지. 신규 CI 대기. P0.8 0/15, 다음 P0.8-1; 제품 시험 NOT_RUN.
+
+## 2026-12-15 — 자율 실행 및 Phase 전환 계획 평가 규칙
+- 입력 45b4606fc8861d0013af6c082b6dabcb486afc20, PR #9 Draft. 사용자 요청으로 [자율 개발 및 Phase 전환 규칙](AUTONOMOUS-DEVELOPMENT.md) 신규 작성. 실패·계획 차이·선행 결함·외부 변경·중단/교체·권한 처리, 현재 Phase 수용과 다음 계획의 전환 전/통합 후 평가, READY/CHANGE_REQUIRED/BLOCKED. 기존 상시 위임·CI/실기/권리·사용자 보류 유지. Agent 진입점/규칙/Git/검증/문서/로드맵/공통 계획·템플릿에 연결.
+- P0.8-4/-5.n/-6/-7/-8에서 계획·검증 책임 연결. 기존 15개/35 child 유지, 신규 Task/구현 없음. 이전 root layout 실패 49385750100 및 정정 이력 보존; 최신 CI 원격 확인. P0.8 TODO 0/15, 다음 P0.8-1.

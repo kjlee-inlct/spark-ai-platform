@@ -50,3 +50,6 @@ Follow [문서 규약](../workflow/DOCUMENTATION-STANDARD.md) and standing Git d
 | 14. 증거·재개 | 입력/변경 SHA·실제 명령/환경/결과/제한, 부분 완료·잔여·정확 다음 단계·로그/인덱스 |
 
 해당하지 않는 항목은 이유를 표시한다. 정확한 구현 파일, signature, 알고리즘, 시험 명령이 미정인 필수 항목은 책임/기한/해소 조건을 남기고 계획 수용에 미치는 영향을 판단한다. [P0.8 공통 규칙](P0.8-phase-closure/PLANNING-RULES.md) 및 [단계별 완료 기준](P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md)을 참조한다. 기존 Task ID/순서/의존성 및 과거 실패·미실행 보존.
+
+## 자율 실행 및 Phase 마지막 수용 Child
+[자율 개발 및 Phase 전환 규칙](../workflow/AUTONOMOUS-DEVELOPMENT.md)에 따라 계획/실제 차이·실패·권한·세션 재개 절차와 관련 게이트를 적용한다. Phase의 마지막 수용 Child이면 종료 보고서에 다음 Phase 계획 평가(입력 SHA/항목별 근거/영향·정정·보류·판정)를 포함하고 통합 후 최신 기준을 확인한다. 다음 Phase가 없거나 해당하지 않으면 이유를 기록한다. 별도 Task ID 추가 없음.

@@ -17,3 +17,6 @@ Phase 검증, 전체 CPU 회귀, 실제 GB10 시험, 운영 인증, Release는 �
 
 ## Phase 0 종료 및 P1 착수 게이트 (P0.8)
 [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md)의 종합 점검, 기존 차단/제한의 명시적 분류, P1~P8 실행 계획·Task/계약/시험 추적 및 P0.8 종료 PR 통합 검증을 P1 착수 전 충족한다. 이는 계획 수용 게이트이며 일반 Task PR Merge의 검사 목록을 변경하지 않는다. 실제 외부 권리 G1~G8, 전체 CPU·GB10·릴리스·운영 수용은 각 지정 시점의 별도 조건이며 이 단계에서 PASS로 승격하지 않는다.
+
+## Phase 전환 시 다음 계획 재평가
+[자율 개발 및 Phase 전환 규칙](AUTONOMOUS-DEVELOPMENT.md)의 현재 수용·다음 계획 평가 및 통합 후 재확인(READY/CHANGE_REQUIRED/BLOCKED)을 P0→P1 및 이후 Phase 전환마다 적용한다. 이는 다음 Phase 착수 게이트이며 일반 Task PR의 검사 목록이나 별도 운영/실기 승인을 변경하지 않는다.

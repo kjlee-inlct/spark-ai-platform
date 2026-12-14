@@ -29,3 +29,6 @@ This is the root operational rule index. [DEVELOPMENT-RULES.md](docs/spark-ai-pl
 CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위별 게이트를 따른다. 불필요한 전체 회귀는 SKIPPED_BY_POLICY, 필수 검증 실패는 차단으로 기록한다.
 
 사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.
+
+## 자율 판단 및 Phase 전환 게이트
+[자율 개발 및 Phase 전환 규칙](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)은 기존 승인·CI/수용·안전·Git 경계를 강화하는 공통 실행 규칙이다. 다음 Phase 계획의 재평가와 실제 선행 통합 확인 없이 의존 구현을 착수하지 않는다. 실제 변경만 정정하고 실패·원래 수용 조건·사용자 보류를 보존한다.
