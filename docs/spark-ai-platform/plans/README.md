@@ -8,7 +8,7 @@ Each task has a stable folder and implement_plan.md. [Master checklist](../../..
 - [P0.4 — Installer, ownership and security audit](P0.4-safety-audit/implement_plan.md)
 - [P0.5 — External source and license audit](P0.5-provenance/implement_plan.md)
 - [P0.6 — Lane mapping and ADRs](P0.6-lane-mapping/implement_plan.md)
-- [P0.7 — P1 scope and acceptance](P0.7-p1-scope/implement_plan.md)
+- [P0.7 — P1 scope and acceptance](P0.7-p1-scope/implement_plan.md) — DONE 7/7 ([종료 보고서](../audits/P0.7-CLOSURE.md), 통합 원격 확인)
 - [P0.8 — Phase 0 closure and P1–P8 execution planning](P0.8-phase-closure/implement_plan.md)
 - [P1 — Recipe and engine adapters](P1-core/implement_plan.md)
 - [P2 — GB10 resource manager](P2-resources/implement_plan.md)

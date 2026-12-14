@@ -86,3 +86,6 @@ SA-07 REVIEWED (P0.6-2 Registry/Recipe identity 및 read-only 설정 관측의 �
 | SA07-GAP05 | V0~V8 의미 유지; schema fixture 결과는 해당 시험 범위만, upstream/canary 목표를 로컬 PASS로 변환 금지. P1.4 | P5/P6 실제 검증 |
 
 위는 기존 GAP의 수용 책임 구체화이며 신규 취약점 재현 또는 기존 위험 해결 주장이 아니다. 권리/운영 승인 불변. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## P0.7-7 마감 (2026-12-15)
+입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: strict schema/digest/trust 및 RC-01~11, manifest/unknown/alias·receipt 분리. 실제 Registry import/activation은 P5. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.

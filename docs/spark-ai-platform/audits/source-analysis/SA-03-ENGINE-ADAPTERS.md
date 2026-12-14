@@ -73,3 +73,6 @@ SA-03 REVIEWED (P0.6-2의 엔진 공통 helper와 기존 준비 경계). 실제 
 | 정적 Lane registry | [22 Lane/29 target 및 CA01~08](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md)의 public identity/target/port/종류 보존, 두 distinct engine fixture와 전체 Lane 호환 목록을 별도 수용. OCR/CPU/native/비텍스트를 text Docker Adapter로 강제하지 않음 | P1.3/P1.4 |
 
 기존 분석의 결함·위험 판단 및 권리 조건 불변. 실제 엔진 선택/fixture 명세는 P0.7-4, child 범위 확정은 P0.7-5. 새 제품 코드, fixture 실행, 실기 NOT_RUN. 운영 NOT_CERTIFIED.
+
+## P0.7-7 마감 (2026-12-15)
+입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: vLLM/llama.cpp 독립 합성 fixture, ENGINE 10개 연산/EA-01~12, typed plan/observe/probe 및 CA01~08 호환 경계. 실제 runtime·artifact 준비는 P2/P3/P5/P8. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.

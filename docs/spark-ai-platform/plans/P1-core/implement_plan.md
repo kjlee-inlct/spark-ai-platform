@@ -40,6 +40,9 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 ## P0.7-6 설계 결정 및 인계 (계획, NOT_RUN)
 [P1 설계 인계](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md): 기존 ADR 4개 및 P0.7 기술 결정, 미확정 구현 상세, 후속 검토/승인 구분. P0.8-5.1에서 child별 계획을 확정하고 -4/-5.2~5.8/-6/-7/-8에서 공통 계약 및 후속 요구의 차이를 반영한다. 기존 수용·권리·시험·운영 조건 유지; P1 착수는 P0.8 통합 검증 이후.
 
+## P0.7 종료 입력 (계획, NOT_RUN)
+[기술 설계 수용 보고서](../../audits/P0.7-CLOSURE.md)를 P0.8-5.1 및 P1 child 계획의 입력으로 재사용한다. P0.7 DONE은 기술 문서 범위이며 P1 착수/실제 기능 수용 아님. P0.8 통합 전 구현 금지.
+
 ## Evidence / blockers
 Draft only; P0.7 defines the minimal P1 technical slice; [P0.8-5.1](../P0.8-phase-closure/implement_plan.md) reuses it for the detailed P1 child execution plans, with cross-phase validation and P0.8 integration before P1 starts. Recheck current evidence before each child Task.
 

@@ -87,3 +87,6 @@ SA-11 REVIEWED (필요 제품 문서 12개, 계약 6종, ADR 입력 4종의 선�
 | SA11-GAP05 | V0~V8 증거와 G1~G8 권리, 실제 시험/설계 상태 분리. P1 관련 CPU fixture 및 기존 Lane 회귀 계획, P0.7-3 전체 P0 게이트 검토, P0.8 종합 수용. |
 
 [로드맵](../../PROJECT-ROADMAP.md)의 두 distinct engine fixture/invalid recipe 거부/기존 Lane 회귀 조건 유지. [P1 계획](../../plans/P1-core/implement_plan.md)에 세 파트 결과를 반영한다. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 기존 감사/실패/ADR 판단 변경 없음.
+
+## P0.7-7 마감 (2026-12-15)
+입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: 4 ADR ACCEPTED_DESIGN, P1.1~1.4 및 9개 논리 모듈/29개 시험 그룹, P2~P8 계약 소비와 P0.8 전체 정합성. 원본/참고 갱신 정책도 후속 변경 영향 검토의 입력. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.

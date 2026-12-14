@@ -1,6 +1,6 @@
 # P0.7 — P1 scope and acceptance
 
-Status: IN_PROGRESS (6/7, 단계 6 완료). Dependencies: P0.6. Scope: SOURCE_ONLY unless separate approval.
+Status: DONE (7/7, 기술 설계 산출물 수용; PR #8 통합 대상, 원격 확인). Dependencies: P0.6. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 P1의 최소 기술 설계 범위(Recipe, Engine Adapter, 두 distinct engine fixture, 계승 Lane 호환 및 수용 조건)를 정의·수용한다. 전체 P0 게이트/미해결 차단의 최종 검토, Phase 간 정합성 및 P1~P8 child별 상세 실행 계획은 [P0.8](../P0.8-phase-closure/implement_plan.md)의 책임이다. P0.7의 기술 설계·필수 수용 조건은 유지하며 P0.8은 기존 결과를 재사용한다.
@@ -16,7 +16,7 @@ Read P0 evidence, roadmap and contract drafts.
 - [x] P1 기술적 구현 단위·모듈 경계 설계: 예약 P1.1~P1.4의 기술 범위, 입력/출력 계약 및 기술적 선후관계, 제외 범위를 정의한다. 최종 child별 독립 계획, 대상 파일, 브랜치/PR 경로 및 세부 검증 실행 계획은 P0.8-5.1에서 확정한다. 기존 예약 ID·의존성·수용 조건 유지.
 - [x] P1 설계 결정 및 이관: 기존 승인된 설계와 이번 기술 결정, 미결정 사항·운영자 검토 필요 사항을 구분하고 P0.8-3/4/5.1에 연결한다. 전체 Phase의 차단 해소/운영자 승인 판정은 P0.8 및 지정 후속 Task 책임.
 
-- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+- [x] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 P0.7 기술 설계 범위 수용 보고서(P0.8 최종 점검 입력), P1 기술 계획 및 수용시험 명세, P1.1~P1.4 기술 단위/의존성/미결정 목록. P0.8-5.1에서 이 결과를 재사용해 child별 상세 실행 계획과 master checklist를 확정한다. P0.8 통합 전 P1 구현/브랜치 활성화 금지.
@@ -58,6 +58,8 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 2026-12-15 사용자 추가 요구(원본 저장소 신규 commit 대응): 입력 `c9f64898fd9c1e47ba77defccacbf035f9708755` / CI 49378999773 SUCCESS. [UPSTREAM-POLICY](../../UPSTREAM-POLICY.md)의 기존 선별 포팅 정책에 발견·SHA별 분류·추적·별도 PR·검증·rollback·활성 Task 재개 절차를 보강하고 P0.8 및 P8 계획에 연결했다. P0.7-7 최종 검토 중 추가 요구 반영으로 6/7 유지. 원본 신규 commit 실조회/포팅·자동화·운영 미실행. 다음 P0.7-7에서 이 변경 포함 최종 문서 검토 및 수용.
 
 2026-12-15 사용자 범위 확대: 입력 `a4b81bb12f3b8c0eae9559faf608540702bf46c4` / CI 49380483933 SUCCESS. [UPSTREAM-POLICY](../../UPSTREAM-POLICY.md) 및 [연구 인덱스](../../research/README.md)에 R-02 Spark Studio/R-03 Orchestration Stack 지속 갱신 검토·권리/독립 포팅 경계를 추가하고 P0.8 공통 인덱스 및 기존 단계에 연결했다. 실제 외부 조회/포팅/자동화 없음. P0.7 6/7 유지, 다음 P0.7-7 최종 수용.
+
+2026-12-15 P0.7-7 DONE: 입력 `019b07134e18ffa035f156e8230775a97fe9053d` / platform-ci 49380889890 SUCCESS. [종료 보고서](../../audits/P0.7-CLOSURE.md) 및 SA 상세/인덱스에 마감 근거 누적. 원본/참고 저장소 갱신 절차 포함 전체 문서 범위 수용, 기존 위험·권리·실패 및 수용 조건 보존. P0.7 DONE 7/7, PR #8 최종 head 필수 CI/검토 및 통합 대기(실제 원격 확인). P0.8 0/15, P1 착수 미충족. 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
