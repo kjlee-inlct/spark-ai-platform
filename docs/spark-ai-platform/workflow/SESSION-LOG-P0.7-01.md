@@ -17,3 +17,8 @@
 - [P0.7](../plans/P0.7-p1-scope/implement_plan.md) 단계 1~2 DONE 및 기존 7단계 유지. 단계 3~6을 P1 기술 범위로 명확화, 전체 P0 게이트/미해결 차단 검토는 P0.8-1~3, child 상세 실행 계획은 P0.8-5.1로 이관. 기존 수용 조건은 조정 전 고정 원문·대응표로 추적하며 면제 없음.
 - [P0.8](../plans/P0.8-phase-closure/implement_plan.md) 기존 -5를 그룹으로 두고 -5.1~5.8에 Phase P1~P8 상세 계획을 각각 독립 체크포인트로 분리. -4는 공통 경계, -6은 전체 추적 정합성. 15단계 0/15, 예약 ID/순서/브랜치/PR 경로 유지, 동일 P0.8 PR 내 순차 부분 커밋. P0.8 실제 착수/브랜치 생성 없음.
 - P0.7 2/7 유지, 다음 P0.7-3 P1 직접 관련 게이트·위험·선행조건 선별. 신규 제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. P1 구현은 P0.8 통합 검증 후. 이전 기록 보존, 정책/권리/승인 경계 불변.
+
+## 2026-12-15 — 단계 3 수용
+- 입력 4eb6451faf9cb692dec9e3f9953dba37513d6243, platform-ci 49364260038 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 4/behind 0.
+- 위험 등록부 88행/고유 88, 87 REVIEW/NOT_RUN, SA08-F05 CLOSED/PASS_SOURCE_ONLY. P1 직접 책임 4개(SA01-F16, SA01-F25, SA04-F10, SA04-F14)와 권리 24개 중 직접 후보 9개(R01, R05, I01, I02, D02, D05, B01, B03, B08)를 정확 책임 열에서 추출, 대표 간접 경계 및 P1 기술 수용에 연결. [근거](../plans/P0.7-p1-scope/P1-GATES-AND-RISKS.md).
+- P1은 P2~P8 공통 계약 기반이므로 선행 기술 설계에 집중, 전체 P0 위험/차단 및 Phase별 상세 계획은 P0.8 유지. 위험·권리·계약·정책 원문 변경 없음. P0.7-3 DONE, 3/7, P0.8 0/15. P1 실제 착수 미충족. 다음 P0.7-4 두 distinct engine fixture 및 schema/adapter 기술 수용 명세. 실제 제품/fixture 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 원격-only 정적 검토.

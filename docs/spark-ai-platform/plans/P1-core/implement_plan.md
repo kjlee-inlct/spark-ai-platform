@@ -28,6 +28,9 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 ## P0.7-2 분석 입력 (계획, NOT_RUN)
 [SA-03](../../audits/source-analysis/SA-03-ENGINE-ADAPTERS.md), [SA-07](../../audits/source-analysis/SA-07-REGISTRY-RECIPES.md), [SA-11](../../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md)의 P0.7-2 기록을 상속한다. P1.1 strict schema/immutable identity/digest, P1.2 typed plan과 health/generation/UNKNOWN 분리, P1.3 22 Lane/29 target/CA01~08 호환 선언 및 legacy native/alias/boot/pending 의미, P1.4 negative/회귀/증거 범위 확인. 실제 resource/admission/activation/execution/protocol은 해당 후속 Phase에 유지한다. 두 distinct engine fixture 기술 명세 P0.7-4, 기술 단위·모듈 경계 P0.7-5, child별 상세 실행 계획 확정 P0.8-5.1. P0.7 결과 재사용, P0.8 통합 전 구현 금지.
 
+## P0.7-3 선행조건 입력 (계획, NOT_RUN)
+[P1 게이트·위험·선행조건](../P0.7-p1-scope/P1-GATES-AND-RISKS.md)의 직접 위험 4개(SA01-F16/F25, SA04-F10/F14), 직접 권리 후보 9개, 공통 간접 경계 및 해당 검증을 P1.1~P1.4 계획에 반영한다. 원래 위험/권리 상태 유지, 독립 합성 fixture 우선, 실제 외부 artifact 채택 전 적용 G1~G8 필요. P0.8 수용·통합 전 실제 P1 착수 금지. P0.7-4에서 기술 시험 명세, P0.8-5.1에서 상세 실행 계획 확정.
+
 ## Evidence / blockers
 Draft only; P0.7 defines the minimal P1 technical slice; [P0.8-5.1](../P0.8-phase-closure/implement_plan.md) reuses it for the detailed P1 child execution plans, with cross-phase validation and P0.8 integration before P1 starts. Recheck current evidence before each child Task.
 
