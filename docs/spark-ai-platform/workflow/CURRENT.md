@@ -6,6 +6,7 @@
 - [상위 계획](../plans/P0.8-phase-closure/implement_plan.md), [공통 규칙](../plans/P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [외부 갱신](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [현재 로그](SESSION-LOG-P0.8-01.md).
 - 공통 정책 보강: [자율 개발·Phase 전환](AUTONOMOUS-DEVELOPMENT.md), 계획/실패/변경/재개 판단 및 다음 Phase 계획 재평가. P0.8 기존 단계에 연결; 실제 수행 미착수.
 - 추가 보완: [원본 소스 보존·복원 정책](UPSTREAM-SOURCE-PRESERVATION.md), 고정 원본 객체/독립 보존·복원 및 변경 비교/채택 추적. 직전 CI 49388333134 SUCCESS; 실제 보존 장치 구축/복원 미실행.
+- 원본 보존 실제 구축 시도: [실행 절차](UPSTREAM-ARCHIVE-RUNBOOK.md), R-01/R-02 Git DNS BLOCKED, R-03 권리 근거 대기, 실제 mirror/bundle 미생성; 격리 합성 시험 5/5 PASS. 입력 CI 49395908825 SUCCESS. 로컬 private 저장 경로에서 실행 필요.
 - 다음 정확 업무: P0.8-1 입력 기준선 및 선행 수용, 기존 P0/GOV 근거와 세 저장소의 읽기 전용 관측을 확인. 기존 근거 재사용, 전수 감사 반복 금지. P1 실제 구현/활성화는 P0.8 수용·통합 후. 제품/fixture/GB10 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 권리·위험·승인 게이트 유지.
 - 이전 P0.7 재개 기록: [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/4c59987b62eb156a2bba320f8767c4088ffc1c35/docs/spark-ai-platform/workflow/CURRENT.md); 상세는 [종료 보고서](../audits/P0.7-CLOSURE.md)와 해당 계획/로그.
 

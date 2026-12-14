@@ -71,3 +71,5 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 2026-12-15 추가 사용자 요청: [자율 개발 및 Phase 전환 규칙](../../workflow/AUTONOMOUS-DEVELOPMENT.md)을 공통 정책에 연결. P0.8-4 공통 실행 경계, -5.1~5.8 종료·다음 계획 평가 책임, -6/7 추적/실행 가능성, -8 P1 전환 평가에 반영한다. 기존 15개 단계/35 child 유지, 실제 단계 미착수. 이전 준비 분할 CI 49385750100 FAILURE(root layout)는 별도 정정 커밋 45b4606fc8861d0013af6c082b6dabcb486afc20 및 [로그](../../workflow/SESSION-LOG-P0.8-01.md)에 기록. 최신 CI 원격 확인.
 
 2026-12-15 원본 보존 보강: 입력 2d4a287e24b2f78e0dc0726b8d440feae9eb7621 / CI 49388333134 SUCCESS. [보존 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md) 및 외부 갱신 계획/수용 기준에 원본 접근·보존/복원·비교 상태 및 권리/차단 책임을 연결했다. P0.4-8 기존 수용 유지, P0.8 TODO 0/15. 실제 mirror/복제/복원 시험 미실행, 다음 -1.
+
+2026-12-15 사용자 요청 실제 mirror/bundle 구축 시도: 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b / CI 49395908825 SUCCESS. [실행 절차](../../workflow/UPSTREAM-ARCHIVE-RUNBOOK.md), 로컬 보존 도구·격리 합성 Git 시험 5/5 PASS, 실제 R-01/R-02 DNS 차단 및 R-03 권리 원문 대기. 실제 archive/bundle 미생성, 복원 NOT_RUN. P0.8 0/15, 단계 -1 전체 미착수 유지. 사용자 환경에서 보존 실행 및 실제 상태 확인 필요.

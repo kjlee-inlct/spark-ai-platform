@@ -17,3 +17,7 @@
 ## 2026-12-15 — 원본 보존·복원 및 변경 비교 보강
 - 입력 2d4a287e24b2f78e0dc0726b8d440feae9eb7621, PR #9 Draft, platform-ci 49388333134 SUCCESS. P0.4-8 연구 기록 18개/14 선별 파일 및 P0.5 pin manifest 4개 기준(808/809/329/138 tree entries), Alzeo baseline d4d82c196e378133670f1c8825537845974c0ce5 실제 ref 확인 근거와 P0.2 PASS_WITH_LIMITATIONS 재사용. 비교 Alzeo/R-02/R-03 독립 보존 미확인. 최초 분석 revision 일부 UNKNOWN 유지.
 - [보존·복원 정책](UPSTREAM-SOURCE-PRESERVATION.md) 신규, Upstream 정책/연구/자율 개발/계획·완료 기준·로그/인수인계 연결. 권리 및 독립 저장 영역, immutable refs/bundle, 객체 검증/격리 복원, A→B/A↔D/B↔D 및 Port Mapping, Manifest/상태/차단. 실제 외부 HEAD 재조회·mirror 생성·복제·복원 시험 없음. P0.4-8/P0.5 완료 유지, P0.8 0/15, 다음 -1. 최신 CI 원격 확인.
+
+## 2026-12-15 — 실제 원본 보존 구축 시도
+- 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b, PR #9 Draft, CI 49395908825 SUCCESS. 사용자 원본 mirror/복제/bundle 구축 요청. 세 고정 비교 commit API 접근 성공. 로컬 Git 2.47.3의 R-01/R-02 ls-remote rc=128 DNS 차단, 실제 archive/bundle 미생성. R-03 허가 원문/범위 조건 유지, 실제 clone NOT_RUN. public 제품 repo에 원본 upload 금지, 별도 private repo 생성/Git 객체 Push 도구 없음.
+- [실행 절차](UPSTREAM-ARCHIVE-RUNBOOK.md), 로컬 보존 도구 및 합성 Git 시험 5/5 PASS(rc=0). 실제 원본 복원 NOT_RUN, P0.8 0/15 유지. 승인된 개발 PC/저장소에서 실행 및 비민감 근거 확인 필요. 별도 CI trigger/제품·운영 변경 없음.
