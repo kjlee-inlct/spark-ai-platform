@@ -27,3 +27,8 @@
 - 입력 719be9fcef2a70b0d4359c58b127e7c4ae8c0bf6, platform-ci 49368565824 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 5/behind 0.
 - [P1 Fixture 및 수용시험](../plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md): vLLM CA02와 llama.cpp CA03 선정. flash-local/flash-unsloth unit/installer 원본 4개 blob 일치 및 관련 줄 직접 재조회. C-03/C-07, RECIPE/ENGINE v0, ADR-0003 및 P0.7-2/3 근거 재사용.
 - RC 11/EA 12/LG 6 그룹 총 29, ENGINE 10개 연산 양 fixture, 22 Lane/29 target/CA01~08 호환 회귀, 4개 직접 위험 및 권리 제한 연결. 두 독립 합성 fixture의 기술 명세만, 실제 capability/권리/성능 미검증. P0.7-4 DONE 4/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-5 기술 단위·모듈 경계 설계. 실제 fixture 제작·제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 위험/권리/계약/정책 변경 없음. 원격-only 정적 검토.
+
+## 2026-12-15 — 단계 5 수용
+- 입력 8c4d97cb1c977642ef9603ee3c8fce37fe859763, platform-ci 49370342813 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 6/behind 0.
+- [P1 모듈 경계](../plans/P0.7-p1-scope/P1-MODULE-BOUNDARIES.md): 예약 P1.1~P1.4 순서·의존성/입출력/제외 범위, 논리 모듈 9개, ENGINE 10개 연산, 29개 기존 시험 그룹, P2~P8 7개 후속 Phase의 소비 및 책임 정리. 기존 6계약, ADR-0002/0003, CA/CD 및 P0.7-3/4 근거 재사용. 새로운 구현 Task ID/계약/권리/위험 판정 없음.
+- P0.8-5.1 child 상세 실행 계획 및 -4/-6/-7 교차 정합성에서 P1 계획 강화(후속 Phase 요구의 실제 차이 반영, 기존 수용 조건 유지). P0.7-5 DONE 5/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-6 설계 결정 및 P0.8 이관. 실제 코드/fixture/시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 원격-only 정적 검토.
