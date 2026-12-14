@@ -27,3 +27,26 @@ Follow [문서 규약](../workflow/DOCUMENTATION-STANDARD.md) and standing Git d
 - [ ] 종료 문서가 포함된 최종 head의 CI 및 diff 검토 후 Merge하고 원격 PR 및 통합 ref를 확인한다. 다음 Task에 이전 종료 변경을 전가하지 않는다.
 
 외부 저장소 기능을 참조하는 경우 [비교 분석 인덱스](../research/README.md)의 해당 R/C/D ID와 검증된 revision, 라이선스, 채택 근거 및 관련 시험을 구현 전 체크포인트에 연결한다. 기존 계획·근거 보존.
+
+## P1~P8 Child 실행 계획의 필수 구성 (P0.8 상세 계획 작성 규칙)
+
+아래 항목은 기존 템플릿을 구체화한다. 상위 계획/Task별 책임 및 관련 SA/연구/계약/ADR의 기존 근거를 연결하고 복제하지 않는다. 각 child 계획이 이전 대화 없이 구현 가능한 수준이 되도록 작성하되 실제 구현·검증 결과는 별도 기록한다.
+
+| 항목 | 필수 내용 |
+|---|---|
+| 1. 식별·상태 | Task ID, parent, dependency IDs 및 선행 수용/통합, scope, 입력 SHA, 계획 TODO와 실제 결과 구분 |
+| 2. 목적·비목표 | 기능 범위, 채택/미채택, 제외 범위 및 기존 호환 |
+| 3. 소스 근거 | 기존/변경 원본 경로·revision·blob·줄, 관련 SA/R/C/D/F, 실제 누락 및 미확인 |
+| 4. 기술 설계 | 결정/제안/보류 및 근거, 계약/ADR, 소비자·제공자 및 후속 영향 |
+| 5. 인터페이스 | package/import 방향, API signature/자료형·단위·버전·오류, 데이터/실행/소유권·동시성/비밀 경계 |
+| 6. 파일 | repository-relative 경로, 기존 수정/신규 예정/테스트/문서, 각 책임 및 변경 이유 |
+| 7. 구현 | 순서 있는 독립 체크리스트, 소스 분석 전/마감, 부분 체크포인트 |
+| 8. 시험 명세 | case ID/관련 요구/위험, 정상·부정·회귀 입력·예상 결과, 기존 수용 조건 및 실패 경계 |
+| 9. 시험 실행 계획 | 실제 계획 명령, cwd/환경/의존성/fixture/timeout/기대 exit 및 증거; 실행 전 NOT_RUN, 실제 결과는 해당 child에서 기록 |
+| 10. 위험·권리·승인 | 기존 위험 및 G1~G8, 외부 변경 영향, 승인/차단/해소 시점, 실제 운영·GB10·외부 전송 분리 |
+| 11. 수용 기준 | child 수용 vs Phase 수용 vs 일반 PR merge, 필수 관련 시험/platform-ci/검토 및 후속 gate |
+| 12. 실패·복구 | mutation/ownership 제한, rollback/revert 범위 및 실패 상태, 데이터/legacy/migration 보존 |
+| 13. Git·문서 | 예약 branch/PR 제목/base/dependency, Commit 및 종료 문서, merge 후 원격 확인; 실제 branch는 승인 시점만 |
+| 14. 증거·재개 | 입력/변경 SHA·실제 명령/환경/결과/제한, 부분 완료·잔여·정확 다음 단계·로그/인덱스 |
+
+해당하지 않는 항목은 이유를 표시한다. 정확한 구현 파일, signature, 알고리즘, 시험 명령이 미정인 필수 항목은 책임/기한/해소 조건을 남기고 계획 수용에 미치는 영향을 판단한다. [P0.8 공통 규칙](P0.8-phase-closure/PLANNING-RULES.md) 및 [단계별 완료 기준](P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md)을 참조한다. 기존 Task ID/순서/의존성 및 과거 실패·미실행 보존.

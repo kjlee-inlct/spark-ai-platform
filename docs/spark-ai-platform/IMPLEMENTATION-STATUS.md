@@ -9,8 +9,8 @@
 | P0.5 | DONE 8/8, PR #6 MERGED | [최종 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), 단계 4 DONE_WITH_LIMITATIONS, 실제 채택 게이트 유지 |
 | SA08-F05 | CLOSED / PASS_SOURCE_ONLY | 원래 FAIL 이력 보존 |
 | P0.6 | DONE 7/7 / PR #7 MERGED | [계획](plans/P0.6-lane-mapping/implement_plan.md), [비교 입력](INTEGRATION-MATRIX.md) |
-| P0.7 | DONE 7/7 / PR #8 통합 대상(원격 확인) | [계획](plans/P0.7-p1-scope/implement_plan.md), [기능 추적](research/decisions/FEATURE-ADOPTION-MATRIX.md) |
-| P0.8 | TODO 0/15 / Phase별 계획 단계 분할 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
+| P0.7 | DONE 7/7 / PR #8 MERGED | [계획](plans/P0.7-p1-scope/implement_plan.md), [기능 추적](research/decisions/FEATURE-ADOPTION-MATRIX.md) |
+| P0.8 | TODO 0/15 / 브랜치 생성·준비 문서 정리 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
 | P1~P8 | TODO | P0.8 통합 후 순차 착수 |
 | 전체 CPU·운영 | 별도 검증 / NOT_CERTIFIED | 신규 제품/실기 시험 없음 |
 

@@ -1,0 +1,52 @@
+# P0.8 체크포인트별 완료 기준
+
+상태: 계획 검토 반영 / SOURCE_ONLY, 0/15. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). 실제 설계·제품 시험 및 각 체크포인트 수용은 미실행.
+
+## 1. 15개 체크포인트 산출물과 종료 기준
+
+| 체크포인트 | 필수 산출물 / 판단 기준 |
+|---|---|
+| -1 | P0.1~P0.7/GOV 수용 근거 표(정확 SHA/PR/CI/체크리스트/제한), 현재 develop/active branch 및 R-01~03 관측 근거/조회 한계. 실제 이전 통합과 입력 일치, 역사적 FAIL·NOT_RUN 보존 |
+| -2 | 기존 SA/위험/권리/Lane/계약/ADR/F/연구 근거 간 누락·충돌 및 외부 delta의 변경 영향 표. 전수 재감사 금지; 기존 등록 ID 재사용, 새로운 실제 발견만 필요 시 안정 ID 부여 |
+| -3 | 발견·차단·이관의 범위/책임/해소·검증/시점 표. 아래 차단 분류 및 실제 종료 차단 판단, 기존 상태 무단 변경 금지 |
+| -4 | 공통 설계/의존성/소유권 및 migration/rollback 규칙, [공통 규칙](PLANNING-RULES.md)의 공통 항목·교차 의존성 검토/근거·보류. 상세 -5.n과 중복 금지 |
+| -5.1 | P1 상위 + 4 child 계획, P0.7의 29 시험 그룹/10개 연산/9 논리 모듈/legacy 수용 조건을 실제 파일/자료형/API/명령·수용 범위로 연결 |
+| -5.2 | P2 상위 + 4 child 계획, resource observation/estimate/admission 단위·freshness·reservation/release 및 Fake GB10 실패 경계 |
+| -5.3 | P3 상위 + 5 child 계획, durable journal·ownership·lifecycle/최소 admission 경계·queue/pin/TTL 및 경합·복구 |
+| -5.4 | P4 상위 + 5 child 계획, protocol endpoint/field/error/stream coverage 및 lease/cancel/auth/bypass/선택적 LiteLLM |
+| -5.5 | P5 상위 + 4 child 계획, P1/P3/P4의 읽기 전용 Recipe 조회 경계 및 durable registry/import/Forge/atomic activation·권리 |
+| -5.6 | P6 상위 + 5 child 계획, pinned workload, identity-bound metrics/receipt, tool/agent eval, proposal-only 및 격리/rollback |
+| -5.7 | P7 상위 + 4 child 계획, 선행 Core의 상태/오류/event 소비 및 Control API/role/CSRF/UI/CLI/Profile 호환 |
+| -5.8 | P8 상위 + 4 child 계획, source sync와 장비 update 구분, install/migration/recovery/cleanup/승인된 실기·release 수용 계획 |
+| -6 | 43개 계획의 기능/위험/권리/계약/ADR/SA/시험/증거 의미적 추적과 교차 Phase 요구 해결, 영구 외부 갱신 인덱스 |
+| -7 | 35 child 고유 ID와 전체 dependency DAG, 경로/링크/예정 파일·명령/환경/합격·실패/rollback/재개 위치, 외부 갱신 예외 시나리오 검토 |
+| -8 | Phase 0 최종 수용 보고서 및 실제 종료 차단 해소, P1 착수 가능/보류 근거, 동일 PR 종료 상태·필수 CI/검토 후 통합 및 실제 원격 검증 |
+
+각 -5.n은 [공통 완료 조건](PLANNING-RULES.md)과 [공통 템플릿](../TEMPLATE.md)의 모든 해당 항목을 충족하고 예약 child 전체를 포함해야 한다. 검증 명령은 계획이며 실제 실행 결과를 기록하지 않는다. 부분 미완료는 명시하고 같은 P0.8 PR에 중간 커밋 및 재개 지점을 남긴다.
+
+## 2. 차단 분류와 수용 기준
+
+차단을 단일 상태로 취급하지 않는다. 하나의 발견은 여러 실행 게이트에 연결할 수 있으며 이전 위험/권리 ID 및 판정은 변경 근거 없이 변경하지 않는다.
+
+| 분류 | 해소 시점과 판단 |
+|---|---|
+| Phase 0 종료 차단 | P0.8 종료 전 해소/검증된 정정 PR. 계획/근거 필수 결함이 남으면 DONE/merge 금지 |
+| P1 착수 차단 | P1 branch/implementation 전 해소. Phase 0 종료와 별도 판정하되 원래 P0.8 필수 조건 완화 금지 |
+| 특정 Child Task 차단 | 해당 child 착수/수용 전 해소, 정확 Task/조건/검증 명시 |
+| 외부 코드/자산/의존성 채택 차단 | 실제 채택 전 G1~G8 적용 및 권리/identity/검증 |
+| 실기 시험 차단 | 별도 승인/환경/복구/증거 전 실기 금지 |
+| 운영/릴리스 차단 | P8 및 별도 승인/운영 게이트 충족 전 인증 금지 |
+| 지속 검토/보류 | 책임/재검토 조건 및 backlog 보존, 미검토를 해소로 표기하지 않음 |
+
+기존 위험 88개와 후보 24개의 실제 해결을 P0.8 완료 조건으로 새로 요구하지 않는다. Phase 0 종료 차단과 후속 실행 차단을 구분하고, 차단이 없다는 주장은 정확 범위와 증거가 필요하다.
+
+## 3. -6과 -7 책임 분리
+
+| 대상 | -6 의미적 정합성 | -7 구조적·실행 가능성 |
+|---|---|---|
+| 기능/위험/권리/계약 | 요구·소비·제공자와 책임 시험의 의미·충돌 대조, 실제 누락 정정 | 참조 ID/링크/조건 및 누락 검사 |
+| 계획/의존성 | 선행 계획에 반영된 후속 요구와 의미적 수용 | 8 parent·35 child·43 plans, 중복/누락/순환/순서/예약 브랜치·PR 경로 검사 |
+| 파일/시험 | 요구↔계약↔파일 책임↔정상/부정/회귀 시험 추적 | 기존 파일 확인 및 신규 예정 파일 분리, 시험 명령/환경/예상 결과/실패·rollback·승인 조건의 실행 가능성 |
+| 외부 갱신 | 저장소별 관측/검토/채택/권리/보류 인덱스 정합성 | 정상·실패·충돌·재개 절차 및 참조 유효성 |
+
+같은 자료를 두 번 전수 분석하지 않는다. -7에서 발견한 의미적 차이는 -6 및 해당 child 계획에 연결하여 필요한 부분만 재검토한다. 계획 검증의 PASS와 실제 제품 시험 PASS는 별개다. 종료 단계의 일반 PR 필수 CI와 관련 검증·독립 승인 요구를 우회하지 않는다. 실제 GPU, 전체 CPU, 운영 인증 및 릴리스 정책은 기존 [검증 게이트](../../workflow/VERIFICATION-GATES.md) 및 [CI 정책](../../workflow/CI-POLICY.md)을 따른다.

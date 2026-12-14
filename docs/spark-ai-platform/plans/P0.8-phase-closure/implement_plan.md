@@ -2,7 +2,7 @@
 
 Status: TODO (계획 등록·분할만, 0/15). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
-예약 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. 실제 브랜치/PR은 P0.7 통합 및 검증 후 생성한다.
+생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
 ## 목적 및 비목표
 
@@ -18,44 +18,23 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 - [ ] P0.8-2 — 종합 정합성 점검: SA-01~11, 위험 등록부, Lane 맵, 계약·ADR, F01~F12 및 재사용 후보/권리 게이트, 기존 기능 호환 및 보안 경계 간 누락·충돌을 식별한다. 기존 분석은 유지하고 변경된 범위만 조사한다. 실제 차이는 기존 ID에 연결하거나 안정적인 새 ID를 부여한다.
 - [ ] P0.8-3 — 미완료 및 차단 처리: 각 발견사항의 영향, 근거, 책임 Task, 선행조건, 해소 기준, 검증 방법을 기록한다. Phase 0 종료 자체를 막는 결함은 해결 또는 추적된 정정 PR로 처리하고 P1 착수를 보류한다. 후속 구현에서 해소할 항목은 책임과 실행 전 게이트를 명시한다. 기존 DONE/FAIL/NOT_RUN을 임의 재분류하지 않는다.
 - [ ] P0.8-4 — 공통 구현 경계 및 Phase 간 선후관계 정합화: P0.7 기술 설계 결과와 기존 ADR/계약/migration을 재사용하여 공통 목표·비목표, 채택/미채택, 모듈 간 입력/출력·데이터/실행/소유권 흐름, 호환 및 rollback 경계를 확정 또는 명시적 보류한다. 각 Phase별 상세 설계·실행 계획은 P0.8-5.1~5.8에서 담당하며 이 단계에서 다시 작성하지 않는다.
-- [ ] P0.8-5.1 — P1 상세 실행 계획 (P1.1~P1.4): [P1 상위 계획](../P1-core/implement_plan.md), P0.7 기술 수용 보고서 및 P1 기술 계획을 입력으로 Recipe schema/digest/trust, 두 distinct engine fixture, Adapter 계약, 22 Lane/29 target 호환 및 invalid input 회귀 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-4.
-- [ ] P0.8-5.2 — P2 상세 실행 계획 (P2.1~P2.4): [P2 상위 계획](../P2-resources/implement_plan.md), P1 계획 및 Resource 계약을 입력으로 GB10 관측/예약, fixed/adaptive/profiled, PLE/ATS·저장소·외부 소유권, Fake GB10 경합·OOM·release 실패 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-5.1.
-- [ ] P0.8-5.3 — P3 상세 실행 계획 (P3.1~P3.5): [P3 상위 계획](../P3-orchestration/implement_plan.md), P2 계획 및 Runtime/Orchestration 계약을 입력으로 단일 authority, journal/lease, drain/release, 전환·취소·경합·재시작·rollback 실패 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-5.2.
-- [ ] P0.8-5.4 — P4 상세 실행 계획 (P4.1~P4.5): [P4 상위 계획](../P4-gateway/implement_plan.md), P3 계획 및 Gateway 계약을 입력으로 Native Gateway, OpenAI/Anthropic/Ollama, auth/SSE/NDJSON·취소·우회 차단, 선택적 LiteLLM 및 권리 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-5.3.
-- [ ] P0.8-5.5 — P5 상세 실행 계획 (P5.1~P5.4): [P5 상위 계획](../P5-registry/implement_plan.md), P1~P4 계획 및 Recipe 계약을 입력으로 불변 Registry/revision/digest, SparkRun import, Forge, provenance/dry-run/atomic activation/rollback 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-5.4.
-- [ ] P0.8-5.6 — P6 상세 실행 계획 (P6.1~P6.5): [P6 상위 계획](../P6-lab/implement_plan.md), P1~P5 계획 및 검증 게이트을 입력으로 고정 workload/benchmark, Tool·Agent Eval, proposal-only Auto-Fix/Optimizer, 격리 및 실패 rollback 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-5.5.
-- [ ] P0.8-5.7 — P7 상세 실행 계획 (P7.1~P7.4): [P7 상위 계획](../P7-cockpit/implement_plan.md), P1~P6 계획 및 관리·인증 경계을 입력으로 Control API, 역할/CSRF, Cockpit/CLI/Profile, 상태·로그 일치 및 기존 운영 UX 회귀 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-5.6.
-- [ ] P0.8-5.8 — P8 상세 실행 계획 (P8.1~P8.4): [P8 상위 계획](../P8-release/implement_plan.md), P1~P7 계획 및 migration/rollback 설계을 입력으로 설치/갱신/Migration, 백업·복구·삭제 보호, 별도 승인된 실제 GB10 및 릴리스 수용 범위를 아래 공통 완료 조건에 따라 확정한다. 선행: P0.8-5.7.
+- [ ] P0.8-5.1 — P1 상세 실행 계획 (P1.1~P1.4): [P1 상위 계획](../P1-core/implement_plan.md), P0.7 기술 수용 보고서 및 P1 기술 계획을 입력으로 Recipe schema/digest/trust, 두 distinct engine fixture, Adapter 계약, 22 Lane/29 target 호환 및 invalid input 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-4.
+- [ ] P0.8-5.2 — P2 상세 실행 계획 (P2.1~P2.4): [P2 상위 계획](../P2-resources/implement_plan.md), P1 계획 및 Resource 계약을 입력으로 GB10 관측/예약, fixed/adaptive/profiled, PLE/ATS·저장소·외부 소유권, Fake GB10 경합·OOM·release 실패 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.1.
+- [ ] P0.8-5.3 — P3 상세 실행 계획 (P3.1~P3.5): [P3 상위 계획](../P3-orchestration/implement_plan.md), P2 계획 및 Runtime/Orchestration 계약을 입력으로 단일 authority, journal/lease, drain/release, 전환·취소·경합·재시작·rollback 실패 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.2.
+- [ ] P0.8-5.4 — P4 상세 실행 계획 (P4.1~P4.5): [P4 상위 계획](../P4-gateway/implement_plan.md), P3 계획 및 Gateway 계약을 입력으로 Native Gateway, OpenAI/Anthropic/Ollama, auth/SSE/NDJSON·취소·우회 차단, 선택적 LiteLLM 및 권리 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.3.
+- [ ] P0.8-5.5 — P5 상세 실행 계획 (P5.1~P5.4): [P5 상위 계획](../P5-registry/implement_plan.md), P1~P4 계획 및 Recipe 계약을 입력으로 불변 Registry/revision/digest, SparkRun import, Forge, provenance/dry-run/atomic activation/rollback 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.4.
+- [ ] P0.8-5.6 — P6 상세 실행 계획 (P6.1~P6.5): [P6 상위 계획](../P6-lab/implement_plan.md), P1~P5 계획 및 검증 게이트를 입력으로 고정 workload/benchmark, Tool·Agent Eval, proposal-only Auto-Fix/Optimizer, 격리 및 실패 rollback 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.5.
+- [ ] P0.8-5.7 — P7 상세 실행 계획 (P7.1~P7.4): [P7 상위 계획](../P7-cockpit/implement_plan.md), P1~P6 계획 및 관리·인증 경계를 입력으로 Control API, 역할/CSRF, Cockpit/CLI/Profile, 상태·로그 일치 및 기존 운영 UX 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.6.
+- [ ] P0.8-5.8 — P8 상세 실행 계획 (P8.1~P8.4): [P8 상위 계획](../P8-release/implement_plan.md), P1~P7 계획 및 migration/rollback 설계를 입력으로 설치/갱신/Migration, 백업·복구·삭제 보호, 별도 승인된 실제 GB10 및 릴리스 수용 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.7.
 - [ ] P0.8-6 — 전체 검증·추적 매트릭스 정합성: P0.7-1 및 P0.8-5.1~5.8의 Phase별 기능/위험/출처/시험 추적을 재사용한다. F01~F12·위험·권리·Task·계약/ADR·정상/부정/회귀시험·증거 연결의 전역 누락과 충돌을 검사하고 필요한 부분만 수정한다. 각 child SA 체크포인트·최소 관련 시험·Phase 수용·G1~G8 및 별도 GB10/운영/릴리스 승인 경계 확인. 선행: P0.8-5.8 및 모든 Phase 계획 수용.
 - [ ] P0.8-7 — 계획 검증: 전체 child ID/의존성의 중복·누락·순환 및 미등록 참조, 산출물·검증 책임·추적 누락, 상대 링크, 이전 체크리스트/근거 보존을 확인한다. 각 Phase의 구체화 여부를 평가하고 미완료는 명시한다. 계획 점검과 실제 기능 시험을 구분한다.
 - [ ] P0.8-8 — Phase 0 최종 수용 및 종료: 종합 수용 보고서에 결과와 제한, P1 착수 가능 여부, 미해결 차단 및 후속 게이트를 기록한다. 최종 산출물 수용 후 같은 P0.8 PR에 task.md/계획/CURRENT/구현 상태/세션 로그/라우팅/인수인계 변경을 반영하고 필수 CI 및 검토 후 통합한다. 실제 Merge SHA 및 통합 CI 확인은 후속 체크포인트에 기록한다.
 
-## 내부 단계 분할 및 수용 규칙 (2026-12-15, 사용자 승인)
+## 세부 계획 및 분할 문서
 
-기존 P0.8-1~8 식별자를 유지하되 묶음 P0.8-5는 상위 그룹(별도 체크박스 없음)으로 남기고 P0.8-5.1~5.8을 독립 완료 가능한 8개 체크포인트로 분리한다. 총 **15개 체크포인트**(1~4, 5.1~5.8, 6~8), 현재 0/15. 단계 5는 하위 8개가 모두 수용되어야 완료된 것으로 본다. 순차 진행하며 각 Phase 계획의 완료/부분 완료를 기록하고 동일 P0.8 브랜치/PR에 커밋한다. P0.8-5.n은 실제 Pn 구현 Task가 아니며 독립 구현 브랜치/PR이나 실제 실행을 활성화하지 않는다. 기존 예약 child ID는 그대로 사용한다.
+[공통 계획 규칙](PLANNING-RULES.md): 기존 내부 단계 분할·공통 완료 조건·기존 요구 보존, -4 공통 설계와 교차 Phase 의존성 및 35개 child 계획 규칙. [단계별 완료 기준](CHECKPOINT-ACCEPTANCE.md): 15개 체크포인트별 산출물, 차단 분류, -6/-7의 책임 구분. [원본·참고 갱신 계획](UPSTREAM-REVIEW-PLAN.md): 세 저장소 읽기 전용 관측부터 추적/검증까지. [공통 계획 템플릿](../TEMPLATE.md)을 사용한다.
 
-### P0.8-5.1~5.8 공통 완료 조건 (각 Phase에 독립 적용)
-
-- 해당 Phase 상위 계획 및 기존 예약 child를 대조하고 목표/비목표, 기능 채택/미채택, 모듈 경계, 계약 입출력, 데이터/실행/소유권, 기존 호환, migration/rollback을 정의한다. P1은 P0.7 기술 설계를 재사용하며 차이만 정정한다.
-- 각 child별 독립 implement_plan.md를 작성하고 task.md, 계획 인덱스 및 브랜치/PR 맵의 ID·순서·의존성·예약 경로를 일치시킨다. 기존/신규 대상 파일·모듈, 산출물, 제외 범위, 검증 명령/환경 계획, 정상·부정·회귀시험 및 수용/실패/rollback 조건을 구체화한다. 아직 생성하지 않은 파일과 실제 소스 확인 결과를 구분한다.
-- F01~F12 중 해당 기능, 관련 위험·권리 G1~G8, 계약/ADR, SA 체크포인트(구현 전/마감), 최소 관련 시험 및 별도 승인·미해결 차단·Phase 수용 조건을 기존 근거로 연결한다. 실제 시험 실행/권리 해제/운영 수용을 뜻하지 않는다.
-- 해당 Phase의 예약 child 전체가 계획에 포함되었는지, 범위/의존성/파일 경로/수용시험/실패 경계가 누락되지 않았는지 확인한다. 변경된 ID·의존성은 이유와 기존 대응 관계를 남기며 기존 조건을 삭제하지 않는다. 선행 Phase 계획과 충돌이 있으면 정정·근거를 기록한다.
-- 각 체크포인트를 완료하기 전 해당 Phase 계획과 상태/재개 위치·세션 로그·관련 인덱스를 함께 갱신하고 정적 문서 검토 및 필수 CI 상태를 기록한다. 한 Phase가 커지면 부분 산출물과 다음 child를 기록하고 중간 커밋한다. 다음 세션은 첫 미완료 체크포인트와 그 내부 child에서 이어간다. 모든 단계 수용 및 최신 head 필수 CI/검토 전 P0.8 PR merge 금지.
-
-### 조정 전 요구사항 보존
-
-[조정 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/78ee2e9f4a00825cceed1e6468e483faf85888df/docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md). 기존 P0.8-1~3/7~8의 요구와 상태는 유지하고, 기존 -4/-5/-6의 요구는 아래처럼 분할하여 삭제/면제하지 않는다.
-
-| 기존 단계 | 조정 후 책임 |
-|---|---|
-| -4 전체 Phase 범위 | -4 공통 경계 및 -5.1~5.8 각 Phase 목표/비목표·모듈/계약·호환·migration/rollback |
-| -5 전체 child 상세 계획 | -5.1~5.8 각 Phase의 child/파일/의존성/산출물/브랜치·PR/수용 조건 (상위 -5는 집계) |
-| -6 검증·추적 매트릭스 | -5.1~5.8 Phase별 추적 작성 및 -6 전체 정합성·누락 검증 |
-
-P0.7에서 이관한 전체 P0 게이트/미해결 차단은 -1~3, P1 기술 단위 이후 실행 상세는 -5.1, 미결정/운영자 검토의 전역 분류는 -3/4 및 관련 -5.n에서 담당한다. 기존 감사·설계·시험 근거는 링크로 재사용한다. [P0.7 설계 인계](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md)의 미확정 실행 상세, 별도 승인·증거 조건 및 후속 Phase→P1 보강 책임을 해당 기존 단계에서 확인한다. P0.4-8 수행 기록은 유지하고 외부 연구를 Phase 0 공통 입력으로 재사용한다. 이는 계획 입력 연결이며 P0.8 착수/수용이 아니다.
-
-## 원본 및 참고 저장소 신규 커밋 대응 계획 (2026-12-15 사용자 요청)
-[UPSTREAM-POLICY](../../UPSTREAM-POLICY.md)의 신규 커밋 절차를 R-01 Alzeo와 R-02 Spark Studio/R-03 Orchestration Stack 모두에 적용한다. Alzeo만 계승 기준선, 참고 저장소는 변경 연구/권리 확인된 선별 반영 대상이다. 저장소별 관측·검토·채택 SHA, 복합키 및 권리/보류 경계를 공통 인덱스에서 관리한다. -3/-4에서 최초 immutable baseline과 관측/검토/채택 SHA 분리, 활성 Task와 긴급 수정의 처리, 별도 sync 브랜치/PR 및 승인 경계를 구체화한다. -5.1~5.8 각 Phase의 변경 영향/기존 수용 및 source-analysis 재검토 기준, -5.8 P8 설치 업데이트와 source sync 분리, -6/-7에서 원본 commit별 판정·보류 backlog·포팅/검증/rollback 추적 인덱스 및 변경 없음/신규/이력 변경/조회 실패/충돌/CI 실패 시나리오를 문서로 검토한다. -8 수용에 반영한다. 기존 15개 단계와 예약 child는 유지하며 실제 원본 포팅·자동화·장비 업데이트를 P0.8에서 실행하지 않는다.
+분할 근거: [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/4c59987b62eb156a2bba320f8767c4088ffc1c35/docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md), blob 95441652c178c7263aec69416d723415d966b314. 원문 줄 33–56은 PLANNING-RULES.md의 첫 부분, 57–59은 UPSTREAM-REVIEW-PLAN.md의 첫 부분에 그대로 이동했다. 기존 상대 링크는 동일 디렉터리로 유지한다. 두 원문 구간과 유지 구간의 재결합 EXACT 검증 후 추가 규칙을 붙였다. 원래 15개 체크리스트 및 기존 요구·수용 조건은 유지한다.
 
 ## Phase별 구체화 목표 (현재 계획, 구현 완료 아님)
 
@@ -83,4 +62,6 @@ P0.7에서 이관한 전체 P0 게이트/미해결 차단은 -1~3, P1 기술 단
 
 ## Evidence / blockers / Resume
 
-현재 TODO 0/15: P0.6 통합 완료, P0.7 2/7 진행 중. 2026-12-15 사용자 승인에 따라 P0.7/P0.8 책임 조정 및 P0.8-5.1~5.8 단계 분할(입력 78ee2e9f4a00825cceed1e6468e483faf85888df / CI 49360772719 SUCCESS). 이 계획 변경은 P0.8의 어떤 체크리스트도 수용하지 않는다. 실제 점검 결과·명령·환경·exit code·CI는 실행 시 기록한다. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. P0.7 통합 후 최신 develop을 확인하고 P0.8-1부터 순차 수행한다.
+이전 계획 조정 이력(TODO 0/15, 당시 P0.6 통합 완료, P0.7 2/7 진행 중): 2026-12-15 사용자 승인에 따라 P0.7/P0.8 책임 조정 및 P0.8-5.1~5.8 단계 분할(입력 78ee2e9f4a00825cceed1e6468e483faf85888df / CI 49360772719 SUCCESS). 이 계획 변경은 P0.8의 어떤 체크리스트도 수용하지 않는다. 실제 점검 결과·명령·환경·exit code·CI는 실행 시 기록한다. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. P0.7 통합 후 최신 develop을 확인하고 P0.8-1부터 순차 수행한다.
+
+2026-12-15 준비 문서 정리: P0.7 PR #8 MERGED, 최종 head 8a525f3a3f4f68e2906682d05b11cae1ff78989e / CI 49381518965 SUCCESS, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 49383909904 SUCCESS. P0.8 브랜치 동일 SHA 생성 확인. 사용자 요청에 따라 기존 계획 검토의 보완 사항을 상세 규칙/완료 기준/갱신 계획으로 분할하고 공통 템플릿을 보강했다. 실제 단계 1 수행은 하지 않음. P0.8 TODO 0/15, 다음 P0.8-1. 새 제품/fixture/실기 시험 NOT_RUN, 운영 NOT_CERTIFIED. 최신 head 및 CI는 원격 확인.

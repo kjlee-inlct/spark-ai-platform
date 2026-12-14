@@ -41,3 +41,14 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 16~32 KiB 검토 대상은 아래 12개(입력 tree): task.md 31860; P0.4 계획 32702; RISK-REGISTER 30384; SA-05 28119; SESSION-HANDOFF-PROMPT 22755; SECURITY-AUDIT 19125; RUNTIME-OWNERSHIP-AUDIT 16485; SA-01 상세 02/03/04/05 각각 23270/24447/26456/17983; SESSION-LOG-HISTORY-P0.4-02 20998. 기존 원문 보존형 상세는 변경 시에만 재분할 검토한다. 자동 CI 크기 게이트 미도입. 별도 작업 확대 없이 SA-10 재개.
 
 2026-12-13 P0.5-4 B3d2: SESSION-LOG-P0.5-01.md 15625 bytes 보존, 신규 SESSION-LOG-P0.5-02.md 활성화 및 인덱스 갱신. 기존 본문 이동/삭제 없음. task.md 체크리스트 및 최신 포인터만 갱신.
+
+## 2026-12-15 P0.8 준비 문서 분할
+입력 4c59987b62eb156a2bba320f8767c4088ffc1c35, CI 49383909904 SUCCESS. 사용자 요청으로 상위 계획/과거 이력을 분할했다. 기존 상대 링크 디렉터리 유지, 이동 구간 EXACT 비교 및 분할 전 고정 원문/줄 범위는 각 대표 인덱스에 기록. 실제 P0.8 단계 1 미착수.
+
+| 대표 문서 | 이전 bytes | 변경 예정 bytes | 상세 |
+|---|---:|---:|---|
+| [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md) | 16390 | 13123 | [규칙](../plans/P0.8-phase-closure/PLANNING-RULES.md), [갱신](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [완료 기준](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md) |
+| [task.md](../../../task.md) | 32244 | 8859 | [이력 1](../../../TASK-HISTORY-01.md), [이력 2](../../../TASK-HISTORY-02.md) |
+| [인수인계](../SESSION-HANDOFF-PROMPT.md) | 30598 | 3478 | [이력 1](../SESSION-HANDOFF-HISTORY-01.md), [이력 2](../SESSION-HANDOFF-HISTORY-02.md) |
+
+신규/이동 상세의 크기: PLANNING-RULES.md 9839 bytes; UPSTREAM-REVIEW-PLAN.md 3707 bytes; CHECKPOINT-ACCEPTANCE.md 6005 bytes; TASK-HISTORY-01.md 13776 bytes; TASK-HISTORY-02.md 10555 bytes; SESSION-HANDOFF-HISTORY-01.md 9092 bytes; SESSION-HANDOFF-HISTORY-02.md 18065 bytes. 16 KiB 이상 원문 이력은 추가 append 없이 보존하고 필요 시 재분할한다. 원격 diff 및 CI는 커밋 후 확인한다.
