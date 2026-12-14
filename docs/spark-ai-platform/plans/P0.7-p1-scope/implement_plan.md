@@ -1,6 +1,6 @@
 # P0.7 — P1 scope and acceptance
 
-Status: TODO. Dependencies: P0.6. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (0/7, 단계 1 부분). Dependencies: P0.6. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Define and accept the minimal P1 slice, retaining all existing P0 gate reviews. Final cross-phase closure and P1–P8 execution planning belong to [P0.8](../P0.8-phase-closure/implement_plan.md).
@@ -25,7 +25,7 @@ P0 acceptance report (P0.7 scope and inputs for final P0.8 review); expanded P1 
 Every unchecked item requires evidence before DONE. Verify exact input SHA, diff and appropriate negative/regression checks; preserve inherited behavior and unrelated files. Revert only owned changes through non-force commit if needed. Record actual test commands, exit code and unresolved checks. For future phases expand concrete subtasks and test cases before implementing.
 
 ## Evidence / blockers
-P0.7 not started. Phase 0 final closure is P0.8; retain all P0.7 acceptance conditions.
+입력 fea1f077a4701472bac21cfadce3a691d93a0f46; PR #7 MERGED, 최종 head efabf8b015d198329e230906b7a6af837d920792 / CI 49252606580 SUCCESS, develop push CI 49252791010 SUCCESS. 기존 P0.7 branch 동일 입력에서 재개. P0.7-1 부분: F01~F12 12/12, P0.5-7 후보 24/24 고유·합집합 확인, 6 계약 및 수용시험 계획을 [기능 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md)에 연결. 다음 P1~P8 계획의 재검토 시점 갱신 후 단계 1 체크. 신규 제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 이번 head의 PR/CI는 원격 확인. Phase 0 final closure is P0.8; retain all P0.7 acceptance conditions.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
