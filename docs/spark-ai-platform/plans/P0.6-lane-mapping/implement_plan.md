@@ -37,5 +37,7 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 
 2026-12-14: 입력 ea5c0000e2b7f6640a74b95af758815eae53faa1 / platform-ci 49215657226 SUCCESS. P0.6-2 DONE (SA-03/07/11 정적 체크포인트), P0.6 2/7. SA-11 제품 문서 12개·계약 6종·ADR 입력 4종 대조, SA11-GAP01~05를 후속 기존 단계에 연결. 문서 21 Lane vs registry 22 선언 차이 및 OCR/CPU side-service, 실행권한·Gateway·증거 경계 기록. 다음 P0.6-3 전체 Lane 실행/자원 기능 매핑. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [SA-11 상세 및 단계 2 수용](../../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md). 단계 3~7 미완료 유지.
 
+2026-12-14: P0.6-3 부분 진행: 입력 7d1641e1ad38e40a623d27856b189173b46e2e52, platform-ci 49216349585 SUCCESS. Registry 22/22 Lane의 unit/installer 경로 존재 및 blob, 29개 고유 switch target, engine/kind/port/served/provider/b12x/fits_64 선언을 LANE-CONTRACT-MAP에 연결했다. GPU switch 18, GPU side-service 1, CPU side-service 3. 실제 template/target별 세부 실행 인자 및 resource 계약 대조 남음. P0.6 2/7 유지, 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Lane 지도](../../audits/LANE-CONTRACT-MAP.md).
+
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

@@ -30,3 +30,7 @@ P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515
 ## 2026-12-14 — P0.6-2 SA-11 및 단계 수용
 입력 `ea5c0000e2b7f6640a74b95af758815eae53faa1`, platform-ci 49215657226 SUCCESS. P0.6-2 DONE (SA-03/07/11 정적 체크포인트), P0.6 2/7. SA-11 제품 문서 12개·계약 6종·ADR 입력 4종 대조, SA11-GAP01~05를 후속 기존 단계에 연결. 문서 21 Lane vs registry 22 선언 차이 및 OCR/CPU side-service, 실행권한·Gateway·증거 경계 기록. 다음 P0.6-3 전체 Lane 실행/자원 기능 매핑. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 근거](../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md). 6개 계약 및 4개 ADR 초안의 상태 변경 없음. 기존 위험·권리 게이트 및 P0.8 TODO 보존. 다음 Lane map 단계 3.
+
+## 2026-12-14 — P0.6-3 Lane 선언 지도
+P0.6-3 부분 진행: 입력 7d1641e1ad38e40a623d27856b189173b46e2e52, platform-ci 49216349585 SUCCESS. Registry 22/22 Lane의 unit/installer 경로 존재 및 blob, 29개 고유 switch target, engine/kind/port/served/provider/b12x/fits_64 선언을 LANE-CONTRACT-MAP에 연결했다. GPU switch 18, GPU side-service 1, CPU side-service 3. 실제 template/target별 세부 실행 인자 및 resource 계약 대조 남음. P0.6 2/7 유지, 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[지도 및 재개 범위](../audits/LANE-CONTRACT-MAP.md). 제품 변경 없음.
