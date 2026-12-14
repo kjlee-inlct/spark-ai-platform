@@ -30,3 +30,26 @@ Exact external revision and source-level reuse decisions remain pending. No inde
 
 ## 2026-12-14 P0.5-7 권리 게이트 연결
 [단계 5 후보 분류](audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md), [단계 7 통합 추적](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 최신 권리 경계로 적용한다. 초기 표는 역사적 설계 후보로 보존한다. Admission/priority 등의 독립 구현은 선택지이며 Orchestration R09 조건부 재사용도 G7 충족 시 검토 가능하다. 실제 기술 선정은 P0.6, Task/시험 연결은 P0.7. 두 분기 전체 merge 금지 및 단일 Runtime Manager 권한 유지.
+
+## P0.6 — 비교 근거에서 ADR 입력으로 (2026-12-14)
+
+입력 develop `ea0a534ed7cfb1b5827928dd85196ca53e64645f` (PR #6 MERGED, push CI 49203048971 SUCCESS). 기존 C/D 연구 원문 및 6개 계약 초안과 [P0.5-7 권리 추적](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)을 대조했다. 아래 ADR 번호는 계획상 예정 식별자이며 실제 ADR 파일·Lane 맵은 아직 작성하지 않았다. 기술 방향의 비교 입력으로만 사용한다. 원문 revision은 위 입력 SHA로 고정한다.
+
+| 근거 | 채택/제외 방향 | 기능 ID | 예정 ADR 번호 |
+|---|---|---|---|
+| [C-01](research/comparisons/ARCHITECTURE-COMPARISON.md) | 기존 Lane 계승 및 단일 제어 계층; 개발 도구 분리 | F01/F03/F04/F12 | 0001/0002 |
+| [C-02](research/comparisons/FEATURE-COMPARISON.md) | 기능별 선택적 통합, 전면 합병 제외 | F01~F12 | 0001~0004 |
+| [C-03](research/comparisons/ENGINE-COMPARISON.md) | 엔진별 adapter와 명시 capability; Ollama 실지원 미확인, 모델·이미지 pin 별도 | F01/F02 | 0001/0003 |
+| [C-04](research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md) | GB10 통합 메모리 fixed/adaptive/profiled, stale·unknown fail-closed; upstream 수치 일반화 금지 | F02/F04 | 0002/0003 |
+| [C-05](research/comparisons/ORCHESTRATION-COMPARISON.md) | Runtime 단일 권한, manual/exclusive 기본, lease/queue/TTL; R09 조건부 및 G7 유지 | F03/F04/F06 | 0002 |
+| [C-06](research/comparisons/GATEWAY-COMPARISON.md) | native proxy 우선, 프로토콜 분리, auth/cancel/SSE; LiteLLM 선택적, 제2 실행 권한·Enterprise 제외 | F05/F06 | 0002/0004 |
+| [C-07](research/comparisons/RECIPE-REGISTRY-COMPARISON.md) | immutable recipe, 구조화 argv, digest·신뢰 검증·원자적 활성화 | F07/F01 | 0003 |
+| [C-08](research/comparisons/DEVELOPMENT-TOOLS-COMPARISON.md) | Lab 격리·Auto-Fix proposal-only·역할별 UI; 무제한 shell 제외 | F08/F09/F10 | 0002/0003/0004 |
+| [C-09](research/comparisons/BENCHMARK-COMPARISON.md) | 동일 workload·품질·조건 및 증거 기록; 단일 TPS 인증 제외 | F08 | 0003 |
+| [C-10](research/comparisons/SECURITY-COMPARISON.md) | 소유권 검증·auth/role/CSRF·복구·별도 운영 승인; 이름/포트만으로 소유권 추정 금지 | F05/F10/F11/F12 | 0001/0002/0004 |
+| [D-01](research/decisions/BASE-PROJECT-SELECTION.md) | Alzeo 기준선·이력 보존, 선택적 호환 계승 | F01/F12 | 0001 |
+| [D-02](research/decisions/FEATURE-ADOPTION-MATRIX.md) | 기존 F01~F12 보존, 후속 Task/시험 매핑 P0.7 | F01~F12 | 0001~0004 |
+| [D-03](research/decisions/SOURCE-REUSE-CANDIDATES.md) | R/I/D/B 24개 최신 분류 및 G1~G8 우선; 실제 채택 미승인 | F01~F12 | 0001~0004 |
+| [D-04](research/decisions/INTEGRATION-STRATEGY.md) | 기존 동작 보존형 단계 이전, 전환·rollback 설계는 후속 단계 | F01~F12 | 0001~0004 |
+
+ADR-0001 Alzeo 기반, ADR-0002 단일 실행 권한, ADR-0003 범용 Recipe, ADR-0004 Gateway. Migration은 네 ADR의 교차 경계로 다루며 단계별 이전·rollback은 계획의 기존 6번째 체크리스트에서 확정한다. C/D 14개 입력은 연결했으나 F별 상세 채택 결정 및 실제 ADR 참조는 미완료이므로 첫 체크리스트 OPEN 유지. R/I/D/B 개별 게이트와 BLOCKED 우선 규칙은 P0.5-7의 기존 등록부가 권위 있다. 실제 채택·권리·기능 수용 PASS 없음. 역사적 분기 전체 merge 금지.

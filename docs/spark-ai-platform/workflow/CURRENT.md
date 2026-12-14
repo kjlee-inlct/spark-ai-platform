@@ -1,16 +1,11 @@
 # 현재 작업 재개 위치
 
-- 통합 브랜치: develop
-- 완료 Task: P0.5 / DONE (8/8, SOURCE_ONLY 정적 감사, 단계 4 제한 수용 포함)
-- 활성 개발 Task/브랜치: NONE (종료 브랜치 docs/p0.5-source-provenance)
-- 종료 PR: [#6](https://github.com/kjlee-inlct/spark-ai-platform/pull/6), 실제 통합 여부 및 Merge SHA는 원격 확인
-- 직전 검증 head: f13ca8fa7091ee46131eafc2d8781343d0de84ba / [platform-ci 49202488501](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/49202488501) SUCCESS
-- 종료 절차: 최종 종료 문서 head의 필수 CI 및 검토/충돌 확인 후 merge commit 통합. 통합 후 develop SHA 및 CI 확인.
-- 다음 Task: P0.6 / TODO, 선행 통합 검증 후 예약 브랜치 docs/p0.6-lane-mapping에서 [첫 미완료 단계](../plans/P0.6-lane-mapping/implement_plan.md) 재개.
-- [P0.5 계획](../plans/P0.5-provenance/implement_plan.md), [최종 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), [채택 전 권리 게이트](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md).
-- 신규 제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 실제 채택·복사·배포 미승인. 기존 위험·실패 근거 보존.
-
-2026-12-14 P0.5-8: 입력 f13ca8fa7091ee46131eafc2d8781343d0de84ba, platform-ci 49202488501 SUCCESS. PR #6은 develop 기준 53 commits ahead/0 behind, 105개 변경(Markdown 99/감사 JSON 6), 삭제 및 제품 변경 없음. manifest 6/6 JSON parse, pin 16개/고지 85개/구조 오류 0, 후보 ID 24/24 및 게이트 8개, 선별 문서 상대 링크 160/160 유효. SA-10 및 감사 인덱스·인수인계 최신화. P0.5 DONE 8/8 (단계 4 제한 수용 포함), 실제 채택 권리 게이트 미통과 및 운영 NOT_CERTIFIED. 신규 제품 시험 NOT_RUN. 최종 종료 commit의 CI/검토 후 PR #6 통합; 이후 P0.6 첫 체크리스트.
+- 통합 브랜치: develop `ea0a534ed7cfb1b5827928dd85196ca53e64645f` / platform-ci 49203048971 SUCCESS
+- 완료 Task: P0.5 DONE 8/8, PR #6 MERGED (단계 4 제한 수용), 최종 head 813cee9fc38817292ae37467483cfd47306cd067 / CI 49202973358 SUCCESS.
+- 활성 Task: P0.6 / IN_PROGRESS / `docs/p0.6-lane-mapping` / PR 생성 전 (원격 확인).
+- P0.6 0/7 (첫 체크리스트 부분 진행): C-01~C-10 및 D-01~D-04 14/14 입력과 ADR 예정 번호·기술 방향 연결. F01~F12별 상세 채택/제외·권리 게이트 대조 및 첫 체크리스트 수용 판단 남음. SA-03/07/11, Lane 매핑, ADR 파일, migration 미착수. 제품 변경 없음; 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+- 다음: [P0.6 첫 미완료 체크리스트](../plans/P0.6-lane-mapping/implement_plan.md) 상세 대조 및 수용, [통합 매트릭스](../INTEGRATION-MATRIX.md) 사용.
+- [P0.5 종료 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), [채택 전 권리 게이트](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 전체 CPU SKIPPED_BY_POLICY. 신규 복사·배포·실기 승인 없음.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
