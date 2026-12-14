@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.6-01.md](SESSION-LOG-P0.6-01.md). 이전 로그: [P0.5-02](SESSION-LOG-P0.5-02.md), [P0.5-01](SESSION-LOG-P0.5-01.md). 이전 기록 유지.
 
 ## 최신 체크포인트
-P0.6-3 부분 진행: 입력 7d1641e1ad38e40a623d27856b189173b46e2e52, platform-ci 49216349585 SUCCESS. Registry 22/22 Lane의 unit/installer 경로 존재 및 blob, 29개 고유 switch target, engine/kind/port/served/provider/b12x/fits_64 선언을 LANE-CONTRACT-MAP에 연결했다. GPU switch 18, GPU side-service 1, CPU side-service 3. 실제 template/target별 세부 실행 인자 및 resource 계약 대조 남음. P0.6 2/7 유지, 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+P0.6-3 DONE (정적 실행/자원 매핑 범위): 입력 45690edb075f013e617948ff8a19ef7eef2faaa6, platform-ci 49224057018 SUCCESS. 22개 Lane unit 본문 및 추가 template/launcher 4개 선별 조회, 29/29 switch target의 registry 지도·boxmem·switch parser 일치, 64GB 허용 Lane 3개 및 heavy target 2개 제한 확인. 실행 인자·preflight·stop·engine별 자원 계약 및 UNKNOWN 기록. P0.6 3/7, 다음 P0.6-4 호환 Adapter 및 중복 제어 경로. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [SA-03/07/11 인덱스](../audits/source-analysis/README.md), [SA-11](../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). 기존 이력은 활성 로그에 보존.
 
 ## 분할 원문 및 인덱스

@@ -13,7 +13,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.3 | CI and CPU baseline | DONE | P0.2,GOV-02 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | #3 종료 산출물 수용 / 통합 대상 (원격 확인) |
 | [x] | P0.4 | Installer, ownership and security audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 MERGED |
 | [x] | P0.5 | External source and license audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | #6 MERGED |
-| [ ] | P0.6 | Lane mapping and ADRs | IN_PROGRESS | P0.3,P0.4,P0.5 | [plan](docs/spark-ai-platform/plans/P0.6-lane-mapping/implement_plan.md) | `docs/p0.6-lane-mapping` | #7 OPEN Draft |
+| [ ] | P0.6 | Lane mapping and ADRs | IN_PROGRESS | P0.3,P0.4,P0.5 | [plan](docs/spark-ai-platform/plans/P0.6-lane-mapping/implement_plan.md) | `docs/p0.6-lane-mapping` | #7 OPEN Draft; 단계 3 DONE (3/7) |
 | [ ] | P0.7 | P1 scope and acceptance | TODO | P0.6 | [plan](docs/spark-ai-platform/plans/P0.7-p1-scope/implement_plan.md) | `docs/p0.7-p1-scope` | PLANNED |
 | [ ] | P0.8 | Phase 0 closure and P1–P8 execution planning | TODO | P0.7 | [plan](docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md) | `docs/p0.8-phase-closure` | PLANNED |
 | [ ] | P1 | Recipe and engine adapters | TODO | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/implement_plan.md) | `feat/p1-core` | Umbrella; child PRs planned |
