@@ -1,6 +1,10 @@
 # Next session handoff
 
-## 최신 인수인계 (2026-12-14)
+## 최신 인수인계 (2026-12-15)
+
+P0.7 1/7, PR #8 OPEN Draft, `docs/p0.7-p1-scope`. P0.6 PR #7 MERGED, develop fea1f077a4701472bac21cfadce3a691d93a0f46 / CI 49252791010 SUCCESS. P0.7-1 기능·계약·시험·권리 및 8개 후속 계획 재검토 배치 완료. 다음 P0.7-2 SA-03/07/11 계약·구현 차이 검토. [CURRENT](workflow/CURRENT.md), [계획](plans/P0.7-p1-scope/implement_plan.md), [로그](workflow/SESSION-LOG-P0.7-01.md). P0.8 TODO, P1 구현 금지. 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 최신 원격 SHA/CI 재확인.
+
+## P0.6 종료 인수인계 (이력, 2026-12-14)
 
 P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [종료 근거](audits/P0.6-CLOSURE.md), [P0.7 계획](plans/P0.7-p1-scope/implement_plan.md). P0.8 TODO 및 순서 유지. 원격에서 이미 통합된 경우 P0.6 반복 금지.
 

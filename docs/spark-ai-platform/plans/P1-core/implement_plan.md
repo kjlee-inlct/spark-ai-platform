@@ -9,6 +9,7 @@ Introduce versioned recipe schema and engine adapter without breaking lanes.
 contracts/RECIPE.md, ENGINE.md; P0 lane map.
 
 ## Implementation checklist
+- [ ] P0.7-1 기능 추적 재검토 (F01/F03/F07): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P1.1 schema·digest(F01/F07), P1.2 두 엔진 Fixture(F01/F03/F07), P1.3 기존 Lane 호환·제어권(F01/F03), P1.4 Core 수용(세 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
 - [ ] [엔진 비교](../../research/comparisons/ENGINE-COMPARISON.md) 및 [Recipe 비교](../../research/comparisons/RECIPE-REGISTRY-COMPARISON.md)의 최신 검증 근거를 계약/fixture에 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-03, SA-07): 각 Recipe/Adapter child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진과 설정 경계.
 - [ ] Define canonical recipe digest, validation and schema fixtures.

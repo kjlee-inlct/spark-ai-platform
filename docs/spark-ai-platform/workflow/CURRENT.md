@@ -1,13 +1,10 @@
 # 현재 작업 재개 위치
 
-- 통합 브랜치: develop `ea0a534ed7cfb1b5827928dd85196ca53e64645f` / platform-ci 49203048971 SUCCESS
-- 완료 Task: P0.5 DONE 8/8, PR #6 MERGED (단계 4 제한 수용), 최종 head 813cee9fc38817292ae37467483cfd47306cd067 / CI 49202973358 SUCCESS.
-- 활성 Task: NONE (P0.6 산출물 DONE, PR #7 종료 검증 및 통합 대기; `docs/p0.6-lane-mapping`).
-- P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
-- 직전 검증 head: `c71db21b924d9d06ac6ae50e4be882c9bc9a432c` / platform-ci 49249089782 SUCCESS. 최종 head/CI는 원격 조회.
-- 계획 변경: [P0.8](../plans/P0.8-phase-closure/implement_plan.md) TODO 등록; P0.6 → P0.7 → P0.8 → P1 순서. P0.6 체크리스트 유지, P0.8 실제 착수는 P0.7 통합 후.
-- 다음: [P0.6 종료 근거](../audits/P0.6-CLOSURE.md), PR #7 최종 CI/검토 → merge → develop SHA/CI 확인 → P0.7 TODO 재개. 통합 전 착수 금지. [P0.7 계획](../plans/P0.7-p1-scope/implement_plan.md).
-- [P0.5 종료 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), [채택 전 권리 게이트](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 전체 CPU SKIPPED_BY_POLICY. 신규 복사·배포·실기 승인 없음.
+- 통합 브랜치: develop `fea1f077a4701472bac21cfadce3a691d93a0f46` / platform-ci 49252791010 SUCCESS.
+- 직전 완료: P0.6 DONE 7/7, PR #7 MERGED, 최종 head `efabf8b015d198329e230906b7a6af837d920792` / CI 49252606580 SUCCESS. [종료 근거](../audits/P0.6-CLOSURE.md). P0.5 PR #6 MERGED 유지.
+- 활성 Task: P0.7 IN_PROGRESS 1/7, `docs/p0.7-p1-scope`, PR #8 OPEN Draft → develop. 생성 기준 `fea1f077a4701472bac21cfadce3a691d93a0f46`, 입력 head `7c537e0bb60d60685b18c3d2d2f599a1c3fe723d`. 최종 head/CI는 원격 조회.
+- P0.7-1 완료: F01~F12 계약·시험·권리 연결 및 P1~P8의 예약 child 구현 전/Phase 수용 재검토 배치. [기능 추적표](../research/decisions/FEATURE-ADOPTION-MATRIX.md), [계획](../plans/P0.7-p1-scope/implement_plan.md), [상세 로그](SESSION-LOG-P0.7-01.md).
+- 다음: P0.7-2 SA-03/07/11 기존 근거와 계약·구현 차이 검토. P0.8 TODO, P1 구현/활성화는 P0.8 통합 이후. 신규 제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 권리·위험·승인 게이트 유지.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

@@ -81,3 +81,20 @@
 | F12 | P8 | [RECIPE](../../contracts/RECIPE.md) / [ENGINE](../../contracts/ENGINE.md) / [RUNTIME](../../contracts/RUNTIME.md) / [RESOURCE](../../contracts/RESOURCE.md) / [GATEWAY](../../contracts/GATEWAY.md) | 설치·갱신·제거 호환, 소유권 dry-run, backup/restore 장애·rollback, 별도 승인 실기·릴리스 수용 | R01/R04/I02/B08 · G1/G2/G4/G5/G6/G8; B08; 분기 전체 merge 금지, 실제 운영·릴리스 미승인 |
 
 후속 계획 P1~P8에 해당 기능 재검토 시점을 연결해야 단계 1 완료. 각 child 구현 전 비교/ADR 및 실제 source/권리 근거를 대조하고 Phase 수용에서 결과를 기록한다. P0.8에서 전체 child 계획·위험·시험 추적 정합성을 재확인한다. 실제 복사·설치·배포 전 해당 G1~G8 필수, 미등록 및 B 후보 차단 유지. 사용자 보고 MIT 허가 원문/권리자/제3자 범위 미확인 유지. Lab/UI/설치 상세 계약은 해당 Phase 계획에서 정의하며 위 계약은 입력 경계이다. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+### 후속 Phase 재검토 배치 (P0.7-1, 2026-12-15)
+
+기존 예약 child ID 기준. 모든 child 구현 전 해당 기능의 계약·비교·ADR·권리 근거를 최신 SHA에 대조하고 수용 child에서 결과를 기록한다. 실제 채택이나 시험 실행이 아니다. P0.8에서 전체 상세 계획 확정 전 재검토한다.
+
+| Phase 계획 | 기능 | 재검토 시점 |
+|---|---|---|
+| [P1](../../plans/P1-core/implement_plan.md) | F01/F03/F07 | P1.1 schema·digest(F01/F07), P1.2 두 엔진 Fixture(F01/F03/F07), P1.3 기존 Lane 호환·제어권(F01/F03), P1.4 Core 수용(세 기능 전체) |
+| [P2](../../plans/P2-resources/implement_plan.md) | F01/F02/F11 | P2.1 observation(F02/F11), P2.2 memory policy(F01/F02), P2.3 PLE/ATS/storage(F01/F02/F11), P2.4 Fake GB10 수용(세 기능 전체) |
+| [P3](../../plans/P3-orchestration/implement_plan.md) | F02/F03/F04/F06 | P3.1 journal/ownership(F03/F04/F06), P3.2 lifecycle(F02/F03/F04/F06), P3.3 admission/queue(F02/F04), P3.4 pin/TTL(F04), P3.5 복구·경합 수용(네 기능 전체) |
+| [P4](../../plans/P4-gateway/implement_plan.md) | F05/F06 | P4.1 native gateway(F05/F06), P4.2 OpenAI/Anthropic(F05), P4.3 Ollama(F05), P4.4 선택적 LiteLLM(F05/F06), P4.5 protocol 수용(두 기능 전체) |
+| [P5](../../plans/P5-registry/implement_plan.md) | F01/F07 | P5.1 registry(F01/F07), P5.2 SparkRun import(F01/F07), P5.3 Forge/activation(F07), P5.4 registry 수용(두 기능 전체) |
+| [P6](../../plans/P6-lab/implement_plan.md) | F08/F09 | P6.1 benchmark(F08), P6.2 tool/agent eval(F08), P6.3 proposal-only Auto-Fix(F09), P6.4 optimizer(F08/F09), P6.5 Lab 수용(두 기능 전체) |
+| [P7](../../plans/P7-cockpit/implement_plan.md) | F10 | P7.1 control API, P7.2 cockpit, P7.3 CLI/profile, P7.4 UI 수용(모두 F10) |
+| [P8](../../plans/P8-release/implement_plan.md) | F01/F11/F12 | P8.1 installer(F01/F12), P8.2 backup/recovery(F01/F11/F12), P8.3 별도 승인 실기(F01/F11/F12), P8.4 release readiness(세 기능 전체) |
+
+P0.4 감사 책임인 F11 이력 유지. P1~P8의 모든 기존 checklist 및 의존성 유지. G1~G8·B 후보·별도 운영 승인 경계 변경 없음.

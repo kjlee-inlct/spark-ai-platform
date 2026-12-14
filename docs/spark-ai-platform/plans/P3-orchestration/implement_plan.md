@@ -9,6 +9,7 @@ Single runtime authority and request orchestration.
 contracts/RUNTIME.md, ORCHESTRATION.md; P2 resource gates.
 
 ## Implementation checklist
+- [ ] P0.7-1 기능 추적 재검토 (F02/F03/F04/F06): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P3.1 journal/ownership(F03/F04/F06), P3.2 lifecycle(F02/F03/F04/F06), P3.3 admission/queue(F02/F04), P3.4 pin/TTL(F04), P3.5 복구·경합 수용(네 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
 - [ ] [오케스트레이션 비교](../../research/comparisons/ORCHESTRATION-COMPARISON.md)를 단일 authority/lease/queue/rollback 계약에 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-02, SA-05): 각 Lifecycle/Journal child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 단일 관리자, 경합 및 복구.
 - [ ] Define durable state/journal, leases and reconciliation.

@@ -9,6 +9,7 @@ Comparable benchmark and constrained AI development lab.
 Spark Studio audit, Alzeo benchmark docs.
 
 ## Implementation checklist
+- [ ] P0.7-1 기능 추적 재검토 (F08/F09): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P6.1 benchmark(F08), P6.2 tool/agent eval(F08), P6.3 proposal-only Auto-Fix(F09), P6.4 optimizer(F08/F09), P6.5 Lab 수용(두 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
 - [ ] [개발 도구 비교](../../research/comparisons/DEVELOPMENT-TOOLS-COMPARISON.md) 및 [벤치마크 비교](../../research/comparisons/BENCHMARK-COMPARISON.md)를 격리된 workload/품질/rollback 시험과 연결한다.
 - [ ] 소스 분석 체크포인트 (SA-08): 각 Benchmark/Eval child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 측정 도구 및 격리.
 - [ ] Define pinned workload, quality metrics, TTFT/TPS, memory and concurrency evidence.
