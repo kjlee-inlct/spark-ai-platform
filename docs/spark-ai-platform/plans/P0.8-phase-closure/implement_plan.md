@@ -32,6 +32,8 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## 세부 계획 및 분할 문서
 
+[원본 소스 보존·복원 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md): R-01~03의 원본 객체/독립 snapshot·mirror/bundle, 복원 검증, 3-way 변경 비교 및 채택 추적. 세부 단계별 책임은 외부 갱신 계획에 연결한다. 실제 보존/복제 및 복원 시험 미실행.
+
 [공통 계획 규칙](PLANNING-RULES.md): 기존 내부 단계 분할·공통 완료 조건·기존 요구 보존, -4 공통 설계와 교차 Phase 의존성 및 35개 child 계획 규칙. [단계별 완료 기준](CHECKPOINT-ACCEPTANCE.md): 15개 체크포인트별 산출물, 차단 분류, -6/-7의 책임 구분. [원본·참고 갱신 계획](UPSTREAM-REVIEW-PLAN.md): 세 저장소 읽기 전용 관측부터 추적/검증까지. [공통 계획 템플릿](../TEMPLATE.md)을 사용한다.
 
 분할 근거: [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/4c59987b62eb156a2bba320f8767c4088ffc1c35/docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md), blob 95441652c178c7263aec69416d723415d966b314. 원문 줄 33–56은 PLANNING-RULES.md의 첫 부분, 57–59은 UPSTREAM-REVIEW-PLAN.md의 첫 부분에 그대로 이동했다. 기존 상대 링크는 동일 디렉터리로 유지한다. 두 원문 구간과 유지 구간의 재결합 EXACT 검증 후 추가 규칙을 붙였다. 원래 15개 체크리스트 및 기존 요구·수용 조건은 유지한다.
@@ -67,3 +69,5 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 2026-12-15 준비 문서 정리: P0.7 PR #8 MERGED, 최종 head 8a525f3a3f4f68e2906682d05b11cae1ff78989e / CI 49381518965 SUCCESS, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 49383909904 SUCCESS. P0.8 브랜치 동일 SHA 생성 확인. 사용자 요청에 따라 기존 계획 검토의 보완 사항을 상세 규칙/완료 기준/갱신 계획으로 분할하고 공통 템플릿을 보강했다. 실제 단계 1 수행은 하지 않음. P0.8 TODO 0/15, 다음 P0.8-1. 새 제품/fixture/실기 시험 NOT_RUN, 운영 NOT_CERTIFIED. 최신 head 및 CI는 원격 확인.
 
 2026-12-15 추가 사용자 요청: [자율 개발 및 Phase 전환 규칙](../../workflow/AUTONOMOUS-DEVELOPMENT.md)을 공통 정책에 연결. P0.8-4 공통 실행 경계, -5.1~5.8 종료·다음 계획 평가 책임, -6/7 추적/실행 가능성, -8 P1 전환 평가에 반영한다. 기존 15개 단계/35 child 유지, 실제 단계 미착수. 이전 준비 분할 CI 49385750100 FAILURE(root layout)는 별도 정정 커밋 45b4606fc8861d0013af6c082b6dabcb486afc20 및 [로그](../../workflow/SESSION-LOG-P0.8-01.md)에 기록. 최신 CI 원격 확인.
+
+2026-12-15 원본 보존 보강: 입력 2d4a287e24b2f78e0dc0726b8d440feae9eb7621 / CI 49388333134 SUCCESS. [보존 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md) 및 외부 갱신 계획/수용 기준에 원본 접근·보존/복원·비교 상태 및 권리/차단 책임을 연결했다. P0.4-8 기존 수용 유지, P0.8 TODO 0/15. 실제 mirror/복제/복원 시험 미실행, 다음 -1.

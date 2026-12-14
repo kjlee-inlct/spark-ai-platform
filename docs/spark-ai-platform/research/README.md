@@ -109,3 +109,6 @@ P0.4 8/8 문서 수용 완료. 현재 통합 상태는 [CURRENT](../workflow/CUR
 
 ## 외부 저장소 지속 갱신 관리 (2026-12-15 사용자 요청)
 [UPSTREAM-POLICY](../UPSTREAM-POLICY.md)의 원본 및 참고 저장소 신규 commit 절차를 R-01~03 모두에 적용한다. 위 역사적 관측 SHA는 현재 HEAD나 전수 검토·채택 경계가 아니다. Alzeo만 계승 baseline이며 Spark Studio/Orchestration Stack은 기능 연구 및 권리 확인된 선별 반영 대상이다. 변경된 근거를 해당 R/C/D 상세 문서 및 F/SA/Task에 누적하고 P0.8의 공통 추적 인덱스에서 저장소별 SHA, 판정, 보류, 실제 반영 및 검증을 분리한다. 기존 기록·권리 제한 유지. 신규 원본 조회/포팅/자동화 미실행.
+
+## 원본 보존 근거 보강 (2026-12-15)
+[원본 소스 보존·복원 정책](../workflow/UPSTREAM-SOURCE-PRESERVATION.md)으로 P0.4-8의 연구 기록과 P0.5 pin/notice 및 실제 원본 객체 보존을 구분한다. Alzeo 계승 baseline은 존재하나 비교 Alzeo 및 R-02/03의 독립 mirror/bundle/복원 근거는 미확인. P0.8의 기존 단계에서 접근·보존/복원 상태·권리 및 비교 기준을 평가한다. 과거 연구 기록/고정 SHA·제한 보존, 실제 복제/복원 NOT_RUN.

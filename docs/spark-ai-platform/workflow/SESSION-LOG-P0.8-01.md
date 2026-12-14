@@ -13,3 +13,7 @@
 ## 2026-12-15 — 자율 실행 및 Phase 전환 계획 평가 규칙
 - 입력 45b4606fc8861d0013af6c082b6dabcb486afc20, PR #9 Draft. 사용자 요청으로 [자율 개발 및 Phase 전환 규칙](AUTONOMOUS-DEVELOPMENT.md) 신규 작성. 실패·계획 차이·선행 결함·외부 변경·중단/교체·권한 처리, 현재 Phase 수용과 다음 계획의 전환 전/통합 후 평가, READY/CHANGE_REQUIRED/BLOCKED. 기존 상시 위임·CI/실기/권리·사용자 보류 유지. Agent 진입점/규칙/Git/검증/문서/로드맵/공통 계획·템플릿에 연결.
 - P0.8-4/-5.n/-6/-7/-8에서 계획·검증 책임 연결. 기존 15개/35 child 유지, 신규 Task/구현 없음. 이전 root layout 실패 49385750100 및 정정 이력 보존; 최신 CI 원격 확인. P0.8 TODO 0/15, 다음 P0.8-1.
+
+## 2026-12-15 — 원본 보존·복원 및 변경 비교 보강
+- 입력 2d4a287e24b2f78e0dc0726b8d440feae9eb7621, PR #9 Draft, platform-ci 49388333134 SUCCESS. P0.4-8 연구 기록 18개/14 선별 파일 및 P0.5 pin manifest 4개 기준(808/809/329/138 tree entries), Alzeo baseline d4d82c196e378133670f1c8825537845974c0ce5 실제 ref 확인 근거와 P0.2 PASS_WITH_LIMITATIONS 재사용. 비교 Alzeo/R-02/R-03 독립 보존 미확인. 최초 분석 revision 일부 UNKNOWN 유지.
+- [보존·복원 정책](UPSTREAM-SOURCE-PRESERVATION.md) 신규, Upstream 정책/연구/자율 개발/계획·완료 기준·로그/인수인계 연결. 권리 및 독립 저장 영역, immutable refs/bundle, 객체 검증/격리 복원, A→B/A↔D/B↔D 및 Port Mapping, Manifest/상태/차단. 실제 외부 HEAD 재조회·mirror 생성·복제·복원 시험 없음. P0.4-8/P0.5 완료 유지, P0.8 0/15, 다음 -1. 최신 CI 원격 확인.
