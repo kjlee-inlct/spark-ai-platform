@@ -1,6 +1,6 @@
 # P1 — Recipe and engine adapters
 
-Status: TODO. Dependencies: P0.7. Scope: SOURCE_ONLY unless separate approval.
+Status: TODO. Dependencies: P0.8 (includes P0.7). Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Introduce versioned recipe schema and engine adapter without breaking lanes.
@@ -25,7 +25,7 @@ Core contracts, adapters, CPU tests and compatibility docs.
 Every unchecked item requires evidence before DONE. Verify exact input SHA, diff and appropriate negative/regression checks; preserve inherited behavior and unrelated files. Revert only owned changes through non-force commit if needed. Record actual test commands, exit code and unresolved checks. For future phases expand concrete subtasks and test cases before implementing.
 
 ## Evidence / blockers
-Draft only; expand before coding.
+Draft only; P0.7 defines the minimal P1 slice, [P0.8](../P0.8-phase-closure/implement_plan.md) consolidates and expands P1–P8 plans before P1 starts. Recheck current evidence before each child Task.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

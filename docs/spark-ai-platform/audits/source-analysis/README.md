@@ -8,15 +8,15 @@
 |---|---|---|---|---|
 | SA-01 | 설치·업데이트 | [INSTALL-UPDATE 및 분할 상세 인덱스](SA-01-INSTALL-UPDATE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
 | SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP 및 분할 상세 인덱스](SA-02-LIFECYCLE-CLEANUP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
-| SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | NOT_RUN | P0.6, P1 |
+| SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | REVIEWED (P0.6-2 공통 helper 및 기존 준비 경계; Lane별 매핑 후속) | P0.6, P1 |
 | SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P2 |
 | SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P3 |
 | SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P4 |
-| SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | NOT_RUN | P0.6, P5 |
+| SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | REVIEWED (P0.6-2 identity/설정/관측 경계) | P0.6, P5 |
 | SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | REVIEWED (P0.3 범위; P6 미검토) | P0.3, P6 |
 | SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P7 |
 | SA-10 | 외부 소스·이미지·라이선스 | [PROVENANCE-LICENSE](SA-10-PROVENANCE-LICENSE.md) | REVIEWED (P0.5 정적 분석 범위; 권리 미확인 유지) | P0.5 |
-| SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | NOT_RUN | P0.6, P0.7 |
+| SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | REVIEWED (P0.6-2 제품 문서·6계약·4ADR 입력 정합성) | P0.6, P0.7 |
 
 ## 운영 방법
 - 분석 전 담당 파트와 기존 기록을 확인하고, 실제 확인한 파일 및 함수, 기준 SHA, 줄 범위, 호출 관계, 제약 및 미확인 사항을 상세 문서에 추가한다.
@@ -32,7 +32,9 @@
 - P0.2 주요 진입점 및 이력 감사: 기존 수용 범위 유지. [변경 및 보존 검토](../P0.2-CLOSURE.md).
 - P0.3 SA-08: REVIEWED (CI/선별 CPU 범위), PASS_WITH_LIMITATIONS, 전체 CPU NOT_RUN, P6 Benchmark 상세 미검토. [CI 기준선](../CI-BASELINE.md). SA08-F05의 원본 FAIL 및 후속 P0.4 CLOSED/PASS_SOURCE_ONLY 별도 보존.
 - P0.4: DONE 8/8, PR #5 MERGED, develop 5c5bfa09c519ea8690ab0dab507be0e5300f8426 / CI 49001461437 SUCCESS. SA-01/02/04/05/06/09 REVIEWED는 사용자 승인된 정적 분석/문서 범위에 한정한다. 미확인 caller/server/client 및 세부 분기, 과거 수용 보류와 범위 정정은 아래 이력에서 확인한다. 위험 88개(87 REVIEW/NOT_RUN, SA08-F05만 CLOSED/PASS_SOURCE_ONLY), 운영 NOT_CERTIFIED. [위험 등록부](../RISK-REGISTER.md), [종료 근거](SA-INDEX-HISTORY-05-P0.4-CLOSURE.md).
-- P0.5: DONE 8/8 (정적 감사 범위, 단계 4 제한 수용), PR #6 통합 대상(원격 확인), SA-10 REVIEWED (P0.5 범위), 다음 P0.6은 통합 검증 후. [외부 감사](../EXTERNAL-SOURCE-AUDIT.md), [CURRENT](../../workflow/CURRENT.md).
+- P0.5: DONE 8/8 (정적 감사 범위, 단계 4 제한 수용), PR #6 MERGED, SA-10 REVIEWED (P0.5 범위), P0.5 develop ea0a534ed7cfb1b5827928dd85196ca53e64645f / CI 49203048971 SUCCESS. [외부 감사](../EXTERNAL-SOURCE-AUDIT.md), [CURRENT](../../workflow/CURRENT.md).
+
+- P0.6-2 DONE: SA-03/07/11 REVIEWED (선별 정적 범위); SA-11 제품 문서 12개·6계약·4ADR, 설계 입력 5개. 후속 Lane 매핑 완료; 아래 P0.6 종료 참조. [계획](../../plans/P0.6-lane-mapping/implement_plan.md). 신규 시험 NOT_RUN.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit 468244601d91515b39ad77a2490b5535c5def9f2, 원본 blob 62fee5e1be16c50a8a6c06e422fb435cb5940392. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/468244601d91515b39ad77a2490b5535c5def9f2/docs/spark-ai-platform/audits/source-analysis/README.md). 기존 188줄을 연속 구간으로 보존하고 재결합 EXACT 확인. 기존 대표 경로, SA ID 11개, 상대 링크 및 기존 분석 상태 유지. 분할 상세와 대표 문서에서 증거를 함께 검색한다. 다음부터 인덱스는 최신 상태 및 링크만 갱신하며 상세 진행 이력은 해당 SA/Task 문서 및 활성 세션 로그로 누적한다.
@@ -44,3 +46,7 @@
 | [P0.4 범위·누락 후보·이전 수용 게이트](SA-INDEX-HISTORY-03-P0.4-GATES.md) | 85–122 | 7067 |
 | [P0.4 부분 분석 A~F-B2-B](SA-INDEX-HISTORY-04-P0.4-CHECKPOINTS.md) | 123–163 | 11854 |
 | [P0.4 F/G/H·수용 정정·위험·종료](SA-INDEX-HISTORY-05-P0.4-CLOSURE.md) | 164–188 | 8289 |
+
+2026-12-14 P0.6-4: 기존 SA-01/02/03/05/06/09 근거 재사용, 43개 고유 명시 path/blob 일치, 추가 선별 조회. [Adapter 및 제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md). SA 상태 및 이전 실패/미확인 범위 유지; 신규 시험 NOT_RUN.
+
+2026-12-14 P0.6-7 종료: P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [종료 근거](../P0.6-CLOSURE.md). 기존 SA 상태·이력 및 제한을 보존한다.

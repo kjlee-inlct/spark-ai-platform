@@ -4,7 +4,7 @@
 
 | Phase | 작업 | 종료 조건 |
 |---|---|---|
-| P0 | Git 기준선, 전체 인벤토리, 라이선스, CI, 설치·권한·네트워크 감사 | 원본 SHA 검증, 소유권 경로와 위험 목록, 재현 가능한 CPU 기준선, 변경 계획 |
+| P0 | Git 기준선, 전체 인벤토리, 라이선스, CI, 설치·권한·네트워크 감사 | 원본 SHA 검증, 소유권 경로와 위험 목록, 재현 가능한 CPU 기준선, P0.8 종합 수용 및 P1~P8 실행 계획 |
 | P1 | Recipe schema, Engine adapter, 기존 Lane 호환 | 최소 2개 서로 다른 엔진의 fixture 계약, 기존 Lane 회귀, invalid recipe 거부 |
 | P2 | GB10 resource manager, ATS/PLE, storage, telemetry | Fake GB10 경합·OOM·메모리 해제 실패 시험, 실제 장비는 별도 승인 |
 | P3 | Lifecycle 및 orchestration, admission, queue, pin, TTL, drain | 중복 시작 방지, 취소 및 stale lease, crash recovery, rollback 실패 시험 |
@@ -15,7 +15,9 @@
 | P8 | 설치·업데이트·백업·복구·삭제·릴리스 | 실제 GB10 설치/업그레이드/복구/장시간 부하 및 운영자 수용 |
 
 ## P0 실행 backlog
-P0.1 기준선 및 문서 기록 (이번 작업). P0.2 파일 단위 inventory, upstream branch/태그 검증. P0.3 CI/local runner 감사 및 CPU 재현. P0.4 installer/uninstaller, systemd, Docker, sudoers, API 권한 및 외부 통신 조사. P0.5 외부 프로젝트의 기능별 소스·라이선스 감사. P0.6 기존 Lane 계약과 신규 contract의 매핑 및 ADR. P0.7 P1 최소 구현 범위 확정.
+P0.1 기준선 및 문서 기록 (이번 작업). P0.2 파일 단위 inventory, upstream branch/태그 검증. P0.3 CI/local runner 감사 및 CPU 재현. P0.4 installer/uninstaller, systemd, Docker, sudoers, API 권한 및 외부 통신 조사. P0.5 외부 프로젝트의 기능별 소스·라이선스 감사. P0.6 기존 Lane 계약과 신규 contract의 매핑 및 ADR. P0.7 P1 최소 구현 범위 확정. P0.8 Phase 0 종합 점검 및 P1~P8 실행 계획 구체화·최종 수용.
+
+[P0.8 계획](plans/P0.8-phase-closure/implement_plan.md)은 기존 P0.1~P0.7의 증거, 미해결 위험, 계약 및 채택 경계를 재대조하고, 모든 후속 Phase의 child Task, 의존성, 산출물, 시험 및 승인 게이트를 구체화한다. P0.7의 P1 최소 범위는 유지하며 P0.8 종료 PR 통합 및 검증 후 P1을 착수한다. 검토는 기존 근거를 재사용하고 발견된 실제 차이만 추적한다. 일반 PR Merge 및 실제 운영 인증 정책은 변경하지 않는다.
 
 향후 단계의 병렬 개발은 계약 의존성을 위반하지 않는 경우에만 허용한다. 운영 인증 없이 release-ready 또는 certified를 선언하지 않는다.
 
