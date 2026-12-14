@@ -3,10 +3,10 @@
 - 통합 브랜치: develop `ea0a534ed7cfb1b5827928dd85196ca53e64645f` / platform-ci 49203048971 SUCCESS
 - 완료 Task: P0.5 DONE 8/8, PR #6 MERGED (단계 4 제한 수용), 최종 head 813cee9fc38817292ae37467483cfd47306cd067 / CI 49202973358 SUCCESS.
 - 활성 Task: P0.6 / IN_PROGRESS / `docs/p0.6-lane-mapping` / [#7](https://github.com/kjlee-inlct/spark-ai-platform/pull/7) OPEN Draft.
-- P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998eca7da86e390b4ef5636741a964e0fe995, platform-ci 49224497604 SUCCESS. 22/22 Lane을 8개 Adapter 군에 연결, 12개 주요 제어 경로군 및 목표 권한·위험·후속 책임 기록. 기존 명시 path/blob 43/43 일치. P0.6 4/7, 다음 P0.6-5 ADR 4종 상세 작성·수용. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
-- 직전 검증 head: `c99998eca7da86e390b4ef5636741a964e0fe995` / platform-ci 49224497604 SUCCESS. 최신 head/CI는 원격 조회.
+- P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48bf37af33, platform-ci 49235531259 SUCCESS. ADR-0001~0004를 PROPOSED 입력 초안에서 ACCEPTED_DESIGN으로 구체화. 각 결정의 대안·이유·영향·불변조건·후속 검증과 CA01~08/CD01~12, F01~F12, G1~G8 연결을 기록. 실제 구현/권리/운영 승인 아님. P0.6 5/7, 다음 P0.6-6 migration 및 rollback 설계. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+- 직전 검증 head: `79dc365b641989690529f921fbfa1d48bf37af33` / platform-ci 49235531259 SUCCESS. 최신 head/CI는 원격 조회.
 - 계획 변경: [P0.8](../plans/P0.8-phase-closure/implement_plan.md) TODO 등록; P0.6 → P0.7 → P0.8 → P1 순서. P0.6 체크리스트 유지, P0.8 실제 착수는 P0.7 통합 후.
-- 다음: P0.6-5, [Adapter 및 제어권 지도](../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md) 및 단계 1 비교·권리 입력에 따라 ADR 4종의 상세 결정/대안/영향/검증 조건 작성. Migration/rollback은 단계 6.
+- 다음: P0.6-6, [ADR 결정](../adr/ADR-0001-ALZEO-BASE.md)~[ADR-0004](../adr/ADR-0004-NATIVE-GATEWAY.md)에 따른 단계별 migration·risk·rollback 조건 정의. 실제 전환 없음.
 - [P0.5 종료 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), [채택 전 권리 게이트](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 전체 CPU SKIPPED_BY_POLICY. 신규 복사·배포·실기 승인 없음.
 
 ## 분할 원문 및 인덱스

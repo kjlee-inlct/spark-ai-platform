@@ -79,3 +79,15 @@ ADR-0001 Alzeo 기반, ADR-0002 단일 실행 권한, ADR-0003 범용 Recipe, AD
 Migration 공통 입력: 기존 기능의 동작·고지 보존, compatibility adapter 우선, 신규 Runtime 활성화 전에 중복 제어 경로 차단, 안정적인 client endpoint 유지, rollback은 기존 소유권·recipe·readiness 재검증을 조건으로 한다. 정확한 단계 및 중단/복귀 조건은 P0.6-6에서 확정한다. F별 Task 및 시험 상세 추적은 P0.7, 전 Phase 구체화는 P0.8 책임이다.
 
 검증: 기존 C/D 14개 입력, D-02 F 12개, 후보 24개 및 G1~G8을 조회·정적 역매핑했다. 중복/누락 후보 0, 모든 F 연결. ADR 4개는 실제 경로에 입력 초안으로 생성했으며 P0.6-5에서 SA/Lane 근거를 바탕으로 결정 본문/대안/결과/검증을 작성하고 수용한다. P0.6-1 비교·기술 방향 및 ADR 입력 연결 범위 DONE; 실제 기술 구현·권리 게이트 NOT_RUN/BLOCKED. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## P0.6-5 — 설계 결정 수용 (2026-12-14)
+P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48bf37af33, platform-ci 49235531259 SUCCESS. ADR-0001~0004를 PROPOSED 입력 초안에서 ACCEPTED_DESIGN으로 구체화. 각 결정의 대안·이유·영향·불변조건·후속 검증과 CA01~08/CD01~12, F01~F12, G1~G8 연결을 기록. 실제 구현/권리/운영 승인 아님. P0.6 5/7, 다음 P0.6-6 migration 및 rollback 설계. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+| ADR | 결정 | 기존 기능 및 설계 입력 |
+|---|---|---|
+| [ADR-0001](adr/ADR-0001-ALZEO-BASE.md) | Alzeo 기준선과 호환 계승, 전체 병합 제외 | F01/F03/F08/F11/F12, CA01~08, CD01~06 |
+| [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) | Runtime Manager 단일 권한, manual/exclusive 기본 | F02/F03/F04/F05/F06/F09/F10/F11/F12, CD01~12 |
+| [ADR-0003](adr/ADR-0003-UNIVERSAL-RECIPE.md) | immutable Recipe 및 typed Adapter, 증거/activation 분리 | F01/F02/F07/F08/F09, CA01~08, CD02/03/10/11 |
+| [ADR-0004](adr/ADR-0004-NATIVE-GATEWAY.md) | Native Gateway 기본, protocol 분리, LiteLLM 선택적 outer | F05/F06/F10, CD07/09/12 |
+
+위 표는 기존 F/CA/CD의 설계 연결이며 실제 채택 허가가 아니다. [후보별 G1~G8](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [Lane 지도](audits/LANE-CONTRACT-MAP.md), [제어권 지도](audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md)를 기준으로 실제 구현 전 검증한다. 상세 계약 v0는 기존 상태 유지. 단계 6 migration/rollback, P0.7 수용 시험 연결, P0.8 전체 실행 계획 구체화가 남아 있다.

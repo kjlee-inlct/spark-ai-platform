@@ -42,3 +42,7 @@ P0.6-3 DONE (정적 실행/자원 매핑 범위): 입력 45690edb075f013e617948f
 ## 2026-12-14 — P0.6-4 수용
 P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998eca7da86e390b4ef5636741a964e0fe995, platform-ci 49224497604 SUCCESS. 22/22 Lane을 8개 Adapter 군에 연결, 12개 주요 제어 경로군 및 목표 권한·위험·후속 책임 기록. 기존 명시 path/blob 43/43 일치. P0.6 4/7, 다음 P0.6-5 ADR 4종 상세 작성·수용. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 근거](../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md). 원격에서 이미 완료된 단계 3 및 CI를 확인한 뒤 이어서 진행. 기존 권리 게이트·위험·P0.8 TODO 유지, ADR PROPOSED 유지.
+
+## 2026-12-14 — P0.6-5 ADR 설계 수용
+P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48bf37af33, platform-ci 49235531259 SUCCESS. ADR-0001~0004를 PROPOSED 입력 초안에서 ACCEPTED_DESIGN으로 구체화. 각 결정의 대안·이유·영향·불변조건·후속 검증과 CA01~08/CD01~12, F01~F12, G1~G8 연결을 기록. 실제 구현/권리/운영 승인 아님. P0.6 5/7, 다음 P0.6-6 migration 및 rollback 설계. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[ADR-0001](../adr/ADR-0001-ALZEO-BASE.md), [ADR-0002](../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [ADR-0003](../adr/ADR-0003-UNIVERSAL-RECIPE.md), [ADR-0004](../adr/ADR-0004-NATIVE-GATEWAY.md). 기존 4개 ADR 입력 본문은 역사적 기록으로 보존. 계약 v0 상세 schema/시험은 후속 Task 책임, migration 및 rollback은 단계 6. P0.8 TODO 유지. 신규 CI는 원격 조회.
