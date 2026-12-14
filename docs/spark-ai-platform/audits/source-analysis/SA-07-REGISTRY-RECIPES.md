@@ -72,3 +72,20 @@ SA-07 REVIEWED (P0.6-2 Registry/Recipe identity 및 read-only 설정 관측의 �
 
 ## 2026-12-14 P0.6-7 종료 연결
 [종료 검토](../P0.6-CLOSURE.md): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c 기준 기존 명시 원본 blob 일치 및 정적 설계 영향 확인. 기존 초기 미확인 기록과 단계별 실제 검토 SHA를 보존한다. 현재 REVIEWED는 명시된 범위만이며 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Lane 지도](../LANE-CONTRACT-MAP.md), [제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [Migration/rollback](../../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 후속 Task에서 변경된 관련 부분만 재검토.
+
+## 2026-12-15 P0.7-2 — P1 최소 범위 입력
+
+입력 `718212908c458bf3d8971e772689093e31bb1423`, platform-ci 49357545106 SUCCESS. 기존 4개 명시 blob 일치(위 표의 SHA 그대로, SA-03과 lane_registry.py 중복). dashboard/recipes.py L351–445, dashboard/registry.py L626–674, dashboard/cockpit.py L9428–9485 및 lane_registry.py L15–47 재조회. [RECIPE](../../contracts/RECIPE.md) 2af5c5dc347e84b7877a006097eb44e5e5d3d1d5 및 ADR-0003 ACCEPTED_DESIGN 대조.
+
+| 기존 GAP | P1 구현/수용 입력 (NOT_RUN) | 후속 경계 |
+|---|---|---|
+| SA07-GAP01 | schema version·canonical digest·repo/revision/format/quant·engine/image/draft/tokenizer 분리. 2 Lane/1 engine/9 builtin의 ID 및 context native(생략)/1m 의미 보존. alias/target과 immutable identity 분리. P1.1/P1.3 | P5 registry |
+| SA07-GAP02 | tag-only/unknown key/정수 float·bool/secret literal/임의 path/unsupported extension 거부의 신규 strict schema 시험. 기존 validate는 serve 수치에서 typ별 정수 확인 누락, drafter int에 bool 포함, env 이름·공백 형태만 검증. 레거시를 그대로 신뢰 입력으로 사용 금지. P1.1/P1.2/P1.4 | P5 import/trust/승인 |
+| SA07-GAP03 | presence/installed/drift/partial/unknown와 generation readiness 분리. cockpit installed는 repo/rev 비교만 수행; registry hash 상한 64 MiB와 local scan 한계 보존. typed observation의 missing/stale 사례. P1.2/P1.4 | P2/P3/P5 실제 자원·lease |
+| SA07-GAP04 | canonical immutable revision 자료구조와 validate/dry-run plan 입력만 P1.1/P1.2; registry write/activate/rollback 실제 구현 아님 | P5/P3 |
+| SA07-GAP05 | V0~V8 의미 유지; schema fixture 결과는 해당 시험 범위만, upstream/canary 목표를 로컬 PASS로 변환 금지. P1.4 | P5/P6 실제 검증 |
+
+위는 기존 GAP의 수용 책임 구체화이며 신규 취약점 재현 또는 기존 위험 해결 주장이 아니다. 권리/운영 승인 불변. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## P0.7-7 마감 (2026-12-15)
+입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: strict schema/digest/trust 및 RC-01~11, manifest/unknown/alias·receipt 분리. 실제 Registry import/activation은 P5. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.

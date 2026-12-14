@@ -1,6 +1,6 @@
 # Implementation plans
 
-Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. Expand later phase plans into subtasks in P0.8 before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
+Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. P0.7 defines P1 technical scope; expand each later phase plan separately in P0.8-5.1~5.8 (15 total P0.8 checkpoints) before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
 
 - [P0.1 — Foundation and Git baseline](P0.1-foundation/implement_plan.md)
 - [P0.2 — Source inventory and history parity](P0.2-inventory/implement_plan.md)
@@ -8,7 +8,7 @@ Each task has a stable folder and implement_plan.md. [Master checklist](../../..
 - [P0.4 — Installer, ownership and security audit](P0.4-safety-audit/implement_plan.md)
 - [P0.5 — External source and license audit](P0.5-provenance/implement_plan.md)
 - [P0.6 — Lane mapping and ADRs](P0.6-lane-mapping/implement_plan.md)
-- [P0.7 — P1 scope and acceptance](P0.7-p1-scope/implement_plan.md)
+- [P0.7 — P1 scope and acceptance](P0.7-p1-scope/implement_plan.md) — DONE 7/7 ([종료 보고서](../audits/P0.7-CLOSURE.md), 통합 원격 확인)
 - [P0.8 — Phase 0 closure and P1–P8 execution planning](P0.8-phase-closure/implement_plan.md)
 - [P1 — Recipe and engine adapters](P1-core/implement_plan.md)
 - [P2 — GB10 resource manager](P2-resources/implement_plan.md)

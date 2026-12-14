@@ -73,3 +73,20 @@ SA-11 REVIEWED (필요 제품 문서 12개, 계약 6종, ADR 입력 4종의 선�
 
 ## 2026-12-14 P0.6-7 종료 연결
 [종료 검토](../P0.6-CLOSURE.md): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c 기준 기존 명시 원본 blob 일치 및 정적 설계 영향 확인. 기존 초기 미확인 기록과 단계별 실제 검토 SHA를 보존한다. 현재 REVIEWED는 명시된 범위만이며 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Lane 지도](../LANE-CONTRACT-MAP.md), [제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [Migration/rollback](../../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 후속 Task에서 변경된 관련 부분만 재검토.
+
+## 2026-12-15 P0.7-2 — P1 최소 범위 입력
+
+입력 `718212908c458bf3d8971e772689093e31bb1423`, platform-ci 49357545106 SUCCESS. 기존 제품 문서 12/12 blob 일치(위 1절), 계약 6/6 blob 일치(위 2절). 기존 ADR 초안은 P0.6-5에서 ACCEPTED_DESIGN으로 변경된 최신 4개 원문을 재조회했다: 0001 6762e9d4144a9215740a8341da5b022ead6dfb2a, 0002 98a03f26c70289828513593984bd69c472a9f7b4, 0003 9b0230bcb4be1622dd5a2ef4fed70398b745f1c8, 0004 e001e6ff824eaa154043ec238a41fef66152bcb2. 초안 기록은 이력이며 최신 수용 상태가 우선한다.
+
+| 기존 GAP | P1 반영 범위 / 이후 책임 |
+|---|---|
+| SA11-GAP01 | 22 Lane/29 target, CA01~08 기준으로 정적 호환성 시험 P1.3/P1.4. 기존 문서 21은 역사적 표현; 지원 인증 아님. |
+| SA11-GAP02 | CPU/GPU side-service와 비텍스트 kind 구분을 선언/fixture에 유지; OCR 병행 및 unified memory 판단 P2/P3. |
+| SA11-GAP03 | P1 plan/observe/probe와 execution 분리, 기존 설치·boot/pending 의미 보존. 실제 단일 Runtime 전환/rollback P3/P8. |
+| SA11-GAP04 | alias/port/protocol capability 선언 보존; Ollama API와 engine 별개. protocol/lease/인증 구현 P4/P7. |
+| SA11-GAP05 | V0~V8 증거와 G1~G8 권리, 실제 시험/설계 상태 분리. P1 관련 CPU fixture 및 기존 Lane 회귀 계획, P0.7-3 전체 P0 게이트 검토, P0.8 종합 수용. |
+
+[로드맵](../../PROJECT-ROADMAP.md)의 두 distinct engine fixture/invalid recipe 거부/기존 Lane 회귀 조건 유지. [P1 계획](../../plans/P1-core/implement_plan.md)에 세 파트 결과를 반영한다. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 기존 감사/실패/ADR 판단 변경 없음.
+
+## P0.7-7 마감 (2026-12-15)
+입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: 4 ADR ACCEPTED_DESIGN, P1.1~1.4 및 9개 논리 모듈/29개 시험 그룹, P2~P8 계약 소비와 P0.8 전체 정합성. 원본/참고 갱신 정책도 후속 변경 영향 검토의 입력. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.

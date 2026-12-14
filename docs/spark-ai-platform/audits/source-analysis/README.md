@@ -8,15 +8,15 @@
 |---|---|---|---|---|
 | SA-01 | 설치·업데이트 | [INSTALL-UPDATE 및 분할 상세 인덱스](SA-01-INSTALL-UPDATE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
 | SA-02 | 실행·정지·전환·정리 | [LIFECYCLE-CLEANUP 및 분할 상세 인덱스](SA-02-LIFECYCLE-CLEANUP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4 |
-| SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | REVIEWED (P0.6-2 공통 helper 및 기존 준비 경계; Lane별 매핑 후속) | P0.6, P1 |
+| SA-03 | 엔진·Lane·모델 준비 | [ENGINE-ADAPTERS](SA-03-ENGINE-ADAPTERS.md) | REVIEWED (P0.7-2 P1 계약 차이; P0.6 근거 재사용) | P0.6, P0.7, P1 |
 | SA-04 | GB10 자원·메모리·PLE·저장소 | [RESOURCES-STORAGE](SA-04-RESOURCES-STORAGE.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P2 |
 | SA-05 | Systemd·Docker·소유권·권한 | [SERVICES-OWNERSHIP](SA-05-SERVICES-OWNERSHIP.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P3 |
 | SA-06 | Gateway·API·프로토콜 | [GATEWAY-PROTOCOLS](SA-06-GATEWAY-PROTOCOLS.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P4 |
-| SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | REVIEWED (P0.6-2 identity/설정/관측 경계) | P0.6, P5 |
+| SA-07 | Registry·Recipe·모델 설정 | [REGISTRY-RECIPES](SA-07-REGISTRY-RECIPES.md) | REVIEWED (P0.7-2 strict schema/identity/관측 경계) | P0.6, P0.7, P1, P5 |
 | SA-08 | Benchmark·테스트·CI | [BENCH-TEST-CI](SA-08-BENCH-TEST-CI.md) | REVIEWED (P0.3 범위; P6 미검토) | P0.3, P6 |
 | SA-09 | Cockpit·CLI·클라이언트 | [COCKPIT-CLIENTS](SA-09-COCKPIT-CLIENTS.md) | REVIEWED (합의된 P0.4-1 분석 범위; 잔여 경계 명시) | P0.4, P7 |
 | SA-10 | 외부 소스·이미지·라이선스 | [PROVENANCE-LICENSE](SA-10-PROVENANCE-LICENSE.md) | REVIEWED (P0.5 정적 분석 범위; 권리 미확인 유지) | P0.5 |
-| SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | REVIEWED (P0.6-2 제품 문서·6계약·4ADR 입력 정합성) | P0.6, P0.7 |
+| SA-11 | 기존 문서·설계·계약 | [DOCUMENTATION-CONTRACTS](SA-11-DOCUMENTATION-CONTRACTS.md) | REVIEWED (P0.7-2 제품 문서·6계약·최신 4ADR 및 P1 범위) | P0.6, P0.7 |
 
 ## 운영 방법
 - 분석 전 담당 파트와 기존 기록을 확인하고, 실제 확인한 파일 및 함수, 기준 SHA, 줄 범위, 호출 관계, 제약 및 미확인 사항을 상세 문서에 추가한다.
@@ -50,3 +50,7 @@
 2026-12-14 P0.6-4: 기존 SA-01/02/03/05/06/09 근거 재사용, 43개 고유 명시 path/blob 일치, 추가 선별 조회. [Adapter 및 제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md). SA 상태 및 이전 실패/미확인 범위 유지; 신규 시험 NOT_RUN.
 
 2026-12-14 P0.6-7 종료: P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [종료 근거](../P0.6-CLOSURE.md). 기존 SA 상태·이력 및 제한을 보존한다.
+
+2026-12-15 P0.7-2 DONE: 입력 718212908c458bf3d8971e772689093e31bb1423 / CI 49357545106 SUCCESS. SA-03/07 원본 9개 고유 blob 및 SA-11 제품 문서 12개/계약 6개 일치, 최신 ADR 4개 ACCEPTED_DESIGN 재조회. 기존 GAP 및 P1 child 후보별 수용 입력 누적. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 다음 P0.7-3 전체 P0 게이트/미해결 차단 검토.
+
+2026-12-15 P0.7-7 DONE: 입력 019b07134e18ffa035f156e8230775a97fe9053d / platform-ci 49380889890 SUCCESS. [종료 보고서](../P0.7-CLOSURE.md)의 기술 설계 수용 및 원본·참고 갱신 절차 연결. 기존 분석 본문·위험·권리·실패 보존, P1 실제 구현 전 관련 변경만 재검토. P0.8 최종 계획 수용 전 P1 착수 금지. 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.

@@ -60,3 +60,19 @@ SA-03 REVIEWED (P0.6-2의 엔진 공통 helper와 기존 준비 경계). 실제 
 
 ## 2026-12-14 P0.6-7 종료 연결
 [종료 검토](../P0.6-CLOSURE.md): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c 기준 기존 명시 원본 blob 일치 및 정적 설계 영향 확인. 기존 초기 미확인 기록과 단계별 실제 검토 SHA를 보존한다. 현재 REVIEWED는 명시된 범위만이며 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Lane 지도](../LANE-CONTRACT-MAP.md), [제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [Migration/rollback](../../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 후속 Task에서 변경된 관련 부분만 재검토.
+
+## 2026-12-15 P0.7-2 — P1 최소 범위 입력
+
+입력 `718212908c458bf3d8971e772689093e31bb1423`, platform-ci 49357545106 SUCCESS. 기존 SA-03 6개 원본 blob 일치(위 표의 SHA 그대로). vllm-lane.sh L362–385, sglang-lane.sh L22–49, llamacpp-lane.sh L21–57, tensorfold-lane.sh L97–128, engine-inputs.py L135–176, lane_registry.py L15–47 재조회. [ENGINE](../../contracts/ENGINE.md) 3b3730d7a2f769f0ff7e6131a43921cfdd606d4b 및 [ADR-0001/0002/0003](../../adr/ADR-0003-UNIVERSAL-RECIPE.md)의 ACCEPTED_DESIGN과 대조.
+
+| 기존 경계 | P1 수용 입력 (계획, NOT_RUN) | 책임 |
+|---|---|---|
+| vlane_prove는 service step 이후 실제 restart 및 복귀 trap; slane_service_files는 mkdir/install/secret YAML 생성 | build_launch_plan/stop_plan은 구조화된 데이터만 반환; health/generation은 서로 다른 관측 결과; fake executor 호출 감시로 plan/validation의 side effect 0 확인 | P1.2/P1.3/P1.4; 실제 transition P3/P8 |
+| GGUF PATH=SHA256:SIZE, 크기 관측 및 fetch; TensorFold model/draft/tokenizer view의 symlink·rename | typed engine extension과 모델 format별 artifact identity 보존; 단순 파일 크기·view 존재는 verified 아님; 누락/미지원/미확인은 명시 오류 또는 UNKNOWN | P1.1/P1.2/P1.3; 실제 storage/activation P2/P5 |
+| running은 active/start timestamp, whole-second mtime, Docker image 검사; ids 공집합은 비교 생략 | legacy 관측 결과를 readiness 또는 ownership으로 승격하지 않음; fake observe에서 missing image/unknown identity/health-only를 구분 | P1.2/P1.4; actual owner/reconcile P3 |
+| 정적 Lane registry | [22 Lane/29 target 및 CA01~08](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md)의 public identity/target/port/종류 보존, 두 distinct engine fixture와 전체 Lane 호환 목록을 별도 수용. OCR/CPU/native/비텍스트를 text Docker Adapter로 강제하지 않음 | P1.3/P1.4 |
+
+기존 분석의 결함·위험 판단 및 권리 조건 불변. 실제 엔진 선택/fixture 명세는 P0.7-4, child 범위 확정은 P0.7-5. 새 제품 코드, fixture 실행, 실기 NOT_RUN. 운영 NOT_CERTIFIED.
+
+## P0.7-7 마감 (2026-12-15)
+입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: vLLM/llama.cpp 독립 합성 fixture, ENGINE 10개 연산/EA-01~12, typed plan/observe/probe 및 CA01~08 호환 경계. 실제 runtime·artifact 준비는 P2/P3/P5/P8. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.

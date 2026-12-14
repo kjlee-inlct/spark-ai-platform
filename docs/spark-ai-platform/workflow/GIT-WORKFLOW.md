@@ -12,7 +12,7 @@ Selection order: explicit user branch/scope (subject to safety); recorded active
 | Integration | develop | current default target for task PRs; role may change only by documented decision |
 | Immutable upstream baseline | upstream/alzeo-baseline | never write or merge into |
 | Task | feat/<task>-<slug>, fix/<task>-<slug>, docs/<task>-<slug>, test/<task>-<slug>, refactor/<task>-<slug> | one coherent task per branch |
-| Upstream port | sync/alzeo-<sha-or-version> | reviewed selective port, not blind merge |
+| Upstream/reference port | sync/alzeo-<sha-or-version>, sync/ref-r02-<sha-or-version>, sync/ref-r03-<sha-or-version> | [UPSTREAM-POLICY](../UPSTREAM-POLICY.md)의 저장소별 검토·권리 확인·선별 포팅; blind merge 금지, 기존 책임 Task와 중복 PR 금지 |
 | Release preparation | release/<version> | separate approved release workflow |
 
 Existing inherited feat/platform-doctor and claude/epic-mccarthy-evpuhg are divergent reference branches, not active task branches. Preserve them. Do not force push or delete branches/tags. Direct integration commits only for explicitly authorized bootstrap/emergency exception, documented in session log; normal work uses PR.
