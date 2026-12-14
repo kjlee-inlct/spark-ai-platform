@@ -10,7 +10,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## 입력 문서 및 점검 기준
 
-[task.md](../../../../task.md), [Phase 로드맵](../../PROJECT-ROADMAP.md), [계획 인덱스](../README.md), [구현 상태](../../IMPLEMENTATION-STATUS.md), [세션 로그](../../workflow/SESSION-LOG.md), [SA 인덱스](../../audits/source-analysis/README.md), [위험 등록부](../../audits/RISK-REGISTER.md), [통합 매트릭스](../../INTEGRATION-MATRIX.md), [비교 연구](../../research/README.md), [기능 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [외부 감사](../../audits/EXTERNAL-SOURCE-AUDIT.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), P0.6에서 작성할 Lane 맵/ADR, P0.7 수용 보고서 및 P1 계획, [검증 게이트](../../workflow/VERIFICATION-GATES.md), [Task 경로](../../workflow/TASK-BRANCH-PR-MAP.md), [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md).
+[task.md](../../../../task.md), [Phase 로드맵](../../PROJECT-ROADMAP.md), [계획 인덱스](../README.md), [구현 상태](../../IMPLEMENTATION-STATUS.md), [세션 로그](../../workflow/SESSION-LOG.md), [SA 인덱스](../../audits/source-analysis/README.md), [위험 등록부](../../audits/RISK-REGISTER.md), [통합 매트릭스](../../INTEGRATION-MATRIX.md), [비교 연구](../../research/README.md), [기능 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [외부 감사](../../audits/EXTERNAL-SOURCE-AUDIT.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), P0.6 Lane 맵/ADR, [P0.7 계획 및 단계별 근거](../P0.7-p1-scope/implement_plan.md), [P1 설계 결정 및 이관](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md), P0.7 최종 수용 보고서(단계 7 산출물) 및 [P1 계획](../P1-core/implement_plan.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [Task 경로](../../workflow/TASK-BRANCH-PR-MAP.md), [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md).
 
 ## Implementation checklist
 
@@ -52,7 +52,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 | -5 전체 child 상세 계획 | -5.1~5.8 각 Phase의 child/파일/의존성/산출물/브랜치·PR/수용 조건 (상위 -5는 집계) |
 | -6 검증·추적 매트릭스 | -5.1~5.8 Phase별 추적 작성 및 -6 전체 정합성·누락 검증 |
 
-P0.7에서 이관한 전체 P0 게이트/미해결 차단은 -1~3, P1 기술 단위 이후 실행 상세는 -5.1, 미결정/운영자 검토의 전역 분류는 -3/4 및 관련 -5.n에서 담당한다. 기존 감사·설계·시험 근거는 링크로 재사용한다.
+P0.7에서 이관한 전체 P0 게이트/미해결 차단은 -1~3, P1 기술 단위 이후 실행 상세는 -5.1, 미결정/운영자 검토의 전역 분류는 -3/4 및 관련 -5.n에서 담당한다. 기존 감사·설계·시험 근거는 링크로 재사용한다. [P0.7 설계 인계](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md)의 미확정 실행 상세, 별도 승인·증거 조건 및 후속 Phase→P1 보강 책임을 해당 기존 단계에서 확인한다. P0.4-8 수행 기록은 유지하고 외부 연구를 Phase 0 공통 입력으로 재사용한다. 이는 계획 입력 연결이며 P0.8 착수/수용이 아니다.
 
 ## Phase별 구체화 목표 (현재 계획, 구현 완료 아님)
 

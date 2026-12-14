@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.7-01.md](SESSION-LOG-P0.7-01.md). 이전 로그: [P0.6-01](SESSION-LOG-P0.6-01.md), [P0.5-02](SESSION-LOG-P0.5-02.md), [P0.5-01](SESSION-LOG-P0.5-01.md). 이전 기록 유지.
 
 ## 최신 체크포인트
-P0.7-5 DONE (기술 경계), 5/7, PR #8 Draft. 입력 8c4d97cb1c977642ef9603ee3c8fce37fe859763 / CI 49370342813 SUCCESS. 4개 child/9개 논리 모듈/10개 연산, P2~P8 소비·책임 및 29개 시험 그룹 연결. [근거](../plans/P0.7-p1-scope/P1-MODULE-BOUNDARIES.md). P0.8 상세 계획/교차 정합성에서 P1 계획 강화. P0.8 0/15, P1 착수 미충족. 다음 P0.7-6 설계 결정 및 이관. [상세 로그](SESSION-LOG-P0.7-01.md), [계획](../plans/P0.7-p1-scope/implement_plan.md). 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+P0.7-6 DONE (설계 이관), 6/7, PR #8 Draft. 입력 bd7bd9d9ae362514cc58219f8878fead718b2112 / CI 49376569661 SUCCESS. 기존 ADR 4개 및 기술 결정/미확정 실행 상세/별도 승인 구분. [근거](../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md), P0.8 입력 연결 및 기존 책임 유지. P0.8 0/15, P1 착수 미충족. 다음 P0.7-7 소스 분석 마감 및 P1 기술 설계 수용. [상세 로그](SESSION-LOG-P0.7-01.md), [계획](../plans/P0.7-p1-scope/implement_plan.md). 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

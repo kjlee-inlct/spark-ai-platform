@@ -32,3 +32,8 @@
 - 입력 8c4d97cb1c977642ef9603ee3c8fce37fe859763, platform-ci 49370342813 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 6/behind 0.
 - [P1 모듈 경계](../plans/P0.7-p1-scope/P1-MODULE-BOUNDARIES.md): 예약 P1.1~P1.4 순서·의존성/입출력/제외 범위, 논리 모듈 9개, ENGINE 10개 연산, 29개 기존 시험 그룹, P2~P8 7개 후속 Phase의 소비 및 책임 정리. 기존 6계약, ADR-0002/0003, CA/CD 및 P0.7-3/4 근거 재사용. 새로운 구현 Task ID/계약/권리/위험 판정 없음.
 - P0.8-5.1 child 상세 실행 계획 및 -4/-6/-7 교차 정합성에서 P1 계획 강화(후속 Phase 요구의 실제 차이 반영, 기존 수용 조건 유지). P0.7-5 DONE 5/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-6 설계 결정 및 P0.8 이관. 실제 코드/fixture/시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 원격-only 정적 검토.
+
+## 2026-12-15 — 단계 6 수용
+- 입력 bd7bd9d9ae362514cc58219f8878fead718b2112, platform-ci 49376569661 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 7/behind 0.
+- [설계 결정 및 이관](../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md): 기존 ACCEPTED_DESIGN ADR 4개 직접 조회, P0.7 기술 결정 6개 범주 및 미확정 실행 상세 11개 범주, 별도 승인·권리·시험 제한 연결. P0.8 계획에 입력 링크 및 후속 Phase→P1 보강 책임, P0.4-8 공통 연구 역할(실제 수행 ID 유지) 명시. 기존 계획 체크리스트/ADR/권리/위험/정책 변경 없음.
+- P0.7-6 DONE 6/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-7 소스 분석 마감 및 P1 기술 설계 범위 수용. 실제 코드/fixture/시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 원격-only 정적 검토.

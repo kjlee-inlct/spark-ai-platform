@@ -37,6 +37,9 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 ## P0.7-5 기술 구현 경계 (계획, NOT_RUN)
 [P1 모듈 경계](../P0.7-p1-scope/P1-MODULE-BOUNDARIES.md): P1.1~1.4 순차 기술 의존, 논리 모듈 9개, ENGINE 10개 연산 입출력, P2~P8 소비·책임, 29개 시험 그룹 및 제외 범위. P0.8-5.1에서 이를 child별 독립 실행 계획(실제 파일/모듈, 정확한 자료형/API/시험 명령·실패 경계)으로 강화하고 P0.8-4/6/7 전체 계약·의존성 점검 중 후속 Phase 요구의 실제 차이를 P1 계획에 반영한다. P0.7 수용 조건 및 기존 예약 ID 유지. P1 실제 구현/브랜치 생성은 P0.8 통합 후.
 
+## P0.7-6 설계 결정 및 인계 (계획, NOT_RUN)
+[P1 설계 인계](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md): 기존 ADR 4개 및 P0.7 기술 결정, 미확정 구현 상세, 후속 검토/승인 구분. P0.8-5.1에서 child별 계획을 확정하고 -4/-5.2~5.8/-6/-7/-8에서 공통 계약 및 후속 요구의 차이를 반영한다. 기존 수용·권리·시험·운영 조건 유지; P1 착수는 P0.8 통합 검증 이후.
+
 ## Evidence / blockers
 Draft only; P0.7 defines the minimal P1 technical slice; [P0.8-5.1](../P0.8-phase-closure/implement_plan.md) reuses it for the detailed P1 child execution plans, with cross-phase validation and P0.8 integration before P1 starts. Recheck current evidence before each child Task.
 
