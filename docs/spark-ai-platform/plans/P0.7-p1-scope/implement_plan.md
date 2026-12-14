@@ -57,5 +57,7 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 
 2026-12-15 사용자 추가 요구(원본 저장소 신규 commit 대응): 입력 `c9f64898fd9c1e47ba77defccacbf035f9708755` / CI 49378999773 SUCCESS. [UPSTREAM-POLICY](../../UPSTREAM-POLICY.md)의 기존 선별 포팅 정책에 발견·SHA별 분류·추적·별도 PR·검증·rollback·활성 Task 재개 절차를 보강하고 P0.8 및 P8 계획에 연결했다. P0.7-7 최종 검토 중 추가 요구 반영으로 6/7 유지. 원본 신규 commit 실조회/포팅·자동화·운영 미실행. 다음 P0.7-7에서 이 변경 포함 최종 문서 검토 및 수용.
 
+2026-12-15 사용자 범위 확대: 입력 `a4b81bb12f3b8c0eae9559faf608540702bf46c4` / CI 49380483933 SUCCESS. [UPSTREAM-POLICY](../../UPSTREAM-POLICY.md) 및 [연구 인덱스](../../research/README.md)에 R-02 Spark Studio/R-03 Orchestration Stack 지속 갱신 검토·권리/독립 포팅 경계를 추가하고 P0.8 공통 인덱스 및 기존 단계에 연결했다. 실제 외부 조회/포팅/자동화 없음. P0.7 6/7 유지, 다음 P0.7-7 최종 수용.
+
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

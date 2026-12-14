@@ -60,3 +60,25 @@ git diff --stat upstream/alzeo-baseline "$DEVELOP_SHA"
 ### 4. 계획과 검증 책임
 
 [P0.8](plans/P0.8-phase-closure/implement_plan.md) -3/-4에서 갱신 정책·차단/진행 중 Task 처리·공통 경계, -5.1~5.8에서 영향받는 Phase별 재검토, -6/-7에서 추적 구조와 정상/예외 흐름의 계획 검토, -8에서 최종 수용을 담당한다. P8의 설치/업데이트/릴리스 설계는 이 절차와 호환하되 GitHub 원본 동기화와 실제 DGX 설치 업데이트를 분리한다. 실제 후보의 발견/분류/포팅은 별도 승인 범위와 기존 Git/CI 정책을 따른다. 자동 polling, GitHub workflow 또는 자동 merge는 이 문서로 활성화하지 않는다.
+
+## 참고 저장소 신규 커밋 대응 (2026-12-15 사용자 범위 확대)
+
+Alzeo뿐 아니라 [외부 비교 연구 인덱스](research/README.md)에 등록된 참고 저장소도 지속적으로 관측·변경 분석한다. 계승 원본과 참고 저장소의 역할은 다르다. 앞 절의 발견, 고정 SHA, delta 검토, 변경 분류, backlog, Task 보호, 검증, 통합 및 rollback 원칙을 공통 적용하되 참고 저장소는 다음 별도 경계를 따른다.
+
+| 연구 ID / 저장소 | 역할 및 대표 검토 영역 (기존 F/Task 연결 활용) | 이전 관측 SHA (2026-12-12, 역사적 메타데이터) |
+|---|---|---|
+| R-01 / [hasso5703/alzeo](https://github.com/hasso5703/alzeo) | 유일한 계승 원본; Lane/installer/engine/resource/runtime/gateway 및 운영 호환 | 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4 |
+| R-02 / [TheAwaken1/Spark-Studio](https://github.com/TheAwaken1/Spark-Studio) | 참고; Recipe/Forge/Registry, AI Lab/Auto-Fix, UI/Doctor/복구. F07~F11 관련 P1/P2/P5~P8, 실제 기능 추적표 기준 | 6062680394b43e487a175c55c877350929fad2b6 |
+| R-03 / [mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama) | 참고; adaptive memory/admission/lease, orchestration, gateway, recipe. F02/F04/F06/F07 관련 P2~P5, 실제 기능 추적표 기준 | eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd |
+
+위 SHA는 기존 연구 인덱스의 관측값이며 지금의 HEAD, 전체 변경 검토 경계, 도입 승인 또는 실제 채택 SHA가 아니다. R-01~03은 연구 원본 ID이고 권리 후보 R01~R09와 다른 식별자다. 각 저장소의 ref/관측·검토·채택 SHA는 독립 관리한다. 참고 저장소에는 계승 baseline branch를 만들지 않으며, 초기 검토 경계는 P0.8에서 기존 파일별 고정 근거를 대조하여 설정한다. 미확인 구간은 UNKNOWN/미검토로 유지한다.
+
+### 참고 저장소 전용 변경 검토 및 반영
+
+1. 세션 재개·관련 Task 착수/수용·릴리스 검토 또는 사용자 요청 시 등록된 세 저장소의 ref를 읽어 관측 결과를 구분한다. 참고 저장소는 관련 기능의 변경 여부를 먼저 선별하고 변경 또는 실제 누락만 상세 조사한다. 매회 전체 코드 재감사를 요구하지 않는다. 관측 불가를 변경 없음으로 기록하지 않는다.
+2. 신규 commit과 관련 dependency/라이선스/README/설계·시험 주장의 차이를 고정 SHA로 확인하고 R/C/D 연구 문서, F01~F12 추적표, 해당 SA/계약/ADR/Task 및 기존 권리 후보에 연결한다. 실제 원본이 주장하는 성능·호환성은 UPSTREAM_REPORTED이며 로컬 PASS가 아니다. 기존 분석·실패·권리 제한을 보존한다.
+3. 공통 판정 ADOPT/ADAPT/ALREADY_PRESENT/DEFER/REJECT/BLOCKED를 기능·파일별로 적용하되 ADOPT는 권리 확인된 명시적 범위의 재사용 후보를 뜻하며 참고 저장소 전체의 병합을 의미하지 않는다. 연구만 갱신하는 경우 포팅 PR은 불필요하다. 설계 아이디어는 독립 구현 가능 범위에서 검토하고 코드 복사·의존성 추가는 [G1~G8](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)의 적용 조건을 충족해야 한다. Spark Studio의 MIT 메타데이터는 모든 외부 자산의 권리 증명이 아니며 Orchestration Stack의 사용자 보고 MIT 개별 허가와 G7 원문/권리자/범위 확인 조건, R09 조건부·B02 차단은 그대로 유지한다. LiteLLM/llama-swap 등 공식 프로젝트의 실제 dependency 채택은 별도 출처/버전/권리 검증 대상이다.
+4. 승인된 참고 기능은 기존 책임 Task에서 구현하거나 별도 검토된 `sync/ref-r02-<sha-or-version>`, `sync/ref-r03-<sha-or-version>` Task PR로 독립·선별 포팅한다. 현재 Task와 중복 PR을 만들지 않고 기존 Git 정책을 적용한다. 참고 저장소의 전체 이력 merge, 무단 cherry-pick, 원격 push, 독립 Runtime 실행권 도입, 모델/이미지 다운로드 및 운영 변경은 금지한다. 권리·안전·계약 검토 없는 자동 반영 금지.
+5. P0.8에서 기존 예정 `workflow/UPSTREAM-SYNC-REGISTER.md`를 세 저장소 공통 추적 인덱스로 구체화한다. 저장소 ID/repo/ref와 full commit SHA의 복합키, 각 관측/검토 경계, 변경별 판정·범위·근거·권리/의존성·담당 Task·보류 조건, 관련 R/C/D/F/SA·계약·시험, 채택 commit/PR/merge 및 검증·rollback 결과를 관리한다. 관측된 commit, 검토된 commit, 실제 채택된 변경을 분리한다. 새 참고 저장소는 명시적으로 등록하여 출처/역할/고정 근거/권리 경계를 정의한 뒤 동일 절차를 적용한다.
+
+P0.8-3/-4 공통 정책, -5.1~5.8 관련 기능 계획, -6/-7 추적 및 검증, -8 수용에 함께 반영한다. 이 단계에서 세 저장소의 신규 HEAD 조회, 실제 비교/포팅, 추적 자동화 및 제품/장비 실행은 수행하지 않는다. 기존 15개 체크포인트와 예약 Task는 그대로 유지한다.

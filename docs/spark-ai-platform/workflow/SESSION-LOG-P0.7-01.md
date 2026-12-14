@@ -42,3 +42,7 @@
 - 입력 c9f64898fd9c1e47ba77defccacbf035f9708755, platform-ci 49378999773 SUCCESS. P0.7-7 종료 전 입력 diff 29개 Markdown(신규 5/수정 24/삭제 0), 본문 29/29 조회, SA-03/07/11 및 기능 추적표 기존 본문 prefix 4/4 보존(끝 공백 제외), 위험/권리 blob 동일, review/thread 0. 이 결과는 이 입력 SHA의 중간 근거이며 최종 head 검토는 남음.
 - 사용자 요청으로 [UPSTREAM-POLICY](../UPSTREAM-POLICY.md) 원본 신규 commit 대응 절차 확장. immutable baseline/관측/검토/채택 구분, 개별 commit 판정 및 보류 backlog, 별도 sync PR, 진행 중 Task 보호, 검증/rollback, P0.8/P8 책임. 기존 정책과 예약 단계 유지, 실제 원본 신규 commit 조회·포팅·자동화 없음.
 - P0.7 6/7 유지, 다음 P0.7-7 추가 요구 포함 최종 수용. P0.8 0/15, P1 착수 미충족. 제품/fixture 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+
+## 2026-12-15 — 참고 저장소 범위 확대
+- 입력 a4b81bb12f3b8c0eae9559faf608540702bf46c4, platform-ci 49380483933 SUCCESS. 사용자 요청에 따라 [UPSTREAM-POLICY](../UPSTREAM-POLICY.md) 및 [연구 인덱스](../research/README.md)의 지속 갱신 대상을 R-01 Alzeo, R-02 Spark Studio, R-03 Orchestration Stack으로 확장. Alzeo만 계승 원본; 참고 저장소는 변경 근거·기능/권리 검토 후 기존 Task 또는 별도 승인된 선별 포팅. 세 저장소 공통 추적 인덱스 및 저장소별 SHA/판정/backlog/권리/검증 관리. 역사적 관측값 및 기존 권리 조건 보존.
+- P0.8 기존 15단계 및 예약 Task 유지. P0.7 6/7, 다음 P0.7-7 최종 수용. 외부 신규 HEAD 조회, 실제 코드 포팅, 자동화 및 제품/실기 시험 NOT_RUN, 운영 NOT_CERTIFIED.
