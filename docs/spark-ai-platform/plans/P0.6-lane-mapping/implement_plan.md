@@ -1,6 +1,6 @@
 # P0.6 — Lane mapping and ADRs
 
-Status: IN_PROGRESS (5/7; ADR design DONE). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (6/7; migration/rollback design DONE). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Map inherited lanes and decisions into proposed contracts.
@@ -14,12 +14,12 @@ Read audits, lanes/ scripts, systemd templates, dashboard/lifecycle.py, contract
 - [x] Map all lanes and unique execution/resource capabilities. [Lane 지도](../../audits/LANE-CONTRACT-MAP.md), [정적 수용](../../audits/LANE-CONTRACT-MAP-P0.6-3-EXECUTION.md).
 - [x] Identify compatibility adapters and duplicate control paths. [Adapter 및 제어권 지도](../../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md).
 - [x] Write ADRs for Alzeo base, single authority, universal recipe and gateway. [ADR-0001](../../adr/ADR-0001-ALZEO-BASE.md), [ADR-0002](../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [ADR-0003](../../adr/ADR-0003-UNIVERSAL-RECIPE.md), [ADR-0004](../../adr/ADR-0004-NATIVE-GATEWAY.md).
-- [ ] Define migration order preserving inherited behavior; review risk and rollback.
+- [x] Define migration order preserving inherited behavior; review risk and rollback. [Migration/rollback 설계](MIGRATION-ROLLBACK.md).
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
-audits/LANE-CONTRACT-MAP.md; adr/ADR-0001 through ADR-0004.
+audits/LANE-CONTRACT-MAP.md; adr/ADR-0001 through ADR-0004; [migration/rollback](MIGRATION-ROLLBACK.md).
 
 ## Acceptance and rollback
 Every unchecked item requires evidence before DONE. Verify exact input SHA, diff and appropriate negative/regression checks; preserve inherited behavior and unrelated files. Revert only owned changes through non-force commit if needed. Record actual test commands, exit code and unresolved checks. For future phases expand concrete subtasks and test cases before implementing.
@@ -44,6 +44,8 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 2026-12-14: P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998eca7da86e390b4ef5636741a964e0fe995, platform-ci 49224497604 SUCCESS. 22/22 Lane을 8개 Adapter 군에 연결, 12개 주요 제어 경로군 및 목표 권한·위험·후속 책임 기록. 기존 명시 path/blob 43/43 일치. P0.6 4/7, 다음 P0.6-5 ADR 4종 상세 작성·수용. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [상세 근거](../../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md). 단계 5~7 미완료 유지.
 
 2026-12-14: P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48bf37af33, platform-ci 49235531259 SUCCESS. ADR-0001~0004를 PROPOSED 입력 초안에서 ACCEPTED_DESIGN으로 구체화. 각 결정의 대안·이유·영향·불변조건·후속 검증과 CA01~08/CD01~12, F01~F12, G1~G8 연결을 기록. 실제 구현/권리/운영 승인 아님. P0.6 5/7, 다음 P0.6-6 migration 및 rollback 설계. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [통합 매트릭스](../../INTEGRATION-MATRIX.md).
+
+2026-12-14: P0.6-6 DONE (migration/rollback 설계 범위): 입력 9da9c9d84c388b3c233ddb570977b7a0af63e567, platform-ci 49244848672 SUCCESS. MG00~08 개발·검증 순서, RC00~06 승인된 운영 전환 후보 게이트, 단일 authority 인계·기존 동작 보존 및 rollback/실패 조건을 CA/CD·ADR·기존 위험에 연결. P0.6 6/7, 다음 P0.6-7 소스 분석·영향·검증 마감. 실제 전환/시험 NOT_RUN, 운영 NOT_CERTIFIED. [상세 근거](MIGRATION-ROLLBACK.md). 단계 7 미완료 유지.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

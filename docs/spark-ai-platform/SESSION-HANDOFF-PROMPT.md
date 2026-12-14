@@ -2,6 +2,10 @@
 
 ## 최신 인수인계 (2026-12-14)
 
+P0.6-6 DONE (migration/rollback 설계 범위): 입력 9da9c9d84c388b3c233ddb570977b7a0af63e567, platform-ci 49244848672 SUCCESS. MG00~08 개발·검증 순서, RC00~06 승인된 운영 전환 후보 게이트, 단일 authority 인계·기존 동작 보존 및 rollback/실패 조건을 CA/CD·ADR·기존 위험에 연결. P0.6 6/7, 다음 P0.6-7 소스 분석·영향·검증 마감. 실제 전환/시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [Migration/rollback](plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
+
+## P0.6-4 인수인계 (이력)
+
 P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998eca7da86e390b4ef5636741a964e0fe995, platform-ci 49224497604 SUCCESS. 22/22 Lane을 8개 Adapter 군에 연결, 12개 주요 제어 경로군 및 목표 권한·위험·후속 책임 기록. 기존 명시 path/blob 43/43 일치. P0.6 4/7, 다음 P0.6-5 ADR 4종 상세 작성·수용. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [Adapter 및 제어권 지도](audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [단계 3 근거](audits/LANE-CONTRACT-MAP-P0.6-3-EXECUTION.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
 
 ## P0.6-2 SA-11 인수인계 (이력)

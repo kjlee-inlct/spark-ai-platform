@@ -114,3 +114,6 @@ P0.6-3 DONE (정적 실행/자원 매핑 범위): 입력 45690edb075f013e617948f
 ## P0.6-4 연계
 P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998eca7da86e390b4ef5636741a964e0fe995, platform-ci 49224497604 SUCCESS. 22/22 Lane을 8개 Adapter 군에 연결, 12개 주요 제어 경로군 및 목표 권한·위험·후속 책임 기록. 기존 명시 path/blob 43/43 일치. P0.6 4/7, 다음 P0.6-5 ADR 4종 상세 작성·수용. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [호환 Adapter 및 중복 제어 경로 상세](LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md). 단계 3 지도와 정적 수용 근거 유지.
+
+## P0.6-6 연계
+[Migration/rollback 설계](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md): 22 Lane/29 target, CA/CD 및 기존 동작을 단계별 이관·복귀 조건으로 연결. 실제 전환 NOT_RUN; 기존 지도/권리/위험 판정 유지.

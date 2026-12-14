@@ -46,3 +46,7 @@ P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998e
 ## 2026-12-14 — P0.6-5 ADR 설계 수용
 P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48bf37af33, platform-ci 49235531259 SUCCESS. ADR-0001~0004를 PROPOSED 입력 초안에서 ACCEPTED_DESIGN으로 구체화. 각 결정의 대안·이유·영향·불변조건·후속 검증과 CA01~08/CD01~12, F01~F12, G1~G8 연결을 기록. 실제 구현/권리/운영 승인 아님. P0.6 5/7, 다음 P0.6-6 migration 및 rollback 설계. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [ADR-0001](../adr/ADR-0001-ALZEO-BASE.md), [ADR-0002](../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [ADR-0003](../adr/ADR-0003-UNIVERSAL-RECIPE.md), [ADR-0004](../adr/ADR-0004-NATIVE-GATEWAY.md). 기존 4개 ADR 입력 본문은 역사적 기록으로 보존. 계약 v0 상세 schema/시험은 후속 Task 책임, migration 및 rollback은 단계 6. P0.8 TODO 유지. 신규 CI는 원격 조회.
+
+## 2026-12-14 — P0.6-6 수용
+P0.6-6 DONE (migration/rollback 설계 범위): 입력 9da9c9d84c388b3c233ddb570977b7a0af63e567, platform-ci 49244848672 SUCCESS. MG00~08 개발·검증 순서, RC00~06 승인된 운영 전환 후보 게이트, 단일 authority 인계·기존 동작 보존 및 rollback/실패 조건을 CA/CD·ADR·기존 위험에 연결. P0.6 6/7, 다음 P0.6-7 소스 분석·영향·검증 마감. 실제 전환/시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 근거](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 원격에서 이미 완료된 단계 5 및 CI 확인 후 진행. 이전 handoff의 stale 4/7 요약을 이력으로 보존하고 최신 6/7 갱신. P0.8 TODO, ADR ACCEPTED_DESIGN 및 기존 위험/권리 상태 유지.

@@ -43,3 +43,6 @@ Alzeo keepalive 동작을 호환 기반으로 하는 Native Gateway를 기본으
 
 ## 결정 근거 및 제한
 [Lane 실행·자원 지도](../audits/LANE-CONTRACT-MAP-P0.6-3-EXECUTION.md), [호환 Adapter/제어권 지도](../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [SA-11](../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md), [위험 등록부](../audits/RISK-REGISTER.md). 기존 C/D 비교 원문, P0.5 후보/게이트 및 실패 상태 보존. 실제 코드·fixture·DGX 실행 없음. P0.6-5 설계 산출물 수용, 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## P0.6-6 migration 연결
+[Migration/rollback 설계](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md): MG00~08 개발·검증 순서, RC00~06 운영 전환 후보 게이트 및 복귀 조건. 이 ADR의 ACCEPTED_DESIGN 및 기존 승인/제약을 변경하지 않는다. 실제 전환 NOT_RUN.
