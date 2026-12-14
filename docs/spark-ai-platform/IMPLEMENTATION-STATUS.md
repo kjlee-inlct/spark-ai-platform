@@ -6,14 +6,14 @@
 |---|---|---|
 | P0.1, GOV-01, P0.2, GOV-02, P0.3 | DONE (각 수용 범위) | task.md / 이전 기록 |
 | P0.4 | DONE 8/8, PR #5 MERGED | develop 5c5bfa09c519ea8690ab0dab507be0e5300f8426 / CI 49001461437 SUCCESS |
-| P0.5 | IN_PROGRESS 3/8, PR #6 Draft | P0.5-1 비교 근거 DONE, P0.5-2 SA-10 DONE, P0.5-3 DONE, P0.5-4 IN_PROGRESS |
+| P0.5 | IN_PROGRESS 4/8, PR #6 Draft | P0.5-1 비교 근거 DONE, P0.5-2 SA-10 DONE, P0.5-3 DONE, P0.5-4 DONE_WITH_LIMITATIONS |
 | SA08-F05 | CLOSED / PASS_SOURCE_ONLY | 원래 FAIL 이력 보존 |
 | P0.6~P0.7, P1~P8 | TODO | 기존 계획 |
 | 전체 CPU·운영 | 별도 검증 / NOT_CERTIFIED | 신규 제품/실기 시험 없음 |
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-14 P0.5-4 E1c: 입력 a616a27dd37da2df5f1441368860315eca90a950, platform-ci 49176182032 SUCCESS. 기존 E1a/E1b 및 A/B/D 감사 근거의 모델·데이터·자산 후보를 통합하고 E2/E3/E4 인계 목록을 기록했다. E1 인벤토리 범위 완료, 권리 수용은 미완료. 다음 E2 모델·토크나이저·파생물 권리. 3/8 유지, 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+2026-12-14 P0.5-4: 사용자 승인으로 감사 범위를 간소화했다. 입력 309c51959fad89ad98dbb0d9b81d901939665d78, platform-ci 49189412682 SUCCESS. E2~E4 기존 근거를 권리 분류 및 채택 전 차단 게이트로 종합. 단계 4 DONE_WITH_LIMITATIONS (정적 인벤토리·분류 범위), 4/8. 미확인 모델/데이터/자산 및 artifact 권리는 BLOCKED 또는 UNKNOWN이며 실제 채택·배포 승인 아님. 다음 P0.5-5 재사용 분류. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

@@ -1,21 +1,21 @@
 # 현재 작업 재개 위치
 
 - 통합 브랜치: develop
-- 활성 Task: P0.5 / IN_PROGRESS (3/8)
+- 활성 Task: P0.5 / IN_PROGRESS (4/8)
 - 작업 브랜치: docs/p0.5-source-provenance
 - PR: #6 OPEN Draft
 - 기준 SHA: 5c5bfa09c519ea8690ab0dab507be0e5300f8426
 - 선행 PR #5 MERGED / platform-ci 49001461437 SUCCESS
 - 범위: SOURCE_ONLY / 문서 및 정적 감사
 - [계획](../plans/P0.5-provenance/implement_plan.md)
-- 직전 검증 head: a616a27dd37da2df5f1441368860315eca90a950 / platform-ci 49176182032 SUCCESS
-- 다음: P0.5-4 E2 모델·토크나이저·파생물 권리. [정확한 재개 위치](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1c.md).
+- 직전 검증 head: 309c51959fad89ad98dbb0d9b81d901939665d78 / platform-ci 49189412682 SUCCESS
+- 다음: P0.5-5 재사용·독립 구현·의존성·차단 분류. [단계 4 수용 및 채택 게이트](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md).
 - 운영 NOT_CERTIFIED, 신규 시험 NOT_RUN. 기존 착수 보류는 사용자 재개 지시로 해제.
 
 - [상세 감사 인덱스](../audits/EXTERNAL-SOURCE-AUDIT.md), [세션 로그 인덱스](SESSION-LOG.md), [구현 상태](../IMPLEMENTATION-STATUS.md).
 - CURRENT는 최신 재개 위치만 유지한다. 이전 상태/부분 상세는 해당 Task 세션 로그 및 근거 문서에 누적한다.
 
-2026-12-14 P0.5-4 E1c: 입력 a616a27dd37da2df5f1441368860315eca90a950, platform-ci 49176182032 SUCCESS. 기존 E1a/E1b 및 A/B/D 감사 근거의 모델·데이터·자산 후보를 통합하고 E2/E3/E4 인계 목록을 기록했다. E1 인벤토리 범위 완료, 권리 수용은 미완료. 다음 E2 모델·토크나이저·파생물 권리. 3/8 유지, 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+2026-12-14 P0.5-4: 사용자 승인으로 감사 범위를 간소화했다. 입력 309c51959fad89ad98dbb0d9b81d901939665d78, platform-ci 49189412682 SUCCESS. E2~E4 기존 근거를 권리 분류 및 채택 전 차단 게이트로 종합. 단계 4 DONE_WITH_LIMITATIONS (정적 인벤토리·분류 범위), 4/8. 미확인 모델/데이터/자산 및 artifact 권리는 BLOCKED 또는 UNKNOWN이며 실제 채택·배포 승인 아님. 다음 P0.5-5 재사용 분류. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: 0c0ec38be1790a1c9469c2875182c2ad3b76a6be. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/CURRENT.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

@@ -12,7 +12,7 @@ Read SOURCE-PROVENANCE.md, THIRD-PARTY-LICENSES.md, external repositories' licen
 - [x] [초기 외부 비교 분석](../../research/README.md)의 R-01~R-03 및 D-03 기록을 기준으로 실제 외부 revision, license 원문, 후보 파일/함수/줄 범위와 의존성을 대조한다. 최초 분석 SHA 미확인 부분과 이번 신규 검토를 구분하고, 허용/차단 판정 및 근거를 누적한다.
 - [x] 소스 분석 체크포인트 (SA-10): 출처 및 라이선스 판정 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 출처, immutable revision 및 라이선스.
 - [x] Pin external revisions and collect actual license notices.
-- [ ] Audit candidates file-by-file including dependencies/assets/models.
+- [x] Audit candidates file-by-file including dependencies/assets/models. DONE_WITH_LIMITATIONS — 사용자 승인된 정적 범위; [수용 및 채택 전 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md).
 - [ ] Classify reuse, independent implementation, dependency or blocked; no unlicensed copying.
 - [ ] Review diverged branches for provenance without merging.
 - [ ] Record license gates and integration matrix updates.
@@ -21,6 +21,9 @@ Read SOURCE-PROVENANCE.md, THIRD-PARTY-LICENSES.md, external repositories' licen
 
 ## Deliverables
 audits/EXTERNAL-SOURCE-AUDIT.md; provenance/license manifests.
+
+## 2026-12-14 사용자 승인 — 감사 간소화
+현재 단계의 수용 기준은 기존 정적 근거, 기본 권리 분류, 미확인 권리 차단 및 채택 전 검증 이관이다. 실제 모델/데이터 해시, 전체 전이 의존성/SBOM, 자산 최종 권리는 관련 후보 채택 전 검증한다. 추가 감사 하위 단계 생성 금지. 기존 근거와 최초 요구 보존. 상세 조건은 [단계 4 수용](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md). P0.5-5~8 기존 수용 조건 유지.
 
 ## Acceptance and rollback
 Every unchecked item requires evidence before DONE. Verify exact input SHA, diff and appropriate negative/regression checks; preserve inherited behavior and unrelated files. Revert only owned changes through non-force commit if needed. Record actual test commands, exit code and unresolved checks. For future phases expand concrete subtasks and test cases before implementing.
@@ -139,3 +142,5 @@ P0.5-4 E1a: [다운로드/recipe 인벤토리 및 E1b 재개 위치](../../audit
 P0.5-4 E1b: [config/launcher 인벤토리 및 E1c 재개 위치](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1b.md). 3/8 유지.
 
 P0.5-4 E1c: [후보 통합 및 E2/E3/E4 인계](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1c.md). E1 인벤토리 범위 완료, 3/8 유지.
+
+P0.5-4 DONE_WITH_LIMITATIONS (4/8): [E2~E4 종합 및 사용자 승인된 수용 범위](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md). 다음 P0.5-5.

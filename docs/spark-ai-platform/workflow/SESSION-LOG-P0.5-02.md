@@ -77,3 +77,8 @@
 ## 2026-12-14 — P0.5-4 E1c
 2026-12-14 P0.5-4 E1c: 입력 a616a27dd37da2df5f1441368860315eca90a950, platform-ci 49176182032 SUCCESS. 기존 E1a/E1b 및 A/B/D 감사 근거의 모델·데이터·자산 후보를 통합하고 E2/E3/E4 인계 목록을 기록했다. E1 인벤토리 범위 완료, 권리 수용은 미완료. 다음 E2 모델·토크나이저·파생물 권리. 3/8 유지, 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1c.md).
+
+
+## 2026-12-14 — P0.5-4 간소화 승인 및 마감
+2026-12-14 P0.5-4: 사용자 승인으로 감사 범위를 간소화했다. 입력 309c51959fad89ad98dbb0d9b81d901939665d78, platform-ci 49189412682 SUCCESS. E2~E4 기존 근거를 권리 분류 및 채택 전 차단 게이트로 종합. 단계 4 DONE_WITH_LIMITATIONS (정적 인벤토리·분류 범위), 4/8. 미확인 모델/데이터/자산 및 artifact 권리는 BLOCKED 또는 UNKNOWN이며 실제 채택·배포 승인 아님. 다음 P0.5-5 재사용 분류. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 수용 및 이관](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md).
