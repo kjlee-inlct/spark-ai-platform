@@ -25,6 +25,9 @@ Core contracts, adapters, CPU tests and compatibility docs.
 ## Acceptance and rollback
 Every unchecked item requires evidence before DONE. Verify exact input SHA, diff and appropriate negative/regression checks; preserve inherited behavior and unrelated files. Revert only owned changes through non-force commit if needed. Record actual test commands, exit code and unresolved checks. For future phases expand concrete subtasks and test cases before implementing.
 
+## P0.7-2 분석 입력 (계획, NOT_RUN)
+[SA-03](../../audits/source-analysis/SA-03-ENGINE-ADAPTERS.md), [SA-07](../../audits/source-analysis/SA-07-REGISTRY-RECIPES.md), [SA-11](../../audits/source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md)의 P0.7-2 기록을 상속한다. P1.1 strict schema/immutable identity/digest, P1.2 typed plan과 health/generation/UNKNOWN 분리, P1.3 22 Lane/29 target/CA01~08 호환 선언 및 legacy native/alias/boot/pending 의미, P1.4 negative/회귀/증거 범위 확인. 실제 resource/admission/activation/execution/protocol은 해당 후속 Phase에 유지한다. 두 distinct engine fixture 구체화 P0.7-4, child 확정 P0.7-5, P0.8 통합 전 구현 금지.
+
 ## Evidence / blockers
 Draft only; P0.7 defines the minimal P1 slice, [P0.8](../P0.8-phase-closure/implement_plan.md) consolidates and expands P1–P8 plans before P1 starts. Recheck current evidence before each child Task.
 

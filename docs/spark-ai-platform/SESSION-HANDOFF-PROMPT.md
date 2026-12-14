@@ -2,7 +2,7 @@
 
 ## 최신 인수인계 (2026-12-15)
 
-P0.7 1/7, PR #8 OPEN Draft, `docs/p0.7-p1-scope`. P0.6 PR #7 MERGED, develop fea1f077a4701472bac21cfadce3a691d93a0f46 / CI 49252791010 SUCCESS. P0.7-1 기능·계약·시험·권리 및 8개 후속 계획 재검토 배치 완료. 다음 P0.7-2 SA-03/07/11 계약·구현 차이 검토. [CURRENT](workflow/CURRENT.md), [계획](plans/P0.7-p1-scope/implement_plan.md), [로그](workflow/SESSION-LOG-P0.7-01.md). P0.8 TODO, P1 구현 금지. 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 최신 원격 SHA/CI 재확인.
+P0.7 2/7, PR #8 OPEN Draft, `docs/p0.7-p1-scope`. P0.6 PR #7 MERGED, develop fea1f077a4701472bac21cfadce3a691d93a0f46 / CI 49252791010 SUCCESS. P0.7-1 기능·계약·시험·권리 및 8개 후속 계획 재검토 배치 완료. P0.7-2 SA-03/07/11 완료(9 원본/12 문서/6 계약 blob 일치, 최신 4 ADR), P1 입력 연결. 다음 P0.7-3 전체 P0 게이트/미해결 차단 검토. [CURRENT](workflow/CURRENT.md), [계획](plans/P0.7-p1-scope/implement_plan.md), [로그](workflow/SESSION-LOG-P0.7-01.md). P0.8 TODO, P1 구현 금지. 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 최신 원격 SHA/CI 재확인.
 
 ## P0.6 종료 인수인계 (이력, 2026-12-14)
 

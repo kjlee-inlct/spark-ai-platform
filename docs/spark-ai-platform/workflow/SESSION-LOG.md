@@ -5,7 +5,7 @@
 활성 로그: [SESSION-LOG-P0.7-01.md](SESSION-LOG-P0.7-01.md). 이전 로그: [P0.6-01](SESSION-LOG-P0.6-01.md), [P0.5-02](SESSION-LOG-P0.5-02.md), [P0.5-01](SESSION-LOG-P0.5-01.md). 이전 기록 유지.
 
 ## 최신 체크포인트
-P0.7-1 DONE (계획 추적 범위), 1/7, PR #8 Draft. P0.6 PR #7 MERGED, develop fea1f077a4701472bac21cfadce3a691d93a0f46 / CI 49252791010 SUCCESS. 입력 7c537e0bb60d60685b18c3d2d2f599a1c3fe723d. 8개 후속 계획 및 기능별 재검토 배치 연결. 다음 SA-03/07/11. [상세 로그](SESSION-LOG-P0.7-01.md), [계획](../plans/P0.7-p1-scope/implement_plan.md). 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+P0.7-2 DONE (정적 범위), 2/7, PR #8 Draft. 입력 718212908c458bf3d8971e772689093e31bb1423 / CI 49357545106 SUCCESS. 9개 원본/12개 제품 문서/6계약 blob 일치, 최신 ADR 4개, P1 수용 입력 연결. 다음 P0.7-3 전체 P0 게이트 및 미해결 차단 검토. [상세 로그](SESSION-LOG-P0.7-01.md), [계획](../plans/P0.7-p1-scope/implement_plan.md). 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.
