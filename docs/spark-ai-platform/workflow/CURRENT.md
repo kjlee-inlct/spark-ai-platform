@@ -3,10 +3,10 @@
 - 통합 브랜치: develop `ea0a534ed7cfb1b5827928dd85196ca53e64645f` / platform-ci 49203048971 SUCCESS
 - 완료 Task: P0.5 DONE 8/8, PR #6 MERGED (단계 4 제한 수용), 최종 head 813cee9fc38817292ae37467483cfd47306cd067 / CI 49202973358 SUCCESS.
 - 활성 Task: P0.6 / IN_PROGRESS / `docs/p0.6-lane-mapping` / [#7](https://github.com/kjlee-inlct/spark-ai-platform/pull/7) OPEN Draft.
-- P0.6 0/7 (첫 체크리스트 부분 진행): C-01~C-10 및 D-01~D-04 14/14 입력과 ADR 예정 번호·기술 방향 연결. F01~F12별 상세 채택/제외·권리 게이트 대조 및 첫 체크리스트 수용 판단 남음. SA-03/07/11, Lane 매핑, ADR 파일, migration 미착수. 제품 변경 없음; 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
-- 직전 비교 입력 commit: `3d773a2bc279d19e3e5c7b39e081e1c35c5d655e`. 계획 등록 입력 head 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7 / platform-ci 49203475104 SUCCESS; 신규 head/CI는 원격 조회.
+- P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515d6fdd97f05a75ffa29dffa1731f5, platform-ci 49204272578 SUCCESS. C/D 14개·F01~F12·후보 24개·G1~G8 역매핑 정합성 확인, 누락/중복 후보 0. 예정 ADR 4개 입력 초안 생성(PROPOSED, 최종 작성/수용은 단계 5). 실제 권리 미통과/차단 및 기존 분기 판정 유지. 다음 P0.6-2 SA-03/07/11 소스 분석. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+- 직전 검증 head: `cf8ab420f515d6fdd97f05a75ffa29dffa1731f5` / platform-ci 49204272578 SUCCESS. 최신 head/CI는 원격 조회.
 - 계획 변경: [P0.8](../plans/P0.8-phase-closure/implement_plan.md) TODO 등록; P0.6 → P0.7 → P0.8 → P1 순서. P0.6 체크리스트 유지, P0.8 실제 착수는 P0.7 통합 후.
-- 다음: [P0.6 첫 미완료 체크리스트](../plans/P0.6-lane-mapping/implement_plan.md) 상세 대조 및 수용, [통합 매트릭스](../INTEGRATION-MATRIX.md) 사용.
+- 다음: [P0.6-2](../plans/P0.6-lane-mapping/implement_plan.md) — SA-03 엔진/Lane부터 기존 근거와 실제 소스를 대조하고 SA-07/11 순서로 진행. [SA 인덱스](../audits/source-analysis/README.md).
 - [P0.5 종료 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), [채택 전 권리 게이트](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 전체 CPU SKIPPED_BY_POLICY. 신규 복사·배포·실기 승인 없음.
 
 ## 분할 원문 및 인덱스

@@ -2,6 +2,10 @@
 
 ## 최신 인수인계 (2026-12-14)
 
+P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515d6fdd97f05a75ffa29dffa1731f5, platform-ci 49204272578 SUCCESS. C/D 14개·F01~F12·후보 24개·G1~G8 역매핑 정합성 확인, 누락/중복 후보 0. 예정 ADR 4개 입력 초안 생성(PROPOSED, 최종 작성/수용은 단계 5). 실제 권리 미통과/차단 및 기존 분기 판정 유지. 다음 P0.6-2 SA-03/07/11 소스 분석. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [계획](plans/P0.6-lane-mapping/implement_plan.md), [기술 선정](INTEGRATION-MATRIX.md). P0.8 TODO 및 순서 유지.
+
+## P0.6 착수 인수인계 (이력)
+
 P0.5 PR #6 MERGED, develop `ea0a534ed7cfb1b5827928dd85196ca53e64645f`, CI 49203048971 SUCCESS. P0.6 0/7 (첫 체크리스트 부분 진행): C-01~C-10 및 D-01~D-04 14/14 입력과 ADR 예정 번호·기술 방향 연결. F01~F12별 상세 채택/제외·권리 게이트 대조 및 첫 체크리스트 수용 판단 남음. SA-03/07/11, Lane 매핑, ADR 파일, migration 미착수. 제품 변경 없음; 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [계획](plans/P0.6-lane-mapping/implement_plan.md), [통합 매트릭스](INTEGRATION-MATRIX.md)를 기준으로 재개. 원격 PR/head/CI 확인.
 
 후속 계획 변경 (2026-12-14): [P0.8](plans/P0.8-phase-closure/implement_plan.md) TODO 등록. P0.6 → P0.7 → P0.8 → P1 순서로 진행한다. P0.8에서 기존 Phase 0 근거를 종합 점검하고 P1~P8의 child Task·계약·시험·의존성·승인 경계를 구체화한다. 현재 P0.6 0/7 유지, 다음은 P0.6 첫 미완료 단계. P0.8은 P0.7 통합 후 착수한다.

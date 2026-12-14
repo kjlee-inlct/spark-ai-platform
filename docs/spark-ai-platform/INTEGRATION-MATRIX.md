@@ -53,3 +53,29 @@ Exact external revision and source-level reuse decisions remain pending. No inde
 | [D-04](research/decisions/INTEGRATION-STRATEGY.md) | 기존 동작 보존형 단계 이전, 전환·rollback 설계는 후속 단계 | F01~F12 | 0001~0004 |
 
 ADR-0001 Alzeo 기반, ADR-0002 단일 실행 권한, ADR-0003 범용 Recipe, ADR-0004 Gateway. Migration은 네 ADR의 교차 경계로 다루며 단계별 이전·rollback은 계획의 기존 6번째 체크리스트에서 확정한다. C/D 14개 입력은 연결했으나 F별 상세 채택 결정 및 실제 ADR 참조는 미완료이므로 첫 체크리스트 OPEN 유지. R/I/D/B 개별 게이트와 BLOCKED 우선 규칙은 P0.5-7의 기존 등록부가 권위 있다. 실제 채택·권리·기능 수용 PASS 없음. 역사적 분기 전체 merge 금지.
+
+
+## P0.6-1 — 기능별 기술 선정 및 권리 경계 (2026-12-14)
+
+입력 `cf8ab420f515d6fdd97f05a75ffa29dffa1731f5`, platform-ci 49204272578 SUCCESS. P0.5-5 후보 24개 및 P0.5-7 게이트 표를 기능별 역매핑하여 기존 D-02 F01~F12 기술 방향을 구체화했다. 위 C/D 14개와 아래 기능별 연결을 실제 ADR 입력 초안에 연결한다. 여기서 채택은 **목표 설계 방향**이며 소스 복사·실제 dependency/model 설치·운영 실행의 승인 또는 시험 PASS가 아니다. I02는 해당 기능의 대체 구현 경로이며 전 기능에 강제하지 않는다. G열은 해당 기능의 관련 후보 게이트 합집합으로 개별 적용은 P0.5-7 행을 따른다. B 및 미등록 후보가 우선 차단된다.
+
+| 기능 | 기술 선정 방향 | 제외/유보 | R/I/D 후보 | B 차단 | 관련 G | ADR 입력 | 관련 Phase |
+|---|---|---|---|---|---|---|---|
+| F01 (C-01/C-03/C-10) | 계승 Lane/installer/systemd 유지, 호환 Adapter와 명시 capability를 공통 계약으로 분리 | 전체 교체·미검증 엔진/모델 및 image 자동 채택 제외 | R01/R03/I01/I02/D02/D05 | B01/B03/B08 | G1/G2/G3/G5/G6/G8 | [ADR-0001](adr/ADR-0001-ALZEO-BASE.md) / [ADR-0003](adr/ADR-0003-UNIVERSAL-RECIPE.md) | P1/P2/P5/P8 |
+| F02 (C-04/C-05) | GB10 unified memory 기반 fixed/adaptive/profiled, PLE/ATS·저장소 및 release 관측 | 일률적 GPU 메모리 공식·stale 관측·자동 삭제 제외; R09는 조건부 | R03/R09/I02/D02 | B02/B03 | G1/G2/G3/G6/G7/G8 | [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) / [ADR-0003](adr/ADR-0003-UNIVERSAL-RECIPE.md) | P2/P3 |
+| F03 (C-01/C-05) | Alzeo lifecycle 호환 상태를 단일 Runtime/journal/ownership으로 수렴 | 동시 관리자·PID/이름만으로 소유권 추정 제외 | R02/I01/I02 | — | G1/G6 | [ADR-0001](adr/ADR-0001-ALZEO-BASE.md) / [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) | P1/P3 |
+| F04 (C-04/C-05) | manual/exclusive 기본, admission/lease/queue/priority/pin/TTL은 공통 계약에 도입 | R09 실제 복사는 G7 충족 전 금지; 독립 구현 I01/I02 가능; 동시 적재 기본 비활성 | R09/I01/I02 | B02 | G1/G6/G7/G8 | [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) | P3 |
+| F05 (C-06/C-10) | Alzeo native proxy 호환 유지, protocol별 auth/SSE/cancel/guard와 lease 경계 | backend 직접 우회·미지원 필드 묵시 변경 제외 | R02/I02 | — | G1/G6 | [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) / [ADR-0004](adr/ADR-0004-NATIVE-GATEWAY.md) | P4 |
+| F06 (C-05/C-06) | LiteLLM 허용 공개 부분은 선택적 outer gateway; llama-swap은 통제된 adapter 후보 | Enterprise 및 독립 GPU 제어권 제외; 실제 artifact/권리 확인 전 설치 금지 | I02/D01 | B01/B08 | G1/G2/G6/G8 | [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) / [ADR-0004](adr/ADR-0004-NATIVE-GATEWAY.md) | P3/P4 |
+| F07 (C-07) | 공통 immutable Recipe/Registry, Studio Forge 조건부 재사용, SparkRun dry-run/validation/atomic activation | 임의 shell/mount/remote code·자동 실행 및 불명확 model/recipe 복사 제외 | R03/R05/R09/I01/I02/D01/D03 | B02/B03/B06/B08 | G1/G2/G3/G6/G7/G8 | [ADR-0003](adr/ADR-0003-UNIVERSAL-RECIPE.md) | P1/P5 |
+| F08 (C-08/C-09) | Alzeo bench 호환과 Studio 선별 평가, workload·품질·환경 증거 동일 기준 | 미확인 dataset/vendor/GPL 도구 및 무단 업로드 제외; upstream 수치 PASS 아님 | R04/R06/R07/I02/D03/D04/D05 | B04/B06/B07/B08 | G1/G2/G4/G5/G6/G8 | [ADR-0001](adr/ADR-0001-ALZEO-BASE.md) / [ADR-0003](adr/ADR-0003-UNIVERSAL-RECIPE.md) | P6 |
+| F09 (C-08) | Auto-Fix는 제안 전용, Optimizer는 승인·동일 조건 비교·rollback | Agent 직접 host/GPU 제어 및 자동 운영 변경 제외 | R07/I02/D03 | B06 | G1/G2/G6/G8 | [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) / [ADR-0003](adr/ADR-0003-UNIVERSAL-RECIPE.md) | P6 |
+| F10 (C-08/C-10) | Alzeo Cockpit/CLI 계승, 관리 API 역할별 profile·auth/CSRF | UI 직접 실행 우회·미확인 vendor/폰트/이미지 제외 | R04/I02/D03/D05 | B05/B06/B08 | G1/G2/G4/G5/G6/G8 | [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) / [ADR-0004](adr/ADR-0004-NATIVE-GATEWAY.md) | P7 |
+| F11 (C-10) | 읽기 전용 Doctor 및 소유권 입증된 복구; 기존 진단 경로 유지 | prefix/포트 기반 정리 및 실제 selftest/삭제 자동 실행 제외 | R04/R08/I02 | — | G1/G4/G5/G6 | [ADR-0001](adr/ADR-0001-ALZEO-BASE.md) / [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) | P2/P8 |
+| F12 (C-01/C-10) | Alzeo 이력·설치/갱신/제거 호환 유지, 단계별 migration 및 검증 | 전체 분기 merge·무조건 upstream 적용·실기/릴리스 자동 승인 제외 | R01/R04/I02 | B08 | G1/G2/G4/G5/G6/G8 | [ADR-0001](adr/ADR-0001-ALZEO-BASE.md) / [ADR-0002](adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md) | P8 |
+
+역사적 분기: [P0.5-6](audits/EXTERNAL-SOURCE-AUDIT-P0.5-6.md) 판정 보존. claude/epic-mccarthy-evpuhg는 REVIEW_ONLY (I01/I02, F12, G1/G6); feat/platform-doctor는 CONDITIONAL_REUSE (R04/R01/R02, F11/F12, G1/G6 및 해당 G2). 전체 merge/cherry-pick 또는 자동 hook/patch/selftest 적용은 하지 않는다. 기존 SA-01/02/04/05/06/08/09 및 위험 등록부 판정을 변경하지 않는다.
+
+Migration 공통 입력: 기존 기능의 동작·고지 보존, compatibility adapter 우선, 신규 Runtime 활성화 전에 중복 제어 경로 차단, 안정적인 client endpoint 유지, rollback은 기존 소유권·recipe·readiness 재검증을 조건으로 한다. 정확한 단계 및 중단/복귀 조건은 P0.6-6에서 확정한다. F별 Task 및 시험 상세 추적은 P0.7, 전 Phase 구체화는 P0.8 책임이다.
+
+검증: 기존 C/D 14개 입력, D-02 F 12개, 후보 24개 및 G1~G8을 조회·정적 역매핑했다. 중복/누락 후보 0, 모든 F 연결. ADR 4개는 실제 경로에 입력 초안으로 생성했으며 P0.6-5에서 SA/Lane 근거를 바탕으로 결정 본문/대안/결과/검증을 작성하고 수용한다. P0.6-1 비교·기술 방향 및 ADR 입력 연결 범위 DONE; 실제 기술 구현·권리 게이트 NOT_RUN/BLOCKED. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
