@@ -22,3 +22,8 @@
 - 입력 4eb6451faf9cb692dec9e3f9953dba37513d6243, platform-ci 49364260038 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 4/behind 0.
 - 위험 등록부 88행/고유 88, 87 REVIEW/NOT_RUN, SA08-F05 CLOSED/PASS_SOURCE_ONLY. P1 직접 책임 4개(SA01-F16, SA01-F25, SA04-F10, SA04-F14)와 권리 24개 중 직접 후보 9개(R01, R05, I01, I02, D02, D05, B01, B03, B08)를 정확 책임 열에서 추출, 대표 간접 경계 및 P1 기술 수용에 연결. [근거](../plans/P0.7-p1-scope/P1-GATES-AND-RISKS.md).
 - P1은 P2~P8 공통 계약 기반이므로 선행 기술 설계에 집중, 전체 P0 위험/차단 및 Phase별 상세 계획은 P0.8 유지. 위험·권리·계약·정책 원문 변경 없음. P0.7-3 DONE, 3/7, P0.8 0/15. P1 실제 착수 미충족. 다음 P0.7-4 두 distinct engine fixture 및 schema/adapter 기술 수용 명세. 실제 제품/fixture 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 원격-only 정적 검토.
+
+## 2026-12-15 — 단계 4 수용
+- 입력 719be9fcef2a70b0d4359c58b127e7c4ae8c0bf6, platform-ci 49368565824 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 5/behind 0.
+- [P1 Fixture 및 수용시험](../plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md): vLLM CA02와 llama.cpp CA03 선정. flash-local/flash-unsloth unit/installer 원본 4개 blob 일치 및 관련 줄 직접 재조회. C-03/C-07, RECIPE/ENGINE v0, ADR-0003 및 P0.7-2/3 근거 재사용.
+- RC 11/EA 12/LG 6 그룹 총 29, ENGINE 10개 연산 양 fixture, 22 Lane/29 target/CA01~08 호환 회귀, 4개 직접 위험 및 권리 제한 연결. 두 독립 합성 fixture의 기술 명세만, 실제 capability/권리/성능 미검증. P0.7-4 DONE 4/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-5 기술 단위·모듈 경계 설계. 실제 fixture 제작·제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 위험/권리/계약/정책 변경 없음. 원격-only 정적 검토.

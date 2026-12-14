@@ -9,14 +9,14 @@
 | P0.5 | DONE 8/8, PR #6 MERGED | [최종 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md), 단계 4 DONE_WITH_LIMITATIONS, 실제 채택 게이트 유지 |
 | SA08-F05 | CLOSED / PASS_SOURCE_ONLY | 원래 FAIL 이력 보존 |
 | P0.6 | DONE 7/7 / PR #7 MERGED | [계획](plans/P0.6-lane-mapping/implement_plan.md), [비교 입력](INTEGRATION-MATRIX.md) |
-| P0.7 | IN_PROGRESS 3/7 / PR #8 Draft | [계획](plans/P0.7-p1-scope/implement_plan.md), [기능 추적](research/decisions/FEATURE-ADOPTION-MATRIX.md) |
+| P0.7 | IN_PROGRESS 4/7 / PR #8 Draft | [계획](plans/P0.7-p1-scope/implement_plan.md), [기능 추적](research/decisions/FEATURE-ADOPTION-MATRIX.md) |
 | P0.8 | TODO 0/15 / Phase별 계획 단계 분할 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
 | P1~P8 | TODO | P0.8 통합 후 순차 착수 |
 | 전체 CPU·운영 | 별도 검증 / NOT_CERTIFIED | 신규 제품/실기 시험 없음 |
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 
-2026-12-15: P0.6 통합 SHA fea1f077a4701472bac21cfadce3a691d93a0f46 / CI 49252791010 SUCCESS. P0.7-1 완료 (계획 추적 범위), P1~P8 재검토 배치 연결. P0.7-2 SA-03/07/11 정적 검토 완료, 9+12+6 blob 일치 및 최신 ADR 4개. 계획 조정: P0.7 P1 기술 설계, P0.8 전체 P0 검토 및 -5.1~5.8 Phase별 상세 계획. P0.7-3 직접 위험 4/88, 직접 권리 후보 9/24 및 공통 경계 선별 완료. P1 착수 미충족. 다음 P0.7-4 두 engine fixture 및 schema/adapter 수용시험 명세. [상세 로그](workflow/SESSION-LOG-P0.7-01.md). 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+2026-12-15: P0.6 통합 SHA fea1f077a4701472bac21cfadce3a691d93a0f46 / CI 49252791010 SUCCESS. P0.7-1 완료 (계획 추적 범위), P1~P8 재검토 배치 연결. P0.7-2 SA-03/07/11 정적 검토 완료, 9+12+6 blob 일치 및 최신 ADR 4개. 계획 조정: P0.7 P1 기술 설계, P0.8 전체 P0 검토 및 -5.1~5.8 Phase별 상세 계획. P0.7-3 직접 위험 4/88, 직접 권리 후보 9/24 및 공통 경계 선별 완료. P1 착수 미충족. P0.7-4 vLLM/llama.cpp 합성 fixture 및 29개 수용시험 그룹 명세 완료. 다음 P0.7-5 기술 단위·모듈 경계 설계. [상세 로그](workflow/SESSION-LOG-P0.7-01.md). 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: b744a41e3864e8a33d9f8b86b6cb21c105445c4a. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

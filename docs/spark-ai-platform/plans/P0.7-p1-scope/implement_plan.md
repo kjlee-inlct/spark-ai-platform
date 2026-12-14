@@ -1,6 +1,6 @@
 # P0.7 — P1 scope and acceptance
 
-Status: IN_PROGRESS (3/7, 단계 3 완료). Dependencies: P0.6. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (4/7, 단계 4 완료). Dependencies: P0.6. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 P1의 최소 기술 설계 범위(Recipe, Engine Adapter, 두 distinct engine fixture, 계승 Lane 호환 및 수용 조건)를 정의·수용한다. 전체 P0 게이트/미해결 차단의 최종 검토, Phase 간 정합성 및 P1~P8 child별 상세 실행 계획은 [P0.8](../P0.8-phase-closure/implement_plan.md)의 책임이다. P0.7의 기술 설계·필수 수용 조건은 유지하며 P0.8은 기존 결과를 재사용한다.
@@ -12,7 +12,7 @@ Read P0 evidence, roadmap and contract drafts.
 - [x] [기능 채택 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md)의 각 기능을 Task, 계약, 수용시험 및 라이선스/미확인 근거에 연결한다. 후속 Task 계획에 해당 비교 재검토 시점을 명시한다.
 - [x] 소스 분석 체크포인트 (SA-03, SA-07, SA-11): P1 범위 및 수용 조건 확정 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 계약과 구현의 차이.
 - [x] P1 직접 관련 게이트·위험·선행조건 선별: 기존 P0 감사/권리/검증 근거를 활용해 P1 설계·fixture·호환 범위에 영향을 주는 조건, 차단/미확인 및 책임을 기록한다. 전체 P0 게이트와 모든 미해결 차단의 종합 검토는 P0.8-1~3으로 이관한다. 필수 게이트 면제·권리 승격 금지.
-- [ ] 두 distinct engine fixture 및 Recipe Schema/Engine Adapter 수용시험 명세: 엔진 선택 근거, 정상·부정·회귀 사례와 예상 결과를 기술적으로 정의한다. Fixture 제작·시험 실행은 P1, child별 실행 파일·명령·일정·추적 구체화는 P0.8-5.1 책임.
+- [x] 두 distinct engine fixture 및 Recipe Schema/Engine Adapter 수용시험 명세: 엔진 선택 근거, 정상·부정·회귀 사례와 예상 결과를 기술적으로 정의한다. Fixture 제작·시험 실행은 P1, child별 실행 파일·명령·일정·추적 구체화는 P0.8-5.1 책임.
 - [ ] P1 기술적 구현 단위·모듈 경계 설계: 예약 P1.1~P1.4의 기술 범위, 입력/출력 계약 및 기술적 선후관계, 제외 범위를 정의한다. 최종 child별 독립 계획, 대상 파일, 브랜치/PR 경로 및 세부 검증 실행 계획은 P0.8-5.1에서 확정한다. 기존 예약 ID·의존성·수용 조건 유지.
 - [ ] P1 설계 결정 및 이관: 기존 승인된 설계와 이번 기술 결정, 미결정 사항·운영자 검토 필요 사항을 구분하고 P0.8-3/4/5.1에 연결한다. 전체 Phase의 차단 해소/운영자 승인 판정은 P0.8 및 지정 후속 Task 책임.
 
@@ -48,6 +48,8 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 2026-12-15 계획 조정(사용자 승인): 입력 `78ee2e9f4a00825cceed1e6468e483faf85888df` / platform-ci 49360772719 SUCCESS. P0.7-3~6 책임을 P1 기술 범위에 한정, 전체 P0 종합 검토 및 child 실행 상세는 P0.8로 이관. P0.7 2/7 유지, P0.8 TODO 0/15(분할된 내부 단계). 이 변경은 계획 조정이며 새로운 단계 완료가 아니다. 다음 P0.7-3 P1 직접 관련 게이트·위험·선행조건 선별.
 
 2026-12-15 P0.7-3 DONE (정적 선별): 입력 `4eb6451faf9cb692dec9e3f9953dba37513d6243` / platform-ci 49364260038 SUCCESS. [P1 게이트·위험·선행조건](P1-GATES-AND-RISKS.md)에서 88개 등록부 중 P1 직접 책임 4개, 24개 권리 후보 중 P1 직접 책임 9개 및 대표 공통 경계, P1 착수/검증/권리 조건을 연결했다. P1은 후속 Phase의 공통 Recipe/Adapter 기반이며 P2~P8의 전체 위험·계획 검토는 P0.8에 유지. 기존 위험/권리·정책 미변경. P0.7 3/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-4 두 distinct engine fixture 및 schema/adapter 수용시험 명세. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+2026-12-15 P0.7-4 DONE (기술 명세): 입력 `719be9fcef2a70b0d4359c58b127e7c4ae8c0bf6` / platform-ci 49368565824 SUCCESS. [P1 Fixture 및 수용시험](P1-FIXTURE-ACCEPTANCE.md)에서 vLLM(CA02)/llama.cpp(CA03) 합성 fixture 선정, 기존 unit/installer 4개 blob 및 관련 줄 재조회·일치. Recipe 11/Adapter 12/Lane 회귀 6의 총 29개 기술 시험 그룹과 예상 결과, ENGINE 10개 연산, 4개 직접 위험 및 권리/실행 제한을 연결했다. Fixture 제작/제품 시험 NOT_RUN, P0.8 0/15, P1 착수 미충족. P0.7 4/7, 다음 P0.7-5 기술 단위·모듈 경계 설계. 정확한 구현 파일/명령/세부 canonicalization 및 child 실행 계획은 P0.8-5.1/P1에 유지.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
