@@ -19,6 +19,9 @@ All prior gates, installer audit and license manifest.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
+## 원본 갱신과 설치 업데이트 경계 (계획)
+[UPSTREAM-POLICY](../../UPSTREAM-POLICY.md)의 원본 SHA별 검토·선별 포팅·통합·복구 절차를 P0.8-5.8에서 P8.1/P8.4 계획과 연결한다. GitHub source sync와 실제 장비의 install/update는 별도 승인·검증·rollback 경계이며 unreviewed upstream ref에서 운영 설치하지 않는다. 원본 새 commit 발견이 자동 설치 또는 릴리스 승인으로 이어지지 않는다.
+
 ## Deliverables
 Release checklist, reproducible install and hardware evidence.
 

@@ -10,6 +10,7 @@
 - P0.7-4 완료: [P1 Fixture 및 수용시험](../plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md), vLLM/llama.cpp 합성 fixture 및 29개 기술 시험 그룹, 기존 4개 원본 blob 일치. 실제 시험 NOT_RUN.
 - P0.7-5 완료: [P1 모듈 경계](../plans/P0.7-p1-scope/P1-MODULE-BOUNDARIES.md), 4개 child/9개 논리 모듈/10개 연산 및 P2~P8 소비 책임, 29개 시험 그룹. P0.8 상세 계획 및 교차 정합성에서 P1 계획 강화.
 - P0.7-6 완료: [설계 결정 및 이관](../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md), 기존 ADR 4개, 기술 결정/미확정 상세/별도 승인 분리 및 P0.8 입력 연결.
+- 사용자 추가 요구: [원본 신규 commit 대응](../UPSTREAM-POLICY.md) 절차 보강, P0.8/P8 계획 연결. 실제 포팅 미실행.
 - 다음: P0.7-7 소스 분석 마감 및 P1 기술 설계 수용. P0.8 TODO, P1 구현/활성화는 P0.8 통합 이후. 신규 제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 권리·위험·승인 게이트 유지.
 
 ## 분할 원문 및 인덱스

@@ -37,3 +37,8 @@
 - 입력 bd7bd9d9ae362514cc58219f8878fead718b2112, platform-ci 49376569661 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 7/behind 0.
 - [설계 결정 및 이관](../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md): 기존 ACCEPTED_DESIGN ADR 4개 직접 조회, P0.7 기술 결정 6개 범주 및 미확정 실행 상세 11개 범주, 별도 승인·권리·시험 제한 연결. P0.8 계획에 입력 링크 및 후속 Phase→P1 보강 책임, P0.4-8 공통 연구 역할(실제 수행 ID 유지) 명시. 기존 계획 체크리스트/ADR/권리/위험/정책 변경 없음.
 - P0.7-6 DONE 6/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-7 소스 분석 마감 및 P1 기술 설계 범위 수용. 실제 코드/fixture/시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 원격-only 정적 검토.
+
+## 2026-12-15 — 단계 7 진행 중 사용자 추가 요구
+- 입력 c9f64898fd9c1e47ba77defccacbf035f9708755, platform-ci 49378999773 SUCCESS. P0.7-7 종료 전 입력 diff 29개 Markdown(신규 5/수정 24/삭제 0), 본문 29/29 조회, SA-03/07/11 및 기능 추적표 기존 본문 prefix 4/4 보존(끝 공백 제외), 위험/권리 blob 동일, review/thread 0. 이 결과는 이 입력 SHA의 중간 근거이며 최종 head 검토는 남음.
+- 사용자 요청으로 [UPSTREAM-POLICY](../UPSTREAM-POLICY.md) 원본 신규 commit 대응 절차 확장. immutable baseline/관측/검토/채택 구분, 개별 commit 판정 및 보류 backlog, 별도 sync PR, 진행 중 Task 보호, 검증/rollback, P0.8/P8 책임. 기존 정책과 예약 단계 유지, 실제 원본 신규 commit 조회·포팅·자동화 없음.
+- P0.7 6/7 유지, 다음 P0.7-7 추가 요구 포함 최종 수용. P0.8 0/15, P1 착수 미충족. 제품/fixture 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.

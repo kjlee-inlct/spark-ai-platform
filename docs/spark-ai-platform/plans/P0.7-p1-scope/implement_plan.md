@@ -55,5 +55,7 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 
 2026-12-15 P0.7-6 DONE (설계 이관): 입력 `bd7bd9d9ae362514cc58219f8878fead718b2112` / platform-ci 49376569661 SUCCESS. [설계 결정 및 이관](P1-DESIGN-HANDOFF.md)에 기존 ACCEPTED_DESIGN ADR 4개, P0.7 기술 결정 6개 범주, 미확정 실행 상세와 P0.8 책임 11개 범주, 별도 승인·증거 필요 항목을 연결했다. 새 ADR/권리/위험 판정 없음. P0.8-3/4/5.1 및 후속 Phase 피드백·최종 수용 연결. P0.7 6/7, P0.8 0/15, P1 착수 미충족. 다음 P0.7-7 소스 분석 마감 및 P1 기술 설계 수용. 제품/fixture 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
+2026-12-15 사용자 추가 요구(원본 저장소 신규 commit 대응): 입력 `c9f64898fd9c1e47ba77defccacbf035f9708755` / CI 49378999773 SUCCESS. [UPSTREAM-POLICY](../../UPSTREAM-POLICY.md)의 기존 선별 포팅 정책에 발견·SHA별 분류·추적·별도 PR·검증·rollback·활성 Task 재개 절차를 보강하고 P0.8 및 P8 계획에 연결했다. P0.7-7 최종 검토 중 추가 요구 반영으로 6/7 유지. 원본 신규 commit 실조회/포팅·자동화·운영 미실행. 다음 P0.7-7에서 이 변경 포함 최종 문서 검토 및 수용.
+
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
