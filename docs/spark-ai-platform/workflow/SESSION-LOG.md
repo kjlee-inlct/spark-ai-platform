@@ -5,8 +5,8 @@
 활성 로그: [SESSION-LOG-P0.6-01.md](SESSION-LOG-P0.6-01.md). 이전 로그: [P0.5-02](SESSION-LOG-P0.5-02.md), [P0.5-01](SESSION-LOG-P0.5-01.md). 이전 기록 유지.
 
 ## 최신 체크포인트
-P0.6 1/7, 단계 2 부분 진행: SA-03 REVIEWED (엔진 공통 helper 6개 관련 범위 직접 검토, 기존 lanes/경로+blob 39/39 동일 확인). Registry 22개 Lane 선언, 엔진별 준비/실행/관측 경계 및 Adapter 계약 차이 기록. 다음 SA-07 registry/recipe, 이후 SA-11. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
-[SA-03 상세](../audits/source-analysis/SA-03-ENGINE-ADAPTERS.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). 기존 이력은 활성 로그에 보존.
+P0.6 1/7, 단계 2 부분 진행: SA-03/07 REVIEWED. SA-07 실제 파일 4개 조회, 기존 Recipe 2 Lane/1 engine/9 builtin과 Registry 22 Lane 경계, identity/검증/관측/activation/증거 계약 입력 SA07-GAP01~05 기록. 다음 SA-11 문서·계약 정합성. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[SA-03](../audits/source-analysis/SA-03-ENGINE-ADAPTERS.md), [SA-07](../audits/source-analysis/SA-07-REGISTRY-RECIPES.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). 기존 이력은 활성 로그에 보존.
 
 ## 분할 원문 및 인덱스
 분할 입력 commit: 3c74302f94abc302a03861528e926f242e64ba63, 원본 blob: a32b07ab45382bf3e6d37a1947c6db7661104998. [분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/3c74302f94abc302a03861528e926f242e64ba63/docs/spark-ai-platform/workflow/SESSION-LOG.md). 분할 전 원문 줄을 연속 구간으로 보존하고 분할 전 본문을 정확히 복원하여 일치 확인했다. 각 파일은 원본과 같은 디렉터리에 두어 기존 상대 링크 의미를 유지한다.

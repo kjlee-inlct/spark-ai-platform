@@ -22,3 +22,7 @@ P0.6-1 DONE (비교 및 ADR 입력 연결 범위), P0.6 1/7. 입력 cf8ab420f515
 ## 2026-12-14 — P0.6-2 SA-03 검토
 입력 `ebc3e4611b37dd28676297fe348ccae8e6984672`, platform-ci 49204640098 SUCCESS. P0.6 1/7, 단계 2 부분 진행: SA-03 REVIEWED (엔진 공통 helper 6개 관련 범위 직접 검토, 기존 lanes/경로+blob 39/39 동일 확인). Registry 22개 Lane 선언, 엔진별 준비/실행/관측 경계 및 Adapter 계약 차이 기록. 다음 SA-07 registry/recipe, 이후 SA-11. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 근거](../audits/source-analysis/SA-03-ENGINE-ADAPTERS.md). 기존 분석 blob 비교, 실제 관련 줄 조회, 문서 갱신만 수행. P0.8 TODO 유지.
+
+## 2026-12-14 — P0.6-2 SA-07 검토
+입력 `1697db7ba218203686830191ecfe8c1795986d15`, platform-ci 49213244430 SUCCESS. P0.6 1/7, 단계 2 부분 진행: SA-03/07 REVIEWED. SA-07 실제 파일 4개 조회, 기존 Recipe 2 Lane/1 engine/9 builtin과 Registry 22 Lane 경계, identity/검증/관측/activation/증거 계약 입력 SA07-GAP01~05 기록. 다음 SA-11 문서·계약 정합성. P0.6-2 체크박스 미완료 유지. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 근거](../audits/source-analysis/SA-07-REGISTRY-RECIPES.md). 실제 관련 줄 조회 및 계약 대조, 기존 감사/위험 근거 재사용, 문서만 갱신. P0.8 TODO 유지.

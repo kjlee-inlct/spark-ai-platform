@@ -1,7 +1,7 @@
 # SA-07 - Registry·Recipe·모델 설정
 
-상태: NOT_RUN / SOURCE_ONLY. 관련 Task: P0.2, P0.6, P5.
-기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 미확인.
+상태: REVIEWED (P0.6-2 Registry·Recipe identity/설정/관측 경계) / SOURCE_ONLY. 관련 Task: P0.2, P0.6, P5.
+기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 1697db7ba218203686830191ecfe8c1795986d15.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
 ## 목적 및 조사 범위
@@ -20,3 +20,52 @@ dashboard/registry.py, dashboard/recipes.py, lanes/lane_registry.py
 
 ## 검증 및 미완료 사항
 소스 검토 및 시험 NOT_RUN. 관련 Task에서 실제 근거, 시험 명령과 결과, 결함 및 후속 작업을 갱신한다.
+
+## 2026-12-14 P0.6-2 — Registry와 범용 Recipe의 계약 차이
+
+입력 `1697db7ba218203686830191ecfe8c1795986d15`, platform-ci 49213244430 SUCCESS. 기존 [SA-03](SA-03-ENGINE-ADAPTERS.md), [SA-01 D5-B](SA-01-INSTALL-UPDATE-04-PLE-RUN-REGISTRY.md), [SA-02 F-B2-B](SA-02-LIFECYCLE-CLEANUP-04-REGISTRY-CLOSURE.md)의 동일 registry/cockpit/lanes 근거를 재사용한다. 실제 조회: dashboard/recipes.py, dashboard/registry.py, lanes/lane_registry.py 및 dashboard/cockpit.py의 관련 호출 범위. [RECIPE v0](../../contracts/RECIPE.md), [ENGINE v0](../../contracts/ENGINE.md), [ADR-0003 입력](../../adr/ADR-0003-UNIVERSAL-RECIPE.md)과 대조. 초기 미확인 문단은 당시 상태 이력으로 보존한다.
+
+### 1. 기존 Recipe 생성·검증·관측
+
+| 파일 / blob SHA | 실제 줄 / 함수 | 관측된 동작 |
+|---|---|---|
+| dashboard/recipes.py / 8b76892e26c1f36a56c33ddb992df54b184cc5cb | 18–155 LANES/FAMILIES/FLAGS/SWITCHES/BUILTIN_IDS | 27b, flash 2개 Lane과 SGLang 1종, 9개 내장 ID(27b 6, flash 3), native/1m/64 context template, context/concurrency/throughput tier, DFLASH/NEXTN/none. FLAGS는 context, mem fraction, KV, attention, PLE, draft token map 등 알려진 engine flag 표; SWITCHES에 trust-remote-code 포함. 정적 허용 목록이지 실제 엔진 기능 시험이 아니다. |
+| 동일 | 156–241 parse_assignments/profile_from_text/_deref/_subst | Shell assignment 첫 일치 및 default literal 추출, eval 없이 1단계 변수 참조 해석. SGLang 호출 앞 이미지/알려진 flag·draft·env를 regex 추출; full-line comment 제외. 미지원 flag는 관측 profile에서 누락되고 중첩 shell/다중 호출 일반 parser가 아님. |
+| 동일 | 242–350 builtin/builtins | install.sh 모델/이미지 pin 및 systemd template 선택→FP8 KV, Flash quant/draft/tier/map/PLE placeholder 치환→알 수 없는 placeholder 거부→profile 생성. host placeholder는 의도적으로 남김. 반환 id/lane/builtin, engine family/image/base/overlay, model repo/revision, drafter/serve/switches/env/validation. digest/schema version/신뢰 분류 및 실제 검증 증거는 없음. validation 값은 canary 4개와 depth 목표이며 결과 아님. |
+| 동일 | 351–445 context_mode_of/validate | context_length>262144면 1m, 아니면 native. ID·reserved ID·lane/family·model/revision·draft·serve·switch/env 검사. image tag 허용(:latest만 거부), model/draft commit 형식 검사는 실제 artifact 확인 아님. serve 알려진 키/enum/range, path 문자열 형태 검사; numeric 분기에서 int flag에 float 허용 가능, draft int 검사에서 bool 배제 없음. env는 이름 형태/200자/공백 검사만, 키별 allowlist나 secret ref/승인 root 검증 없음. 상위 및 engine/model/draft의 임의 추가 키를 전부 거부하는 schema는 아님. |
+| 동일 | 446–478 drift | image/repo/revision/drafter/serve/switch/env 비교. placeholder가 한쪽에 있으면 skip, 일부 HF/compile/PLE env 제외. 미관측 flag, 실제 실행 digest, lease/owner는 검사하지 않음. no drift는 실제 적용/건강/권리 PASS가 아니다. |
+| 동일 | 479–515 presence | registry 이미지 ref 문자열 포함, repo별 revision complete 집계, managed repo 미존재 false / unmanaged 미관측 None. 구버전 complete=None이면 repo busy 여부로 추정; 여러 cache 동일 revision 값은 dict.update로 합쳐진다. model/draft 존재와 실제 파일 hash/권리/엔진 준비·admission을 구분해야 한다. |
+| 동일 | 517–537 load_templates/load_custom | template 파일 읽기 및 custom dir *.json 로드, 파싱/검증 오류를 row에 보존, builtin ID 예약, 사용자 recipe builtin=False. 여기서는 작성·실행·활성화 없음. ID 중복/불변 revision/atomic registry commit은 이 함수의 책임이 아님. |
+
+### 2. Registry 및 실제 설정의 연결
+
+| 파일 / blob SHA | 실제 줄 / 함수 | 관측된 동작 |
+|---|---|---|
+| dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 113–174 cache_dirs/parse_pins/parse_docker_images/engine_images/parse_docker_size | unit/launcher에서 HF cache regex 추출, pin variable→40hex map(동일 key 마지막 일치), Docker ref/size/id 분류, tag/digest 및 local qwen38-pinned 참조를 표시. engine name pattern은 inventory 분류이며 소유권 증명 아님. |
+| 동일 | 179–306 allowed/snapshot_complete/component_missing/gguf_complete/splits_whole/pinned_paths/files/video_allow/image_h3_allow | index weight_map 및 shard 존재, split safetensors/GGUF 및 diffusion component와 알려진 unindexed 파일, allow 패턴/명시 경로로 completeness 산출. 크기/hash 전체 검증 아님; pinned_paths/files는 pin 목록에서 경로만 추출, 누락 변수/정규식 불일치 구분은 호출자 책임. |
+| 동일 | 307–364 scan_hf_cache | models--*의 blob size/inode 중복 및 .incomplete 관측, 최근 600초 mtime으로 active 판단. snapshot별 dev/inode 합계와 complete 산출. 일부 stat 오류 skip, repo disk_bytes는 st_size 합계이지 allocated blocks 또는 장치 전체 유일 용량 보장 아님. |
+| 동일 | 368–625 삭제 계획/적용 | 이전 SA-02/SA-04/위험 등록부의 범위와 판단을 유지한다. 이번에는 Recipe identity/관측 경계만 확인하며 삭제 계획을 실행하거나 기존 위험 수용을 변경하지 않는다. |
+| 동일 | 626–716 _hashes/upstream_verdict/classify | upstream siblings와 local file 비교: symlink blob basename/size가 맞으면 content 재hash 없이 same, 그 외 64 MiB 초과 unverified, 이하 git SHA1/SHA256. 알려진 config rewrite 별도 표시. identical은 differs/absent/unverified가 없는 local 순회 결과이며 rewritten 존재 또는 upstream 전체 파일 누락을 별도 확인해야 함. classify는 repo별 pin 변수와 전역 rev→첫 변수 매핑으로 pinned/pin-elsewhere/stray/unmanaged. 동일 revision 문자열만으로 canonical repo/rev/file identity를 대체하지 않는다. |
+| lanes/lane_registry.py / 2359d5456e19f589bab3fd5ccf46c2060ee0772a | 15–213 LANES/lanes/targets | 22개 Lane의 정적 식별/engine/kind/unit/installer/targets/served/provider/port/fits_64/b12x. 기존 2-Lane Recipe와 범위가 다르며 22개 모두 Recipe 지원으로 승격하지 않음. [SA-03 상세](SA-03-ENGINE-ADAPTERS.md). |
+| dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | 4054–4079 on_demand_lanes/unit_path; 8855–8895 registry_view | Lane registry import 후 on-demand unit map 캐시, 읽기 실패 시 빈 map. Library는 registry/storage/keep 표시를 조합한다. |
+| 동일 | 9428–9499 recipes_snapshot/lane_caches | RECIPES_LOCK 및 기본 60초 cache. install.sh + template + installed invocation → builtin/custom profile → registry presence/drift enrich. installed는 repo/rev 일치로 표시, engine image/프로세스/lease/health까지 확인하지 않음. 64GB context mode 별도 선택. cache realpath로 dedup, hub 존재 조건. |
+| 동일 | 9500–9640 registry_snapshot/ckpt_state/load_plan | 기본 300초 cache, pin partial이면 최대 15초; read_pins의 누락을 unknown으로 분류, 부분 scan은 stray 삭제 거부. cache scan OSError skip, Docker tag+digest 조회(각 timeout 10초). target별 model/draft/allow/files 검사; video의 refs/main 유효 40hex이면 pin 대신 사용. incomplete/absent/unknown/complete 및 설치 unit 존재를 표시; source binding/ownership/운영 준비 증명 아님. |
+| 동일 | 10145–10151 /api/recipes | fresh 시 registry 재조회 후 recipe snapshot, 예외 격리 및 제한된 error 반환. 확인한 GET read-only 경계는 recipe activation 경로로 사용하지 않는다. |
+
+### 3. 데이터 흐름 및 호환 계약 입력
+
+기존 Lane registry(정적 지원/대상)와 install/switch pin(모델·revision), template/launcher(실행 설정), HF/Docker cache 관측(artifact presence), cockpit의 built-in/custom view(설정/차이 표시)는 서로 다른 역할이다. 이를 하나의 "설치됨/검증됨" 플래그로 합치지 않는다.
+
+| 계약 차이 ID | 기존 동작 → 신규 설계 입력 | 책임 |
+|---|---|---|
+| SA07-GAP01 | 2개 Lane/1 engine/9 builtin → 22개 Lane 호환은 Adapter별 확장; Recipe schema version, immutable digest, engine/model/draft/tokenizer/file identity 분리. 기존 ID/alias 및 profile 의미 보존. | P0.6-3/5, P1 |
+| SA07-GAP02 | tag 및 문자열·범위 기반 validator → strict typed schema, unknown key 거부, secret reference, 승인 root, structured args/env, 명시 trust class; remote code는 권리/승인 없이 활성화 불가. 현재 발견은 정적 계약 차이이며 실제 취약점 재현 주장 아님. | P1/P5 |
+| SA07-GAP03 | 존재/complete/installed/drift 및 TTL cache → timestamp/partial/unknown 상태, exact resolved artifact/source digest, readiness/generation/lease 증거 분리. registry 관측은 admission/cleanup 권한 아님. | P1/P2/P3/P5 |
+| SA07-GAP04 | custom JSON read-only view 및 pin parser → immutable revision registry, import provenance, dry-run/승인, atomic activation/rollback; 수정된 local config/refs와 upstream 원본 구분. | P1/P5 |
+| SA07-GAP05 | canary/depth 목표, upstream report 및 known flag drift → V0~V8 증거 모델, 실제 test/environment/recipe digest 연결, 미확인/미지원 구분. | P1/P5/P6 |
+
+위 ID는 신규 독립 감사 Task/위험 수용 요구가 아니라 P0.6의 계약 입력 추적용이다. 기존 위험 및 R/I/D/B·G1~G8 판단과 [P0.5-7](../EXTERNAL-SOURCE-AUDIT-P0.5-7.md)을 유지한다. 실제 구현 시 각 책임 Task의 관련 시험에서 검증한다.
+
+### 4. 수용 범위
+
+SA-07 REVIEWED (P0.6-2 Registry/Recipe identity 및 read-only 설정 관측의 선별 범위). 주요 4개 실제 파일과 줄 범위 기록. 기존 삭제/권한 분석은 SA-02/04/05 근거 참조, 미검토 간접 호출자나 엔진별 모든 parameter 검증을 완료했다고 주장하지 않는다. 정확한 Lane별 실행/자원 매핑은 P0.6-3, 최종 ADR은 P0.6-5, Task/시험 상세는 P0.7/P0.8 및 후속 책임 Task에서 처리한다. 신규 fixture·제품 변경·실기 실행 없음. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED. 다음 SA-11 문서/계약 정합성 검토.
