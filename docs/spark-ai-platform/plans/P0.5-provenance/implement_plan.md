@@ -13,7 +13,7 @@ Read SOURCE-PROVENANCE.md, THIRD-PARTY-LICENSES.md, external repositories' licen
 - [x] 소스 분석 체크포인트 (SA-10): 출처 및 라이선스 판정 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 출처, immutable revision 및 라이선스.
 - [x] Pin external revisions and collect actual license notices.
 - [x] Audit candidates file-by-file including dependencies/assets/models. DONE_WITH_LIMITATIONS — 사용자 승인된 정적 범위; [수용 및 채택 전 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md).
-- [ ] Classify reuse, independent implementation, dependency or blocked; no unlicensed copying.
+- [x] Classify reuse, independent implementation, dependency or blocked; no unlicensed copying. [분류 근거](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md).
 - [ ] Review diverged branches for provenance without merging.
 - [ ] Record license gates and integration matrix updates.
 
@@ -144,3 +144,5 @@ P0.5-4 E1b: [config/launcher 인벤토리 및 E1c 재개 위치](../../audits/EX
 P0.5-4 E1c: [후보 통합 및 E2/E3/E4 인계](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-E1c.md). E1 인벤토리 범위 완료, 3/8 유지.
 
 P0.5-4 DONE_WITH_LIMITATIONS (4/8): [E2~E4 종합 및 사용자 승인된 수용 범위](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md). 다음 P0.5-5.
+
+P0.5-5 DONE (5/8): [재사용 경로 분류](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md). 실제 채택 승인 아님. 다음 P0.5-6.

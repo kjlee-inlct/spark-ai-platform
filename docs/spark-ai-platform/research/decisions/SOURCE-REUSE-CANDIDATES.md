@@ -50,3 +50,6 @@ P0.5에서 각 후보에 immutable revision, source path/blob/줄, SPDX/notice, 
 
 
 2026-12-13 P0.5-1 부분 D 및 단계 1 수용: 입력 b9677a1ac523ffe594f70d2769519603d4dfb104, CI 49003978283 SUCCESS, PR #6 Draft. Alzeo 계승/외부 비교/프로젝트 tree 3개 대조, R-01 명시 22개 경로 기준선/프로젝트 blob 22/22 동일, 7개 SA 상세 근거 연결, 추가 5개 직접 조회(Studio hostinfo/vitals/db/sparkrun_service, Alzeo sudoers 시험). A–D 누적 42개 고유 직접 조회. 단계 1 비교 근거 범위 DONE, 1/8; 파일별 권리/전이 의존성 및 미확인 경계 유지. 다음 P0.5-2 SA-10 실제 출처·이미지·pin·라이선스 근거 누적. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-14 최신 분류
+[단계 5 등록부](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md)를 최신 후보 분류 기준으로 사용한다. 초기 표의 역사적 판단과 사용자 보고 MIT 허가 근거는 보존한다. 신규 실제 채택/복사/배포 승인은 아니다.

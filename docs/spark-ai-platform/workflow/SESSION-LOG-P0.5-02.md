@@ -82,3 +82,8 @@
 ## 2026-12-14 — P0.5-4 간소화 승인 및 마감
 2026-12-14 P0.5-4: 사용자 승인으로 감사 범위를 간소화했다. 입력 309c51959fad89ad98dbb0d9b81d901939665d78, platform-ci 49189412682 SUCCESS. E2~E4 기존 근거를 권리 분류 및 채택 전 차단 게이트로 종합. 단계 4 DONE_WITH_LIMITATIONS (정적 인벤토리·분류 범위), 4/8. 미확인 모델/데이터/자산 및 artifact 권리는 BLOCKED 또는 UNKNOWN이며 실제 채택·배포 승인 아님. 다음 P0.5-5 재사용 분류. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 수용 및 이관](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md).
+
+
+## 2026-12-14 — P0.5-5 재사용 경로 분류
+2026-12-14 P0.5-5: 입력 b29d73b3adc413582d6cca8e80510712669a3f31, platform-ci 49199901137 SUCCESS. D-03 초기 10개 후보 그룹 및 단계 4 잔여 권리를 재사용 경로 24개 그룹으로 분류(REUSE 9, INDEPENDENT 2, DEPENDENCY 5, BLOCKED 8). 후보 분류 DONE, 실제 채택/복사/배포 승인 아님. P0.5 5/8, 다음 P0.5-6 분기 브랜치 출처 감사. 신규 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[상세 분류](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md).

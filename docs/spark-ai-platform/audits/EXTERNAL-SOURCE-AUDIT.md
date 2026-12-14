@@ -1,6 +1,6 @@
 # 외부 소스 감사 — P0.5
 
-상태: IN_PROGRESS / SOURCE_ONLY, P0.5-1~3 DONE (3/8), 단계 1 직접 조회 42개. 현재 Task의 상세 감사 인덱스. [계획](../plans/P0.5-provenance/implement_plan.md), [D-03](../research/decisions/SOURCE-REUSE-CANDIDATES.md), [출처](../SOURCE-PROVENANCE.md), [라이선스](../THIRD-PARTY-LICENSES.md).
+상태: IN_PROGRESS / SOURCE_ONLY, P0.5-1~3 DONE, P0.5-4 DONE_WITH_LIMITATIONS, P0.5-5 DONE (5/8), 단계 1 직접 조회 42개. 현재 Task의 상세 감사 인덱스. [계획](../plans/P0.5-provenance/implement_plan.md), [D-03](../research/decisions/SOURCE-REUSE-CANDIDATES.md), [출처](../SOURCE-PROVENANCE.md), [라이선스](../THIRD-PARTY-LICENSES.md).
 
 단계 1의 A–D 근거는 아래 상세 파일에 보존한다. 단계 2 이후 신규 근거는 해당 단계의 별도 파일로 작성하고 이 인덱스의 링크/최신 상태만 갱신한다. 기존 파일을 삭제하거나 내용 요약으로 대체하지 않는다. 실제 권리·전이 의존성·모델·자산 검토는 후속 단계에서 수행하며 운영 NOT_CERTIFIED.
 
@@ -21,3 +21,6 @@ P0.5-2 SA-10 REVIEWED. [부분 A](source-analysis/SA-10-PROVENANCE-LICENSE-P0.5-
 
 ## P0.5-4 진행
 [부분 A1](EXTERNAL-SOURCE-AUDIT-P0.5-4-A1.md). [부분 A2](EXTERNAL-SOURCE-AUDIT-P0.5-4-A2.md). [부분 B1](EXTERNAL-SOURCE-AUDIT-P0.5-4-B1.md), [vendor 인벤토리](studio-vendor-inventory-B1.json). [부분 B2](EXTERNAL-SOURCE-AUDIT-P0.5-4-B2.md). [B3a](EXTERNAL-SOURCE-AUDIT-P0.5-4-B3a.md). [B3b](EXTERNAL-SOURCE-AUDIT-P0.5-4-B3b.md). [B3c](EXTERNAL-SOURCE-AUDIT-P0.5-4-B3c.md). [B3d1](EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d1.md). [B3d2](EXTERNAL-SOURCE-AUDIT-P0.5-4-B3d2.md). [B3 및 Studio B 정적 수용](EXTERNAL-SOURCE-AUDIT-P0.5-4-B3-ACCEPTANCE.md). [C1](EXTERNAL-SOURCE-AUDIT-P0.5-4-C1.md), [Orchestration 인벤토리](orchestration-inventory-C1.json). [C2a](EXTERNAL-SOURCE-AUDIT-P0.5-4-C2a.md). [C2b 및 C 정적 수용](EXTERNAL-SOURCE-AUDIT-P0.5-4-C2b-ACCEPTANCE.md). [D1](EXTERNAL-SOURCE-AUDIT-P0.5-4-D1.md). [D2a](EXTERNAL-SOURCE-AUDIT-P0.5-4-D2a.md). [D2b](EXTERNAL-SOURCE-AUDIT-P0.5-4-D2b.md). [D2c](EXTERNAL-SOURCE-AUDIT-P0.5-4-D2c.md). [D3a](EXTERNAL-SOURCE-AUDIT-P0.5-4-D3a.md). [D3b](EXTERNAL-SOURCE-AUDIT-P0.5-4-D3b.md). [D3c](EXTERNAL-SOURCE-AUDIT-P0.5-4-D3c.md). [D3d](EXTERNAL-SOURCE-AUDIT-P0.5-4-D3d.md). [D3e](EXTERNAL-SOURCE-AUDIT-P0.5-4-D3e.md). [D 정적 범위 수용](EXTERNAL-SOURCE-AUDIT-P0.5-4-D-ACCEPTANCE.md). [E1a](EXTERNAL-SOURCE-AUDIT-P0.5-4-E1a.md). [E1b](EXTERNAL-SOURCE-AUDIT-P0.5-4-E1b.md). [E1c 및 E2/E3/E4 인계](EXTERNAL-SOURCE-AUDIT-P0.5-4-E1c.md). [E2~E4 종합 및 단계 4 수용](EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md). 다음 P0.5-5.
+
+## P0.5-5 수용
+[재사용 경로 분류](EXTERNAL-SOURCE-AUDIT-P0.5-5.md). 다음 P0.5-6.
