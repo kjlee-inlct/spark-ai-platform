@@ -9,3 +9,8 @@
 
 ## PR 생성 확인
 - PR [#7](https://github.com/kjlee-inlct/spark-ai-platform/pull/7) OPEN Draft, base develop ea0a534ed7cfb1b5827928dd85196ca53e64645f, 생성 head `3d773a2bc279d19e3e5c7b39e081e1c35c5d655e`. 미완료 체크리스트 유지. 최신 CI는 원격 조회.
+
+## 2026-12-14 — P0.8 계획 등록 (사용자 지시)
+2026-12-14 사용자 제안 반영: P0.8 계획 등록(TODO), P0.1~P0.7 종합 점검과 P1~P8 전체 실행 계획 구체화를 Phase 0 최종 게이트로 지정. P0.7의 P1 최소 범위·시험 정의는 유지하고 P1 착수는 P0.8 통합·검증 후로 변경. 실제 P0.8 감사/계획 확정은 P0.7 이후 수행. 현재 P0.6 0/7, PR #7 Draft 유지.
+- 입력 head `83ddc9725adcbd8dcf7f44d1da62836cd972bcc7`, platform-ci 49203475104 SUCCESS. [신규 계획](../plans/P0.8-phase-closure/implement_plan.md), master checklist, roadmap, 계획 인덱스, P0.7/P1 의존성, Git 경로, 검증 게이트 및 재개 문서 동기화.
+- 기존 7개 P0.6 체크리스트 및 이전 수용/실패 근거는 변경하지 않는다. 본 변경은 사용자가 요청한 후속 Task 등록만이며 P0.8 실행·브랜치/PR 생성·제품 변경 없음. 일반 Merge/실기 승인 정책 유지. 신규 CI는 원격 조회.

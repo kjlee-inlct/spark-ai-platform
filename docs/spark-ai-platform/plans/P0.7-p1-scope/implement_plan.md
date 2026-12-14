@@ -3,7 +3,7 @@
 Status: TODO. Dependencies: P0.6. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
-Close Phase 0 and define minimal P1 slice.
+Define and accept the minimal P1 slice, retaining all existing P0 gate reviews. Final cross-phase closure and P1–P8 execution planning belong to [P0.8](../P0.8-phase-closure/implement_plan.md).
 
 ## Read first
 Read P0 evidence, roadmap and contract drafts.
@@ -19,13 +19,13 @@ Read P0 evidence, roadmap and contract drafts.
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
-P0 acceptance report; expanded P1 plan and task checklist.
+P0 acceptance report (P0.7 scope and inputs for final P0.8 review); expanded P1 plan and task checklist. No P1 implementation or branch activation before P0.8 integration.
 
 ## Acceptance and rollback
 Every unchecked item requires evidence before DONE. Verify exact input SHA, diff and appropriate negative/regression checks; preserve inherited behavior and unrelated files. Revert only owned changes through non-force commit if needed. Record actual test commands, exit code and unresolved checks. For future phases expand concrete subtasks and test cases before implementing.
 
 ## Evidence / blockers
-P0 not closed.
+P0.7 not started. Phase 0 final closure is P0.8; retain all P0.7 acceptance conditions.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

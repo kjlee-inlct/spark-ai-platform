@@ -5,6 +5,8 @@
 활성 로그: [SESSION-LOG-P0.6-01.md](SESSION-LOG-P0.6-01.md). 이전 로그: [P0.5-02](SESSION-LOG-P0.5-02.md), [P0.5-01](SESSION-LOG-P0.5-01.md). 이전 기록 유지.
 
 ## 최신 체크포인트
+2026-12-14 사용자 제안 반영: P0.8 계획 등록(TODO), P0.1~P0.7 종합 점검과 P1~P8 전체 실행 계획 구체화를 Phase 0 최종 게이트로 지정. P0.7의 P1 최소 범위·시험 정의는 유지하고 P1 착수는 P0.8 통합·검증 후로 변경. 실제 P0.8 감사/계획 확정은 P0.7 이후 수행. 현재 P0.6 0/7, PR #7 Draft 유지. [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). 상세 기록은 활성 로그 참조.
+
 2026-12-14: P0.5 PR #6 MERGED, develop ea0a534ed7cfb1b5827928dd85196ca53e64645f, CI 49203048971 SUCCESS. P0.6 0/7 (첫 체크리스트 부분 진행): C-01~C-10 및 D-01~D-04 14/14 입력과 ADR 예정 번호·기술 방향 연결. F01~F12별 상세 채택/제외·권리 게이트 대조 및 첫 체크리스트 수용 판단 남음. SA-03/07/11, Lane 매핑, ADR 파일, migration 미착수. 제품 변경 없음; 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 분할 원문 및 인덱스
