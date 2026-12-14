@@ -4,7 +4,7 @@
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: ebc3e4611b37dd28676297fe348ccae8e6984672.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
-## 목적 및 조사 범위
+## 초기 조사 범위 및 미확인 기록 (이력)
 lanes/*-lane.sh, lanes/lane_registry.py, lanes/*-fetch.py
 
 위 범위는 후보 목록이며 실제 소스 검토는 아직 수행하지 않았다.
@@ -57,3 +57,6 @@ lanes/*-lane.sh, lanes/lane_registry.py, lanes/*-fetch.py
 ### 3. 수용 범위 및 잔여
 
 SA-03 REVIEWED (P0.6-2의 엔진 공통 helper와 기존 준비 경계). 실제 6개 파일의 관련 줄 조회, 기존 lanes/경로+blob 39개 동일 확인. 22개 Lane별 정확한 template/parameter/resource/capability 매핑은 P0.6-3 책임; SA-07에서 registry/recipe와 identity 상세, SA-11에서 계약/기존 문서 정합성 확인. 개별 엔진 버전의 streaming/tool/vision/speculation/PLE 수용 또는 외부 upstream 동작은 NOT_RUN/UNKNOWN, 실제 모델/이미지 권리 G1~G8 유지. 신규 제품·fixture·DGX/서비스 실행 없음; 운영 NOT_CERTIFIED.
+
+## 2026-12-14 P0.6-7 종료 연결
+[종료 검토](../P0.6-CLOSURE.md): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c 기준 기존 명시 원본 blob 일치 및 정적 설계 영향 확인. 기존 초기 미확인 기록과 단계별 실제 검토 SHA를 보존한다. 현재 REVIEWED는 명시된 범위만이며 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Lane 지도](../LANE-CONTRACT-MAP.md), [제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [Migration/rollback](../../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 후속 Task에서 변경된 관련 부분만 재검토.

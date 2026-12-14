@@ -1,6 +1,6 @@
 # P0.6 — Lane mapping and ADRs
 
-Status: IN_PROGRESS (6/7; migration/rollback design DONE). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
+Status: DONE (7/7; SOURCE_ONLY design acceptance; PR #7 integration pending final gate). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal
 Map inherited lanes and decisions into proposed contracts.
@@ -16,7 +16,7 @@ Read audits, lanes/ scripts, systemd templates, dashboard/lifecycle.py, contract
 - [x] Write ADRs for Alzeo base, single authority, universal recipe and gateway. [ADR-0001](../../adr/ADR-0001-ALZEO-BASE.md), [ADR-0002](../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [ADR-0003](../../adr/ADR-0003-UNIVERSAL-RECIPE.md), [ADR-0004](../../adr/ADR-0004-NATIVE-GATEWAY.md).
 - [x] Define migration order preserving inherited behavior; review risk and rollback. [Migration/rollback 설계](MIGRATION-ROLLBACK.md).
 
-- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+- [x] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## Deliverables
 audits/LANE-CONTRACT-MAP.md; adr/ADR-0001 through ADR-0004; [migration/rollback](MIGRATION-ROLLBACK.md).
@@ -47,5 +47,7 @@ Every unchecked item requires evidence before DONE. Verify exact input SHA, diff
 
 2026-12-14: P0.6-6 DONE (migration/rollback 설계 범위): 입력 9da9c9d84c388b3c233ddb570977b7a0af63e567, platform-ci 49244848672 SUCCESS. MG00~08 개발·검증 순서, RC00~06 승인된 운영 전환 후보 게이트, 단일 authority 인계·기존 동작 보존 및 rollback/실패 조건을 CA/CD·ADR·기존 위험에 연결. P0.6 6/7, 다음 P0.6-7 소스 분석·영향·검증 마감. 실제 전환/시험 NOT_RUN, 운영 NOT_CERTIFIED. [상세 근거](MIGRATION-ROLLBACK.md). 단계 7 미완료 유지.
 
+2026-12-14: P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [종료 근거](../../audits/P0.6-CLOSURE.md).
+
 ## Resume
-Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+모든 단계 수용 완료. PR #7 최종 head 검증 및 merge/develop 확인 후 P0.7로 이동; P0.6 반복 금지. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.

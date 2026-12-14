@@ -50,3 +50,7 @@ P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48b
 ## 2026-12-14 — P0.6-6 수용
 P0.6-6 DONE (migration/rollback 설계 범위): 입력 9da9c9d84c388b3c233ddb570977b7a0af63e567, platform-ci 49244848672 SUCCESS. MG00~08 개발·검증 순서, RC00~06 승인된 운영 전환 후보 게이트, 단일 authority 인계·기존 동작 보존 및 rollback/실패 조건을 CA/CD·ADR·기존 위험에 연결. P0.6 6/7, 다음 P0.6-7 소스 분석·영향·검증 마감. 실제 전환/시험 NOT_RUN, 운영 NOT_CERTIFIED.
 [상세 근거](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 원격에서 이미 완료된 단계 5 및 CI 확인 후 진행. 이전 handoff의 stale 4/7 요약을 이력으로 보존하고 최신 6/7 갱신. P0.8 TODO, ADR ACCEPTED_DESIGN 및 기존 위험/권리 상태 유지.
+
+## 2026-12-14 — P0.6-7 통합 전 종료
+P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+[종료 근거](../audits/P0.6-CLOSURE.md). 최종 head CI 및 검토 후 merge commit; 실제 merge는 아직 미발생. P0.7 착수는 통합 검증 후. P0.8 TODO 유지.

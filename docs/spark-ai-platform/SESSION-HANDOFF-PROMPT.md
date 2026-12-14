@@ -2,6 +2,10 @@
 
 ## 최신 인수인계 (2026-12-14)
 
+P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [종료 근거](audits/P0.6-CLOSURE.md), [P0.7 계획](plans/P0.7-p1-scope/implement_plan.md). P0.8 TODO 및 순서 유지. 원격에서 이미 통합된 경우 P0.6 반복 금지.
+
+## P0.6-6 인수인계 (이력)
+
 P0.6-6 DONE (migration/rollback 설계 범위): 입력 9da9c9d84c388b3c233ddb570977b7a0af63e567, platform-ci 49244848672 SUCCESS. MG00~08 개발·검증 순서, RC00~06 승인된 운영 전환 후보 게이트, 단일 authority 인계·기존 동작 보존 및 rollback/실패 조건을 CA/CD·ADR·기존 위험에 연결. P0.6 6/7, 다음 P0.6-7 소스 분석·영향·검증 마감. 실제 전환/시험 NOT_RUN, 운영 NOT_CERTIFIED. [CURRENT](workflow/CURRENT.md), [Migration/rollback](plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md), [계획](plans/P0.6-lane-mapping/implement_plan.md). P0.8 TODO 및 순서 유지.
 
 ## P0.6-4 인수인계 (이력)

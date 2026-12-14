@@ -21,7 +21,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2,GOV-02 | PR #3 종료 산출물 수용 / 통합 대상 (원격 확인) |
 | P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | DONE / PR #5 MERGED |
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
-| P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | IN_PROGRESS / PR #7 OPEN Draft |
+| P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 최종 통합 검증 대기 |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | PLANNED |
 | P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PLANNED |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
@@ -94,3 +94,6 @@ P0.4-8은 상위 P0.4 내부 단계(외부 비교 분석 보존)이며 동일 �
 ## 2026-12-14 P0.5 통합 전 종료
 2026-12-14 P0.5-8: 입력 f13ca8fa7091ee46131eafc2d8781343d0de84ba, platform-ci 49202488501 SUCCESS. PR #6은 develop 기준 53 commits ahead/0 behind, 105개 변경(Markdown 99/감사 JSON 6), 삭제 및 제품 변경 없음. manifest 6/6 JSON parse, pin 16개/고지 85개/구조 오류 0, 후보 ID 24/24 및 게이트 8개, 선별 문서 상대 링크 160/160 유효. SA-10 및 감사 인덱스·인수인계 최신화. P0.5 DONE 8/8 (단계 4 제한 수용 포함), 실제 채택 권리 게이트 미통과 및 운영 NOT_CERTIFIED. 신규 제품 시험 NOT_RUN. 최종 종료 commit의 CI/검토 후 PR #6 통합; 이후 P0.6 첫 체크리스트.
 [최종 근거](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-8.md). 실제 Merge 결과는 원격 PR 기록 참조.
+
+## 2026-12-14 P0.6 통합 전 종료
+P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [종료 근거](../audits/P0.6-CLOSURE.md). 실제 merge SHA는 원격에서 확인; P0.7은 아직 PLANNED, 통합 검증 전 시작 금지.

@@ -4,7 +4,7 @@
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: ea5c0000e2b7f6640a74b95af758815eae53faa1.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)
 
-## 목적 및 조사 범위
+## 초기 조사 범위 및 미확인 기록 (이력)
 docs/, root Markdown
 
 위 범위는 후보 목록이며 실제 소스 검토는 아직 수행하지 않았다.
@@ -70,3 +70,6 @@ GAP ID는 설계 입력 식별이며 추가 Task나 승인 조건을 새로 만�
 ### 4. P0.6-2 수용
 
 SA-11 REVIEWED (필요 제품 문서 12개, 계약 6종, ADR 입력 4종의 선별 정합성 및 차이). SA-03/07/11 세 파트의 정의된 소스 체크포인트 완료: 각 상세 근거·blob·줄 범위·제약·후속 책임을 보존하고 인덱스와 계획을 동기화한다. P0.6-2 DONE (정적 분석 범위). 실제 Lane별 map, 중복 실행 경로, ADR 확정, migration 및 최종 소스 영향 마감은 각각 단계 3–7에서 수행한다. 모든 개별 upstream 문서·소스·운영 안전을 전수 검증한 것은 아니다. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED; 제품 변경 없음.
+
+## 2026-12-14 P0.6-7 종료 연결
+[종료 검토](../P0.6-CLOSURE.md): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c 기준 기존 명시 원본 blob 일치 및 정적 설계 영향 확인. 기존 초기 미확인 기록과 단계별 실제 검토 SHA를 보존한다. 현재 REVIEWED는 명시된 범위만이며 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Lane 지도](../LANE-CONTRACT-MAP.md), [제어권 지도](../LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [Migration/rollback](../../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 후속 Task에서 변경된 관련 부분만 재검토.
