@@ -11,3 +11,9 @@
 - 입력 718212908c458bf3d8971e772689093e31bb1423, platform-ci 49357545106 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 2/behind 0.
 - SA-03 원본 6개 및 SA-07 4개(lane_registry 중복) 총 9개 고유 blob 일치 및 관련 줄 직접 조회. SA-11 기존 제품 문서 12개/계약 6개 blob 일치, 최신 ADR 4개 ACCEPTED_DESIGN 직접 조회. 기존 GAP 및 Adapter 경계를 P1 예정 수용과 후속 Phase에 연결. [분석 인덱스](../audits/source-analysis/README.md).
 - P0.7-2 DONE, 2/7. 다음 P0.7-3 P0 게이트와 미해결 차단 검토. 기존 위험/권리/승인/Task 순서 보존. 신규 제품/fixture 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 원격-only 정적 검토, 최신 문서 CI 원격 확인.
+
+## 2026-12-15 — 사용자 승인 계획 중복 조정 및 P0.8 분할
+- 입력 78ee2e9f4a00825cceed1e6468e483faf85888df, platform-ci 49360772719 SUCCESS. PR #8 OPEN Draft, develop 대비 ahead 3/behind 0.
+- [P0.7](../plans/P0.7-p1-scope/implement_plan.md) 단계 1~2 DONE 및 기존 7단계 유지. 단계 3~6을 P1 기술 범위로 명확화, 전체 P0 게이트/미해결 차단 검토는 P0.8-1~3, child 상세 실행 계획은 P0.8-5.1로 이관. 기존 수용 조건은 조정 전 고정 원문·대응표로 추적하며 면제 없음.
+- [P0.8](../plans/P0.8-phase-closure/implement_plan.md) 기존 -5를 그룹으로 두고 -5.1~5.8에 Phase P1~P8 상세 계획을 각각 독립 체크포인트로 분리. -4는 공통 경계, -6은 전체 추적 정합성. 15단계 0/15, 예약 ID/순서/브랜치/PR 경로 유지, 동일 P0.8 PR 내 순차 부분 커밋. P0.8 실제 착수/브랜치 생성 없음.
+- P0.7 2/7 유지, 다음 P0.7-3 P1 직접 관련 게이트·위험·선행조건 선별. 신규 제품 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. P1 구현은 P0.8 통합 검증 후. 이전 기록 보존, 정책/권리/승인 경계 불변.

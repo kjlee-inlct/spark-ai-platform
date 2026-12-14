@@ -23,7 +23,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | IN_PROGRESS 2/7 / PR #8 OPEN Draft |
-| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PLANNED |
+| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PLANNED 0/15 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
@@ -36,7 +36,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 P0.1 was completed as direct bootstrap commits on develop, not on its reserved historical name. GOV-01 PR #1 merged; normal task flow applies.
 
 ## Proposed child task reservations (not yet activated)
-These are initial names and sequential dependencies within each phase; prior phase must be accepted first. P0.8 consolidates all P1–P8 child plans and routing before activating P1. Preserve existing IDs and do not pre-create future refs or PRs. Expand task.md and individual implement_plan.md before creation, revise against audit findings through reviewed changes. Every row targets integration directly. Acceptance child closes phase only if all mandatory gates are satisfied.
+These are initial names and sequential dependencies within each phase; prior phase must be accepted first. P0.8 consolidates all P1–P8 child plans and routing before activating P1. P0.8-5.1~5.8은 각 Phase별 독립 계획 체크포인트(동일 P0.8 브랜치/PR, 별도 구현 Task/PR 아님)이며 예약 child ID를 그대로 사용한다. [상세 계획](../plans/P0.8-phase-closure/implement_plan.md). Preserve existing IDs and do not pre-create future refs or PRs. Expand task.md and individual implement_plan.md before creation, revise against audit findings through reviewed changes. Every row targets integration directly. Acceptance child closes phase only if all mandatory gates are satisfied.
 
 | ID | Reserved branch | Planned PR title | Dependency |
 |---|---|---|---|

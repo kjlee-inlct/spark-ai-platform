@@ -1,6 +1,6 @@
 # Implementation plans
 
-Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. Expand later phase plans into subtasks in P0.8 before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
+Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. P0.7 defines P1 technical scope; expand each later phase plan separately in P0.8-5.1~5.8 (15 total P0.8 checkpoints) before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
 
 - [P0.1 — Foundation and Git baseline](P0.1-foundation/implement_plan.md)
 - [P0.2 — Source inventory and history parity](P0.2-inventory/implement_plan.md)

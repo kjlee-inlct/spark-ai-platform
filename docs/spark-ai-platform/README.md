@@ -53,7 +53,7 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [종료 근거](audits/P0.6-CLOSURE.md). [Lane 지도](audits/LANE-CONTRACT-MAP.md), [호환 Adapter/제어권 지도](audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [ADR-0001](adr/ADR-0001-ALZEO-BASE.md)~[ADR-0004](adr/ADR-0004-NATIVE-GATEWAY.md), [migration/rollback 설계](plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 목표 설계 수용 범위이며 실제 제품·운영 미인증.
 
 ## Phase 0 최종 점검 및 후속 계획
-[P0.8 실행 계획](plans/P0.8-phase-closure/implement_plan.md): P0.1~P0.7 종합 점검, P1~P8 실행 계획 구체화 및 P1 착수 게이트. P0.7 이후 실행하며 기존 감사 근거 및 승인 경계를 보존한다.
+[P0.8 실행 계획](plans/P0.8-phase-closure/implement_plan.md): P0.1~P0.7 종합 점검, P1~P8 Phase별 상세 실행 계획(-5.1~5.8, 전체 15단계) 및 P1 착수 게이트. P0.7의 P1 기술 설계 결과를 재사용한다. P0.7 이후 실행하며 기존 감사 근거 및 승인 경계를 보존한다.
 
 ## 문서 크기 및 분할 관리
 [문서 규약](workflow/DOCUMENTATION-STANDARD.md), [정리 현황](workflow/DOCUMENT-SIZE-REGISTER.md), [P0.5 외부 감사 인덱스](audits/EXTERNAL-SOURCE-AUDIT.md), [Task별 세션 로그](workflow/SESSION-LOG.md). 기존 상세 근거와 과거 상태는 분할 문서에서 조회한다.
