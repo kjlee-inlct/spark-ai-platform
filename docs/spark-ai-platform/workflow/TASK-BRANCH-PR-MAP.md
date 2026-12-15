@@ -76,7 +76,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P8.3 | `test/p8.3-hardware-acceptance` | [P8.3] test: 승인된 실제 장비 수용 시험 | P8.2 |
 | P8.4 | `docs/p8.4-release-readiness` | [P8.4] docs: 릴리스 준비 및 증거 | P8.3 |
 
-P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. 다음 -5.2 P2.1 계획.
+P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. -5.2 부분 A [P2.1 관측](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 계획 작성, P1 전체 수용·통합/READY 선행 유지. 다음 P2.2 계획.
 
 ## PR tracking record
 For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.

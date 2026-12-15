@@ -66,6 +66,8 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 P0.8-5.1 DONE(계획) — [P1 상위 및 4 child](../P1-core/implement_plan.md), [계획 수용·추적](../P1-core/P1-PLAN-ACCEPTANCE.md), 29 그룹/10 연산/9 모듈, 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2 / CI 49660125768 SUCCESS. 다음 -5.2 P2 상세 계획. 실제 구현/시험 NOT_RUN, 후속 재검토 유지.
 
+P0.8-5.2 부분 A — [P2.1 관측 계획](../P2-resources/P2.1-resource-observation/implement_plan.md), 입력 b7ea0964c63e50958a333ae63f004d13a773866d / CI 49662582930 SUCCESS. 5 source blob, typed snapshot/freshness/ownership 및 RO 8 그룹 후보. 다음 P2.2; P2.3/2.4/상위 수용 잔여, -5.2 미체크.
+
 현재 5/15. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1 DONE, 다음 -5.2. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
 | 상세 근거 | 범위 |

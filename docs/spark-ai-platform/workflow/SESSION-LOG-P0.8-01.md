@@ -62,3 +62,6 @@
 
 ## 2026-12-16 — P0.8-5.1 부분 D 및 계획 수용
 - 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, CI 49660125768 SUCCESS. [P1.4](../plans/P1-core/P1.4-core-acceptance/implement_plan.md) 및 [P1 계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), RC11/EA12/LG6 ID 29/29 EXACT, 10연산·9모듈·4 child, 22/29/8/9 기존 근거. plan/generation receipt 범위와 family ID/native context 교차 경계 보강. P1.4 harness/LG-06/Phase 수용 및 P2 READY 평가 계획. 실제 P1 체크박스 미체크, 제품/fixture/시험 NOT_RUN. -5.1 DONE(계획), 전체 5/15, 다음 -5.2 P2.1. 후속 -6/-7/-8 재검토 유지. 최신 CI 원격 확인.
+
+## 2026-12-16 — P0.8-5.2 부분 A
+- 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, CI 49662582930 SUCCESS(-5.1 완료 문서 확인). [P2.1 관측 계획](../plans/P2-resources/P2.1-resource-observation/implement_plan.md), 5 source blob 재조회 일치(SA-04/05), RESOURCE/RUNTIME 및 P1 estimate/identity/clock 대조. typed snapshot, per-field freshness, partial/empty/unknown, PID/start/boot/generation exact ownership, unified memory/cgroup/ATS/PLE/storage 관측 경계, RO-01~08 후보. 실제 threshold 후보는 P2.2~2.4/P3에서 검토, 합성-only 구현/시험 예정. 실제 device/제품/fixture NOT_RUN. P2.1 표준 8열 Task 등록, P1 전체 수용·통합/READY 선행. 다음 P2.2, 이후 P2.3/2.4/상위 수용; -5.2 미체크, 전체 5/15. 최신 CI 원격 확인.

@@ -19,6 +19,13 @@ contracts/RESOURCE.md; memory/ATS and storage audits.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
+## 예약 child 상세 계획 (P0.8-5.2 부분 A)
+- [ ] [P2.1 Resource observation](P2.1-resource-observation/implement_plan.md) — 계획 작성, 구현 TODO; P1 전체 수용·통합/READY 선행.
+- [ ] P2.2 Memory policy — 계획 잔여; P2.1 선행.
+- [ ] P2.3 PLE/ATS/storage — 계획 잔여; P2.2 선행.
+- [ ] P2.4 Fake GB10 acceptance — 계획 잔여; P2.3 선행.
+실제 수용 체크박스이며 계획 완료로 체크하지 않는다. P2.1 typed observation/ownership/freshness 및 RO-01~08 후보, P2.2 estimate/accounting, P2.3 storage/reservation/release, P2.4 전체 수용 및 P3 계획 평가. P1 ResourceEstimate와 actual/fake ResourceSnapshot 분리. P3 단일 mutation authority. 다음 P2.2 상세 계획, -5.2 미체크. 후속 -5.3/-6/-7/-8 교차 검토 유지.
+
 ## Deliverables
 Resource manager, fake fixtures and hardware test plan.
 
