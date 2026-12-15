@@ -54,3 +54,6 @@
 ## 2026-12-16 — P0.8-5.1 부분 B 및 CI 정정
 - 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft, CI 49490370878 FAILURE(policy job 152355300397, 문서 및 경로 일관성, rc=1). 신규 P1.1 task 행 6열; 후속 검사 skipped. tools/platform_ci.py 및 tests/test_platform_ci.py 확인, 기존 8열/정확 dependency ID P0.8로 정정(수용·통합/READY는 계획에 유지), 검사기 및 Workflow 미변경. 기존 실패 근거 보존. P1.1 primitive golden SHA-256 별도 로컬 printf/sha256sum 일치(제품 시험 아님).
 - [P1.2 계획](../plans/P1-core/P1.2-engine-contract/implement_plan.md) 신규, 기존 소스 2 blob 재조회 일치, ENGINE 10연산/EA 12 그룹/두 distinct synthetic fixture, typed plan/estimate/observation/ports, P2~P8 소비 및 root layout 경계. P1.2 canonical 8열 행 및 P1.1 의존 등록. 실제 구현/fixture/시험 NOT_RUN. 전체 4/15, -5.1 미체크; 다음 P1.3, 이후 P1.4 및 상위 수용. 최신 CI 원격 확인.
+
+## 2026-12-16 — P0.8-5.1 부분 C
+- 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 이전 CI 49490370878 실패 정정 확인. [P1.3 계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md) 신규, 고정 source 9개 blob/경로 및 registry 22/29 target, boxmem/switch EXACT, root installer/builtin 9/9 EXACT 정적 확인; 8 CA 및 18/1/3 그룹, native/default/1m/64 의미, read-only provider·state projection 및 LG-01~05/RC/EA 회귀 계획. 현재 cockpit embed_port fallback 직접 확인; P08-C02 표시와 actual UNKNOWN 분리, C03 note/prepare 및 기존 권한 보존. 실제 포팅/제품/fixture/시험 NOT_RUN. P1.3 표준 8열 Task 행 등록. 전체 4/15, -5.1 미체크; 다음 P1.4 및 상위 정합성 수용. 최신 CI 원격 확인.
