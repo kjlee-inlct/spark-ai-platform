@@ -23,7 +23,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
-| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 1/15 |
+| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 2/15 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |

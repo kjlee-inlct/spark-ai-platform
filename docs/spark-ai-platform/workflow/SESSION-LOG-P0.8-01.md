@@ -38,3 +38,6 @@
 
 ## 2026-12-15 — P0.8-2 부분 A
 - 입력 9963e0a911d75d4b1a7009fbd6a18160b69770ca / platform-ci 49474395570 SUCCESS, PR #9 Draft. [부분 A](../audits/P0.8-CONSISTENCY-REVIEW-A.md): R01-DELTA-01~05, A→B 14 commit/24 파일, 3-way blob 24/24 대조, 본문 6개 부분 확인. 나머지 18개 및 세부 정합성 미완료. 최신 요약 0/15 정정, 기존 위험/권리 유지. 1/15, -2 미체크, 다음 dashboard/tests/agent-bench.mjs부터. 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-15 — P0.8-2 최종 정적 수용
+- 입력 c691396cf06849c66478c780ba72fcfac0d11bdd / platform-ci 49475493109 SUCCESS. [최종 B](../audits/P0.8-CONSISTENCY-REVIEW-B.md). P0.8-2 DONE (정적 범위): 24/24 변경 patch 및 3-way blob, 5 후보/4 검토 항목, SA 11/위험 88/후보 24/G1~8/F 12/계약 6/ADR 4 정합성. 다음 -3 차단·책임·해소 기준. 기존 위험/권리 및 제한 유지, 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 전체 2/15, 다음 P0.8-3.

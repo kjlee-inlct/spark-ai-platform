@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P8 실행 계획 구체화
 
-Status: IN_PROGRESS (1/15; P0.8-1 DONE, 다음 P0.8-2). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (2/15; P0.8-1~2 DONE, 다음 P0.8-3). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -15,7 +15,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 ## Implementation checklist
 
 - [x] P0.8-1 — 입력 기준선 및 선행 수용: P0.1~P0.7/GOV의 계획 체크리스트·종료 문서·PR/merge SHA·CI를 대조한다. 완료/제한 수용/미실행/실패/차단을 구분하고 현재 입력 SHA 및 근거 인덱스를 기록한다.
-- [ ] P0.8-2 — 종합 정합성 점검: SA-01~11, 위험 등록부, Lane 맵, 계약·ADR, F01~F12 및 재사용 후보/권리 게이트, 기존 기능 호환 및 보안 경계 간 누락·충돌을 식별한다. 기존 분석은 유지하고 변경된 범위만 조사한다. 실제 차이는 기존 ID에 연결하거나 안정적인 새 ID를 부여한다.
+- [x] P0.8-2 — 종합 정합성 점검: SA-01~11, 위험 등록부, Lane 맵, 계약·ADR, F01~F12 및 재사용 후보/권리 게이트, 기존 기능 호환 및 보안 경계 간 누락·충돌을 식별한다. 기존 분석은 유지하고 변경된 범위만 조사한다. 실제 차이는 기존 ID에 연결하거나 안정적인 새 ID를 부여한다.
 - [ ] P0.8-3 — 미완료 및 차단 처리: 각 발견사항의 영향, 근거, 책임 Task, 선행조건, 해소 기준, 검증 방법을 기록한다. Phase 0 종료 자체를 막는 결함은 해결 또는 추적된 정정 PR로 처리하고 P1 착수를 보류한다. 후속 구현에서 해소할 항목은 책임과 실행 전 게이트를 명시한다. 기존 DONE/FAIL/NOT_RUN을 임의 재분류하지 않는다.
 - [ ] P0.8-4 — 공통 구현 경계 및 Phase 간 선후관계 정합화: P0.7 기술 설계 결과와 기존 ADR/계약/migration을 재사용하여 공통 목표·비목표, 채택/미채택, 모듈 간 입력/출력·데이터/실행/소유권 흐름, 호환 및 rollback 경계를 확정 또는 명시적 보류한다. 각 Phase별 상세 설계·실행 계획은 P0.8-5.1~5.8에서 담당하며 이 단계에서 다시 작성하지 않는다.
 - [ ] P0.8-5.1 — P1 상세 실행 계획 (P1.1~P1.4): [P1 상위 계획](../P1-core/implement_plan.md), P0.7 기술 수용 보고서 및 P1 기술 계획을 입력으로 Recipe schema/digest/trust, 두 distinct engine fixture, Adapter 계약, 22 Lane/29 target 호환 및 invalid input 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-4.
@@ -81,3 +81,5 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 2026-12-15 P0.8-1 DONE (입력·문서 수용 범위). 입력 e30bdb0d9457a94a57ff3edcacb53fa18d2869f6, platform-ci 49473792687 SUCCESS. 선행 종료 근거 대조, 최종 PR head CI 8/8 SUCCESS, 통합 ancestry/push CI 8/8, baseline ref 및 비교 pin 3/3 접근 확인. [수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 기존 권리/복원/시험 제한 유지. 전체 1/15, 다음 -2.
 
 2026-12-15 P0.8-2 부분 A: 입력 9963e0a911d75d4b1a7009fbd6a18160b69770ca / platform-ci 49474395570 SUCCESS. [근거](../../audits/P0.8-CONSISTENCY-REVIEW-A.md): R01-DELTA-01~05, A→B 14 commit/24 파일, 3-way blob 24/24 대조, 본문 6개 부분 확인. 나머지 18개 및 세부 정합성 미완료. 1/15 유지, -2 미체크. 다음 잔여 본문 및 기존 위험·계약·기능 추적 대조.
+
+2026-12-15 P0.8-2 DONE (정적 범위): 24/24 변경 patch 및 3-way blob, 5 후보/4 검토 항목, SA 11/위험 88/후보 24/G1~8/F 12/계약 6/ADR 4 정합성. 다음 -3 차단·책임·해소 기준. 입력 c691396cf06849c66478c780ba72fcfac0d11bdd / CI 49475493109 SUCCESS. [최종 수용](../../audits/P0.8-CONSISTENCY-REVIEW-B.md). 전체 2/15, 실제 채택/시험 미실행.
