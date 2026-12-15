@@ -57,3 +57,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-15 P0.8-4 상위 계획 2차 분할
 사용자 요청, 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. [대표 계획](../plans/P0.8-phase-closure/implement_plan.md) 17835 → 14965 bytes, [이력 01](../plans/P0.8-phase-closure/PLAN-HISTORY-01.md) 4946 bytes(분할 전 65–87행 원문). 원래 blob b87a2b6ce23bcf8c5d8069481fb024a93addccf8, 동일 디렉터리 상대 링크 유지. 분할 전 원문 두 구간 재결합 EXACT, 체크리스트 ID/문구 15/15 유지(-4 상태만 DONE). 신규 [공통 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md) 17037 bytes, [보존·갱신 경계](../plans/P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md) 8817 bytes. 상위 계획은 최신 상태/체크리스트/인덱스 위주, 향후 상세는 해당 Phase/child 및 로그 문서에 기록; 이력 원문은 append 금지. 실제 코드/시험 변경 없음. 원격 diff 및 CI는 새 head 확인.
+
+## 2026-12-16 P0.8-5.1 부분 C — P1.3 계획 분할
+입력 68dd8026f7cae8bf5d0d7134e7cba8aa6f3aec59, 원문 blob fab6ef2cc0410d2e97ff674712b920ff3b60482b, 17513 bytes. [P1.3 대표 계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md) 13071 bytes, [인터페이스 상세](../plans/P1-core/P1.3-lane-adapters/LEGACY-INTERFACES.md) 5334 bytes. 원문 L39~49를 동일 디렉터리로 그대로 이동, 원문 재결합 EXACT. 체크리스트/시험/권리/제한 보존, 제품 변경 없음. CI는 신규 head 원격 확인.

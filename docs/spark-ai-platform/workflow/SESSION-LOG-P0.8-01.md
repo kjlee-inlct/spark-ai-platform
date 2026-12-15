@@ -57,3 +57,5 @@
 
 ## 2026-12-16 — P0.8-5.1 부분 C
 - 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 이전 CI 49490370878 실패 정정 확인. [P1.3 계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md) 신규, 고정 source 9개 blob/경로 및 registry 22/29 target, boxmem/switch EXACT, root installer/builtin 9/9 EXACT 정적 확인; 8 CA 및 18/1/3 그룹, native/default/1m/64 의미, read-only provider·state projection 및 LG-01~05/RC/EA 회귀 계획. 현재 cockpit embed_port fallback 직접 확인; P08-C02 표시와 actual UNKNOWN 분리, C03 note/prepare 및 기존 권한 보존. 실제 포팅/제품/fixture/시험 NOT_RUN. P1.3 표준 8열 Task 행 등록. 전체 4/15, -5.1 미체크; 다음 P1.4 및 상위 정합성 수용. 최신 CI 원격 확인.
+
+- P1.3 계획 17513 bytes로 16 KiB 분할 검토 기준 초과. 68dd8026f7cae8bf5d0d7134e7cba8aa6f3aec59의 L39~49 원문을 [인터페이스 상세](../plans/P1-core/P1.3-lane-adapters/LEGACY-INTERFACES.md)로 이동, 재결합 EXACT. 대표 13071 bytes/상세 5334 bytes. 체크리스트·수용·다음 P1.4 유지. [크기 등록부](DOCUMENT-SIZE-REGISTER.md).
