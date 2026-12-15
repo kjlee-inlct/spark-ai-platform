@@ -41,3 +41,6 @@
 
 ## 2026-12-15 — P0.8-2 최종 정적 수용
 - 입력 c691396cf06849c66478c780ba72fcfac0d11bdd / platform-ci 49475493109 SUCCESS. [최종 B](../audits/P0.8-CONSISTENCY-REVIEW-B.md). P0.8-2 DONE (정적 범위): 24/24 변경 patch 및 3-way blob, 5 후보/4 검토 항목, SA 11/위험 88/후보 24/G1~8/F 12/계약 6/ADR 4 정합성. 다음 -3 차단·책임·해소 기준. 기존 위험/권리 및 제한 유지, 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. 전체 2/15, 다음 P0.8-3.
+
+## 2026-12-15 — P0.8-3 차단 분류 수용
+- 입력 530983a3d8c1d01353c01d9e2b52d9e6fb56b6ec / platform-ci 49478788054 SUCCESS. [단계 3 판정](../audits/P0.8-BLOCKER-DISPOSITION.md), [책임 인덱스](../audits/P0.8-RISK-RIGHTS-HANDOFF.md). P0.8-3 DONE (분류 범위): 기존 위험 88/권리 후보 24/G1~8, 신규 delta 5 및 P08-C01~04 책임·해소 기준; P0.8 종료·P1 착수 및 실제 채택/실기/운영 게이트 분리. 실제 위험/권리 해제 없음, 제품 시험 NOT_RUN. 전체 3/15, 다음 -4.

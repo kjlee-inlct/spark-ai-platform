@@ -34,4 +34,4 @@ R-01/R-02의 성공 출력은 이전에 차단된 ChatGPT 환경의 DNS 결과�
 
 P0.8-1에서 세 저장소의 원본/보존 ref 및 현 상태를 재사용하고 현재 관측 HEAD와 고정 비교 pin을 구분한다. -2에서 Alzeo 56c3b64…→403c88e…의 변경 범위를 실제 ancestry/파일로 확인하고 다른 원본의 delta도 필요 범위만 조사한다. R-02/03 mirror upstream/main과 비교 pin 일치만으로 최신 원본에 변경이 없다고 판단하지 않는다. -3에서 권리·보존/복원 미확인 및 해소 책임, -4/-6에서 보존 위치 식별자/접근/Manifest/추적 정책, -7/-8에서 복원과 비교의 필요한 검증 및 실제 착수 차단을 평가한다.
 
-보호 ref 변경/삭제 금지(정책). 기존 승인된 별도 private mirror에만 non-force push, 원본/제품 repo에 mirror push 금지. upstream ref 이동/삭제의 경우 보호 ref와 이전 Bundle을 보존하며 충돌/비조상 자동 강제 반영 금지. 추가 Bundle 재검증은 새 원본 확보 시 필요한 범위에서 수행한다. 이번 결과는 원본 보존의 선행 근거이며 P0.8-1 전체 완료가 아니다. P0.8 TODO 0/15, 35개 child 유지. 제품/실기/운영 시험 NOT_RUN/NOT_CERTIFIED.
+보호 ref 변경/삭제 금지(정책). 기존 승인된 별도 private mirror에만 non-force push, 원본/제품 repo에 mirror push 금지. upstream ref 이동/삭제의 경우 보호 ref와 이전 Bundle을 보존하며 충돌/비조상 자동 강제 반영 금지. 추가 Bundle 재검증은 새 원본 확보 시 필요한 범위에서 수행한다. 당시 결과는 원본 보존의 선행 근거이며 P0.8-1 전체 완료가 아니었다(당시 0/15). 현재 P0.8-3 [차단 분류](../audits/P0.8-BLOCKER-DISPOSITION.md) 및 [CURRENT](CURRENT.md) 참조; 기존 35개 child 유지. 제품/실기/운영 시험 NOT_RUN/NOT_CERTIFIED.
