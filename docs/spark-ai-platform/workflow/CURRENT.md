@@ -7,7 +7,7 @@
 - 공통 정책 보강: [자율 개발·Phase 전환](AUTONOMOUS-DEVELOPMENT.md), 계획/실패/변경/재개 판단 및 다음 Phase 계획 재평가. P0.8 기존 단계에 연결; 단계 1 DONE.
 - 추가 보완: [원본 소스 보존·복원 정책](UPSTREAM-SOURCE-PRESERVATION.md), 고정 원본 객체/독립 보존·복원 및 변경 비교/채택 추적. 정책 수립 당시 CI 49388333134 SUCCESS 및 실제 구축/복원 미실행(역사적 기록); 현재 상태는 다음 항목 참조.
 - 원본 보존: [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md), [실행 절차](UPSTREAM-ARCHIVE-RUNBOOK.md). 사용자 별도 private mirror 3/3, 원격 고정 보호 tag/commit 4/4 확인. R-01/R-02 로컬 복원 PASS 사용자 출력, R-03 후속 Bundle/복원 UNKNOWN 및 G7 유지. 기존 DNS 차단은 역사적 기록. 재확인 입력 head 1ab9937ed53de708c41fe58f01e89dda825dce70 / CI 49431639971 SUCCESS. 전체 객체·서버 보호 설정·Bundle 독립 검증 미실행.
-- 다음 정확 업무: P0.8-2 종합 정합성 점검 및 R-01 변경 영향. [P0.8-1 수용 근거](../audits/P0.8-BASELINE-ACCEPTANCE.md), 입력 e30bdb0d9457a94a57ff3edcacb53fa18d2869f6 / CI 49473792687 SUCCESS. 기존 근거 재사용, 전수 감사 반복 금지. P1 실제 구현/활성화는 P0.8 수용·통합 후. 제품/fixture/GB10 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 권리·위험·승인 게이트 유지.
+- 다음 정확 업무: P0.8-2 부분 검토 중. [부분 A](../audits/P0.8-CONSISTENCY-REVIEW-A.md): R01-DELTA-01~05, A→B 14 commit/24 파일, 3-way blob 24/24 대조, 본문 6개 부분 확인. 나머지 18개 및 세부 정합성 미완료. 다음 dashboard/tests/agent-bench.mjs부터 잔여 본문 및 계약/위험/기능 추적 대조. [P0.8-1 수용 근거](../audits/P0.8-BASELINE-ACCEPTANCE.md), 입력 e30bdb0d9457a94a57ff3edcacb53fa18d2869f6 / CI 49473792687 SUCCESS. 기존 근거 재사용, 전수 감사 반복 금지. P1 실제 구현/활성화는 P0.8 수용·통합 후. 제품/fixture/GB10 시험 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 기존 권리·위험·승인 게이트 유지.
 - 이전 P0.7 재개 기록: [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/4c59987b62eb156a2bba320f8767c4088ffc1c35/docs/spark-ai-platform/workflow/CURRENT.md); 상세는 [종료 보고서](../audits/P0.7-CLOSURE.md)와 해당 계획/로그.
 
 ## 분할 원문 및 인덱스

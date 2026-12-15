@@ -79,3 +79,5 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 2026-12-15 P0.8-1 부분 검증: [입력 기준선 및 선행 수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 선행 PR 8/8 MERGED, ancestry 및 통합 push CI 8/8 성공, 원본 main 3/3 관측. 남은 종료 문서·PR head CI·기준선 접근 대조 후 수용 판단. 체크박스 유지.
 
 2026-12-15 P0.8-1 DONE (입력·문서 수용 범위). 입력 e30bdb0d9457a94a57ff3edcacb53fa18d2869f6, platform-ci 49473792687 SUCCESS. 선행 종료 근거 대조, 최종 PR head CI 8/8 SUCCESS, 통합 ancestry/push CI 8/8, baseline ref 및 비교 pin 3/3 접근 확인. [수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 기존 권리/복원/시험 제한 유지. 전체 1/15, 다음 -2.
+
+2026-12-15 P0.8-2 부분 A: 입력 9963e0a911d75d4b1a7009fbd6a18160b69770ca / platform-ci 49474395570 SUCCESS. [근거](../../audits/P0.8-CONSISTENCY-REVIEW-A.md): R01-DELTA-01~05, A→B 14 commit/24 파일, 3-way blob 24/24 대조, 본문 6개 부분 확인. 나머지 18개 및 세부 정합성 미완료. 1/15 유지, -2 미체크. 다음 잔여 본문 및 기존 위험·계약·기능 추적 대조.
