@@ -47,3 +47,6 @@
 
 ## 2026-12-15 — P0.8-4 공통 경계 수용 및 상위 계획 분할
 - 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / platform-ci 49486081026 SUCCESS. [공통 구현 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [보존·갱신 경계](../plans/P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md). P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 35 예약 child/35 선행 edge 정적 순서 확인. [계획 이력 01](../plans/P0.8-phase-closure/PLAN-HISTORY-01.md) 원문 이동/EXACT 재결합, 상위 계획은 체크리스트·링크·재개만 유지. 전체 4/15, 다음 -5.1. 실제 구현/채택/복원 시험 없음.
+
+## 2026-12-15 — P0.8-5.1 부분 A (P1.1)
+- 입력 8ab5758295992ff777b73d033e7bd75769a28648 / platform-ci 49488806328 SUCCESS, PR #9 Draft, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35. [P1.1 계획](../plans/P1-core/P1.1-recipe-schema/implement_plan.md) 신규; P0.7 근거·2 source blob 재확인, immutable schema/identity/trust/evidence/read-only provider signature, canonical primitive hash 및 RC 11 그룹·예정 명령/실패/rollback. ROOT_DIRS에 core 없음 → 실제 최초 package 추가 시 좁은 정책 보강 필요. 신규 제품/fixture 없음, 실제 시험 NOT_RUN, 위험/권리 유지. 전체 4/15, -5.1 미체크; 다음 P1.2, 이후 P1.3/1.4 및 상위 수용. 최신 CI 원격 확인.
