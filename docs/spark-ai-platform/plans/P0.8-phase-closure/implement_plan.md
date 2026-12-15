@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P8 실행 계획 구체화
 
-Status: IN_PROGRESS (3/15; P0.8-1~3 DONE, 다음 P0.8-4). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (4/15; P0.8-1~4 DONE, 다음 P0.8-5.1). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -17,7 +17,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 - [x] P0.8-1 — 입력 기준선 및 선행 수용: P0.1~P0.7/GOV의 계획 체크리스트·종료 문서·PR/merge SHA·CI를 대조한다. 완료/제한 수용/미실행/실패/차단을 구분하고 현재 입력 SHA 및 근거 인덱스를 기록한다.
 - [x] P0.8-2 — 종합 정합성 점검: SA-01~11, 위험 등록부, Lane 맵, 계약·ADR, F01~F12 및 재사용 후보/권리 게이트, 기존 기능 호환 및 보안 경계 간 누락·충돌을 식별한다. 기존 분석은 유지하고 변경된 범위만 조사한다. 실제 차이는 기존 ID에 연결하거나 안정적인 새 ID를 부여한다.
 - [x] P0.8-3 — 미완료 및 차단 처리: 각 발견사항의 영향, 근거, 책임 Task, 선행조건, 해소 기준, 검증 방법을 기록한다. Phase 0 종료 자체를 막는 결함은 해결 또는 추적된 정정 PR로 처리하고 P1 착수를 보류한다. 후속 구현에서 해소할 항목은 책임과 실행 전 게이트를 명시한다. 기존 DONE/FAIL/NOT_RUN을 임의 재분류하지 않는다.
-- [ ] P0.8-4 — 공통 구현 경계 및 Phase 간 선후관계 정합화: P0.7 기술 설계 결과와 기존 ADR/계약/migration을 재사용하여 공통 목표·비목표, 채택/미채택, 모듈 간 입력/출력·데이터/실행/소유권 흐름, 호환 및 rollback 경계를 확정 또는 명시적 보류한다. 각 Phase별 상세 설계·실행 계획은 P0.8-5.1~5.8에서 담당하며 이 단계에서 다시 작성하지 않는다.
+- [x] P0.8-4 — 공통 구현 경계 및 Phase 간 선후관계 정합화: P0.7 기술 설계 결과와 기존 ADR/계약/migration을 재사용하여 공통 목표·비목표, 채택/미채택, 모듈 간 입력/출력·데이터/실행/소유권 흐름, 호환 및 rollback 경계를 확정 또는 명시적 보류한다. 각 Phase별 상세 설계·실행 계획은 P0.8-5.1~5.8에서 담당하며 이 단계에서 다시 작성하지 않는다.
 - [ ] P0.8-5.1 — P1 상세 실행 계획 (P1.1~P1.4): [P1 상위 계획](../P1-core/implement_plan.md), P0.7 기술 수용 보고서 및 P1 기술 계획을 입력으로 Recipe schema/digest/trust, 두 distinct engine fixture, Adapter 계약, 22 Lane/29 target 호환 및 invalid input 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-4.
 - [ ] P0.8-5.2 — P2 상세 실행 계획 (P2.1~P2.4): [P2 상위 계획](../P2-resources/implement_plan.md), P1 계획 및 Resource 계약을 입력으로 GB10 관측/예약, fixed/adaptive/profiled, PLE/ATS·저장소·외부 소유권, Fake GB10 경합·OOM·release 실패 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.1.
 - [ ] P0.8-5.3 — P3 상세 실행 계획 (P3.1~P3.5): [P3 상위 계획](../P3-orchestration/implement_plan.md), P2 계획 및 Runtime/Orchestration 계약을 입력으로 단일 authority, journal/lease, drain/release, 전환·취소·경합·재시작·rollback 실패 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.2.
@@ -32,7 +32,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## 세부 계획 및 분할 문서
 
-[원본 소스 보존·복원 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md): R-01~03의 원본 객체/독립 snapshot·mirror/bundle, 복원 검증, 3-way 변경 비교 및 채택 추적. 세부 단계별 책임은 외부 갱신 계획에 연결한다. 현재 [보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md): private mirror 3/3 및 보호 tag/commit 4/4 원격 확인, R-01/R-02 사용자 로컬 Bundle 복원 PASS, R-03 후속 Bundle/복원 UNKNOWN. 전체 객체 및 독립 복원 검증 미실행; 아래 역사적 미실행/차단 근거는 보존한다.
+[원본 소스 보존·복원 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md): R-01~03의 원본 객체/독립 snapshot·mirror/bundle, 복원 검증, 3-way 변경 비교 및 채택 추적. 세부 단계별 책임은 외부 갱신 계획에 연결한다. 현재 [보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md): private mirror 3/3 및 보호 tag/commit 4/4 원격 확인, R-01/R-02 사용자 로컬 Bundle 복원 PASS, R-03 후속 Bundle/복원 UNKNOWN. 전체 객체 및 독립 복원 검증 미실행; [이력 01](PLAN-HISTORY-01.md)의 역사적 미실행/차단 근거는 보존한다.
 
 [공통 계획 규칙](PLANNING-RULES.md): 기존 내부 단계 분할·공통 완료 조건·기존 요구 보존, -4 공통 설계와 교차 Phase 의존성 및 35개 child 계획 규칙. [단계별 완료 기준](CHECKPOINT-ACCEPTANCE.md): 15개 체크포인트별 산출물, 차단 분류, -6/-7의 책임 구분. [원본·참고 갱신 계획](UPSTREAM-REVIEW-PLAN.md): 세 저장소 읽기 전용 관측부터 추적/검증까지. [공통 계획 템플릿](../TEMPLATE.md)을 사용한다.
 
@@ -64,24 +64,15 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-이전 계획 조정 이력(TODO 0/15, 당시 P0.6 통합 완료, P0.7 2/7 진행 중): 2026-12-15 사용자 승인에 따라 P0.7/P0.8 책임 조정 및 P0.8-5.1~5.8 단계 분할(입력 78ee2e9f4a00825cceed1e6468e483faf85888df / CI 49360772719 SUCCESS). 이 계획 변경은 P0.8의 어떤 체크리스트도 수용하지 않는다. 실제 점검 결과·명령·환경·exit code·CI는 실행 시 기록한다. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. P0.7 통합 후 최신 develop을 확인하고 P0.8-1부터 순차 수행한다.
+현재 4/15. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. 다음 P0.8-5.1, P1 상위 및 P1.1~1.4 실행 계획 구체화. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
-2026-12-15 준비 문서 정리: P0.7 PR #8 MERGED, 최종 head 8a525f3a3f4f68e2906682d05b11cae1ff78989e / CI 49381518965 SUCCESS, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 49383909904 SUCCESS. P0.8 브랜치 동일 SHA 생성 확인. 사용자 요청에 따라 기존 계획 검토의 보완 사항을 상세 규칙/완료 기준/갱신 계획으로 분할하고 공통 템플릿을 보강했다. 실제 단계 1 수행은 하지 않음. P0.8 TODO 0/15, 다음 P0.8-1. 새 제품/fixture/실기 시험 NOT_RUN, 운영 NOT_CERTIFIED. 최신 head 및 CI는 원격 확인.
+| 상세 근거 | 범위 |
+|---|---|
+| [입력 기준선](../../audits/P0.8-BASELINE-ACCEPTANCE.md) | -1 |
+| [정합성 A](../../audits/P0.8-CONSISTENCY-REVIEW-A.md) / [B](../../audits/P0.8-CONSISTENCY-REVIEW-B.md) | -2 |
+| [차단 판정](../../audits/P0.8-BLOCKER-DISPOSITION.md) / [책임 인덱스](../../audits/P0.8-RISK-RIGHTS-HANDOFF.md) | -3 |
+| [공통 구현 경계](COMMON-IMPLEMENTATION-BOUNDARIES.md) / [보존·갱신 경계](SOURCE-SYNC-BOUNDARIES.md) | -4 |
+| [계획 이력 01](PLAN-HISTORY-01.md) | 기존 준비 및 -1~3 상세 이력 원문 |
+| [Task별 로그](../../workflow/SESSION-LOG-P0.8-01.md) | 시간순 진행·CI·재개 근거 |
 
-2026-12-15 추가 사용자 요청: [자율 개발 및 Phase 전환 규칙](../../workflow/AUTONOMOUS-DEVELOPMENT.md)을 공통 정책에 연결. P0.8-4 공통 실행 경계, -5.1~5.8 종료·다음 계획 평가 책임, -6/7 추적/실행 가능성, -8 P1 전환 평가에 반영한다. 기존 15개 단계/35 child 유지, 실제 단계 미착수. 이전 준비 분할 CI 49385750100 FAILURE(root layout)는 별도 정정 커밋 45b4606fc8861d0013af6c082b6dabcb486afc20 및 [로그](../../workflow/SESSION-LOG-P0.8-01.md)에 기록. 최신 CI 원격 확인.
-
-2026-12-15 원본 보존 보강: 입력 2d4a287e24b2f78e0dc0726b8d440feae9eb7621 / CI 49388333134 SUCCESS. [보존 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md) 및 외부 갱신 계획/수용 기준에 원본 접근·보존/복원·비교 상태 및 권리/차단 책임을 연결했다. P0.4-8 기존 수용 유지, P0.8 TODO 0/15. 실제 mirror/복제/복원 시험 미실행, 다음 -1.
-
-2026-12-15 사용자 요청 실제 mirror/bundle 구축 시도: 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b / CI 49395908825 SUCCESS. [실행 절차](../../workflow/UPSTREAM-ARCHIVE-RUNBOOK.md), 로컬 보존 도구·격리 합성 Git 시험 5/5 PASS, 실제 R-01/R-02 DNS 차단 및 R-03 권리 원문 대기. 실제 archive/bundle 미생성, 복원 NOT_RUN. P0.8 0/15, 단계 -1 전체 미착수 유지. 사용자 환경에서 보존 실행 및 실제 상태 확인 필요.
-
-2026-12-15 사용자 원본 보존 Push 확인: 입력 78251d220ee3275f2385f0f0aeffd11e1dd848df / CI 49414449027 SUCCESS. [최신 보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md)에서 private mirror 3/3, 보호 tag/commit 4/4 확인 및 사용자 R-01/R-02 복원 출력, R-03 후속 Bundle/복원 UNKNOWN과 G7 구분. -1~4/-6~8 기존 평가에 재사용. 0/15 유지.
-
-2026-12-15 P0.8-1 부분 검증: [입력 기준선 및 선행 수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 선행 PR 8/8 MERGED, ancestry 및 통합 push CI 8/8 성공, 원본 main 3/3 관측. 남은 종료 문서·PR head CI·기준선 접근 대조 후 수용 판단. 체크박스 유지.
-
-2026-12-15 P0.8-1 DONE (입력·문서 수용 범위). 입력 e30bdb0d9457a94a57ff3edcacb53fa18d2869f6, platform-ci 49473792687 SUCCESS. 선행 종료 근거 대조, 최종 PR head CI 8/8 SUCCESS, 통합 ancestry/push CI 8/8, baseline ref 및 비교 pin 3/3 접근 확인. [수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 기존 권리/복원/시험 제한 유지. 전체 1/15, 다음 -2.
-
-2026-12-15 P0.8-2 부분 A: 입력 9963e0a911d75d4b1a7009fbd6a18160b69770ca / platform-ci 49474395570 SUCCESS. [근거](../../audits/P0.8-CONSISTENCY-REVIEW-A.md): R01-DELTA-01~05, A→B 14 commit/24 파일, 3-way blob 24/24 대조, 본문 6개 부분 확인. 나머지 18개 및 세부 정합성 미완료. 1/15 유지, -2 미체크. 다음 잔여 본문 및 기존 위험·계약·기능 추적 대조.
-
-2026-12-15 P0.8-2 DONE (정적 범위): 24/24 변경 patch 및 3-way blob, 5 후보/4 검토 항목, SA 11/위험 88/후보 24/G1~8/F 12/계약 6/ADR 4 정합성. 다음 -3 차단·책임·해소 기준. 입력 c691396cf06849c66478c780ba72fcfac0d11bdd / CI 49475493109 SUCCESS. [최종 수용](../../audits/P0.8-CONSISTENCY-REVIEW-B.md). 전체 2/15, 실제 채택/시험 미실행.
-
-2026-12-15 P0.8-3 DONE (분류 범위): 기존 위험 88/권리 후보 24/G1~8, 신규 delta 5 및 P08-C01~04 책임·해소 기준; P0.8 종료·P1 착수 및 실제 채택/실기/운영 게이트 분리. 입력 530983a3d8c1d01353c01d9e2b52d9e6fb56b6ec / CI 49478788054 SUCCESS. [단계 3 판정](../../audits/P0.8-BLOCKER-DISPOSITION.md), [책임 인덱스](../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). 전체 3/15, 다음 -4. 실제 채택/검증 미실행.
+분할 입력 [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/9188b40255caa07b359d54d694cd69f0b23d67f7/docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md), blob b87a2b6ce23bcf8c5d8069481fb024a93addccf8, 17835 bytes. 분할 전 65–87행(기존 Evidence / blockers / Resume 전체)을 PLAN-HISTORY-01.md에 변경 없이 이동; 1–64행 유지 구간과 원문 구간 재결합 EXACT 확인 후 최신 상태/링크만 갱신. 같은 디렉터리이므로 기존 상대 링크 유지. 앞으로 상위 계획에는 15개 체크리스트/최신 상태/재개 및 단계별 근거 링크만 갱신하고 상세 증거는 해당 Phase/child·audit·로그 문서에 기록한다. 이력 01은 추가 append 없이 보존. -5.n별 독립 상세 계획, 16 KiB 분할 검토/32 KiB 상한을 적용한다. 이전 수용/FAIL/NOT_RUN 근거 삭제 금지.

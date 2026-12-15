@@ -44,3 +44,6 @@
 
 ## 2026-12-15 — P0.8-3 차단 분류 수용
 - 입력 530983a3d8c1d01353c01d9e2b52d9e6fb56b6ec / platform-ci 49478788054 SUCCESS. [단계 3 판정](../audits/P0.8-BLOCKER-DISPOSITION.md), [책임 인덱스](../audits/P0.8-RISK-RIGHTS-HANDOFF.md). P0.8-3 DONE (분류 범위): 기존 위험 88/권리 후보 24/G1~8, 신규 delta 5 및 P08-C01~04 책임·해소 기준; P0.8 종료·P1 착수 및 실제 채택/실기/운영 게이트 분리. 실제 위험/권리 해제 없음, 제품 시험 NOT_RUN. 전체 3/15, 다음 -4.
+
+## 2026-12-15 — P0.8-4 공통 경계 수용 및 상위 계획 분할
+- 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / platform-ci 49486081026 SUCCESS. [공통 구현 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [보존·갱신 경계](../plans/P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md). P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 35 예약 child/35 선행 edge 정적 순서 확인. [계획 이력 01](../plans/P0.8-phase-closure/PLAN-HISTORY-01.md) 원문 이동/EXACT 재결합, 상위 계획은 체크리스트·링크·재개만 유지. 전체 4/15, 다음 -5.1. 실제 구현/채택/복원 시험 없음.

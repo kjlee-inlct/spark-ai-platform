@@ -1,6 +1,6 @@
 # P0.8 체크포인트별 완료 기준
 
-상태: 계획 검토 반영 / SOURCE_ONLY, 3/15. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~3 DONE (입력·정적·분류 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
+상태: 계획 검토 반영 / SOURCE_ONLY, 4/15. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 DONE (입력·정적·분류·공통 계획 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
 
 ## 1. 15개 체크포인트 산출물과 종료 기준
 
@@ -58,3 +58,5 @@
 [보존 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md) 및 [갱신 계획](UPSTREAM-REVIEW-PLAN.md)의 단계별 추가 조건을 적용한다. -1 실제 고정 SHA 접근 및 보존 상태, -2 분석·변경 비교 근거, -3 권리/접근/장치 차단, -4 독립 보존 방식·장소·책임·실제 구축/복원 시점, -6 Manifest/등록부/Port Mapping, -7 복원 및 비교 정상·실패 시나리오, -8 계획 수용과 물리 보존 및 P1 착수 차단을 구분한다. 실제 근거 없이는 ARCHIVE_VERIFIED/RESTORE_VERIFIED를 기록하지 않는다. 기존 P0.4-8/P0.5 완료 조건·제한은 보존한다. 실제 장치 구축/복원은 별도 승인 범위이며 필요한 후속 채택 전 검증을 면제하지 않는다.
 
 단계 -3 실제 분류 및 책임: [차단 판정](../../audits/P0.8-BLOCKER-DISPOSITION.md), [위험·권리 이관](../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). 기존 게이트 유지.
+
+단계 -4 실제 공통 경계: [공통 구현 경계](COMMON-IMPLEMENTATION-BOUNDARIES.md), [보존·갱신 경계](SOURCE-SYNC-BOUNDARIES.md). 상세 -5.n에서 계약/API/파일/시험/보류 책임을 구체화한다.

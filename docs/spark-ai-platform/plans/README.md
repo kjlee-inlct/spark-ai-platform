@@ -9,7 +9,7 @@ Each task has a stable folder and implement_plan.md. [Master checklist](../../..
 - [P0.5 — External source and license audit](P0.5-provenance/implement_plan.md)
 - [P0.6 — Lane mapping and ADRs](P0.6-lane-mapping/implement_plan.md)
 - [P0.7 — P1 scope and acceptance](P0.7-p1-scope/implement_plan.md) — DONE 7/7 ([종료 보고서](../audits/P0.7-CLOSURE.md), PR #8 MERGED)
-- [P0.8 — Phase 0 closure and P1–P8 execution planning](P0.8-phase-closure/implement_plan.md) — [공통 규칙](P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [외부 갱신](P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md)
+- [P0.8 — Phase 0 closure and P1–P8 execution planning](P0.8-phase-closure/implement_plan.md) — [공통 규칙](P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [외부 갱신](P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [공통 구현 경계](P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [보존·갱신 경계](P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md), [계획 이력 01](P0.8-phase-closure/PLAN-HISTORY-01.md)
 - [P1 — Recipe and engine adapters](P1-core/implement_plan.md)
 - [P2 — GB10 resource manager](P2-resources/implement_plan.md)
 - [P3 — Runtime and orchestration](P3-orchestration/implement_plan.md)

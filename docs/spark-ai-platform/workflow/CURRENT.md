@@ -2,12 +2,12 @@
 
 - 통합 브랜치: develop `4c59987b62eb156a2bba320f8767c4088ffc1c35` / platform-ci 49383909904 SUCCESS.
 - 직전 완료: P0.7 DONE 7/7, PR #8 MERGED, 최종 head 8a525f3a3f4f68e2906682d05b11cae1ff78989e / CI 49381518965 SUCCESS. [종료 보고서](../audits/P0.7-CLOSURE.md), [이력 로그](SESSION-LOG-P0.7-01.md). P0.6 및 이전 통합 기록 유지.
-- 다음 Task: P0.8 IN_PROGRESS 3/15, `docs/p0.8-phase-closure` 생성 확인. 기준 SHA 4c59987b62eb156a2bba320f8767c4088ffc1c35. PR #9 OPEN Draft. 준비 문서 분할 CI 49385750100 FAILURE(root layout), 이력 파일 위치 정정. 단계 1 DONE. 신규 head/CI는 원격 확인.
+- 다음 Task: P0.8 IN_PROGRESS 4/15, `docs/p0.8-phase-closure` 생성 확인. 기준 SHA 4c59987b62eb156a2bba320f8767c4088ffc1c35. PR #9 OPEN Draft. 준비 문서 분할 CI 49385750100 FAILURE(root layout), 이력 파일 위치 정정. 단계 1 DONE. 신규 head/CI는 원격 확인.
 - [상위 계획](../plans/P0.8-phase-closure/implement_plan.md), [공통 규칙](../plans/P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [외부 갱신](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [현재 로그](SESSION-LOG-P0.8-01.md).
 - 공통 정책 보강: [자율 개발·Phase 전환](AUTONOMOUS-DEVELOPMENT.md), 계획/실패/변경/재개 판단 및 다음 Phase 계획 재평가. P0.8 기존 단계에 연결; 단계 1 DONE.
 - 추가 보완: [원본 소스 보존·복원 정책](UPSTREAM-SOURCE-PRESERVATION.md), 고정 원본 객체/독립 보존·복원 및 변경 비교/채택 추적. 정책 수립 당시 CI 49388333134 SUCCESS 및 실제 구축/복원 미실행(역사적 기록); 현재 상태는 다음 항목 참조.
 - 원본 보존: [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md), [실행 절차](UPSTREAM-ARCHIVE-RUNBOOK.md). 사용자 별도 private mirror 3/3, 원격 고정 보호 tag/commit 4/4 확인. R-01/R-02 로컬 복원 PASS 사용자 출력, R-03 후속 Bundle/복원 UNKNOWN 및 G7 유지. 기존 DNS 차단은 역사적 기록. 재확인 입력 head 1ab9937ed53de708c41fe58f01e89dda825dce70 / CI 49431639971 SUCCESS. 전체 객체·서버 보호 설정·Bundle 독립 검증 미실행.
-- 다음 정확 업무: P0.8-4 공통 구현 경계 및 Phase 간 선후관계 정합화. [단계 3 판정](../audits/P0.8-BLOCKER-DISPOSITION.md), [위험·권리 이관](../audits/P0.8-RISK-RIGHTS-HANDOFF.md). P0.8-3 DONE (분류 범위): 기존 위험 88/권리 후보 24/G1~8, 신규 delta 5 및 P08-C01~04 책임·해소 기준; P0.8 종료·P1 착수 및 실제 채택/실기/운영 게이트 분리. 입력 530983a3d8c1d01353c01d9e2b52d9e6fb56b6ec / CI 49478788054 SUCCESS. 기존 권리/위험/복원 제한 유지. P1 착수 BLOCKED until P0.8 수용·통합. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+- 다음 정확 업무: P0.8-5.1 P1 상위/4 child 상세 계획. [공통 구현 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [보존·갱신 경계](../plans/P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md). P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. [계획 이력 01](../plans/P0.8-phase-closure/PLAN-HISTORY-01.md) 분할 보존. P1 실제 착수 BLOCKED until P0.8 수용·통합. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 - 이전 P0.7 재개 기록: [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/4c59987b62eb156a2bba320f8767c4088ffc1c35/docs/spark-ai-platform/workflow/CURRENT.md); 상세는 [종료 보고서](../audits/P0.7-CLOSURE.md)와 해당 계획/로그.
 
 ## 분할 원문 및 인덱스
