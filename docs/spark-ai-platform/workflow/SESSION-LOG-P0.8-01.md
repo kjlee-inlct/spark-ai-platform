@@ -65,3 +65,5 @@
 
 ## 2026-12-16 — P0.8-5.2 부분 A
 - 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, CI 49662582930 SUCCESS(-5.1 완료 문서 확인). [P2.1 관측 계획](../plans/P2-resources/P2.1-resource-observation/implement_plan.md), 5 source blob 재조회 일치(SA-04/05), RESOURCE/RUNTIME 및 P1 estimate/identity/clock 대조. typed snapshot, per-field freshness, partial/empty/unknown, PID/start/boot/generation exact ownership, unified memory/cgroup/ATS/PLE/storage 관측 경계, RO-01~08 후보. 실제 threshold 후보는 P2.2~2.4/P3에서 검토, 합성-only 구현/시험 예정. 실제 device/제품/fixture NOT_RUN. P2.1 표준 8열 Task 등록, P1 전체 수용·통합/READY 선행. 다음 P2.2, 이후 P2.3/2.4/상위 수용; -5.2 미체크, 전체 5/15. 최신 CI 원격 확인.
+
+- P2.1 계획 16812 bytes로 16 KiB 분할 검토 기준 초과, 385955490dcdd25fcaa29551cd8b358fa071efe0의 L19~34 원문 [관측 계약](../plans/P2-resources/P2.1-resource-observation/OBSERVATION-CONTRACT.md)으로 이동, 재결합 EXACT. 대표 9658 bytes/상세 8060 bytes, [크기 등록부](DOCUMENT-SIZE-REGISTER.md). 다음 P2.2 유지.

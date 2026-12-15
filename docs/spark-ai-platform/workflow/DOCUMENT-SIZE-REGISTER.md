@@ -60,3 +60,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.1 부분 C — P1.3 계획 분할
 입력 68dd8026f7cae8bf5d0d7134e7cba8aa6f3aec59, 원문 blob fab6ef2cc0410d2e97ff674712b920ff3b60482b, 17513 bytes. [P1.3 대표 계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md) 13071 bytes, [인터페이스 상세](../plans/P1-core/P1.3-lane-adapters/LEGACY-INTERFACES.md) 5334 bytes. 원문 L39~49를 동일 디렉터리로 그대로 이동, 원문 재결합 EXACT. 체크리스트/시험/권리/제한 보존, 제품 변경 없음. CI는 신규 head 원격 확인.
+
+## 2026-12-16 P0.8-5.2 부분 A — P2.1 계획 분할
+입력 385955490dcdd25fcaa29551cd8b358fa071efe0, 원문 blob 910044294fb96fb8eb3dcc946309bbb4fda6bb74, 16812 bytes. [대표 계획](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 9658 bytes, [관측 계약](../plans/P2-resources/P2.1-resource-observation/OBSERVATION-CONTRACT.md) 8060 bytes. 원문 L19~34 동일 디렉터리로 그대로 이동, 재결합 EXACT. 체크리스트/시험/권리/제한 보존. 최신 CI 원격 확인.
