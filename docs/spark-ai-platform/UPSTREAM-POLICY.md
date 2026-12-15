@@ -85,3 +85,5 @@ P0.8-3/-4 공통 정책, -5.1~5.8 관련 기능 계획, -6/-7 추적 및 검증,
 
 ## 외부 원본 소스 독립 보존 및 복원 (2026-12-15 사용자 요청)
 [원본 소스 보존·복원 정책](workflow/UPSTREAM-SOURCE-PRESERVATION.md)을 R-01~03의 비교 및 선별 포팅에 적용한다. 최초 계승 baseline과 비교 snapshot, 관측/보존/검토/채택 SHA를 구분한다. 과거 source pin/blob/분석 자료는 독립 백업이 아니다. 권리·장소·접근이 확인된 외부 보존 영역, immutable archive refs, 독립 bundle/복원 증거 및 A→B/A↔D/B↔D 비교와 Port Mapping을 정의한다. 실제 mirror/복제/외부 전송은 별도 승인 범위, 원본/참고 저장소 전체 blind merge 금지. P0.8 기존 단계에서 실제 보존 상태와 구축/복원 책임·시점·차단을 평가한다.
+
+사용자 승인 별도 private 원본 보존 영역의 실제 구축 근거는 [보존 상태](workflow/UPSTREAM-ARCHIVE-STATUS.md)를 확인한다. 원본/제품 repo에 원격 push하지 않으며 승인된 별도 archive 대상의 non-force Push만 허용한다. 최초 기준선·원본 관측·보존 ref·검토·채택 SHA와 권리 상태는 계속 구분한다.

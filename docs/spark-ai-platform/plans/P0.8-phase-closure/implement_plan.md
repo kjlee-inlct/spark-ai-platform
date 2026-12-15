@@ -73,3 +73,5 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 2026-12-15 원본 보존 보강: 입력 2d4a287e24b2f78e0dc0726b8d440feae9eb7621 / CI 49388333134 SUCCESS. [보존 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md) 및 외부 갱신 계획/수용 기준에 원본 접근·보존/복원·비교 상태 및 권리/차단 책임을 연결했다. P0.4-8 기존 수용 유지, P0.8 TODO 0/15. 실제 mirror/복제/복원 시험 미실행, 다음 -1.
 
 2026-12-15 사용자 요청 실제 mirror/bundle 구축 시도: 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b / CI 49395908825 SUCCESS. [실행 절차](../../workflow/UPSTREAM-ARCHIVE-RUNBOOK.md), 로컬 보존 도구·격리 합성 Git 시험 5/5 PASS, 실제 R-01/R-02 DNS 차단 및 R-03 권리 원문 대기. 실제 archive/bundle 미생성, 복원 NOT_RUN. P0.8 0/15, 단계 -1 전체 미착수 유지. 사용자 환경에서 보존 실행 및 실제 상태 확인 필요.
+
+2026-12-15 사용자 원본 보존 Push 확인: 입력 78251d220ee3275f2385f0f0aeffd11e1dd848df / CI 49414449027 SUCCESS. [최신 보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md)에서 private mirror 3/3, 보호 tag/commit 4/4 확인 및 사용자 R-01/R-02 복원 출력, R-03 후속 Bundle/복원 UNKNOWN과 G7 구분. -1~4/-6~8 기존 평가에 재사용. 0/15 유지.

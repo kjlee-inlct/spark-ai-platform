@@ -1,6 +1,6 @@
 # 원본 Git 아카이브 구축 실행 절차
 
-상태: 도구 구현 및 격리 합성 Git 시험 PASS, 실제 외부 소스 보존 BLOCKED/NOT_RUN. 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b, PR #9 Draft, CI 49395908825 SUCCESS. 사용자 2026-12-15 원본 mirror/복제/bundle 구축 요청. [원본 보존 규칙](UPSTREAM-SOURCE-PRESERVATION.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). P0.8 제품 코드/실제 장비 시험 제외는 유지. 이번 승인은 private 원본 보존 작업에 한정; 공개 재배포, 운영 변경, 무단 외부 전송, 제품 포팅 및 권리 해제 아님.
+상태: 도구 구현 및 격리 합성 Git 시험 PASS; 사용자 별도 private mirror 3/3 구축 및 보호 commit 4/4 원격 확인. R-01/R-02 로컬 복원 성공 사용자 출력, R-03 후속 Bundle/복원 UNKNOWN. [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md). 아래 초기 DNS/권리 차단은 역사적 실행 기록. 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b, PR #9 Draft, CI 49395908825 SUCCESS. 사용자 2026-12-15 원본 mirror/복제/bundle 구축 요청. [원본 보존 규칙](UPSTREAM-SOURCE-PRESERVATION.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). P0.8 제품 코드/실제 장비 시험 제외는 유지. 이번 승인은 private 원본 보존 작업에 한정; 공개 재배포, 운영 변경, 무단 외부 전송, 제품 포팅 및 권리 해제 아님.
 
 ## 실제 접근 결과
 
@@ -29,3 +29,6 @@ R-03의 원문 증거와 범위를 확인한 경우에만 `--repo r03 --r03-perm
 ## 관련 검증
 
 격리 로컬 합성 Git 저장소에서 실제 `python3 test_upstream_archive.py` 실행: 5 tests, rc=0, PASS. 최초 보존/verify-only 및 checksum, 후속 commit/삭제된 branch·tag의 객체·이전 bundle 보존 및 offline restore, 누락 pin PARTIAL, 작업 repo 내부 저장 거부, immutable ref 불일치 차단. 로컬 검증 도구 Git blob 1520e837062c3651b99c1bacd6a8852382e148c8 / SHA-256 e4330f8c17e390c1a7500dfc066d085f3691343a6dbd392622b86c1177979560. 시험 blob 64b53366cc55e9e7252076926777fd9d73866182. 원격 커밋 내용이 동일한지 조회 후 대조. 실제 세 외부 저장소 백업 또는 복원 성공을 뜻하지 않는다. 기존 필수 CI 및 P0.8 체크포인트는 유지; 별도 CI 트리거/자동 source upload 없음.
+
+## 실제 사용자 구축 후 갱신 (2026-12-15)
+[최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md)에 원격 확인·사용자 로컬 결과·제한을 분리했다. 도구 자체의 Push 금지는 유지하며, 운영자가 명시적으로 승인된 별도 private 보존 repo에 non-force Push한 건이다. 제품/원본 repo에 push --mirror 또는 force push 금지. 후속 사용 시 명시 upstream/main 또는 exact SHA 사용; private locator/허가 원문/raw manifest는 공개 문서에 넣지 않는다.

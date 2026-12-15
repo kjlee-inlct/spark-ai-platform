@@ -80,3 +80,6 @@ P0.8-6의 예정 [UPSTREAM-SYNC-REGISTER.md] 경로(workflow/UPSTREAM-SYNC-REGIS
 
 ## 실제 구축 착수 및 실행 경로 (2026-12-15 사용자 요청)
 [원본 보존 실행 절차](UPSTREAM-ARCHIVE-RUNBOOK.md)와 로컬 archive 도구를 연결한다. 사용자 승인된 원본 보존 작업을 시도했으나 실제 Git 네트워크 DNS 차단 및 독립 비공개 저장소 생성/Push 도구 부재. R-03 권리 원문/범위 게이트 유지. 실제 source archive/bundle 미생성, 격리 합성 시험 PASS만 별도 기록. 실제 private 보관 위치 및 실행 결과는 운영자 환경에서 확인한다. 최초 최소 bundle 복원 검사는 권장하며 생략 시 NOT_RUN; 제품·실기 시험과 무관. 이전 정책의 실제 검증 요구와 미확인 상태는 유지.
+
+## 사용자 별도 보존 영역 구축 결과 (2026-12-15)
+[최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md): private mirror 3/3 확인, 고정 보호 tag와 직접 commit 조회 4/4 일치, R-01/R-02 로컬 RESTORE_VERIFIED 사용자 출력. R-03의 첫 권리 근거 차단 기록 및 후속 원격 확인을 구분하고 Bundle/복원 UNKNOWN, G7 기존 조건 유지. 원격 보호 정책 및 전체 객체/Bundle 체크섬 독립 검증은 미확인. 이전 DNS 차단은 역사적 근거이며 P0.8 단계별 수용은 별도.

@@ -21,3 +21,7 @@
 ## 2026-12-15 — 실제 원본 보존 구축 시도
 - 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b, PR #9 Draft, CI 49395908825 SUCCESS. 사용자 원본 mirror/복제/bundle 구축 요청. 세 고정 비교 commit API 접근 성공. 로컬 Git 2.47.3의 R-01/R-02 ls-remote rc=128 DNS 차단, 실제 archive/bundle 미생성. R-03 허가 원문/범위 조건 유지, 실제 clone NOT_RUN. public 제품 repo에 원본 upload 금지, 별도 private repo 생성/Git 객체 Push 도구 없음.
 - [실행 절차](UPSTREAM-ARCHIVE-RUNBOOK.md), 로컬 보존 도구 및 합성 Git 시험 5/5 PASS(rc=0). 실제 원본 복원 NOT_RUN, P0.8 0/15 유지. 승인된 개발 PC/저장소에서 실행 및 비민감 근거 확인 필요. 별도 CI trigger/제품·운영 변경 없음.
+
+## 2026-12-15 — 사용자 원본 보존 Push 및 원격 확인
+- 입력 78251d220ee3275f2385f0f0aeffd11e1dd848df, PR #9 Draft, CI 49414449027 SUCCESS. 사용자 세 저장소 Push 완료 보고, 연결 도구에서 별도 private repo 3/3 및 upstream/main 3/3, 고정 보호 tag/직접 commit 4/4 확인. [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md). Alzeo 보존 main 403c88ea909ef70b83cfe1df20039c2a40acfd0b은 기존 비교 pin과 다르며 이후 실제 delta 검토 대상.
+- R-01/R-02 사용자 로컬 도구 RESTORE_VERIFIED/restore PASS 출력, Bundle/manifest checksum 독립 확인 미실행. R-03 최초 권리 파일 차단 및 후속 원격 Push 확인 구분, 이후 Bundle/복원 UNKNOWN, G7/R09/B02 유지. 실제 private locator/로컬 경로/권리 원문은 공개 repo에 기록하지 않음. 보존 repo에 Agent write 없음. 기존 P0.8 0/15, 다음 -1; 제품/실기/포팅 미실행.
