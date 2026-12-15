@@ -32,3 +32,6 @@ CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위
 
 ## 자율 판단 및 Phase 전환 게이트
 [자율 개발 및 Phase 전환 규칙](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)은 기존 승인·CI/수용·안전·Git 경계를 강화하는 공통 실행 규칙이다. 다음 Phase 계획의 재평가와 실제 선행 통합 확인 없이 의존 구현을 착수하지 않는다. 실제 변경만 정정하고 실패·원래 수용 조건·사용자 보류를 보존한다.
+
+## 구현 우선 및 P9 집중 검증 (2026-12-16)
+[구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. P1~P8은 소스 구현 및 exact platform-ci/최소 핵심 관련 단위·계약·필수 안전 검증/검토, 나머지 원 시험은 명시 추적으로 P9에 이관. 기존 시험 명세/FAIL/권리·승인 및 Task ID 유지. DONE은 소스 수용 범위, SOURCE_VERIFIED/TEST_DEFERRED 별도 기록, VERIFIED/CERTIFIED 자동 승격 금지. P8.3/4는 실기 및 릴리스 준비·인계, actual 시험/승인 P9. P0.8-5.9 포함 16 체크포인트 완료/통합 전 P1 금지.

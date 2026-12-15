@@ -53,3 +53,6 @@ Follow [문서 규약](../workflow/DOCUMENTATION-STANDARD.md) and standing Git d
 
 ## 자율 실행 및 Phase 마지막 수용 Child
 [자율 개발 및 Phase 전환 규칙](../workflow/AUTONOMOUS-DEVELOPMENT.md)에 따라 계획/실제 차이·실패·권한·세션 재개 절차와 관련 게이트를 적용한다. Phase의 마지막 수용 Child이면 종료 보고서에 다음 Phase 계획 평가(입력 SHA/항목별 근거/영향·정정·보류·판정)를 포함하고 통합 후 최신 기준을 확인한다. 다음 Phase가 없거나 해당하지 않으면 이유를 기록한다. 별도 Task ID 추가 없음.
+
+## 구현 우선 및 P9 이관 필수 항목 (2026-12-16)
+[구현·검증 정책](../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. P1~P8 child는 원 시험 ID/variant 및 전체 합격 조건을 보존하고 최소 필수 실행 vs P9 이관을 구분한다. 구현/시험 자산 작성, 변경 관련 정상·핵심 실패·좁은 계약/필수 안전 시험, exact CI 및 소스 수용, 이관 manifest 필드·목적지·NOT_RUN/FAIL/승인 조건을 명시. 마지막 child는 소스 수용과 다음 계획 평가. P9 child는 기존 14 항목을 사용하여 actual 시험/명령/환경/승인/rollback/정정 재시험 및 증거의 최종 scope를 구체화한다. P9.6은 최종 수용 및 유지보수 인계, 운영 승인 별도.

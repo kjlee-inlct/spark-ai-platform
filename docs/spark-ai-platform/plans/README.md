@@ -1,6 +1,6 @@
 # Implementation plans
 
-Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. P0.7 defines P1 technical scope; expand each later phase plan separately in P0.8-5.1~5.8 (15 total P0.8 checkpoints) before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
+Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. P0.7 defines P1 technical scope; expand each later phase plan separately in P0.8-5.1~5.9 (16 total P0.8 checkpoints) before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
 
 - [P0.1 — Foundation and Git baseline](P0.1-foundation/implement_plan.md)
 - [P0.2 — Source inventory and history parity](P0.2-inventory/implement_plan.md)
@@ -17,6 +17,7 @@ Each task has a stable folder and implement_plan.md. [Master checklist](../../..
 - [P5 — Registry and Forge](P5-registry/implement_plan.md)
 - [P6 — Benchmark and AI Lab](P6-lab/implement_plan.md)
 - [P7 — Cockpit and CLI](P7-cockpit/implement_plan.md)
-- [P8 — Installation and operational acceptance](P8-release/implement_plan.md)
+- [P8 — Installation and release preparation](P8-release/implement_plan.md)
+- [P9 — 집중 통합 검증 및 안정화](P9-validation/implement_plan.md) — 예약, -5.9에서 6 child 상세 계획. [구현·검증 정책](../workflow/IMPLEMENTATION-VALIDATION-POLICY.md).
 
 Use [template](TEMPLATE.md) for new tasks. Plans are not proof of execution. Update evidence and progress alongside changes.

@@ -35,3 +35,6 @@ Use [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위별 게이트를 따른다. 불필요한 전체 회귀는 SKIPPED_BY_POLICY, 필수 검증 실패는 차단으로 기록한다.
 
 사용자 지시(2026-12-11): 전체 CPU 회귀시험 및 운영 인증은 일반 Task PR Merge 필수 요소가 아니다. 필수 경량 CI, 변경 관련 시험 및 코드 검토는 유지하고 전체 회귀/운영 수용은 별도로 기록한다. 기존 ci.yml은 수동 실행 전용이다. 선택적 검증 미실행이나 실패를 PASS로 기록하지 않는다.
+
+## 구현 우선 및 P9 집중 검증 (2026-12-16)
+[구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. P1~P8은 소스 구현 및 exact platform-ci/최소 핵심 관련 단위·계약·필수 안전 검증/검토, 나머지 원 시험은 명시 추적으로 P9에 이관. 기존 시험 명세/FAIL/권리·승인 및 Task ID 유지. DONE은 소스 수용 범위, SOURCE_VERIFIED/TEST_DEFERRED 별도 기록, VERIFIED/CERTIFIED 자동 승격 금지. P8.3/4는 실기 및 릴리스 준비·인계, actual 시험/승인 P9. P0.8-5.9 포함 16 체크포인트 완료/통합 전 P1 금지.

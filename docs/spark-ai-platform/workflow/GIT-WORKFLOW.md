@@ -50,3 +50,6 @@ CURRENT.md records integration branch, active task branch (or NONE), PR number/s
 
 ## Phase 전환 계획 검토
 [자율 개발 및 Phase 전환 규칙](AUTONOMOUS-DEVELOPMENT.md)에 따라 현재 Phase 종료 수용 PR에서 다음 Phase 계획 평가/필요한 인계 보강을 기록하고 최종 head 필수 CI/검토 후 통합한다. 실제 merge/develop CI 및 변경 delta를 확인한 뒤 READY인 경우만 다음 leaf Task를 시작한다. 일반 Task merge와 Phase 수용을 구분하며 별도 검토 PR이나 umbrella를 기본 추가하지 않는다. 사용자 보류, 승인 및 정정 PR 조건 유지.
+
+## 구현 우선 검증 및 P9
+[구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)에 따른 필수 최소 검사와 이관 기록을 종료 PR에 포함한다. 기존 exact head platform-ci/검토/권리/충돌/통합 CI 조건 유지. P1~P8 source DONE과 P9 검증/운영 인증 구분, P9 child는 기존 정상 Task 통합 절차를 사용하고 실제 장비/Release 승인 범위 확대 금지.

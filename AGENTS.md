@@ -29,3 +29,6 @@ Task 종료 상태 문서를 반드시 해당 Task PR의 최종 head에서 갱�
 
 ## 자율 개발 및 Phase 전환
 [자율 개발 판단 및 Phase 전환 검토 규칙](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)을 모든 Agent가 적용한다. 승인 범위 안의 실패·계획 차이·변경·세션 재개를 근거 기반으로 처리하며 현재 Phase 마감 시 다음 Phase 계획을 평가한다. 실제 통합/검증 후 최신 기준으로 전환 판정을 확인하고 READY일 때만 다음 child를 시작한다. 사용자 보류 및 별도 승인 게이트 유지.
+
+## 구현 우선 및 P9 집중 검증 (2026-12-16)
+[구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. P1~P8은 소스 구현 및 exact platform-ci/최소 핵심 관련 단위·계약·필수 안전 검증/검토, 나머지 원 시험은 명시 추적으로 P9에 이관. 기존 시험 명세/FAIL/권리·승인 및 Task ID 유지. DONE은 소스 수용 범위, SOURCE_VERIFIED/TEST_DEFERRED 별도 기록, VERIFIED/CERTIFIED 자동 승격 금지. P8.3/4는 실기 및 릴리스 준비·인계, actual 시험/승인 P9. P0.8-5.9 포함 16 체크포인트 완료/통합 전 P1 금지.

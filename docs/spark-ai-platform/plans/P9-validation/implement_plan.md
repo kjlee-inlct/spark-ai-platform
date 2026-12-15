@@ -1,0 +1,26 @@
+# P9 — 집중 통합 검증 및 안정화
+
+Status: TODO / 계획 예약; Dependencies: P8 SOURCE_VERIFIED 및 실제 통합/READY. SOURCE_ONLY 기본, 실기/실제 환경 변경/릴리스는 별도 승인. [시험 시점 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [P8 계획](../P8-release/implement_plan.md). P0.8-5.9에서 6 child 상세 계획을 작성하고 -6/-7/-8에서 전체 정합성 확인. 이 문서는 예약 상위 계획이며 실제 시험/실기 승인 아님.
+
+## 목표 및 순서
+P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 연결하여 전체 검증·안정화·운영 및 릴리스 수용을 수행한다. 구현 중 최소 관련 시험을 생략하지 않으며 P9에서 이전 실패/미실행/승인 제한을 보존한다. 새 외부 권리/운영 권한 자동 승인 금지. P9 umbrella 별도 PR 없이 child 직접 develop 통합.
+| 예약 Child / 선행 | 책임 / 예상 산출물 | 예약 branch |
+|---|---|---|
+| P9.1 / P8 | 전체 unit/contract/negative, 이관 ID/variant manifest 및 actual result ledger | test/p9.1-unit-contract |
+| P9.2 / P9.1 | CPU/Fake GB10 전체 통합·회귀, 실패/경합/복구/보안 및 기존 기능 | test/p9.2-cpu-integration |
+| P9.3 / P9.2 | 별도 승인된 실제 GB10/Engine/API 기능 및 자원 검증, identity-bound evidence | test/p9.3-gb10-engine |
+| P9.4 / P9.3 | 별도 승인된 benchmark·성능·안정성·장시간/pressure 및 재현 가능한 evidence | test/p9.4-performance-stability |
+| P9.5 / P9.4 | 별도 승인된 install/update/migration/backup/restore/recovery/cleanup 검증 | test/p9.5-install-recovery |
+| P9.6 / P9.5 | 결함 정정의 영향 시험 재검증, 원 조건 추적·권리·최종 수용 보고서 및 release readiness | docs/p9.6-release-acceptance |
+
+## 계획 단계의 필수 작업
+- [ ] P0.8-5.9: 6 child 독립 계획, source/파일/API/test manifest, 명령/환경/timeout/합격·실패·rollback/승인, exact route.
+- [ ] P0.8-6/7: 원 시험 명세와 P9 이관 범위 전수 대조, 누락/중복/순환 및 실제 실행 가능성 검토.
+위 두 항목은 계획 준비 기록이며 실제 P9 DONE 체크 아님. 상세 Task 경로는 -5.9에서 등록.
+
+## 실제 수용
+- [ ] P1~P8 SOURCE_VERIFIED 및 이관 manifest complete, latest develop SHA/CI, dependency 및 P9.1 READY.
+- [ ] P9.1~2 전체 해당 시험 및 negative/regression, 실제 result ledger/관련 결함 정정 및 재실행.
+- [ ] P9.3~5 실제 실행별 별도 승인·사전 환경/복구 보호, 증거 identity 일치, 필수 시험 결과. 권한·환경 없으면 BLOCKED, 미실행/실패를 PASS로 기록 금지.
+- [ ] P9.6 기존 원 조건과 최종 SHA/evidence, 영향 재검증·권리/운영 제한·정확 scope, 미해결 필수 결함 없음. 실제 수용 범위만 VERIFIED/CERTIFIED. main 릴리스/태그/배포 별도 승인.
+실제 결과 NOT_RUN/NOT_CERTIFIED. 실패 시 기존 Git/rollback 정책, owned 변경만, 운영 복구는 승인 범위. 단계별 로그/증거/Task/CURRENT/status/routes 갱신. P9 종료 후 유지보수 계획 재평가. P0.8-5.9 착수 전 상세 계획/child branch 미생성.

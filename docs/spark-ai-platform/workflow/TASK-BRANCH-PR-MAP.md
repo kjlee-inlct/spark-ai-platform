@@ -7,7 +7,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 - Create a branch only when task is eligible and no existing matching branch/PR exists. Base from latest verified integration HEAD after prerequisite PRs merge. Never create all planned refs upfront.
 - One executable leaf task = one branch = one PR. Multiple sessions/commits continue the same branch and PR. Search open AND closed/merged PRs by exact head and Task ID before creation; do not reopen merged work. Follow-up fixes use new tracked task ID and branch.
 - PR title: [TASK-ID] type: 한국어 작업 요약; PR body includes stable Task ID, plan path, base/head, dependencies, tests and blockers. Actual PR numbers are assigned by GitHub; record only observed numbers. Draft for incomplete work; ready/review/merge under GIT-WORKFLOW.md.
-- P0 leaf tasks use listed branches. P1–P8 are umbrella phases; once child tasks are approved in task.md and plans, use child branches directly into integration, NOT a long-lived phase branch plus nested PRs. Umbrella names are reserved fallback only if phase remains a single coherent task by documented decision; do not create both.
+- P0 leaf tasks use listed branches. P1–P9 are umbrella phases; once child tasks are approved in task.md and plans, use child branches directly into integration, NOT a long-lived phase branch plus nested PRs. Umbrella names are reserved fallback only if phase remains a single coherent task by documented decision; do not create both.
 - Default serial order: next task starts after prerequisite PR integration and verified gates. P0.3/P0.4/P0.5 may run independently after P0.2, but shared checklist/cursor edits require coordination and conflict review; single-agent sequential execution is default. No stacked PRs without documented exception.
 - After merge verify integration ref and record PR/merge SHA in session log and cursor; retain branch until explicit deletion approval. A merged PR does not certify hardware. Normal Task merges are covered by standing delegation in GIT-WORKFLOW.md; release approval remains separate.
 
@@ -23,7 +23,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
-| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 5/15 |
+| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 5/16 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
@@ -31,12 +31,13 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P5 | `feat/p5-registry` | [P5] feat: Registry 및 Forge | P4 | PLANNED umbrella |
 | P6 | `feat/p6-lab` | [P6] feat: Benchmark 및 AI Lab | P5 | PLANNED umbrella |
 | P7 | `feat/p7-cockpit` | [P7] feat: Cockpit 및 CLI | P6 | PLANNED umbrella |
-| P8 | `feat/p8-release` | [P8] feat: 설치 및 운영 수용 | P7 | PLANNED umbrella |
+| P8 | `feat/p8-release` | [P8] feat: 설치 및 릴리스 준비 | P7 | PLANNED umbrella |
+| P9 | `feat/p9-validation` | [P9] test: 집중 검증 및 안정화 | P8 | PLANNED umbrella |
 
 P0.1 was completed as direct bootstrap commits on develop, not on its reserved historical name. GOV-01 PR #1 merged; normal task flow applies.
 
 ## Proposed child task reservations (not yet activated)
-These are initial names and sequential dependencies within each phase; prior phase must be accepted first. P0.8 consolidates all P1–P8 child plans and routing before activating P1. P0.8-5.1~5.8은 각 Phase별 독립 계획 체크포인트(동일 P0.8 브랜치/PR, 별도 구현 Task/PR 아님)이며 예약 child ID를 그대로 사용한다. [상세 계획](../plans/P0.8-phase-closure/implement_plan.md). Preserve existing IDs and do not pre-create future refs or PRs. Expand task.md and individual implement_plan.md before creation, revise against audit findings through reviewed changes. Every row targets integration directly. Acceptance child closes phase only if all mandatory gates are satisfied.
+These are initial names and sequential dependencies within each phase; prior phase must be accepted first. P0.8 consolidates all P1–P9 child plans and routing before activating P1. P0.8-5.1~5.9은 각 Phase별 독립 계획 체크포인트(동일 P0.8 브랜치/PR, 별도 구현 Task/PR 아님)이며 예약 child ID를 그대로 사용한다. [상세 계획](../plans/P0.8-phase-closure/implement_plan.md). Preserve existing IDs and do not pre-create future refs or PRs. Expand task.md and individual implement_plan.md before creation, revise against audit findings through reviewed changes. Every row targets integration directly. Acceptance child closes phase only if all mandatory gates are satisfied.
 
 | ID | Reserved branch | Planned PR title | Dependency |
 |---|---|---|---|
@@ -73,8 +74,14 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P7.4 | `test/p7.4-ui-acceptance` | [P7.4] test: UI 수용 시험 | P7.3 |
 | P8.1 | `feat/p8.1-installer` | [P8.1] feat: 설치 및 Migration | Previous phase acceptance |
 | P8.2 | `feat/p8.2-backup-recovery` | [P8.2] feat: 백업·복구·정리 | P8.1 |
-| P8.3 | `test/p8.3-hardware-acceptance` | [P8.3] test: 승인된 실제 장비 수용 시험 | P8.2 |
-| P8.4 | `docs/p8.4-release-readiness` | [P8.4] docs: 릴리스 준비 및 증거 | P8.3 |
+| P8.3 | `test/p8.3-hardware-acceptance` | [P8.3] docs: 실제 장비 시험 준비 및 인계 | P8.2 |
+| P8.4 | `docs/p8.4-release-readiness` | [P8.4] docs: 릴리스 후보 준비 및 P9 인계 | P8.3 |
+| P9.1 | `test/p9.1-unit-contract` | [P9.1] test: 전체 단위 및 계약 시험 | Previous phase acceptance |
+| P9.2 | `test/p9.2-cpu-integration` | [P9.2] test: CPU 및 Fake GB10 통합 시험 | P9.1 |
+| P9.3 | `test/p9.3-gb10-engine` | [P9.3] test: 승인된 GB10 및 Engine 시험 | P9.2 |
+| P9.4 | `test/p9.4-performance-stability` | [P9.4] test: 성능 및 안정성 시험 | P9.3 |
+| P9.5 | `test/p9.5-install-recovery` | [P9.5] test: 설치 및 복구 시험 | P9.4 |
+| P9.6 | `docs/p9.6-release-acceptance` | [P9.6] docs: 최종 검증 및 릴리스 수용 | P9.5 |
 
 P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. -5.2 부분 A [P2.1 관측](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 계획 작성, P1 전체 수용·통합/READY 선행 유지. 다음 P2.2 계획.
 
@@ -99,3 +106,5 @@ P0.4-8은 상위 P0.4 내부 단계(외부 비교 분석 보존)이며 동일 �
 
 ## 2026-12-14 P0.6 통합 전 종료
 P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [종료 근거](../audits/P0.6-CLOSURE.md). 실제 merge SHA는 원격에서 확인; P0.7은 아직 PLANNED, 통합 검증 전 시작 금지.
+
+2026-12-16 [구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md): 기존 P1~P8 child ID/branch/의존 보존, 수용 child는 소스 수용/시험 자산/이관 및 다음 계획 평가. P8.3/4 기존 branch 유지, PR 제목과 실제 책임만 준비/인계로 조정. P9.1~6 예약(상세 계획 -5.9), 실제 branch/PR 미생성. 기존 35+6 child, 9 parent.
