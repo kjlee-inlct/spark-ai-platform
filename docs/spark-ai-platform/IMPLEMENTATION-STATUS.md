@@ -10,10 +10,11 @@
 | SA08-F05 | CLOSED / PASS_SOURCE_ONLY | 원래 FAIL 이력 보존 |
 | P0.6 | DONE 7/7 / PR #7 MERGED | [계획](plans/P0.6-lane-mapping/implement_plan.md), [비교 입력](INTEGRATION-MATRIX.md) |
 | P0.7 | DONE 7/7 / PR #8 MERGED | [계획](plans/P0.7-p1-scope/implement_plan.md), [기능 추적](research/decisions/FEATURE-ADOPTION-MATRIX.md) |
-| P0.8 | IN_PROGRESS 5/15 / P0.8-1~4 및 -5.1 DONE(계획), [P1 계획 수용](plans/P1-core/P1-PLAN-ACCEPTANCE.md), [공통 경계](plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md); -5.2 부분 A [P2.1](plans/P2-resources/P2.1-resource-observation/implement_plan.md), 다음 P2.2 계획 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
+| P0.8 | IN_PROGRESS 5/16 / P0.8-1~4 및 -5.1 DONE(계획), [P1 계획 수용](plans/P1-core/P1-PLAN-ACCEPTANCE.md), [공통 경계](plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md); -5.2 부분 A [P2.1](plans/P2-resources/P2.1-resource-observation/implement_plan.md), [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용/계획 정합화 후 P2.2 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
 | 원본 보존 준비 | private mirror 3/3, 보호 tag/commit 4/4 원격 확인; R-01/R-02 사용자 로컬 복원 PASS, R-03 후속 Bundle/복원 UNKNOWN | [최신 보존 상태](workflow/UPSTREAM-ARCHIVE-STATUS.md) |
-| P1~P8 | TODO | P0.8 통합 후 순차 착수 |
-| 전체 CPU·운영 | 별도 검증 / NOT_CERTIFIED | 신규 제품/실기 시험 없음 |
+| P1~P8 | TODO / 소스 구현 우선 | P0.8 16/16 및 통합 후 순차 착수, SOURCE_VERIFIED/TEST_DEFERRED 별도 |
+| P9 | TODO / 집중 검증 예약 | [P9 계획](plans/P9-validation/implement_plan.md), P8 소스 수용·통합 후 |
+| 전체 CPU·운영 | P9 집중 검증 / NOT_CERTIFIED | 신규 제품/실기 시험 없음, 별도 승인 |
 
 상세 이력은 아래 분할 원문 및 세션 로그에 보존한다. 본 파일은 최신 요약을 갱신하며 반복적인 동일 기록을 계속 추가하지 않는다.
 

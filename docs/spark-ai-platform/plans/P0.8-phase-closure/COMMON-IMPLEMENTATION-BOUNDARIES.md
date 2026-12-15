@@ -74,3 +74,6 @@ Gateway/Control/Lab의 명령은 authentication·authorization·input validation
 기존 [검증 게이트](../../workflow/VERIFICATION-GATES.md), [CI 정책](../../workflow/CI-POLICY.md), [자율 개발](../../workflow/AUTONOMOUS-DEVELOPMENT.md). unit/contract/integration/fake GB10/legacy regression은 변경 관련 단계별 수용, 운영 실기/전체 CPU/릴리스와 분리. 기존 P1 RC/EA/LG 29 그룹, 10 Engine 연산, 9 논리 모듈 그대로. G1~G8, 위험 88/24 후보 및 P08-C01~04 책임 유지. 각 Phase의 마지막 child는 실제 수용과 다음 계획 READY 평가를 구분. 신규 권한/의존성/포팅/fixture/제품 변경 없음.
 
 공통 경계 9개 영역 및 교차 의존성 7개 관계를 문서로 확정 또는 상세 책임에 이관. 실제 package/자료형 signature/serialization/lock 순서/저장 backend/retention·시험 명령은 해당 -5.n의 세부 책임; 외부 갱신과 보존 영역 결정/차단은 [보존·갱신 경계](SOURCE-SYNC-BOUNDARIES.md). -6에서 요구·계약·파일/시험 의미 정합성, -7에서 실제 계획/경로/DAG 검증. P0.8-4의 수용은 이 두 상세 문서의 공통 계획 범위이며 제품 구현/시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 시험 시점 및 P8→P9 (2026-12-16)
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 위 기존 35/35 및 7개 관계 대조는 당시 정적 결과로 보존. 기존 P1~P8 구조/ownership/권리/시험 명세 유지; 소스 수용은 필수 최소 시험 및 정확 CI, 상세 통합·실기 및 릴리스 수용은 P9. P8은 install/migration/rollback 코드와 절차/후보 준비, actual 운영 승인 및 시험 P9. P8→P9는 최종 통합 SHA, 전체 원 시험 manifest, 환경/승인/복구·실패 제한 제공. P9는 production에 역방향 의존 추가 금지, 원 요구·계약/evidence binding으로 재검증. -5.9/-6/-7에서 41 child/50계획/16 checkpoint 점검.

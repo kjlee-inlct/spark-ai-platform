@@ -63,3 +63,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.2 부분 A — P2.1 계획 분할
 입력 385955490dcdd25fcaa29551cd8b358fa071efe0, 원문 blob 910044294fb96fb8eb3dcc946309bbb4fda6bb74, 16812 bytes. [대표 계획](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 9658 bytes, [관측 계약](../plans/P2-resources/P2.1-resource-observation/OBSERVATION-CONTRACT.md) 8060 bytes. 원문 L19~34 동일 디렉터리로 그대로 이동, 재결합 EXACT. 체크리스트/시험/권리/제한 보존. 최신 CI 원격 확인.
+
+## 2026-12-16 P0.8 계획 목표·수용 분할
+입력 21973b5984c349fe70efe109844805d7d3347441, 정책 정합화 후 본문 16392 bytes, [대표](../plans/P0.8-phase-closure/implement_plan.md) 13885 bytes, [목표·수용](../plans/P0.8-phase-closure/PHASE-GOALS-AND-ACCEPTANCE.md) 3061 bytes. 이동 구간 그대로 재결합 EXACT(정책 정합화 후 기준), 변경 전 원문 고정 SHA 보존. 체크리스트 16개(기존 15+신규 -5.9).
