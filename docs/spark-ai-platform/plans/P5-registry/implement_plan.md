@@ -2,6 +2,9 @@
 
 Status: TODO. Dependencies: P4. Scope: SOURCE_ONLY unless separate approval.
 
+## 구현 우선 수용 (2026-12-16)
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. 핵심 immutable identity/import/권리/atomicity 실패 경계 필수, 전체 Registry/Forge/rollback P9.1/2 및 승인된 actual P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
+
 ## Goal
 Registry, secure imports and Recipe Forge.
 

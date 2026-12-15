@@ -12,7 +12,7 @@
 P1 umbrella는 집계, 별도 구현 PR 없음. P1 DONE은 4 child 실제 수용·통합 및 종료 근거 이후. P0.8→P1.1→P1.2→P1.3→P1.4, P1→P2, 기존 예약 branch/PR 유지. 실제 branch 미생성.
 
 ## 2. 29개 시험 그룹
-모든 행 P1.4에서 필수 variant 재검증; 상세 정상/부정/회귀·명령·기대값은 소유 child 및 P0.7 원문을 유지. 전부 NOT_RUN.
+모든 행 P1.4에서 manifest/핵심 검사·이관 확인, P9.1/2에서 전체 필수 variant 재검증; 상세 정상/부정/회귀·명령·기대값은 소유 child 및 P0.7 원문을 유지. 전부 NOT_RUN.
 | ID | 주 책임 | 검증 의미 |
 |---|---|---|
 | RC-01 | P1.1 | strict envelope/two fixtures |
@@ -69,4 +69,7 @@ core/engines root 추가는 P1.1/1.2 해당 역할만 layout 검사에 반영. c
 
 ## 5. 위험·권리·계획 종료
 [위험·권리](../P0.7-p1-scope/P1-GATES-AND-RISKS.md), [F01/F03/F07](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [이관](../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [차단](../../audits/P0.8-BLOCKER-DISPOSITION.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). SA01-F16 RC-07/LG-03/04, SA01-F25 RC-07/09 EA-03/05/11/12 LG-04, SA04-F10/F14 RC-08 EA-01/04~06/08/10 LG-06. SA08-F05 CLOSED/PASS_SOURCE_ONLY 보존. 직접 위험 4개 및 직접 권리 후보 9개 R01/R05/I01/I02/D02/D05/B01/B03/B08와 R09/B02 G7 등 기존 조건 유지. [보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md) R-03 복원 UNKNOWN/권리 미확인. 실제 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
-4 child 및 parent, 예약 ID/의존/branch, 목표·비목표, source anchors, 자료형/API/경로/순서/시험/명령·환경/권리·위험/수용/rollback/재개를 대조. 29/29, 10/10, 9/9 계획 연결, 기존 legacy 근거 유지. 발견한 receipt/ID 경계 보강. P0.8-5.1 DONE(계획 범위); 최신 CI 실패 시 정정. 다음 -5.2 P2.1~2.4 계획. P1 착수 BLOCKED until P0.8 15/15, PR #9 통합, develop CI, READY. P1 실제 수용/P2 READY는 P1.4 미래 책임.
+4 child 및 parent, 예약 ID/의존/branch, 목표·비목표, source anchors, 자료형/API/경로/순서/시험/명령·환경/권리·위험/수용/rollback/재개를 대조. 29/29, 10/10, 9/9 계획 연결, 기존 legacy 근거 유지. 발견한 receipt/ID 경계 보강. P0.8-5.1 DONE(계획 범위); 최신 CI 실패 시 정정. 다음 -5.2 P2.1~2.4 계획. P1 착수 BLOCKED until P0.8 16/16, PR #9 통합, develop CI, READY. P1 실제 수용/P2 READY는 P1.4 미래 책임.
+
+## 2026-12-16 정책 정합화
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). 기존 29 ID/10연산/9모듈/4 child 계획 수용 유지. P1.1~1.4 전체 명세/시험 asset 및 핵심 필수 실행 구분 반영; 상세 실행 P9.1/2, 실제 P1 SOURCE_VERIFIED/TEST_DEFERRED 및 P2 READY 평가. 기존 29/29 정적 ID 대조는 실제 시험 PASS가 아니다. P9 실행 이전 NOT_RUN/NOT_CERTIFIED 유지, -5.9/-6/-7/-8 재검토.

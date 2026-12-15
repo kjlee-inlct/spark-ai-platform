@@ -2,6 +2,8 @@
 
 상태 TODO / P0.8-5.2 부분 A 계획, 구현/실제 관측 NOT_RUN. Parent P2; P1 전체 실제 수용·통합 및 P2 READY 선행. SOURCE_ONLY. 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, platform-ci 49662582930 SUCCESS. 예약 branch feat/p2.1-resource-observation, PR 제목 [P2.1] feat: 자원 상태 관측, base develop, 선행 P1.4 PR/SHA/CI 실제 착수 시 확인. 구현 branch/PR 미생성.
 
+2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — RO-01 정상 bytes/unknown, RO-02 partial/N/A, RO-03 stale/reboot, RO-04 wrong owner/PID reuse, RO-07 partial/timeout, RO-08 side-effect 대표 case 및 변경 관련 필수 안전 검사. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
+
 ## 1. 목적·비목표·근거
 [상위 P2](../implement_plan.md), [P1 계획](../../P1-core/P1-PLAN-ACCEPTANCE.md), [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ENGINE](../../../contracts/ENGINE.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [C-10](../../../research/comparisons/SECURITY-COMPARISON.md), [F02/F11](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md). [보존](../../../workflow/UPSTREAM-ARCHIVE-STATUS.md), [갱신 경계](../../P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md), R-01/02/03 비교는 기존 고정 근거의 범위 내 재사용.
 목표: 읽기 전용 typed observation/field provenance/freshness, memory/driver/ATS/GPU workload/cgroup/filesystem/PLE 관측 입력과 정확한 identity join, UNKNOWN/STALE/partial 구분, synthetic Fake GB10 provider. 비목표: 실제 장비 접근/실행, resource admission/예약·해제(P2.2/2.3), actual PLE 검증(P2.3), Runtime mutation/lease/journal(P3), 모델 다운로드/삭제/설정 변경, 기존 dashboard/preflight 교체, 실기·운영 승인. 기존 호환성 보호 유지.
@@ -33,7 +35,7 @@
 - [ ] P1 실제 수용/통합 및 P2 READY, 최신 source/권리/F02/F11/SA-04/05 및 P1 타입·error/identity 계약 대조.
 - [ ] typed fields/source units, bounded parser·scope 및 scripted fake input 구현.
 - [ ] freshness/collection consistency/partial semantics, exact process/container/service/cgroup identity join 및 external protection 구현.
-- [ ] P1.2 estimates와 다른 observation port, P2.2/2.3 consumer contract; 합성-only side effect spies 및 RO case 전체, 기존 관련 회귀.
+- [ ] P1.2 estimates와 다른 observation port, P2.2/2.3 consumer contract; 합성-only side effect spies 및 RO 핵심 필수 검사, 기존 관련 회귀; 전체 RO variant P9.1/2 이관.
 - [ ] 실제 명령/환경/결과/제한 기록, SA 마감 및 영구 문서 동일 PR에 반영. exact head CI/diff/검토 조건 충족 시 non-force merge, develop CI 확인 후 P2.2.
 
 ## 6. 시험 명세 (예정, NOT_RUN)
@@ -52,4 +54,4 @@ P2 내부 trace ID 후보 RO-01~08, 기존 위험/시험 ID 변경 없음. P2.4�
 
 ## 7. 위험·권리·수용/복구·재개
 SA04-F01/F06→RO-01/06, F02/F09→RO-02/03/04/07, F03→RO-06, F11/F15→RO-06/07, SA05-F03/F04→RO-04/08; SA04-F04/F05/F07/F08/F10/F12/F13/F14 및 실제 storage/manifest/삭제 P2.3/P3/P5/P8 책임 유지. [위험 등록부](../../../audits/RISK-REGISTER.md), [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md). F02 R03/R09/I02/D02/B02/B03 및 F11 R04/R08/I02, 해당 G1~G8·G7/R03 restore UNKNOWN 유지. 기존 권리·위험 상태 변경 없음, 외부 포팅/실기 미승인. 독립 synthetic parser/reader 우선. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
-Child 수용: RO 8그룹의 지정 variant/관련 P1·legacy 회귀, exact platform-ci/검토/충돌/권한, immutable typed contract 및 no real side effects. UNKNOWN/STALE/partial 또는 실패를 launch/release/cleanup 승인으로 사용 금지. 실패 시 독립 owned source만 non-force revert, 기존 관측·제품·증거 보존. 실제 P2.1 착수는 P1 수용·통합/READY 이후. 이번 정적 근거 5 source blobs, 실제 시험 미실행. 다음 P0.8-5.2 부분 B P2.2 상세 계획, 이후 P2.3/2.4/상위 수용; -5.2 미체크, 5/15 유지.
+Child 소스 수용: RO 8그룹 명세·핵심 필수 variant/관련 P1·legacy 회귀 및 P9 이관, exact platform-ci/검토/충돌/권한, immutable typed contract 및 no real side effects. UNKNOWN/STALE/partial 또는 실패를 launch/release/cleanup 승인으로 사용 금지. 실패 시 독립 owned source만 non-force revert, 기존 관측·제품·증거 보존. 실제 P2.1 착수는 P1 수용·통합/READY 이후. 이번 정적 근거 5 source blobs, 실제 시험 미실행. 다음 P0.8-5.2 부분 B P2.2 상세 계획, 이후 P2.3/2.4/상위 수용; -5.2 미체크, 5/16 유지.

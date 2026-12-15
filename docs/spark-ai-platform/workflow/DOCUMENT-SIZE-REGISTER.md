@@ -66,3 +66,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8 계획 목표·수용 분할
 입력 21973b5984c349fe70efe109844805d7d3347441, 정책 정합화 후 본문 16392 bytes, [대표](../plans/P0.8-phase-closure/implement_plan.md) 13885 bytes, [목표·수용](../plans/P0.8-phase-closure/PHASE-GOALS-AND-ACCEPTANCE.md) 3061 bytes. 이동 구간 그대로 재결합 EXACT(정책 정합화 후 기준), 변경 전 원문 고정 SHA 보존. 체크리스트 16개(기존 15+신규 -5.9).
+
+## 2026-12-16 정책 반영 중 상세 분할
+기준 e89c2aca4022d823c0d47a4a6ef372b98ac332c3, 동일 디렉터리 원문 이동·정책 조정 후 재결합 EXACT.
+- [공통 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md) 13304 bytes, [교차 의존](../plans/P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md) 5066 bytes, 원문 17766 bytes 재결합 EXACT.
