@@ -1,6 +1,6 @@
 # Spark AI Platform — 독립 프로젝트 개발 문서
 
-상태: Phase 0 / P0.5 8/8 DONE·PR #6 MERGED / P0.6 DONE 7/7·PR #7 MERGED / P0.7 DONE 7/7·PR #8 MERGED / P0.8 IN_PROGRESS 4/15·다음 P0.8-5.1 / 운영 미인증 (2026-12-15). 실제 PR 통합 상태와 다음 작업 허용 여부는 [CURRENT](workflow/CURRENT.md) 및 원격 PR을 확인한다.
+상태: Phase 0 / P0.5 8/8 DONE·PR #6 MERGED / P0.6 DONE 7/7·PR #7 MERGED / P0.7 DONE 7/7·PR #8 MERGED / P0.8 IN_PROGRESS 5/16·다음 P0.8-5.2 P2.2 / 운영 미인증 (2026-12-15). 실제 PR 통합 상태와 다음 작업 허용 여부는 [CURRENT](workflow/CURRENT.md) 및 원격 PR을 확인한다.
 
 이 디렉터리는 신규 프로젝트의 규범 문서다. 저장소 루트 README 및 기존 docs는 Alzeo 기준선 자료이며 신규 플랫폼의 구현 완료를 뜻하지 않는다. 기존 동작과 저작권 고지를 유지한다.
 
@@ -53,7 +53,9 @@ Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](..
 [종료 근거](audits/P0.6-CLOSURE.md). [Lane 지도](audits/LANE-CONTRACT-MAP.md), [호환 Adapter/제어권 지도](audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [ADR-0001](adr/ADR-0001-ALZEO-BASE.md)~[ADR-0004](adr/ADR-0004-NATIVE-GATEWAY.md), [migration/rollback 설계](plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md). 목표 설계 수용 범위이며 실제 제품·운영 미인증.
 
 ## Phase 0 최종 점검 및 후속 계획
-[P0.8 실행 계획](plans/P0.8-phase-closure/implement_plan.md): P0.1~P0.7 종합 점검, P1~P8 Phase별 상세 실행 계획(-5.1~5.8, 전체 15단계) 및 P1 착수 게이트. P0.7의 P1 기술 설계 결과를 재사용한다. P0.7 이후 실행하며 기존 감사 근거 및 승인 경계를 보존한다.
+[P0.8 실행 계획](plans/P0.8-phase-closure/implement_plan.md): P0.1~P0.7 종합 점검, P1~P8 구현 및 P9 집중 검증 상세 계획(-5.1~5.9, 전체 16단계) 및 P1 착수 게이트. P0.7의 P1 기술 설계 결과를 재사용한다. P0.7 이후 실행하며 기존 감사 근거 및 승인 경계를 보존한다.
 
 ## 문서 크기 및 분할 관리
 [문서 규약](workflow/DOCUMENTATION-STANDARD.md), [정리 현황](workflow/DOCUMENT-SIZE-REGISTER.md), [P0.5 외부 감사 인덱스](audits/EXTERNAL-SOURCE-AUDIT.md), [Task별 세션 로그](workflow/SESSION-LOG.md). 기존 상세 근거와 과거 상태는 분할 문서에서 조회한다.
+
+[구현 우선 및 집중 검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md): P1~P8 소스 수용/필수 최소 검사, 원 상세 시험은 P9.1~6에서 집중 실행. [P9 상위 계획](plans/P9-validation/implement_plan.md). 별도 실기·운영 승인 유지.

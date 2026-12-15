@@ -1,4 +1,4 @@
-# P0.8 — Phase 0 종합 점검 및 P1~P8 실행 계획 구체화
+# P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
 Status: IN_PROGRESS (5/16; P0.8-1~4 및 -5.1 DONE, 다음 P0.8-5.2). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
@@ -6,14 +6,14 @@ Status: IN_PROGRESS (5/16; P0.8-1~4 및 -5.1 DONE, 다음 P0.8-5.2). Dependencie
 
 ## 목적 및 비목표
 
-P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane 매핑·ADR 및 P1 최소 구현 범위를 종합하여 누락·충돌·선후관계를 점검한다. 그 결과를 토대로 P1~P8의 구현 계획을 실행 가능한 단위로 구체화하고 Phase 0을 종료한다. P0.7에서 정의한 P1 최소 기술 설계·fixture 수용 명세·호환 조건을 입력으로 재사용하고 전체 P0 게이트 및 Phase 간 실행 계획을 최종 확정한다. P0.7의 필수 수용 조건은 유지하며 동일 설계를 재작성하지 않는다. P0.8은 기존 감사 전수 반복, 새로운 제품 구현, 새로운 전체 시험·실기 실행 또는 실제 운영 인증을 요구하는 단계가 아니다. 기존 근거를 재사용하고 변경 또는 실제 누락 범위만 추가 확인한다.
+P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane 매핑·ADR 및 P1 최소 구현 범위를 종합하여 누락·충돌·선후관계를 점검한다. 그 결과를 토대로 P1~P8의 구현 계획 및 P9 집중 검증 계획을 실행 가능한 단위로 구체화하고 Phase 0을 종료한다. P0.7에서 정의한 P1 최소 기술 설계·fixture 수용 명세·호환 조건을 입력으로 재사용하고 전체 P0 게이트 및 Phase 간 실행 계획을 최종 확정한다. P0.7의 필수 수용 조건은 유지하며 동일 설계를 재작성하지 않는다. P0.8은 기존 감사 전수 반복, 새로운 제품 구현, 새로운 전체 시험·실기 실행 또는 실제 운영 인증을 요구하는 단계가 아니다. 기존 근거를 재사용하고 변경 또는 실제 누락 범위만 추가 확인한다.
 
 ## 입력 문서 및 점검 기준
 
 [task.md](../../../../task.md), [Phase 로드맵](../../PROJECT-ROADMAP.md), [계획 인덱스](../README.md), [구현 상태](../../IMPLEMENTATION-STATUS.md), [세션 로그](../../workflow/SESSION-LOG.md), [SA 인덱스](../../audits/source-analysis/README.md), [위험 등록부](../../audits/RISK-REGISTER.md), [통합 매트릭스](../../INTEGRATION-MATRIX.md), [비교 연구](../../research/README.md), [기능 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [외부 감사](../../audits/EXTERNAL-SOURCE-AUDIT.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), P0.6 Lane 맵/ADR, [P0.7 계획 및 단계별 근거](../P0.7-p1-scope/implement_plan.md), [P1 설계 결정 및 이관](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md), [P0.7 최종 수용 보고서](../../audits/P0.7-CLOSURE.md) 및 [P1 계획](../P1-core/implement_plan.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [Task 경로](../../workflow/TASK-BRANCH-PR-MAP.md), [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md).
 
 ## 구현 우선 시험 정책 (2026-12-16)
-[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, P2.2 재개 전 기존 계획의 실행 시점 정합화.
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, 작성된 기존 계획의 실행 시점 정합화 완료(CI 49676591697 SUCCESS), 다음 P2.2.
 
 ## Implementation checklist
 
