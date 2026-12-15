@@ -32,3 +32,6 @@
 
 ## 2026-12-15 — P0.8-1 부분 검증
 - 입력 c24dee5e2b74a917752a6ff8b0a018aa0d320087 / platform-ci 49442946387 SUCCESS. develop 4c59987b62eb156a2bba320f8767c4088ffc1c35. 선행 PR 8/8 MERGED 및 ancestry/push CI 8/8 SUCCESS, 선행 계획 9개 체크리스트 대조, 외부 원본 main 3/3 관측 및 기존 보존 기록과 일치. [부분 검증 근거](../audits/P0.8-BASELINE-ACCEPTANCE.md). GOV-02/P0.3 최신 라우팅 표현 정정. 0/15 유지, 다음 선행 종료 문서·PR head CI·기준선 접근 최종 대조. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-15 — P0.8-1 최종 수용
+- 2026-12-15 P0.8-1 DONE (입력·문서 수용 범위). 입력 e30bdb0d9457a94a57ff3edcacb53fa18d2869f6, platform-ci 49473792687 SUCCESS. 선행 종료 근거 대조, 최종 PR head CI 8/8 SUCCESS, 통합 ancestry/push CI 8/8, baseline ref 및 비교 pin 3/3 접근 확인. [수용 근거](../audits/P0.8-BASELINE-ACCEPTANCE.md). 기존 권리/복원/시험 제한 유지. 전체 1/15, 다음 -2.

@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P8 실행 계획 구체화
 
-Status: IN_PROGRESS (0/15; P0.8-1 부분 검증, 최종 수용 대기). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (1/15; P0.8-1 DONE, 다음 P0.8-2). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -14,7 +14,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Implementation checklist
 
-- [ ] P0.8-1 — 입력 기준선 및 선행 수용: P0.1~P0.7/GOV의 계획 체크리스트·종료 문서·PR/merge SHA·CI를 대조한다. 완료/제한 수용/미실행/실패/차단을 구분하고 현재 입력 SHA 및 근거 인덱스를 기록한다.
+- [x] P0.8-1 — 입력 기준선 및 선행 수용: P0.1~P0.7/GOV의 계획 체크리스트·종료 문서·PR/merge SHA·CI를 대조한다. 완료/제한 수용/미실행/실패/차단을 구분하고 현재 입력 SHA 및 근거 인덱스를 기록한다.
 - [ ] P0.8-2 — 종합 정합성 점검: SA-01~11, 위험 등록부, Lane 맵, 계약·ADR, F01~F12 및 재사용 후보/권리 게이트, 기존 기능 호환 및 보안 경계 간 누락·충돌을 식별한다. 기존 분석은 유지하고 변경된 범위만 조사한다. 실제 차이는 기존 ID에 연결하거나 안정적인 새 ID를 부여한다.
 - [ ] P0.8-3 — 미완료 및 차단 처리: 각 발견사항의 영향, 근거, 책임 Task, 선행조건, 해소 기준, 검증 방법을 기록한다. Phase 0 종료 자체를 막는 결함은 해결 또는 추적된 정정 PR로 처리하고 P1 착수를 보류한다. 후속 구현에서 해소할 항목은 책임과 실행 전 게이트를 명시한다. 기존 DONE/FAIL/NOT_RUN을 임의 재분류하지 않는다.
 - [ ] P0.8-4 — 공통 구현 경계 및 Phase 간 선후관계 정합화: P0.7 기술 설계 결과와 기존 ADR/계약/migration을 재사용하여 공통 목표·비목표, 채택/미채택, 모듈 간 입력/출력·데이터/실행/소유권 흐름, 호환 및 rollback 경계를 확정 또는 명시적 보류한다. 각 Phase별 상세 설계·실행 계획은 P0.8-5.1~5.8에서 담당하며 이 단계에서 다시 작성하지 않는다.
@@ -77,3 +77,5 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 2026-12-15 사용자 원본 보존 Push 확인: 입력 78251d220ee3275f2385f0f0aeffd11e1dd848df / CI 49414449027 SUCCESS. [최신 보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md)에서 private mirror 3/3, 보호 tag/commit 4/4 확인 및 사용자 R-01/R-02 복원 출력, R-03 후속 Bundle/복원 UNKNOWN과 G7 구분. -1~4/-6~8 기존 평가에 재사용. 0/15 유지.
 
 2026-12-15 P0.8-1 부분 검증: [입력 기준선 및 선행 수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 선행 PR 8/8 MERGED, ancestry 및 통합 push CI 8/8 성공, 원본 main 3/3 관측. 남은 종료 문서·PR head CI·기준선 접근 대조 후 수용 판단. 체크박스 유지.
+
+2026-12-15 P0.8-1 DONE (입력·문서 수용 범위). 입력 e30bdb0d9457a94a57ff3edcacb53fa18d2869f6, platform-ci 49473792687 SUCCESS. 선행 종료 근거 대조, 최종 PR head CI 8/8 SUCCESS, 통합 ancestry/push CI 8/8, baseline ref 및 비교 pin 3/3 접근 확인. [수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 기존 권리/복원/시험 제한 유지. 전체 1/15, 다음 -2.

@@ -1,6 +1,6 @@
 # P0.8 체크포인트별 완료 기준
 
-상태: 계획 검토 반영 / SOURCE_ONLY, 0/15. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). 실제 설계·제품 시험 및 각 체크포인트 수용은 미실행.
+상태: 계획 검토 반영 / SOURCE_ONLY, 1/15. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1 입력 수용 DONE; 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
 
 ## 1. 15개 체크포인트 산출물과 종료 기준
 
