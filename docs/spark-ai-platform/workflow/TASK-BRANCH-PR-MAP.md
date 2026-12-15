@@ -17,13 +17,13 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.1 | `docs/p0.1-foundation` | [P0.1] docs: 기반 문서 및 기준선 | NONE | Historical direct bootstrap; do not create retroactive PR |
 | GOV-01 | `docs/git-workflow-policy` | [GOV-01] docs: Git 개발 정책 및 Task 경로 정의 | P0.1 | PR #1 MERGED (observed); existing branch exception |
 | P0.2 | `docs/p0.2-source-inventory` | [P0.2] docs: 소스 인벤토리 및 이력 일치 검증 | GOV-01,P0.1 | PR #2 MERGED |
-| GOV-02 | `docs/gov-02-task-closure` | [GOV-02] docs: Task 종료 정합성 정정 | P0.2 | 정정 PR 통합 대상 |
-| P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2,GOV-02 | PR #3 종료 산출물 수용 / 통합 대상 (원격 확인) |
+| GOV-02 | `docs/gov-02-task-closure` | [GOV-02] docs: Task 종료 정합성 정정 | P0.2 | #4 MERGED |
+| P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2,GOV-02 | PR #3 MERGED |
 | P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | DONE / PR #5 MERGED |
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
-| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / TODO 0/15 |
+| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 0/15 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |

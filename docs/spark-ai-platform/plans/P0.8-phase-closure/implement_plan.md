@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P8 실행 계획 구체화
 
-Status: TODO (계획 등록·분할 및 원본 보존 준비, 0/15; P0.8-1 미착수). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (0/15; P0.8-1 부분 검증, 최종 수용 대기). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -75,3 +75,5 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 2026-12-15 사용자 요청 실제 mirror/bundle 구축 시도: 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b / CI 49395908825 SUCCESS. [실행 절차](../../workflow/UPSTREAM-ARCHIVE-RUNBOOK.md), 로컬 보존 도구·격리 합성 Git 시험 5/5 PASS, 실제 R-01/R-02 DNS 차단 및 R-03 권리 원문 대기. 실제 archive/bundle 미생성, 복원 NOT_RUN. P0.8 0/15, 단계 -1 전체 미착수 유지. 사용자 환경에서 보존 실행 및 실제 상태 확인 필요.
 
 2026-12-15 사용자 원본 보존 Push 확인: 입력 78251d220ee3275f2385f0f0aeffd11e1dd848df / CI 49414449027 SUCCESS. [최신 보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md)에서 private mirror 3/3, 보호 tag/commit 4/4 확인 및 사용자 R-01/R-02 복원 출력, R-03 후속 Bundle/복원 UNKNOWN과 G7 구분. -1~4/-6~8 기존 평가에 재사용. 0/15 유지.
+
+2026-12-15 P0.8-1 부분 검증: [입력 기준선 및 선행 수용 근거](../../audits/P0.8-BASELINE-ACCEPTANCE.md). 선행 PR 8/8 MERGED, ancestry 및 통합 push CI 8/8 성공, 원본 main 3/3 관측. 남은 종료 문서·PR head CI·기준선 접근 대조 후 수용 판단. 체크박스 유지.

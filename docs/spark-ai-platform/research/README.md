@@ -112,3 +112,6 @@ P0.4 8/8 문서 수용 완료. 현재 통합 상태는 [CURRENT](../workflow/CUR
 
 ## 원본 보존 근거 보강 (2026-12-15)
 [원본 소스 보존·복원 정책](../workflow/UPSTREAM-SOURCE-PRESERVATION.md)으로 P0.4-8의 연구 기록과 P0.5 pin/notice 및 실제 원본 객체 보존을 구분한다. Alzeo 계승 baseline은 존재하나 비교 Alzeo 및 R-02/03의 독립 mirror/bundle/복원 근거는 미확인. P0.8의 기존 단계에서 접근·보존/복원 상태·권리 및 비교 기준을 평가한다. 과거 연구 기록/고정 SHA·제한 보존, 실제 복제/복원 NOT_RUN.
+
+## P0.8-1 신규 원본 관측 (2026-12-15)
+[입력 기준선 및 선행 수용 근거](../audits/P0.8-BASELINE-ACCEPTANCE.md)에서 실제 원본 main 3/3 조회값과 기존 보존 기록을 대조했다. R-01 비교 pin 이후 SHA 변경, R-02/03 동일. 변경 상세 분석은 P0.8-2이며 기존 권리·복원 제한 유지.

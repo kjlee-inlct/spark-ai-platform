@@ -29,3 +29,6 @@
 ## 2026-12-15 — 보존 상태 표현 정합성 정리
 - 입력 1ab9937ed53de708c41fe58f01e89dda825dce70 / platform-ci 49431639971 SUCCESS, PR #9 Draft. 세 private mirror 및 명시 upstream/main 3/3, 고정 보호 tag의 commit 4/4 재조회 일치. 초기 NOT_RUN/DNS 차단과 실제 사용자 구축 결과를 정책·절차·계획·CURRENT·구현 상태에서 명확히 구분한다. R-01/R-02 사용자 로컬 복원 PASS 및 R-03 후속 Bundle/복원 UNKNOWN, G7 및 기존 제한 유지. 독립 객체·체크섬·ruleset·복원 검증 미실행.
 - 문서 정정만 수행. 신규 코드/시험/보존 repo 변경 없음. P0.8 체크리스트 15개 그대로, TODO 0/15 및 P0.8-1 미착수. 다음 정확 업무 P0.8-1. 신규 커밋 CI는 원격 확인.
+
+## 2026-12-15 — P0.8-1 부분 검증
+- 입력 c24dee5e2b74a917752a6ff8b0a018aa0d320087 / platform-ci 49442946387 SUCCESS. develop 4c59987b62eb156a2bba320f8767c4088ffc1c35. 선행 PR 8/8 MERGED 및 ancestry/push CI 8/8 SUCCESS, 선행 계획 9개 체크리스트 대조, 외부 원본 main 3/3 관측 및 기존 보존 기록과 일치. [부분 검증 근거](../audits/P0.8-BASELINE-ACCEPTANCE.md). GOV-02/P0.3 최신 라우팅 표현 정정. 0/15 유지, 다음 선행 종료 문서·PR head CI·기준선 접근 최종 대조. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
