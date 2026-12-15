@@ -4,6 +4,8 @@
 
 ## 1. 보존 원격 검증
 
+2026-12-15 재확인: PR #9 입력 head `1ab9937ed53de708c41fe58f01e89dda825dce70`, platform-ci 49431639971 SUCCESS. 연결 도구로 세 repo의 private 설정 및 명시 `upstream/main` SHA 3/3, 아래 보호 tag가 해석되는 commit 4/4를 재조회해 기존 표와 모두 일치했다. 이번 재확인은 로컬 Bundle/전체 Git 객체/서버 ruleset 검증이 아니다.
+
 | 연구 ID | 별도 보존 repo | 원격 공개 범위 | upstream/main 확인 SHA | 보호 tag의 정확한 commit 확인 |
 |---|---|---|---|---|
 | R-01 Alzeo | 운영자 관리 R-01 mirror | private 확인 | 403c88ea909ef70b83cfe1df20039c2a40acfd0b | 2/2 MATCH |

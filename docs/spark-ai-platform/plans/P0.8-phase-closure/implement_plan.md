@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P8 실행 계획 구체화
 
-Status: TODO (계획 등록·분할만, 0/15). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: TODO (계획 등록·분할 및 원본 보존 준비, 0/15; P0.8-1 미착수). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -32,7 +32,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## 세부 계획 및 분할 문서
 
-[원본 소스 보존·복원 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md): R-01~03의 원본 객체/독립 snapshot·mirror/bundle, 복원 검증, 3-way 변경 비교 및 채택 추적. 세부 단계별 책임은 외부 갱신 계획에 연결한다. 실제 보존/복제 및 복원 시험 미실행.
+[원본 소스 보존·복원 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md): R-01~03의 원본 객체/독립 snapshot·mirror/bundle, 복원 검증, 3-way 변경 비교 및 채택 추적. 세부 단계별 책임은 외부 갱신 계획에 연결한다. 현재 [보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md): private mirror 3/3 및 보호 tag/commit 4/4 원격 확인, R-01/R-02 사용자 로컬 Bundle 복원 PASS, R-03 후속 Bundle/복원 UNKNOWN. 전체 객체 및 독립 복원 검증 미실행; 아래 역사적 미실행/차단 근거는 보존한다.
 
 [공통 계획 규칙](PLANNING-RULES.md): 기존 내부 단계 분할·공통 완료 조건·기존 요구 보존, -4 공통 설계와 교차 Phase 의존성 및 35개 child 계획 규칙. [단계별 완료 기준](CHECKPOINT-ACCEPTANCE.md): 15개 체크포인트별 산출물, 차단 분류, -6/-7의 책임 구분. [원본·참고 갱신 계획](UPSTREAM-REVIEW-PLAN.md): 세 저장소 읽기 전용 관측부터 추적/검증까지. [공통 계획 템플릿](../TEMPLATE.md)을 사용한다.
 

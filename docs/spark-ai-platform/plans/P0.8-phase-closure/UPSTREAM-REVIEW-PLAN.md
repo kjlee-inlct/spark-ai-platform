@@ -19,7 +19,7 @@
 관측 시점 이후 신규 commit이 생겨도 -1~5를 무한 반복하지 않는다. -6/-7에서 필요한 ref를 다시 확인하여 기준 snapshot 이후 delta를 backlog/관련 계획에 연결하고 실제 종료/P1 착수 차단만 정정한다. 각 저장소의 읽기 권한·조회 한계를 증거로 남긴다. reference repo에 baseline branch를 만들지 않으며 실제 복사/포팅/외부 artifact fetch 및 automation은 P0.8 범위에서 제외한다.
 
 ## 원본 보존 및 복원 가능성 보강 (2026-12-15 사용자 요청)
-[원본 소스 보존·복원 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md)을 아래 기존 단계에 적용한다. 현재 실제 장치 구축/복원 NOT_RUN.
+[원본 소스 보존·복원 정책](../../workflow/UPSTREAM-SOURCE-PRESERVATION.md)을 아래 기존 단계에 적용한다. 초기 정책 수립 당시 실제 구축/복원은 NOT_RUN이었다. 현재 [보존 상태](../../workflow/UPSTREAM-ARCHIVE-STATUS.md)는 private mirror 3/3, 보호 tag/commit 4/4 원격 확인, R-01/R-02 사용자 로컬 복원 PASS 및 R-03 후속 Bundle/복원 UNKNOWN이다. 전체 객체·권리·독립 복원 검증은 별도이며 기존 단계별 수용 조건을 유지한다.
 
 | 단계 | 추가 산출물 및 확인 |
 |---|---|

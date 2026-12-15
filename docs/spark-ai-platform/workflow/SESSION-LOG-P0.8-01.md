@@ -25,3 +25,7 @@
 ## 2026-12-15 — 사용자 원본 보존 Push 및 원격 확인
 - 입력 78251d220ee3275f2385f0f0aeffd11e1dd848df, PR #9 Draft, CI 49414449027 SUCCESS. 사용자 세 저장소 Push 완료 보고, 연결 도구에서 별도 private repo 3/3 및 upstream/main 3/3, 고정 보호 tag/직접 commit 4/4 확인. [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md). Alzeo 보존 main 403c88ea909ef70b83cfe1df20039c2a40acfd0b은 기존 비교 pin과 다르며 이후 실제 delta 검토 대상.
 - R-01/R-02 사용자 로컬 도구 RESTORE_VERIFIED/restore PASS 출력, Bundle/manifest checksum 독립 확인 미실행. R-03 최초 권리 파일 차단 및 후속 원격 Push 확인 구분, 이후 Bundle/복원 UNKNOWN, G7/R09/B02 유지. 실제 private locator/로컬 경로/권리 원문은 공개 repo에 기록하지 않음. 보존 repo에 Agent write 없음. 기존 P0.8 0/15, 다음 -1; 제품/실기/포팅 미실행.
+
+## 2026-12-15 — 보존 상태 표현 정합성 정리
+- 입력 1ab9937ed53de708c41fe58f01e89dda825dce70 / platform-ci 49431639971 SUCCESS, PR #9 Draft. 세 private mirror 및 명시 upstream/main 3/3, 고정 보호 tag의 commit 4/4 재조회 일치. 초기 NOT_RUN/DNS 차단과 실제 사용자 구축 결과를 정책·절차·계획·CURRENT·구현 상태에서 명확히 구분한다. R-01/R-02 사용자 로컬 복원 PASS 및 R-03 후속 Bundle/복원 UNKNOWN, G7 및 기존 제한 유지. 독립 객체·체크섬·ruleset·복원 검증 미실행.
+- 문서 정정만 수행. 신규 코드/시험/보존 repo 변경 없음. P0.8 체크리스트 15개 그대로, TODO 0/15 및 P0.8-1 미착수. 다음 정확 업무 P0.8-1. 신규 커밋 CI는 원격 확인.

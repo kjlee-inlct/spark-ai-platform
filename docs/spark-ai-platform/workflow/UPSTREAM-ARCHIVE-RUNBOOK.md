@@ -2,10 +2,10 @@
 
 상태: 도구 구현 및 격리 합성 Git 시험 PASS; 사용자 별도 private mirror 3/3 구축 및 보호 commit 4/4 원격 확인. R-01/R-02 로컬 복원 성공 사용자 출력, R-03 후속 Bundle/복원 UNKNOWN. [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md). 아래 초기 DNS/권리 차단은 역사적 실행 기록. 입력 d5cb81a221432b3ea62710b17ac06f6af0c05c2b, PR #9 Draft, CI 49395908825 SUCCESS. 사용자 2026-12-15 원본 mirror/복제/bundle 구축 요청. [원본 보존 규칙](UPSTREAM-SOURCE-PRESERVATION.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). P0.8 제품 코드/실제 장비 시험 제외는 유지. 이번 승인은 private 원본 보존 작업에 한정; 공개 재배포, 운영 변경, 무단 외부 전송, 제품 포팅 및 권리 해제 아님.
 
-## 실제 접근 결과
+## 초기 접근 결과 (역사적 기록)
 
 - 연결 도구의 세 비교 revision 조회 성공: R-01 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4, R-02 6062680394b43e487a175c55c877350929fad2b6, R-03 eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd. SOURCE_REF_VERIFIED 범위(고정 commit API 조회만), 원본 객체 보존/복원 성공 아님.
-- 격리 로컬 환경 Git 2.47.3, R-01/R-02 읽기 전용 git ls-remote 실제 실행 rc=128, Could not resolve host: github.com. 보존 도구 시도도 두 건 BLOCKED, 실행 종료 1, 빈 bare 초기화 및 실패 manifest만 생성, 실제 clone/fetch, bundle 미생성. R-03은 권리 원문/범위 확인 전 clone 미실행. 실제 restore NOT_RUN. GitHub 도구에 별도 비공개 repo 생성 및 Git 객체 Push 동작 없음, 현재 제품 repo public 확인. 원본 파일/Bundle을 공개 PR/Actions artifact로 올리지 않음. 사용자가 관리하는 비공개 개발 PC/저장 디스크에서 아래 실행이 필요.
+- 격리 로컬 환경 Git 2.47.3, R-01/R-02 읽기 전용 git ls-remote 실제 실행 rc=128, Could not resolve host: github.com. 보존 도구 시도도 두 건 BLOCKED, 실행 종료 1, 빈 bare 초기화 및 실패 manifest만 생성, 실제 clone/fetch, bundle 미생성. R-03은 권리 원문/범위 확인 전 clone 미실행. 실제 restore NOT_RUN. GitHub 도구에 별도 비공개 repo 생성 및 Git 객체 Push 동작 없음, 현재 제품 repo public 확인. 원본 파일/Bundle을 공개 PR/Actions artifact로 올리지 않음. 당시 사용자 관리 비공개 개발 PC/저장 디스크에서 실행이 필요했다. 이후 실제 구축 상태는 최신 보존 상태 문서를 따른다.
 - 이미 존재하는 Alzeo 계승 baseline과 P0.4-8/P0.5 완료·권리 조건 그대로 유지. 이번 부분 조회는 P0.8-1 전체 완료 아님.
 
 ## 로컬 구축 도구
