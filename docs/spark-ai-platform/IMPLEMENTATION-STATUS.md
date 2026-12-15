@@ -10,7 +10,7 @@
 | SA08-F05 | CLOSED / PASS_SOURCE_ONLY | 원래 FAIL 이력 보존 |
 | P0.6 | DONE 7/7 / PR #7 MERGED | [계획](plans/P0.6-lane-mapping/implement_plan.md), [비교 입력](INTEGRATION-MATRIX.md) |
 | P0.7 | DONE 7/7 / PR #8 MERGED | [계획](plans/P0.7-p1-scope/implement_plan.md), [기능 추적](research/decisions/FEATURE-ADOPTION-MATRIX.md) |
-| P0.8 | IN_PROGRESS 4/15 / P0.8-1~4 DONE, [공통 경계](plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md); P0.8-5.1 부분 C [P1.1](plans/P1-core/P1.1-recipe-schema/implement_plan.md) / [P1.2](plans/P1-core/P1.2-engine-contract/implement_plan.md) / [P1.3](plans/P1-core/P1.3-lane-adapters/implement_plan.md), 다음 P1.4 계획 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
+| P0.8 | IN_PROGRESS 5/15 / P0.8-1~4 및 -5.1 DONE(계획), [P1 계획 수용](plans/P1-core/P1-PLAN-ACCEPTANCE.md), [공통 경계](plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md); 다음 -5.2 P2 계획 | [Phase 0 종합 점검 및 P1~P8 계획](plans/P0.8-phase-closure/implement_plan.md) |
 | 원본 보존 준비 | private mirror 3/3, 보호 tag/commit 4/4 원격 확인; R-01/R-02 사용자 로컬 복원 PASS, R-03 후속 Bundle/복원 UNKNOWN | [최신 보존 상태](workflow/UPSTREAM-ARCHIVE-STATUS.md) |
 | P1~P8 | TODO | P0.8 통합 후 순차 착수 |
 | 전체 CPU·운영 | 별도 검증 / NOT_CERTIFIED | 신규 제품/실기 시험 없음 |

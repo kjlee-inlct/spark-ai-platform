@@ -23,7 +23,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
-| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 4/15 |
+| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 5/15 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
@@ -76,7 +76,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P8.3 | `test/p8.3-hardware-acceptance` | [P8.3] test: 승인된 실제 장비 수용 시험 | P8.2 |
 | P8.4 | `docs/p8.4-release-readiness` | [P8.4] docs: 릴리스 준비 및 증거 | P8.3 |
 
-P0.8-5.1 부분 C: [P1.1](../plans/P1-core/P1.1-recipe-schema/implement_plan.md)/[P1.2](../plans/P1-core/P1.2-engine-contract/implement_plan.md)/[P1.3](../plans/P1-core/P1.3-lane-adapters/implement_plan.md) 상세 계획 작성, 예약 경로 유지, 실제 branch/PR 미생성. 다음 P1.4 계획.
+P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. 다음 -5.2 P2.1 계획.
 
 ## PR tracking record
 For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.

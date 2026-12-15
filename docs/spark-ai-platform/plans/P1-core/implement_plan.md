@@ -19,12 +19,12 @@ contracts/RECIPE.md, ENGINE.md; P0 lane map.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
-## 예약 child 상세 계획 (P0.8-5.1 부분 C)
+## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
 - [ ] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — 계획 작성, 구현 TODO; P0.8 수용·통합 선행.
 - [ ] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — 계획 작성, 구현 TODO; P1.1 선행.
 - [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — 계획 작성, 구현 TODO; P1.2 선행.
-- [ ] P1.4 Core acceptance — 상세 계획 잔여; P1.3 선행.
-실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. P0.8-5.1 다음 P1.4, 전체 29 그룹/10 연산/9 모듈 검토 잔여. 다음 Phase 계획 평가 및 통합 후 READY는 P1.4 책임.
+- [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 선행.
+실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. [P1 계획 수용·추적](P1-PLAN-ACCEPTANCE.md) 4/4 child, 29 그룹/10 연산/9 모듈 계획 대조. 다음 -5.2, 후속 -6/-7/-8 재검토 유지. P1 umbrella DONE은 4 child 실제 수용·통합 및 종료 근거 이후, P2 평가 및 READY는 P1.4 책임.
 
 ## Deliverables
 Core contracts, adapters, CPU tests and compatibility docs.

@@ -1,6 +1,6 @@
 # P0.8 체크포인트별 완료 기준
 
-상태: 계획 검토 반영 / SOURCE_ONLY, 4/15. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 DONE (입력·정적·분류·공통 계획 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
+상태: 계획 검토 반영 / SOURCE_ONLY, 5/15. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1 DONE (입력·정적·분류·공통 계획/P1 상세 계획 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
 
 ## 1. 15개 체크포인트 산출물과 종료 기준
 
@@ -60,3 +60,5 @@
 단계 -3 실제 분류 및 책임: [차단 판정](../../audits/P0.8-BLOCKER-DISPOSITION.md), [위험·권리 이관](../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). 기존 게이트 유지.
 
 단계 -4 실제 공통 경계: [공통 구현 경계](COMMON-IMPLEMENTATION-BOUNDARIES.md), [보존·갱신 경계](SOURCE-SYNC-BOUNDARIES.md). 상세 -5.n에서 계약/API/파일/시험/보류 책임을 구체화한다.
+
+단계 -5.1 실제 계획 수용 근거: [P1 계획 수용·추적](../P1-core/P1-PLAN-ACCEPTANCE.md), 4 child·29 그룹·10 연산·9 논리 모듈. P1 실제 TODO, 후속 -6/-7/-8 재대조 유지.

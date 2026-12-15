@@ -16,6 +16,8 @@ Python 3.12 stdlib, frozen dataclass 및 tuple/immutable snapshot. P1.1 Result[T
 - Observation(expected/observed identities, PRESENT/ABSENT/UNKNOWN, source/time/age/status), HealthEvidence(identity,bounded health result), GenerationEvidence(identity,bounded synthetic reply validation,cancel/timeout,scope), MetricSample(name,value,unit,source,time,identity,state). finite typed values, unknown ≠ 0, health ≠ generation ≠ READY.
 - Injected ports: InventoryReader.read(expected, deadline), ProbeTransport.request(request, deadline, cancel), MetricReader.read(expected, deadline), Clock.monotonic_ns()/utc_now(), CancellationToken.is_cancelled(). 실제 network/subprocess adapter 없음. monotonic ns 같은 clock domain 내에서만 비교, UTC 기록용. deadline 및 cancel 전후 확인, blocking unbounded provider 금지. 합성 timeout 기본 1s/최대 5s, request 4 KiB/response 64 KiB/max tokens 16 후보 제한; 후속 P3/P4 소비 계약과 대조. 실제 protocol P4 책임.
 
+교차검토 보강: family ID vllm/llamacpp와 package llama_cpp 구분, P1.1 family/schema validator port. GMU 공통 scaled field와 vLLM positive range 구분, native/default 임의 숫자 fallback 금지. Plan-dependent receipt에는 plan_digest, generation-dependent에는 workload/owner/generation 필수. P1.1 receipt 및 P1.4 LG-06 대조. [계획 수용](../P1-PLAN-ACCEPTANCE.md).
+
 ## 3. ENGINE 10개 연산
 EngineAdapter Protocol 및 immutable explicit family dispatch. 다음 signature는 계획 제안, P1.1 실제 자료형 및 P0.8-6/7 대조. 전 연산 Result[T], 오류·identity mismatch·side-effect spy 적용.
 | 연산 / 예정 signature | 출력 및 책임 |

@@ -19,6 +19,8 @@
 - 골든 primitive serialization 예: 입력 { "b": ["x", false], "a": 1 } → UTF-8 exact bytes {"a":1,"b":["x",false]}, SHA256 051e8179ebf94d018d1658fc06f7096ba7994b36bb0cc0888414724407212a3e (계획 작성 환경 Python hashlib 계산, 제품 시험 아님). full valid body 2개 golden bytes/hash는 P1.1에서 독립 literal 및 hashlib/sha256sum으로 고정; 테스트 대상 함수로 expected 값을 생성하지 않는다. Unicode/array ordering/default/negative corpus 별도.
 - EvidenceIdentity(recipe_digest, engine_digest, model_manifest_digest, hardware_id, test_version, environment_id), Receipt(scope, identity, result, level, provenance); match_receipt(expected, receipt) -> MATCHED/STALE/INVALID/UNKNOWN, receipt 변경은 digest 불변. V0~V8 기존 의미 보존; synthetic scope와 actual evidence 분리, upstream-reported ≠ local PASS. immutable candidate와 read-only RecipeProvider Protocol resolve(alias) -> Result[ValidatedRecipe], get_by_digest(digest) -> Result[ValidatedRecipe]; ambiguous/missing/unavailable 명시, no write/activation/lease. P1.1 port만 제공, P1.3 legacy fake provider, P5 durable provider 구현; P3/P4의 소비와 -5.3/-5.4/-5.5에서 대조.
 
+교차검토 보강: plan-dependent Receipt에는 plan_digest, generation-dependent scope에는 workload/owner/generation 필수; recipe-only scope는 해당 없음(reason), 누락 wildcard 금지. receipt는 recipe body/digest 밖. family ID vllm/llamacpp, package llama_cpp와 구분. native/default/numeric context typed selection, invalid/missing 숫자 fallback 금지. [계획 수용](../P1-PLAN-ACCEPTANCE.md) 및 LG-06 대조.
+
 ## 3. 파일 및 순서
 아래 경로는 repo-relative 예정 경로, 신규 제품 파일은 아직 존재하지 않음. Markdown 링크로 취급하지 않는다.
 | 예정/기존 | 경로 / 역할 |
