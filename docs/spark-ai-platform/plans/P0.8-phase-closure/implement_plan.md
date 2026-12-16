@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
-Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, -5.9 부분 A 작성, 다음 P9.2). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, -5.9 부분 A/B 작성, 다음 P9.3). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -45,6 +45,8 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 [Phase별 목표·산출물·수용 기준](PHASE-GOALS-AND-ACCEPTANCE.md) — 9 Phase, P9 이관 및 기존 수용 조건. 문서 크기 관리로 상세 분할.
 
 ## Evidence / blockers / Resume
+
+P0.8-5.9 부분 B [P9.2](../P9-validation/P9.2-cpu-integration/implement_plan.md) 및 [CPU 실행 격리 계약](../P9-validation/P9.2-cpu-integration/CPU-INTEGRATION-CONTRACT.md) 계획 작성(2/6), 입력 1891e3b99fa71bb663d2d50c529243a0273f5252 / CI 49827582096 SUCCESS. 12 고정 project source/test/workflow blob, IV22 신규 자체 검증 그룹, 원 572 그룹/VL16 유지. 기존 top-level glob의 신규 하위 시험 누락 가능성 및 외부 호출/권한 작업을 포함한 수동 CI 실행 경계 명시. 현재 파일 인벤토리 root 294 Python, dashboard 93 Python/10 mjs(실행 수 아님). 실제 시험/fixture/외부 호출 NOT_RUN. 다음 P9.3 실제 GB10/Engine 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO, 운영 NOT_CERTIFIED.
 
 [계획 이력 05](PLAN-HISTORY-05.md) — -5.7 부분 C~5.8 수용 원문(이력 04 연결 유지). P0.8-5.9 부분 A [P9.1](../P9-validation/P9.1-unit-contract/implement_plan.md) 및 [원 그룹 등록부](../P9-validation/TRANSFER-GROUP-INDEX.md) 계획 작성(1/6), 입력 3380872de5c15f4be0611cddb0cd985334831d86 / CI 49826539192 SUCCESS. 35 child/572 qualified groups, 원 ID 단독 550개, RA 14 labels 충돌(22 excess); owner_task:original_group_id 키로 원 ID 보존, VL16 별도. 실제 variant/명령/시험 미확정, -6/-7 전수 검증 유지. 다음 P9.2 CPU/Fake 통합 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
 

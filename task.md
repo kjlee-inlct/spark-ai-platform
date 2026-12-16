@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 12/16 (P0.8-1~4 및 -5.1~5.8 DONE(계획); P9.1 계획 작성, 다음 P0.8-5.9 P9.2) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 12/16 (P0.8-1~4 및 -5.1~5.8 DONE(계획); P9.1~2 계획 작성, 다음 P0.8-5.9 P9.3) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -103,14 +103,15 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 P8.1~4 계획 작성, 실제 TODO; [P8 수용](docs/spark-ai-platform/plans/P8-release/P8-PLAN-ACCEPTANCE.md), -5.8 DONE(계획), 다음 -5.9. [P0.8 최종 평가·원본 연결](docs/spark-ai-platform/plans/P0.8-phase-closure/FINAL-EVALUATION-AND-SOURCE-LINKS.md) -6/-7/-8 필수.
 
-## P9 예약 child (계획 1/6, 실제 착수 금지)
+## P9 예약 child (계획 2/6, 실제 착수 금지)
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
 | [ ] | P9.1 | Full unit and contract validation | TODO | P8 | [plan](docs/spark-ai-platform/plans/P9-validation/P9.1-unit-contract/implement_plan.md) | `test/p9.1-unit-contract` | Reserved |
+| [ ] | P9.2 | Full CPU and Fake GB10 integration | TODO | P9.1 | [plan](docs/spark-ai-platform/plans/P9-validation/P9.2-cpu-integration/implement_plan.md) | `test/p9.2-cpu-integration` | Reserved |
 
 ## P9 예약 및 시험 정책 (2026-12-16)
-[구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 및 [P9 상위 계획](docs/spark-ai-platform/plans/P9-validation/implement_plan.md). P1~P8 SOURCE_VERIFIED/TEST_DEFERRED 후 P9 집중 검증. P8.3/4 실기 및 릴리스 준비·인계, 원 시험 실행/승인 P9.3~6. P9.1 상세 계획/Task 등록, P9.2~6 예약 유지. [이관 등록부](docs/spark-ai-platform/plans/P9-validation/TRANSFER-GROUP-INDEX.md) 572개 그룹/35 child, RA 원 ID 중복은 소유 Task와 복합 키로 구분. 기존 35 child 보존 + 6 = 41, parent 9개, 계획 50개. P0.8 기존 15개 + -5.9 = 16개, 12/16. 실제 P1~P9 TODO.
+[구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 및 [P9 상위 계획](docs/spark-ai-platform/plans/P9-validation/implement_plan.md). P1~P8 SOURCE_VERIFIED/TEST_DEFERRED 후 P9 집중 검증. P8.3/4 실기 및 릴리스 준비·인계, 원 시험 실행/승인 P9.3~6. P9.1~2 상세 계획/Task 등록, P9.3~6 예약 유지. [이관 등록부](docs/spark-ai-platform/plans/P9-validation/TRANSFER-GROUP-INDEX.md) 572개 그룹/35 child, RA 원 ID 중복은 소유 Task와 복합 키로 구분. 기존 35 child 보존 + 6 = 41, parent 9개, 계획 50개. P0.8 기존 15개 + -5.9 = 16개, 12/16. 실제 P1~P9 TODO.
 
 ## Completion rules
 [Task 완료 및 브랜치·분석 규칙](docs/spark-ai-platform/workflow/TASK-COMPLETION-RULES.md) — 기존 원문 및 동일 효력 보존. 체크리스트·실제 수용·운영 승인 분리 유지.

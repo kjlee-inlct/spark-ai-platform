@@ -82,3 +82,5 @@
 [최종 평가 및 개별 계획서 원본 연결](FINAL-EVALUATION-AND-SOURCE-LINKS.md): -6 50개 계획별 원본 코드·원본 분석 직접 연결, -7 전수 유효성/의미적 추적 및 누락 검증, -8 P0.8 자체 종합 평가 결과와 시정/차단 근거. 완료 전에 평가 실제 산출물 및 검증 확인. 기존 16 checkpoint 유지, 전수 연결/평가 NOT_RUN.
 
 P0.8-5.8 [P8 수용](../P8-release/P8-PLAN-ACCEPTANCE.md) 94 그룹/45 위험, CI 49826539192 SUCCESS. -5.9 부분 A [P9.1](../P9-validation/P9.1-unit-contract/implement_plan.md) 및 [이관 등록부](../P9-validation/TRANSFER-GROUP-INDEX.md) 572 qualified groups/35 child; RA 14 원 ID 충돌은 복합 키로 보존. 전체 variant/추가 actual route/권리·실행 가능성 전수 미완료, 다음 P9.2. -5.9 미체크.
+
+-5.9 부분 B [P9.2](../P9-validation/P9.2-cpu-integration/implement_plan.md) 및 [CPU 격리 계약](../P9-validation/P9.2-cpu-integration/CPU-INTEGRATION-CONTRACT.md) IV22, 원 572 그룹과 VL16 보존, 입력 CI 49827582096 SUCCESS. P9 계획 2/6, 다음 P9.3, -5.9 미체크. 실제 L3/L4 NOT_RUN.
