@@ -19,3 +19,6 @@ P0.8-5.9 DONE(계획 6/6): [P9.6](../plans/P9-validation/P9.6-release-acceptance
 
 ## 2026-12-17 P0.8-6 부분 A
 P0.8-6 부분 A: [원본 추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md), P1 상위+4 child 5/50 직접 연결(LINKED_WITH_LIMITATIONS). 입력 1ad0392948e5b0516bf3be62e5cc53f64f5460d6 / CI 49902362241 SUCCESS. R-01 13 SAME_BLOB(A=D), B 4 변경/9 동일, R-02 3개 지정 줄, R-03 공개 tree 404(기존 원본/권리·복원 제한 유지). 원 조건/권리·체크리스트 보존. 다음 P2 5개; -6 미체크, P0.8 13/16, 실제 P1~P9 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-17 P0.8-6 부분 B
+P0.8-6 부분 B: [추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P2 상위+4 child 연결, 누적 10/50. 입력 42ab37575e40a61f8aa6b4499f888c356dab9af9 / CI 49905614713 SUCCESS. R-01 A=B=D 15/15(코드·시험 12/보고 문서 3), R-02 3 고정 본문, R-03 launcher contents 404/기존 G7 및 복원 제한 유지. F01/F02/F11, 39 그룹·23 위험 기존 추적 유지. 다음 P3 6개. -6 미체크, P0.8 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.

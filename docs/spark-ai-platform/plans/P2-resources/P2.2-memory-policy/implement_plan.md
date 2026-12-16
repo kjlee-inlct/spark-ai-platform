@@ -59,3 +59,5 @@
 ## 6. 위험·권리·수용·복구
 [위험·권리 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md). SA04-F01/F06→MP-01/05/08, F02/F09→MP-05/06/07/10, SA05-F04→MP-06/07/09, SA04-F03/F05/F10/F14/F15→MP-01/03/04/06 및 P2.3/P1/P5 기존 책임 유지. R09/D02/B02 직접 및 해당 I02/R03/B03 등 관련 G1~G8, B02/B03 BLOCKED, R09 G7 원문/권리·범위 미확인 유지. R-03 복원 UNKNOWN 유지. 실제 adoption/실기 별도 승인, 기존 위험 상태 불변.
 Child 소스 수용: typed deterministic calculation, exact per-family/scope/units, no false reservation/READY, 핵심 필수 시험 PASS, 전체 MP 명세/이관 register 및 exact platform-ci/검토/권리/충돌. UNKNOWN/STALE/INSUFFICIENT은 승인 아님. 실제 상세 시험 P9; 이전 FAIL 보존, 운영 NOT_CERTIFIED. 실패 시 신규 owned 소스 non-force revert, 기존 legacy/운영·증거 보존; 실제 allocation/stop/recovery 직접 수행 금지. [Git](../../../workflow/GIT-WORKFLOW.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md). 다음 P0.8-5.2 부분 C P2.3, 이후 P2.4/상위 계획 수용. -5.2 미체크, 5/16 유지.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

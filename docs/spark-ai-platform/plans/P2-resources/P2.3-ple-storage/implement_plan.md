@@ -62,3 +62,5 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 ## 6. 위험·권리·수용·복구
 [위험·권리 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md): SA04-F03→PS-01, F04/F12→PS-03/04, F05/F13→PS-04/06/07/08, F07/F08→PS-07/08/RL-04, F10/F14/F15→PS-03/04/08, F11→PS-05/06, F02/F09 및 SA05-F04→RL-01~05. SA02-F06/F07/F10 및 SA01-F13/F23/F24의 실제 mutation/복구 책임 유지. R03 G1/G3/G6 조건부, B03 G3/G8 BLOCKED; 관련 R08/R09/B02 및 G7 차단 유지. 외부 코드 복사/신규 artifact 채택 없음.
 소스 수용: PLE/ATS/storage/read-only inventory/transition 계약 및 핵심 필수 시험 PASS, 원 명세/이관 register, P3 소비 가능 경계, exact platform-ci/권리/검토/충돌. 실패 시 owned 소스 non-force revert; 실제 rollback/cleanup/restore 실행은 P3/P5/P8의 별도 승인, 파일 삭제/서비스 변경 금지. 실제 장비/전체 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Git](../../../workflow/GIT-WORKFLOW.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md). 다음 P2.4 fake acceptance harness 및 P2 상위 계획 수용; -5.2 미체크, 5/16 유지.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

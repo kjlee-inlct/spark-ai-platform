@@ -55,3 +55,5 @@ P2 내부 trace ID 후보 RO-01~08, 기존 위험/시험 ID 변경 없음. P2.4�
 ## 7. 위험·권리·수용/복구·재개
 SA04-F01/F06→RO-01/06, F02/F09→RO-02/03/04/07, F03→RO-06, F11/F15→RO-06/07, SA05-F03/F04→RO-04/08; SA04-F04/F05/F07/F08/F10/F12/F13/F14 및 실제 storage/manifest/삭제 P2.3/P3/P5/P8 책임 유지. [위험 등록부](../../../audits/RISK-REGISTER.md), [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md). F02 R03/R09/I02/D02/B02/B03 및 F11 R04/R08/I02, 해당 G1~G8·G7/R03 restore UNKNOWN 유지. 기존 권리·위험 상태 변경 없음, 외부 포팅/실기 미승인. 독립 synthetic parser/reader 우선. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
 Child 소스 수용: RO 8그룹 명세·핵심 필수 variant/관련 P1·legacy 회귀 및 P9 이관, exact platform-ci/검토/충돌/권한, immutable typed contract 및 no real side effects. UNKNOWN/STALE/partial 또는 실패를 launch/release/cleanup 승인으로 사용 금지. 실패 시 독립 owned source만 non-force revert, 기존 관측·제품·증거 보존. 실제 P2.1 착수는 P1 수용·통합/READY 이후. 이번 정적 근거 5 source blobs, 실제 시험 미실행. 다음 P0.8-5.2 부분 B P2.2 상세 계획, 이후 P2.3/2.4/상위 수용; -5.2 미체크, 5/16 유지.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

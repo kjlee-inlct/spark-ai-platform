@@ -47,3 +47,5 @@ OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,
 ## 5. 권리·이관·실패·수용
 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [위험/권리](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). [전체 39 그룹 추적](../P2-PLAN-ACCEPTANCE.md); register schema -5.9, R03/R08/R09/D02/B02/B03 및 G7, R-03 복원 UNKNOWN 유지. P9.3 actual device/engine/ATS/PLE/release, P9.4 peak/pressure/stability, P9.5 승인된 storage/install/recovery, 권리/환경/복구/threshold/별도 승인 확인. 실제 운영 NOT_CERTIFIED.
 소스 수용: 4 child SOURCE_VERIFIED+이관, harness/manifest 및 필수 최소 검사 실제 PASS, no relevant defect, exact CI/검토/권리/충돌, P3 최소 포트·계획 평가. 실패 시 원 ID/재현/근거 기록, owned source/test만 non-force revert 또는 좁은 정정, 실제 운영/외부 자원 변경 금지. P3 계획 차이는 CHANGE_REQUIRED/BLOCKED 및 보강. P2.4 실제 TODO.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)
