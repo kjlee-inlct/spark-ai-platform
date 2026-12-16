@@ -101,7 +101,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [ ] | P8.3 | Hardware trial preparation | TODO | P8.2 | [plan](docs/spark-ai-platform/plans/P8-release/P8.3-hardware-acceptance/implement_plan.md) | `test/p8.3-hardware-acceptance` | Reserved |
 | [ ] | P8.4 | Release candidate readiness and P9 handoff | TODO | P8.3 | [plan](docs/spark-ai-platform/plans/P8-release/P8.4-release-readiness/implement_plan.md) | `docs/p8.4-release-readiness` | Reserved |
 
-[P8 계획 완료 이력](docs/spark-ai-platform/workflow/TASK-HISTORY-05.md) — 기존 기록 원문 보존.
+[P8 계획 완료 이력](docs/spark-ai-platform/workflow/TASK-HISTORY-06.md) — 기존 기록 원문 보존.
 
 ## P9 예약 child (계획 5/6, 실제 착수 금지)
 
