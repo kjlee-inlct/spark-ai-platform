@@ -92,5 +92,8 @@ R-01 19 A=D, B 12 동일/7 변경, 프로젝트 4 별도. R-02 3 지정 줄 직�
 - P9.6: [계획](../P9-validation/P9.6-release-acceptance/implement_plan.md), [원본·분석](../P9-validation/P9.6-release-acceptance/SOURCE-REFERENCES.md)
 47개 계획별 참조, 44개 고유 경로. A=D SAME_BLOB 35, B 31 동일/4 변경, project ADAPT 4/PROJECT_ONLY 5. 572 원/134 자체 그룹 유지, 외부 원 Phase 근거 재사용. 연결 작성 50/50, -6 전역 정합성 및 -7 검증 별도.
 
+## 부분 J — 전역 정합성 (부분 수용)
+[전역 검토](../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../workflow/UPSTREAM-SYNC-REGISTER.md). 위험/권리/시험 ID 및 원 주요 목적지 대조, F/교차 계약과 갱신 backlog 연결. Delta child 직접 추적 보강 및 단계 수용 잔여.
+
 ## 잔여 및 재개
 다음 -6 부분 J: 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
