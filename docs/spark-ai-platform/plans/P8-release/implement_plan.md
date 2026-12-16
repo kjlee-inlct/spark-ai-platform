@@ -6,7 +6,7 @@ Status: TODO. Dependencies: P7. Scope: SOURCE_ONLY unless separate approval.
 Implement installation, migration and recovery; prepare a release candidate and transfer actual acceptance to P9.
 
 ## Read first
-All prior gates, installer audit and license manifest.
+All prior gates, installer audit and license manifest. [P7 계획 수용 및 P8 인계](../P7-cockpit/P7-PLAN-ACCEPTANCE.md): immutable proposed component manifest/base/diff/rights/approval, config provenance/per-file and peer receipts, session revocation/credential migration, identity readiness and protected ownership/dry-run. No implicit install/restart/delete/restore; Enterprise excluded, Manual exclusive default. Actual P8 after P7 SOURCE_VERIFIED/integrated CI/READY. 다음 -5.8 부분 A P8.1 Installer 계획.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F01/F11/F12): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P8.1 installer(F01/F12), P8.2 backup/recovery(F01/F11/F12), P8.3 실제 장비 시험 준비 및 인계(F01/F11/F12), P8.4 release candidate readiness(세 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.

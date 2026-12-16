@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
-Status: IN_PROGRESS (10/16; P0.8-1~4 및 -5.1~5.6 DONE, 다음 P0.8-5.7). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (11/16; P0.8-1~4 및 -5.1~5.7 DONE, 다음 P0.8-5.8). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -13,7 +13,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 [task.md](../../../../task.md), [Phase 로드맵](../../PROJECT-ROADMAP.md), [계획 인덱스](../README.md), [구현 상태](../../IMPLEMENTATION-STATUS.md), [세션 로그](../../workflow/SESSION-LOG.md), [SA 인덱스](../../audits/source-analysis/README.md), [위험 등록부](../../audits/RISK-REGISTER.md), [통합 매트릭스](../../INTEGRATION-MATRIX.md), [비교 연구](../../research/README.md), [기능 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [외부 감사](../../audits/EXTERNAL-SOURCE-AUDIT.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), P0.6 Lane 맵/ADR, [P0.7 계획 및 단계별 근거](../P0.7-p1-scope/implement_plan.md), [P1 설계 결정 및 이관](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md), [P0.7 최종 수용 보고서](../../audits/P0.7-CLOSURE.md) 및 [P1 계획](../P1-core/implement_plan.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [Task 경로](../../workflow/TASK-BRANCH-PR-MAP.md), [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md).
 
 ## 구현 우선 시험 정책 (2026-12-16)
-[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, 작성된 기존 계획의 실행 시점 정합화 완료(CI 49676591697 SUCCESS), P2/P3/P4 계획 수용, -5.4/-5.5/-5.6 DONE(계획), -5.7 부분 A~C 작성, 다음 P7.4.
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, 작성된 기존 계획의 실행 시점 정합화 완료(CI 49676591697 SUCCESS), P2/P3/P4 계획 수용, -5.4/-5.5/-5.6/-5.7 DONE(계획), 다음 -5.8 P8.1.
 
 ## Implementation checklist
 
@@ -27,7 +27,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 - [x] P0.8-5.4 — P4 상세 실행 계획 (P4.1~P4.5): [P4 상위 계획](../P4-gateway/implement_plan.md), P3 계획 및 Gateway 계약을 입력으로 Native Gateway, OpenAI/Anthropic/Ollama, auth/SSE/NDJSON·취소·우회 차단, 선택적 LiteLLM 및 권리 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.3.
 - [x] P0.8-5.5 — P5 상세 실행 계획 (P5.1~P5.4): [P5 상위 계획](../P5-registry/implement_plan.md), P1~P4 계획 및 Recipe 계약을 입력으로 불변 Registry/revision/digest, SparkRun import, Forge, provenance/dry-run/atomic activation/rollback 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.4.
 - [x] P0.8-5.6 — P6 상세 실행 계획 (P6.1~P6.5): [P6 상위 계획](../P6-lab/implement_plan.md), P1~P5 계획 및 검증 게이트를 입력으로 고정 workload/benchmark, Tool·Agent Eval, proposal-only Auto-Fix/Optimizer, 격리 및 실패 rollback 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.5.
-- [ ] P0.8-5.7 — P7 상세 실행 계획 (P7.1~P7.4): [P7 상위 계획](../P7-cockpit/implement_plan.md), P1~P6 계획 및 관리·인증 경계를 입력으로 Control API, 역할/CSRF, Cockpit/CLI/Profile, 상태·로그 일치 및 기존 운영 UX 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.6.
+- [x] P0.8-5.7 — P7 상세 실행 계획 (P7.1~P7.4): [P7 상위 계획](../P7-cockpit/implement_plan.md), P1~P6 계획 및 관리·인증 경계를 입력으로 Control API, 역할/CSRF, Cockpit/CLI/Profile, 상태·로그 일치 및 기존 운영 UX 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.6.
 - [ ] P0.8-5.8 — P8 상세 실행 계획 (P8.1~P8.4): [P8 상위 계획](../P8-release/implement_plan.md), P1~P7 계획 및 migration/rollback 설계를 입력으로 설치/갱신/Migration, 백업·복구·삭제 보호, 실기 및 릴리스 준비·P9 이관 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.7.
 - [ ] P0.8-5.9 — P9 집중 검증 상세 계획(P9.1~9.6): [P9 상위](../P9-validation/implement_plan.md), P1~P8 원 시험 이관 register, 전체 unit/contract/CPU/Fake GB10/실기/성능/설치·복구/릴리스 검증과 별도 승인·재검증·수용. 선행: P0.8-5.8.
 - [ ] P0.8-6 — 전체 검증·추적 매트릭스 정합성: P0.7-1 및 P0.8-5.1~5.9의 Phase별 기능/위험/출처/시험 추적을 재사용한다. F01~F12·위험·권리·Task·계약/ADR·정상/부정/회귀시험·증거 연결의 전역 누락과 충돌을 검사하고 필요한 부분만 수정한다. 각 child SA 체크포인트·최소 관련 시험·Phase 수용·G1~G8 및 별도 GB10/운영/릴리스 승인 경계 확인. 선행: P0.8-5.9 및 모든 Phase 계획 수용.
@@ -46,9 +46,9 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-[계획 이력 04](PLAN-HISTORY-04.md) — -5.5 수용~5.7 부분 B 원문 보존(이력 03 연결 유지). -5.7 부분 C [P7.3](../P7-cockpit/P7.3-cli-profiles/implement_plan.md), 입력 f70a260b087595edde716385bbf24912602a897f / CI 49788905368 SUCCESS, CL26/CLI and profile/config/partial receipt, 다음 P7.4.
+[계획 이력 04](PLAN-HISTORY-04.md) — -5.5 수용~5.7 부분 B 원문 보존(이력 03 연결 유지). -5.7 부분 C [P7.3](../P7-cockpit/P7.3-cli-profiles/implement_plan.md), 입력 f70a260b087595edde716385bbf24912602a897f / CI 49788905368 SUCCESS, CL26/CLI and profile/config/partial receipt. 부분 D [P7.4](../P7-cockpit/P7.4-ui-acceptance/implement_plan.md), [P7 수용](../P7-cockpit/P7-PLAN-ACCEPTANCE.md), [위험](../P7-cockpit/P7-RISK-TRACE.md), 입력 0b477dca6d542faa8de6a8dd29cf722c6010189a / CI 49799595559 SUCCESS. -5.7 DONE(계획 4/4, 90 그룹, 20 위험), 다음 -5.8 P8.1.
 
-현재 10/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.6 DONE(계획), 다음 -5.7. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+현재 11/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.7 DONE(계획), 다음 -5.8. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
 | 상세 근거 | 범위 |
 |---|---|

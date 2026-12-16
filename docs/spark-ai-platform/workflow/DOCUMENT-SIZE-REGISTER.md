@@ -82,3 +82,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.7 부분 C
 입력 f70a260b087595edde716385bbf24912602a897f / CI 49788905368 SUCCESS. P0.8 상위 15734→14265 bytes, [계획 이력 04](../plans/P0.8-phase-closure/PLAN-HISTORY-04.md) 2188 bytes; 크기 등록부 15941 bytes에서 [이력 01](DOCUMENT-SIZE-HISTORY-01.md) 3979 bytes 분리. 두 원문 동일 폴더/EXACT. root task.md 15604 bytes, [P7.3 계획](../plans/P7-cockpit/P7.3-cli-profiles/implement_plan.md) 10941 bytes / [계약](../plans/P7-cockpit/P7.3-cli-profiles/CLI-PROFILE-CONTRACT.md) 8261 bytes. 다음 단계 크기 재검토.
+
+## 2026-12-16 P0.8-5.7 계획 수용
+[P7.4](../plans/P7-cockpit/P7.4-ui-acceptance/implement_plan.md) 8003 bytes, [P7 수용](../plans/P7-cockpit/P7-PLAN-ACCEPTANCE.md) 7039 bytes, [위험](../plans/P7-cockpit/P7-RISK-TRACE.md) 6740 bytes. root task.md 15813 bytes, P0.8 상위 14536 bytes; 원 이력 유지, 다음 단계 크기 재검토.
