@@ -88,3 +88,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-17 P0.8-5.9 부분 C
 입력 [고정 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/f38d099171a41188ab4f8aa0b8910860018c9c21). docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md blob 2584f39a06822f0c0bf16cc10730887b017f41a6, 원문 116,119행 → TASK-BRANCH-PR-MAP-HISTORY-03.md, 동일 폴더 원문 EXACT; docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md blob ace1331e7e44706da1b3a42aead72d0a6ce00374, 원문 49,51행 → PLAN-HISTORY-06.md, 동일 폴더 원문 EXACT. 기존 체크리스트/Task 행 유지. [라우팅 이력 03](TASK-BRANCH-PR-MAP-HISTORY-03.md), [계획 이력 06](../plans/P0.8-phase-closure/PLAN-HISTORY-06.md). [P9.3](../plans/P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 계약](../plans/P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 독립 문서. 다음 갱신 시 크기 재검토.
+
+
+## 2026-12-17 P0.8-5.9 부분 D
+[입력 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/b04956feb834c84250e508c98c9944dd0be40c07), 기존 상세 로그 03 14708 bytes 본문 원문 유지 및 다음 링크만 추가, [활성 로그 04](SESSION-LOG-P0.8-04.md) 회전. [P9.4](../plans/P9-validation/P9.4-performance-stability/implement_plan.md) 및 [측정 계약](../plans/P9-validation/P9.4-performance-stability/PERFORMANCE-STABILITY-CONTRACT.md) 독립 문서. Task/상위 계획/CURRENT/라우팅 크기 다음 갱신 전 점검.

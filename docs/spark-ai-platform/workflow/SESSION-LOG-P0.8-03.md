@@ -58,3 +58,5 @@ P0.8-5.9 부분 B [P9.2](../plans/P9-validation/P9.2-cpu-integration/implement_p
 ## 2026-12-17 P0.8-5.9 부분 C
 P0.8-5.9 부분 C [P9.3](../plans/P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 실행 계약](../plans/P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 계획 작성(3/6), 입력 f38d099171a41188ab4f8aa0b8910860018c9c21 / CI 49830078029 SUCCESS. 8 고정 project source/test blob, GV22, HW11+RA4 명시 P9.3 major route 및 P1~P7 보충 variant 추적. ATS unknown legacy success와 새 fail-closed 조건 차이, PLE copy 효과, 단일 runtime authority, health/semantic 및 secret mount 경계 명시. 실제 장비/승인/수치/시험 NOT_RUN/TBD, 운영 NOT_CERTIFIED. 다음 P9.4 성능·안정성 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO.
 Legacy ATS helper unknown returns success, new ATS-required admission positive capability required. Legacy beside/retry not authority, PLE copy may mutate owned copies, health not semantic proof. Read-only mount not confidentiality. No real device access or numerical limits assumed. P9.3 major-route HW11+RA4, supplemental variants -6/-7, actual approval independent; next P9.4 after exact CI.
+
+[다음 상세 로그 04](SESSION-LOG-P0.8-04.md) — P9.4 계획부터 이어서 기록. 기존 본문 유지.
