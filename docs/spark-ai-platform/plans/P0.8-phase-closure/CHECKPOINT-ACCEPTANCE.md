@@ -77,3 +77,6 @@
 단계 -5.6 계획 수용 근거: [P6 계획 수용·추적](../P6-lab/P6-PLAN-ACCEPTANCE.md), 5 child·90 원+14 LA=104 그룹, [2 위험](../P6-lab/P6-RISK-TRACE.md), 최소 검사/P9 이관/P7 scoped read/control intent handoff. 실제 P6 TODO, -5.7/-5.9/-6/-7/-8 재대조.
 
 단계 -5.7 계획 수용 근거: [P7 계획 수용·추적](../P7-cockpit/P7-PLAN-ACCEPTANCE.md), 4 child·76 원+14 CA=90 그룹, [20 위험](../P7-cockpit/P7-RISK-TRACE.md), 최소 검사/P9 이관/P8 immutable profile manifest·config/credential migration·ownership 인계. 실제 P7 TODO, -5.8/-5.9/-6/-7/-8 재대조.
+
+## 2026-12-16 추가 필수 수용 조건
+[최종 평가 및 개별 계획서 원본 연결](FINAL-EVALUATION-AND-SOURCE-LINKS.md): -6 50개 계획별 원본 코드·원본 분석 직접 연결, -7 전수 유효성/의미적 추적 및 누락 검증, -8 P0.8 자체 종합 평가 결과와 시정/차단 근거. 완료 전에 평가 실제 산출물 및 검증 확인. 기존 16 checkpoint 유지, 전수 연결/평가 NOT_RUN.

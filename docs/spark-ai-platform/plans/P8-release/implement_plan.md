@@ -6,7 +6,7 @@ Status: TODO. Dependencies: P7. Scope: SOURCE_ONLY unless separate approval.
 Implement installation, migration and recovery; prepare a release candidate and transfer actual acceptance to P9.
 
 ## Read first
-All prior gates, installer audit and license manifest. [P7 계획 수용 및 P8 인계](../P7-cockpit/P7-PLAN-ACCEPTANCE.md): immutable proposed component manifest/base/diff/rights/approval, config provenance/per-file and peer receipts, session revocation/credential migration, identity readiness and protected ownership/dry-run. No implicit install/restart/delete/restore; Enterprise excluded, Manual exclusive default. Actual P8 after P7 SOURCE_VERIFIED/integrated CI/READY. -5.8 부분 A~B P8.1~2 계획 작성, 다음 P8.3 Hardware preparation.
+All prior gates, installer audit and license manifest. [P7 계획 수용 및 P8 인계](../P7-cockpit/P7-PLAN-ACCEPTANCE.md): immutable proposed component manifest/base/diff/rights/approval, config provenance/per-file and peer receipts, session revocation/credential migration, identity readiness and protected ownership/dry-run. No implicit install/restart/delete/restore; Enterprise excluded, Manual exclusive default. Actual P8 after P7 SOURCE_VERIFIED/integrated CI/READY. -5.8 부분 A~C P8.1~3 계획 작성, 다음 P8.4 Release readiness.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F01/F11/F12): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P8.1 installer(F01/F12), P8.2 backup/recovery(F01/F11/F12), P8.3 실제 장비 시험 준비 및 인계(F01/F11/F12), P8.4 release candidate readiness(세 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
@@ -37,9 +37,9 @@ Start at first unchecked item after dependency verification. Update [master chec
 ## 2026-12-16 시험 시점 및 수용 변경
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 기존 P8.1/2 구현, P8.3/4 ID·branch 및 기존 안전/승인 조건 보존. 실제 P8 소스 수용 SOURCE_VERIFIED 및 이관 기록, 전체 isolated 복구/실기/장시간/설치·복구/릴리스 시험은 P9.2~6. 기존 원 시험 조건은 삭제하지 않고 준비 문서와 P9 상세 계획에 연결한다. 운영 승인 없이 실제 설치·배포·삭제 금지. P8 최종 child P9 계획 평가 및 통합 후 READY, 운영 NOT_CERTIFIED. 원문 [고정 기준](https://github.com/kjlee-inlct/spark-ai-platform/blob/3068a8f68bc25110bcb4f280049dd7bbd362e4c0/docs/spark-ai-platform/plans/P8-release/implement_plan.md).
 
-## 예약 child 상세 계획 (P0.8-5.8 부분 A~B)
+## 예약 child 상세 계획 (P0.8-5.8 부분 A~C)
 - [ ] [P8.1 Installer](P8.1-installer/implement_plan.md) — 계획 작성, 실제 TODO; [설치 계약](P8.1-installer/INSTALL-MIGRATION-CONTRACT.md), P7 선행.
 - [ ] [P8.2 Backup/Recovery](P8.2-backup-recovery/implement_plan.md) — 계획 작성, 실제 TODO; [복구 계약](P8.2-backup-recovery/BACKUP-RECOVERY-CONTRACT.md), P8.1 선행.
-- [ ] P8.3 Hardware preparation — 계획 잔여; P8.2 선행.
+- [ ] [P8.3 Hardware preparation](P8.3-hardware-acceptance/implement_plan.md) — 계획 작성, 실제 TODO; [GB10 절차](P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md), P8.2 선행.
 - [ ] P8.4 Release readiness — 계획 잔여; P8.3 선행.
-실제 수용 체크박스. IN28 source sync/release/device independent, pure plan, ownership and approved staged transaction, legacy preservation, protected data removal delegated P8.2. BR28 manifest/verified isolated restore/ownership/partial receipt and selective cleanup. 2/4(56 그룹), 45 P8 original risks retained, next P8.3, -5.8 미체크.
+실제 수용 체크박스. IN28 source sync/release/device independent, pure plan, ownership and approved staged transaction, legacy preservation, protected data removal delegated P8.2. BR28 manifest/verified isolated restore/ownership/partial receipt and selective cleanup. HW20 trial preparation/P9 execution handoff. 3/4(76 그룹), 45 P8 original risks retained, next P8.4, -5.8 미체크.

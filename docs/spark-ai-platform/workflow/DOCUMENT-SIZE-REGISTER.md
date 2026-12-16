@@ -94,3 +94,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.8 부분 B
 정정 CI 49804140994 SUCCESS. [P8.2 계획](../plans/P8-release/P8.2-backup-recovery/implement_plan.md) 11789 bytes / [계약](../plans/P8-release/P8.2-backup-recovery/BACKUP-RECOVERY-CONTRACT.md) 8041 bytes. root task.md 15327 bytes, P0.8 상위 14956 bytes. 다음 단계 크기 재검토.
+
+## 2026-12-16 P0.8-5.8 부분 C
+[P8.3 계획](../plans/P8-release/P8.3-hardware-acceptance/implement_plan.md) 9683 bytes / [GB10 절차](../plans/P8-release/P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md) 6024 bytes; [최종 평가·원본 연결](../plans/P0.8-phase-closure/FINAL-EVALUATION-AND-SOURCE-LINKS.md) 5943 bytes. root task.md 15660 bytes, P0.8 상위 15430 bytes. 다음 단계 크기 재검토.
