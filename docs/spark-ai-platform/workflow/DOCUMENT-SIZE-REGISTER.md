@@ -79,3 +79,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.4 부분 E — 상위 계획 이력 분할
 입력 13732f339749a4caa546c5d58c0ed4b5ae561597, CI 49722329578 SUCCESS, [대표](../plans/P0.8-phase-closure/implement_plan.md) 15895 → 14445 bytes, [이력 02](../plans/P0.8-phase-closure/PLAN-HISTORY-02.md) 2522 bytes. 원문 blob 413907141f64539d4defd8a15be873c1deacdabc, 49–51행 동일 디렉터리 이동, 변경 전 재결합 EXACT. 기존 이력 보존, 체크리스트 16/16 원 문구 유지(-5.4 체크만 변경). 원격 검증은 새 head 확인.
+
+
+## 2026-12-16 P0.8-5.5 수용 — 상위 계획/라우팅 이력 분할
+입력 cfaf676ad2dfe5acb41436617862b6a13a2e71e9 / CI 49730763046 SUCCESS. [P0.8 대표](../plans/P0.8-phase-closure/implement_plan.md) 14993→14338 bytes, [계획 이력 03](../plans/P0.8-phase-closure/PLAN-HISTORY-03.md) 1051 bytes(원문 L49, blob 13d1e05102e484beec8c939984d57aa0f9c288b7). [라우팅 대표](TASK-BRANCH-PR-MAP.md) 16040→13790 bytes, [라우팅 이력 01](TASK-BRANCH-PR-MAP-HISTORY-01.md) 2653 bytes(원문 L86, blob 7712dc7661b975772891d7ee1f79f4a06697ebdc). 동일 디렉터리 원문 그대로, 기존 상대 링크 유지, 기존 예약 행/Task IDs 불변; 최신 포인터 및 -5.5 체크만 변경. 새 head 원격 원문 비교/CI 확인. 실제 코드/시험 변경 없음.

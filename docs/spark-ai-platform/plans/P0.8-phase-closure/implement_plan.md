@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
-Status: IN_PROGRESS (8/16; P0.8-1~4 및 -5.1~5.4 DONE, 다음 P0.8-5.5). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (9/16; P0.8-1~4 및 -5.1~5.5 DONE, 다음 P0.8-5.6). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -13,7 +13,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 [task.md](../../../../task.md), [Phase 로드맵](../../PROJECT-ROADMAP.md), [계획 인덱스](../README.md), [구현 상태](../../IMPLEMENTATION-STATUS.md), [세션 로그](../../workflow/SESSION-LOG.md), [SA 인덱스](../../audits/source-analysis/README.md), [위험 등록부](../../audits/RISK-REGISTER.md), [통합 매트릭스](../../INTEGRATION-MATRIX.md), [비교 연구](../../research/README.md), [기능 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [외부 감사](../../audits/EXTERNAL-SOURCE-AUDIT.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), P0.6 Lane 맵/ADR, [P0.7 계획 및 단계별 근거](../P0.7-p1-scope/implement_plan.md), [P1 설계 결정 및 이관](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md), [P0.7 최종 수용 보고서](../../audits/P0.7-CLOSURE.md) 및 [P1 계획](../P1-core/implement_plan.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [Task 경로](../../workflow/TASK-BRANCH-PR-MAP.md), [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md).
 
 ## 구현 우선 시험 정책 (2026-12-16)
-[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, 작성된 기존 계획의 실행 시점 정합화 완료(CI 49676591697 SUCCESS), P2/P3/P4 계획 수용, -5.4 DONE(계획), -5.5 부분 A/B/C 작성, 다음 P5.4.
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, 작성된 기존 계획의 실행 시점 정합화 완료(CI 49676591697 SUCCESS), P2/P3/P4 계획 수용, -5.4/-5.5 DONE(계획), 다음 -5.6 P6.1.
 
 ## Implementation checklist
 
@@ -25,7 +25,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 - [x] P0.8-5.2 — P2 상세 실행 계획 (P2.1~P2.4): [P2 상위 계획](../P2-resources/implement_plan.md), P1 계획 및 Resource 계약을 입력으로 GB10 관측/예약, fixed/adaptive/profiled, PLE/ATS·저장소·외부 소유권, Fake GB10 경합·OOM·release 실패 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.1.
 - [x] P0.8-5.3 — P3 상세 실행 계획 (P3.1~P3.5): [P3 상위 계획](../P3-orchestration/implement_plan.md), P2 계획 및 Runtime/Orchestration 계약을 입력으로 단일 authority, journal/lease, drain/release, 전환·취소·경합·재시작·rollback 실패 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.2.
 - [x] P0.8-5.4 — P4 상세 실행 계획 (P4.1~P4.5): [P4 상위 계획](../P4-gateway/implement_plan.md), P3 계획 및 Gateway 계약을 입력으로 Native Gateway, OpenAI/Anthropic/Ollama, auth/SSE/NDJSON·취소·우회 차단, 선택적 LiteLLM 및 권리 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.3.
-- [ ] P0.8-5.5 — P5 상세 실행 계획 (P5.1~P5.4): [P5 상위 계획](../P5-registry/implement_plan.md), P1~P4 계획 및 Recipe 계약을 입력으로 불변 Registry/revision/digest, SparkRun import, Forge, provenance/dry-run/atomic activation/rollback 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.4.
+- [x] P0.8-5.5 — P5 상세 실행 계획 (P5.1~P5.4): [P5 상위 계획](../P5-registry/implement_plan.md), P1~P4 계획 및 Recipe 계약을 입력으로 불변 Registry/revision/digest, SparkRun import, Forge, provenance/dry-run/atomic activation/rollback 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.4.
 - [ ] P0.8-5.6 — P6 상세 실행 계획 (P6.1~P6.5): [P6 상위 계획](../P6-lab/implement_plan.md), P1~P5 계획 및 검증 게이트를 입력으로 고정 workload/benchmark, Tool·Agent Eval, proposal-only Auto-Fix/Optimizer, 격리 및 실패 rollback 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.5.
 - [ ] P0.8-5.7 — P7 상세 실행 계획 (P7.1~P7.4): [P7 상위 계획](../P7-cockpit/implement_plan.md), P1~P6 계획 및 관리·인증 경계를 입력으로 Control API, 역할/CSRF, Cockpit/CLI/Profile, 상태·로그 일치 및 기존 운영 UX 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.6.
 - [ ] P0.8-5.8 — P8 상세 실행 계획 (P8.1~P8.4): [P8 상위 계획](../P8-release/implement_plan.md), P1~P7 계획 및 migration/rollback 설계를 입력으로 설치/갱신/Migration, 백업·복구·삭제 보호, 실기 및 릴리스 준비·P9 이관 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.7.
@@ -46,9 +46,9 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-[P1~P4 부분별 계획 이력 02](PLAN-HISTORY-02.md) — 기존 -5.1~5.4 부분 D 원문 보존. [P1 계획 수용](../P1-core/P1-PLAN-ACCEPTANCE.md), [P2 계획 수용](../P2-resources/P2-PLAN-ACCEPTANCE.md), [P3 계획 수용](../P3-orchestration/P3-PLAN-ACCEPTANCE.md), [P4 계획 수용](../P4-gateway/P4-PLAN-ACCEPTANCE.md) 및 [P4 위험 추적](../P4-gateway/P4-RISK-TRACE.md). -5.4 DONE(계획 5/5, 80 그룹, 10 위험), 입력 13732f339749a4caa546c5d58c0ed4b5ae561597 / CI 49722329578 SUCCESS. -5.5 부분 A [P5.1](../P5-registry/P5.1-registry/implement_plan.md), 입력 5583c3078beb987e379c22caacf4028c437a12f6 / CI 49723759753 SUCCESS, IR18/immutable/CAS/read port. 부분 B [P5.2](../P5-registry/P5.2-sparkrun-import/implement_plan.md), 입력 835ddc77d712da2e5b3f52f82f81913314963823 / CI 49724523839 SUCCESS, SI20/strict import/rights/dry-run. 부분 C [P5.3](../P5-registry/P5.3-recipe-forge/implement_plan.md), 입력 cefefa1427fe26072c00343efb5fdb7e95570458 / CI 49728320164 SUCCESS, FA22/proposal/stage/CAS/rollback, 다음 P5.4.
+[계획 이력 03](PLAN-HISTORY-03.md) — -5.4 수용 및 -5.5 부분 A~C 원문 보존. [P5.4](../P5-registry/P5.4-registry-acceptance/implement_plan.md), [P5 전체 계획 수용](../P5-registry/P5-PLAN-ACCEPTANCE.md) 및 [위험 추적](../P5-registry/P5-RISK-TRACE.md), -5.5 DONE(계획 4/4, 74 그룹, 18 위험), 입력 cfaf676ad2dfe5acb41436617862b6a13a2e71e9 / CI 49730763046 SUCCESS. 다음 -5.6 P6.1.
 
-현재 8/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.4 DONE(계획), 다음 -5.5. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+현재 9/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.5 DONE(계획), 다음 -5.6. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
 | 상세 근거 | 범위 |
 |---|---|
