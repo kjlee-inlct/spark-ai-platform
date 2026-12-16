@@ -56,3 +56,5 @@ SA01-F16→RC-07/LG-03/04, SA01-F25→RC-07/09/EA-03/05/11/12/LG-04, SA04-F10→
 실제 P1 소스 수용: 선행 3 child DONE/통합, P1.4 핵심 필수 검증·전체 시험 이관 register와 SA/F/권리 범위, 실제 closure report, final head CI/검토/충돌/승인. [Git](../../../workflow/GIT-WORKFLOW.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md). P2 평가: 고정 SHA의 [P2 상위](../../P2-resources/implement_plan.md) 및 P2.1~2.4 최종 계획 대비 실제 P1 estimate 단위/identity/freshness/UNKNOWN, cgroup≠GB10 reserve, PLE/ATS·storage/external ownership, API/fake/검증·라우팅/권리/승인, 변경/외부 delta/재개/복구. 항목별 PASS(계획 준비)/CHANGE_REQUIRED/BLOCKED/NOT_APPLICABLE 및 근거. 차이는 정정·재검증, 차단은 담당/해소 조건 기록. P1 수용과 P2 READY 별도, P1 필수 결함은 P1 수용 차단. 통합 후 실제 develop CI 및 READY 전 P2 구현 금지. 현재 P2 상세 계획은 -5.2 책임, 실제 READY 판정 아님.
 ## 6. 계획 증거 및 재개
 [계획 수용·추적](../P1-PLAN-ACCEPTANCE.md) 29/10/9 및 4 child 계획 대조. 실제 manifest/제품/fixture/시험/closure 미생성, 실제 체크박스 전부 미체크. P1.4 실제 착수는 P1.3 통합 후. P0.8 계획 재개는 -5.1 수용 기록 후 -5.2 P2.1, 이후 -6/-7/-8 재검토 유지.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

@@ -88,3 +88,5 @@ P1.3 legacy 선언/읽기 전용 provider, P2 estimate/observation, P3 single Ru
 ## 7. 위험·수용·재개
 SA01-F25 → EA-03/05/11/12, SA04-F10/F14 → EA-01/04/05/06/08/10, SA01-F16/SA08-F05 → RC-07 및 EA-05/11 pin guard. 기존 REVIEW/NOT_RUN 및 CLOSED 범위 유지. R01/R05/I01/I02/D02/D05/B01/B03/B08, R09/B02 G7 등 [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md) 유지, 독립 synthetic path 우선. [차단 판정](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [위험·권리 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). 소스 수용: 양 family distinct 구현 및 10연산/12그룹/관련 RC 명세·필수 핵심 검사 PASS/상세 이관, platform-ci exact head, diff/권한/충돌/차단 검토; P1.4 전체 29 그룹 manifest, 실제 전체 실행 P9.1/2 별도. 실패 시 fail-closed 및 owned 변경만 non-force revert, 기존 legacy/identity/실패 증거 보존. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
 계획 증거: 고정 입력에서 두 원본 blob 재조회 일치 및 10연산/12 EA/2 fixture/직접 위험 연결. signature 및 제한은 후속 소비 요구와 검토할 제안. 실제 구현/시험 NOT_RUN. P0.8-5.1 부분 B, 다음 P1.3 상세 계획, 이후 P1.4/상위 정합성. P1.2 실제 체크박스 전부 미체크, P0.8 통합·P1.1 수용 이후 착수.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

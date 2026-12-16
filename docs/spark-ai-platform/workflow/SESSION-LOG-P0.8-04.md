@@ -16,3 +16,6 @@ Legacy install rc/clone != installed receipt/READY, per-file atomic != transacti
 ## 2026-12-17 P0.8-5.9 부분 F / 계획 수용
 P0.8-5.9 DONE(계획 6/6): [P9.6](../plans/P9-validation/P9.6-release-acceptance/implement_plan.md), [P9 계획 수용](../plans/P9-validation/P9-PLAN-ACCEPTANCE.md). 입력 e8808cf0ccf2a5084af19059b6810781b9f2c32f / CI 49899872799 SUCCESS. 원 572 복합 키/35 child 유지, P9 자체 134 그룹(VL16/IV22/GV22/PV24/RV26/FV24), P9.6 major route 16, 고정 project blob 6개. 실제 variant/권리/실행 가능성 및 50개 원본 연결 -6/-7, 종합 평가 -8. 실제 P1~P9 TODO, 제품/GB10/릴리스 NOT_RUN, 운영 NOT_CERTIFIED. P0.8 13/16, 다음 P0.8-6.
 기존 P7/P8 이력 충돌 정정 head CI policy SUCCESS. 원 등록부 572 고유 복합 키/35 owner, P9.6 major route 16 및 이전 P9 자체 110 ID 표 대조. FV24 계획 명세이며 실제 결과 아님. -6에서는 50개 계획을 분할하여 원본 code/SA 및 요구/위험/시험을 직접 연결, 실제 확인된 근거만 기록.
+
+## 2026-12-17 P0.8-6 부분 A
+P0.8-6 부분 A: [원본 추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md), P1 상위+4 child 5/50 직접 연결(LINKED_WITH_LIMITATIONS). 입력 1ad0392948e5b0516bf3be62e5cc53f64f5460d6 / CI 49902362241 SUCCESS. R-01 13 SAME_BLOB(A=D), B 4 변경/9 동일, R-02 3개 지정 줄, R-03 공개 tree 404(기존 원본/권리·복원 제한 유지). 원 조건/권리·체크리스트 보존. 다음 P2 5개; -6 미체크, P0.8 13/16, 실제 P1~P9 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
