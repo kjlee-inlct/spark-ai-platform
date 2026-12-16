@@ -1,6 +1,6 @@
 # P0.8 체크포인트별 완료 기준
 
-상태: 계획 검토 반영 / SOURCE_ONLY, 7/16. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.3 DONE (입력·정적·분류·공통 계획/P1·P2·P3 상세 계획 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
+상태: 계획 검토 반영 / SOURCE_ONLY, 8/16. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.4 DONE (입력·정적·분류·공통 계획/P1·P2·P3·P4 상세 계획 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
 
 ## 1. 16개 체크포인트 산출물과 종료 기준
 
@@ -69,3 +69,5 @@
 단계 -5.2 계획 수용 근거: [P2 계획 수용·추적](../P2-resources/P2-PLAN-ACCEPTANCE.md), 4 child·31 원+8 RA=39 그룹, 최소 검사·P9 이관/P3 authority 인계. 실제 P2 TODO, -5.3/-5.9/-6/-7/-8 재대조.
 
 단계 -5.3 계획 수용 근거: [P3 계획 수용·추적](../P3-orchestration/P3-PLAN-ACCEPTANCE.md), 5 child·52 원+10 OA=62 그룹, [50 위험](../P3-orchestration/P3-RISK-TRACE.md), 최소 검사 및 P9 이관/P4 request lease 인계. 실제 P3 TODO, -5.4/-5.9/-6/-7/-8 재대조.
+
+단계 -5.4 계획 수용 근거: [P4 계획 수용·추적](../P4-gateway/P4-PLAN-ACCEPTANCE.md), 5 child·68 원+12 GA=80 그룹, [10 위험](../P4-gateway/P4-RISK-TRACE.md), 최소 검사 및 P9 이관/P5 read-only RecipeProvider 인계. 실제 P4 TODO, -5.5/-5.9/-6/-7/-8 재대조.

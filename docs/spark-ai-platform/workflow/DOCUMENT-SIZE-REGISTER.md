@@ -76,3 +76,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P2.3 상세 분리 및 로그 전환
 [대표](../plans/P2-resources/P2.3-ple-storage/implement_plan.md) 11531 bytes, [PLE/저장소](../plans/P2-resources/P2.3-ple-storage/PLE-STORAGE-CONTRACT.md) 13379 bytes, [예약/반환](../plans/P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md) 13197 bytes. 처음부터 분리 작성, 원문 삭제 없음. [로그 01](SESSION-LOG-P0.8-01.md) 16,098 bytes 원본문 유지 + 다음 링크, [로그 02](SESSION-LOG-P0.8-02.md) 1146 bytes. 기준 fea588cb464715d84bc16ccf06b8de503136545e, 기존 이력 01 전체 보존.
+
+## 2026-12-16 P0.8-5.4 부분 E — 상위 계획 이력 분할
+입력 13732f339749a4caa546c5d58c0ed4b5ae561597, CI 49722329578 SUCCESS, [대표](../plans/P0.8-phase-closure/implement_plan.md) 15895 → 14445 bytes, [이력 02](../plans/P0.8-phase-closure/PLAN-HISTORY-02.md) 2522 bytes. 원문 blob 413907141f64539d4defd8a15be873c1deacdabc, 49–51행 동일 디렉터리 이동, 변경 전 재결합 EXACT. 기존 이력 보존, 체크리스트 16/16 원 문구 유지(-5.4 체크만 변경). 원격 검증은 새 head 확인.

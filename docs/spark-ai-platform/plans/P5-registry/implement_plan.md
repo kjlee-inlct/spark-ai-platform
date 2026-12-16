@@ -9,7 +9,7 @@ Status: TODO. Dependencies: P4. Scope: SOURCE_ONLY unless separate approval.
 Registry, secure imports and Recipe Forge.
 
 ## Read first
-contracts/RECIPE.md; external source audit.
+contracts/RECIPE.md; external source audit. [P4 계획 수용 및 P5 인계](../P4-gateway/P4-PLAN-ACCEPTANCE.md)의 P1 RecipeProvider read-only port, immutable recipe/revision/digest/capability/principal visibility; P5 durable reader/writer 분리, alias activation의 active lease identity 보존을 P5.1~4에서 구체화. /tags/show/model list read-only, /ps P3 projection, Gateway inference-side mutation 금지. 실제 P5는 P4 SOURCE_VERIFIED/통합 CI/READY 이후. 다음 -5.5 부분 A P5.1 계획.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F01/F07): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P5.1 registry(F01/F07), P5.2 SparkRun import(F01/F07), P5.3 Forge/activation(F07), P5.4 registry 수용(두 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
