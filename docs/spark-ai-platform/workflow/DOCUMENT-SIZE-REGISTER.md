@@ -95,3 +95,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.7 부분 A
 [P7.1 계획](../plans/P7-cockpit/P7.1-control-api/implement_plan.md) 11521 bytes / [계약](../plans/P7-cockpit/P7.1-control-api/CONTROL-API-CONTRACT.md) 8589 bytes. 신규 처음부터 분리; root task.md 16236 bytes, P0.8 상위 15551 bytes. 다음 변경 전 16 KiB 기준 재검토, 기존 이력 보존.
+
+## 2026-12-16 P0.8-5.7 부분 B
+입력 479e39c20ed51cfcd9a527e69d4d0402764185e1 / CI 49787596541 SUCCESS. root task.md 16236→15434 bytes; [Task 이력 04](TASK-HISTORY-04.md) 1603 bytes, 6 원문 요약(L38,49,61,73,84,95) 링크 재기준화/역변환 EXACT, canonical Task 행/규칙 보존. [P7.2 계획](../plans/P7-cockpit/P7.2-cockpit/implement_plan.md) 11828 bytes / [계약](../plans/P7-cockpit/P7.2-cockpit/COCKPIT-VIEW-CONTRACT.md) 7682 bytes. P0.8 상위 15734 bytes; 다음 단계 상위/크기 등록부 분할 재검토.

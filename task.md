@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 10/16 (P0.8-1~4 및 -5.1~5.6 DONE(계획); -5.7 부분 A P7.1 계획 작성; 다음 P7.2) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 10/16 (P0.8-1~4 및 -5.1~5.6 DONE(계획); -5.7 부분 A~B P7.1~2 계획 작성; 다음 P7.3) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -35,8 +35,6 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [ ] | P1.3 | Legacy Lane adapters | TODO | P1.2 | [plan](docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md) | `refactor/p1.3-lane-adapters` | Reserved |
 | [ ] | P1.4 | Core acceptance | TODO | P1.3 | [plan](docs/spark-ai-platform/plans/P1-core/P1.4-core-acceptance/implement_plan.md) | `test/p1.4-core-acceptance` | Reserved |
 
-P1.1~1.4 계획 4/4 작성, P0.8-5.1 DONE(계획만), 실제 P1 및 child는 모두 TODO. P1.1 선행 P0.8 수용·통합/READY 조건은 상세 계획에서 유지.
-
 ## P2 예약 child (계획 4/4 작성, 실제 착수 금지)
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
@@ -45,8 +43,6 @@ P1.1~1.4 계획 4/4 작성, P0.8-5.1 DONE(계획만), 실제 P1 및 child는 모
 | [ ] | P2.2 | Memory policy and unified accounting | TODO | P2.1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md) | `feat/p2.2-memory-policy` | Reserved |
 | [ ] | P2.3 | PLE, ATS, storage and reservation/release | TODO | P2.2 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md) | `feat/p2.3-ple-storage` | Reserved |
 | [ ] | P2.4 | Fake GB10 resource acceptance | TODO | P2.3 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md) | `test/p2.4-resource-acceptance` | Reserved |
-
-P2.1~2.4 계획 4/4, [P2 계획 수용](docs/spark-ai-platform/plans/P2-resources/P2-PLAN-ACCEPTANCE.md), -5.2 DONE(계획만). 실제 P2/child TODO. P1 소스 수용·통합/READY 선행. 다음 -5.3.
 
 ## P3 예약 child (계획 작성 완료, 실제 착수 금지)
 
@@ -58,8 +54,6 @@ P2.1~2.4 계획 4/4, [P2 계획 수용](docs/spark-ai-platform/plans/P2-resource
 | [ ] | P3.4 | Pin priority and TTL | TODO | P3.3 | [plan](docs/spark-ai-platform/plans/P3-orchestration/P3.4-pin-ttl/implement_plan.md) | `feat/p3.4-pin-ttl` | Reserved |
 | [ ] | P3.5 | Runtime recovery and concurrency acceptance | TODO | P3.4 | [plan](docs/spark-ai-platform/plans/P3-orchestration/P3.5-runtime-acceptance/implement_plan.md) | `test/p3.5-runtime-acceptance` | Reserved |
 
-P3.1~3.5 계획 5/5 작성, [P3 계획 수용](docs/spark-ai-platform/plans/P3-orchestration/P3-PLAN-ACCEPTANCE.md), 실제 TODO. P2 소스 수용·통합/READY 선행. P0.8-5.3 DONE(계획).
-
 ## P4 예약 child (계획 작성 중, 실제 착수 금지)
 
 | Done | ID | Task | Status | Dependencies | Plan | Branch | PR |
@@ -70,8 +64,6 @@ P3.1~3.5 계획 5/5 작성, [P3 계획 수용](docs/spark-ai-platform/plans/P3-o
 | [ ] | P4.4 | Optional LiteLLM integration | TODO | P4.3 | [plan](docs/spark-ai-platform/plans/P4-gateway/P4.4-litellm-integration/implement_plan.md) | `feat/p4.4-litellm-integration` | Reserved |
 | [ ] | P4.5 | Gateway acceptance | TODO | P4.4 | [plan](docs/spark-ai-platform/plans/P4-gateway/P4.5-gateway-acceptance/implement_plan.md) | `test/p4.5-gateway-acceptance` | Reserved |
 
-P4.1~4.5 계획 5/5 작성, [P4 계획 수용](docs/spark-ai-platform/plans/P4-gateway/P4-PLAN-ACCEPTANCE.md), 실제 TODO. P3 소스 수용·통합/READY 선행. P0.8-5.4 DONE(계획).
-
 ## P5 예약 child (계획 작성 중, 실제 착수 금지)
 
 | Done | ID | Task | Status | Dependencies | Plan | Branch | PR |
@@ -80,8 +72,6 @@ P4.1~4.5 계획 5/5 작성, [P4 계획 수용](docs/spark-ai-platform/plans/P4-g
 | [ ] | P5.2 | Safe SparkRun import | TODO | P5.1 | [plan](docs/spark-ai-platform/plans/P5-registry/P5.2-sparkrun-import/implement_plan.md) | `feat/p5.2-sparkrun-import` | Reserved |
 | [ ] | P5.3 | Recipe Forge and activation | TODO | P5.2 | [plan](docs/spark-ai-platform/plans/P5-registry/P5.3-recipe-forge/implement_plan.md) | `feat/p5.3-recipe-forge` | Reserved |
 | [ ] | P5.4 | Registry acceptance | TODO | P5.3 | [plan](docs/spark-ai-platform/plans/P5-registry/P5.4-registry-acceptance/implement_plan.md) | `test/p5.4-registry-acceptance` | Reserved |
-
-P5.1~5.4 계획 4/4 작성, [P5 계획 수용](docs/spark-ai-platform/plans/P5-registry/P5-PLAN-ACCEPTANCE.md), 실제 TODO. P4 소스 수용·통합/READY 선행. P0.8-5.5 DONE(계획).
 
 ## P6 예약 Child 상세 계획
 | Done | Task | 내용 | 상태 | 선행 | Plan | Branch | PR |
@@ -92,14 +82,13 @@ P5.1~5.4 계획 4/4 작성, [P5 계획 수용](docs/spark-ai-platform/plans/P5-r
 | [ ] | P6.4 | Proposal-only Optimizer | TODO | P6.3 | [plan](docs/spark-ai-platform/plans/P6-lab/P6.4-optimizer/implement_plan.md) | `feat/p6.4-optimizer` | Reserved |
 | [ ] | P6.5 | AI Lab acceptance | TODO | P6.4 | [plan](docs/spark-ai-platform/plans/P6-lab/P6.5-lab-acceptance/implement_plan.md) | `test/p6.5-lab-acceptance` | Reserved |
 
-P6.1~6.5 계획 5/5 작성, [P6 계획 수용](docs/spark-ai-platform/plans/P6-lab/P6-PLAN-ACCEPTANCE.md), 실제 TODO. P5 소스 수용·통합/READY 선행. P0.8-5.6 DONE(계획).
-
 ## P7 예약 Child 상세 계획
 | Done | Task | 내용 | 상태 | 선행 | Plan | Branch | PR |
 |---|---|---|---|---|---|---|---|
 | [ ] | P7.1 | Control API and authentication | TODO | P6 | [plan](docs/spark-ai-platform/plans/P7-cockpit/P7.1-control-api/implement_plan.md) | `feat/p7.1-control-api` | Reserved |
+| [ ] | P7.2 | Cockpit UI | TODO | P7.1 | [plan](docs/spark-ai-platform/plans/P7-cockpit/P7.2-cockpit/implement_plan.md) | `feat/p7.2-cockpit` | Reserved |
 
-P7.1 계획 작성, 실제 TODO. P7.2~4 예약 유지, P6 소스 수용·통합/READY 선행. -5.7 미체크.
+P7.1~2 계획 작성, 실제 TODO. P7.3~4 예약 유지, P6 소스 수용·통합/READY 선행. -5.7 미체크.
 
 ## P9 예약 및 시험 정책 (2026-12-16)
 [구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 및 [P9 상위 계획](docs/spark-ai-platform/plans/P9-validation/implement_plan.md). P1~P8 SOURCE_VERIFIED/TEST_DEFERRED 후 P9 집중 검증. P8.3/4 실기 및 릴리스 준비·인계, 원 시험 실행/승인 P9.3~6. P9.1~6 예약은 라우팅 문서, -5.9에서 독립 계획 및 Task 등록. 기존 35 child 보존 + 6 = 41, parent 9개, 계획 50개. P0.8 기존 15개 + -5.9 = 16개, 10/16. 실제 P1~P9 TODO.
@@ -145,4 +134,4 @@ See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 
 
 ## 이전 Task 상세 이력 (원문 보존)
-[TASK-HISTORY-03](docs/spark-ai-platform/workflow/TASK-HISTORY-03.md) — 기존 P0.4 종료 및 분할 이력 원문 보존, 이전 01/02 연결 유지.
+[TASK-HISTORY-03](docs/spark-ai-platform/workflow/TASK-HISTORY-03.md) — 기존 P0.4 종료 및 분할 이력 원문 보존, 이전 01/02 연결 유지. [TASK-HISTORY-04](docs/spark-ai-platform/workflow/TASK-HISTORY-04.md) — P1~P6 계획 수용 요약 원문 보존; 실제 TODO 및 선행 게이트 유지.
