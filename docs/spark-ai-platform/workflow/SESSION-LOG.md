@@ -20,3 +20,5 @@ P0.7 PR #8 MERGED, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 4938390
 [P0.8 인덱스 상세 이력 01](SESSION-LOG-HISTORY-P0.8-INDEX-01.md): 분할 입력 a47d58b0dd645dc72017585537817e51cc4747fd, blob 4fb299464e8567cbb09c784e8678ab72c187e482, 원문 21행~EOF 동일 폴더 이동, 재결합 EXACT. [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/a47d58b0dd645dc72017585537817e51cc4747fd/docs/spark-ai-platform/workflow/SESSION-LOG.md).
 
 2026-12-17 P0.8-6 부분 D: [추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P4 상위+5 child, 누적 22/50. 입력 a47d58b0dd645dc72017585537817e51cc4747fd / CI 49921361841 SUCCESS. R-01 A=B=D 14/14, R-02 server.py 지정 줄, R-03 complexity_hook contents 404 및 기존 G7/복원 제한. F05/F06, 80 그룹·10 위험, optional OFF/공식 API·dependency pin 미확정 유지. 다음 P5 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED. [상세 로그](SESSION-LOG-P0.8-04.md).
+
+2026-12-17 P0.8-6 부분 E: P5 5개, 누적 27/50, 다음 P6. [상세 로그](SESSION-LOG-P0.8-04.md), [추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).

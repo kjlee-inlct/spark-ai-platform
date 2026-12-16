@@ -8,12 +8,12 @@
 | P2 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P2-resources/SOURCE-REFERENCES.md) |
 | P3 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P3-orchestration/SOURCE-REFERENCES.md) |
 | P4 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P4-gateway/SOURCE-REFERENCES.md) |
-| P5 | 5 | 0 | TODO |
+| P5 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P5-registry/SOURCE-REFERENCES.md) |
 | P6 | 6 | 0 | TODO |
 | P7 | 5 | 0 | TODO |
 | P8 | 5 | 0 | TODO |
 | P9 | 7 | 0 | TODO |
-| 합계 | 50 | 22 | -6 미체크, -7 전수 검증 미실행 |
+| 합계 | 50 | 27 | -6 미체크, -7 전수 검증 미실행 |
 
 ## 부분 A — P1
 - P1: [계획](../P1-core/implement_plan.md), [원본·분석](../P1-core/SOURCE-REFERENCES.md)
@@ -49,5 +49,13 @@ R-01 16 고유 source/test A=D SAME_BLOB, B 12 동일/4 비동일(run.sh/switch-
 - P4.5: [계획](../P4-gateway/P4.5-gateway-acceptance/implement_plan.md), [원본·분석](../P4-gateway/P4.5-gateway-acceptance/SOURCE-REFERENCES.md)
 R-01 14 고유 source/test A=B=D SAME_BLOB, R-02 server.py L2240~2355 직접 조회. R-03 complexity_hook contents 404, 기존 5 후보 기록/원본 분석 재사용, G7/복원 UNKNOWN. NG16+PA18+OL18+LGW16+GA12=80, [10 위험](../P4-gateway/P4-RISK-TRACE.md), [P9 이관](../P4-gateway/P4-PLAN-ACCEPTANCE.md), F05/F06. Native default, optional OFF, 공식 API/client 및 외부 dependency pin/rights 미확정(실제 착수/채택 전 담당 검증). -7 전수 의미/줄 확인 별도.
 
+## 부분 E — P5
+- P5: [계획](../P5-registry/implement_plan.md), [원본·분석](../P5-registry/SOURCE-REFERENCES.md)
+- P5.1: [계획](../P5-registry/P5.1-registry/implement_plan.md), [원본·분석](../P5-registry/P5.1-registry/SOURCE-REFERENCES.md)
+- P5.2: [계획](../P5-registry/P5.2-sparkrun-import/implement_plan.md), [원본·분석](../P5-registry/P5.2-sparkrun-import/SOURCE-REFERENCES.md)
+- P5.3: [계획](../P5-registry/P5.3-recipe-forge/implement_plan.md), [원본·분석](../P5-registry/P5.3-recipe-forge/SOURCE-REFERENCES.md)
+- P5.4: [계획](../P5-registry/P5.4-registry-acceptance/implement_plan.md), [원본·분석](../P5-registry/P5.4-registry-acceptance/SOURCE-REFERENCES.md)
+R-01 6 고유 source/test A=B=D SAME_BLOB, R-02 6 및 official SparkRun 6 fixed blob tree 일치(기존 -5.5 직접 본문 근거 재사용). R-03 recipe_tool contents 404, 기존 converter/test 감사 근거 연결. G7/복원 UNKNOWN, YAML parser/권리 조건 유지. IR18+SI20+FA22+RA14=74, [18 위험](../P5-registry/P5-RISK-TRACE.md), [P9 이관](../P5-registry/P5-PLAN-ACCEPTANCE.md), F01/F07. 신규 포팅/실제 dependency 채택 없음. -7 전수 의미/줄 확인 별도.
+
 ## 잔여 및 재개
-다음 P5 상위 + P5.1~4; 잔여 P5~P9 28개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
+다음 P6 상위 + P6.1~5; 잔여 P6~P9 23개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).

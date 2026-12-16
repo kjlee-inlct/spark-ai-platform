@@ -40,3 +40,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 - [ ] [P5.3 Forge/activation](P5.3-recipe-forge/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P5.3-recipe-forge/FORGE-ACTIVATION-CONTRACT.md), P5.2 선행.
 - [ ] [P5.4 Registry acceptance](P5.4-registry-acceptance/implement_plan.md) — 계획 작성, 실제 TODO; P5.3 선행.
 실제 수용 체크박스. P5.1 IR18, P1 canonical identity, durable immutable SQLite candidate, scoped reader/internal writer/CAS, separate P3 journal and conservative references, actual activation P5.3. P5.2 SI20, strict versioned subset, parser rights, no-effect dry-run and separately authorized immutable registration, no activation. P5.3 FA22, proposal-only Forge, scoped stage/P3 prepare/P2 reservation, immutable manifest and atomic catalog CAS, snapshot/rollback/reconcile, runtime separate. P5.4 RA14, 74-group manifest/18 risks/rights/P9, P6 proposal-only/evidence handoff. 4/4(74 그룹), -5.5 DONE(계획), 실제 모든 체크박스 유지. 다음 -5.6 P6.1.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

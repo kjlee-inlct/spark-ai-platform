@@ -28,3 +28,6 @@ P0.8-6 부분 C: [추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-IND
 
 ## 2026-12-17 P0.8-6 부분 D
 P0.8-6 부분 D: [추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P4 상위+5 child, 누적 22/50. 입력 a47d58b0dd645dc72017585537817e51cc4747fd / CI 49921361841 SUCCESS. R-01 A=B=D 14/14, R-02 server.py 지정 줄, R-03 complexity_hook contents 404 및 기존 G7/복원 제한. F05/F06, 80 그룹·10 위험, optional OFF/공식 API·dependency pin 미확정 유지. 다음 P5 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-17 P0.8-6 부분 E
+P0.8-6 부분 E: [추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P5 상위+4 child, 누적 27/50. 입력 d14168a0105dd2defd3e1c83ec77e50506c67e35 / CI 49923860797 SUCCESS. R-01 A=B=D 6/6, R-02 6 및 official SparkRun 6 고정 tree blob 일치(기존 줄 근거), R-03 recipe_tool contents 404/기존 G7·복원 제한. F01/F07, 74 그룹·18 위험, YAML 및 실제 채택 조건 유지. 다음 P6 6개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.

@@ -46,3 +46,5 @@ RA14 added, original 60 retained. P9.1/2 all variants, P9.3 separately approved 
 
 ## 5. 수용/rollback/인계
 [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증](../../../workflow/VERIFICATION-GATES.md), [시험](../../../workflow/TESTING-STANDARD.md), [Git](../../../workflow/GIT-WORKFLOW.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [위험](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 18 risks retain original REVIEW/NOT_RUN; no actual closure. F01/F07 all original candidate/gates remain; R09/G7/B02 and R-03 restore UNKNOWN; YAML dependency and supported subset conditional. P6 consumes pinned recipe/engine/model/artifact/plan and workload identity, immutable receipts, read-only catalog and proposal-only Forge; no direct writer/activation/runtime bypass. P3 only execution/admission; P2 resource evidence; P6 isolated authorized trial and quality/performance regression, no actual execution here. Git owned non-force revert only; operational restore separate P8/P9. Plan acceptance P0.8-5.5 only; actual P5 TODO.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)
