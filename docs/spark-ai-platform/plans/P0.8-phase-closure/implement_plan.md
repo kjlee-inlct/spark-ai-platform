@@ -13,7 +13,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 [task.md](../../../../task.md), [Phase 로드맵](../../PROJECT-ROADMAP.md), [계획 인덱스](../README.md), [구현 상태](../../IMPLEMENTATION-STATUS.md), [세션 로그](../../workflow/SESSION-LOG.md), [SA 인덱스](../../audits/source-analysis/README.md), [위험 등록부](../../audits/RISK-REGISTER.md), [통합 매트릭스](../../INTEGRATION-MATRIX.md), [비교 연구](../../research/README.md), [기능 추적표](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [외부 감사](../../audits/EXTERNAL-SOURCE-AUDIT.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), P0.6 Lane 맵/ADR, [P0.7 계획 및 단계별 근거](../P0.7-p1-scope/implement_plan.md), [P1 설계 결정 및 이관](../P0.7-p1-scope/P1-DESIGN-HANDOFF.md), [P0.7 최종 수용 보고서](../../audits/P0.7-CLOSURE.md) 및 [P1 계획](../P1-core/implement_plan.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [Task 경로](../../workflow/TASK-BRANCH-PR-MAP.md), [문서 규약](../../workflow/DOCUMENTATION-STANDARD.md).
 
 ## 구현 우선 시험 정책 (2026-12-16)
-[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, 작성된 기존 계획의 실행 시점 정합화 완료(CI 49676591697 SUCCESS), 다음 P2.2.
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. 기존 P1~P8 원 시험 ID/합격 조건 보존, 소스 수용 및 최소 필수 검증과 P9 집중 시험 분리. -5.9 신규, 총 16개 checkpoint/41 child/50 계획. -5.1 명세 수용 유지, 작성된 기존 계획의 실행 시점 정합화 완료(CI 49676591697 SUCCESS), 다음 P2.3.
 
 ## Implementation checklist
 
@@ -48,7 +48,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 P0.8-5.1 DONE(계획) — [P1 상위 및 4 child](../P1-core/implement_plan.md), [계획 수용·추적](../P1-core/P1-PLAN-ACCEPTANCE.md), 29 그룹/10 연산/9 모듈, 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2 / CI 49660125768 SUCCESS. 다음 -5.2 P2 상세 계획. 실제 구현/시험 NOT_RUN, 후속 재검토 유지.
 
-P0.8-5.2 부분 A — [P2.1 관측 계획](../P2-resources/P2.1-resource-observation/implement_plan.md), 입력 b7ea0964c63e50958a333ae63f004d13a773866d / CI 49662582930 SUCCESS. 5 source blob, typed snapshot/freshness/ownership 및 RO 8 그룹 후보. 다음 P2.2; P2.3/2.4/상위 수용 잔여, -5.2 미체크.
+P0.8-5.2 부분 A — [P2.1 관측 계획](../P2-resources/P2.1-resource-observation/implement_plan.md), 입력 b7ea0964c63e50958a333ae63f004d13a773866d / CI 49662582930 SUCCESS. 5 source blob, typed snapshot/freshness/ownership 및 RO 8 그룹 후보. 이후 부분 B 작성. P0.8-5.2 부분 B — [P2.2 메모리 정책](../P2-resources/P2.2-memory-policy/implement_plan.md), [상세 계약](../P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), 입력 89b684f81067336096bc28d0e1bd8ff926f57580 / CI 49676815393 SUCCESS. 8 blob, single UMA accounting, 3 정책, MP 10 그룹 후보, P9 이관. 다음 P2.3; P2.4/상위 수용 잔여, -5.2 미체크.
 
 현재 5/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1 DONE, 다음 -5.2. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 

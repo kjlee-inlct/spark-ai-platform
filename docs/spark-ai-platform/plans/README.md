@@ -11,7 +11,7 @@ Each task has a stable folder and implement_plan.md. [Master checklist](../../..
 - [P0.7 — P1 scope and acceptance](P0.7-p1-scope/implement_plan.md) — DONE 7/7 ([종료 보고서](../audits/P0.7-CLOSURE.md), PR #8 MERGED)
 - [P0.8 — Phase 0 closure and P1–P9 execution planning](P0.8-phase-closure/implement_plan.md) — [공통 규칙](P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [외부 갱신](P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [공통 구현 경계](P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [보존·갱신 경계](P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md), [계획 이력 01](P0.8-phase-closure/PLAN-HISTORY-01.md)
 - [P1 — Recipe and engine adapters](P1-core/implement_plan.md) — [P1.1](P1-core/P1.1-recipe-schema/implement_plan.md) (계획 작성, TODO), [P1.2](P1-core/P1.2-engine-contract/implement_plan.md) (계획 작성, TODO), [P1.3](P1-core/P1.3-lane-adapters/implement_plan.md) (계획 작성, TODO), [P1.4](P1-core/P1.4-core-acceptance/implement_plan.md) (계획 작성, TODO); [P1 계획 수용·추적](P1-core/P1-PLAN-ACCEPTANCE.md) -5.1 DONE, P1 실제 TODO.
-- [P2 — GB10 resource manager](P2-resources/implement_plan.md) — [P2.1](P2-resources/P2.1-resource-observation/implement_plan.md) (계획 작성, TODO); P2.2~2.4 계획 잔여.
+- [P2 — GB10 resource manager](P2-resources/implement_plan.md) — [P2.1](P2-resources/P2.1-resource-observation/implement_plan.md) (계획 작성, TODO); [P2.2](P2-resources/P2.2-memory-policy/implement_plan.md) (계획 작성, TODO), [메모리 계약](P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md); P2.3~2.4 계획 잔여.
 - [P3 — Runtime and orchestration](P3-orchestration/implement_plan.md)
 - [P4 — Gateway and protocols](P4-gateway/implement_plan.md)
 - [P5 — Registry and Forge](P5-registry/implement_plan.md)

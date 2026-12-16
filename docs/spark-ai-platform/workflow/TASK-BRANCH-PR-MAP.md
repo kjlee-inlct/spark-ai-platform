@@ -83,7 +83,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P9.5 | `test/p9.5-install-recovery` | [P9.5] test: 설치 및 복구 시험 | P9.4 |
 | P9.6 | `docs/p9.6-release-acceptance` | [P9.6] docs: 최종 검증 및 릴리스 수용 | P9.5 |
 
-P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. -5.2 부분 A [P2.1 관측](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 계획 작성, P1 전체 수용·통합/READY 선행 유지. 다음 P2.2 계획.
+P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. -5.2 부분 A [P2.1 관측](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 계획 작성, P1 전체 수용·통합/READY 선행 유지. 부분 B [P2.2](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 작성, P2.1 선행 소스 수용/통합. 다음 P2.3 계획.
 
 ## PR tracking record
 For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.

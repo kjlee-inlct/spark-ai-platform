@@ -72,3 +72,6 @@
 - 입력 3068a8f68bc25110bcb4f280049dd7bbd362e4c0 / CI 49665840090 SUCCESS. 사용자 요청으로 [구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md) 및 [P9 상위](../plans/P9-validation/implement_plan.md) 예약, 정책 commit 21973b5984c349fe70efe109844805d7d3347441. 필수 platform-ci/최소 핵심 및 안전 검증 유지, 상세/전체 실행 P9 이관. 기존 ID/원 시험/권리/FAIL 보존. P8.3/4 준비·인계. P0.8-5.9 추가, 5/16, 41 child/50 plans. 기존 상세 계획 시점 정합화 후 P2.2 재개, P1~P9 실제 TODO, 제품/fixture/GB10 NOT_RUN. P9 상세 6 child는 -5.9, -6/-7/-8 재검토. 최신 CI 원격 확인.
 
 - 정책 정합화 checkpoint c791d5f3e124fe885e89f9d7c42f600714f5ccf9, CI 49676591697 SUCCESS. P1~P8 상위 및 작성된 P1.1~1.4/P2.1 상세 실행 시점·최소 시험/이관 책임 조정, 원 P1 29 ID 보존, task 24/24·DAG 24, child 예약 41/41 고유, P0.8 체크포인트 16/5 완료. 계획 상세 분할 및 크기 등록부 갱신. P9 상위 예약, 상세 6 child는 -5.9에서 작성; P2.2 재개. 제품/실기 미실행. 최신 head CI는 원격 확인.
+
+## 2026-12-16 — P0.8-5.2 부분 B
+- 입력 89b684f81067336096bc28d0e1bd8ff926f57580 / CI 49676815393 SUCCESS. [P2.2](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 및 [메모리 정책 상세](../plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), 8 고정 blob 직접 조회 및 R-01/02/03 기존 보존 분석 대조. Fixed/Adaptive/Profiled, checked component/lifetime, single UMA pool A-R-L-X, unknown/pressure/owner fail-closed, read-only ledger/proposal vs P3 durable authority. MP-01~10 후보, 최소 핵심 시험/전체 P9 이관. 실제 제품/시험/실기 NOT_RUN, 전체 5/16, 다음 P2.3. R09/G7/B02·B03 및 실제 승인 조건 유지. 최신 CI 원격 확인.

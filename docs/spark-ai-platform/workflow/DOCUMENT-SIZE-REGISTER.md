@@ -70,3 +70,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 ## 2026-12-16 정책 반영 중 상세 분할
 기준 e89c2aca4022d823c0d47a4a6ef372b98ac332c3, 동일 디렉터리 원문 이동·정책 조정 후 재결합 EXACT.
 - [공통 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md) 13304 bytes, [교차 의존](../plans/P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md) 5066 bytes, 원문 17766 bytes 재결합 EXACT.
+
+## 2026-12-16 P2.2 계획 상세 분리
+[대표](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 11220 bytes, [상세](../plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md) 16248 bytes. 처음부터 계약/실행 계획 분리, 원문 이동 또는 삭제 없음. P0.8 로그/상위 문서는 16 KiB 기준 확인.
