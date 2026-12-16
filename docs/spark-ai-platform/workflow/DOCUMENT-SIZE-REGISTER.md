@@ -89,12 +89,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 ## 2026-12-17 P0.8-5.9 부분 C
 입력 [고정 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/f38d099171a41188ab4f8aa0b8910860018c9c21). docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md blob 2584f39a06822f0c0bf16cc10730887b017f41a6, 원문 116,119행 → TASK-BRANCH-PR-MAP-HISTORY-03.md, 동일 폴더 원문 EXACT; docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md blob ace1331e7e44706da1b3a42aead72d0a6ce00374, 원문 49,51행 → PLAN-HISTORY-06.md, 동일 폴더 원문 EXACT. 기존 체크리스트/Task 행 유지. [라우팅 이력 03](TASK-BRANCH-PR-MAP-HISTORY-03.md), [계획 이력 06](../plans/P0.8-phase-closure/PLAN-HISTORY-06.md). [P9.3](../plans/P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 계약](../plans/P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 독립 문서. 다음 갱신 시 크기 재검토.
 
+[문서 크기 이력 03](DOCUMENT-SIZE-HISTORY-03.md) — 입력 a47d58b0dd645dc72017585537817e51cc4747fd, blob f5b91f7bc766028961d04256b6c821dd2e8074cb, 원문 93행~EOF 동일 폴더, EXACT.
 
-## 2026-12-17 P0.8-5.9 부분 D
-[입력 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/b04956feb834c84250e508c98c9944dd0be40c07), 기존 상세 로그 03 14708 bytes 본문 원문 유지 및 다음 링크만 추가, [활성 로그 04](SESSION-LOG-P0.8-04.md) 회전. [P9.4](../plans/P9-validation/P9.4-performance-stability/implement_plan.md) 및 [측정 계약](../plans/P9-validation/P9.4-performance-stability/PERFORMANCE-STABILITY-CONTRACT.md) 독립 문서. Task/상위 계획/CURRENT/라우팅 크기 다음 갱신 전 점검.
-
-
-## 2026-12-17 P0.8-5.9 부분 E
-입력 [고정 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/41f043a3fbf0234e0f53cd26ee8122dc8913e156). task.md blob 6dd77f65b17c36758e683357a6b49508d9d7058b, 원문 104행 → TASK-HISTORY-06.md, 재결합 EXACT; docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md blob 736ebac0fd837f3c4549741de303dd23c0c7d10e, 원문 122,125행 → TASK-BRANCH-PR-MAP-HISTORY-04.md, 재결합 EXACT; docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md blob 62b135f88a2df7f95f9f2ef8a9f828f63084f992, 원문 49,51행 → PLAN-HISTORY-07.md, 재결합 EXACT; docs/spark-ai-platform/workflow/CURRENT.md blob 7e5d9f2bf2f76dd9e06ff7fa4173a137be52cf1e, 원문 12,13,14,15행 → CURRENT-HISTORY-P0.8-01.md, 재결합 EXACT. Task 원문 상대 링크 재기준화(역변환 EXACT), 나머지 동일 폴더 원문. [P9.5](../plans/P9-validation/P9.5-install-recovery/implement_plan.md) 및 [실행 계약](../plans/P9-validation/P9.5-install-recovery/INSTALL-RECOVERY-EXECUTION-CONTRACT.md) 독립 문서. 원 Task 행/체크리스트 보존. 다음 갱신 시 크기 확인.
-
-정정: 직전 c7458f523189369c96db34407fb82487654fd60c의 이력 이름 충돌로 기존 TASK-HISTORY-05.md(P7) 덮어쓰기 발생. 입력 41f043a3fbf0234e0f53cd26ee8122dc8913e156 blob 83247c00cae6c71ce8477915fad9721e0b6c820d 원문을 동일 경로에 완전 복원하고 P8 신규 이력을 TASK-HISTORY-06.md로 분리. Task 행 및 체크리스트 변경 없음.
+## 2026-12-17 P0.8-6 부분 D
+[세션 로그 인덱스 분할](SESSION-LOG-HISTORY-P0.8-INDEX-01.md): 입력 a47d58b0dd645dc72017585537817e51cc4747fd, blob 4fb299464e8567cbb09c784e8678ab72c187e482, 원문 21행~EOF 동일 폴더, EXACT. [대표 인덱스](SESSION-LOG.md) 및 활성 로그 04 유지. P4 6개 원본 근거 독립 문서. 다음 갱신 전 크기 검사.

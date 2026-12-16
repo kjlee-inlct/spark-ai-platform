@@ -7,13 +7,13 @@
 | P1 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P1-core/SOURCE-REFERENCES.md) |
 | P2 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P2-resources/SOURCE-REFERENCES.md) |
 | P3 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P3-orchestration/SOURCE-REFERENCES.md) |
-| P4 | 6 | 0 | TODO |
+| P4 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P4-gateway/SOURCE-REFERENCES.md) |
 | P5 | 5 | 0 | TODO |
 | P6 | 6 | 0 | TODO |
 | P7 | 5 | 0 | TODO |
 | P8 | 5 | 0 | TODO |
 | P9 | 7 | 0 | TODO |
-| 합계 | 50 | 16 | -6 미체크, -7 전수 검증 미실행 |
+| 합계 | 50 | 22 | -6 미체크, -7 전수 검증 미실행 |
 
 ## 부분 A — P1
 - P1: [계획](../P1-core/implement_plan.md), [원본·분석](../P1-core/SOURCE-REFERENCES.md)
@@ -40,5 +40,14 @@ R-01 15 고유 경로(12 code/test + 3 보고 문서) A=B=D SAME_BLOB; R-02 host
 - P3.5: [계획](../P3-orchestration/P3.5-runtime-acceptance/implement_plan.md), [원본·분석](../P3-orchestration/P3.5-runtime-acceptance/SOURCE-REFERENCES.md)
 R-01 16 고유 source/test A=D SAME_BLOB, B 12 동일/4 비동일(run.sh/switch-model.sh/vllm-lane.sh/prepare-lane.sh), 기존 delta 경계 유지. R-02 runners/recovery 2 지정 줄 조회. R-03 gpu_admission contents 404, 8 역사적 후보 링크와 blob/선별 선언 기록 재사용(이번 본문 검증 아님), 권리 G7/복원 UNKNOWN/B02 유지. F02/F03/F04/F06, RJ12+LM14+AQ14+PT12+OA10=62 및 [50 위험](../P3-orchestration/P3-RISK-TRACE.md), [P9 이관](../P3-orchestration/P3-PLAN-ACCEPTANCE.md) 연결. 단일 authority/독립 구현, -7 전수 의미/줄 확인 별도.
 
+## 부분 D — P4
+- P4: [계획](../P4-gateway/implement_plan.md), [원본·분석](../P4-gateway/SOURCE-REFERENCES.md)
+- P4.1: [계획](../P4-gateway/P4.1-native-gateway/implement_plan.md), [원본·분석](../P4-gateway/P4.1-native-gateway/SOURCE-REFERENCES.md)
+- P4.2: [계획](../P4-gateway/P4.2-openai-anthropic/implement_plan.md), [원본·분석](../P4-gateway/P4.2-openai-anthropic/SOURCE-REFERENCES.md)
+- P4.3: [계획](../P4-gateway/P4.3-ollama-adapter/implement_plan.md), [원본·분석](../P4-gateway/P4.3-ollama-adapter/SOURCE-REFERENCES.md)
+- P4.4: [계획](../P4-gateway/P4.4-litellm-integration/implement_plan.md), [원본·분석](../P4-gateway/P4.4-litellm-integration/SOURCE-REFERENCES.md)
+- P4.5: [계획](../P4-gateway/P4.5-gateway-acceptance/implement_plan.md), [원본·분석](../P4-gateway/P4.5-gateway-acceptance/SOURCE-REFERENCES.md)
+R-01 14 고유 source/test A=B=D SAME_BLOB, R-02 server.py L2240~2355 직접 조회. R-03 complexity_hook contents 404, 기존 5 후보 기록/원본 분석 재사용, G7/복원 UNKNOWN. NG16+PA18+OL18+LGW16+GA12=80, [10 위험](../P4-gateway/P4-RISK-TRACE.md), [P9 이관](../P4-gateway/P4-PLAN-ACCEPTANCE.md), F05/F06. Native default, optional OFF, 공식 API/client 및 외부 dependency pin/rights 미확정(실제 착수/채택 전 담당 검증). -7 전수 의미/줄 확인 별도.
+
 ## 잔여 및 재개
-다음 P4 상위 + P4.1~5; 잔여 P4~P9 34개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
+다음 P5 상위 + P5.1~4; 잔여 P5~P9 28개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).

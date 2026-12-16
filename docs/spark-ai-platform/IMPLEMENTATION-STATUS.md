@@ -55,3 +55,5 @@
 2026-12-17 P0.8-6 부분 B: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P2 상위+4 child 연결, 누적 10/50. 입력 42ab37575e40a61f8aa6b4499f888c356dab9af9 / CI 49905614713 SUCCESS. R-01 A=B=D 15/15(코드·시험 12/보고 문서 3), R-02 3 고정 본문, R-03 launcher contents 404/기존 G7 및 복원 제한 유지. F01/F02/F11, 39 그룹·23 위험 기존 추적 유지. 다음 P3 6개. -6 미체크, P0.8 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
 
 2026-12-17 P0.8-6 부분 C: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P3 상위+5 child 연결, 누적 16/50. 입력 fec0385e99efc62676f17cacec541d5e464c8ba6 / CI 49919598697 SUCCESS. R-01 A=D 16/16, B 12 동일/4 변경; R-02 2 고정 본문, R-03 gpu_admission contents 404, 기존 8개 후보 기록·G7/복원 제한 유지. F02/F03/F04/F06, 62 그룹·50 위험 원 조건 유지. 다음 P4 6개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
+
+2026-12-17 P0.8-6 부분 D: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P4 상위+5 child, 누적 22/50. 입력 a47d58b0dd645dc72017585537817e51cc4747fd / CI 49921361841 SUCCESS. R-01 A=B=D 14/14, R-02 server.py 지정 줄, R-03 complexity_hook contents 404 및 기존 G7/복원 제한. F05/F06, 80 그룹·10 위험, optional OFF/공식 API·dependency pin 미확정 유지. 다음 P5 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
