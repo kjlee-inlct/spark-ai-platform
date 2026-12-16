@@ -75,3 +75,5 @@
 
 ## 2026-12-16 — P0.8-5.2 부분 B
 - 입력 89b684f81067336096bc28d0e1bd8ff926f57580 / CI 49676815393 SUCCESS. [P2.2](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 및 [메모리 정책 상세](../plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), 8 고정 blob 직접 조회 및 R-01/02/03 기존 보존 분석 대조. Fixed/Adaptive/Profiled, checked component/lifetime, single UMA pool A-R-L-X, unknown/pressure/owner fail-closed, read-only ledger/proposal vs P3 durable authority. MP-01~10 후보, 최소 핵심 시험/전체 P9 이관. 실제 제품/시험/실기 NOT_RUN, 전체 5/16, 다음 P2.3. R09/G7/B02·B03 및 실제 승인 조건 유지. 최신 CI 원격 확인.
+
+다음 상세 로그: [P0.8-02](SESSION-LOG-P0.8-02.md). 기존 본문 보존, 추가 기록은 02부터.

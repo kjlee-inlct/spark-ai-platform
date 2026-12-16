@@ -73,3 +73,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P2.2 계획 상세 분리
 [대표](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 11220 bytes, [상세](../plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md) 16248 bytes. 처음부터 계약/실행 계획 분리, 원문 이동 또는 삭제 없음. P0.8 로그/상위 문서는 16 KiB 기준 확인.
+
+## 2026-12-16 P2.3 상세 분리 및 로그 전환
+[대표](../plans/P2-resources/P2.3-ple-storage/implement_plan.md) 11531 bytes, [PLE/저장소](../plans/P2-resources/P2.3-ple-storage/PLE-STORAGE-CONTRACT.md) 13379 bytes, [예약/반환](../plans/P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md) 13197 bytes. 처음부터 분리 작성, 원문 삭제 없음. [로그 01](SESSION-LOG-P0.8-01.md) 16,098 bytes 원본문 유지 + 다음 링크, [로그 02](SESSION-LOG-P0.8-02.md) 1146 bytes. 기준 fea588cb464715d84bc16ccf06b8de503136545e, 기존 이력 01 전체 보존.
