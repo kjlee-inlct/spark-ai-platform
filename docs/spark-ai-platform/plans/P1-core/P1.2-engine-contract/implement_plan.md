@@ -90,3 +90,6 @@ SA01-F25 → EA-03/05/11/12, SA04-F10/F14 → EA-01/04/05/06/08/10, SA01-F16/SA0
 계획 증거: 고정 입력에서 두 원본 blob 재조회 일치 및 10연산/12 EA/2 fixture/직접 위험 연결. signature 및 제한은 후속 소비 요구와 검토할 제안. 실제 구현/시험 NOT_RUN. P0.8-5.1 부분 B, 다음 P1.3 상세 계획, 이후 P1.4/상위 정합성. P1.2 실제 체크박스 전부 미체크, P0.8 통합·P1.1 수용 이후 착수.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 추적
+P08-C01/R01-DELTA-05: EA-02/03/05/11 media capability/UNKNOWN/UNSUPPORTED, no raw rewrite. P4 구조적 mapping 책임. [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md). 기존 시험 variant, NOT_RUN.

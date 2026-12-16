@@ -1,6 +1,6 @@
 # P0.8-6 — 전체 계획 원본·추적 인덱스
 
-입력 1ad0392948e5b0516bf3be62e5cc53f64f5460d6 / platform-ci 49902362241 SUCCESS. [상위 계획](implement_plan.md), [전수 요구](FINAL-EVALUATION-AND-SOURCE-LINKS.md). SOURCE_ONLY. -6 IN_PROGRESS, P0.8 13/16. 9 parent + 41 child = 50개 implement_plan.md tree 인벤토리 확인. Phase 순서대로 원본과 분석을 직접 연결하고 기존 F/위험/권리/시험 조건 및 source sync delta를 대조한다. LINKED_WITH_LIMITATIONS는 연결 작성 범위이며 -7 전수 검증 또는 실제 채택 완료 아님.
+입력 1ad0392948e5b0516bf3be62e5cc53f64f5460d6 / platform-ci 49902362241 SUCCESS. [상위 계획](implement_plan.md), [전수 요구](FINAL-EVALUATION-AND-SOURCE-LINKS.md). SOURCE_ONLY. -6 DONE(계획 추적), P0.8 14/16. 9 parent + 41 child = 50개 implement_plan.md tree 인벤토리 확인. Phase 순서대로 원본과 분석을 직접 연결하고 기존 F/위험/권리/시험 조건 및 source sync delta를 대조한다. LINKED_WITH_LIMITATIONS는 연결 작성 범위이며 -7 전수 검증 또는 실제 채택 완료 아님.
 
 | Phase | 대상 | 직접 연결 | 상태/근거 |
 |---|---:|---:|---|
@@ -13,7 +13,7 @@
 | P7 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P7-cockpit/SOURCE-REFERENCES.md) |
 | P8 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P8-release/SOURCE-REFERENCES.md) |
 | P9 | 7 | 7 | LINKED_WITH_LIMITATIONS / [상위](../P9-validation/SOURCE-REFERENCES.md) |
-| 합계 | 50 | 50 | -6 미체크, -7 전수 검증 미실행 |
+| 합계 | 50 | 50 | -6 DONE(계획), -7 전수 검증 미실행 |
 
 ## 부분 A — P1
 - P1: [계획](../P1-core/implement_plan.md), [원본·분석](../P1-core/SOURCE-REFERENCES.md)
@@ -92,8 +92,8 @@ R-01 19 A=D, B 12 동일/7 변경, 프로젝트 4 별도. R-02 3 지정 줄 직�
 - P9.6: [계획](../P9-validation/P9.6-release-acceptance/implement_plan.md), [원본·분석](../P9-validation/P9.6-release-acceptance/SOURCE-REFERENCES.md)
 47개 계획별 참조, 44개 고유 경로. A=D SAME_BLOB 35, B 31 동일/4 변경, project ADAPT 4/PROJECT_ONLY 5. 572 원/134 자체 그룹 유지, 외부 원 Phase 근거 재사용. 연결 작성 50/50, -6 전역 정합성 및 -7 검증 별도.
 
-## 부분 J — 전역 정합성 (부분 수용)
-[전역 검토](../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../workflow/UPSTREAM-SYNC-REGISTER.md). 위험/권리/시험 ID 및 원 주요 목적지 대조, F/교차 계약과 갱신 backlog 연결. Delta child 직접 추적 보강 및 단계 수용 잔여.
+## 부분 J — 전역 정합성 (DONE, 계획)
+[전역 검토](../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../workflow/UPSTREAM-SYNC-REGISTER.md). 위험/권리/시험 ID 및 원 주요 목적지 대조, F/교차 계약과 갱신 backlog 연결. 5 delta/4 차단의 16개 담당 child 직접 추적(14 보완/2 기존 재사용), -6 수용.
 
 ## 잔여 및 재개
-다음 -6 부분 J: 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
+다음 -7 독립 전수 검증: 정확 원본/줄·권리·링크/Task DAG·시험 실행 가능성 및 자율 재개, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).

@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
-Status: IN_PROGRESS (13/16; P0.8-1~4 및 -5.1~5.9 DONE(계획), 다음 -6). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (14/16; P0.8-1~4 및 -5.1~5.9/-6 DONE(계획), 다음 -7). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -30,7 +30,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 - [x] P0.8-5.7 — P7 상세 실행 계획 (P7.1~P7.4): [P7 상위 계획](../P7-cockpit/implement_plan.md), P1~P6 계획 및 관리·인증 경계를 입력으로 Control API, 역할/CSRF, Cockpit/CLI/Profile, 상태·로그 일치 및 기존 운영 UX 회귀 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.6.
 - [x] P0.8-5.8 — P8 상세 실행 계획 (P8.1~P8.4): [P8 상위 계획](../P8-release/implement_plan.md), P1~P7 계획 및 migration/rollback 설계를 입력으로 설치/갱신/Migration, 백업·복구·삭제 보호, 실기 및 릴리스 준비·P9 이관 범위를 [공통 완료 조건](PLANNING-RULES.md)에 따라 확정한다. 선행: P0.8-5.7.
 - [x] P0.8-5.9 — P9 집중 검증 상세 계획(P9.1~9.6): [P9 상위](../P9-validation/implement_plan.md), P1~P8 원 시험 이관 register, 전체 unit/contract/CPU/Fake GB10/실기/성능/설치·복구/릴리스 검증과 별도 승인·재검증·수용. 선행: P0.8-5.8.
-- [ ] P0.8-6 — 전체 검증·추적 매트릭스 정합성: P0.7-1 및 P0.8-5.1~5.9의 Phase별 기능/위험/출처/시험 추적을 재사용한다. F01~F12·위험·권리·Task·계약/ADR·정상/부정/회귀시험·증거 연결의 전역 누락과 충돌을 검사하고 필요한 부분만 수정한다. 각 child SA 체크포인트·최소 관련 시험·Phase 수용·G1~G8 및 별도 GB10/운영/릴리스 승인 경계 확인. 선행: P0.8-5.9 및 모든 Phase 계획 수용. [개별 계획서 원본 연결](FINAL-EVALUATION-AND-SOURCE-LINKS.md) 50개 전수 필수.
+- [x] P0.8-6 — 전체 검증·추적 매트릭스 정합성: P0.7-1 및 P0.8-5.1~5.9의 Phase별 기능/위험/출처/시험 추적을 재사용한다. F01~F12·위험·권리·Task·계약/ADR·정상/부정/회귀시험·증거 연결의 전역 누락과 충돌을 검사하고 필요한 부분만 수정한다. 각 child SA 체크포인트·최소 관련 시험·Phase 수용·G1~G8 및 별도 GB10/운영/릴리스 승인 경계 확인. 선행: P0.8-5.9 및 모든 Phase 계획 수용. [개별 계획서 원본 연결](FINAL-EVALUATION-AND-SOURCE-LINKS.md) 50개 전수 필수.
 - [ ] P0.8-7 — 계획 검증: 전체 child ID/의존성의 중복·누락·순환 및 미등록 참조, 산출물·검증 책임·추적 누락, 상대 링크, 이전 체크리스트/근거 보존을 확인한다. 각 Phase의 구체화 여부를 평가하고 미완료는 명시한다. 계획 점검과 실제 기능 시험을 구분한다. [원본 연결 전수 검증](FINAL-EVALUATION-AND-SOURCE-LINKS.md) 필수. [자율 개발 및 Phase 전환 규칙](../../workflow/AUTONOMOUS-DEVELOPMENT.md)에 따른 대화 없는 재개·실패·변경·다음 계획 평가 시나리오를 문서로 점검한다.
 - [ ] P0.8-8 — Phase 0 최종 수용 및 종료: 종합 수용 보고서에 결과와 제한, P1 착수 가능 여부, 미해결 차단 및 후속 게이트를 기록한다. [P0.8 자체 최종 평가](FINAL-EVALUATION-AND-SOURCE-LINKS.md) 결과와 원본 연결 전수 근거를 merge 전에 기록한다. 최종 산출물 수용 후 같은 P0.8 PR에 task.md/계획/CURRENT/구현 상태/세션 로그/라우팅/인수인계 변경을 반영하고 필수 CI 및 검토 후 통합한다. 실제 Merge SHA 및 통합 CI 확인은 후속 체크포인트에 기록한다. [Phase 전환 규칙](../../workflow/AUTONOMOUS-DEVELOPMENT.md)에 따라 P1 계획을 평가하고 통합 후 착수 READY 여부를 확인한다.
 
@@ -46,7 +46,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-[원본 추적 인덱스](SOURCE-TRACE-INDEX.md): -6 부분 A~I P1~P9 50/50 연결, 다음 전역 정합성. -6 미체크.
+[원본 추적 인덱스](SOURCE-TRACE-INDEX.md): -6 DONE, 50/50 연결 및 [전역 정합성](../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [갱신 등록부](../../workflow/UPSTREAM-SYNC-REGISTER.md). 다음 -7.
 
 P0.8-5.9 DONE(계획 6/6): [P9.6](../P9-validation/P9.6-release-acceptance/implement_plan.md), [P9 계획 수용](../P9-validation/P9-PLAN-ACCEPTANCE.md). 입력 e8808cf0ccf2a5084af19059b6810781b9f2c32f / CI 49899872799 SUCCESS. 원 572 복합 키/35 child 유지, P9 자체 134 그룹(VL16/IV22/GV22/PV24/RV26/FV24), P9.6 major route 16, 고정 project blob 6개. 실제 variant/권리/실행 가능성 및 50개 원본 연결 -6/-7, 종합 평가 -8. 실제 P1~P9 TODO, 제품/GB10/릴리스 NOT_RUN, 운영 NOT_CERTIFIED. P0.8 13/16, 다음 P0.8-6.
 
@@ -60,7 +60,7 @@ P0.8-5.9 부분 E [P9.5](../P9-validation/P9.5-install-recovery/implement_plan.m
 
 
 
-현재 13/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.8 DONE(계획), -5.9 DONE(계획), 다음 -6. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+현재 14/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.8 DONE(계획), -5.9/-6 DONE(계획), 다음 -7. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
 | 상세 근거 | 범위 |
 |---|---|

@@ -47,3 +47,6 @@ P4 실제 source module을 격리 실행하고 P3 fake authority/clock/executor/
 P5 supplies immutable RecipeProvider/read snapshot, authorized revision/digest/capability/provenance, principal visibility; no mutable path/secret leakage or inference-side mutation/activation, pinned lease identity unchanged by alias update. P3 sole lifecycle and durable settlement. P5.1~4 actual writer/activation remains, P8 migration. Non-force owned Git revert; live rollback requires approved P8 plan. Mandatory related checks not waived. P0.8-5.4 DONE only plan scope, actual P4 TODO, next -5.5 P5.1 Registry; P0.8 8/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 추적
+R01-DELTA-04/05 및 P08-C01: GA-05/06/07/08에서 supported chat/messages/responses media, nested opaque/tool metadata, escaped JSON/duplicate/invalid/size/depth, non-target lane/text-only byte parity와 bounded log wait/actual terminal proof 부정·회귀를 검증한다. G1/G2/G6, 기존 CI·lease 정책 유지. [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md). 기존 시험 variant, NOT_RUN.

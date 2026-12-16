@@ -64,3 +64,6 @@ NG-01~16 계획 그룹. P9.1/2 전체 variant, actual P9.3 approved route/engine
 수용: auth-before-body/strict routes/finite limits/exact dispatch/terminal lease/cancel/stream and legacy compatibility, fail-closed mandatory minimum checks/CI/review/SA/P9 register. Git rollback owned non-force revert, actual service/ports/credential migration/rollback P8 separate. [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 P0.8-5.4 부분 B P4.2 OpenAI/Anthropic, P4 계획 1/5, P0.8 7/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 추적
+R01-DELTA-04/05 및 P08-C01: NG-07/11/12/13의 text-only/opaque 보존, capability/generation 및 bounded log wait·actual cancel/close/release assertion을 분리한다. log/transport 종료만으로 release PASS 금지, raw rewrite 금지. [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md). 기존 시험 variant, NOT_RUN.

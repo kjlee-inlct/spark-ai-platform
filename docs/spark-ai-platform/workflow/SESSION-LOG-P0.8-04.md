@@ -43,3 +43,6 @@ P0.8-6 부분 H: P8 상위+4 child, 누적 43/50. 입력 a73e09fdea15e96b9cc5c6c
 
 ## 2026-12-17 P0.8-6 부분 I
 P0.8-6 부분 I: P9 상위+6 child, 누적 50/50 연결. 입력 797922ff0e2eeea2bf631dd402a5fb39b51d89cb / CI 49931130947 SUCCESS. 47개 계획별 참조, 44개 고유 경로. A=D SAME_BLOB 35, B 31 동일/4 변경, project ADAPT 4/PROJECT_ONLY 5. 572 원/134 자체 그룹, 88 위험/24 후보/G1~8 유지. R-02/R-03 원 Phase 근거 재사용. 다음 -6 부분 J 전역 정합성, 13/16, 실제 TODO/NOT_RUN, NOT_CERTIFIED. [추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).
+
+## 2026-12-17 P0.8-6 부분 J / 계획 수용
+P0.8-6 DONE(계획 추적 범위): 50/50 원본 연결, F01~12, 88 위험(87 REVIEW/NOT_RUN, 1 역사적 CLOSED), 172 Phase-owner 책임, 24 후보/G1~8, 원 572/572 복합 키·주요 route 차이 0, P9 자체 134, 6 계약/4 ADR/7 교차 관계. R-01/02 main 동일, R-03 404 UNKNOWN, 신규 포팅 없음. 원본 갱신 등록부, 5 delta/4 차단 담당 child 추적 보강. 입력 db1c27267116fe21b6a19fd6f520a4de58a135bc / CI 49935404660 SUCCESS; 전역 검토 33f6c9f16814bf6ce9b2ed835af8fd3644559ebc / CI 49935235292 SUCCESS. 14/16, 다음 -7 독립 전수 검증. 실제 TODO/NOT_RUN, NOT_CERTIFIED. [전역 검토](../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [갱신 등록부](UPSTREAM-SYNC-REGISTER.md). 기존 16 checkpoint 중 -6만 체크. 이전 원 그룹/위험/권리 및 실제 Task TODO 유지. 최신 head CI 원격 확인.
