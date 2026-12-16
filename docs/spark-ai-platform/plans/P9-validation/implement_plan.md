@@ -1,6 +1,6 @@
 # P9 — 집중 통합 검증 및 안정화
 
-Status: TODO / 계획 예약; Dependencies: P8 SOURCE_VERIFIED 및 실제 통합/READY. SOURCE_ONLY 기본, 실기/실제 환경 변경/릴리스는 별도 승인. [시험 시점 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [P8 계획](../P8-release/implement_plan.md). P0.8-5.9에서 6 child 상세 계획을 작성하고 -6/-7/-8에서 전체 정합성 확인. 이 문서는 예약 상위 계획이며 실제 시험/실기 승인 아님.
+Status: TODO / 계획 예약; Dependencies: P8 SOURCE_VERIFIED 및 실제 통합/READY. SOURCE_ONLY 기본, 실기/실제 환경 변경/릴리스는 별도 승인. [시험 시점 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증 게이트](../../workflow/VERIFICATION-GATES.md), [P8 계획](../P8-release/implement_plan.md). P0.8-5.9에서 6 child 상세 계획을 작성하고 -6/-7/-8에서 전체 정합성 확인. 이 문서는 예약 상위 계획이며 실제 시험/실기 승인 아님. [P8 수용](../P8-release/P8-PLAN-ACCEPTANCE.md) 94 그룹/45 위험 및 F01/F11/F12, HW 실제 실행 및 RA evidence를 -5.9 상세 계획에 연결한다. 다음 P9.1 계획, 실제 TODO.
 
 ## 목표 및 순서
 P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 연결하여 전체 검증·안정화·운영 및 릴리스 수용을 수행한다. 구현 중 최소 관련 시험을 생략하지 않으며 P9에서 이전 실패/미실행/승인 제한을 보존한다. 새 외부 권리/운영 권한 자동 승인 금지. P9 umbrella 별도 PR 없이 child 직접 develop 통합.

@@ -97,3 +97,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.8 부분 C
 [P8.3 계획](../plans/P8-release/P8.3-hardware-acceptance/implement_plan.md) 9683 bytes / [GB10 절차](../plans/P8-release/P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md) 6024 bytes; [최종 평가·원본 연결](../plans/P0.8-phase-closure/FINAL-EVALUATION-AND-SOURCE-LINKS.md) 5943 bytes. root task.md 15660 bytes, P0.8 상위 15430 bytes. 다음 단계 크기 재검토.
+
+
+## 2026-12-16 P0.8-5.8 부분 D
+[P8.4](../plans/P8-release/P8.4-release-readiness/implement_plan.md), [수용](../plans/P8-release/P8-PLAN-ACCEPTANCE.md), [위험](../plans/P8-release/P8-RISK-TRACE.md) 독립 파일 유지. 다음 P9 단계에서 크기 재검토.

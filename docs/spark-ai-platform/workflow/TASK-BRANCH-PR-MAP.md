@@ -108,3 +108,6 @@ P0.4-8은 상위 P0.4 내부 단계(외부 비교 분석 보존)이며 동일 �
 P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06ac6ae50e4be882c9bc9a432c, platform-ci 49249089782 SUCCESS. 전체 PR 입력 Markdown 29개, 신규 10/수정 19/삭제 0, 상대 경로 529/529, 원본 SA 9개 및 문서/계약 18개, Lane unit/installer 22/22 행 blob 일치. 기존 위험·권리 미변경. 종료 head의 CI/검토 및 PR #7 통합 후 P0.7. 신규 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED. [종료 근거](../audits/P0.6-CLOSURE.md). 실제 merge SHA는 원격에서 확인; P0.7은 아직 PLANNED, 통합 검증 전 시작 금지.
 
 2026-12-16 [구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md): 기존 P1~P8 child ID/branch/의존 보존, 수용 child는 소스 수용/시험 자산/이관 및 다음 계획 평가. P8.3/4 기존 branch 유지, PR 제목과 실제 책임만 준비/인계로 조정. P9.1~6 예약(상세 계획 -5.9), 실제 branch/PR 미생성. 기존 35+6 child, 9 parent.
+
+
+2026-12-16 P0.8-5.8 DONE(계획 4/4, IN28+BR28+HW20+RA18=94 그룹, 45 위험); 다음 P0.8-5.9 P9.1 전체 unit/contract 계획. 입력 47ba24b07f58986c27417e4fd1489033d458bd88 / CI 49819969538 SUCCESS(policy SUCCESS). [P8.4](../plans/P8-release/P8.4-release-readiness/implement_plan.md), [P8 수용](../plans/P8-release/P8-PLAN-ACCEPTANCE.md), [45 위험](../plans/P8-release/P8-RISK-TRACE.md). 실제 P1~P9 TODO, 제품/fixture/GB10 NOT_RUN, 운영 NOT_CERTIFIED; PR #9 Draft.

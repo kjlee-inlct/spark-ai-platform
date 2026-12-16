@@ -38,3 +38,8 @@
 ## 2026-12-16 — P0.8-5.8 부분 C 및 사용자 추가 요구
 - 입력 5c790c5846fa003b6ecf55b3513e2f44a3348c9d / [CI 49812515103](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/49812515103) SUCCESS(policy SUCCESS). [P8.3](../plans/P8-release/P8.3-hardware-acceptance/implement_plan.md), [GB10 절차](../plans/P8-release/P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md), 6 pinned project source/test blobs with links/analysis, HW20 trial preparation and P9 mapping, actual numeric budgets/approval BLOCKED until verified. P8 3/4(76 groups), P0.8 11/16, -5.8 unchecked; actual hardware/install/benchmark NOT_RUN, NOT_CERTIFIED.
 - 사용자 요구 P0.8 마지막 자체 평가 + 개별 계획서 원본 코드·원본 분석 문서 연결. [최종 평가·원본 연결](../plans/P0.8-phase-closure/FINAL-EVALUATION-AND-SOURCE-LINKS.md) -6 전수 연결(9 parent+41 child), -7 정확성/유효성/누락 검사, -8 실제 종합 평가 및 종료 게이트, 16 checkpoint 유지. 현재 규칙 반영만, 전수 연결/평가 NOT_RUN. 다음 P8.4, latest CI verify.
+
+
+## 2026-12-16 P0.8-5.8 부분 D / 계획 수용
+P0.8-5.8 DONE(계획 4/4, IN28+BR28+HW20+RA18=94 그룹, 45 위험); 다음 P0.8-5.9 P9.1 전체 unit/contract 계획. 입력 47ba24b07f58986c27417e4fd1489033d458bd88 / CI 49819969538 SUCCESS(policy SUCCESS). [P8.4](../plans/P8-release/P8.4-release-readiness/implement_plan.md), [P8 수용](../plans/P8-release/P8-PLAN-ACCEPTANCE.md), [45 위험](../plans/P8-release/P8-RISK-TRACE.md). 실제 P1~P9 TODO, 제품/fixture/GB10 NOT_RUN, 운영 NOT_CERTIFIED; PR #9 Draft.
+원 IN28/BR28/HW20 ID 76/76, RA18 신규; 45/45 원 위험 owner/severity/status 유지. F01/F11/F12 권리와 운영 제한 유지. 제품/시험 변경 없음. 신규 head CI 원격 재확인. -5.9/-6/-7/-8 미완료.
