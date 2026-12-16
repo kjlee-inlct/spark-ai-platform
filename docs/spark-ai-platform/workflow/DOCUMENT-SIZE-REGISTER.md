@@ -84,3 +84,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-17 P0.8-5.9 부분 B
 [P9.2](../plans/P9-validation/P9.2-cpu-integration/implement_plan.md) 및 [실행 격리 계약](../plans/P9-validation/P9.2-cpu-integration/CPU-INTEGRATION-CONTRACT.md) 독립 문서 작성; 크기 등록부 16139 bytes의 상세 이력 분할. 기존 canonical Task/체크리스트 보존. 다음 갱신 전 파일 크기 확인.
+
+
+## 2026-12-17 P0.8-5.9 부분 C
+입력 [고정 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/f38d099171a41188ab4f8aa0b8910860018c9c21). docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md blob 2584f39a06822f0c0bf16cc10730887b017f41a6, 원문 116,119행 → TASK-BRANCH-PR-MAP-HISTORY-03.md, 동일 폴더 원문 EXACT; docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md blob ace1331e7e44706da1b3a42aead72d0a6ce00374, 원문 49,51행 → PLAN-HISTORY-06.md, 동일 폴더 원문 EXACT. 기존 체크리스트/Task 행 유지. [라우팅 이력 03](TASK-BRANCH-PR-MAP-HISTORY-03.md), [계획 이력 06](../plans/P0.8-phase-closure/PLAN-HISTORY-06.md). [P9.3](../plans/P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 계약](../plans/P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 독립 문서. 다음 갱신 시 크기 재검토.

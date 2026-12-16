@@ -84,3 +84,5 @@
 P0.8-5.8 [P8 수용](../P8-release/P8-PLAN-ACCEPTANCE.md) 94 그룹/45 위험, CI 49826539192 SUCCESS. -5.9 부분 A [P9.1](../P9-validation/P9.1-unit-contract/implement_plan.md) 및 [이관 등록부](../P9-validation/TRANSFER-GROUP-INDEX.md) 572 qualified groups/35 child; RA 14 원 ID 충돌은 복합 키로 보존. 전체 variant/추가 actual route/권리·실행 가능성 전수 미완료, 다음 P9.2. -5.9 미체크.
 
 -5.9 부분 B [P9.2](../P9-validation/P9.2-cpu-integration/implement_plan.md) 및 [CPU 격리 계약](../P9-validation/P9.2-cpu-integration/CPU-INTEGRATION-CONTRACT.md) IV22, 원 572 그룹과 VL16 보존, 입력 CI 49827582096 SUCCESS. P9 계획 2/6, 다음 P9.3, -5.9 미체크. 실제 L3/L4 NOT_RUN.
+
+-5.9 부분 C [P9.3](../P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 계약](../P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) GV22, HW11+RA4 major route, 원 572/VL16/IV22 유지, 입력 CI 49830078029 SUCCESS. P9 계획 3/6, 다음 P9.4, -5.9 미체크. 실제 GB10/승인/수치/시험 NOT_RUN/TBD.

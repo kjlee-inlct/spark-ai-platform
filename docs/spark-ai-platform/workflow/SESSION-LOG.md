@@ -25,3 +25,6 @@ P0.7 PR #8 MERGED, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 4938390
 
 
 2026-12-17 P0.8-5.9 부분 B [P9.2](../plans/P9-validation/P9.2-cpu-integration/implement_plan.md) 및 [CPU 실행 격리 계약](../plans/P9-validation/P9.2-cpu-integration/CPU-INTEGRATION-CONTRACT.md) 계획 작성(2/6), 입력 1891e3b99fa71bb663d2d50c529243a0273f5252 / CI 49827582096 SUCCESS. 12 고정 project source/test/workflow blob, IV22 신규 자체 검증 그룹, 원 572 그룹/VL16 유지. 기존 top-level glob의 신규 하위 시험 누락 가능성 및 외부 호출/권한 작업을 포함한 수동 CI 실행 경계 명시. 현재 파일 인벤토리 root 294 Python, dashboard 93 Python/10 mjs(실행 수 아님). 실제 시험/fixture/외부 호출 NOT_RUN. 다음 P9.3 실제 GB10/Engine 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO, 운영 NOT_CERTIFIED.
+
+
+2026-12-17 P0.8-5.9 부분 C [P9.3](../plans/P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 실행 계약](../plans/P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 계획 작성(3/6), 입력 f38d099171a41188ab4f8aa0b8910860018c9c21 / CI 49830078029 SUCCESS. 8 고정 project source/test blob, GV22, HW11+RA4 명시 P9.3 major route 및 P1~P7 보충 variant 추적. ATS unknown legacy success와 새 fail-closed 조건 차이, PLE copy 효과, 단일 runtime authority, health/semantic 및 secret mount 경계 명시. 실제 장비/승인/수치/시험 NOT_RUN/TBD, 운영 NOT_CERTIFIED. 다음 P9.4 성능·안정성 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO.

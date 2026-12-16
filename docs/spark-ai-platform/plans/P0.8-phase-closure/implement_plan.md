@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
-Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, -5.9 부분 A/B 작성, 다음 P9.3). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, -5.9 부분 A/B/C 작성, 다음 P9.4). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -46,9 +46,11 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-P0.8-5.9 부분 B [P9.2](../P9-validation/P9.2-cpu-integration/implement_plan.md) 및 [CPU 실행 격리 계약](../P9-validation/P9.2-cpu-integration/CPU-INTEGRATION-CONTRACT.md) 계획 작성(2/6), 입력 1891e3b99fa71bb663d2d50c529243a0273f5252 / CI 49827582096 SUCCESS. 12 고정 project source/test/workflow blob, IV22 신규 자체 검증 그룹, 원 572 그룹/VL16 유지. 기존 top-level glob의 신규 하위 시험 누락 가능성 및 외부 호출/권한 작업을 포함한 수동 CI 실행 경계 명시. 현재 파일 인벤토리 root 294 Python, dashboard 93 Python/10 mjs(실행 수 아님). 실제 시험/fixture/외부 호출 NOT_RUN. 다음 P9.3 실제 GB10/Engine 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO, 운영 NOT_CERTIFIED.
+P0.8-5.9 부분 C [P9.3](../P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 실행 계약](../P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 계획 작성(3/6), 입력 f38d099171a41188ab4f8aa0b8910860018c9c21 / CI 49830078029 SUCCESS. 8 고정 project source/test blob, GV22, HW11+RA4 명시 P9.3 major route 및 P1~P7 보충 variant 추적. ATS unknown legacy success와 새 fail-closed 조건 차이, PLE copy 효과, 단일 runtime authority, health/semantic 및 secret mount 경계 명시. 실제 장비/승인/수치/시험 NOT_RUN/TBD, 운영 NOT_CERTIFIED. 다음 P9.4 성능·안정성 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO.
 
-[계획 이력 05](PLAN-HISTORY-05.md) — -5.7 부분 C~5.8 수용 원문(이력 04 연결 유지). P0.8-5.9 부분 A [P9.1](../P9-validation/P9.1-unit-contract/implement_plan.md) 및 [원 그룹 등록부](../P9-validation/TRANSFER-GROUP-INDEX.md) 계획 작성(1/6), 입력 3380872de5c15f4be0611cddb0cd985334831d86 / CI 49826539192 SUCCESS. 35 child/572 qualified groups, 원 ID 단독 550개, RA 14 labels 충돌(22 excess); owner_task:original_group_id 키로 원 ID 보존, VL16 별도. 실제 variant/명령/시험 미확정, -6/-7 전수 검증 유지. 다음 P9.2 CPU/Fake 통합 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
+[계획 이력 06](PLAN-HISTORY-06.md) — P9.1~2 부분 계획 원문 보존(이력 05 연결 유지).
+
+
 
 현재 12/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.8 DONE(계획), -5.9 부분 A 작성, 다음 P9.2. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
