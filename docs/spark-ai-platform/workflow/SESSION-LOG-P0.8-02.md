@@ -25,3 +25,6 @@
 
 ## 2026-12-16 — P0.8-5.4 부분 A
 - 입력 32908dda0dfbaefb97b2b023c172eb9b4e466b2d / [CI 49703269973](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/49703269973) SUCCESS. [P4.1](../plans/P4-gateway/P4.1-native-gateway/implement_plan.md), [Native Gateway 계약](../plans/P4-gateway/P4.1-native-gateway/NATIVE-GATEWAY-CONTRACT.md). 5 고정 source/test blob 지정 줄, auth-before-body/strict route/bounded transport, exact P3 lease/dispatch, protocol adapter port, stream/cancel/terminal vs client close, legacy preserved, P8 actual migration. NG-01~16 및 P9 이관. P4 계획 1/5, P0.8 7/16, 실제 제품/fixture/GB10 NOT_RUN/NOT_CERTIFIED, 권리 유지. 다음 P4.2, 최신 head CI 확인.
+
+## 2026-12-16 — P0.8-5.4 부분 B
+- 입력 ee29724e6dbc7c3ecb28f616747d14cdf7eda1fe / [CI 49705167481](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/49705167481) SUCCESS. [P4.2](../plans/P4-gateway/P4.2-openai-anthropic/implement_plan.md), [OpenAI/Anthropic 계약](../plans/P4-gateway/P4.2-openai-anthropic/OPENAI-ANTHROPIC-CONTRACT.md). 6 고정 source/test blob 지정 줄, exact route/capability, native or bounded mapping, structured P08-C01, tools/reasoning/media/count/usage, SSE dialect/terminal/lease and error. PA-01~18/P9 이관, NG16 유지, P4 계획 2/5(34 그룹), P0.8 7/16. 공식 API 최신/SDK/실기 확인은 실제 구현 전 별도, actual NOT_RUN/NOT_CERTIFIED. 다음 P4.3, 최신 head CI 확인.
