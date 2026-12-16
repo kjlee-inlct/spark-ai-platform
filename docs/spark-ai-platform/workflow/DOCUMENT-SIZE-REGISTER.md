@@ -85,3 +85,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.7 계획 수용
 [P7.4](../plans/P7-cockpit/P7.4-ui-acceptance/implement_plan.md) 8003 bytes, [P7 수용](../plans/P7-cockpit/P7-PLAN-ACCEPTANCE.md) 7039 bytes, [위험](../plans/P7-cockpit/P7-RISK-TRACE.md) 6740 bytes. root task.md 15813 bytes, P0.8 상위 14536 bytes; 원 이력 유지, 다음 단계 크기 재검토.
+
+## 2026-12-16 P0.8-5.8 부분 A
+[P8.1 계획](../plans/P8-release/P8.1-installer/implement_plan.md) 12192 bytes / [계약](../plans/P8-release/P8.1-installer/INSTALL-MIGRATION-CONTRACT.md) 7071 bytes. root task.md 16208 bytes, P0.8 상위 14748 bytes. [Task 이력 05](TASK-HISTORY-05.md) 원문 요약 재기준화/역변환 EXACT. 다음 단계 Task/라우팅 크기 재검토.
