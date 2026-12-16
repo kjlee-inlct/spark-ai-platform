@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 10/16 (P0.8-1~4 및 -5.1~5.6 DONE(계획); -5.7 부분 A~B P7.1~2 계획 작성; 다음 P7.3) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 10/16 (P0.8-1~4 및 -5.1~5.6 DONE(계획); -5.7 부분 A~C P7.1~3 계획 작성; 다음 P7.4) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -87,8 +87,9 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 |---|---|---|---|---|---|---|---|
 | [ ] | P7.1 | Control API and authentication | TODO | P6 | [plan](docs/spark-ai-platform/plans/P7-cockpit/P7.1-control-api/implement_plan.md) | `feat/p7.1-control-api` | Reserved |
 | [ ] | P7.2 | Cockpit UI | TODO | P7.1 | [plan](docs/spark-ai-platform/plans/P7-cockpit/P7.2-cockpit/implement_plan.md) | `feat/p7.2-cockpit` | Reserved |
+| [ ] | P7.3 | CLI and profiles | TODO | P7.2 | [plan](docs/spark-ai-platform/plans/P7-cockpit/P7.3-cli-profiles/implement_plan.md) | `feat/p7.3-cli-profiles` | Reserved |
 
-P7.1~2 계획 작성, 실제 TODO. P7.3~4 예약 유지, P6 소스 수용·통합/READY 선행. -5.7 미체크.
+P7.1~3 계획 작성, 실제 TODO. P7.4 예약 유지, P6 소스 수용·통합/READY 선행. -5.7 미체크.
 
 ## P9 예약 및 시험 정책 (2026-12-16)
 [구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 및 [P9 상위 계획](docs/spark-ai-platform/plans/P9-validation/implement_plan.md). P1~P8 SOURCE_VERIFIED/TEST_DEFERRED 후 P9 집중 검증. P8.3/4 실기 및 릴리스 준비·인계, 원 시험 실행/승인 P9.3~6. P9.1~6 예약은 라우팅 문서, -5.9에서 독립 계획 및 Task 등록. 기존 35 child 보존 + 6 = 41, parent 9개, 계획 50개. P0.8 기존 15개 + -5.9 = 16개, 10/16. 실제 P1~P9 TODO.

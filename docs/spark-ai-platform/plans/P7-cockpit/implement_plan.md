@@ -9,7 +9,7 @@ Status: TODO. Dependencies: P6. Scope: SOURCE_ONLY unless separate approval.
 Unified Cockpit and CLI with safe control API.
 
 ## Read first
-Existing dashboard, approved runtime/gateway contracts. [P6 계획 수용 및 P7 인계](../P6-lab/P6-PLAN-ACCEPTANCE.md): scoped redacted immutable report/receipt/status/error/attempt and proposal recommendation, no raw logs or direct engine/tool/Registry writer, explicit role/CSRF and separate P5/P3 authorized intents, no auto resume/activate/rollback, SA09-F08 shared. 실제 P7는 P6 SOURCE_VERIFIED/통합 CI/READY 이후. -5.7 부분 A~B P7.1~2 계획 작성, 다음 P7.3 CLI/Profile.
+Existing dashboard, approved runtime/gateway contracts. [P6 계획 수용 및 P7 인계](../P6-lab/P6-PLAN-ACCEPTANCE.md): scoped redacted immutable report/receipt/status/error/attempt and proposal recommendation, no raw logs or direct engine/tool/Registry writer, explicit role/CSRF and separate P5/P3 authorized intents, no auto resume/activate/rollback, SA09-F08 shared. 실제 P7는 P6 SOURCE_VERIFIED/통합 CI/READY 이후. -5.7 부분 A~C P7.1~3 계획 작성, 다음 P7.4 수용.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F10): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P7.1 control API, P7.2 cockpit, P7.3 CLI/profile, P7.4 UI 수용(모두 F10). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
@@ -34,9 +34,9 @@ Draft; no direct GPU control from UI.
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
 
-## 예약 child 상세 계획 (P0.8-5.7 부분 A~B)
+## 예약 child 상세 계획 (P0.8-5.7 부분 A~C)
 - [ ] [P7.1 Control API](P7.1-control-api/implement_plan.md) — 계획 작성, 실제 TODO; [권한 계약](P7.1-control-api/CONTROL-API-CONTRACT.md), P6 선행.
 - [ ] [P7.2 Cockpit](P7.2-cockpit/implement_plan.md) — 계획 작성, 실제 TODO; [화면 계약](P7.2-cockpit/COCKPIT-VIEW-CONTRACT.md), P7.1 선행.
-- [ ] P7.3 CLI/Profile — 계획 잔여; P7.2 선행.
+- [ ] [P7.3 CLI/Profile](P7.3-cli-profiles/implement_plan.md) — 계획 작성, 실제 TODO; [계약](P7.3-cli-profiles/CLI-PROFILE-CONTRACT.md), P7.2 선행.
 - [ ] P7.4 UI acceptance — 계획 잔여; P7.3 선행.
-실제 수용 체크박스. CT24 management principal/role/scope, session-specific CSRF/revoke/trusted ingress, coherent typed views/receipts and bounded events, no direct execution or authority bypass. UI26 typed scoped views, server-owned journey, no replay/auto resume, legacy relay/UX/a11y and rights. 2/4(50 그룹), 다음 P7.3, -5.7 미체크.
+실제 수용 체크박스. CT24 management principal/role/scope, session-specific CSRF/revoke/trusted ingress, coherent typed views/receipts and bounded events, no direct execution or authority bypass. UI26 typed scoped views, server-owned journey, no replay/auto resume, legacy relay/UX/a11y and rights. CL26 shared typed CLI and profile/role/mode separation, config provenance and partial receipts. 3/4(76 그룹), 다음 P7.4, -5.7 미체크.
