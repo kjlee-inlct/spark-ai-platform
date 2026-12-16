@@ -51,3 +51,5 @@
 2026-12-17: P7 추가 5개, 누적 38/50 직접 연결. [추적 인덱스](SOURCE-TRACE-INDEX.md), 다음 P8. UI/vendor 및 typed intent 권리/승인 유지.
 
 2026-12-17: P8 추가 5개, 누적 43/50 직접 연결. [추적 인덱스](SOURCE-TRACE-INDEX.md), 다음 P9. 설치·복구·권리·승인 유지.
+
+2026-12-17: P9 추가 7개, 누적 50/50 직접 연결(LINKED_WITH_LIMITATIONS). [추적 인덱스](SOURCE-TRACE-INDEX.md), -6 전역 정합성 및 -7 전수 확인 미완료. 실제 시험/권리 해제 없음.

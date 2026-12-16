@@ -96,3 +96,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-17 P0.8-6 부분 F
 [인수인계 이력 03](../SESSION-HANDOFF-HISTORY-03.md) 입력 bfd1c571c30edfc0deca48d5623e4d9523d45aba, blob 906c02c128eeaa6a3371a610418cf2db6fd2e824, 원문 13~26행 동일 폴더 이동/재결합 EXACT; [대표](../SESSION-HANDOFF-PROMPT.md) 유지. P6 6개 원본 근거 독립 문서. 다음 갱신 전 크기 점검.
+
+## 2026-12-17 P0.8-6 부분 I
+[상태 이력 A~H](../IMPLEMENTATION-STATUS-HISTORY-P0.8-06-A-H.md), 입력 f2fbc9e9d8a35967c67807567ae6e9590b8f0eec, blob aad3e037a32801cb2a92fc20ca924e6febb49205; 부분 A부터 EOF까지 동일 폴더 원문 분할, 재결합 EXACT. [대표](../IMPLEMENTATION-STATUS.md) 최신 갱신.
