@@ -9,7 +9,7 @@ Status: TODO. Dependencies: P3. Scope: SOURCE_ONLY unless separate approval.
 Stable gateway with explicit protocol capabilities.
 
 ## Read first
-contracts/GATEWAY.md; servers/keepalive-proxy.py.
+contracts/GATEWAY.md; servers/keepalive-proxy.py. [P3 계획 수용](../P3-orchestration/P3-PLAN-ACCEPTANCE.md)의 exact ready generation, immutable target, request lease/one-use dispatch/cancel/backend terminal evidence를 P4.1~5에서 소비. P4는 protocol/auth/payload/transport를 담당하며 lifecycle 직접 실행 금지. P0.8-5.4 계획 순서 다음, 실제 P4는 P3 소스 통합/READY 이후.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F05/F06): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P4.1 native gateway(F05/F06), P4.2 OpenAI/Anthropic(F05), P4.3 Ollama(F05), P4.4 선택적 LiteLLM(F05/F06), P4.5 protocol 수용(두 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
