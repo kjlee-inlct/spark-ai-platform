@@ -91,3 +91,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P8.1 CI 정정 및 Task 분석 체크포인트 분리
 입력 26c6b10e03842965891d280e8d2801e30c55bacd / CI 49802748538 FAILURE(설치 계약 문구 layout 충돌). 단일 문구 정정, 기존 규칙 유지. root task.md 16208→15140 bytes, [분리 체크포인트](TASK-SOURCE-ANALYSIS-CHECKPOINTS.md) 1935 bytes, L120–141 원문 EXACT. Task 행·SA 분석표·규칙 보존. 정정 CI 확인 후 P8.2.
+
+## 2026-12-16 P0.8-5.8 부분 B
+정정 CI 49804140994 SUCCESS. [P8.2 계획](../plans/P8-release/P8.2-backup-recovery/implement_plan.md) 11789 bytes / [계약](../plans/P8-release/P8.2-backup-recovery/BACKUP-RECOVERY-CONTRACT.md) 8041 bytes. root task.md 15327 bytes, P0.8 상위 14956 bytes. 다음 단계 크기 재검토.
