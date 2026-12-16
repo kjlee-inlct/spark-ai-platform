@@ -12,3 +12,7 @@ P0.8-5.9 부분 E [P9.5](../plans/P9-validation/P9.5-install-recovery/implement_
 Legacy install rc/clone != installed receipt/READY, per-file atomic != transaction, no-boot/pending state protected; printed reclaim commands are reference, not executable approval. Backup manifest/payload/isolated restore/live recovery independent, RPO/RTO actual scope only, source Git archive excluded. No real operation. Next P9.6 after exact CI.
 
 정정: 이력 파일명 충돌(TASK-HISTORY-05.md) 발견, P7 원본 blob 83247c00cae6c71ce8477915fad9721e0b6c820d 완전 복원, P8 요약은 [TASK-HISTORY-06](TASK-HISTORY-06.md)로 이동. 기존 실패/정정 이력 보존. 원격 확인 후 CI 재확인.
+
+## 2026-12-17 P0.8-5.9 부분 F / 계획 수용
+P0.8-5.9 DONE(계획 6/6): [P9.6](../plans/P9-validation/P9.6-release-acceptance/implement_plan.md), [P9 계획 수용](../plans/P9-validation/P9-PLAN-ACCEPTANCE.md). 입력 e8808cf0ccf2a5084af19059b6810781b9f2c32f / CI 49899872799 SUCCESS. 원 572 복합 키/35 child 유지, P9 자체 134 그룹(VL16/IV22/GV22/PV24/RV26/FV24), P9.6 major route 16, 고정 project blob 6개. 실제 variant/권리/실행 가능성 및 50개 원본 연결 -6/-7, 종합 평가 -8. 실제 P1~P9 TODO, 제품/GB10/릴리스 NOT_RUN, 운영 NOT_CERTIFIED. P0.8 13/16, 다음 P0.8-6.
+기존 P7/P8 이력 충돌 정정 head CI policy SUCCESS. 원 등록부 572 고유 복합 키/35 owner, P9.6 major route 16 및 이전 P9 자체 110 ID 표 대조. FV24 계획 명세이며 실제 결과 아님. -6에서는 50개 계획을 분할하여 원본 code/SA 및 요구/위험/시험을 직접 연결, 실제 확인된 근거만 기록.
