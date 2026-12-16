@@ -93,3 +93,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-17 P0.8-6 부분 D
 [세션 로그 인덱스 분할](SESSION-LOG-HISTORY-P0.8-INDEX-01.md): 입력 a47d58b0dd645dc72017585537817e51cc4747fd, blob 4fb299464e8567cbb09c784e8678ab72c187e482, 원문 21행~EOF 동일 폴더, EXACT. [대표 인덱스](SESSION-LOG.md) 및 활성 로그 04 유지. P4 6개 원본 근거 독립 문서. 다음 갱신 전 크기 검사.
+
+## 2026-12-17 P0.8-6 부분 F
+[인수인계 이력 03](../SESSION-HANDOFF-HISTORY-03.md) 입력 bfd1c571c30edfc0deca48d5623e4d9523d45aba, blob 906c02c128eeaa6a3371a610418cf2db6fd2e824, 원문 13~26행 동일 폴더 이동/재결합 EXACT; [대표](../SESSION-HANDOFF-PROMPT.md) 유지. P6 6개 원본 근거 독립 문서. 다음 갱신 전 크기 점검.

@@ -41,3 +41,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 - [ ] [P6.4 Optimizer](P6.4-optimizer/implement_plan.md) — 계획 작성, 실제 TODO; [최적화 계약](P6.4-optimizer/OPTIMIZER-CONTRACT.md), P6.3 선행.
 - [ ] [P6.5 Lab acceptance](P6.5-lab-acceptance/implement_plan.md) — 계획 작성, 실제 TODO; P6.4 선행.
 실제 수용 체크박스. BM22 pinned identity/workload, metric semantics/coverage and comparability, P3/P2 authority, rights/no live execution, P9 handoff. EV24 strict full JSON/call identity, mock broker and isolated workspace, trusted grader, all-case coverage and immutable evidence, no real agent/code execution. AF22 redacted typed evidence, deterministic rules and strict proposal, provider OFF, no direct effects, bounded attempts and independent regression/approval/rollback handoff. OP22 matched objective/workload/environment, uncertainty, independent quality/resource guardrails, typed bounded recommendation-only, no automatic launch/activate/rollback. LA14 횡단 수용. [P6 전체 계획 수용](P6-PLAN-ACCEPTANCE.md), [위험 추적](P6-RISK-TRACE.md). 5/5(104 그룹), -5.6 DONE(계획), 실제 P6 TODO, 다음 -5.7 P7.1.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

@@ -9,11 +9,11 @@
 | P3 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P3-orchestration/SOURCE-REFERENCES.md) |
 | P4 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P4-gateway/SOURCE-REFERENCES.md) |
 | P5 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P5-registry/SOURCE-REFERENCES.md) |
-| P6 | 6 | 0 | TODO |
+| P6 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P6-lab/SOURCE-REFERENCES.md) |
 | P7 | 5 | 0 | TODO |
 | P8 | 5 | 0 | TODO |
 | P9 | 7 | 0 | TODO |
-| 합계 | 50 | 27 | -6 미체크, -7 전수 검증 미실행 |
+| 합계 | 50 | 33 | -6 미체크, -7 전수 검증 미실행 |
 
 ## 부분 A — P1
 - P1: [계획](../P1-core/implement_plan.md), [원본·분석](../P1-core/SOURCE-REFERENCES.md)
@@ -57,5 +57,14 @@ R-01 14 고유 source/test A=B=D SAME_BLOB, R-02 server.py L2240~2355 직접 조
 - P5.4: [계획](../P5-registry/P5.4-registry-acceptance/implement_plan.md), [원본·분석](../P5-registry/P5.4-registry-acceptance/SOURCE-REFERENCES.md)
 R-01 6 고유 source/test A=B=D SAME_BLOB, R-02 6 및 official SparkRun 6 fixed blob tree 일치(기존 -5.5 직접 본문 근거 재사용). R-03 recipe_tool contents 404, 기존 converter/test 감사 근거 연결. G7/복원 UNKNOWN, YAML parser/권리 조건 유지. IR18+SI20+FA22+RA14=74, [18 위험](../P5-registry/P5-RISK-TRACE.md), [P9 이관](../P5-registry/P5-PLAN-ACCEPTANCE.md), F01/F07. 신규 포팅/실제 dependency 채택 없음. -7 전수 의미/줄 확인 별도.
 
+## 부분 F — P6
+- P6: [계획](../P6-lab/implement_plan.md), [원본·분석](../P6-lab/SOURCE-REFERENCES.md)
+- P6.1: [계획](../P6-lab/P6.1-benchmark/implement_plan.md), [원본·분석](../P6-lab/P6.1-benchmark/SOURCE-REFERENCES.md)
+- P6.2: [계획](../P6-lab/P6.2-tool-agent-eval/implement_plan.md), [원본·분석](../P6-lab/P6.2-tool-agent-eval/SOURCE-REFERENCES.md)
+- P6.3: [계획](../P6-lab/P6.3-auto-fix/implement_plan.md), [원본·분석](../P6-lab/P6.3-auto-fix/SOURCE-REFERENCES.md)
+- P6.4: [계획](../P6-lab/P6.4-optimizer/implement_plan.md), [원본·분석](../P6-lab/P6.4-optimizer/SOURCE-REFERENCES.md)
+- P6.5: [계획](../P6-lab/P6.5-lab-acceptance/implement_plan.md), [원본·분석](../P6-lab/P6.5-lab-acceptance/SOURCE-REFERENCES.md)
+R-01 19 고유 source/test/doc A=B=D SAME_BLOB, R-02 11 고정 tree blob 일치(기존 -5.6 본문 근거 재사용). R-03 직접 대응 Lab 미확인, INDEPENDENT/N/A 및 C-08/09 역사적 비교, 기존 접근·G7·복원 UNKNOWN. BM22+EV24+AF22+OP22+LA14=104, [2 위험](../P6-lab/P6-RISK-TRACE.md), [P9 이관](../P6-lab/P6-PLAN-ACCEPTANCE.md), F08/F09. Dataset/runner/provider 권리 및 proposal-only/실제 별도 승인 유지. -7 전수 의미/줄 확인 별도.
+
 ## 잔여 및 재개
-다음 P6 상위 + P6.1~5; 잔여 P6~P9 23개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
+다음 P7 상위 + P7.1~4; 잔여 P7~P9 17개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).

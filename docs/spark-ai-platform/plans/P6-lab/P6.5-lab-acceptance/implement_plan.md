@@ -46,3 +46,5 @@ LA14 신규; 원 90개 유지. Mandatory child safety/negative/contract/regressi
 
 ## 5. 수용·복구·인계
 [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증](../../../workflow/VERIFICATION-GATES.md), [시험](../../../workflow/TESTING-STANDARD.md), [Git](../../../workflow/GIT-WORKFLOW.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [위험](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). SA08-F02 and SA09-F08 original REVIEW/NOT_RUN retained; F08/F09 candidate/rights gate unchanged, R-03 G7/restore/YAML restrictions retained. P7 consumes redacted immutable report/status/error/attempt/receipt and proposal recommendation, never raw credentials/logs or direct execution. Explicit control intents/role/CSRF and separate P5/P3 authority, no auto resume/activate/rollback or result promotion; P7 SA09-F08 joint responsibility. Owned non-force Git revert only; operational restore separate P5/P3/P8/P9. Plan acceptance -5.6 only; actual P6 TODO and P7 not activated.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)
