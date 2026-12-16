@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
-Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, -5.9 부분 A/B/C/D 작성, 다음 P9.5). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, -5.9 부분 A/B/C/D/E 작성, 다음 P9.6). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -46,9 +46,11 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-P0.8-5.9 부분 D [P9.4](../P9-validation/P9.4-performance-stability/implement_plan.md) 및 [측정 실행 계약](../P9-validation/P9.4-performance-stability/PERFORMANCE-STABILITY-CONTRACT.md) 계획 작성(4/6), 입력 b04956feb834c84250e508c98c9944dd0be40c07 / CI 49894667913 SUCCESS. 8 고정 project source/test blob, PV24, HW8+RA3 명시 P9.4 major route 및 P2~P7 보충 경로 연결. Monotonic/token/estimate 구분, cache/quality/denominator/controlled comparison, bounded concurrency/soak/UMA 및 실제 승인 한계 명시. 실제 benchmark/장비/승인/수치 NOT_RUN/TBD, 운영 NOT_CERTIFIED. 다음 P9.5 설치·복구 검증 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO.
+P0.8-5.9 부분 E [P9.5](../P9-validation/P9.5-install-recovery/implement_plan.md) 및 [설치·복구 실행 계약](../P9-validation/P9.5-install-recovery/INSTALL-RECOVERY-EXECUTION-CONTRACT.md) 계획 작성(5/6), 입력 41f043a3fbf0234e0f53cd26ee8122dc8913e156 / CI 49898953807 SUCCESS. 10 고정 project source/test blob, RV26, IN28+BR28+HW6+RA9=71 명시 P9.5 major route 및 P2~P7 보충 경로 연결. Installed receipt vs clone, atomic file vs transaction, no-boot/pending, backup/isolated restore/live recovery 및 선택 제거 별도 승인. 실제 설치/backup/restore/삭제/승인/시험 NOT_RUN/TBD, 운영 NOT_CERTIFIED. 다음 P9.6 최종 검증·릴리스 수용 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO.
 
-P0.8-5.9 부분 C [P9.3](../P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 실행 계약](../P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 계획 작성(3/6), 입력 f38d099171a41188ab4f8aa0b8910860018c9c21 / CI 49830078029 SUCCESS. 8 고정 project source/test blob, GV22, HW11+RA4 명시 P9.3 major route 및 P1~P7 보충 variant 추적. ATS unknown legacy success와 새 fail-closed 조건 차이, PLE copy 효과, 단일 runtime authority, health/semantic 및 secret mount 경계 명시. 실제 장비/승인/수치/시험 NOT_RUN/TBD, 운영 NOT_CERTIFIED. 다음 P9.4 성능·안정성 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO.
+[계획 이력 07](PLAN-HISTORY-07.md) — P9.3~4 원문 보존.
+
+
 
 [계획 이력 06](PLAN-HISTORY-06.md) — P9.1~2 부분 계획 원문 보존(이력 05 연결 유지).
 
@@ -64,7 +66,7 @@ P0.8-5.9 부분 C [P9.3](../P9-validation/P9.3-gb10-engine/implement_plan.md) �
 | [공통 구현 경계](COMMON-IMPLEMENTATION-BOUNDARIES.md) / [보존·갱신 경계](SOURCE-SYNC-BOUNDARIES.md) | -4 |
 | [계획 이력 01](PLAN-HISTORY-01.md) | 기존 준비 및 -1~3 상세 이력 원문 |
 | [계획 이력 02](PLAN-HISTORY-02.md) | -5.1~5.4 부분 D 상세 이력 원문 |
-| [Task별 로그](../../workflow/SESSION-LOG-P0.8-03.md) | 시간순 진행·CI·재개 근거 |
+| [Task별 로그](../../workflow/SESSION-LOG-P0.8-04.md) | 시간순 진행·CI·재개 근거 |
 
 분할 입력 [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/9188b40255caa07b359d54d694cd69f0b23d67f7/docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md), blob b87a2b6ce23bcf8c5d8069481fb024a93addccf8, 17835 bytes. 분할 전 65–87행(기존 Evidence / blockers / Resume 전체)을 PLAN-HISTORY-01.md에 변경 없이 이동; 1–64행 유지 구간과 원문 구간 재결합 EXACT 확인 후 최신 상태/링크만 갱신. 같은 디렉터리이므로 기존 상대 링크 유지. 앞으로 상위 계획에는 16개 체크리스트/최신 상태/재개 및 단계별 근거 링크만 갱신하고 상세 증거는 해당 Phase/child·audit·로그 문서에 기록한다. 이력 01은 추가 append 없이 보존. -5.n별 독립 상세 계획, 16 KiB 분할 검토/32 KiB 상한을 적용한다. 이전 수용/FAIL/NOT_RUN 근거 삭제 금지.
 

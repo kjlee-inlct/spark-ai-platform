@@ -88,3 +88,5 @@ P0.8-5.8 [P8 수용](../P8-release/P8-PLAN-ACCEPTANCE.md) 94 그룹/45 위험, C
 -5.9 부분 C [P9.3](../P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 계약](../P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) GV22, HW11+RA4 major route, 원 572/VL16/IV22 유지, 입력 CI 49830078029 SUCCESS. P9 계획 3/6, 다음 P9.4, -5.9 미체크. 실제 GB10/승인/수치/시험 NOT_RUN/TBD.
 
 -5.9 부분 D [P9.4](../P9-validation/P9.4-performance-stability/implement_plan.md) 및 [측정 실행 계약](../P9-validation/P9.4-performance-stability/PERFORMANCE-STABILITY-CONTRACT.md) PV24, HW8+RA3 major route, P2~P7 보충 경로 연결, 원 572/VL16/IV22/GV22 유지. 입력 CI 49894667913 SUCCESS. P9 계획 4/6, 다음 P9.5, -5.9 미체크, 실제 성능/품질/안정성 NOT_RUN.
+
+-5.9 부분 E [P9.5](../P9-validation/P9.5-install-recovery/implement_plan.md) 및 [실행 계약](../P9-validation/P9.5-install-recovery/INSTALL-RECOVERY-EXECUTION-CONTRACT.md) RV26, IN28+BR28+HW6+RA9=71 major route, P2~P7 보충 경로 연결, 원 572 및 P9.1~4 유지. 입력 CI 49898953807 SUCCESS. P9 계획 5/6, 다음 P9.6, -5.9 미체크, 실제 설치/복구 NOT_RUN.
