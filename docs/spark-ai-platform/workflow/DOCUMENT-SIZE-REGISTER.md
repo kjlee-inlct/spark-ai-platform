@@ -88,3 +88,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.8 부분 A
 [P8.1 계획](../plans/P8-release/P8.1-installer/implement_plan.md) 12192 bytes / [계약](../plans/P8-release/P8.1-installer/INSTALL-MIGRATION-CONTRACT.md) 7071 bytes. root task.md 16208 bytes, P0.8 상위 14748 bytes. [Task 이력 05](TASK-HISTORY-05.md) 원문 요약 재기준화/역변환 EXACT. 다음 단계 Task/라우팅 크기 재검토.
+
+## 2026-12-16 P8.1 CI 정정 및 Task 분석 체크포인트 분리
+입력 26c6b10e03842965891d280e8d2801e30c55bacd / CI 49802748538 FAILURE(설치 계약 문구 layout 충돌). 단일 문구 정정, 기존 규칙 유지. root task.md 16208→15140 bytes, [분리 체크포인트](TASK-SOURCE-ANALYSIS-CHECKPOINTS.md) 1935 bytes, L120–141 원문 EXACT. Task 행·SA 분석표·규칙 보존. 정정 CI 확인 후 P8.2.

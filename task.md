@@ -118,27 +118,7 @@ See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 소스 분석은 [파트별 통합 인덱스](docs/spark-ai-platform/audits/source-analysis/README.md)와 문서 규약에 따라 영구 기록한다. 분석 문서 생성은 Task 완료를 뜻하지 않는다.
 
 ## Task별 소스 분석 체크포인트
-기존 Task 순서와 수용 조건을 유지한다. 분석은 별도 일괄 Phase가 아니라 해당 Task의 내부 단계이며 아래 시점에 필요한 범위만 수행한다. 각 implement_plan.md에 체크포인트를 삽입하고 P1~P8 child Task 생성 시 상속한다.
-
-| Task | 분석 파트 | 실행 시점 |
-|---|---|---|
-| P0.2 | SA-01/02/05 | 진입점 매핑 전 |
-| P0.3 | SA-08 | CI 및 CPU 시험 전 |
-| P0.4 | SA-01/02/04/05/06/09 | 설치·권한·보안 감사 전 |
-| P0.5 | SA-10 | 출처 및 라이선스 판단 전 |
-| P0.6 | SA-03/07/11 | Lane 매핑 및 ADR 전 |
-| P0.7 | SA-03/07/11 | 범위 및 수용 조건 확정 전 |
-| P0.8 | SA-01~11 (기존 근거·변경 영향 중심) | Phase 0 종합 점검 및 후속 계획 확정 전 |
-| P1 | SA-03/07 | Recipe 및 Adapter 구현 전 |
-| P2 | SA-04/05 | 자원 정책 구현 전 |
-| P3 | SA-02/05 | Lifecycle 및 Journal 구현 전 |
-| P4 | SA-06 | 프로토콜 구현 전 |
-| P5 | SA-07/10 | Registry 및 Forge 구현 전 |
-| P6 | SA-08 | Benchmark 및 평가 구현 전 |
-| P7 | SA-09/06 | Cockpit 및 CLI 구현 전 |
-| P8 | SA-01/02/05/08/10 | 설치·복구·릴리스 준비 전 |
-
-구현 전 기존 분석과 기준 SHA를 확인하고 검증 후 변경 근거를 누적한다. 기존 기록을 삭제하거나 요약으로 대체하지 않는다.
+[상세 체크포인트](docs/spark-ai-platform/workflow/TASK-SOURCE-ANALYSIS-CHECKPOINTS.md) — 기존 전수 표 및 분석 시점·누적 규칙의 원문을 분리 보존한다. 기존 Task 순서, 수용 조건 및 구현 전·후 분석 의무는 동일하다.
 
 종료 규칙: 해당 Task PR의 최종 head에서 DONE/8개(또는 해당 계획의 전체) 체크 및 상태 문서를 일치시킨다. DONE은 수용된 작업 산출물 상태이며 PR 통합 여부는 별도 필드와 원격 PR 기록으로 구분한다. 미발생 merge SHA 또는 MERGED 상태는 예측 기록하지 않는다. GOV-02의 완료 표시는 이 정정 PR의 수용 대상이며 통합 결과는 원격 확인한다.
 
