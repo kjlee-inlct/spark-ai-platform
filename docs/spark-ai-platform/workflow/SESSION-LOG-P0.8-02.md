@@ -54,3 +54,5 @@
 
 ## 2026-12-16 — P0.8-5.6 부분 A
 - 입력 dc8fbab8fed3e5a8ff31195e440f02710dfc9057 / [CI 49736869820](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/49736869820) SUCCESS. [P6.1](../plans/P6-lab/P6.1-benchmark/implement_plan.md), [측정 계약](../plans/P6-lab/P6.1-benchmark/BENCHMARK-MEASUREMENT-CONTRACT.md). Legacy 9/Studio 2 pinned source/test/doc blobs, C09/SA08/F08, BM22. Immutable workload/target/run, monotonic timing and exact count, chunk≠token, TTFT/visible TTFT/prefill/decode/aggregate/percentile/quality/all-attempt denominator, cache/environment/UMA, no direct load or side-lane stop, P3/P2 approval, receipt/resume, P9 transfer. SA08-F02/SA09-F08 REVIEW/NOT_RUN, F08 rights/dataset/vendor/runner/actual artifact gates preserved. P6 1/5(22 groups), P0.8 9/16, -5.6 unchecked. Product/fixture/GB10 NOT_RUN, NOT_CERTIFIED. Next P6.2, latest CI verify.
+
+[다음 상세 로그 03](SESSION-LOG-P0.8-03.md) — P6.2부터. 기존 본문 보존.

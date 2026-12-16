@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 9/16 (P0.8-1~4 및 -5.1~5.5 DONE(계획); -5.6 부분 A P6.1 계획 작성; 다음 P6.2) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 IN_PROGRESS 9/16 (P0.8-1~4 및 -5.1~5.5 DONE(계획); -5.6 부분 A/B P6.1~6.2 계획 작성; 다음 P6.3) (Phase별 실행 계획 -5.1~5.9, P1 착수 전). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -87,11 +87,9 @@ P5.1~5.4 계획 4/4 작성, [P5 계획 수용](docs/spark-ai-platform/plans/P5-r
 | Done | Task | 내용 | 상태 | 선행 | Plan | Branch | PR |
 |---|---|---|---|---|---|---|---|
 | [ ] | P6.1 | Benchmark | TODO | P5 | [plan](docs/spark-ai-platform/plans/P6-lab/P6.1-benchmark/implement_plan.md) | `feat/p6.1-benchmark` | Reserved |
+| [ ] | P6.2 | Tool / Agent Eval | TODO | P6.1 | [plan](docs/spark-ai-platform/plans/P6-lab/P6.2-tool-agent-eval/implement_plan.md) | `feat/p6.2-tool-agent-eval` | Reserved |
 
-P6.1 계획 작성, 실제 TODO. P6.2~5 예약 유지, P5 소스 수용·통합/READY 선행. -5.6 미체크.
-
-## P0.4 최신 내부 단계 상태 (2026-12-13)
-8/8 — P0.4 DONE (SOURCE_ONLY 문서 범위). 종료 근거는 PR #5에 포함; 통합 완료. P0.5 DONE (정적 감사 범위). [계획](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md).
+P6.1~6.2 계획 작성, 실제 TODO. P6.3~5 예약 유지, P5 소스 수용·통합/READY 선행. -5.6 미체크.
 
 ## P9 예약 및 시험 정책 (2026-12-16)
 [구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 및 [P9 상위 계획](docs/spark-ai-platform/plans/P9-validation/implement_plan.md). P1~P8 SOURCE_VERIFIED/TEST_DEFERRED 후 P9 집중 검증. P8.3/4 실기 및 릴리스 준비·인계, 원 시험 실행/승인 P9.3~6. P9.1~6 예약은 라우팅 문서, -5.9에서 독립 계획 및 Task 등록. 기존 35 child 보존 + 6 = 41, parent 9개, 계획 50개. P0.8 기존 15개 + -5.9 = 16개, 9/16. 실제 P1~P9 TODO.
@@ -137,5 +135,4 @@ See [task branch and PR map](docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.
 
 
 ## 이전 Task 상세 이력 (원문 보존)
-
-[분할 전 고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/4c59987b62eb156a2bba320f8767c4088ffc1c35/task.md), blob 7c735fa2e2e16924a0bd6684ab403550e8046b37. [TASK-HISTORY-01.md](docs/spark-ai-platform/workflow/TASK-HISTORY-01.md) 원문 70–117행 (13776 bytes), [TASK-HISTORY-02.md](docs/spark-ai-platform/workflow/TASK-HISTORY-02.md) 원문 118–157행 (10555 bytes). 최초 분할은 재결합 EXACT. 이후 root layout 검사에 맞춰 workflow/로 이동하고 이력 1의 상대 링크 15개만 재기준화했다(역변환 EXACT, 이력 2 byte 동일). 이전 상태·FAIL·제한·사용자 지시를 보존하며 현재 지시는 이 체크리스트 및 CURRENT를 사용한다. 외부 비교 분석 체크포인트의 원문은 [이력 1](docs/spark-ai-platform/workflow/TASK-HISTORY-01.md)에 있고 [연구 인덱스](docs/spark-ai-platform/research/README.md)와 [기능 추적표](docs/spark-ai-platform/research/decisions/FEATURE-ADOPTION-MATRIX.md)에 연결한다. 기존 P0.5/P0.6/P0.7 및 P1~P8 관련 구현 전 재검토 책임 유지.
+[TASK-HISTORY-03](docs/spark-ai-platform/workflow/TASK-HISTORY-03.md) — 기존 P0.4 종료 및 분할 이력 원문 보존, 이전 01/02 연결 유지.

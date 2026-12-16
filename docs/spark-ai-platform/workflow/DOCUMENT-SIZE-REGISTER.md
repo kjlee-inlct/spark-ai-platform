@@ -83,3 +83,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.5 수용 — 상위 계획/라우팅 이력 분할
 입력 cfaf676ad2dfe5acb41436617862b6a13a2e71e9 / CI 49730763046 SUCCESS. [P0.8 대표](../plans/P0.8-phase-closure/implement_plan.md) 14993→14338 bytes, [계획 이력 03](../plans/P0.8-phase-closure/PLAN-HISTORY-03.md) 1051 bytes(원문 L49, blob 13d1e05102e484beec8c939984d57aa0f9c288b7). [라우팅 대표](TASK-BRANCH-PR-MAP.md) 16040→13790 bytes, [라우팅 이력 01](TASK-BRANCH-PR-MAP-HISTORY-01.md) 2653 bytes(원문 L86, blob 7712dc7661b975772891d7ee1f79f4a06697ebdc). 동일 디렉터리 원문 그대로, 기존 상대 링크 유지, 기존 예약 행/Task IDs 불변; 최신 포인터 및 -5.5 체크만 변경. 새 head 원격 원문 비교/CI 확인. 실제 코드/시험 변경 없음.
+
+## 2026-12-16 P0.8-5.6 부분 B — Task 이력 및 로그 분리
+입력 368ab50bfe4196a0d686a72811c79eef76896c0b / CI 49746861671 SUCCESS. root [task.md](../../../task.md) 16237→15238 bytes, [TASK-HISTORY-03](TASK-HISTORY-03.md) 1227 bytes(원문 L93–95,139–141, blob 016d2816b62ff16f7d46275693880f0257c2f249; root→workflow 상대 링크 재기준화, 역변환 EXACT). 기존 canonical Task 행/의존성/수용 규칙 및 SA 체크포인트 유지, P6.2만 신규 행. [로그 02](SESSION-LOG-P0.8-02.md) 15523 bytes 원문 prefix 그대로 + 다음 링크, [로그 03](SESSION-LOG-P0.8-03.md) 1202 bytes. 기존 이력 보존, 활성 포인터 전환. 새 head 원격 검증. 실제 제품/시험 변경 없음.
