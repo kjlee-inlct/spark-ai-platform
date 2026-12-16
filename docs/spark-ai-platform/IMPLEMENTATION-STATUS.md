@@ -61,3 +61,5 @@
 2026-12-17 P0.8-6 부분 E: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P5 상위+4 child, 누적 27/50. 입력 d14168a0105dd2defd3e1c83ec77e50506c67e35 / CI 49923860797 SUCCESS. R-01 A=B=D 6/6, R-02 6 및 official SparkRun 6 고정 tree blob 일치(기존 줄 근거), R-03 recipe_tool contents 404/기존 G7·복원 제한. F01/F07, 74 그룹·18 위험, YAML 및 실제 채택 조건 유지. 다음 P6 6개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
 
 2026-12-17 P0.8-6 부분 F: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P6 상위+5 child, 누적 33/50. 입력 bfd1c571c30edfc0deca48d5623e4d9523d45aba / CI 49925892137 SUCCESS. R-01 A=B=D 19/19, R-02 11 고정 tree blob 일치(기존 본문 근거), R-03 동등 Lab 미확인/독립, 기존 G7·복원 제한. F08/F09, 104 그룹·2 위험, dataset/runner/provider 권리 및 proposal-only 유지. 다음 P7 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
+
+2026-12-17 P0.8-6 부분 G: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P7 상위+4 child, 누적 38/50. 입력 4aadba3dffd005caaf0cc877a1c350a7c9665d52 / CI 49927426399 SUCCESS. R-01 A=D 19/19, B 17 동일/2 변경; R-02 web/index.html·app.js 지정 줄 직접 조회, R-03 직접 대응 미확인/기존 G7·복원 제한. F10, 90 그룹·20 위험, UI/vendor 권리 및 typed intent 유지. 다음 P8 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.

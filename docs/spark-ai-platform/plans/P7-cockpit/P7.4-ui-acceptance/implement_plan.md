@@ -46,3 +46,5 @@ CA14 new; original 76 groups and original conditions preserved. P9.1/2 full unit
 
 ## 5. 수용·복구·인계
 [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증](../../../workflow/VERIFICATION-GATES.md), [시험](../../../workflow/TESTING-STANDARD.md), [Git](../../../workflow/GIT-WORKFLOW.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md). 20 existing risks REVIEW/NOT_RUN, F10 original rights retained, B05/B06/B08 blocked. P8 consumes immutable proposed component manifest and exact base/diff/approval refs, per-file/peer receipt and unknown/reconcile, session/credential migration and identity readiness, legacy preservation, protected assets and exact ownership. P8 actual effect requires separate authorized path, no auto install/delete/restart/restore or revival of revoked credentials. Enterprise excluded and Manual exclusive remains default. R-03 G7/restore and P5/P6 limits retained. Owned non-force Git revert only, actual recovery separately approved P8/P9. Plan acceptance -5.7 only; actual P7/P8 TODO.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

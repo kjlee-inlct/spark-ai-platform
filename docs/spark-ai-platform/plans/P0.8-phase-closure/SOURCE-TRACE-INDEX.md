@@ -10,10 +10,10 @@
 | P4 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P4-gateway/SOURCE-REFERENCES.md) |
 | P5 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P5-registry/SOURCE-REFERENCES.md) |
 | P6 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P6-lab/SOURCE-REFERENCES.md) |
-| P7 | 5 | 0 | TODO |
+| P7 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P7-cockpit/SOURCE-REFERENCES.md) |
 | P8 | 5 | 0 | TODO |
 | P9 | 7 | 0 | TODO |
-| 합계 | 50 | 33 | -6 미체크, -7 전수 검증 미실행 |
+| 합계 | 50 | 38 | -6 미체크, -7 전수 검증 미실행 |
 
 ## 부분 A — P1
 - P1: [계획](../P1-core/implement_plan.md), [원본·분석](../P1-core/SOURCE-REFERENCES.md)
@@ -66,5 +66,13 @@ R-01 6 고유 source/test A=B=D SAME_BLOB, R-02 6 및 official SparkRun 6 fixed 
 - P6.5: [계획](../P6-lab/P6.5-lab-acceptance/implement_plan.md), [원본·분석](../P6-lab/P6.5-lab-acceptance/SOURCE-REFERENCES.md)
 R-01 19 고유 source/test/doc A=B=D SAME_BLOB, R-02 11 고정 tree blob 일치(기존 -5.6 본문 근거 재사용). R-03 직접 대응 Lab 미확인, INDEPENDENT/N/A 및 C-08/09 역사적 비교, 기존 접근·G7·복원 UNKNOWN. BM22+EV24+AF22+OP22+LA14=104, [2 위험](../P6-lab/P6-RISK-TRACE.md), [P9 이관](../P6-lab/P6-PLAN-ACCEPTANCE.md), F08/F09. Dataset/runner/provider 권리 및 proposal-only/실제 별도 승인 유지. -7 전수 의미/줄 확인 별도.
 
+## 부분 G — P7
+- P7: [계획](../P7-cockpit/implement_plan.md), [원본·분석](../P7-cockpit/SOURCE-REFERENCES.md)
+- P7.1: [계획](../P7-cockpit/P7.1-control-api/implement_plan.md), [원본·분석](../P7-cockpit/P7.1-control-api/SOURCE-REFERENCES.md)
+- P7.2: [계획](../P7-cockpit/P7.2-cockpit/implement_plan.md), [원본·분석](../P7-cockpit/P7.2-cockpit/SOURCE-REFERENCES.md)
+- P7.3: [계획](../P7-cockpit/P7.3-cli-profiles/implement_plan.md), [원본·분석](../P7-cockpit/P7.3-cli-profiles/SOURCE-REFERENCES.md)
+- P7.4: [계획](../P7-cockpit/P7.4-ui-acceptance/implement_plan.md), [원본·분석](../P7-cockpit/P7.4-ui-acceptance/SOURCE-REFERENCES.md)
+R-01 19 고유 source/test A=D SAME_BLOB, B 17 동일/2 비동일(install.sh/test_cockpit_http.py), ADAPT 후보·포팅 미승인. R-02 web/index.html 및 web/app.js 지정 줄 직접 조회, local vendor/mode/vitals/507 force-retry 차이 기록, 기존 B05/B06/B08 유지. R-03 동일 P7 구현 미확인, INDEPENDENT/N/A, 기존 접근/G7/복원 UNKNOWN. CT24+UI26+CL26+CA14=90, [20 위험](../P7-cockpit/P7-RISK-TRACE.md), [P9 이관](../P7-cockpit/P7-PLAN-ACCEPTANCE.md), F10. 단일 authority, typed intent, no unauthorized effect. -7 전수 의미/줄 확인 별도.
+
 ## 잔여 및 재개
-다음 P7 상위 + P7.1~4; 잔여 P7~P9 17개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
+다음 P8 상위 + P8.1~4; 잔여 P8~P9 12개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).

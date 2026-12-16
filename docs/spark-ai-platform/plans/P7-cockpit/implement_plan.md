@@ -40,3 +40,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 - [ ] [P7.3 CLI/Profile](P7.3-cli-profiles/implement_plan.md) — 계획 작성, 실제 TODO; [계약](P7.3-cli-profiles/CLI-PROFILE-CONTRACT.md), P7.2 선행.
 - [ ] [P7.4 UI acceptance](P7.4-ui-acceptance/implement_plan.md) — 계획 작성, 실제 TODO; P7.3 선행.
 실제 수용 체크박스. CT24 management principal/role/scope, session-specific CSRF/revoke/trusted ingress, coherent typed views/receipts and bounded events, no direct execution or authority bypass. UI26 typed scoped views, server-owned journey, no replay/auto resume, legacy relay/UX/a11y and rights. CL26 shared typed CLI and profile/role/mode separation, config provenance and partial receipts. CA14 cross-client authority/legacy/partial/recovery/manifest. 4/4(90 그룹), 20 위험, -5.7 DONE(계획), actual P7 TODO. P8 actual SOURCE_VERIFIED predecessor P7 and integration/READY; next -5.8 P8.1.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)
