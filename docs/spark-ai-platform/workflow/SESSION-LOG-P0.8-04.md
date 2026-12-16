@@ -40,3 +40,6 @@ P0.8-6 부분 G: [추적 인덱스](../plans/P0.8-phase-closure/SOURCE-TRACE-IND
 
 ## 2026-12-17 P0.8-6 부분 H
 P0.8-6 부분 H: P8 상위+4 child, 누적 43/50. 입력 a73e09fdea15e96b9cc5c6c6bc26e2881d4be9d9 / CI 49929294381 SUCCESS. R-01 19/19 A=D SAME_BLOB, B 12 동일/7 변경; project CI/layout/license 4 별도(2 ADAPT/2 project-only). R-02 install/doctor/recovery 3 지정 줄 직접 조회, R-03 대응 미확인/G7·복원 제한 유지. F01/F11/F12, 94 그룹·45 위험/P9 이관 유지. 다음 P9 7개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED. [추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).
+
+## 2026-12-17 P0.8-6 부분 I
+P0.8-6 부분 I: P9 상위+6 child, 누적 50/50 연결. 입력 797922ff0e2eeea2bf631dd402a5fb39b51d89cb / CI 49931130947 SUCCESS. 47개 계획별 참조, 44개 고유 경로. A=D SAME_BLOB 35, B 31 동일/4 변경, project ADAPT 4/PROJECT_ONLY 5. 572 원/134 자체 그룹, 88 위험/24 후보/G1~8 유지. R-02/R-03 원 Phase 근거 재사용. 다음 -6 부분 J 전역 정합성, 13/16, 실제 TODO/NOT_RUN, NOT_CERTIFIED. [추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).

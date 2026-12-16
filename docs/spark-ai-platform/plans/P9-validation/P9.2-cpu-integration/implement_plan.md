@@ -59,3 +59,5 @@ IV22 new validation infrastructure groups, separate from original 572 and VL16. 
 
 ## 5. 수용
 Every applicable original P9.2 variant and IV group has accepted exact result (or reviewed nonapplicability with proof); no unresolved required failure/missing coverage or unexpected effect. Existing L4 floors and historical failure preservation mandatory where applicable. Offline limitation/unsupported environment remains BLOCKED, not PASS. All 88 original risks and 24 rights candidates retained; no blanket closure, G1~8/R-03 restore UNKNOWN, no external adoption. Owned Git correction/revert only, runtime cleanup limited to test-owned sandbox. P9.2 actual TODO, P9.3 actual approval separate, next P9.3 plan. P0.8-5.9 unchecked.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

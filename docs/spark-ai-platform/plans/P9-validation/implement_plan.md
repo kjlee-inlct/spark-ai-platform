@@ -24,3 +24,5 @@ P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 
 - [ ] P9.3~5 실제 실행별 별도 승인·사전 환경/복구 보호, 증거 identity 일치, 필수 시험 결과. 권한·환경 없으면 BLOCKED, 미실행/실패를 PASS로 기록 금지.
 - [ ] P9.6 기존 원 조건과 최종 SHA/evidence, 영향 재검증·권리/운영 제한·정확 scope, 미해결 필수 결함 없음. 실제 수용 범위만 VERIFIED/CERTIFIED. main 릴리스/태그/배포 별도 승인.
 실제 결과 NOT_RUN/NOT_CERTIFIED. 실패 시 기존 Git/rollback 정책, owned 변경만, 운영 복구는 승인 범위. 단계별 로그/증거/Task/CURRENT/status/routes 갱신. P9 종료 후 유지보수 계획 재평가. P0.8-5.9 DONE(계획), P9.1~6 6/6; 실제 child branch/PR 미생성. 다음 -6/-7/-8.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

@@ -63,3 +63,5 @@ RV26 separate from original groups; [실행 계약](INSTALL-RECOVERY-EXECUTION-C
 
 ## 5. 수용
 All applicable original/RV variants accepted on exact candidate/device and authorized scope; no mandatory unresolved failures, no unintended data/effects or false recovery. Required backup/restore evidence and positive retained witness, actual RPO/RTO only if measured in scope. Unauthorized/unknown/unavailable => BLOCKED, not PASS. [위험](../../../audits/RISK-REGISTER.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증](../../../workflow/VERIFICATION-GATES.md). 88 risks/24 candidates and P8 45 risk links preserved, R-03 G7/restore UNKNOWN, B01/B03/B08 blocked unchanged. No new adoption/permission. Owned non-force Git correction only; actual restore requires separate scope. P9.6 READY only after actual applicable acceptance and integrated CI; final release/main/tag/deployment separate. Next P9.6 plan; -5.9 unchecked.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

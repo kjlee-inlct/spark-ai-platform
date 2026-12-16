@@ -12,8 +12,8 @@
 | P6 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P6-lab/SOURCE-REFERENCES.md) |
 | P7 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P7-cockpit/SOURCE-REFERENCES.md) |
 | P8 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P8-release/SOURCE-REFERENCES.md) |
-| P9 | 7 | 0 | TODO |
-| 합계 | 50 | 43 | -6 미체크, -7 전수 검증 미실행 |
+| P9 | 7 | 7 | LINKED_WITH_LIMITATIONS / [상위](../P9-validation/SOURCE-REFERENCES.md) |
+| 합계 | 50 | 50 | -6 미체크, -7 전수 검증 미실행 |
 
 ## 부분 A — P1
 - P1: [계획](../P1-core/implement_plan.md), [원본·분석](../P1-core/SOURCE-REFERENCES.md)
@@ -82,5 +82,15 @@ R-01 19 고유 source/test A=D SAME_BLOB, B 17 동일/2 비동일(install.sh/tes
 - P8.4: [계획](../P8-release/P8.4-release-readiness/implement_plan.md), [원본·분석](../P8-release/P8.4-release-readiness/SOURCE-REFERENCES.md)
 R-01 19 A=D, B 12 동일/7 변경, 프로젝트 4 별도. R-02 3 지정 줄 직접 조회, R-03 직접 대응 미확인 및 기존 G7/복원 제한. F01/F11/F12, [94 그룹](../P8-release/P8-PLAN-ACCEPTANCE.md), [45 위험](../P8-release/P8-RISK-TRACE.md), 승인 및 원 시험 조건 유지.
 
+## 부분 I — P9
+- P9: [계획](../P9-validation/implement_plan.md), [원본·분석](../P9-validation/SOURCE-REFERENCES.md)
+- P9.1: [계획](../P9-validation/P9.1-unit-contract/implement_plan.md), [원본·분석](../P9-validation/P9.1-unit-contract/SOURCE-REFERENCES.md)
+- P9.2: [계획](../P9-validation/P9.2-cpu-integration/implement_plan.md), [원본·분석](../P9-validation/P9.2-cpu-integration/SOURCE-REFERENCES.md)
+- P9.3: [계획](../P9-validation/P9.3-gb10-engine/implement_plan.md), [원본·분석](../P9-validation/P9.3-gb10-engine/SOURCE-REFERENCES.md)
+- P9.4: [계획](../P9-validation/P9.4-performance-stability/implement_plan.md), [원본·분석](../P9-validation/P9.4-performance-stability/SOURCE-REFERENCES.md)
+- P9.5: [계획](../P9-validation/P9.5-install-recovery/implement_plan.md), [원본·분석](../P9-validation/P9.5-install-recovery/SOURCE-REFERENCES.md)
+- P9.6: [계획](../P9-validation/P9.6-release-acceptance/implement_plan.md), [원본·분석](../P9-validation/P9.6-release-acceptance/SOURCE-REFERENCES.md)
+47개 계획별 참조, 44개 고유 경로. A=D SAME_BLOB 35, B 31 동일/4 변경, project ADAPT 4/PROJECT_ONLY 5. 572 원/134 자체 그룹 유지, 외부 원 Phase 근거 재사용. 연결 작성 50/50, -6 전역 정합성 및 -7 검증 별도.
+
 ## 잔여 및 재개
-다음 P9 상위 + P9.1~6; 잔여 P9 7개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
+다음 -6 부분 J: 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).

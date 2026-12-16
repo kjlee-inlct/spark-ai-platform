@@ -57,3 +57,5 @@ FV24는 원 572 및 이전 P9 자체 110 그룹과 별도. 전체 P9 자체 계�
 
 ## 5. 수용 및 제한
 [위험](../../../audits/RISK-REGISTER.md), [P8 위험 45](../../P8-release/P8-RISK-TRACE.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [검증](../../../workflow/VERIFICATION-GATES.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). 기존 위험 88/후보 24/G1~8, B01/B03/B08, R-03 G7/restore UNKNOWN 유지. All applicable mandatory evidence on final exact candidate; no unresolved mandatory failure or unknown rights for claimed scope. BLOCKED/FAIL/NOT_RUN 구분; 제외 범위를 VERIFIED로 홍보 금지. 별도 release approval 필요. P9 종료 후 유지보수 및 source sync 계획 재평가; owned non-force Git correction only. 실제 P9.6 TODO.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

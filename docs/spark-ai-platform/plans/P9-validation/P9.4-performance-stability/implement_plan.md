@@ -59,3 +59,5 @@ PV24 separate from original group counts. [측정 실행 계약](PERFORMANCE-STA
 
 ## 5. 수용
 All applicable original and PV variants accepted on exact candidate and authorized environment; required metric/quality/terminal evidence present, no unresolved required failure, unsafe effect or unjustified exclusion. Thresholds from approved product/workload, never historical numbers or universal gain. Unknown/partial/unapproved = BLOCKED or NOT_RUN, not PASS. [위험](../../../audits/RISK-REGISTER.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증](../../../workflow/VERIFICATION-GATES.md). All 88 risks/24 candidates and rights including R-03 G7/restore UNKNOWN, SA08-F02/SA09-F08, B04/B06/B07/B08 unchanged. Actual P9.5 READY requires accepted applicable scope and exact integrated CI; separate install/recovery approval. Next P9.5 plan, -5.9 unchecked, actual NOT_RUN/NOT_CERTIFIED.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

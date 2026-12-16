@@ -43,3 +43,5 @@ VL16 are new validation infrastructure groups, not a change to original 572 grou
 
 ## 5. 수용 및 복구
 Every applicable P9.1 variant executed and accepted on exact source with complete evidence, no unresolved mandatory defect or missing coverage; all remaining destinations and approvals explicitly routed. P9.1 source/verification scope distinct from actual runtime/operational certification; P9.2 plan evaluation READY/CHANGE_REQUIRED/BLOCKED after integrated CI. Preserve risks 88 (existing 87 REVIEW/NOT_RUN and historical closed SA08-F05), candidate rights 24 and G1~8; original condition and scope per owner, no blanket closure. R-03 G7/restore UNKNOWN, protected source archive and actual approval boundaries unchanged. Owned non-force Git correction/revert, no live recovery. Current actual TODO/NOT_RUN, next P9.2 plan; -5.9 unchecked.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)
