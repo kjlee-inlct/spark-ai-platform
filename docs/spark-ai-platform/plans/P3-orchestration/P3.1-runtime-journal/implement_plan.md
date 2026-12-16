@@ -1,0 +1,59 @@
+# P3.1 — Runtime Journal 및 단일 소유권
+
+상태 TODO / P0.8-5.3 부분 A 계획. 입력 9535dee3c270f2d364614fb591fb5a4bd7b6129f, PR #9 Draft, platform-ci 49688808426 SUCCESS(policy SUCCESS, probe/history SKIPPED). 선행 P2 전체 SOURCE_VERIFIED/이관/실제 통합 CI 및 P3 READY. 예약 branch feat/p3.1-runtime-journal, PR [P3.1] feat: Runtime Journal 및 소유권, base develop. 현재 실제 branch/제품/fixture/시험 NOT_RUN.
+
+## 1. 목적 및 범위
+[상위 P3](../implement_plan.md), [RUNTIME](../../../contracts/RUNTIME.md), [ORCHESTRATION](../../../contracts/ORCHESTRATION.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P2 수용](../../P2-resources/P2-PLAN-ACCEPTANCE.md), [예약/반환](../../P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [SA-02](../../../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [CD01~12](../../../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [C-05](../../../research/comparisons/ORCHESTRATION-COMPARISON.md).
+목표: 단일 Runtime authority, durable journal/identity/lease/idempotency/reservation CAS, restart reconciliation 및 제한된 executor 계약. P3.2가 P3.3 concrete 없이 사용할 최소 포트 및 P4 request lease 계약 제공. 비목표: 실제 launch/stop/drain/rollback orchestration(P3.2), queue/pin/TTL 정책(P3.3/4), 실제 broker 권한/서비스 전환(P8 승인), 실제 GB10/운영 인증(P9), 신규 외부 코드/의존성 채택. P1/P2 타입 및 immutable Recipe Provider 소비, 기존 legacy 실행은 변경하지 않는다.
+
+## 2. 고정 source 검토
+| 파일 / blob | 직접 확인 줄 및 기존 의미 |
+|---|---|
+| dashboard/lifecycle.py / 39671d1ecb574593fca4513692d44f77fc282439 | 654–721: missing state stopped 기본, BUSY/orphan guard, warning; UNKNOWN 및 exact authority 증거 아님 |
+| dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | 5574–5748/9078–9151: action allowlist/argv, LIFE_LOCK snapshot 이후 JOB_LOCK, process-local job/thread; CLI/다른 daemon과 공유 안 됨 |
+| lanes/lanes.sh / d75c47ba8ab76d76bab06bbda481a70a25d92814 | 1310–1403: PID/start marker 및 rename, stale 제거, same UID/HOME 탐색 실패 생략; marker≠lease |
+| systemd/qwen38-sglang.service.template / 8def25df64d5b5d9a3f0b2c32ed69de98c0a6305 | 10–25/81–90: Conflicts/After, name-based rm/stop 및 오류 무시, Restart=always; generation fencing 없음 |
+| lanes/run.sh / 78b89624a493a9bf4d19780db0be6f27c0b77b2f | 120–150: service/name/port/GPU guard 후 직접 run; SMI 실패 빈 결과 및 check-to-act race |
+| dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 587–625: plan 적용 시 삭제/refs rewrite, 다단계 effect; P3 lease/P5/P8 scoped ownership 필요 |
+| lanes/engine-preflight.sh / e0087ccea2029c0754867fb1420b5a9ae82f1f67 | 152–220: holder N/A skip/remnant 추정/other 안내 및 rc0; 완전 관측/소유권/안정 반환 아님 |
+7개 고정 blob의 지정 줄 직접 조회. 기존 CD01~12 및 SA-02/05 근거의 대표 경계 재사용, 전수 감사/동적 재현 아님. C-05 R-01/02/03 비교 및 F03/F04/F06 설계 참조; 외부 코드 재조회/복사 없음. 실제 기존 standalone/boot/autoheal 경로 보호 및 관리 모드 migration P8 책임 유지.
+
+## 3. 상세 계약
+[JOURNAL-AUTHORITY-CONTRACT.md](JOURNAL-AUTHORITY-CONTRACT.md): 자료형, persistence/atomicity, fencing, request/reservation lease 및 reconciliation. SQLite는 Python 표준 라이브러리 기반 구현 후보, 로컬 FS 및 durability 검증 조건부. 실제 database/backend/schema migration/운영 권한 확정 아님.
+
+## 4. 예정 파일 및 구현 순서
+| 구분 | 파일 / 책임 |
+|---|---|
+| 신규 | core/journal/types.py, schema.py, store.py — immutable entries, schema/version, SQLite transaction 및 audit read |
+| 신규 | core/journal/reducer.py, recovery.py — state/event validation, deterministic replay/reconciliation assessment |
+| 신규 | core/lifecycle/authority.py, ownership.py, leases.py, ports.py — single writer/fence, exact identity, scoped lease, executor/consumer port |
+| 확장/확인 | P1 core/contracts 및 RecipeProvider, P2 core/resources/admission_ports.py, reservation.py, release.py; 실제 구현 경로 대조 |
+| 신규 | tests/unit/test_runtime_journal.py, test_runtime_ownership.py, test_runtime_leases.py, test_runtime_recovery.py; tests/contract/test_runtime_authority_contract.py; tests/fixtures/p3/journal/ |
+| 기존 확인 | dashboard/lifecycle.py, cockpit.py, lanes/lanes.sh, run.sh, systemd templates, registry.py 및 기존 관련 tests; layout 검사 필요한 root만 보강 |
+- [ ] P2 실제 통합/CI/READY, F03/F04/F06, SA-02/05 및 CD01~12, rights, P1/P2 identity/type/proposal delta 대조.
+- [ ] Journal/event/identity/version 및 atomic store/replay, scoped durable intent + CAS + idempotent result 구현.
+- [ ] authority lock/fence/lease/ownership, P2 all-domain reservation/settlement atomic commit, request lease count/close gate, fake executor.
+- [ ] crash matrix/reconciliation, no auto retry, exact observation and unknown protection, migration/backup compatibility boundary.
+- [ ] 최소 필수 검사 및 원 시험 이관, SA 마감, 실제 evidence/권리/실패/상태 동일 PR 기록, exact CI/검토/통합/develop CI 확인 후 P3.2.
+
+## 5. 시험 명세 (NOT_RUN)
+RJ-01~12 신규 계획 trace 그룹 후보; 기존 P1/P2 ID 및 위험 유지. 아래 최소 대표 + 변경 관련 필수 안전/계약/회귀는 개발 중 실행, 전체 variant P9.1/2 및 실제 승인된 restart/ownership P9.3/5.
+| ID | 원 시험 조건 / 합격 | 최소 대표 |
+|---|---|---|
+| RJ-01 | canonical IDs/schema, strict type/unsupported version, duplicate/missing/secret, immutable payload | wrong schema/identity 거부 |
+| RJ-02 | transaction event/projection/reservation/idempotency atomic, disk full/IO/commit ambiguity, before-effect failure | commit 실패 시 spy=0 및 old revision |
+| RJ-03 | two writers/process restart, lock/fence epoch, stale worker, daemon/context mismatch, no unsafe takeover | 경쟁 한 writer, old fence 거부 |
+| RJ-04 | same scoped idempotency key/same digest vs conflict, lost reply/retry, cancelled command replay | 동일 결과 1회, conflict 거부 |
+| RJ-05 | exact container/service/PID-start/boot/namespace/port identity, label-only/foreign/partial/name reuse | external/unknown 및 reused PID 보호 |
+| RJ-06 | P2 proposal freshness/rights/expiry/revision, memory+storage atomic CAS, no partial credit, conditional candidate | stale/conditional 거부, 경쟁 한 commit |
+| RJ-07 | lifecycle vs maintenance vs reservation vs request lease, scope/order/expiry, no automatic release | TTL/timeout retains liability |
+| RJ-08 | ready generation request acquire vs drain gate race, complete/cancel exactly-once, stale completion | closed gate blocks acquire, duplicate close no underflow |
+| RJ-09 | crash before/after intent, before/after external effect, result persistence/restart, incomplete observation | ambiguous intent held, no replay effect |
+| RJ-10 | journal corruption/gap/projection mismatch/unknown schema, restart/boot change, backup restore stale generation | BLOCKED/read-only, no auto migrate/restart |
+| RJ-11 | illegal transition, desired/boot/installed/observed vs READY, stale health/probe/receipt | no READY promotion from desired or stale evidence |
+| RJ-12 | P1/P2 ports + P3.2 narrow fake, no P3.3 import, external/legacy unchanged, no actual effect/secret | side-effect spies 0, exact contract |
+예정 isolated repo root Python 3.12 stdlib, synthetic evidence/clock, tempdir local SQLite, subprocess 허용은 격리된 CPU-only writer 경쟁 테스트에 한정(실제 backend/network 금지), PYTHONDONTWRITEBYTECODE=1, 각 명령 120s. 예정 명령 `python3 -m unittest discover -s tests/unit -p 'test_runtime*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_runtime*.py' -v`, 관련 P2 reservation/release/resource 및 P1 contract/identity 선택 검사, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. 실제 구현 시 exact selectors/paths/expected count/SHA 확정, rc0 및 최소 case PASS/non-empty/spy=0. 원 조건/variant/명령/환경/실제 결과 및 P9 목적지·이유·승인 register. 기존 관련 FAIL/필수 검사 미충족 BLOCKED, empty suite PASS 금지.
+
+## 6. 위험·권리·수용 및 복구
+[위험 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [F03/F04/F06](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md). SA02-F01/F02/F03/F05→RJ-03/05/09/11, SA04-F02/F09 및 SA05-F04→RJ-05/06/07, SA05-F02/F03/F07/F08/F10→RJ-02/03/05/09/12, SA09-F03/F04→RJ-04/08/09/11. SA02-F04 및 storage refs/cleanup actual P5/P8 및 P3.2 scope 유지. F03 R02/I01/I02 G1/G6, F04 R09/I01/I02/B02 G1/G6/G7/G8, F06 I02/D01/B01/B08 G1/G2/G6/G8; 기존 B01/B02/B08 차단 및 R09 G7·R-03 복원 UNKNOWN 유지. LiteLLM/llama-swap 독립 authority 미채택, 권리 해제 없음.
+소스 수용: atomic intent/result, exact ownership/fence, P2 reservation CAS, restart fail-closed, request lease 포트와 P3.2 minimum interface, 필수 최소 검사/CI/검토 및 register. 실제 release/ready는 P3.2 별도, 운영 NOT_CERTIFIED. 실패 시 신규 owned source/test non-force revert 및 원 evidence 보존, 실제 database rollback/cleanup/migration은 승인된 P8/P9 범위. [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 P0.8-5.3 부분 B P3.2 Lifecycle Manager; -5.3 미체크, 6/16 유지.
