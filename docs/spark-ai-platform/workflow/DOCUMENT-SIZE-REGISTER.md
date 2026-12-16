@@ -86,3 +86,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.6 부분 B — Task 이력 및 로그 분리
 입력 368ab50bfe4196a0d686a72811c79eef76896c0b / CI 49746861671 SUCCESS. root [task.md](../../../task.md) 16237→15238 bytes, [TASK-HISTORY-03](TASK-HISTORY-03.md) 1227 bytes(원문 L93–95,139–141, blob 016d2816b62ff16f7d46275693880f0257c2f249; root→workflow 상대 링크 재기준화, 역변환 EXACT). 기존 canonical Task 행/의존성/수용 규칙 및 SA 체크포인트 유지, P6.2만 신규 행. [로그 02](SESSION-LOG-P0.8-02.md) 15523 bytes 원문 prefix 그대로 + 다음 링크, [로그 03](SESSION-LOG-P0.8-03.md) 1202 bytes. 기존 이력 보존, 활성 포인터 전환. 새 head 원격 검증. 실제 제품/시험 변경 없음.
+
+## 2026-12-16 P0.8-5.6 부분 D
+[P6.4 계획](../plans/P6-lab/P6.4-optimizer/implement_plan.md) 10284 bytes / [계약](../plans/P6-lab/P6.4-optimizer/OPTIMIZER-CONTRACT.md) 7934 bytes. 신규 문서는 처음부터 분리, 기존 기록 삭제 없음. task.md 15571 bytes, 상위 P0.8 15082 bytes, 16 KiB 기준 다음 단계 재검토.
