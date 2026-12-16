@@ -101,3 +101,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.8 부분 D
 [P8.4](../plans/P8-release/P8.4-release-readiness/implement_plan.md), [수용](../plans/P8-release/P8-PLAN-ACCEPTANCE.md), [위험](../plans/P8-release/P8-RISK-TRACE.md) 독립 파일 유지. 다음 P9 단계에서 크기 재검토.
+
+
+## 2026-12-17 P0.8-5.9 부분 A 분할
+입력 [고정 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/3380872de5c15f4be0611cddb0cd985334831d86). root task.md blob b26aef54165603cc0cb88b245199eb9410445f17, 15911 bytes, 원문 109–122행 [완료 규칙](TASK-COMPLETION-RULES.md)으로 이동(상대 링크 재기준화 및 역변환 원문 EXACT). 라우팅 blob d355416cf60a10d5b899d810b345aa8824703bf6, 원문 86행 [이력 02](TASK-BRANCH-PR-MAP-HISTORY-02.md); P0.8 계획 blob cf8f7eb4197d9e9c86b69b7d77473ff68fa35bf0, 원문 49행 [이력 05](../plans/P0.8-phase-closure/PLAN-HISTORY-05.md); 동일 폴더 원문 EXACT, 기존 링크·체크리스트 유지. root canonical row는 이동하지 않음. [P9.1](../plans/P9-validation/P9.1-unit-contract/implement_plan.md) 및 [등록부](../plans/P9-validation/TRANSFER-GROUP-INDEX.md) 분할(그룹 P1~P4/P5~P8). 다음 갱신 전 크기 확인.

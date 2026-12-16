@@ -19,3 +19,6 @@ P0.7 PR #8 MERGED, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 4938390
 
 
 2026-12-16 P0.8-5.8 DONE(계획 4/4, IN28+BR28+HW20+RA18=94 그룹, 45 위험); 다음 P0.8-5.9 P9.1 전체 unit/contract 계획. 입력 47ba24b07f58986c27417e4fd1489033d458bd88 / CI 49819969538 SUCCESS(policy SUCCESS). [P8.4](../plans/P8-release/P8.4-release-readiness/implement_plan.md), [P8 수용](../plans/P8-release/P8-PLAN-ACCEPTANCE.md), [45 위험](../plans/P8-release/P8-RISK-TRACE.md). 실제 P1~P9 TODO, 제품/fixture/GB10 NOT_RUN, 운영 NOT_CERTIFIED; PR #9 Draft.
+
+
+2026-12-17 P0.8-5.9 부분 A [P9.1](../plans/P9-validation/P9.1-unit-contract/implement_plan.md) 및 [원 그룹 등록부](../plans/P9-validation/TRANSFER-GROUP-INDEX.md) 계획 작성(1/6), 입력 3380872de5c15f4be0611cddb0cd985334831d86 / CI 49826539192 SUCCESS. 35 child/572 qualified groups, 원 ID 단독 550개, RA 14 labels 충돌(22 excess); owner_task:original_group_id 키로 원 ID 보존, VL16 별도. 실제 variant/명령/시험 미확정, -6/-7 전수 검증 유지. 다음 P9.2 CPU/Fake 통합 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO/NOT_RUN, 운영 NOT_CERTIFIED.

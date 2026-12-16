@@ -1,0 +1,27 @@
+# P9.1 — 시험 이관 및 결과 등록부 계약 (계획)
+
+[계획](implement_plan.md), [원 그룹 인벤토리](../TRANSFER-GROUP-INDEX.md), [시험 규약](../../../workflow/TESTING-STANDARD.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). SOURCE_ONLY, proposed schema; actual code and fixture NOT_RUN. Existing original test IDs/expected conditions, failures, rights and approvals are immutable evidence; corrected specification is versioned with rationale and original retained.
+
+## 1. Identity and separation
+| record | required fields |
+|---|---|
+| group | owner_task, original_group_id, source_phase, spec_repo/commit/path/blob/range, requirement/contract/risk/rights references, expected variant coverage, source acceptance link |
+| variant | group key + stable variant_id, spec revision, level L0~L6, normal/negative/boundary/regression, fixture identities/digests, expected assertions and outcome, applicable route(s), prerequisites, approval scope, timeout, command argv, working dir, environment allowlist and isolation |
+| transfer | variant key, from task/commit/tree, minimum required vs deferred, prior result receipt refs, reason, P9 target, source acceptance evidence, unresolved risk/rights/approval, due stage |
+| execution | variant key + target stage + attempt_id, exact tested commit/tree and test/fixture/config digest, runner and environment identity, selected command/selector, expected/collected/executed/pass/fail/error/skip counts, start/end/rc/timeout, actual assertion/evidence hash and protected locator, scope/approval reference, redaction, outcome |
+| decision | exact evaluated commit/tree + applicable variant inventory revision, required evidence IDs, missing/stale/blocked/failed/excluded with reason, impact/retest map, review identity, status and next Task |
+
+Composite canonical key owner_task:original_group_id; stable variant_id is scoped to that key; multiple destinations do not duplicate variant count. Use versioned strict JSON schema, reject duplicate keys and unknown enum; arrays for distinct routes and attempt references; use canonical serialization/digest and content-addressed immutable records. No raw tokens/private archive locators, production paths or customer data in public Git. Proposed future source paths: tests/manifest/p9/ for synthetic specifications, tools/validation/ for pure validator/selector, tests/contract/test_validation_ledger.py for schema negative tests. These paths are not yet created; confirm naming and existing layout on actual P1/P9 start. Actual protected raw evidence stays approved local storage; Git holds redacted index and hashes.
+
+## 2. State and acceptance
+Planning status and actual results separate. NOT_RUN, SKIPPED_BY_POLICY, BLOCKED, FAIL, PASS, NOT_APPLICABLE (explicit reviewed reason) are per attempt/variant scope. TEST_DEFERRED is transfer disposition, not a result; SOURCE_VERIFIED is source acceptance, not full test result. Missing, empty selection, unexpected skip, timeout, mismatched count, missing assertions or unavailable evidence cannot PASS. Expected negative error is a passing assertion only when expected error and no forbidden effect observed. An actual failure remains immutable after correction; new attempt references prior failure. A prior PASS may be cited as historical but not as current-head result; retest exact affected variants and final candidate per P9.6.
+
+## 3. Coverage and routing
+- Every planned group has at least one resolved variant or explicit reviewed BLOCKED/NOT_APPLICABLE reason; no silent default. Actual variant cardinality unknown until P1~P8 implementation. Keep original requirement and exact owner; never dedup RA labels globally.
+- Compare independent expected inventory against actual registered keys, fixture selections and collected IDs. Validate route scope and original destination (P9.1 unit/contract, P9.2 integration, P9.3 hardware, P9.4 performance, P9.5 install/recovery, P9.6 final evidence); route-specific variants remain distinct. Missing route or ambiguity must be resolved by owner, not inferred PASS.
+- Required minimum tests during P1~P8 are not deferred. Existing FAIL, unresolved approval/rights and NOT_RUN stay explicit. Full CPU/actual approved stages remain separate; P9.1 completes its applicable tests only.
+- Use exact commit/tree and environment; prevent mixed-run result aggregation, stale identity, missing or mismatched expected assertions. Any material code/test/config/fixture change invalidates affected current evidence; impact analysis and explicit rerun. No blind retries or approval carryover.
+- Scope-bound read-only manifest validation, isolated subprocess with timeout and fixed environment; no network, GPU, service, privilege, external write or model/image download. Positive and negative evidence counts distinct, bounded logs redacted. Execution of arbitrary manifest command disallowed; only reviewed allowlisted selectors/argv.
+
+## 4. Planned verification
+Strict schema, duplicate/collision, missing/extra ID, orphan variant, invalid destination, missing source, invalid expected result, stale commit/digest, mixed attempts, skip/empty/timeout, historical FAIL retention, unsafe argv/path/secret, no-effect and redaction. Validate fixtures in temporary directories with synthetic identities and deterministic expected values. Actual output and paths fixed at implementation, no test executed by P0.8.

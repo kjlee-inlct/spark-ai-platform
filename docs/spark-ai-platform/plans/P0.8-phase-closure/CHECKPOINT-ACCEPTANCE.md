@@ -1,6 +1,6 @@
 # P0.8 체크포인트별 완료 기준
 
-상태: 계획 검토 반영 / SOURCE_ONLY, 11/16. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.7 DONE (입력·정적·분류·공통 계획/P1·P2·P3·P4·P5·P6·P7 상세 계획 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
+상태: 계획 검토 반영 / SOURCE_ONLY, 12/16. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.8 DONE (입력·정적·분류·공통 계획/P1~P8 상세 계획 범위); 실제 제품 시험 및 나머지 체크포인트 수용은 미실행.
 
 ## 1. 16개 체크포인트 산출물과 종료 기준
 
@@ -80,3 +80,5 @@
 
 ## 2026-12-16 추가 필수 수용 조건
 [최종 평가 및 개별 계획서 원본 연결](FINAL-EVALUATION-AND-SOURCE-LINKS.md): -6 50개 계획별 원본 코드·원본 분석 직접 연결, -7 전수 유효성/의미적 추적 및 누락 검증, -8 P0.8 자체 종합 평가 결과와 시정/차단 근거. 완료 전에 평가 실제 산출물 및 검증 확인. 기존 16 checkpoint 유지, 전수 연결/평가 NOT_RUN.
+
+P0.8-5.8 [P8 수용](../P8-release/P8-PLAN-ACCEPTANCE.md) 94 그룹/45 위험, CI 49826539192 SUCCESS. -5.9 부분 A [P9.1](../P9-validation/P9.1-unit-contract/implement_plan.md) 및 [이관 등록부](../P9-validation/TRANSFER-GROUP-INDEX.md) 572 qualified groups/35 child; RA 14 원 ID 충돌은 복합 키로 보존. 전체 variant/추가 actual route/권리·실행 가능성 전수 미완료, 다음 P9.2. -5.9 미체크.

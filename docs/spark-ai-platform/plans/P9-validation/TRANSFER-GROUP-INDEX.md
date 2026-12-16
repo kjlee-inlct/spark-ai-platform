@@ -1,0 +1,35 @@
+# P9 시험 이관 등록부 — 계획 인벤토리
+
+입력 3380872de5c15f4be0611cddb0cd985334831d86, PR #9, platform-ci 49826539192 SUCCESS. P0.8-5.9 부분 A. [P9 상위](implement_plan.md), [P9.1](P9.1-unit-contract/implement_plan.md), [등록부 계약](P9.1-unit-contract/TRANSFER-LEDGER-CONTRACT.md), [정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). 상태 PLANNED / NOT_RUN. P1~P8 8개 수용 문서에 명시된 그룹 행만 정적 추출: 35 child, 572 qualified groups; 실제 variant 및 test count 미확정. 신규 P9 자체 검증 그룹은 별도, 원 572 그룹에 합산하지 않는다.
+
+| Phase | 그룹 | 원 수용 문서 |
+|---|---:|---|
+| P1 | 29 | [수용](../P1-core/P1-PLAN-ACCEPTANCE.md) |
+| P2 | 39 | [수용](../P2-resources/P2-PLAN-ACCEPTANCE.md) |
+| P3 | 62 | [수용](../P3-orchestration/P3-PLAN-ACCEPTANCE.md) |
+| P4 | 80 | [수용](../P4-gateway/P4-PLAN-ACCEPTANCE.md) |
+| P5 | 74 | [수용](../P5-registry/P5-PLAN-ACCEPTANCE.md) |
+| P6 | 104 | [수용](../P6-lab/P6-PLAN-ACCEPTANCE.md) |
+| P7 | 90 | [수용](../P7-cockpit/P7-PLAN-ACCEPTANCE.md) |
+| P8 | 94 | [수용](../P8-release/P8-PLAN-ACCEPTANCE.md) |
+| 합계 | 572 | 35 child |
+
+## ID 충돌 발견 및 해결 계약
+원 ID 단독으로는 고유하지 않다: 550 distinct labels, 14 collision labels, 22 excess occurrences. RA prefix는 P2.4 resource, P5.4 registry, P8.4 release에서 재사용한다. 원 ID를 변경하거나 병합하지 않는다. 등록 키 `owner_task + original_group_id`, variant key adds immutable variant_id, execution target and attempt are separate. 예: P2.4:RA-01, P5.4:RA-01, P8.4:RA-01. 정확한 원 ID 및 Phase/owner를 보존하며 suffix만 보고 join/dedup 금지. 동일 owner+ID 중복은 오류. 기존 원문/위험 ID/시험 결과 상태 변경 없음.
+| 충돌 원 ID | 책임 |
+|---|---|
+| RA-01 | P2.4, P5.4, P8.4 |
+| RA-02 | P2.4, P5.4, P8.4 |
+| RA-03 | P2.4, P5.4, P8.4 |
+| RA-04 | P2.4, P5.4, P8.4 |
+| RA-05 | P2.4, P5.4, P8.4 |
+| RA-06 | P2.4, P5.4, P8.4 |
+| RA-07 | P2.4, P5.4, P8.4 |
+| RA-08 | P2.4, P5.4, P8.4 |
+| RA-09 | P5.4, P8.4 |
+| RA-10 | P5.4, P8.4 |
+| RA-11 | P5.4, P8.4 |
+| RA-12 | P5.4, P8.4 |
+| RA-13 | P5.4, P8.4 |
+| RA-14 | P5.4, P8.4 |
+[원 그룹 P1~P4](TRANSFER-GROUPS-P1-P4.md), [원 그룹 P5~P8](TRANSFER-GROUPS-P5-P8.md). 572/572 원 행 owner/ID/주요 목적지 일치 확인(Phase 1은 원문의 공통 P9.1/2 명시 적용). 보충 actual route는 원 수용 문서 및 child 조건에서 -5.9/-6에 전수 확인. P9.1은 전체 인벤토리의 variant 분류/완전성 검증을 담당하지만 P9.2~6 전용 시험을 P9.1에서 실행하지 않는다. 모든 계획 원문 및 과거 FAIL 보존. -6 의미적 누락/조건 전수, -7 구조/실행 가능성, 실제 P1부터 test assets와 result ledger 누적.

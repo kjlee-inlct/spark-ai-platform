@@ -1,6 +1,6 @@
 # P0.8 — Phase 0 종합 점검 및 P1~P9 실행 계획 구체화
 
-Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, 다음 P0.8-5.9). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
+Status: IN_PROGRESS (12/16; P0.8-1~4 및 -5.1~5.8 DONE, -5.9 부분 A 작성, 다음 P9.2). Dependencies: P0.7 (P0.1~P0.7 및 GOV-01/GOV-02의 수용·통합 근거 확인). Scope: SOURCE_ONLY / 계획·정합성 점검.
 등록일: 2026-12-14. 등록 기준 head: 83ddc9725adcbd8dcf7f44d1da62836cd972bcc7, PR #7 Draft, platform-ci 49203475104 SUCCESS.
 생성 완료 브랜치: `docs/p0.8-phase-closure`; PR 제목: [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획; base: develop. P0.7 통합 및 검증 후 기준 SHA에서 브랜치 생성 완료. 실제 P0.8 PR은 원격 확인한다.
 
@@ -46,9 +46,9 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-[계획 이력 04](PLAN-HISTORY-04.md) — -5.5 수용~5.7 부분 B 원문 보존(이력 03 연결 유지). -5.7 부분 C [P7.3](../P7-cockpit/P7.3-cli-profiles/implement_plan.md), 입력 f70a260b087595edde716385bbf24912602a897f / CI 49788905368 SUCCESS, CL26/CLI and profile/config/partial receipt. 부분 D [P7.4](../P7-cockpit/P7.4-ui-acceptance/implement_plan.md), [P7 수용](../P7-cockpit/P7-PLAN-ACCEPTANCE.md), [위험](../P7-cockpit/P7-RISK-TRACE.md), 입력 0b477dca6d542faa8de6a8dd29cf722c6010189a / CI 49799595559 SUCCESS. -5.7 DONE(계획 4/4, 90 그룹, 20 위험). -5.8 부분 A [P8.1](../P8-release/P8.1-installer/implement_plan.md), 입력 57dd477b72191a30dd64da33a49ad5758ad2ac06 / CI 49801667528 SUCCESS, IN28/pure plan/immutable release/ownership/transaction. 부분 B [P8.2](../P8-release/P8.2-backup-recovery/implement_plan.md), 입력 fe224c5cf56bc8cf81d6eb77b08891e3fcfe0f1c / CI 49804140994 SUCCESS(정정), BR28/backup manifest/isolated restore/owned cleanup. 부분 C [P8.3](../P8-release/P8.3-hardware-acceptance/implement_plan.md), 입력 5c790c5846fa003b6ecf55b3513e2f44a3348c9d / CI 49812515103 SUCCESS, HW20/GB10 preparation. 부분 D [P8.4](../P8-release/P8.4-release-readiness/implement_plan.md), [수용](../P8-release/P8-PLAN-ACCEPTANCE.md), [위험](../P8-release/P8-RISK-TRACE.md), 입력 47ba24b07f58986c27417e4fd1489033d458bd88 / CI 49819969538 SUCCESS. P0.8-5.8 DONE(계획 4/4, IN28+BR28+HW20+RA18=94 그룹, 45 위험); 다음 P0.8-5.9 P9.1 전체 unit/contract 계획.
+[계획 이력 05](PLAN-HISTORY-05.md) — -5.7 부분 C~5.8 수용 원문(이력 04 연결 유지). P0.8-5.9 부분 A [P9.1](../P9-validation/P9.1-unit-contract/implement_plan.md) 및 [원 그룹 등록부](../P9-validation/TRANSFER-GROUP-INDEX.md) 계획 작성(1/6), 입력 3380872de5c15f4be0611cddb0cd985334831d86 / CI 49826539192 SUCCESS. 35 child/572 qualified groups, 원 ID 단독 550개, RA 14 labels 충돌(22 excess); owner_task:original_group_id 키로 원 ID 보존, VL16 별도. 실제 variant/명령/시험 미확정, -6/-7 전수 검증 유지. 다음 P9.2 CPU/Fake 통합 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
 
-현재 12/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.8 DONE(계획), 다음 -5.9. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+현재 12/16. P0.8-4 DONE (공통 계획 범위): 목표 package·자료형/오류·설정/권한·저장/복구·관측·시험, 7개 교차 의존 및 원본 보존·갱신 경계. 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. P0.8-5.1~5.8 DONE(계획), -5.9 부분 A 작성, 다음 P9.2. 실제 P1 착수는 P0.8 최종 수용·통합 전 금지. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
 | 상세 근거 | 범위 |
 |---|---|

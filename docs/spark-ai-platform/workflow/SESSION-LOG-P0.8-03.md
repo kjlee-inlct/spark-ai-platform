@@ -43,3 +43,8 @@
 ## 2026-12-16 P0.8-5.8 부분 D / 계획 수용
 P0.8-5.8 DONE(계획 4/4, IN28+BR28+HW20+RA18=94 그룹, 45 위험); 다음 P0.8-5.9 P9.1 전체 unit/contract 계획. 입력 47ba24b07f58986c27417e4fd1489033d458bd88 / CI 49819969538 SUCCESS(policy SUCCESS). [P8.4](../plans/P8-release/P8.4-release-readiness/implement_plan.md), [P8 수용](../plans/P8-release/P8-PLAN-ACCEPTANCE.md), [45 위험](../plans/P8-release/P8-RISK-TRACE.md). 실제 P1~P9 TODO, 제품/fixture/GB10 NOT_RUN, 운영 NOT_CERTIFIED; PR #9 Draft.
 원 IN28/BR28/HW20 ID 76/76, RA18 신규; 45/45 원 위험 owner/severity/status 유지. F01/F11/F12 권리와 운영 제한 유지. 제품/시험 변경 없음. 신규 head CI 원격 재확인. -5.9/-6/-7/-8 미완료.
+
+
+## 2026-12-17 P0.8-5.9 부분 A
+P0.8-5.9 부분 A [P9.1](../plans/P9-validation/P9.1-unit-contract/implement_plan.md) 및 [원 그룹 등록부](../plans/P9-validation/TRANSFER-GROUP-INDEX.md) 계획 작성(1/6), 입력 3380872de5c15f4be0611cddb0cd985334831d86 / CI 49826539192 SUCCESS. 35 child/572 qualified groups, 원 ID 단독 550개, RA 14 labels 충돌(22 excess); owner_task:original_group_id 키로 원 ID 보존, VL16 별도. 실제 variant/명령/시험 미확정, -6/-7 전수 검증 유지. 다음 P9.2 CPU/Fake 통합 계획. P0.8 12/16, -5.9 미체크, 실제 P1~P9 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
+기존 8개 수용 문서에서 원 그룹/owner/주요 목적지를 정적 추출, 원 시험 ID 및 이전 FAIL/권리 원문 보존. 실제 P9.1 source/fixture 미생성. ID 충돌은 등록부 계약에 기록, -6/-7 및 actual ledger validator 재확인. 신규 head CI 확인 후 다음 단계.
