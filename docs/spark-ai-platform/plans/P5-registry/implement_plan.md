@@ -9,7 +9,7 @@ Status: TODO. Dependencies: P4. Scope: SOURCE_ONLY unless separate approval.
 Registry, secure imports and Recipe Forge.
 
 ## Read first
-contracts/RECIPE.md; external source audit. [P4 계획 수용 및 P5 인계](../P4-gateway/P4-PLAN-ACCEPTANCE.md)의 P1 RecipeProvider read-only port, immutable recipe/revision/digest/capability/principal visibility; P5 durable reader/writer 분리, alias activation의 active lease identity 보존을 P5.1~4에서 구체화. /tags/show/model list read-only, /ps P3 projection, Gateway inference-side mutation 금지. 실제 P5는 P4 SOURCE_VERIFIED/통합 CI/READY 이후. -5.5 부분 A/B P5.1~5.2 계획 작성, 다음 P5.3.
+contracts/RECIPE.md; external source audit. [P4 계획 수용 및 P5 인계](../P4-gateway/P4-PLAN-ACCEPTANCE.md)의 P1 RecipeProvider read-only port, immutable recipe/revision/digest/capability/principal visibility; P5 durable reader/writer 분리, alias activation의 active lease identity 보존을 P5.1~4에서 구체화. /tags/show/model list read-only, /ps P3 projection, Gateway inference-side mutation 금지. 실제 P5는 P4 SOURCE_VERIFIED/통합 CI/READY 이후. -5.5 부분 A/B/C P5.1~5.3 계획 작성, 다음 P5.4.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F01/F07): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P5.1 registry(F01/F07), P5.2 SparkRun import(F01/F07), P5.3 Forge/activation(F07), P5.4 registry 수용(두 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
@@ -34,9 +34,9 @@ Draft; external license gate applies.
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
 
-## 예약 child 상세 계획 (P0.8-5.5 부분 A/B)
+## 예약 child 상세 계획 (P0.8-5.5 부분 A/B/C)
 - [ ] [P5.1 불변 Registry](P5.1-registry/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P5.1-registry/IMMUTABLE-REGISTRY-CONTRACT.md), P4 선행.
 - [ ] [P5.2 안전한 SparkRun import](P5.2-sparkrun-import/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P5.2-sparkrun-import/SPARKRUN-IMPORT-CONTRACT.md), P5.1 선행.
-- [ ] P5.3 Forge/activation — 계획 잔여; P5.2 선행.
+- [ ] [P5.3 Forge/activation](P5.3-recipe-forge/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P5.3-recipe-forge/FORGE-ACTIVATION-CONTRACT.md), P5.2 선행.
 - [ ] P5.4 Registry acceptance — 계획 잔여; P5.3 선행.
-실제 수용 체크박스. P5.1 IR18, P1 canonical identity, durable immutable SQLite candidate, scoped reader/internal writer/CAS, separate P3 journal and conservative references, actual activation P5.3. P5.2 SI20, strict versioned subset, parser rights, no-effect dry-run and separately authorized immutable registration, no activation. 2/4(38 그룹), 다음 P5.3, -5.5 미체크.
+실제 수용 체크박스. P5.1 IR18, P1 canonical identity, durable immutable SQLite candidate, scoped reader/internal writer/CAS, separate P3 journal and conservative references, actual activation P5.3. P5.2 SI20, strict versioned subset, parser rights, no-effect dry-run and separately authorized immutable registration, no activation. P5.3 FA22, proposal-only Forge, scoped stage/P3 prepare/P2 reservation, immutable manifest and atomic catalog CAS, snapshot/rollback/reconcile, runtime separate. 3/4(60 그룹), 다음 P5.4, -5.5 미체크.
