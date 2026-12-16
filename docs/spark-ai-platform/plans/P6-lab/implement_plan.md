@@ -9,7 +9,7 @@ Status: TODO. Dependencies: P5. Scope: SOURCE_ONLY unless separate approval.
 Comparable benchmark and constrained AI development lab.
 
 ## Read first
-Spark Studio audit, Alzeo benchmark docs. [P5 계획 수용 및 P6 인계](../P5-registry/P5-PLAN-ACCEPTANCE.md): pinned immutable recipe/model/engine/artifact/plan identity, evidence scope and read-only catalog, proposal-only Forge for Auto-Fix/Optimizer, P3 sole authorized execution and P2 resource evidence. No automatic activation or evidence promotion; same workload/quality/environment and explicit stale on changed digest. 실제 P6는 P5 SOURCE_VERIFIED/통합 CI/READY 이후. 다음 -5.6 부분 A P6.1 benchmark.
+Spark Studio audit, Alzeo benchmark docs. [P5 계획 수용 및 P6 인계](../P5-registry/P5-PLAN-ACCEPTANCE.md): pinned immutable recipe/model/engine/artifact/plan identity, evidence scope and read-only catalog, proposal-only Forge for Auto-Fix/Optimizer, P3 sole authorized execution and P2 resource evidence. No automatic activation or evidence promotion; same workload/quality/environment and explicit stale on changed digest. 실제 P6는 P5 SOURCE_VERIFIED/통합 CI/READY 이후. -5.6 부분 A P6.1 계획 작성, 다음 P6.2.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F08/F09): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P6.1 benchmark(F08), P6.2 tool/agent eval(F08), P6.3 proposal-only Auto-Fix(F09), P6.4 optimizer(F08/F09), P6.5 Lab 수용(두 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
@@ -33,3 +33,11 @@ Draft; live GPU and external Agent data transmission require approval.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+## 예약 child 상세 계획 (P0.8-5.6 부분 A)
+- [ ] [P6.1 Benchmark](P6.1-benchmark/implement_plan.md) — 계획 작성, 실제 TODO; [측정 계약](P6.1-benchmark/BENCHMARK-MEASUREMENT-CONTRACT.md), P5 선행.
+- [ ] P6.2 Tool/Agent Eval — 계획 잔여; P6.1 선행.
+- [ ] P6.3 Auto-Fix — 계획 잔여; P6.2 선행.
+- [ ] P6.4 Optimizer — 계획 잔여; P6.3 선행.
+- [ ] P6.5 Lab acceptance — 계획 잔여; P6.4 선행.
+실제 수용 체크박스. BM22 pinned identity/workload, metric semantics/coverage and comparability, P3/P2 authority, rights/no live execution, P9 handoff. 1/5(22 그룹), 다음 P6.2, -5.6 미체크.

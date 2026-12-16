@@ -83,7 +83,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P9.5 | `test/p9.5-install-recovery` | [P9.5] test: 설치 및 복구 시험 | P9.4 |
 | P9.6 | `docs/p9.6-release-acceptance` | [P9.6] docs: 최종 검증 및 릴리스 수용 | P9.5 |
 
-[P0.8 부분별 라우팅 이력 01](TASK-BRANCH-PR-MAP-HISTORY-01.md) — -5.1~5.5 부분 C 원문 보존. [P5.4](../plans/P5-registry/P5.4-registry-acceptance/implement_plan.md) 및 [P5 계획 수용](../plans/P5-registry/P5-PLAN-ACCEPTANCE.md) DONE(계획), 4/4, 실제 P5 TODO/branch 미생성, 기존 예약 경로/순서 유지. 다음 -5.6 P6.1, P5 actual SOURCE_VERIFIED/통합 CI/READY 선행.
+[P0.8 부분별 라우팅 이력 01](TASK-BRANCH-PR-MAP-HISTORY-01.md) — -5.1~5.5 부분 C 원문 보존. [P5.4](../plans/P5-registry/P5.4-registry-acceptance/implement_plan.md) 및 [P5 계획 수용](../plans/P5-registry/P5-PLAN-ACCEPTANCE.md) DONE(계획), 4/4, 실제 P5 TODO/branch 미생성, 기존 예약 경로/순서 유지. P5 actual SOURCE_VERIFIED/통합 CI/READY 선행. -5.6 부분 A [P6.1](../plans/P6-lab/P6.1-benchmark/implement_plan.md) 계획 작성, 실제 branch 미생성, 다음 P6.2.
 
 ## PR tracking record
 For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.
