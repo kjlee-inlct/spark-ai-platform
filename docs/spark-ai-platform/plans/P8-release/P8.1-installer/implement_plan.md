@@ -76,3 +76,6 @@ SA01-F01/F02/F21/F22→IN01~04/09; F03/F07/F08/F13/F19/F20/F25→IN04~06/11~17/2
 Acceptance: exact source/manifest, pure plan, explicit ownership/approval/transaction, protected legacy parity and mandatory representative tests/CI/SA/P9 ledger. Owned non-force Git revert only; operational rollback separately approved, P8.2 exact restore scope. P8 1/4(IN28), P0.8 11/16, next P8.2, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 직접 추적 (계획)
+P08-C03/C04 / R01-DELTA-02/03: IN-05/09/12/14/18: missing/empty/corrupt note와 source/runtime mismatch를 구분하고 기존 serving/설치 상태를 보호, 임의 prepare/retry 금지. OpenCode 2.4.3 유지, 2.5.1 별도 source/binary/arch digest/SBOM·권리·permission/egress/session/rollback 검증 전 설치/배포 금지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.

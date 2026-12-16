@@ -69,3 +69,6 @@ SA09-F01→CT05/07/08; SA09-F02→CT05~10/23 (age/future and secret initializati
 Acceptance: exact auth/role/scope/CSRF, typed snapshot/intent, legacy safe parity, no alternate runtime effects, bounded streams and redacted audit, mandatory tests/CI/SA/P9 ledger. Owned non-force Git revert only; operational/session migration rollback via approved P8, no revival of revoked credentials. P7 1/4(CT24), P0.8 10/16, next P7.2 Cockpit, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 직접 추적 (계획)
+P08-C04 / R01-DELTA-03: CT-03/04/06/11/21/22: exact agent artifact/version, origin/realm/session/revoke/egress scope와 rights를 결합. 기존 2.4.3 증거를 2.5.1에 재사용 금지, G1/G2/G6/G8/B08 및 실제 실행 별도 승인; unknown/unsupported actor는 차단. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.

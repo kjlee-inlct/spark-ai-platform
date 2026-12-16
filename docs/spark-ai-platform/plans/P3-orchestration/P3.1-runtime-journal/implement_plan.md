@@ -59,3 +59,6 @@ RJ-01~12 신규 계획 trace 그룹 후보; 기존 P1/P2 ID 및 위험 유지. �
 소스 수용: atomic intent/result, exact ownership/fence, P2 reservation CAS, restart fail-closed, request lease 포트와 P3.2 minimum interface, 필수 최소 검사/CI/검토 및 register. 실제 release/ready는 P3.2 별도, 운영 NOT_CERTIFIED. 실패 시 신규 owned source/test non-force revert 및 원 evidence 보존, 실제 database rollback/cleanup/migration은 승인된 P8/P9 범위. [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 P0.8-5.3 부분 B P3.2 Lifecycle Manager; -5.3 미체크, 6/16 유지.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 직접 추적 (계획)
+P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/empty/damaged note를 positive observed identity/prepared generation으로 승격하지 않는다. source note와 runtime identity 불일치, stale journal/restart 시 UNKNOWN_HELD/blocked, dispatch/변경 없음. G1/G6 전 포팅 금지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.

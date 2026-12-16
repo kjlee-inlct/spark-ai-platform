@@ -60,3 +60,6 @@ LM-01~14 신규 계획 그룹. 전체 variant P9.1/2, 실제 승인된 전환/�
 수용: P3.1 journal 및 P2 stable receipt/settlement와 통합, preflight 실패 source 보호, exact old stop, fresh admission 후 launch, capability-specific readiness/rollback fail-closed, 최소 검사 및 P9 이관 register/CI/검토. Git rollback은 owned change non-force revert, 운영 rollback 별도. [검증](../../../workflow/VERIFICATION-GATES.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 -5.3 부분 C P3.3 Admission/Queue, P3 계획 2/5, P0.8 6/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 직접 추적 (계획)
+P08-C02/C03 / R01-DELTA-01/02: LM-02/03/08/11/12: 표시 포트만 일치 또는 note 부재/빈 값/손상/다른 generation인 target preflight·prepare에서 source를 보호한다. 기존 serving 중단 및 target dispatch 금지, 승인된 reconcile/rollback 후 새 positive identity/readiness 필요. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.

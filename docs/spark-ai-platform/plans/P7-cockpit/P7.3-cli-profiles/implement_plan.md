@@ -72,3 +72,6 @@ SA09-F07→CL21~23 (local and remote transaction/partial recovery); SA09-F01/F02
 Acceptance: shared management authority, deterministic typed profile/precedence, no hidden effect, exact legacy and partial-state handling, mandatory representative tests/CI/SA/P9 ledger. Owned non-force Git revert only; actual config/remote/installation rollback is separately approved P8/P9, no implicit revival of old credentials or capabilities. P7 3/4(CT24+UI26+CL26=76), P0.8 10/16, next P7.4, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 직접 추적 (계획)
+P08-C02/C04 / R01-DELTA-01/03: CL-02/08/15/18/19/20: 빈 flag·unknown unit의 선언/관측 fallback 구분, stale/missing identity에서 action deny. 2.4.3 pin과 2.5.1 후보/arch digest·rights 분리, profile 선택으로 새 artifact 설치·credential/agent 실행 우회 금지; G1/G2/G6/G8/B08 유지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.

@@ -73,3 +73,6 @@ SA09-F01/F02→UI02~03/14; SA09-F03/F04/F06 and SA02-F08/F09/F13→UI05/11~17/21
 Acceptance: exact P7.1 contract/roles, legacy parity, safe state projection and server-owned journey, zero unauthorized effects, representative UX/accessibility/error checks, CI/SA/ledger. Owned non-force Git revert only; no operational restore or session revival. P7.3 consumes same typed state/intent/profile rules. P7 2/4(CT24+UI26=50), P0.8 10/16, next P7.3, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 직접 추적 (계획)
+P08-C02/C04 / R01-DELTA-01/03: UI-05/07/11/20/21: unknown unit/flag/port의 legacy 표시 fallback은 실제 ready·relay identity 아님; stale/missing/mismatch는 표시하되 dispatch/relay credential/auto-resume 금지. OpenCode 2.5.1은 기존 2.4.3 증거로 인증하지 않으며 exact artifact/rights/egress/session 검증 및 별도 승인 필요. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.

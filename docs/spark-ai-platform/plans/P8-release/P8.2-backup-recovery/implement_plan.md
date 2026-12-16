@@ -74,3 +74,6 @@ SA01-F02/F03/F06/F12/F17→BR04~15/23; F04/F05/F11/F23/F24→BR15~24; F13/F19/F2
 Acceptance: exact manifest and recoverability scope, isolated integrity check, explicit owned transaction and protection/partial recovery, mandatory representative tests/CI/SA/P9 ledger. Owned non-force Git revert only; real operational recovery/cleanup separate approval. P8 2/4(IN28+BR28=56), P0.8 11/16, next P8.3, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### P0.8-6 원본 변경 후보 직접 추적 (계획)
+P08-C03 / R01-DELTA-02: BR-02/10/12/14/15: missing/empty/corrupt source note, 다른 generation·runtime mismatch에서 이전 manifest/serving을 보존. note 복구와 actual runtime readiness는 별도 증거, 실패/부분 restore는 unknown-held, 승인 없는 retry/cleanup 금지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
