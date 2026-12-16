@@ -22,13 +22,13 @@ contracts/RUNTIME.md, ORCHESTRATION.md; P2 resource gates.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
-## 예약 child 상세 계획 (P0.8-5.3 부분 A~C)
+## 예약 child 상세 계획 (P0.8-5.3 부분 A~D)
 - [ ] [P3.1 Runtime Journal 및 소유권](P3.1-runtime-journal/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.1-runtime-journal/JOURNAL-AUTHORITY-CONTRACT.md). P2 소스 수용·통합/READY 선행.
 - [ ] [P3.2 Lifecycle Manager 및 모델 전환](P3.2-lifecycle-manager/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.2-lifecycle-manager/LIFECYCLE-TRANSITION-CONTRACT.md). P3.1 선행.
 - [ ] [P3.3 Admission 및 Queue](P3.3-admission-queue/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.3-admission-queue/ADMISSION-QUEUE-CONTRACT.md). P3.2 선행.
-- [ ] P3.4 Pin·Priority·TTL — 계획 잔여; P3.3 선행.
+- [ ] [P3.4 Pin·Priority·TTL](P3.4-pin-ttl/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.4-pin-ttl/PIN-PRIORITY-TTL-CONTRACT.md). P3.3 선행.
 - [ ] P3.5 복구·경합 수용 — 계획 잔여; P3.4 선행.
-실제 수용 체크박스. P3.1 atomic journal/intent/reservation CAS 및 fenced authority, RJ12; P3.2 P2/authority 최소 port로 독립 lifecycle 구현, P3.3 concrete 의존 없음. P4 request lease, P5 persistent artifact, P8 승인 migration. P9 상세 시험 이관 및 최소 필수 검증 유지. LM14 및 bounded rollback; AQ14, bounded queue/coalescing/dispatch, 다음 P3.4, -5.3 미체크.
+실제 수용 체크박스. P3.1 atomic journal/intent/reservation CAS 및 fenced authority, RJ12; P3.2 P2/authority 최소 port로 독립 lifecycle 구현, P3.3 concrete 의존 없음. P4 request lease, P5 persistent artifact, P8 승인 migration. P9 상세 시험 이관 및 최소 필수 검증 유지. LM14 및 bounded rollback; AQ14, bounded queue/coalescing/dispatch; PT12, pin/priority/TTL, 다음 P3.5 및 P3 계획 마감, -5.3 미체크.
 
 ## Deliverables
 Runtime/orchestration modules, negative tests, ownership proof.
