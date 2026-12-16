@@ -22,3 +22,6 @@
 
 ## 2026-12-16 — P0.8-5.3 부분 E / 계획 수용
 - 입력 0107678ce51a1127d22f74e6b3bfd7aabb2318a1 / [CI 49701896283](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/49701896283) SUCCESS(policy SUCCESS). [P3.5](../plans/P3-orchestration/P3.5-runtime-acceptance/implement_plan.md), [P3 계획 수용](../plans/P3-orchestration/P3-PLAN-ACCEPTANCE.md), [50 위험 추적](../plans/P3-orchestration/P3-RISK-TRACE.md). RJ12+LM14+AQ14+PT12+OA10=62 그룹, 원 52/52 ID 대조, P3 위험 50/50 원 등록부 대조 및 시험 연결, P4 handoff, 권리/승인 유지. -5.3 DONE(계획 5/5), P0.8 7/16, 실제 P1~P9 TODO/제품·fixture·GB10 NOT_RUN/NOT_CERTIFIED. 다음 -5.4 부분 A P4.1 Native Gateway, 최신 head CI 확인.
+
+## 2026-12-16 — P0.8-5.4 부분 A
+- 입력 32908dda0dfbaefb97b2b023c172eb9b4e466b2d / [CI 49703269973](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/49703269973) SUCCESS. [P4.1](../plans/P4-gateway/P4.1-native-gateway/implement_plan.md), [Native Gateway 계약](../plans/P4-gateway/P4.1-native-gateway/NATIVE-GATEWAY-CONTRACT.md). 5 고정 source/test blob 지정 줄, auth-before-body/strict route/bounded transport, exact P3 lease/dispatch, protocol adapter port, stream/cancel/terminal vs client close, legacy preserved, P8 actual migration. NG-01~16 및 P9 이관. P4 계획 1/5, P0.8 7/16, 실제 제품/fixture/GB10 NOT_RUN/NOT_CERTIFIED, 권리 유지. 다음 P4.2, 최신 head CI 확인.

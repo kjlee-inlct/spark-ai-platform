@@ -33,3 +33,11 @@ Draft; no full API compatibility claim.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+## 예약 child 상세 계획 (P0.8-5.4 부분 A)
+- [ ] [P4.1 Native Gateway](P4.1-native-gateway/implement_plan.md) — 계획 작성, 실제 TODO; [공통 계약](P4.1-native-gateway/NATIVE-GATEWAY-CONTRACT.md). P3 actual integrated/READY 선행.
+- [ ] P4.2 OpenAI/Anthropic — 계획 잔여; P4.1 선행.
+- [ ] P4.3 Ollama — 계획 잔여; P4.2 선행.
+- [ ] P4.4 선택적 LiteLLM — 계획 잔여; P4.3 선행.
+- [ ] P4.5 protocol acceptance — 계획 잔여; P4.4 선행.
+실제 수용 체크박스. P4.1 NG16, neutral adapter ports, auth-before-body/exact lease and terminal/cancel, legacy retained, actual migration P8; P4.2/3 protocol mapping, P4.4 optional rights gates. 다음 P4.2, -5.4 미체크.
