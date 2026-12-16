@@ -46,7 +46,7 @@ P0.1~P0.7에서 확보한 Git 기준선, 소스/CI/안전/출처 감사, Lane �
 
 ## Evidence / blockers / Resume
 
-[원본 추적 인덱스](SOURCE-TRACE-INDEX.md): -6 부분 A/B P1/P2 10/50 연결, 다음 P3. 기존 -6 체크 미완료.
+[원본 추적 인덱스](SOURCE-TRACE-INDEX.md): -6 부분 A~C P1~P3 16/50 연결, 다음 P4. 기존 -6 체크 미완료.
 
 P0.8-5.9 DONE(계획 6/6): [P9.6](../P9-validation/P9.6-release-acceptance/implement_plan.md), [P9 계획 수용](../P9-validation/P9-PLAN-ACCEPTANCE.md). 입력 e8808cf0ccf2a5084af19059b6810781b9f2c32f / CI 49899872799 SUCCESS. 원 572 복합 키/35 child 유지, P9 자체 134 그룹(VL16/IV22/GV22/PV24/RV26/FV24), P9.6 major route 16, 고정 project blob 6개. 실제 variant/권리/실행 가능성 및 50개 원본 연결 -6/-7, 종합 평가 -8. 실제 P1~P9 TODO, 제품/GB10/릴리스 NOT_RUN, 운영 NOT_CERTIFIED. P0.8 13/16, 다음 P0.8-6.
 

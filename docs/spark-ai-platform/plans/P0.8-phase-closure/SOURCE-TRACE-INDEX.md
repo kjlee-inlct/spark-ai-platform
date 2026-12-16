@@ -6,14 +6,14 @@
 |---|---:|---:|---|
 | P1 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P1-core/SOURCE-REFERENCES.md) |
 | P2 | 5 | 5 | LINKED_WITH_LIMITATIONS / [상위](../P2-resources/SOURCE-REFERENCES.md) |
-| P3 | 6 | 0 | TODO |
+| P3 | 6 | 6 | LINKED_WITH_LIMITATIONS / [상위](../P3-orchestration/SOURCE-REFERENCES.md) |
 | P4 | 6 | 0 | TODO |
 | P5 | 5 | 0 | TODO |
 | P6 | 6 | 0 | TODO |
 | P7 | 5 | 0 | TODO |
 | P8 | 5 | 0 | TODO |
 | P9 | 7 | 0 | TODO |
-| 합계 | 50 | 10 | -6 미체크, -7 전수 검증 미실행 |
+| 합계 | 50 | 16 | -6 미체크, -7 전수 검증 미실행 |
 
 ## 부분 A — P1
 - P1: [계획](../P1-core/implement_plan.md), [원본·분석](../P1-core/SOURCE-REFERENCES.md)
@@ -31,5 +31,14 @@
 - P2.4: [계획](../P2-resources/P2.4-resource-acceptance/implement_plan.md), [원본·분석](../P2-resources/P2.4-resource-acceptance/SOURCE-REFERENCES.md)
 R-01 15 고유 경로(12 code/test + 3 보고 문서) A=B=D SAME_BLOB; R-02 hostinfo/vitals/oomguard 3개 지정 줄 직접 조회. R-03 고정 launcher contents 404(부분 A tree 404 유지), 기존 분석만 재사용. F01/F02/F11, RO8/MP10/PS8/RL5/RA8=39 그룹 및 [23 위험/권리/P9 이관](../P2-resources/P2-PLAN-ACCEPTANCE.md) 연결. 독립 구현 방향, 기존 권리/승인/위험 유지. 정적 tree/기존 줄 근거 범위, -7 전수 의미/줄 확인 별도.
 
+## 부분 C — P3
+- P3: [계획](../P3-orchestration/implement_plan.md), [원본·분석](../P3-orchestration/SOURCE-REFERENCES.md)
+- P3.1: [계획](../P3-orchestration/P3.1-runtime-journal/implement_plan.md), [원본·분석](../P3-orchestration/P3.1-runtime-journal/SOURCE-REFERENCES.md)
+- P3.2: [계획](../P3-orchestration/P3.2-lifecycle-manager/implement_plan.md), [원본·분석](../P3-orchestration/P3.2-lifecycle-manager/SOURCE-REFERENCES.md)
+- P3.3: [계획](../P3-orchestration/P3.3-admission-queue/implement_plan.md), [원본·분석](../P3-orchestration/P3.3-admission-queue/SOURCE-REFERENCES.md)
+- P3.4: [계획](../P3-orchestration/P3.4-pin-ttl/implement_plan.md), [원본·분석](../P3-orchestration/P3.4-pin-ttl/SOURCE-REFERENCES.md)
+- P3.5: [계획](../P3-orchestration/P3.5-runtime-acceptance/implement_plan.md), [원본·분석](../P3-orchestration/P3.5-runtime-acceptance/SOURCE-REFERENCES.md)
+R-01 16 고유 source/test A=D SAME_BLOB, B 12 동일/4 비동일(run.sh/switch-model.sh/vllm-lane.sh/prepare-lane.sh), 기존 delta 경계 유지. R-02 runners/recovery 2 지정 줄 조회. R-03 gpu_admission contents 404, 8 역사적 후보 링크와 blob/선별 선언 기록 재사용(이번 본문 검증 아님), 권리 G7/복원 UNKNOWN/B02 유지. F02/F03/F04/F06, RJ12+LM14+AQ14+PT12+OA10=62 및 [50 위험](../P3-orchestration/P3-RISK-TRACE.md), [P9 이관](../P3-orchestration/P3-PLAN-ACCEPTANCE.md) 연결. 단일 authority/독립 구현, -7 전수 의미/줄 확인 별도.
+
 ## 잔여 및 재개
-다음 P3 상위 + P3.1~5; 이후 P3~P9 40개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).
+다음 P4 상위 + P4.1~5; 잔여 P4~P9 34개 연결, 전체 F01~12/88 위험/24 후보/G1~8/572+134 그룹·교차 계약/원본 갱신 구간 및 보류 backlog 전역 대조. -6 완료 후 -7 독립 전수 검증, -8 최종 평가 및 동일 PR 종료. 실제 P1~P9 TODO, 운영 NOT_CERTIFIED. [기존 갱신 경계](SOURCE-SYNC-BOUNDARIES.md), [변경 영향](../../audits/P0.8-CONSISTENCY-REVIEW-B.md).

@@ -39,3 +39,5 @@
 2026-12-17: [전수 진행 인덱스](SOURCE-TRACE-INDEX.md) — P1 5/50 직접 연결(LINKED_WITH_LIMITATIONS), 다음 P2; 최종 평가 및 -7 전수 검증 NOT_RUN.
 
 2026-12-17: P2 추가 5개, 누적 10/50 직접 연결. [추적 인덱스](SOURCE-TRACE-INDEX.md), 다음 P3. R-03 접근/권리 제한 유지.
+
+2026-12-17: P3 추가 6개, 누적 16/50 직접 연결. [추적 인덱스](SOURCE-TRACE-INDEX.md), 다음 P4. R-03 접근/권리 제한 유지.

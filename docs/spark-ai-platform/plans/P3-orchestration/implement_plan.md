@@ -41,3 +41,5 @@ Draft; manual/exclusive remains default.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)
