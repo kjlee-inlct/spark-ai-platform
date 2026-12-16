@@ -23,7 +23,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
-| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 5/16 |
+| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 6/16 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
@@ -83,7 +83,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P9.5 | `test/p9.5-install-recovery` | [P9.5] test: 설치 및 복구 시험 | P9.4 |
 | P9.6 | `docs/p9.6-release-acceptance` | [P9.6] docs: 최종 검증 및 릴리스 수용 | P9.5 |
 
-P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. -5.2 부분 A [P2.1 관측](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 계획 작성, P1 전체 수용·통합/READY 선행 유지. 부분 B [P2.2](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 작성, P2.1 선행 소스 수용/통합. 부분 C [P2.3](../plans/P2-resources/P2.3-ple-storage/implement_plan.md) 작성, P2.2 선행 소스 수용/통합. 다음 P2.4 및 상위 수용.
+P0.8-5.1 DONE(계획): [P1 상위/4 child](../plans/P1-core/implement_plan.md) 및 [계획 수용·추적](../plans/P1-core/P1-PLAN-ACCEPTANCE.md), 예약 경로/순서 유지, 실제 branch/PR 미생성. -5.2 부분 A [P2.1 관측](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 계획 작성, P1 전체 수용·통합/READY 선행 유지. 부분 B [P2.2](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 작성, P2.1 선행 소스 수용/통합. 부분 C [P2.3](../plans/P2-resources/P2.3-ple-storage/implement_plan.md) 작성, P2.2 선행 소스 수용/통합. 부분 D [P2.4](../plans/P2-resources/P2.4-resource-acceptance/implement_plan.md) 및 [P2 계획 수용](../plans/P2-resources/P2-PLAN-ACCEPTANCE.md) 완료(계획), 4/4 child 및 기존 예약 순서 유지. 실제 P2 TODO, branch/PR 미생성. 다음 -5.3 P3.1.
 
 ## PR tracking record
 For active leaf task record task ID, actual branch, integration target, creation base SHA, current head (observed), PR number/state, dependency PRs, review/CI status, merge SHA and next action in CURRENT and SESSION-LOG. Use NONE for nonexistent PR; PLANNED is not created. Closed unmerged PR is not DONE. If policy changes, update this map and task.md together.

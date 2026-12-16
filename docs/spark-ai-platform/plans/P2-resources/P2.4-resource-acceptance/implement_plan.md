@@ -1,0 +1,49 @@
+# P2.4 — Fake GB10 Resource Acceptance 및 P3 인계
+
+상태 TODO / P0.8-5.2 부분 D 계획. 입력 807ff3513d1dfe33b564258f61dd9d52018f1c26, PR #9 Draft, platform-ci 49683578464 SUCCESS(policy SUCCESS, p03-runner-probe/history-evidence SKIPPED). 선행 P2.3 SOURCE_VERIFIED/이관/실제 통합 CI 및 P2.1~2.2 동일 조건. 예약 branch `test/p2.4-resource-acceptance`, PR [P2.4] test: Fake GB10 수용 시험, base develop. 실제 branch/제품/fixture/시험 NOT_RUN.
+
+## 1. 목적·범위·입력
+[상위 P2](../implement_plan.md), [전체 계획 수용](../P2-PLAN-ACCEPTANCE.md), [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2 정책](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [P2.3 PLE/저장소](../P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](../P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P1 수용](../../P1-core/P1-PLAN-ACCEPTANCE.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).
+목표: deterministic Fake GB10 harness, 원 31개 시험 그룹 및 신규 횡단 RA-01~08 manifest, 최소 필수 횡단 시험, P9 이관, P2 소스 수용/P3 계획 평가. 부분 A/B/C의 5/8/9 고정 source blob 검토(중복 포함) 재사용, 이번 신규 제품 소스 조회/실행 아님. 실제 착수 시 변경 source와 관련 legacy 시험을 검토한다. 비목표: 실제 GB10, GPU context, Docker/서비스/프로세스 실행, durable journal, 실제 예약/launch/cleanup, 운영 수용, threshold calibration, 외부 채택. P2.4는 test asset을 구현하고 발견한 제품 결함은 해당 소유 모듈의 좁은 정정 및 영향 시험으로 처리한다.
+
+## 2. 예정 파일 및 계약
+| 파일/경로 (예정) | 책임 |
+|---|---|
+| tests/p2_acceptance.py | manifest-driven deterministic harness, 명시 test selection, case ID/variant/expected/result/identity binding 및 누락/중복/빈 suite 거부 |
+| tests/fixtures/p2/acceptance/ | synthetic topology, fake clock/reader/scripted snapshots와 ledger revisions, scenario manifest |
+| tests/integration/test_p2_resource_acceptance.py | RA-01~07, P1/P2 횡단 계약 및 side-effect spies |
+| tests/integration/test_p2_evidence_acceptance.py | RA-08, manifest/receipt/이관 검증 |
+| 기존/선행 확인 | P2.1~2.3 unit/contract 예정 파일, P1 core acceptance, tests/test_boxmem.py, tests/test_layout.py, tests/test_platform_ci.py, tools/platform_ci.py |
+입력: immutable P1 estimate/recipe/expected identity, P2 ResourceSnapshot/field stamps, policy/demand/budget, capability/manifest/inventory, ReservationView, synthetic clock/deadline/cancel. injected reader/identity provider, scripted monotonic time, fake authority view와 CAS simulation만 허용. P3 durable journal/lease/queue를 선구현하거나 fake를 실제 authority로 사용하지 않는다. actual host/proc/SMI/Docker/network/secret/write 호출은 즉시 실패, tempdir 합성 입력/시험 출력만 허용. no real wait, bounded steps, reason/expected result, per-domain liability, generation/revision, receipt scope 및 spy=0 비교.
+
+## 3. 횡단 시험 명세 (NOT_RUN)
+RO-01~08, MP-01~10, PS-01~08, RL-01~05 원 variant/합격 조건 유지. RA는 신규 횡단 그룹으로 기존 시험 대체 또는 중복 PASS 집계 금지.
+| ID | 원 시나리오 및 합격 조건 | 개발 중 최소 대표 |
+|---|---|---|
+| RA-01 | typed P1 estimate→fresh observation→Fixed/Adaptive/Profiled memory+PLE/storage→candidate; identity, single UMA 및 별도 FS domain, no actual approval | 정상 synthetic + memory eligible/disk blocked |
+| RA-02 | stale/partial/N/A/boot mismatch/unknown·external ownership/wrong ATS device/artifact mismatch; 다른 gate 성공으로 상쇄 금지 | stale required field, external/unknown, wrong artifact/ATS 차단 |
+| RA-03 | pending/active liability, one-byte short, pressure/swap/OOM/overshoot/driver refusal/failed start, no false READY/kill/retry | pressure 또는 OOM 후 held liability/no credit |
+| RA-04 | competing proposals same revision, replay/expiry/cancel/owner/gen/plan mismatch, atomic CAS all domains, same idempotency replay | 하나만 synthetic commit, stale 거부, no double credit |
+| RA-05 | conditional preflight before drain, stop rc0/timeout/duplicate/stale/partial/pressure spike, stable distinct samples, recheck revision/expiry 및 fresh target reassessment | duplicate/stale no release, timeout retains, stable synthetic 후 재평가 |
+| RA-06 | memory stable vs retained storage, persistent artifact transfer, shared inode/content/ref/reader/partial inventory, exact domain release | memory stable만으로 storage credit 금지 및 unknown ref 보호 |
+| RA-07 | cancel/ambiguous side effect/crash/reconciliation synthetic, changed generation/old receipt, fail-closed rollback, P3 minimum port without concrete import | wrong generation/receipt와 cancelled proposal 거부, spy=0 |
+| RA-08 | exact source/test/manifest/recipe/scope receipt, missing/duplicate/skip/fail/wrong SHA/synthetic-to-actual mismatch, non-empty suite, register ID+variant+destination | 누락/FAIL/identity mismatch 거부, no promotion 및 spies 0 |
+OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,X=0→H=80, demand 76 eligible(다른 gate 충족 시); CUDA bound 65>C60이면 INSUFFICIENT. P2.3의 3 samples/1s gap/2s window/60s deadline은 합성 예시만. 실제 peak/threshold/coverage는 P9.3/4 승인 검증.
+
+## 4. 구현 체크리스트 및 검증
+- [ ] P2.1~2.3 실제 소스 수용/통합/CI/이관 및 P1 호환, F01/F02/F11/SA-04/05·권리·source delta 대조.
+- [ ] 31 원 그룹 + RA8의 ID/variant/파일/명령/기대/환경/위험/권리/목적지 manifest 및 harness/synthetic inputs 구현.
+- [ ] RA 최소 대표 전체 및 변경 관련 필수 안전/계약/회귀 실행. 선행 최소 검사 증거 대조, 변경/불일치 시 관련 RO/MP/PS/RL/P1/legacy 재실행. 알려진 관련 FAIL/필수 누락 BLOCKED.
+- [ ] 전체 원 variant 및 Fake/CPU P9.1/2, 실제 P9.3/4/5 이관. 실제 결과 및 계획 분리, receipt 및 SA 마감.
+- [ ] P2 소스 수용 및 P3 평가/필요 보강을 동일 종료 PR에 기록; exact head CI/필수 검사/검토/권리/충돌 확인, non-force merge 및 develop SHA/CI/delta 확인 후 P3 READY일 때만 착수.
+
+예정 환경: isolated repo root, Python 3.12 stdlib, PYTHONDONTWRITEBYTECODE=1, injected readers/clock/views/tempdir, 각 명령 120s bound. 예정 명령:
+- `python3 -m unittest discover -s tests/integration -p 'test_p2*acceptance.py' -v` (개발 시 위 대표를 실제 test method selector로 선정/실행·기록; 전체 P9.2).
+- `python3 -m unittest discover -s tests/unit -p 'test_resource*.py' -v` 및 동일 형식 test_memory*, test_ple*, test_storage*, test_artifact*, test_reservation*, test_release* (P9.1 전체, 관련 최소/영향 검사 실행).
+- `python3 -m unittest discover -s tests/contract -p 'test_resource*.py' -v` 및 test_memory*, test_engine* (관련 계약 및 P9.1/2).
+- `python3 tests/test_boxmem.py`, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>` (실제 SHA 치환, 관련 legacy/필수 CI 적용).
+실제 구현 시 경로/명령/selector/timeout/case count 확정. 최소 검사 rc0, 모든 선택 case PASS, non-empty count, spy=0, known relevant FAIL 없음; P9 전체 39그룹 해당 원 variant 및 P1/legacy 회귀. FAIL/NOT_RUN/skip 보존, 현재 명령 실행 없음.
+
+## 5. 권리·이관·실패·수용
+[구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [위험/권리](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). [전체 39 그룹 추적](../P2-PLAN-ACCEPTANCE.md); register schema -5.9, R03/R08/R09/D02/B02/B03 및 G7, R-03 복원 UNKNOWN 유지. P9.3 actual device/engine/ATS/PLE/release, P9.4 peak/pressure/stability, P9.5 승인된 storage/install/recovery, 권리/환경/복구/threshold/별도 승인 확인. 실제 운영 NOT_CERTIFIED.
+소스 수용: 4 child SOURCE_VERIFIED+이관, harness/manifest 및 필수 최소 검사 실제 PASS, no relevant defect, exact CI/검토/권리/충돌, P3 최소 포트·계획 평가. 실패 시 원 ID/재현/근거 기록, owned source/test만 non-force revert 또는 좁은 정정, 실제 운영/외부 자원 변경 금지. P3 계획 차이는 CHANGE_REQUIRED/BLOCKED 및 보강. P2.4 실제 TODO.
