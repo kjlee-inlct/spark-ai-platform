@@ -1,6 +1,8 @@
 # Next session handoff
 
-**최신 재개 위치:** P0.8-6 부분 G: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P7 상위+4 child, 누적 38/50. 입력 4aadba3dffd005caaf0cc877a1c350a7c9665d52 / CI 49927426399 SUCCESS. R-01 A=D 19/19, B 17 동일/2 변경; R-02 web/index.html·app.js 지정 줄 직접 조회, R-03 직접 대응 미확인/기존 G7·복원 제한. F10, 90 그룹·20 위험, UI/vendor 권리 및 typed intent 유지. 다음 P8 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
+**최신 재개 위치:** P0.8-6 부분 H: P8 상위+4 child, 누적 43/50. 입력 a73e09fdea15e96b9cc5c6c6bc26e2881d4be9d9 / CI 49929294381 SUCCESS. R-01 19/19 A=D SAME_BLOB, B 12 동일/7 변경; project CI/layout/license 4 별도(2 ADAPT/2 project-only). R-02 install/doctor/recovery 3 지정 줄 직접 조회, R-03 대응 미확인/G7·복원 제한 유지. F01/F11/F12, 94 그룹·45 위험/P9 이관 유지. 다음 P9 7개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED. [추적](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).
+
+**직전 -6 부분 G 이력:** P0.8-6 부분 G: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P7 상위+4 child, 누적 38/50. 입력 4aadba3dffd005caaf0cc877a1c350a7c9665d52 / CI 49927426399 SUCCESS. R-01 A=D 19/19, B 17 동일/2 변경; R-02 web/index.html·app.js 지정 줄 직접 조회, R-03 직접 대응 미확인/기존 G7·복원 제한. F10, 90 그룹·20 위험, UI/vendor 권리 및 typed intent 유지. 다음 P8 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
 
 **직전 -6 부분 F 이력:** P0.8-6 부분 F: [추적 인덱스](plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md) P6 상위+5 child, 누적 33/50. 입력 bfd1c571c30edfc0deca48d5623e4d9523d45aba / CI 49925892137 SUCCESS. R-01 A=B=D 19/19, R-02 11 고정 tree blob 일치(기존 본문 근거), R-03 동등 Lab 미확인/독립, 기존 G7·복원 제한. F08/F09, 104 그룹·2 위험, dataset/runner/provider 권리 및 proposal-only 유지. 다음 P7 5개. -6 미체크, 13/16, 실제 TODO/NOT_RUN, 운영 NOT_CERTIFIED.
 

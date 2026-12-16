@@ -43,3 +43,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 - [ ] [P8.3 Hardware preparation](P8.3-hardware-acceptance/implement_plan.md) — 계획 작성, 실제 TODO; [GB10 절차](P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md), P8.2 선행.
 - [ ] [P8.4 Release readiness](P8.4-release-readiness/implement_plan.md) — 계획 작성, 실제 TODO; P8.3 선행.
 실제 수용 체크박스. IN28 source sync/release/device independent, pure plan, ownership and approved staged transaction, legacy preservation, protected data removal delegated P8.2. BR28 manifest/verified isolated restore/ownership/partial receipt and selective cleanup. HW20 trial preparation/P9 execution handoff. 4/4(94 그룹), 45 P8 original risks retained, -5.8 DONE(계획), next -5.9. 실제 체크박스 미체크 유지.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

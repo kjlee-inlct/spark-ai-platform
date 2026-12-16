@@ -26,3 +26,5 @@ P0.7 PR #8 MERGED, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 4938390
 2026-12-17 P0.8-6 부분 F: P6 6개, 누적 33/50, 다음 P7. [상세 로그](SESSION-LOG-P0.8-04.md), [추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).
 
 2026-12-17 P0.8-6 부분 G: P7 5개, 누적 38/50, 다음 P8. [상세 로그](SESSION-LOG-P0.8-04.md), [추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).
+
+2026-12-17 P0.8-6 부분 H: P8 5개, 누적 43/50, 다음 P9. [상세 로그](SESSION-LOG-P0.8-04.md), [추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md).

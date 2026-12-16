@@ -47,3 +47,5 @@ RA is a planning group, not execution. Proposed minimum command `python3 -m unit
 
 ## 5. 위험·권리·판정
 [45 위험](../P8-RISK-TRACE.md), [기능](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [검증](../../../workflow/VERIFICATION-GATES.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). F01/F11/F12 original candidates and blocked B01/B03/B08 unchanged; R-03 G7/restore UNKNOWN. Actual P8 SOURCE_VERIFIED only after mandatory tests and explicit TEST_DEFERRED ledger; no automatic VERIFIED/CERTIFIED. Incomplete mandatory evidence or failed safety checks block source acceptance; missing operator authorization blocks corresponding P9 action. Revert owned Git changes only; actual recovery separately approved. Actual P8.4 TODO, P8 plan 4/4, next -5.9.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)
