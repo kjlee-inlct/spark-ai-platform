@@ -92,3 +92,6 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-16 P0.8-5.6 계획 수용
 [P6.5](../plans/P6-lab/P6.5-lab-acceptance/implement_plan.md) 8053 bytes, [P6 수용](../plans/P6-lab/P6-PLAN-ACCEPTANCE.md) 7482 bytes, [위험](../plans/P6-lab/P6-RISK-TRACE.md) 2650 bytes. root task.md 15782 bytes, P0.8 상위 15351 bytes; 기존 이력 유지, 다음 변경 때 16 KiB 재검토.
+
+## 2026-12-16 P0.8-5.7 부분 A
+[P7.1 계획](../plans/P7-cockpit/P7.1-control-api/implement_plan.md) 11521 bytes / [계약](../plans/P7-cockpit/P7.1-control-api/CONTROL-API-CONTRACT.md) 8589 bytes. 신규 처음부터 분리; root task.md 16236 bytes, P0.8 상위 15551 bytes. 다음 변경 전 16 KiB 기준 재검토, 기존 이력 보존.
