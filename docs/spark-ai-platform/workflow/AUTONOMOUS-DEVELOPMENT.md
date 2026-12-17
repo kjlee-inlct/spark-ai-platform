@@ -57,19 +57,19 @@ P0.8에서 상세 계획을 완성하더라도 실제 구현 결과, 의존성, 
 - task.md/CURRENT/IMPLEMENTATION-STATUS/SESSION-LOG/라우팅/인수인계: 기존 상태와 정확 다음 작업/보류·원격 PR 및 근거 링크 갱신. 동일 내용을 여러 문서에 복제하지 않는다.
 - [P0.8-7](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md): 이전 대화를 모르는 Agent의 계획 기반 재개·정상 진행·시험/CI 실패·선행 설계 차이·외부 갱신·권한 차단·Phase 전환 흐름의 문서 검토. -8에서 P1 계획의 전환 평가 및 통합 후 실제 착수 게이트를 확인한다. 제품 구현·시험/운영 실행이 아니다.
 
-## 4. 2026-12-16 구현 우선 전환의 구체화
-[구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)이 P1~P8 수용 시험의 실행 시점을 조정한다. 현재 Phase SOURCE_VERIFIED 및 이관 기록, 실제 통합 CI, 다음 계획/권리/승인 충족 시 READY(개발 착수) 가능. 이전 전체 수용 시험 요구는 P9로 연결, 필수 최소 검사/관련 결함/권리 차단은 유지. P8→P9 전환에서 원 시험 목록/상태/승인·복구·환경 및 이관 완전성을 대조한다. 실제 실기/운영/Release 준비도는 별도. P9 이후 실제 인증 범위만 VERIFIED/CERTIFIED.
-
-## 3. 원본 계승 우선 개발 판단 (필수)
+### 3.1 원본 계승 우선 개발 판단 (필수)
 
 2026-12-18 사용자 지시: Alzeo 기존 소스 및 제품 기능이 개발 출발점이며 Spark Studio/Orchestration Stack은 선택적 참고·채택 대상이다. [ADR-0001](../adr/ADR-0001-ALZEO-BASE.md), [UPSTREAM-POLICY](../UPSTREAM-POLICY.md), [D-03](../research/decisions/SOURCE-REUSE-CANDIDATES.md), [재사용 매트릭스](../audits/REUSE-REFACTOR-MATRIX.md)의 기존 결정을 실행한다. 신규 시스템을 만든 뒤 원본을 이식하는 방식, 동등 기능 중복 구축, 무조건적인 복사는 기본안이 아니다.
 
-### 3.1 Task 착수 전
+#### 3.1.1 Task 착수 전
 1. 실제 현재 head/통합/계승 기준선과 R-01~03 고정 비교 근거를 확인한다. 해당 기능의 기존 파일/함수/실제 caller, 데이터/상태/실행 권한, 공개 ID/설정 및 기존 시험을 먼저 확인한다. 기존 SA/R/C/D/F 및 위험/권리 근거 재사용; 필요한 차이만 분석.
 2. 참고 저장소의 동일/유사 기능과 차이를 비교한다. 기존 충족/결함/누락/추가 요구를 분리하고 미확인은 UNKNOWN. 파일명/계획만으로 기존 구현 부재 또는 지원 완료를 판단하지 않는다.
 3. 기능 단위 KEEP(유지), REUSE(기존 구현 활용), REFACTOR(호환 구조 개선), EXTEND(기능 확장), ADAPT/ADOPT(권리 확인 선별 반영), NEW(기존으로 충족 불가), DEFER/REJECT/BLOCKED/UNKNOWN를 선택하고 이유를 기록한다. 원본 commit delta 분류 정책과 별개이며 기존 기록을 덮어쓰지 않는다.
 4. NEW/새 package/추상화/registry/manager는 실제 기존 대안의 부족한 의미·안전 요구와 최소 변경 범위, 소비자·기존 진입점 연결, migration/rollback/회귀를 정당화한다. 동등한 기존 기능 중복 금지. 안전상 독립 구현이 필요한 이유를 기록한다. G1~G8, 단일 Runtime, 별도 운영 승인 불변.
 5. 해당 child의 계획/기존 근거에 기능/Task/F/CA/SA ID, 입력 SHA, 원본·현재 경로/함수/blob/줄/caller, 참고 후보·권리, 기존 동작/차이, 판단/대안, 기존 수정·신규 파일/연결점/소비자, 권한/호환/rollback, 기존 시험과 추가 최소 검사/P9 이관, 미확인·차단 및 다음 작업을 기록한다. READY/CHANGE_REQUIRED/BLOCKED 판정 후 영향 구현 착수. 검증된 근거는 링크로 연결, 별도 Task ID 강제 없음.
 
-### 3.2 수용 및 Phase 전환
+#### 3.1.2 수용 및 Phase 전환
 실제 diff와 위 판단을 대조하여 기존 기능 누락·중복 책임·단순 선언과 실제 연결 미검증을 분리한다. 관련 기존 회귀 및 필수 안전 시험을 유지하고 기존 완료/실패/수용 조건·권리·P9 실행 정책을 보존한다. Phase 전환 2절의 기능/호환/보안 평가에 포함. 명시적 호환 변경은 ADR·migration·승인 근거가 필요하다. [P1.2 5R 중간 재평가](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)는 최초 적용으로, 후속 모든 child에 적용한다.
+
+## 4. 2026-12-16 구현 우선 전환의 구체화
+[구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)이 P1~P8 수용 시험의 실행 시점을 조정한다. 현재 Phase SOURCE_VERIFIED 및 이관 기록, 실제 통합 CI, 다음 계획/권리/승인 충족 시 READY(개발 착수) 가능. 이전 전체 수용 시험 요구는 P9로 연결, 필수 최소 검사/관련 결함/권리 차단은 유지. P8→P9 전환에서 원 시험 목록/상태/승인·복구·환경 및 이관 완전성을 대조한다. 실제 실기/운영/Release 준비도는 별도. P9 이후 실제 인증 범위만 VERIFIED/CERTIFIED.
