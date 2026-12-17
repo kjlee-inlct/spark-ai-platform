@@ -52,3 +52,6 @@ P0.8-7 부분 A: 50개 계획 본문·41 child 라우팅, 50 node/82 edge 수용
 
 ## 2026-12-17 P0.8-7 B1
 P0.8-7 부분 B1(P1) 완료(제한 명시): 5/50 근거 문서, 고정 원본 URL 97개 발생/48 고유 repo-ref-path, 접근·blob 확인 91/97·46/48, R-03 6회/2경로 404 UNKNOWN. 기존 18개 고유 blob/줄 구간 직접 읽기, 추가 관련 본문 범위 보강, 과거 계획 pin 16 path/blob 일치, 분석·계약 등 21개 직접 문서 대조, 근거 문서 상대 경로 138/138. 입력 fc5eec63ff6d99ca3fa3d6195769769af16fe03b / CI 49944500328 SUCCESS. -7 미체크/14/16, 다음 B2 P2(5개). 실제 NOT_RUN/NOT_CERTIFIED. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P1.md).
+
+## 2026-12-17 P0.8-7 B2
+P0.8-7 B2(P2) 완료(제한 명시): 누적 10/50. P2 URL 166 발생/49 고유, 161/166·48/49 접근/blob 확인, R-03 5회/1경로 404 UNKNOWN. A=B=D 15, Studio 3, 기존 18 고유 구간(oomguard EOF L66 정정), 보충 줄 직접 조회, 초기 plan pin 22 직접+15 상속 path/blob 일치, 21 분석/계약 문서, 상대 경로 140/140. 입력 1e863a2c598d010eac8054f121ac1ca9d1077257 / CI 49945530097 SUCCESS. -7 미체크/14/16, 다음 B3 P3 6개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P2.md).

@@ -25,7 +25,7 @@ A = Alzeo 계승 d4d82c196e378133670f1c8825537845974c0ce5, B = 비교 56c3b64d7d
 |---|---|---|
 | [hostinfo.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/hostinfo.py#L42-L88) / `25597ffc87aa8ea5b8a352f4e248d8efd6577c2a` | REFERENCE / INDEPENDENT; project 동명 대응 파일 없음 | RO-02/06/07, MP-05/06: SMI 예외 [] 및 N/A total RAM fallback, fallback 실패 0.0; UNKNOWN/total/headroom 구분. |
 | [vitals.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/vitals.py#L21-L66) / `c45328b8bfada16e54db0249f006029f3b9485ff` | REFERENCE / INDEPENDENT; project 동명 대응 파일 없음 | RO-02/03/07, MP-04/06: N/A None, 단순 CSV/rounded GiB 및 wall timestamp; monotonic/coverage/identity 별도. |
-| [oomguard.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/oomguard.py#L1-L67) / `f2481cf3508b61e2f3d4a4fe0dc44043aecbfec5` | REFERENCE / INDEPENDENT; project 동명 대응 파일 없음 | MP-06/10, RA-03/07: 자기/engine oom_score_adj 직접 쓰기와 best effort; P2 순수 평가에서 금지, 권한 및 actual policy 별도. |
+| [oomguard.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/oomguard.py#L1-L66) / `f2481cf3508b61e2f3d4a4fe0dc44043aecbfec5` | REFERENCE / INDEPENDENT; project 동명 대응 파일 없음 | MP-06/10, RA-03/07: 자기/engine oom_score_adj 직접 쓰기와 best effort; P2 순수 평가에서 금지, 권한 및 actual policy 별도. |
 Studio의 기존 MIT 고지 및 파일별/전이 의존성 G1/G2/G6 확인 필요. 새 구현은 I02 독립, psutil/실제 nvidia-smi/procfs 쓰기 채택 승인 아님.
 
 ## R-03 비교: 접근 UNKNOWN / 조건부 채택 BLOCKED
@@ -40,3 +40,5 @@ Studio의 기존 MIT 고지 및 파일별/전이 의존성 G1/G2/G6 확인 필�
 
 ## 상태
 LINKED_WITH_LIMITATIONS. 실제 upstream 포팅/실기/동시 예약·삭제 없음. 신규 parser, estimator, ledger proposal 및 harness는 INDEPENDENT/N/A 원본 동일 구현; 위 소스/분석은 요구/회귀 참조. -7에서 범위·의미·권리·시험 전수 검증, 구현 전 최신 delta 확인. P2 actual SOURCE_VERIFIED/READY 미판정.
+
+2026-12-17 P0.8-7 B2: [원본·분석 재검증 및 보충 줄](../../P0.8-phase-closure/SOURCE-VERIFICATION-P2.md). 접근 가능한 정확 blob/줄 확인; 기존 oomguard L1–67 요청은 실제 EOF L66으로 정정, blob 불변. R-03 404 UNKNOWN 및 실제 권리/시험 제한 유지. VERIFIED_WITH_LIMITATIONS, 실제 NOT_RUN.
