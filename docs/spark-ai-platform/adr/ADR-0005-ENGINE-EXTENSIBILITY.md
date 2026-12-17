@@ -1,0 +1,15 @@
+# ADR-0005 — 명시적 Engine 확장 및 지원 수명주기
+
+상태: ACCEPTED_DESIGN (2026-12-18 사용자 승인), 실제 구현 검증 진행 중. P1.2 입력 adc88b76710159f027b81375f4b932c0eb1e70aa. [ADR-0003](ADR-0003-UNIVERSAL-RECIPE.md), [ADR-0002](ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [ENGINE](../contracts/ENGINE.md), [계획](../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md). 기존 ADR을 대체하지 않는다.
+
+## 배경 및 대안
+Engine의 등장·지원 종료 빈도가 높다. family별 분기가 상위 Runtime/Gateway/Registry/CLI에 확산되면 다른 Engine까지 영향을 받는다. 현재 immutable contract와 독립 adapter는 유지하되 등록/검증/형식 경계를 보강한다. 중앙 if/elif 확장 및 임의 plugin 자동 import/install은 미채택(변경 확산 및 신뢰 경계 훼손). Python entry-point 탐색/hot reload/외부 SDK 자동 채택도 이번 범위 제외.
+
+## 결정
+- trusted composition root가 명시적으로 등록한 immutable EnginePlugin metadata: family, adapter_version, extension_schema_version, contract_version, state, concrete validator/factory. 정확 descriptor를 받아 factory 결과의 descriptor/10연산 확인; 새 선택에서 ABI/version/지원 상태 확인. 기존 low-level AdapterRegistry 및 API는 호환 유지하되 상위 신규 선택은 catalog를 사용한다. 등록은 실제 엔진·image·artifact 실행권한 아님.
+- EXPERIMENTAL은 명시적 합성 허용 시만 선택, ACTIVE는 신규 합성 선택 가능, DEPRECATED/DISABLED/RETIRED는 신규 선택 차단. 이전 선택/plan/runtime은 자동 정지하지 않는다. 현재 Workload의 stop/drain/rollback은 단일 Runtime authority가 정확한 기존 identity/owner로 처리. RETIRED는 factory 제거 및 metadata 유지, retained validator가 있으면 역사적 read-only revalidation 가능, 없으면 재검증 UNSUPPORTED/거부; 원 Recipe/Plan/Receipt bytes 및 digest/history는 별도 저장 책임으로 보존. 이 catalog는 durable history 또는 동시 활성화 정책 구현이 아니다.
+- 모델 형식은 engine과 독립적인 trusted validator registry로 보강. 공통 identity/hash/pin/경로/권리 검증은 우회 불가. 고정 공통 capability/resource 의미와 namespaced engine-specific 확장 구분, 공통 의미 변경은 버전/영향 검토. 실제 지원하지 않는 기능 UNKNOWN/UNSUPPORTED, silent fallback 금지.
+- P1.2 5B/5C에서 제3 자체 합성 engine으로 추가/제거 및 새로운 format 시험, 5D 원 시험 및 확장성 이관. 실제 새 vendor 채택, 자동 설치, 실행, 권리 승인 없음. P2/P3/P4/P5/P7/P8은 catalog/contract 소비, 신규 family별 분기 확산 금지. 신규 계약으로 표현 불가한 기능은 명시적인 버전 관리/ADR 및 회귀 검증.
+
+## 결과 및 제한
+5B-1 구현은 명시 catalog/factory/validator 연결 및 lifecycle 차단 범위. 5B-2/3 및 5C 실제 검증까지 확장성 완료 아님. 모든 후속 변경은 기존 92 method 및 신규 최소 검사 exact CI, 원 EA/RC/P9 이관, 권리/안전 게이트를 유지한다. 운영 NOT_CERTIFIED.

@@ -51,3 +51,6 @@ SA-03/07/11 및 Lane·제어 경로 매핑 결과를 대조한 후 대안, 결�
 
 ## P0.6-6 migration 연결
 [Migration/rollback 설계](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md): MG00~08 개발·검증 순서, RC00~06 운영 전환 후보 게이트 및 복귀 조건. 이 ADR의 ACCEPTED_DESIGN 및 기존 승인/제약을 변경하지 않는다. 실제 전환 NOT_RUN.
+
+## P1.2 확장성 보강 (2026-12-18)
+[ADR-0005](ADR-0005-ENGINE-EXTENSIBILITY.md)는 본 ADR의 immutable Recipe/typed extension/단일 Runtime 권한을 유지하면서 명시적 plugin 등록/버전/지원 종료/format 확장 및 검증 경계를 구체화한다. 기존 ADR을 대체하지 않으며 실제 외부 plugin 채택 또는 활성화 승인 아님.

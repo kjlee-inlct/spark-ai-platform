@@ -3,3 +3,6 @@
 Adapter exposes discover, capabilities, validate_recipe, estimate_resources, build_launch_plan, observe, health, generation_probe, stop_plan and collect_metrics. Launch/stop execution belongs exclusively to Runtime Manager. Plans use structured argv, immutable image/model references, scoped mounts and explicit ports. Adapter must report unsupported capability rather than silently dropping options.
 
 Existing Alzeo lanes are first compatibility adapters. vLLM, SGLang, llama.cpp, Ollama and TensorFold need independent feature matrices (streaming, tools, embeddings, vision, speculative decoding, PLE, context, logprobs). Health and generation checks are distinct. A process or /v1/models alone does not prove readiness. Tests cover invalid params, missing image, unsupported GPU mode, malformed output and failure after launch.
+
+## Engine 추가·지원 종료 경계 (P1.2, 2026-12-18)
+[ADR-0005](../adr/ADR-0005-ENGINE-EXTENSIBILITY.md) 및 [구현 계획](../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md): 명시적 trusted plugin catalog와 정확 family/adapter version/contract version/schema 연결, 신규 선택과 역사적 read-only parser 분리. 비활성·폐기·미등록 자동 대체 금지. Runtime만 실제 실행·정지 권한, 원 10연산 유지. 모델 format 검증 확장과 capability/resource versioning은 후속 5B 단계에서 구현/검증하며 실제 vendor/운영 지원 아님.

@@ -16,7 +16,7 @@
 | [DEVELOPMENT-RULES](DEVELOPMENT-RULES.md) | 변경, 검증, 운영 승인 |
 | [IMPLEMENTATION-STATUS](IMPLEMENTATION-STATUS.md) | 실제 진행 상태 |
 | [SESSION-HANDOFF-PROMPT](SESSION-HANDOFF-PROMPT.md) | 다음 세션 진입점 |
-| [Recipe](contracts/RECIPE.md), [Engine](contracts/ENGINE.md), [Runtime](contracts/RUNTIME.md) | 실행 계약 초안 |
+| [Recipe](contracts/RECIPE.md), [Engine](contracts/ENGINE.md), [Runtime](contracts/RUNTIME.md) | 실행 계약 초안; [Engine 확장성 ADR](adr/ADR-0005-ENGINE-EXTENSIBILITY.md) |
 | [Resource](contracts/RESOURCE.md), [Gateway](contracts/GATEWAY.md), [Orchestration](contracts/ORCHESTRATION.md) | 운영 계약 초안 |
 | [Integration matrix](INTEGRATION-MATRIX.md) | 원본 기능별 통합 계획 |
 

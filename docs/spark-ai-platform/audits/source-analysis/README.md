@@ -58,3 +58,5 @@
 2026-12-15 P0.8-2: [종합 정합성 및 R-01 영향](../P0.8-CONSISTENCY-REVIEW-B.md) 수용. SA-01~11의 기존 범위 및 제한 유지. 신규 변경 후보는 관련 SA/위험/F/계약과 연결, 실제 채택 및 제품 시험 미실행. 다음 -3에서 책임/해소 기준 분류.
 
 2026-12-18 P1.1 체크 5 검토: SA-03/07/11 기존 분석 범위 유지, 고정 원본 3/3 및 계약 3/3 일치, Reader 결함 2건 수정, 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / CI 50089669007 SUCCESS / 48 tests OK. [소스 검토](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md). P1.1 독립 소스/합성 범위만, 전체 P9 NOT_RUN 및 운영 NOT_CERTIFIED. 최종 수용/통합은 체크 6.
+
+2026-12-18 SA-03 P1.2 확장성 중간 검토: [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md) 및 [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md). 5A exact CI 50177385991 SUCCESS, 5B-1 검증 대기. 기존 외부 원본 분석 및 권리 불변.

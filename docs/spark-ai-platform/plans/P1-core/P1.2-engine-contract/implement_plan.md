@@ -1,6 +1,6 @@
 # P1.2 — Engine 계약 및 독립 합성 Fixture
 
-상태 IN_PROGRESS 4/6 / P0.8-5.1 부분 B 상세 계획, 실제 구현 진행 중. Parent P1; P1.1 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft; CI 49490370878 FAILURE(task.md 행 형식), 본 checkpoint에서 정정. 예약 branch feat/p1.2-engine-contract, PR 제목 [P1.2] feat: 엔진 계약 및 Fixture, base develop, 선행 P1.1 PR 번호는 실제 착수 시 확인. (계획 당시 신규 branch/PR 미생성). 2026-12-18 P1.1 통합 검증 완료, 실제 branch 생성 및 착수 입력 확인. [착수 근거](START-READINESS.md). PR #11 Draft, 체크 2 DONE, CI 50171634829 SUCCESS (Engine 21/Recipe 48). 체크 3 DONE, CI 50172577344 SUCCESS (Engine 29/Recipe 48). 체크 4 DONE, CI 50175432617 SUCCESS (Engine 38/Recipe 48). 체크 5A 구현·검증 대기.
+상태 IN_PROGRESS 4/6 / P0.8-5.1 부분 B 상세 계획, 실제 구현 진행 중. Parent P1; P1.1 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft; CI 49490370878 FAILURE(task.md 행 형식), 본 checkpoint에서 정정. 예약 branch feat/p1.2-engine-contract, PR 제목 [P1.2] feat: 엔진 계약 및 Fixture, base develop, 선행 P1.1 PR 번호는 실제 착수 시 확인. (계획 당시 신규 branch/PR 미생성). 2026-12-18 P1.1 통합 검증 완료, 실제 branch 생성 및 착수 입력 확인. [착수 근거](START-READINESS.md). PR #11 Draft, 체크 2 DONE, CI 50171634829 SUCCESS (Engine 21/Recipe 48). 체크 3 DONE, CI 50172577344 SUCCESS (Engine 29/Recipe 48). 체크 4 DONE, CI 50175432617 SUCCESS (Engine 38/Recipe 48). 체크 5A PASS(CI 50177385991), 5B-1 구현·검증 대기. [확장성 보강](ENGINE-EXTENSIBILITY.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — 두 fixture distinct validator/plan 대표 정상(EA-03/05), wrong family/extension(EA-11), owner/generation/health mismatch(EA-06/07/08/09), EA-12 side effect 및 변경 관련 필수 안전 검증. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -65,25 +65,11 @@ P1.3 legacy 선언/읽기 전용 provider, P2 estimate/observation, P3 single Ru
 - [x] vLLM 독립 validator/builder 및 자체 fixture 구현과 관련 RC/EA 실행. [근거](../../../evidence/P1.2/2026-12-18-VLLM-ADAPTER.md).
 - [x] llama.cpp 독립 validator/builder 및 자체 fixture 구현과 관련 RC/EA 실행. [근거](../../../evidence/P1.2/2026-12-18-LLAMACPP-ADAPTER.md).
 - [ ] 양 fixture 10연산/12 EA 명세·asset 완성, 핵심 cross-family/negative/no-side-effect, 관련 RC/기존 layout/명시 revision 필수 검사, 상세 variant P9.1/2 이관.
+  - 세부 순서(사용자 승인 2026-12-18): [5A~5D 및 추가 수용 기준](ENGINE-EXTENSIBILITY.md). 원 EA/RC 및 6개 공식 체크포인트 유지.
 - [ ] SA 마감, 실제 결과/제한/차단 기록, 같은 PR 최종 head에서 task/plan/CURRENT/status/log/라우팅/인계 반영; exact CI/검토/충돌 조건 충족 시 non-force merge, develop SHA/CI 확인 후 P1.3.
 
-## 6. 예정 시험 (NOT_RUN)
-[기존 EA 명세](../../P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md)의 12 그룹 및 관련 RC variant를 모두 유지. 양 fixture에서 각 연산 검증.
-| ID | 정상/부정 및 기대 결과 |
-|---|---|
-| EA-01 | descriptor+presence, unknown family, missing image/error/timeout → declared/observed 분리 |
-| EA-02 | distinct matrix, unsupported/unknown option → 명시 오류, silent drop 없음 |
-| EA-03 | 두 정상 format, wrong family/extension, RC 부정 → typed error, mutation 0 |
-| EA-04 | context/KV/slots/draft/PLE/profile, unsupported GPU mode, unknown → units/provenance/state; admission 아님 |
-| EA-05 | 양 argv exact sequence, invalid flag/path/missing or corrupt artifact → blocked, immutable digest, launch 0 |
-| EA-06 | matching observation, omitted/malformed/stale/wrong owner/generation → UNKNOWN/STALE, no ready |
-| EA-07 | healthy/unhealthy, malformed/timeout/cancel → health evidence만 |
-| EA-08 | correct bounded reply, mismatch/malformed/timeout/cancel/scripted post-launch error/health-only → explicit outcome, restart/restore 0 |
-| EA-09 | current exact owner, wrong/missing/stale/unknown → stop candidate 또는 blocked, actual kill/stop 0 |
-| EA-10 | valid/zero sample, missing/malformed/stale/timeout/wrong unit → typed metrics/unavailable |
-| EA-11 | same alias/different digest, cross-family ext/format, missing GGUF part → distinct plan/identity, reject incompatible |
-| EA-12 | 10연산 × 양 fixture × 정상/오류 spies: actual subprocess/docker/systemd/network/download/secret/write/start/stop/restore 0; temp bytes 허용 |
-실행 예정: repo root isolated CPU checkout, Python 3.12 stdlib, PYTHONDONTWRITEBYTECODE=1, fake clock/transport/inventory/metrics/cancel 및 tempfile. 실제 engine/SDK/model 미설치. `python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_engine*.py' -v`, `python3 -m unittest discover -s tests/unit -p 'test_recipe*.py' -v`, `python3 tools/platform_ci.py`, `python3 tests/test_platform_ci.py`, `python3 tests/test_layout.py`, `python3 tests/test_patch_yarn.py`, `python3 tests/test_patch_kv.py`(각 timeout 120s), `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`(SHA 치환). 기대 rc=0, 모든 지정 variant, 양 fixture별 10연산/12 그룹 및 관련 RC 유지, spies 0. 실제 count/환경/명령/exit/SHA 및 실패/skip 기록. 전체 CPU SKIPPED_BY_POLICY, GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+## 6. 예정 시험 (원 명세 보존)
+[원 EA 시험·명령·합격 조건](ORIGINAL-EA-TEST-PLAN.md). 원 조건 전체 유지, 5D에서 이관.
 
 ## 7. 위험·수용·재개
 SA01-F25 → EA-03/05/11/12, SA04-F10/F14 → EA-01/04/05/06/08/10, SA01-F16/SA08-F05 → RC-07 및 EA-05/11 pin guard. 기존 REVIEW/NOT_RUN 및 CLOSED 범위 유지. R01/R05/I01/I02/D02/D05/B01/B03/B08, R09/B02 G7 등 [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md) 유지, 독립 synthetic path 우선. [차단 판정](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [위험·권리 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). 소스 수용: 양 family distinct 구현 및 10연산/12그룹/관련 RC 명세·필수 핵심 검사 PASS/상세 이관, platform-ci exact head, diff/권한/충돌/차단 검토; P1.4 전체 29 그룹 manifest, 실제 전체 실행 P9.1/2 별도. 실패 시 fail-closed 및 owned 변경만 non-force revert, 기존 legacy/identity/실패 증거 보존. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
@@ -96,4 +82,4 @@ P08-C01/R01-DELTA-05: EA-02/03/05/11 media capability/UNKNOWN/UNSUPPORTED, no ra
 
 
 ## 진행 이력
-[체크 1~2 진행 이력](PLAN-HISTORY-01.md), [체크 3~4 진행 이력](PLAN-HISTORY-02.md). 현재 체크 4 DONE, 체크 5A 구현 및 검증 대기. [5A 근거](../../../evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md).
+[체크 1~2 진행 이력](PLAN-HISTORY-01.md), [체크 3~4 진행 이력](PLAN-HISTORY-02.md). 현재 체크 4 DONE, 5A PASS, 5B-1 검증 대기. [확장성 보강](ENGINE-EXTENSIBILITY.md). [5A 근거](../../../evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md).
