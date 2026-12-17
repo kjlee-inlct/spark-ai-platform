@@ -10,11 +10,11 @@
 R-02 TheAwaken1/Spark-Studio @ 6062680394b43e487a175c55c877350929fad2b6, 6 fixed blobs directly retrieved; prior [root/license audit](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B1.md), [dependency audit](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-B3-ACCEPTANCE.md). New review is static, not full-file rights audit or executed tests.
 | path / blob | 관측 및 설계 차이 |
 |---|---|
-| forge.py / ef4442817c5f14d0ded166f18f68f28bec253fd9 | 37–192 candidate source/fit/adaptation declarations; 370–428 finalization and exact/registry/similar/heuristic order, upstream exception swallowed; no silent fallback/auto defaults, explicit evidence and unavailable status |
+| forge.py / ef4442817c5f14d0ded166f18f68f28bec253fd9 | 37–192 candidate source/fit/adaptation declarations; 370–427 finalization and exact/registry/similar/heuristic order, upstream exception swallowed; no silent fallback/auto defaults, explicit evidence and unavailable status |
 | recipe_brain.py / 67b24c4ad87d55996b5886a3431d6d456ef7d800 | 371–450 quant/family sizing, image/flags, host/memory defaults, remote code option; our typed proposals, no guessed runtime defaults or remote code, actual P1/P2 validation |
-| recipe_guard.py / 9c456d049c6d5433087a1841afff50ec49357f18 | 121–204 file snapshot, retention unlink, restore overwrites live YAML; independent immutable snapshot and no auto prune, atomic CAS history instead |
+| recipe_guard.py / 9c456d049c6d5433087a1841afff50ec49357f18 | 121–203 file snapshot, retention unlink, restore overwrites live YAML; independent immutable snapshot and no auto prune, atomic CAS history instead |
 | registry.py / d6e0dc1bca4713b75500d49dd56be5209b88527a | 297–369 reindex and sync clone/pull, in-memory lists and source status; no Forge source refresh/network or mutable registry publication |
-| recommend.py / fbc83c7cb3d13a387151535fa3a5b7673390cd5e | 47–100,184–279 size/quant/benchmark and recommendation declarations; heuristic score not measurement or admission |
+| recommend.py / fbc83c7cb3d13a387151535fa3a5b7673390cd5e | 47–100,184–278 size/quant/benchmark and recommendation declarations; heuristic score not measurement or admission |
 | docker_recipe.py / 4dd7e5a602ca44b32bba41fc9f481e631a9e5d48 | 88–195 raw model substitution, derived YAML file path, shell runner payload and setup; no text replacement, raw command, build/download or direct launch |
 Historical snapshot count/heuristic/default values are not copied as requirements. Root MIT and exact file source not equivalent to external dependency/model rights. R05 remains conditional G1/G2/G6. R-03 converter 404 from P5.2, prior audit retained. No upstream code/test copied or executed.
 

@@ -9,11 +9,11 @@ P1 canonical identity와 read-only RecipeProvider를 그대로 소비하고 dura
 ## 2. 고정 소스 근거
 | source/test blob | 확인 구간 및 의미 |
 |---|---|
-| dashboard/recipes.py / 8b76892e26c1f36a56c33ddb992df54b184cc5cb | 156–350 legacy shell literal/template projection, 358–445 validate, 446–515 drift/presence, 517–537 load_custom; 기존 관측과 strict P1 identity 분리 |
+| dashboard/recipes.py / 8b76892e26c1f36a56c33ddb992df54b184cc5cb | 156–350 legacy shell literal/template projection, 358–445 validate, 446–515 drift/presence, 517–536 load_custom; 기존 관측과 strict P1 identity 분리 |
 | dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 113–174 pin/image inventory, 179–364 completeness/cache, 368–625 deletion (기존 보호 경계만), 637–716 upstream verdict/classify; existence/size ≠ verified digest/owner |
-| lanes/lane_registry.py / 2359d5456e19f589bab3fd5ccf46c2060ee0772a | 1–214 legacy lane/target declarations and lanes()/targets(); 22 lane/29 target 및 별도 9 installer choices 기존 P1 검증 유지 |
+| lanes/lane_registry.py / 2359d5456e19f589bab3fd5ccf46c2060ee0772a | 1–213 legacy lane/target declarations and lanes()/targets(); 22 lane/29 target 및 별도 9 installer choices 기존 P1 검증 유지 |
 | dashboard/tests/test_recipes.py / 0aa34d59b41cbefd7c30a6feb039528c4d21ee89 | 35–284 parser/builtins/validate, 288–340 drift |
-| dashboard/tests/test_registry.py / a4d582806ea34cd011719d9a73b64894a1f6e0f7 | 33–158 image/presence/pin, 181–366 completeness/shared blob/deletion refusal, 372–432 lane pin coverage |
+| dashboard/tests/test_registry.py / a4d582806ea34cd011719d9a73b64894a1f6e0f7 | 33–158 image/presence/pin, 181–366 completeness/shared blob/deletion refusal, 372–431 lane pin coverage |
 | tests/test_lane_registry.py / 875251e11333786589b94d1f236deafc9a4a88c6 | 42–169 legacy registry loaders/targets/drift helper, static parity suite |
 현재 고정 blob 6개 조회 및 함수/시험 위치, SA-07 이전 본문 분석 대조. 신규 전체 source audit/실제 시험 아님. legacy inventory/recipe files 유지, strict registry는 별도 namespace. 기존 레거시 존재 판정·validation·upstream verdict를 새 V-level/권리/ready 증거로 승격 금지. C-07 외부 Studio/Orchestration 관측은 역사적 후보, 신규 복사 없음.
 

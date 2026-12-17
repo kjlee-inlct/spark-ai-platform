@@ -42,3 +42,5 @@ P0.7 PR #8 MERGED, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 4938390
 2026-12-17 P0.8-7 B3 P3 원본 검증 누적 16/50, R-03 UNKNOWN, 다음 P4. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P3.md), [상세](SESSION-LOG-P0.8-04.md).
 
 2026-12-17 P0.8-7 B4 P4 원본 검증 누적 22/50, R-03 UNKNOWN, 다음 P5. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P4.md), [상세](SESSION-LOG-P0.8-04.md).
+
+2026-12-17 P0.8-7 B5 P5 원본 검증 누적 27/50, R-03 UNKNOWN, 다음 P6. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P5.md), [상세](SESSION-LOG-P0.8-04.md).

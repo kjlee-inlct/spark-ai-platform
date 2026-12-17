@@ -1,6 +1,8 @@
 # Next session handoff
 
-**최신 재개 위치:** P0.8-7 B4(P4) 제한 명시 완료, 누적 22/50. 163 URL/48 고유, 146/163·43/48 접근/blob 확인, R-03 17 발생/5경로 404 UNKNOWN. A=B=D 14, Studio 1, 18 anchor/17 보충 proxy 구간/7 기존 시험 assertion, 초기 pin 18 직접+14 상속 일치, 20 분석/계약, 상대 경로 167/167. 입력 fccce91a684b7ba76fe05a8a27a9ca47f6abbb81 / CI 49949932318 SUCCESS. -7 미체크/14/16, 다음 B5 P5 5개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P4.md).
+**최신 재개 위치:** P0.8-7 B5(P5) 제한 명시 완료, 누적 27/50. 104 URL/32 고유, 94/104·30/32 접근/blob 확인, R-03 10 발생/2경로 404 UNKNOWN. A=B=D 6, Studio 6, 공식 SparkRun 6, 18 anchor/13 보충 구간 및 시험 assertion, EOF 6개 정정, 초기 pin 18 직접+18 상속 일치, 23 분석/계약, 상대 경로 159/159. 입력 e79a8b11e9eed3b08904400f265592a2d6650c60 / CI 49952872900 SUCCESS. -7 미체크/14/16, 다음 B6 P6 6개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P5.md).
+
+**직전 -7 B4 이력:** P0.8-7 B4(P4) 제한 명시 완료, 누적 22/50. 163 URL/48 고유, 146/163·43/48 접근/blob 확인, R-03 17 발생/5경로 404 UNKNOWN. A=B=D 14, Studio 1, 18 anchor/17 보충 proxy 구간/7 기존 시험 assertion, 초기 pin 18 직접+14 상속 일치, 20 분석/계약, 상대 경로 167/167. 입력 fccce91a684b7ba76fe05a8a27a9ca47f6abbb81 / CI 49949932318 SUCCESS. -7 미체크/14/16, 다음 B5 P5 5개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P4.md).
 
 **직전 -7 B3 이력:** P0.8-7 B3(P3) 제한 명시 완료, 누적 16/50. 172 URL/58 고유, 151/172·50/58 접근/blob 확인, R-03 21 발생/8경로 404 UNKNOWN. A=D 16/B 12 동일·4 변경, Studio 2, 18 고유 anchor 및 보충 본문/4개 실제 test assertion 조회, 초기 pin 22 직접+16 상속 일치, 29 분석/계약, 상대 경로 227/227. 입력 29d6578a804a38cdf218281629a3eaee170af92b / CI 49947265148 SUCCESS. -7 미체크/14/16, 다음 B4 P4 6개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P3.md).
 
