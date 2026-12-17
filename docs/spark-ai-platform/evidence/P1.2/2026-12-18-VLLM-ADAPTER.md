@@ -10,3 +10,7 @@
 
 ## 시험 및 제한
 tests/unit/test_engine_vllm.py 8 method 작성, 정상 및 부정 EA-01~12 대표, RC pin/manifest/cross-family 및 no-effect spies. 전체 Engine 예상 29(21+8), Recipe 48 기존. 명령은 기존 platform-ci step 10/9. 신규 head 실제 실행 PENDING, 로컬 NOT_RUN; 작성 수는 실행 수 아님. 상세 EA variant 및 P9 이관은 체크 5. 실제 GPU/운영/외부 source 채택 없음, R-03 UNKNOWN/G7 유지. 체크 3은 exact CI 및 관련 로그 확인 전 미체크. 다음 체크 4 llama.cpp 독립 구현.
+
+## 실제 CA02 수용
+
+정확 head 48d36ca6a89555730d30dde48a395d25db10fd5f, [CI 50172577344](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50172577344) SUCCESS; policy job 154724217700 step 10 Ran 29 tests in 0.112s OK (신규 CA02 8/8), step 9 Ran 48 tests in 0.186s OK, 필수 step 3~11 success, 조건부 두 job skipped. 실제 로그 확인, 실패/error/skip 0(Engine/Recipe). 체크 3 DONE, 합성 profile 범위만. 전체 EA/RC variant P9 이관 및 양 family 계약 검증은 체크 5. 전체 CPU SKIPPED_BY_POLICY, 실제 엔진/GB10 NOT_RUN, 운영 NOT_CERTIFIED.

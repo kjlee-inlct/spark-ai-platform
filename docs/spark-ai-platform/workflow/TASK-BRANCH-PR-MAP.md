@@ -140,3 +140,5 @@ P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06a
 2026-12-18 P1.1 DONE 6/6, PR #10 MERGED, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c / push CI 50158413670 SUCCESS; 최종 head 9e0e8229ce33d7485c835c43ddad4e14a6a36178 / CI 50096194078 SUCCESS (48 tests OK). P1.2 IN_PROGRESS 1/6(착수 입력 확인), feat/p1.2-engine-contract; PR #11 Draft. 다음 체크 2 공통 contract/ports 및 dispatch 구현. 신규 제품 코드/시험 NOT_RUN. [착수 근거](../plans/P1-core/P1.2-engine-contract/START-READINESS.md).
 
 2026-12-18 P1.2 PR #11 Draft, IN_PROGRESS 2/6. 체크 2 DONE(공통 계약 범위), head 04e947c1c41a8666fdabd470d5d99cedf66628de / CI 50171634829 SUCCESS, Engine 21 tests OK (2A 9 + 2B 12), Recipe 48 tests OK. 다음 체크 3 vLLM 독립 validator/builder 및 fixture. 실제 운영 NOT_CERTIFIED. [공통 계약 근거](../evidence/P1.2/2026-12-18-COMMON-PLANS-PORTS.md).
+
+2026-12-18 P1.2 PR #11 Draft, IN_PROGRESS 3/6. 체크 3 DONE(CA02 합성 범위), head 48d36ca6a89555730d30dde48a395d25db10fd5f / CI 50172577344 SUCCESS, Engine 29 tests OK (vLLM 8), Recipe 48 tests OK. 다음 체크 4 llama.cpp 독립 validator/builder 및 fixture. [CA02 근거](../evidence/P1.2/2026-12-18-VLLM-ADAPTER.md).
