@@ -135,4 +135,4 @@ P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06a
 
 2026-12-17 P0.8 16/16 산출물 DONE, [최종 평가·merge 근거](../plans/P0.8-phase-closure/P0.8-FINAL-EVALUATION.md). 실제 통합/CI/READY 전 P1.1 금지. 예약 41 child 유지.
 
-2026-12-17 P1.1 PR #10 Draft, feat/p1.1-recipe-schema, base develop, 3/6, 체크 3 PASS, 4A 구현·CI 확인 전. 실제 head와 CI는 원격 확인. P1.2 이후 예약 유지.
+2026-12-17 P1.1 PR #10 Draft, feat/p1.1-recipe-schema, base develop, 4/6, 43 tests PASS, RC 이관 등록, 체크 5 검토. 실제 head와 CI는 원격 확인. P1.2 이후 예약 유지.

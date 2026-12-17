@@ -41,3 +41,9 @@ P1.1 PR #10 Draft, IN_PROGRESS 2/6, 체크 3 구현·시험 작성(신규 CI 확
 P1.1 PR #10 Draft, IN_PROGRESS 3/6. 체크 3 구현 head 49a871e8a548842937dc14c58208087fd72b9df8 / platform-ci 50073174535 SUCCESS, policy job 154373803269 step 9, 32 tests in 0.081s OK(12 신규+20 기존). 체크 4A evidence binding/RecipeProvider/revision guard 및 신규 11개 시험 구현, CI 확인 전. 다음 4A exact CI/log·검토 및 4B P9.1/2 원 RC-01~11 variant 이관/소비 계약 전달; 체크 4 미완료. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
 
 [체크 3 검증 근거](../evidence/P1.1/2026-12-17-RECIPE-IDENTITY.md), [4A 구현 근거](../evidence/P1.1/2026-12-17-RECIPE-EVIDENCE.md). 체크 4는 CI 및 이관 전 미완료. P9 등록부 계약의 원 ID, 원 FAIL/권리/승인 보존.
+
+## 2026-12-18 — 체크 4A 검증 및 4B 시험 이관
+
+P1.1 PR #10 Draft, IN_PROGRESS 4/6. 체크 4A 구현 head 18d8bbbf9e233cde83cae57a1d72e2c9eff027b4 / platform-ci 50078666862 SUCCESS, policy job 154393111273 step 9, 43 tests in 0.221s OK(11 신규+32 기존). 4B 원 RC-01~11 / 64 semantic variant 이관 등록(P9.1 54, P9.2 10; 전체 P9 NOT_RUN), P1.2 소비 계약 전달. 원장 head 2844443c7abfbf0007488d63f7595320d8db0b3c, 수용 문서 head d54f539e32ac7458976b8252ff43091c678aa432. 다음 체크 5 관련 L0~L3/회귀/diff/SA 마감 및 추적, 이후 6 최종 수용·CI·merge. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+[4A 근거](../evidence/P1.1/2026-12-17-RECIPE-EVIDENCE.md), [4B 이관/소비 계약](../plans/P1-core/P1.1-recipe-schema/TRANSFER-AND-CONSUMER-HANDOFF.md). 실제 JSON 이관 원장 생성 및 원격 재조회 확인, 과거 실행은 method 단위, P9 결과 전부 NOT_RUN. 최종 SOURCE_VERIFIED 및 이관 원장 exact head/최종 수용 증거 연결은 체크 5~6. PR Draft 유지.
