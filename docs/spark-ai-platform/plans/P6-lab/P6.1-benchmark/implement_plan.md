@@ -10,16 +10,16 @@
 현재 input tree nontruncated. Direct legacy source/test/doc 9 blobs and Studio 2 blobs (static only, no execution). [기존 비교](../../../research/comparisons/BENCHMARK-COMPARISON.md), [Studio](../../../research/repositories/SPARK-STUDIO-ANALYSIS.md).
 | path / blob | 관측 및 설계 차이 |
 |---|---|
-| bench/bench.sh / c897737fc805b531ee91f6d67181971154e35884 | 108–204 usage or chunk fallback, wall clock first/last content/reasoning, greedy median excludes untimed/free prose; ngram first-run only, CPU contention warning; separate verified counts/timebase/cache strata, no chunk=token |
-| bench/bench-matrix.sh / 3bb4a6c8bdc5152e65f907d1710bffb598305557 | 47–97 paired 80/680 max-token delta, warmup, low delta skip, JSON output; paired estimate only, cache/order confounding, no direct prefill/decode proof |
+| bench/bench.sh / c897737fc805b531ee91f6d67181971154e35884 | 108–203 usage or chunk fallback, wall clock first/last content/reasoning, greedy median excludes untimed/free prose; ngram first-run only, CPU contention warning; separate verified counts/timebase/cache strata, no chunk=token |
+| bench/bench-matrix.sh / 3bb4a6c8bdc5152e65f907d1710bffb598305557 | 47–96 paired 80/680 max-token delta, warmup, low delta skip, JSON output; paired estimate only, cache/order confounding, no direct prefill/decode proof |
 | bench/bench-systemone.py / e30cff5e5f176cd669f069b331e5b5f2f954857c | 435–510 resume by target/item/model name, explicit error, parallel calls and append; full digest-bound resume/lease and no raw sensitive log; 512–558 calibration/bootstrap declarations for later Eval |
 | bench/conc-check.py / e0183c726acb08c638b79134da225fba8bb60b3c | 72–152 fixed seed/serial vs concurrent, exact/verbose/wrong/contaminated/exception; observed text collision is signal not proof, unique item/lease identity and all-attempt denominator |
 | tests/test_bench_median.py / e75d41a83e87d33a8e862f46ffd09acaf8abc09a | 56–83 untimed excluded from numeric median, maintain legacy behavior but incomplete ≠ PASS |
 | tests/test_bench_lane.py / 5ad56422cf8f346574c290ede0652ebd9ffef3e1 | 67–193 fake endpoint, CPU hog and ngram repeat semantics |
 | tests/test_bench_systemone.py / 0c7cda1f7ac1825dfc94a54e8a4a09fd1051ea08 | 70–134 incomplete/mixed-model report refusal; preserve exact digest and completion evidence |
-| dashboard/tests/test_benches_close_side_lanes.py / c01b8c0e6da765dfafcc8853249bf8466ae9a5ee | 23–56 legacy side lane closure assertions; P6 must not directly close other lanes, preserve existing path and require P3 approved transition for managed path |
+| dashboard/tests/test_benches_close_side_lanes.py / c01b8c0e6da765dfafcc8853249bf8466ae9a5ee | 23–55 legacy side lane closure assertions; P6 must not directly close other lanes, preserve existing path and require P3 approved transition for managed path |
 | docs/BENCHMARKS.md / 3c870188b5e1cc0c8d0a0a35af03bb483042cb5d | 10–29 reported clock/cache/model/quant/effort/concurrency differences, 1285-line document not full measurement audit; no headline comparison as controlled trial |
-| Studio bench.py / 83355cdf6e69645d25543cddce19173bd4247f83 | 22–165 stream timing, concurrency sweep and averages (function/selected lines), own measured scope |
+| Studio bench.py / 83355cdf6e69645d25543cddce19173bd4247f83 | 22–164 stream timing, concurrency sweep and averages (function/selected lines), own measured scope |
 | Studio benchy.py / 9a7d49982b240055ed6f6c068aad959d7a6bd5aa | 21–85 binary availability/run/concurrency declaration, external runner candidate only |
 Studio pin 6062680394b43e487a175c55c877350929fad2b6; R04/R06 and D04/D05 conditional. Historical upstream reported numbers not local reproduction. No copying source/dataset; no actual dependency or binary selected. SA08-F02 original partial skip rc=0 warning and SA09-F08 load approval remain.
 
