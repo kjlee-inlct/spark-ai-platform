@@ -21,7 +21,7 @@
 | 예정 경로 (logical) | 책임 |
 |---|---|
 | docs/spark-ai-platform/plans/P8-release/P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md | trial structure, environment, limits and abort/recovery |
-| P9 handoff manifest (versioned logical artifact) | original group/variant, prerequisite, workload, command/env/timeout, expected/actual/evidence and destination |
+| docs/spark-ai-platform/plans/P8-release/P8.3-hardware-acceptance/HARDWARE-HANDOFF-MANIFEST.json (proposed; not created) | original group/variant, prerequisite, workload, command/env/timeout, expected/actual/evidence and destination |
 | tests/fixtures/p8/hardware/ | synthetic manifest/schema and missing evidence samples only when actual P8.3 starts |
 | tests/contract/test_hardware_handoff.py | verify complete/negative preparation manifest without GPU |
 - [ ] P8.2 integrated/READY, exact release candidate source, P1~P8.2 original groups, risk/rights and SA delta.
@@ -53,7 +53,7 @@
 | HW-18 | exact selective cleanup and positive absence, preserve external/shared refs | P9.5 |
 | HW-19 | redacted evidence manifest, command/rc/count/metrics/raw artifact hash, retention | P9.6 |
 | HW-20 | original group/variant mapping, approval/rights/threshold gaps and readiness decision | P9.6 |
-HW20 preparation groups. Required minimum preparation checks: manifest schema/identity completeness, missing approval/limits/recovery and unknown-state rejection, original ID/variant coverage. P9.1/2 verify schema and fake/CPU regression as applicable; P9.3/4/5 execute real trials only with scope-bound approval. Proposed synthetic command `python3 -m unittest discover -s tests/contract -p 'test_hardware_handoff.py' -v` (Python 3.12, no network/GPU, tempdir/fakes, 120s); document CI `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`. Actual commands and numerical limits specified per approved scenario in P9 detail/at execution, no fabricated thresholds, no operational execution now.
+HW20 preparation groups. Required minimum preparation checks: manifest schema/identity completeness, missing approval/limits/recovery and unknown-state rejection, original ID/variant coverage. P9.1/2 verify schema and fake/CPU regression as applicable; P9.3/4/5 execute real trials only with scope-bound approval. Proposed synthetic command `python3 -m unittest discover -s tests/contract -p 'test_hardware_handoff.py' -v` (Python 3.12, no network/GPU, tempdir/fakes, 120s); document CI `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`. HW validation test invokes actual manifest validation path; missing/duplicate/stale identity, missing approval/limits/recovery and false hardware PASS negatives. Redacted metadata only; evaluated input SHA/tree and separate evidence commit/ref, no self-hash cycle. Actual commands and numerical limits specified per approved scenario in P9 detail/at execution, no fabricated thresholds, no operational execution now.
 
 ## 5. 위험·권리·수용
 [위험](../../../audits/RISK-REGISTER.md), [이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [F01/F11/F12](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [검증](../../../workflow/VERIFICATION-GATES.md).

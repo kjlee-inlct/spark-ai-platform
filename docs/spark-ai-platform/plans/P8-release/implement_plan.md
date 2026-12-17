@@ -2,6 +2,9 @@
 
 Status: TODO. Dependencies: P7. Scope: SOURCE_ONLY unless separate approval.
 
+## P0.8-7 C8 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P8.md) C8-01~04/C1~7 guard 적용. installer/recovery root는 실제 생성 PR에서만 layout 반영. Walled legacy와 DRY_RUN=0 synthetic destructive fixture는 독립 격리·권한·경로·timeout 확인 후 실행. HW/RA manifest 후보 경로와 evaluated input SHA/evidence commit 분리. Actual install/restore/cleanup/GB10/release 별도 승인, 원 시험·권리·미실행 상태 보존.
+
 ## Goal
 Implement installation, migration and recovery; prepare a release candidate and transfer actual acceptance to P9.
 

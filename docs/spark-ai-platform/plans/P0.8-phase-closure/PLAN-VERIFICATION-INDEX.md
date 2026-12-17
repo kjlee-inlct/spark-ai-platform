@@ -6,7 +6,7 @@
 |---|---|---|
 | A | 실제 50개 계획 본문, 41 child, 등록/순서/라우팅, 직접 링크, 상대 경로, 상태/문서 크기 | 구조 PASS(정정 포함) |
 | B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | DONE_WITH_LIMITATIONS 50/50, [B1 P1](SOURCE-VERIFICATION-P1.md) / [B2 P2](SOURCE-VERIFICATION-P2.md) / [B3 P3](SOURCE-VERIFICATION-P3.md) / [B4 P4](SOURCE-VERIFICATION-P4.md) / [B5 P5](SOURCE-VERIFICATION-P5.md) / [B6 P6](SOURCE-VERIFICATION-P6.md) / [B7 P7](SOURCE-VERIFICATION-P7.md) / [B8 P8](SOURCE-VERIFICATION-P8.md) / [B9 P9](SOURCE-VERIFICATION-P9.md) 제한 명시 완료, 다음 C |
-| C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | IN_PROGRESS 31/41 — [C1 P1](EXECUTION-VERIFICATION-P1.md), [C2 P2](EXECUTION-VERIFICATION-P2.md), [C3 P3](EXECUTION-VERIFICATION-P3.md), [C4 P4](EXECUTION-VERIFICATION-P4.md), [C5 P5](EXECUTION-VERIFICATION-P5.md), [C6 P6](EXECUTION-VERIFICATION-P6.md), [C7 P7](EXECUTION-VERIFICATION-P7.md), 다음 C8 P8 |
+| C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | IN_PROGRESS 35/41 — [C1 P1](EXECUTION-VERIFICATION-P1.md), [C2 P2](EXECUTION-VERIFICATION-P2.md), [C3 P3](EXECUTION-VERIFICATION-P3.md), [C4 P4](EXECUTION-VERIFICATION-P4.md), [C5 P5](EXECUTION-VERIFICATION-P5.md), [C6 P6](EXECUTION-VERIFICATION-P6.md), [C7 P7](EXECUTION-VERIFICATION-P7.md), [C8 P8](EXECUTION-VERIFICATION-P8.md), 다음 C9 P9 |
 | D | 대화 없는 재개, 실패/충돌/외부 갱신·보존/복원, READY/CHANGE_REQUIRED/BLOCKED 시나리오 | TODO |
 | E | 발견 정정 및 정확 최신 근거/CI, -7 전수 수용과 -8 인계 | TODO |
 
@@ -62,3 +62,5 @@ P0.8-7 C5(P5) 실행 계획 제한 명시 검토, 누적 22/41 child. 기존 9/9
 P0.8-7 C6(P6) 실행 계획 제한 명시 검토, 누적 27/41 child. 기존 20/20, 신규 예정 64 경로(59+package 5) 부재, 원 104 그룹/5 owner 주요·보충 이관 확인. 입력 94fb4e639dbd19bd082d2ac717f312abbba2f214 / CI 49980215148 SUCCESS. lab root/layout·legacy timeout/process/host 경계·metric/EV/proposal 및 harness 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C7 P7.1~7.4. [검증](EXECUTION-VERIFICATION-P6.md).
 
 P0.8-7 C7(P7) 실행 계획 제한 명시 검토, 누적 31/41 child. 기존 35/35, 신규 예정 52 경로(50+package 2) 부재, 원 90 그룹/4 owner 주요·보충 이관 확인. 입력 236956946b968080e1a08a941aa54396e3d23be5 / CI 49980796523 SUCCESS. control/cli root·legacy 연결·직접 script selector/격리·Node 및 harness 조건 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C8 P8.1~8.4. [검증](EXECUTION-VERIFICATION-P7.md).
+
+P0.8-7 C8(P8) 실행 계획 제한 명시 검토, 누적 35/41 child. 기존 49/49, 신규 예정 35 경로(기존 구체 30+package 2+logical 3 경로 고정) 부재, 원 94 그룹/4 owner 주요·보충 이관 확인. 입력 c2b99e4dc486ea3dcbf9cb8556e9fc246551736a / CI 49991395516 SUCCESS. installer/recovery root·wall 및 destructive 시험 격리·handoff 경로·self-reference/권리 경계 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C9 P9.1~9.6. [검증](EXECUTION-VERIFICATION-P8.md).

@@ -21,13 +21,15 @@ Exact backup manifest, isolated restore verification, explicit recovery and owne
 ## 3. 예정 파일 및 순서
 | 예정 경로 (logical) | 책임 |
 |---|---|
-| recovery/manifest.py, recovery/backup.py | typed inventory, consistent snapshot, integrity/coverage and protected storage |
+| recovery/__init__.py, recovery/manifest.py, recovery/backup.py | typed inventory, consistent snapshot, integrity/coverage and protected storage |
 | recovery/restore.py, recovery/journal.py | isolated verify, exact target/base diff, staged restore and receipt |
 | recovery/doctor.py, recovery/cleanup.py | read-only diagnostics, dependency/ownership/ref graph, exact selective cleanup plan |
 | recovery/authority.py | P3/P2/P5/P8 lease/approval/broker ports, no parallel authority |
 | installer/transaction.py, installer/ownership.py | P8.1 shared plan/receipt/ownership; legacy adapter only |
 | tests/unit/test_backup_manifest.py, test_recovery_plan.py, test_cleanup_plan.py | pure schema, ownership/ref graph and negative cases |
 | tests/contract/test_recovery_transaction.py, test_cleanup_authority.py, tests/fixtures/p8/recovery/ | isolated fake FS/daemon/ref/lease, corrupt manifest and fault sequence |
+| 기존 필요 수정 | tests/test_layout.py — recovery root 실제 생성 시 ROOT_DIRS에 추가, 기존 검사 보존. |
+
 - [ ] P8.1 integrated/READY, exact delta and SA01/02/04/05/06/09, F01/F11/F12 rights, legacy cleanup/restore/doctor callers.
 - [ ] implement pure inventory/doctor and immutable scoped manifest, independent backup and verified isolation boundaries.
 - [ ] implement staged restore/recovery and exact positive terminal/READY proof; preserve receipts and unknown-held.
@@ -66,7 +68,7 @@ Exact backup manifest, isolated restore verification, explicit recovery and owne
 | BR-27 | legacy delete/restore/doctor compatibility and P8.1 integration | no alternate effect authority |
 | BR-28 | P8.3/4 and P9 manifest, rights/45 risks/remaining recovery coverage | missing evidence blocks acceptance |
 BR28. P9.1/2 full unit/contract/CPU/fake filesystem/daemon/race/failure variants, P9.3 approved real runtime/identity, P9.4 stability/pressure, P9.5 separately approved actual backup/restore/migration/cleanup and recovery, P9.6 evidence. Mandatory ownership, pure plan, approval, corruption/partial failure/no-effect and affected legacy representatives not deferred.
-예정 Python 3.12 stdlib, owned temporary roots and deterministic fake adapters/clock, no live network, daemon, user cache or sudo. PYTHONDONTWRITEBYTECODE=1, 120s per command. `python3 -m unittest discover -s tests/unit -p 'test_*plan.py' -v` (restrict actual affected selectors), `python3 -m unittest discover -s tests/unit -p 'test_backup_manifest.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_recovery_transaction.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_cleanup_authority.py' -v`, affected `test_switch_native_restore.py`, `test_registry_delete_repo.py`, `test_cockpit_delete_image.py`, `test_cockpit_delete_tables.py`, `test_ple_table.py` only after harness review, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. Prospective NOT_RUN; verify real paths and nonempty test counts, record exact scope and rc; no live destructive scripts.
+예정 Python 3.12 stdlib, owned temporary roots and deterministic fake adapters/clock, no live network, daemon, user cache or sudo. PYTHONDONTWRITEBYTECODE=1, 120s per command. `python3 -m unittest discover -s tests/unit -p 'test_recovery_plan.py' -v`, `python3 -m unittest discover -s tests/unit -p 'test_cleanup_plan.py' -v`, `python3 -m unittest discover -s tests/unit -p 'test_backup_manifest.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_recovery_transaction.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_cleanup_authority.py' -v`, affected `tests/test_switch_native_restore.py`, `dashboard/tests/test_registry_delete_repo.py`, `dashboard/tests/test_cockpit_delete_image.py`, `dashboard/tests/test_cockpit_delete_tables.py`, `tests/test_ple_table.py` only after harness review (exact discover directory/selector), `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. C8: DRY_RUN=0 legacy deletion fixture는 actual temp roots/fake daemon/import-time isolation/owned path and process 확인 필수. BR corruption/partial/restore/hash/race 대표는 owned temp actual FS와 fake effects, nonroot permission variant; no production DB/cache/daemon. Root skip≠PASS. Prospective NOT_RUN; verify real paths and nonempty test counts, record exact scope and rc; no live destructive scripts.
 
 ## 5. 위험·권리·수용
 [위험](../../../audits/RISK-REGISTER.md), [이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [F01/F11/F12](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md).

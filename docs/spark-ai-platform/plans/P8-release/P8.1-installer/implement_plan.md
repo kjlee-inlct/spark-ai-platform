@@ -23,13 +23,15 @@ Existing installer audit has 20/20 lane entrypoint inventory, not exhaustive int
 ## 3. 예정 파일 및 순서
 | 예정 경로 (logical) | 책임 |
 |---|---|
-| installer/models.py, installer/planner.py | typed profile/install manifest, observation, dependency/impact diff, pure plan |
+| installer/__init__.py, installer/models.py, installer/planner.py | typed profile/install manifest, observation, dependency/impact diff, pure plan |
 | installer/preflight.py, installer/provenance.py | exact origin/release/source/artifact/rights/platform and storage, reject unknown |
 | installer/transaction.py, installer/migration.py | staged generation, owner/lease/journal, step receipt, explicit approval, prior refs |
 | installer/ownership.py, installer/legacy.py | inventory/owned resource proof, safe legacy mode adapter, protected remove plan |
 | install.sh, get.sh, uninstall.sh, lanes/install-*.sh, dashboard/install-*.sh | affected entrypoints route to same authority incrementally; legacy flags retained or explicit blocked mapping; no parallel writer |
 | tests/unit/test_install_plan.py, test_install_provenance.py, test_install_ownership.py | pure typed and negative contracts |
 | tests/contract/test_install_transaction.py, test_install_legacy.py, tests/fixtures/p8/installer/ | isolated fake FS/authority/daemon/git/credential/release and fault steps |
+| 기존 필요 수정 | tests/test_layout.py — installer root 실제 생성 시 ROOT_DIRS에 추가, 기존 검사 보존. |
+
 - [ ] P7 integrated/READY, current source delta, SA01/02/05/06 and F01/F12 source/rights, all affected legacy modes and origin inventory.
 - [ ] implement pure plan, exact immutable identity and component/profile/provenance/ownership verification, no mutation in observation.
 - [ ] implement staged generation and approved typed transaction through P3/P2/P5/P8 authority; exact per-step receipts and recovery contract with P8.2.
@@ -64,11 +66,11 @@ Existing installer audit has 20/20 lane entrypoint inventory, not exhaustive int
 | IN-23 | failure injection/restore recommendation and exact prior refs | no false recovered/automatic restore |
 | IN-24 | owned service/config removal plan and protected data/shared refs | prefix/port/name never ownership |
 | IN-25 | uninstall partial stop/remove, foreign path/symlink/daemon unknown | no delete on unknown; exact receipt |
-| IN-26 | legacy 20-lane/installer/CLI compatible affected modes and no bypass | affected representative preserved |
+| IN-26 | legacy 20-lane/installer/CLI compatible affected modes and no bypass (historical wording; preserve current P1 22 Lane/29 target and 9 installer choices, exact inventory delta before implementation) | affected representative preserved |
 | IN-27 | provenance/rights/no external upload or host extras | forbidden-effect spies zero |
 | IN-28 | P8.2 backup/recovery/cleanup and P8.3/4/P9 evidence handoff | incomplete manifest blocks acceptance |
 IN28. P9.1/2 full unit/contract/negative/legacy/CPU/fake failure variants, P9.3 approved hardware/engine/API, P9.4 stability, P9.5 approved actual install/update/migration/uninstall/recovery, P9.6 evidence. Mandatory source safety, owner/approval/no-effect/failure/legacy representatives not deferred.
-예정 Python 3.12 stdlib, tempdir and fake git/systemd/docker/network/clock, no live endpoints or real installer effects; PYTHONDONTWRITEBYTECODE=1, 120s per command. `python3 -m unittest discover -s tests/unit -p 'test_install*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_install*.py' -v`, `python3 -m unittest discover -s tests -p 'test_install_plan_list.py' -v`, `python3 -m unittest discover -s tests -p 'test_uninstall_inventory.py' -v`, affected install/preflight/conformity/lane/dashboard tests after explicit harness safety review; `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. Prospective NOT_RUN; verify actual paths/selector/count and isolation; never invoke operational install/uninstall/get scripts outside synthetic wall or separately approved P9. No empty test PASS.
+예정 Python 3.12 stdlib, tempdir and fake git/systemd/docker/network/clock, no live endpoints or real installer effects; PYTHONDONTWRITEBYTECODE=1, 120s per command. `python3 -m unittest discover -s tests/unit -p 'test_install*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_install*.py' -v`, `python3 -m unittest discover -s tests -p 'test_install_plan_list.py' -v`, `python3 -m unittest discover -s tests -p 'test_uninstall_inventory.py' -v`, affected install/preflight/conformity/lane/dashboard tests after explicit harness safety review; `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. C8: installer_wall exact anchor, REAL_UNITS 제외, absolute command/path/host reads/no egress/owned temp Git/HOME와 child cleanup 확인. Legacy repeated child timeout=120s에 맞춘 finite outer budget 기록(C6). Synthetic wall/fence alone은 실제 권한/격리 증명 아님; 환경 불충족 BLOCKED. Prospective NOT_RUN; verify actual paths/selector/count and isolation; never invoke operational install/uninstall/get scripts outside synthetic wall or separately approved P9. No empty test PASS.
 
 ## 5. 위험·권리·수용
 [위험](../../../audits/RISK-REGISTER.md), [이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [F01/F12](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [원본 정책](../../../UPSTREAM-POLICY.md), [공통 경계](../../P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md).
