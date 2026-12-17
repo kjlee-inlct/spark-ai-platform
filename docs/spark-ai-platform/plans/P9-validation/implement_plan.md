@@ -15,7 +15,7 @@ P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 
 
 ## 계획 단계의 필수 작업
 - [x] P0.8-5.9: 6 child 독립 계획, source/파일/API/test manifest, 명령/환경/timeout/합격·실패·rollback/승인, exact route.
-- [ ] P0.8-6/7: 원 시험 명세와 P9 이관 범위 전수 대조, 누락/중복/순환 및 실제 실행 가능성 검토.
+- [x] P0.8-6/7: 원 시험 명세와 P9 이관 범위 전수 대조, 누락/중복/순환 및 실제 실행 가능성 검토.
 위 두 항목은 계획 준비 기록이며 실제 P9 DONE 체크 아님. 상세 Task 경로는 -5.9에서 등록.
 
 ## 실제 수용
@@ -26,3 +26,5 @@ P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 
 실제 결과 NOT_RUN/NOT_CERTIFIED. 실패 시 기존 Git/rollback 정책, owned 변경만, 운영 복구는 승인 범위. 단계별 로그/증거/Task/CURRENT/status/routes 갱신. P9 종료 후 유지보수 계획 재평가. P0.8-5.9 DONE(계획), P9.1~6 6/6; 실제 child branch/PR 미생성. 다음 -6/-7/-8.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+2026-12-17 P0.8-7 [전수 수용](../P0.8-phase-closure/PLAN-VERIFICATION-ACCEPTANCE.md) DONE_WITH_LIMITATIONS(계획), 실제 P9 TODO/NOT_RUN. 원 시험 조건 및 실제 승인/variant 제한 유지.

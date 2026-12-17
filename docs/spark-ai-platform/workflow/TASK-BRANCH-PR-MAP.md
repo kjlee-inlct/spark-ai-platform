@@ -23,7 +23,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
-| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 14/16 |
+| P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 OPEN Draft / IN_PROGRESS 15/16 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | PLANNED umbrella |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
@@ -130,3 +130,5 @@ P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06a
 2026-12-17 P0.8-5.9 DONE(계획 6/6): [P9.6](../plans/P9-validation/P9.6-release-acceptance/implement_plan.md), [P9 계획 수용](../plans/P9-validation/P9-PLAN-ACCEPTANCE.md). 입력 e8808cf0ccf2a5084af19059b6810781b9f2c32f / CI 49899872799 SUCCESS. 원 572 복합 키/35 child 유지, P9 자체 134 그룹(VL16/IV22/GV22/PV24/RV26/FV24), P9.6 major route 16, 고정 project blob 6개. 실제 variant/권리/실행 가능성 및 50개 원본 연결 -6/-7, 종합 평가 -8. 실제 P1~P9 TODO, 제품/GB10/릴리스 NOT_RUN, 운영 NOT_CERTIFIED. P0.8 13/16, 다음 P0.8-6. P9.6 예약 경로 및 P9.5 선행 유지, 신규 branch/PR 미생성.
 
 2026-12-17 P0.8-6 DONE(계획), 14/16, -7 다음. [전역 검토](../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [등록부](UPSTREAM-SYNC-REGISTER.md). PR #9 Draft, 예약 child 41/branch/선행 변경 없음.
+
+2026-12-17 P0.8-7 DONE_WITH_LIMITATIONS, 15/16, 다음 -8. [전수 수용](../plans/P0.8-phase-closure/PLAN-VERIFICATION-ACCEPTANCE.md). PR #9 Draft, 예약 41 child/순서/branch 유지.

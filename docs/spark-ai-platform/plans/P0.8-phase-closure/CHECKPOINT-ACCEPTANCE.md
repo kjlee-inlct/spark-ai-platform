@@ -1,6 +1,6 @@
 # P0.8 체크포인트별 완료 기준
 
-상태: 계획 검토 반영 / SOURCE_ONLY. 현재 14/16, -7 진행([전수 검증](PLAN-VERIFICATION-INDEX.md)). 아래 최초 작성 당시 12/16의 이력은 유지. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.8 DONE (입력·정적·분류·공통 계획/P1~P8 상세 계획 범위); 당시 실제 제품 시험 및 나머지 체크포인트 수용은 미실행. 현재 -5.9/-6 계획 수용 완료, -7/-8 미완료.
+상태: 계획 검토 반영 / SOURCE_ONLY. 현재 15/16, -7 DONE_WITH_LIMITATIONS([전수 검증](PLAN-VERIFICATION-INDEX.md)). 아래 최초 작성 당시 12/16의 이력은 유지. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.8 DONE (입력·정적·분류·공통 계획/P1~P8 상세 계획 범위); 당시 실제 제품 시험 및 나머지 체크포인트 수용은 미실행. 현재 -5.9/-6 계획 수용 완료, -7 수용 완료, -8 미완료.
 
 ## 1. 16개 체크포인트 산출물과 종료 기준
 
@@ -92,3 +92,5 @@ P0.8-5.8 [P8 수용](../P8-release/P8-PLAN-ACCEPTANCE.md) 94 그룹/45 위험, C
 -5.9 부분 E [P9.5](../P9-validation/P9.5-install-recovery/implement_plan.md) 및 [실행 계약](../P9-validation/P9.5-install-recovery/INSTALL-RECOVERY-EXECUTION-CONTRACT.md) RV26, IN28+BR28+HW6+RA9=71 major route, P2~P7 보충 경로 연결, 원 572 및 P9.1~4 유지. 입력 CI 49898953807 SUCCESS. P9 계획 5/6, 다음 P9.6, -5.9 미체크, 실제 설치/복구 NOT_RUN.
 
 P0.8-5.9 DONE(계획 6/6): [P9.6](../P9-validation/P9.6-release-acceptance/implement_plan.md), [P9 계획 수용](../P9-validation/P9-PLAN-ACCEPTANCE.md). 입력 e8808cf0ccf2a5084af19059b6810781b9f2c32f / CI 49899872799 SUCCESS. 원 572 복합 키/35 child 유지, P9 자체 134 그룹(VL16/IV22/GV22/PV24/RV26/FV24), P9.6 major route 16, 고정 project blob 6개. 실제 variant/권리/실행 가능성 및 50개 원본 연결 -6/-7, 종합 평가 -8. 실제 P1~P9 TODO, 제품/GB10/릴리스 NOT_RUN, 운영 NOT_CERTIFIED. P0.8 13/16, 다음 P0.8-6.
+
+P0.8-7 E DONE(계획 검증, 제한 명시): A~D 50 계획/41 child/18 시나리오 수용, 입력 504106d5e6a4846f0c4e70d676263b834b328c77 / CI 50008481469 SUCCESS. 최신 50/50 직접 링크, 상대 경로 1178/1178, child 완료 체크 0, 572 원+134 자체 그룹 및 위험/권리 원문 유지. 원본 접근/권리·실제 variant/승인 제한 미해소. P0.8 15/16, 다음 -8 자체 종합 평가·P1 준비 및 종료 게이트. 실제 NOT_RUN/NOT_CERTIFIED, PR #9 Draft. [최종 수용](PLAN-VERIFICATION-ACCEPTANCE.md).
