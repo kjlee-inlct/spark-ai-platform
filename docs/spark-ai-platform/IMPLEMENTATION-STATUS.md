@@ -60,3 +60,5 @@
 [P0.8-7 부분 A~B4 이력](IMPLEMENTATION-STATUS-HISTORY-P0.8-07-A-B4.md) — 입력 e79a8b11e9eed3b08904400f265592a2d6650c60 / blob 44be13c81926dcaa469956a659a27b0830dbdf47, 동일 폴더 원문 분할(60행~EOF), 재결합 EXACT. 이전 기록 유지.
 
 2026-12-17 P0.8-7 B5(P5) 제한 명시 완료, 누적 27/50. 104 URL/32 고유, 94/104·30/32 접근/blob 확인, R-03 10 발생/2경로 404 UNKNOWN. A=B=D 6, Studio 6, 공식 SparkRun 6, 18 anchor/13 보충 구간 및 시험 assertion, EOF 6개 정정, 초기 pin 18 직접+18 상속 일치, 23 분석/계약, 상대 경로 159/159. 입력 e79a8b11e9eed3b08904400f265592a2d6650c60 / CI 49952872900 SUCCESS. -7 미체크/14/16, 다음 B6 P6 6개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P5.md).
+
+2026-12-17 P0.8-7 B6(P6) 제한 명시 완료, 누적 33/50. 154 URL/68 고유 모두 접근/blob 일치, A=B=D 19, Studio 11, 35 기존 anchor 및 보충 구간/시험 assertion, EOF 9개 정정, 초기 pin 36 직접+30 상속 일치, 22 분석/계약, 상대 경로 203/203. 입력 b6da4fc160c108461ce90dd9231b853b9d0d317a / CI 49956979173 SUCCESS. 근거 commit 7b8c773b40e664d7a56585d3832304c314f2e6f4. -7 미체크/14/16, 다음 B7 P7 5개. R-03 직접 대응 미확인, 과거 권리/복원 제한 유지. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P6.md).
