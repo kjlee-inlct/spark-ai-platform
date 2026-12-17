@@ -21,7 +21,7 @@ P3.2의 PinDecisionPort 및 P3.3의 rank/eligibility provider 구현. 모델 고
 |---|---|
 | core/orchestration/pin.py, priority.py | runtime pin reducer 및 scoped ownership, deterministic ranking |
 | core/orchestration/ttl.py, schedule.py | generation-bound idle/residency timer 및 bounded scheduled proposal |
-| core/orchestration/policy.py, ports.py, types.py | versioned policy, pure decision/provider 구현 및 P3.2/3.3 adapter |
+| core/orchestration/policy.py, ports.py, types.py (P3.3 확장) | versioned policy, pure decision/provider 구현 및 P3.2/3.3 adapter |
 | core/orchestration/scheduler.py, coordinator.py (확장) | policy/revision recheck, bounded wake, event handling, authority proposal only |
 | core/journal/schema.py, store.py, reducer.py (확장) | P3.1 단일 transaction의 pin/policy/timer/occurrence 및 request completion projection |
 | tests/unit/test_runtime_pin.py, test_orchestration_priority.py, test_orchestration_ttl.py, test_orchestration_schedule.py | fake clock/store/backend, race/expiry/restart |

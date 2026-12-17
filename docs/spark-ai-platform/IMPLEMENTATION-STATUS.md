@@ -66,3 +66,5 @@
 2026-12-17 P0.8-7 C1(P1) 계획 실행 가능성 제한 명시 검토, 4/41 child. 신규 예정 42 경로 부재, 기존 16/16, 원 29 그룹/4 owner P9.1/2 대조. 입력 75d791b1a496568e273141cb15cf78c2adb348d3 / CI 49971568273 SUCCESS. 빈 suite/격리 subprocess/고정 base·inventory 조건 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C2 P2.1~2.4. [검증](plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P1.md).
 
 2026-12-17 P0.8-7 C2(P2) 실행 계획 제한 명시 검토, 누적 8/41 child. 기존 18/18, 신규 예정 41 경로(정정 전 40 + package 1) 부재, 원 39 그룹/4 owner 및 주요·보충 이관 확인. 입력 f79fd589b6da87f64677927f9219bc95a20f2361 / CI 49975069001 SUCCESS. package/경로/runner·selector 및 격리 안전 조건 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C3 P3.1~3.5. [검증](plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P2.md).
+
+2026-12-17 P0.8-7 C3(P3) 실행 계획 제한 명시 검토, 누적 13/41 child. 기존 20/20, 신규 예정 59 경로(56+package 3) 부재, 원 62 그룹/5 owner 및 주요·보충 이관 확인. 입력 4b21a164b4df0884f8bc01d94083be1bd2d83086 / CI 49977849942 SUCCESS. package/선행 확장 경로·harness·실제 writer 경합/격리 조건 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C4 P4.1~4.5. [검증](plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P3.md).

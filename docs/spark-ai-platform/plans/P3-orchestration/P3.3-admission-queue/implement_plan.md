@@ -20,7 +20,7 @@
 [ADMISSION-QUEUE-CONTRACT.md](ADMISSION-QUEUE-CONTRACT.md): typed request, scheduler policy, bounded queue/store, coalescing, cancellation, backpressure, exact dispatch and recovery.
 | 신규/확장 예정 파일 | 책임 |
 |---|---|
-| core/orchestration/types.py, ports.py, policy.py | immutable request/decision, narrow admission/pin policy provider, mode/limits |
+| core/orchestration/__init__.py, types.py, ports.py, policy.py | immutable request/decision, narrow admission/pin policy provider, mode/limits |
 | core/orchestration/admission.py | recipe/capability/rights/observation 및 P2 assessments, P3.2 command proposal |
 | core/orchestration/queue.py, scheduler.py, coalescing.py | bounded queue/reducer, deterministic fairness, leader selection, group/single-flight |
 | core/orchestration/coordinator.py | P3.1 queue metadata transaction/lease acquire and P3.2 operation port, cancel/reconcile; no executor |

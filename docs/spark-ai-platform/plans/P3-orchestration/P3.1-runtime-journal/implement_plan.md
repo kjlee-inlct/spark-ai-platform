@@ -24,12 +24,12 @@
 ## 4. 예정 파일 및 구현 순서
 | 구분 | 파일 / 책임 |
 |---|---|
-| 신규 | core/journal/types.py, schema.py, store.py — immutable entries, schema/version, SQLite transaction 및 audit read |
+| 신규 | core/journal/__init__.py, types.py, schema.py, store.py — immutable entries, schema/version, SQLite transaction 및 audit read |
 | 신규 | core/journal/reducer.py, recovery.py — state/event validation, deterministic replay/reconciliation assessment |
-| 신규 | core/lifecycle/authority.py, ownership.py, leases.py, ports.py — single writer/fence, exact identity, scoped lease, executor/consumer port |
+| 신규 | core/lifecycle/__init__.py, authority.py, ownership.py, leases.py, ports.py — single writer/fence, exact identity, scoped lease, executor/consumer port |
 | 확장/확인 | P1 core/contracts 및 RecipeProvider, P2 core/resources/admission_ports.py, reservation.py, release.py; 실제 구현 경로 대조 |
 | 신규 | tests/unit/test_runtime_journal.py, test_runtime_ownership.py, test_runtime_leases.py, test_runtime_recovery.py; tests/contract/test_runtime_authority_contract.py; tests/fixtures/p3/journal/ |
-| 기존 확인 | dashboard/lifecycle.py, cockpit.py, lanes/lanes.sh, run.sh, systemd templates, registry.py 및 기존 관련 tests; layout 검사 필요한 root만 보강 |
+| 기존 확인 | dashboard/lifecycle.py, dashboard/cockpit.py, lanes/lanes.sh, lanes/run.sh, systemd templates, dashboard/registry.py 및 기존 관련 tests; layout 검사 필요한 root만 보강 |
 - [ ] P2 실제 통합/CI/READY, F03/F04/F06, SA-02/05 및 CD01~12, rights, P1/P2 identity/type/proposal delta 대조.
 - [ ] Journal/event/identity/version 및 atomic store/replay, scoped durable intent + CAS + idempotent result 구현.
 - [ ] authority lock/fence/lease/ownership, P2 all-domain reservation/settlement atomic commit, request lease count/close gate, fake executor.
@@ -52,7 +52,7 @@ RJ-01~12 신규 계획 trace 그룹 후보; 기존 P1/P2 ID 및 위험 유지. �
 | RJ-10 | journal corruption/gap/projection mismatch/unknown schema, restart/boot change, backup restore stale generation | BLOCKED/read-only, no auto migrate/restart |
 | RJ-11 | illegal transition, desired/boot/installed/observed vs READY, stale health/probe/receipt | no READY promotion from desired or stale evidence |
 | RJ-12 | P1/P2 ports + P3.2 narrow fake, no P3.3 import, external/legacy unchanged, no actual effect/secret | side-effect spies 0, exact contract |
-예정 isolated repo root Python 3.12 stdlib, synthetic evidence/clock, tempdir local SQLite, subprocess 허용은 격리된 CPU-only writer 경쟁 테스트에 한정(실제 backend/network 금지), PYTHONDONTWRITEBYTECODE=1, 각 명령 120s. 예정 명령 `python3 -m unittest discover -s tests/unit -p 'test_runtime*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_runtime*.py' -v`, 관련 P2 reservation/release/resource 및 P1 contract/identity 선택 검사, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. 실제 구현 시 exact selectors/paths/expected count/SHA 확정, rc0 및 최소 case PASS/non-empty/spy=0. 원 조건/variant/명령/환경/실제 결과 및 P9 목적지·이유·승인 register. 기존 관련 FAIL/필수 검사 미충족 BLOCKED, empty suite PASS 금지.
+예정 isolated repo root Python 3.12 stdlib, synthetic evidence/clock, tempdir local SQLite, subprocess 허용은 격리된 CPU-only writer 경쟁 테스트에 한정(실제 backend/network 금지), PYTHONDONTWRITEBYTECODE=1, 각 명령 120s. 예정 명령 `python3 -m unittest discover -s tests/unit -p 'test_runtime*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_runtime*.py' -v`, 관련 P2 reservation/release/resource 및 P1 contract/identity 선택 검사, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. RJ-02/03/09/10의 해당 원 case는 자체 temp local SQLite, 별도 connection/process, bounded barrier/wait/join 및 owned child 종료·reopen으로 검증한다. 논리 fake CAS/thread-only를 독립 writer/crash durability PASS로 승격 금지. 플랫폼/lock 전제 미충족은 BLOCKED, 실제 운영 DB·backend 접근 금지. 실제 구현 시 exact selectors/paths/expected count/SHA 확정, rc0 및 최소 case PASS/non-empty/spy=0. 원 조건/variant/명령/환경/실제 결과 및 P9 목적지·이유·승인 register. 기존 관련 FAIL/필수 검사 미충족 BLOCKED, empty suite PASS 금지.
 
 ## 6. 위험·권리·수용 및 복구
 [위험 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [F03/F04/F06](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md). SA02-F01/F02/F03/F05→RJ-03/05/09/11, SA04-F02/F09 및 SA05-F04→RJ-05/06/07, SA05-F02/F03/F07/F08/F10→RJ-02/03/05/09/12, SA09-F03/F04→RJ-04/08/09/11. SA02-F04 및 storage refs/cleanup actual P5/P8 및 P3.2 scope 유지. F03 R02/I01/I02 G1/G6, F04 R09/I01/I02/B02 G1/G6/G7/G8, F06 I02/D01/B01/B08 G1/G2/G6/G8; 기존 B01/B02/B08 차단 및 R09 G7·R-03 복원 UNKNOWN 유지. LiteLLM/llama-swap 독립 authority 미채택, 권리 해제 없음.

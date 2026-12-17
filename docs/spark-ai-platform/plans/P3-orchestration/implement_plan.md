@@ -5,6 +5,9 @@ Status: TODO. Dependencies: P2. Scope: SOURCE_ONLY unless separate approval.
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. 핵심 ownership/lease/authority/rollback 실패 경계의 좁은 검사 필수, 전체 복구·경합 P9.1/2 및 actual P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
 
+## P0.8-7 C3 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P3.md) C3-01~03 및 [C1](../P0.8-phase-closure/EXECUTION-VERIFICATION-P1.md)/[C2](../P0.8-phase-closure/EXECUTION-VERIFICATION-P2.md) 공통 guard 적용. 독립 writer/SQLite 및 crash/reopen 원 case는 격리 temp DB·별도 connection/process·bounded barrier로 검증, 실제 backend/DB 사용 금지. 관련 기존 proxy 회귀는 localhost fake/ephemeral port/no egress/격리 환경 및 owned teardown 확인 후 선택 실행, 운영 서비스 사용 금지. 최소 필수 시험 및 P9 원 조건·권리 유지.
+
 ## Goal
 Single runtime authority and request orchestration.
 
