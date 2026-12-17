@@ -22,11 +22,13 @@ Official SparkRun source pin spark-arena/sparkrun @ 593e3920ca2f74b8aa1cd59446cc
 [상세 계약](SPARKRUN-IMPORT-CONTRACT.md); actual path/signature verify at implementation.
 | 예정 경로 | 책임 |
 |---|---|
-| integrations/sparkrun/importer.py, mapping.py | pure bounded parsing/mapping, versioned strict subset and safe preview |
+| integrations/__init__.py, integrations/sparkrun/__init__.py, integrations/sparkrun/importer.py, mapping.py | pure bounded parsing/mapping, versioned strict subset and safe preview |
 | integrations/sparkrun/parser_port.py, policy.py | strict JSON and conditional YAML parser port; no network, exact dialect/field/flag allowlist |
 | registry/import_preview.py | preview receipt, immutable candidate registration authorization via P5.1 writer, no activation |
 | tests/unit/test_sparkrun_import.py, test_sparkrun_mapping.py, test_sparkrun_parser.py | positive/negative strict mappings, synthetic input, no-effect spy |
 | tests/contract/test_sparkrun_import_contract.py, tests/fixtures/p5/sparkrun/ | fake artifact/rights/Adapter/provider, original format version and preview/registration conflict |
+| 기존 필요 수정 | tests/test_layout.py — integrations root 실제 생성 시 ROOT_DIRS에만 추가, 기존 검사 보존. |
+
 - [ ] P5.1 source acceptance, F01/F07 SA07/10 and source/rights delta, explicit source dialect version and allowlist, approved parser dependency decision.
 - [ ] implement pure strict JSON data subset and bounded parser port. For YAML support, exact safe parser candidate pinned and rights/limits/security checks before dependency; absent/unapproved YAML returns UNSUPPORTED/BLOCKED (no homemade general YAML parser or permissive fallback).
 - [ ] exact model/image/revision/manifest + typed vLLM/llama.cpp mapping, unsupported no silent drop; P1 validator canonical output only if complete.
