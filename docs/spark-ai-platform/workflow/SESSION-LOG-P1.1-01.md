@@ -57,3 +57,9 @@ P1.1 PR #10 Draft, IN_PROGRESS 4/6. 체크 4A 구현 head 18d8bbbf9e233cde83cae5
 P1.1 PR #10 Draft, IN_PROGRESS 5/6. 체크 5A RV01/02 수정 head 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / platform-ci 50089669007 SUCCESS, policy job 154432138548 step 9, 48 tests in 0.243s OK(5 신규+43 기존), 기존 명시 revision 및 필수 검사 성공. 5B 원본 3/3, 계약 3/3 exact, SA-03/07/11 및 P9 보충 원장 연결 head 2fc95c37e758ea8655bb1149d21dc7ce5b503488. 원 RC 11/64 및 역사적 실행 보존, 전체 P9 NOT_RUN. 다음 체크 6 최종 수용 근거·exact head CI/review/merge 및 develop CI 확인, 이후 P1.2. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
 
 [검토 근거](../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md). P9 보충 실행 원장은 원장 원문 및 43개 역사적 PASS를 변경하지 않음. 최종 수용 전 최신 문서 head CI 확인, PR Draft 유지.
+
+## 2026-12-18 — 체크 6 산출물 최종 수용 및 통합 전 종료 기록
+
+P1.1 DONE 6/6 (산출물 수용 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 통합 전). 평가 head cfa1da8ad9e7cc6901a2e0557e5c342741a87d58, tree dee1e78a0edbd50baf2e629913053ea59f564bf4, platform-ci 50094903398 SUCCESS, policy job 154450732736 step 9 / 48 tests in 0.189s OK, RV01/02 정정 및 SA08-F05 회귀 성공. 원 RC-01~11 / 64 variants(P9.1 54, P9.2 10) 전체 P9 NOT_RUN, 이전 43/48 시험 증거 보존. 이 종료 문서 commit의 exact head 필수 CI/review·충돌 확인 후 merge commit 방식 통합, 실제 develop SHA/tree/push CI 확인 전 P1.2 착수 금지. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+[최종 평가 및 merge 근거](../plans/P1-core/P1.1-recipe-schema/FINAL-EVALUATION.md). 현재 실제 PR merge 전이며 최종 head에서 필수 CI 및 검토를 재확인한다. 독립 리뷰 승인으로 가장하지 않음. 실제 merge SHA는 원격 PR 근거, 통합 결과 및 후속 준비 근거는 통합 후 확인. P1.2 TODO 유지.

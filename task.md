@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 IN_PROGRESS 5/6 (체크 5 PASS/TEST_DEFERRED 등록, SOURCE_ONLY). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED, PR #10 최종 통합 검증 전; SOURCE_ONLY). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -30,7 +30,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
-| [ ] | P1.1 | Recipe schema and digest | IN_PROGRESS | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md) | `feat/p1.1-recipe-schema` | 활성 5/6; PR #10 Draft; 48 tests PASS; SA/RC 추적 마감; 체크 6 최종 수용 |
+| [x] | P1.1 | Recipe schema and digest | DONE | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md) | `feat/p1.1-recipe-schema` | 6/6 산출물 DONE; PR #10 통합 전; 48 tests PASS; SOURCE_VERIFIED/TEST_DEFERRED |
 | [ ] | P1.2 | Engine contract and fixtures | TODO | P1.1 | [plan](docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/implement_plan.md) | `feat/p1.2-engine-contract` | Reserved |
 | [ ] | P1.3 | Legacy Lane adapters | TODO | P1.2 | [plan](docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md) | `refactor/p1.3-lane-adapters` | Reserved |
 | [ ] | P1.4 | Core acceptance | TODO | P1.3 | [plan](docs/spark-ai-platform/plans/P1-core/P1.4-core-acceptance/implement_plan.md) | `test/p1.4-core-acceptance` | Reserved |

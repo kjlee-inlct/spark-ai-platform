@@ -23,3 +23,7 @@ P1.2 [계획](../P1.2-engine-contract/implement_plan.md), P1.3 [계획](../P1.3-
 ## 3. 체크 5 변경 및 검증 보충
 
 [보충 실행 원장](../../../../../tests/manifest/p9/p1.1-rc-review-receipt.json) 및 [소스 검토](../../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md): 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / CI 50089669007 SUCCESS / 48 methods OK. 원 64 variants 및 역사적 43 method 기록 불변. ArtifactReader 반환 ArtifactRead의 chunks 및 별도 iterator 정리 책임은 verifier에 있으며, invalid response type 및 반환 전 resource는 provider 책임. 미진입 generator body에 이미 획득한 resource 해제를 의존하지 않는다. 실제 provider는 이 계약과 bounded read/no-follow/TOCTOU를 별도로 검증한다. 신규 5개 method는 RC-03/04/08/09/11에 대표 근거로만 연결하며 전체 variant PASS나 운영 승인을 뜻하지 않는다.
+
+## 4. Child 소스 수용 결정
+
+[최종 평가 및 merge 근거](FINAL-EVALUATION.md)에서 평가 입력 cfa1da8ad9e7cc6901a2e0557e5c342741a87d58 / tree dee1e78a0edbd50baf2e629913053ea59f564bf4 / CI 50094903398 SUCCESS, 48 tests OK 기준으로 SOURCE_VERIFIED + TEST_DEFERRED 수용 결정. 원장 및 보충 원장의 원래 state/attempt는 이력으로 그대로 보존하며 이 결정은 별도 근거이다. 정확 종료 head CI/merge/push CI는 별도 확인, P9 64 variants 전부 NOT_RUN. 실제 최종 통합 후 P1.2 소비 계약을 사용할 수 있다.

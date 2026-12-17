@@ -6,11 +6,11 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 |---|---|---|
 | P0.1~P0.7 및 GOV | DONE, 기존 제한·실패 보존 | [선행 수용](audits/P0.8-BASELINE-ACCEPTANCE.md) |
 | P0.8 | DONE 16/16 / PR #9 MERGED / develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, push CI 50051010946 SUCCESS | [최종 평가](plans/P0.8-phase-closure/P0.8-FINAL-EVALUATION.md) |
-| P1 | IN_PROGRESS (0/4 child 완료) | [상위](plans/P1-core/implement_plan.md) |
-| P1.1 | IN_PROGRESS 5/6, 48 tests PASS; RC 이관 TEST_DEFERRED/SA 추적 마감; 최종 SOURCE_VERIFIED 전 | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
+| P1 | IN_PROGRESS (1/4 child 산출물 DONE; P1.1 통합 전) | [상위](plans/P1-core/implement_plan.md) |
+| P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 통합 전 | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
 | P1.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
-P1.1 PR #10 Draft, IN_PROGRESS 5/6. 체크 5A RV01/02 수정 head 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / platform-ci 50089669007 SUCCESS, policy job 154432138548 step 9, 48 tests in 0.243s OK(5 신규+43 기존), 기존 명시 revision 및 필수 검사 성공. 5B 원본 3/3, 계약 3/3 exact, SA-03/07/11 및 P9 보충 원장 연결 head 2fc95c37e758ea8655bb1149d21dc7ce5b503488. 원 RC 11/64 및 역사적 실행 보존, 전체 P9 NOT_RUN. 다음 체크 6 최종 수용 근거·exact head CI/review/merge 및 develop CI 확인, 이후 P1.2. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+P1.1 DONE 6/6 (산출물 수용 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 통합 전). 평가 head cfa1da8ad9e7cc6901a2e0557e5c342741a87d58, tree dee1e78a0edbd50baf2e629913053ea59f564bf4, platform-ci 50094903398 SUCCESS, policy job 154450732736 step 9 / 48 tests in 0.189s OK, RV01/02 정정 및 SA08-F05 회귀 성공. 원 RC-01~11 / 64 variants(P9.1 54, P9.2 10) 전체 P9 NOT_RUN, 이전 43/48 시험 증거 보존. 이 종료 문서 commit의 exact head 필수 CI/review·충돌 확인 후 merge commit 방식 통합, 실제 develop SHA/tree/push CI 확인 전 P1.2 착수 금지. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
 
 [원문 이력](IMPLEMENTATION-STATUS-HISTORY-P0.8-CLOSURE.md) — 입력 c2dec65c7f8aafb47badaa0d9eb4407be21effdd, blob 81124d1808dae18f056a12801de4ebd0908ffe3f, 전체 원문 EXACT(동일 디렉터리).
