@@ -73,3 +73,6 @@ P0.8-7 B7(P7) 제한 명시 완료, 누적 38/50. 133 URL/59 고유 모두 접�
 
 ## 2026-12-17 P0.8-7 B8
 P0.8-7 B8(P8) 제한 명시 완료, 누적 43/50. 85 URL/68 고유 tree/blob 일치, A=D 19/B 12 동일·7 변경, Studio 3, project 4, 31 줄 범위/6 시험 파일, EOF 2개 정정, 초기 직접 pin 25 및 4 tree legacy 19 일치, 16 분석, 상대 경로 97/97. 입력 63a07e43035e442f79d9c2d0ff74fd969e9ba1d8 / CI 49964035110 SUCCESS. -7 미체크/14/16, 다음 B9 P9 7개. 권리/복원 제한 유지, 실제 NOT_RUN/NOT_CERTIFIED. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P8.md).
+
+## 2026-12-17 P0.8-7 B9
+P0.8-7 B9(P9) 제한 명시 완료, B 전체 50/50. 129 URL/122 고유 tree/blob 확인, A=D 35/B 31 동일·4 변경, project ADAPT 4/ONLY 5, 46 고유 줄 범위/47 직접 pin/44 path, EOF 5건, 17 분석, 상대 경로 208/208. 입력 29440604f58116f87f52d4e56fc3b4bf189cf334 / CI 49970121873 SUCCESS. 근거 commit 18a5265c6c169aa535cd5e5af3f7c66e7898611f. -7 미체크/14/16, 다음 C 41 child 실행 가능성/이관. 원 572/자체 134 그룹, 88 위험/24 후보 및 권리 제한 유지. 실제 NOT_RUN/NOT_CERTIFIED. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P9.md). CURRENT/상태 이력 원문 분할 및 재결합 EXACT.
