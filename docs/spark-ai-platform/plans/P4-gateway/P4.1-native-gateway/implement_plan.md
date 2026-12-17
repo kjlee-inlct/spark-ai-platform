@@ -20,15 +20,16 @@
 [NATIVE-GATEWAY-CONTRACT.md](NATIVE-GATEWAY-CONTRACT.md): neutral ingress/identity, route/role policy, bounded budgets, admission+one-use dispatch, streaming/cancel terminal, security/health, migration.
 | 신규 또는 확장 후보 | 책임 |
 |---|---|
-| gateway/types.py, ports.py, config.py | immutable ingress/route/context/error/receipt, typed config, P3 ports |
-| gateway/native/server.py, ingress.py, auth.py | HTTP transport boundary, auth-before-body, framing limits, credential realm/role |
+| gateway/__init__.py, gateway/types.py, ports.py, config.py | immutable ingress/route/context/error/receipt, typed config, P3 ports |
+| gateway/native/__init__.py, server.py, ingress.py, auth.py | HTTP transport boundary, auth-before-body, framing limits, credential realm/role |
 | gateway/native/route.py, limits.py | exact method/path/capability table, body/header/token/cost/connection quotas |
 | gateway/native/dispatch.py, upstream.py | P3 admission/request lease/single-use token, exact endpoint/identity, no redirects or direct lifecycle |
 | gateway/native/stream.py, cancellation.py | bounded incremental relay, protocol adapter event interface, exact cancellation/terminal evidence |
 | gateway/native/observability.py | redacted audit, health/readiness/metrics separation |
-| gateway/adapters/ports.py | protocol-neutral adapter contract, P4.2/3 concrete later; no reverse dependency |
+| gateway/adapters/__init__.py, ports.py | protocol-neutral adapter contract, P4.2/3 concrete later; no reverse dependency |
 | tests/unit/test_gateway_auth.py, test_gateway_limits.py, test_gateway_route.py, test_gateway_dispatch.py, test_gateway_stream.py | synthetic policy/parser/ports/cancel/spool race |
 | tests/contract/test_gateway_ports.py, tests/fixtures/p4/native/ | P3 lease/terminal and protocol adapter fake, no actual backend |
+| 기존 필요 수정 | tests/test_layout.py — gateway root를 실제 생성 시 ROOT_DIRS에만 추가하고 ROLE/기존 exact layout·경로 검사를 보존한다. tools/platform_ci.py 영향 확인, 불필요한 변경 금지. |
 | 기존 보호 | servers/keepalive-proxy.py, servers/vllm_engine_auth.py, systemd template, tests/test_proxy_*.py, actual migration P8 |
 실제 path/import/symbol은 P1~P3 구현 및 [ARCHITECTURE](../../../ARCHITECTURE.md) 대조. Standard library first; concrete server/runtime dependency 선택은 실제 착수 시 기존 코드/권리/transport correctness 검토. No arbitrary proxy target or new dependency/service deployment.
 - [ ] P3 actual integrated/READY, F05/F06/SA-06/관련 rights 및 source delta 확인.

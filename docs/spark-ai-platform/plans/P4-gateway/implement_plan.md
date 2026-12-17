@@ -5,6 +5,9 @@ Status: TODO. Dependencies: P3. Scope: SOURCE_ONLY unless separate approval.
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. 핵심 auth/route/stream cancel/lease fail-closed 좁은 검사 필수, 전체 프로토콜/회귀 P9.1/2 및 actual P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
 
+## P0.8-7 C4 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P4.md) C4-01~04 및 C1~3 공통 guard 적용. 신규 gateway root/layout은 P4.1 실제 생성 PR에서만 변경. 격리 HTTP/byte-stream, no egress/fake credentials/ephemeral ports/owned teardown 및 필수 transport negative를 확인한다. 공식 API/client pin 및 capability 확인 전 미확인 기능은 거부; optional artifact/rights 미충족은 OFF/native-only, actual 미실행은 PASS 아님. 원 시험·권리·승인 유지.
+
 ## Goal
 Stable gateway with explicit protocol capabilities.
 
