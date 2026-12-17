@@ -34,3 +34,6 @@ P0.8-7 D 정적 시나리오 검토 완료(제한 명시), 정상/실패/전환/
 
 ## 2026-12-17 P0.8-7 E
 P0.8-7 E DONE(계획 검증, 제한 명시): A~D 50 계획/41 child/18 시나리오 수용, 입력 504106d5e6a4846f0c4e70d676263b834b328c77 / CI 50008481469 SUCCESS. 최신 50/50 직접 링크, 상대 경로 1178/1178, child 완료 체크 0, 572 원+134 자체 그룹 및 위험/권리 원문 유지. 원본 접근/권리·실제 variant/승인 제한 미해소. P0.8 15/16, 다음 -8 자체 종합 평가·P1 준비 및 종료 게이트. 실제 NOT_RUN/NOT_CERTIFIED, PR #9 Draft. [전수 수용](../plans/P0.8-phase-closure/PLAN-VERIFICATION-ACCEPTANCE.md).
+
+## 2026-12-17 P0.8-8
+P0.8-8 산출물 수용 DONE 16/16(계획·제한 명시), 통합 전 종료 체크포인트. 입력 1ed12a72540fa46654849328c408068c45bf805c / CI 50029656592 SUCCESS. 50 계획/41 child/706 그룹, 88 위험/24 후보/G1~8, 18 시나리오; P1 기존 pin 16/16 및 예정 42 경로 부재. P1 계획 준비 PASS(독립 범위), 실제 착수 BLOCKED until PR #9 merge/develop CI/delta/READY. 최종 head 필수 CI·검토 후 merge, 실제 통합 미발생. 제품/실기 NOT_RUN, 운영 NOT_CERTIFIED. [최종 평가](../plans/P0.8-phase-closure/P0.8-FINAL-EVALUATION.md). 이전 입력 대비 259 경로(228 신규/31 수정/삭제 0), non-Markdown 보존 도구/시험 2개 및 기존 합성 5/5 증거만. P1 실제 미착수.

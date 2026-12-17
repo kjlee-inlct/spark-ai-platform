@@ -1,6 +1,6 @@
 # P0.8 최종 평가 및 개별 계획서 원본 연결 요구 (사용자 지시 2026-12-16)
 
-상태 PLANNED / SOURCE_ONLY. 사용자 추가 요구: “P0.8 마지막에 P0.8 평가 + (개별 개획서에 원본 코드 + 원본 분석 문서 연결)”. [상위 계획](implement_plan.md), [공통 규칙](PLANNING-RULES.md), [완료 기준](CHECKPOINT-ACCEPTANCE.md), [원본 보존·갱신](SOURCE-SYNC-BOUNDARIES.md), [연구 인덱스](../../research/README.md), [SA 인덱스](../../audits/source-analysis/README.md). 기존 16 checkpoint와 ID/순서는 유지한다. 새로운 구현 Task/PR/실행 승인이 아니라 -6/-7/-8의 필수 수용 범위 확대다. 현재 작성 시점 11/16, 최종 평가는 NOT_RUN.
+상태 평가 산출물 DONE_WITH_LIMITATIONS / 실제 통합 대기 / SOURCE_ONLY. 사용자 추가 요구: “P0.8 마지막에 P0.8 평가 + (개별 개획서에 원본 코드 + 원본 분석 문서 연결)”. [상위 계획](implement_plan.md), [공통 규칙](PLANNING-RULES.md), [완료 기준](CHECKPOINT-ACCEPTANCE.md), [원본 보존·갱신](SOURCE-SYNC-BOUNDARIES.md), [연구 인덱스](../../research/README.md), [SA 인덱스](../../audits/source-analysis/README.md). 기존 16 checkpoint와 ID/순서는 유지한다. 새로운 구현 Task/PR/실행 승인이 아니라 -6/-7/-8의 필수 수용 범위 확대다. 현재 작성 시점 11/16, 최종 평가는 NOT_RUN.
 
 ## 1. 개별 계획서에 직접 근거 연결 (-6)
 범위 9 parent + 41 child = 50개 implement_plan.md 전수(상위·하위 모두). 각 계획서 본문에 “원본 코드 및 원본 분석 근거” 절 또는 해당 계획서 전용 분할 근거 문서 링크를 둔다. 단순 전역 인덱스 링크나 repo 최상위 URL만으로 완료하지 않는다. 상세 목록이 커지면 해당 Task 폴더의 SOURCE-REFERENCES.md 등을 분리하고 개별 계획서에서 직접 연결한다. 기존 코드 표·시험·위험/권리·체크리스트를 삭제하지 않는다.
@@ -22,7 +22,7 @@
 - [x] 이전 대화 없는 Agent가 계획→원본 코드→원본 분석→구현/시험/승인 및 복귀 경계를 찾을 수 있는지 대표 정상/실패/변경 시나리오로 평가.
 
 ## 3. P0.8 자체 종합 평가 (-8, merge 전에 완료)
-예정 산출물 P0.8-FINAL-EVALUATION.md(필요 시 Phase별 분할); 본 문서는 평가 계획이며 결과가 아니다.
+실제 산출물 [P0.8-FINAL-EVALUATION.md](P0.8-FINAL-EVALUATION.md). 아래 기준은 기존 평가 계획이며 실제 결과는 산출물 참조.
 | 평가 영역 | 필요한 근거/판정 |
 |---|---|
 | P0.8 목적 달성 | P0.8-1~4/-5.1~5.9/-6/-7/-8 각각 입력/산출물/제한, 16 checkpoint 정확 상태; Phase 0 이전 수용과 연결 |
@@ -32,7 +32,7 @@
 | 재개·변경 대응 | Git/CI/문서·세션 재개, upstream 변경 및 부분 실패/권한 차단/복구, 외부 소스 보존과 R-03 미해결 |
 | 실제 착수 준비 | P1 READY/CHANGE_REQUIRED/BLOCKED, 독립 범위와 실제 선행 차단·승인, 제품 및 운영 NOT_RUN/NOT_CERTIFIED 별도 |
 | 종합 판정 | 영역별 PASS/CHANGE_REQUIRED/BLOCKED/NOT_APPLICABLE 근거, 발견별 영향/책임/시정/재검증, 계획 수용과 실제 구현 수용 분리 |
-- [ ] 평가 결과와 근거를 실제로 작성하고 P0.8 종료 차단이 해소된 경우만 최종 계획 수용. 미해결 후속 실행 차단은 숨기지 않는다.
+- [x] 평가 결과와 근거를 실제로 작성하고 P0.8 종료 차단이 해소된 경우만 최종 계획 수용. 미해결 후속 실행 차단은 숨기지 않는다.
 - [ ] 머지 근거를 같은 PR에 먼저 기록, 최종 head 필수 CI/검토·정합성 확인 후 통합. 실제 merge SHA와 develop CI는 사후 확인. P1 착수 재평가.
 현재 최종 평가 및 전수 연결 NOT_RUN; 작성 중인 P8.3에는 즉시 클릭 가능한 고정 프로젝트 코드 및 관련 분석 링크를 적용했다. 실제 upstream equivalence와 모든 계획의 원본 연결은 -6/-7에서 확인, -8에서 종합 평가. 사용자 지시를 다음 세션에서도 유지한다.
 
@@ -57,3 +57,5 @@
 2026-12-17: -6 DONE(계획 추적), -7 부분 A 구조 PASS. [전수 검증 인덱스](PLAN-VERIFICATION-INDEX.md). 나머지 전수 원본·실행·시나리오 검증과 최종 평가 미완료.
 
 2026-12-17: -7 DONE_WITH_LIMITATIONS. [최종 수용](PLAN-VERIFICATION-ACCEPTANCE.md). 50/50 계획 근거 검토, 41/41 child, 18/18 시나리오. 접근/권리/실제 시험 제한 유지; 체크는 확인·분류/보존 범위. -8 자체 최종 평가 및 통합 미완료.
+
+2026-12-17 -8 평가 산출물 및 동일 PR 종료·merge 근거 작성 완료. 실제 통합·develop push CI 확인 및 P1 READY 판정 미발생이므로 마지막 통합 확인 체크는 유지. [최종 평가](P0.8-FINAL-EVALUATION.md).

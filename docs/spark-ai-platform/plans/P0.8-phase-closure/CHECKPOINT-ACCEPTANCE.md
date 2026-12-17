@@ -1,6 +1,6 @@
 # P0.8 체크포인트별 완료 기준
 
-상태: 계획 검토 반영 / SOURCE_ONLY. 현재 15/16, -7 DONE_WITH_LIMITATIONS([전수 검증](PLAN-VERIFICATION-INDEX.md)). 아래 최초 작성 당시 12/16의 이력은 유지. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.8 DONE (입력·정적·분류·공통 계획/P1~P8 상세 계획 범위); 당시 실제 제품 시험 및 나머지 체크포인트 수용은 미실행. 현재 -5.9/-6 계획 수용 완료, -7 수용 완료, -8 미완료.
+상태: 계획 검토 반영 / SOURCE_ONLY. 현재 16/16 산출물 DONE_WITH_LIMITATIONS, 실제 통합 대기([전수 검증](PLAN-VERIFICATION-INDEX.md)). 아래 최초 작성 당시 12/16의 이력은 유지. [상위 계획](implement_plan.md)의 체크리스트와 기존 요구사항을 대체하지 않는다. [공통 계획 규칙](PLANNING-RULES.md), [원본·참고 갱신 검토](UPSTREAM-REVIEW-PLAN.md). P0.8-1~4 및 -5.1~5.8 DONE (입력·정적·분류·공통 계획/P1~P8 상세 계획 범위); 당시 실제 제품 시험 및 나머지 체크포인트 수용은 미실행. 현재 -5.9/-6 계획 수용 완료, -7 및 -8 산출물 수용 완료, 실제 통합 대기.
 
 ## 1. 16개 체크포인트 산출물과 종료 기준
 
@@ -94,3 +94,5 @@ P0.8-5.8 [P8 수용](../P8-release/P8-PLAN-ACCEPTANCE.md) 94 그룹/45 위험, C
 P0.8-5.9 DONE(계획 6/6): [P9.6](../P9-validation/P9.6-release-acceptance/implement_plan.md), [P9 계획 수용](../P9-validation/P9-PLAN-ACCEPTANCE.md). 입력 e8808cf0ccf2a5084af19059b6810781b9f2c32f / CI 49899872799 SUCCESS. 원 572 복합 키/35 child 유지, P9 자체 134 그룹(VL16/IV22/GV22/PV24/RV26/FV24), P9.6 major route 16, 고정 project blob 6개. 실제 variant/권리/실행 가능성 및 50개 원본 연결 -6/-7, 종합 평가 -8. 실제 P1~P9 TODO, 제품/GB10/릴리스 NOT_RUN, 운영 NOT_CERTIFIED. P0.8 13/16, 다음 P0.8-6.
 
 P0.8-7 E DONE(계획 검증, 제한 명시): A~D 50 계획/41 child/18 시나리오 수용, 입력 504106d5e6a4846f0c4e70d676263b834b328c77 / CI 50008481469 SUCCESS. 최신 50/50 직접 링크, 상대 경로 1178/1178, child 완료 체크 0, 572 원+134 자체 그룹 및 위험/권리 원문 유지. 원본 접근/권리·실제 variant/승인 제한 미해소. P0.8 15/16, 다음 -8 자체 종합 평가·P1 준비 및 종료 게이트. 실제 NOT_RUN/NOT_CERTIFIED, PR #9 Draft. [최종 수용](PLAN-VERIFICATION-ACCEPTANCE.md).
+
+P0.8-8 산출물 수용 DONE 16/16(계획·제한 명시), 통합 전 종료 체크포인트. 입력 1ed12a72540fa46654849328c408068c45bf805c / CI 50029656592 SUCCESS. 50 계획/41 child/706 그룹, 88 위험/24 후보/G1~8, 18 시나리오; P1 기존 pin 16/16 및 예정 42 경로 부재. P1 계획 준비 PASS(독립 범위), 실제 착수 BLOCKED until PR #9 merge/develop CI/delta/READY. 최종 head 필수 CI·검토 후 merge, 실제 통합 미발생. 제품/실기 NOT_RUN, 운영 NOT_CERTIFIED. [최종 평가](P0.8-FINAL-EVALUATION.md).
