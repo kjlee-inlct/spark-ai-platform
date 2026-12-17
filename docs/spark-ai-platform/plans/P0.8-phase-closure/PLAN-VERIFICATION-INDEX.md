@@ -5,7 +5,7 @@
 | 부분 | 검증 범위 | 판정 |
 |---|---|---|
 | A | 실제 50개 계획 본문, 41 child, 등록/순서/라우팅, 직접 링크, 상대 경로, 상태/문서 크기 | 구조 PASS(정정 포함) |
-| B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | TODO, P1부터 |
+| B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | IN_PROGRESS 5/50, [B1 P1](SOURCE-VERIFICATION-P1.md) 제한 명시 완료, 다음 P2 |
 | C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | TODO |
 | D | 대화 없는 재개, 실패/충돌/외부 갱신·보존/복원, READY/CHANGE_REQUIRED/BLOCKED 시나리오 | TODO |
 | E | 발견 정정 및 정확 최신 근거/CI, -7 전수 수용과 -8 인계 | TODO |
@@ -36,3 +36,6 @@ GitHub recursive tree(truncated=false), task.md 및 [예약 라우팅](../../wor
 - [전수 확인 요구](FINAL-EVALUATION-AND-SOURCE-LINKS.md)의 첫 번째 체크만 완료(구조 범위). P0.8-7 전체 체크 미완료. B/C/D/E에 필요한 증거 미확인 상태를 PASS로 승격하지 않는다.
 
 다음 B: P1 parent/4 child의 직접 원본 및 분석 문서부터 확인, 정확 URL/commit/path/blob/line(또는 symbol) 및 SAME_BLOB/ADAPT/INDEPENDENT/UNKNOWN/BLOCKED를 구분. R-03 404 및 G7/restore 제한은 기존 원문 유지, 원본 접근 실패를 변경 없음/검증 성공으로 처리 금지. 부분 단위 근거 기록과 commit, 동일 PR 유지.
+
+## B 진행 기록
+B1 P1 5/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P1.md). 97 URL 발생/48 고유, 91/97·46/48 접근/blob 확인, R-03 6 발생/2 고유 404 UNKNOWN. 18 고유 줄 범위와 보충 본문 직접 조회, 16 과거 pin/path/blob, 21 고유 분석·계약 문서, 상대 경로 138/138. 다음 B2 P2 5개. -7 미체크.
