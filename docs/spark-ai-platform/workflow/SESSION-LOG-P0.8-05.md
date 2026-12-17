@@ -16,3 +16,6 @@ P0.8-7 C5(P5) 실행 계획 제한 명시 검토, 누적 22/41 child. 기존 9/9
 
 ## 2026-12-17 P0.8-7 C6
 P0.8-7 C6(P6) 실행 계획 제한 명시 검토, 누적 27/41 child. 기존 20/20, 신규 예정 64 경로(59+package 5) 부재, 원 104 그룹/5 owner 주요·보충 이관 확인. 입력 94fb4e639dbd19bd082d2ac717f312abbba2f214 / CI 49980215148 SUCCESS. lab root/layout·legacy timeout/process/host 경계·metric/EV/proposal 및 harness 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C7 P7.1~7.4. [검증](../plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P6.md). C5 exact head CI SUCCESS 확인. 신규 제품/시험 실행 없음.
+
+## 2026-12-17 P0.8-7 C7
+P0.8-7 C7(P7) 실행 계획 제한 명시 검토, 누적 31/41 child. 기존 35/35, 신규 예정 52 경로(50+package 2) 부재, 원 90 그룹/4 owner 주요·보충 이관 확인. 입력 236956946b968080e1a08a941aa54396e3d23be5 / CI 49980796523 SUCCESS. control/cli root·legacy 연결·직접 script selector/격리·Node 및 harness 조건 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C8 P8.1~8.4. [검증](../plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P7.md). C6 exact head CI SUCCESS 확인. 신규 제품/시험 실행 없음.

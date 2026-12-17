@@ -20,13 +20,15 @@ Existing [C08](../../../research/comparisons/DEVELOPMENT-TOOLS-COMPARISON.md)/C1
 ## 3. 예정 파일 및 순서
 | 예정 경로 (logical) | 책임 |
 |---|---|
-| control/api.py, routes.py, schemas.py | versioned allowlisted request/action/read mapping, bounded framing/parser, structured status |
+| control/__init__.py, control/api.py, routes.py, schemas.py | versioned allowlisted request/action/read mapping, bounded framing/parser, structured status |
 | control/auth.py, sessions.py, csrf.py | scoped identity, session lifecycle/revocation, rate and origin/trusted transport policy |
 | control/policy.py, intents.py | explicit role/capability matrix, approve/submit exact typed intents, P3/P5/P8 ports, no executor |
 | control/views.py, events.py, audit.py | redacted versioned snapshot, cursor/replay/gap, scope-filtered receipts/events |
 | control/legacy.py | legacy HTTP compatibility projection and deny-by-default effect delegation; no bypass |
 | tests/unit/test_control_auth.py, test_control_csrf.py, test_control_policy.py, test_control_views.py | synthetic credentials/roles/clock/snapshots/negative cases |
 | tests/contract/test_control_api.py, test_control_authority.py, tests/fixtures/p7/control/ | fake ports, isolated HTTP, no-effect spies, legacy adapters and concurrency |
+| 기존 필요 수정/통합 | dashboard/cockpit.py Handler 및 legacy routes, dashboard/agent_relay.py — exact inventory 후 동일 P7 policy/ports에 연결 또는 deny; tests/test_layout.py ROOT_DIRS는 control root 실제 생성 시 추가, 기존 검사 보존. |
+
 - [ ] P6 integrated source/CI/READY; current source delta/SA06/09/F10, P1~6 contracts, legacy route and action inventory including indirect actor.
 - [ ] define typed version/route/role/scope and auth/session/CSRF/trusted ingress policies, read-only compatibility and deny unknown.
 - [ ] implement typed view/read snapshot and event/receipt/error projection with freshness, redaction and bounded resources.
@@ -61,7 +63,7 @@ Existing [C08](../../../research/comparisons/DEVELOPMENT-TOOLS-COMPARISON.md)/C1
 | CT-23 | stable typed errors/status, safe audit provenance, partial failure/recovery handoff | no fake success or raw command |
 | CT-24 | P7.2/3 shared contract, F10/SA and P7.4/P9 transfer | exact manifest, no UI-only auth or operational PASS |
 CT24. P9.1/2 all unit/contract/integration/legacy variants, P9.3 separately approved real auth/TLS/relay/runtime, P9.4 bounded stream/load stability, P9.5 migration/revoke/recovery and P9.6 evidence. Mandatory core auth/role/session CSRF/authority/negative and affected legacy regression checks not deferred.
-예정 Python 3.12 stdlib, tempdir, fake clock/ports and isolated loopback only, PYTHONDONTWRITEBYTECODE=1, 120s/command. `python3 -m unittest discover -s tests/unit -p 'test_control*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_control*.py' -v`, `python3 -m unittest discover -s dashboard/tests -p 'test_cockpit_http.py' -v`, `python3 -m unittest discover -s dashboard/tests -p 'test_cockpit_signin.py' -v`, affected agent relay and lifecycle tests after safe selector review, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. Existing test harness safety must be verified before running; no live box, external requests or actual key/code. Record exact SHA/env/command/rc/count/expected/actual/scope and forbidden-effect spies zero.
+예정 Python 3.12 stdlib, tempdir, fake clock/ports and isolated loopback only, PYTHONDONTWRITEBYTECODE=1, 120s/command. `python3 -m unittest discover -s tests/unit -p 'test_control*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_control*.py' -v`, `python3 -m unittest discover -s dashboard/tests -p 'test_cockpit_http.py' -v`, `python3 -m unittest discover -s dashboard/tests -p 'test_cockpit_signin.py' -v`, affected agent relay and lifecycle tests after safe selector review, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. CT09/10의 permission/one-use 원 variant는 격리 nonroot 및 독립 connection/process 조건 확인, root skip≠PASS. Legacy signin child 180s와 suite 호출 수를 고려한 finite 외부 bound/사유/selector 기록(C6); 기존 Handler/relay 경로 actual isolated dispatch와 no direct effect 확인. Existing test harness safety must be verified before running; no live box, external requests or actual key/code. Record exact SHA/env/command/rc/count/expected/actual/scope and forbidden-effect spies zero.
 
 ## 5. 위험·권리·수용
 [위험](../../../audits/RISK-REGISTER.md), [이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [F10](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md).

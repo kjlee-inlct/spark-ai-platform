@@ -22,12 +22,14 @@ Existing D04 profile proposal (8 candidates including Enterprise), C08/C10, P0.4
 ## 3. 예정 파일 및 순서
 | 예정 경로 (logical) | 책임 |
 |---|---|
-| cli/__main__.py, cli/parser.py, cli/control_client.py | typed argv, help/version, explicit endpoint and management identity, no shell |
+| cli/__init__.py, cli/__main__.py, cli/parser.py, cli/control_client.py | typed argv, help/version, explicit endpoint and management identity, no shell |
 | cli/output.py, cli/commands.py | stable JSON/text/exit, scoped read and preview/submit/status/cancel/reconcile |
 | control/profiles.py, control/config_resolution.py | versioned profile manifest, provenance and validation, no effect |
 | cli/legacy.py, cli/client_config.py | old command inventory/delegation, exact per-file preview/receipt, no direct remote mutation |
 | tests/unit/test_cli_parser.py, test_cli_profiles.py, test_cli_config.py | parser/schema/precedence/role/negative |
 | tests/contract/test_cli_control.py, test_cli_legacy.py, tests/fixtures/p7/cli/ | fake Control API/clock/file/peer; no live credentials or host |
+| 기존 필요 수정 | tests/test_layout.py — cli root 실제 생성 시 ROOT_DIRS에 추가, 기존 검사 보존. |
+
 - [ ] P7.2 integrated source/CI/READY, review current CLI/help/actions/version, C08/D04/SA/F10 and P7.1/2 contracts.
 - [ ] implement typed command/read/output/management auth boundary, no arbitrary argv/env or inference credential reuse.
 - [ ] implement presentation/profile/config resolution and exact proposed manifest with provenance, blocked capability and stale/error handling.
@@ -64,7 +66,7 @@ Existing D04 profile proposal (8 candidates including Enterprise), C08/C10, P0.4
 | CL-25 | automation/noninteractive profile and agent/bench proposals | no implicit yes/auto resume or load |
 | CL-26 | F10/SA/P7.4/P8/P9 handoff and compatibility evidence | exact manifest and scope, no operational PASS |
 CL26. P9.1/2 full unit/contract/CLI/UI parity/legacy/security variants; P9.3 approved real clients/remote/ingress; P9.4 stability; P9.5 migration/config recovery/rollback; P9.6 evidence. Mandatory role/auth/intent/precedence/negative/affected legacy representatives remain.
-예정 Python 3.12 stdlib and current safe test harness, tempdir, fake port/clock/peer, no SSH/network/sudo/provider. PYTHONDONTWRITEBYTECODE=1, 120s/command. `python3 -m unittest discover -s tests/unit -p 'test_cli*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_cli*.py' -v`, `python3 -m unittest discover -s tests -p 'test_oc_merge_limits.py' -v`, `python3 -m unittest discover -s tests -p 'test_oc_fit_limits.py' -v`, `python3 -m unittest discover -s tests -p 'test_pair_tool.py' -v`, `python3 -m unittest discover -s tests -p 'test_conformity_classify.py' -v`, affected install/permission tests only after harness safety review; `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. Prospective paths/commands, verify runner and count before use; no real client modifications. Record SHA/command/env/rc/count/expected/actual/scope and zero forbidden effects.
+예정 Python 3.12 stdlib and current safe test harness, tempdir, fake port/clock/peer, no SSH/network/sudo/provider. PYTHONDONTWRITEBYTECODE=1, 120s/command. `python3 -m unittest discover -s tests/unit -p 'test_cli*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_cli*.py' -v`, `python3 tests/test_oc_merge_limits.py`, `python3 tests/test_oc_fit_limits.py`, `python3 -m unittest discover -s tests -p 'test_pair_tool.py' -v`, `python3 -m unittest discover -s tests -p 'test_conformity_classify.py' -v`, affected install/permission tests only after harness safety review; `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`. 두 legacy direct script는 main/rc/assertion coverage 확인, empty discovery 금지. fake SSH도 sh -c child 실행하므로 selected command/owned temp roots/HOME/env/no egress/child cleanup 및 finite bound 확인, 실제 remote/sudo/config 금지. Prospective paths/commands, verify runner and count before use; no real client modifications. Record SHA/command/env/rc/count/expected/actual/scope and zero forbidden effects.
 
 ## 5. 위험·권리·수용
 [위험](../../../audits/RISK-REGISTER.md), [이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [F10](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md).
