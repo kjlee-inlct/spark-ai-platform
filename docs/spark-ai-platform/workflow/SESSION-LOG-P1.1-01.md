@@ -35,3 +35,9 @@ P1.1 PR #10 Draft, IN_PROGRESS 2/6. 2A/2B strict JSON, RecipeBody, ValidationPol
 P1.1 PR #10 Draft, IN_PROGRESS 2/6, 체크 3 구현·시험 작성(신규 CI 확인 전). 2A/2B 20 tests OK, 기록 head 8c81e2d9a5cf5a214a560edbed09fcda979db662 / platform-ci 50070333700 SUCCESS. canonical v1/digest, ValidatedRecipe, scoped manifest/streamed artifact reader, 두 independent golden/실제 synthetic bytes 및 부정 시험 추가. 다음 신규 exact CI/log 및 자체 검토 후 체크 3 수용, 체크 4 evidence/provider/revision guard·P9 이관. 전체 RC variant 미완료, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
 
 [근거](../evidence/P1.1/2026-12-17-RECIPE-IDENTITY.md). 신규 관련 시험은 아직 CI 확인 전. 선언과 byte check/권리/운영 수용 분리 유지.
+
+## 2026-12-17 — 체크 3 검증 완료 및 4A 구현
+
+P1.1 PR #10 Draft, IN_PROGRESS 3/6. 체크 3 구현 head 49a871e8a548842937dc14c58208087fd72b9df8 / platform-ci 50073174535 SUCCESS, policy job 154373803269 step 9, 32 tests in 0.081s OK(12 신규+20 기존). 체크 4A evidence binding/RecipeProvider/revision guard 및 신규 11개 시험 구현, CI 확인 전. 다음 4A exact CI/log·검토 및 4B P9.1/2 원 RC-01~11 variant 이관/소비 계약 전달; 체크 4 미완료. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+[체크 3 검증 근거](../evidence/P1.1/2026-12-17-RECIPE-IDENTITY.md), [4A 구현 근거](../evidence/P1.1/2026-12-17-RECIPE-EVIDENCE.md). 체크 4는 CI 및 이관 전 미완료. P9 등록부 계약의 원 ID, 원 FAIL/권리/승인 보존.

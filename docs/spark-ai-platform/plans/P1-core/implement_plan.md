@@ -26,7 +26,7 @@ contracts/RECIPE.md, ENGINE.md; P0 lane map.
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
-- [ ] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — IN_PROGRESS (P1.1 2/6, 2A/2B PASS, 체크 3 구현·CI 확인 전), PR #10 Draft; P0.8 통합 완료.
+- [ ] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — IN_PROGRESS (P1.1 3/6, 체크 3 PASS, 4A 구현·CI 확인 전), PR #10 Draft; P0.8 통합 완료.
 - [ ] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — 계획 작성, 구현 TODO; P1.1 선행.
 - [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — 계획 작성, 구현 TODO; P1.2 선행.
 - [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 선행.
