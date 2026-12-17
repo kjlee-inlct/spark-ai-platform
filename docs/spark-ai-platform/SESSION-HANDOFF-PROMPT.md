@@ -1,6 +1,8 @@
 # Next session handoff
 
-**최신 재개 위치:** P0.8-7 B7(P7) 제한 명시 완료, 누적 38/50. 133 URL/59 고유 모두 접근/blob 확인, A=D 19/B 17 동일·2 변경, Studio 2, 21 anchor/6 보충 구간/4 시험 파일, EOF 2개 정정, 초기 pin 19 직접+19 상속 일치, 25 분석/계약, 상대 경로 189/189. 입력 24bfb1d8b7fa73578adbda69f92e392fde856afc / CI 49960452806 SUCCESS. -7 미체크/14/16, 다음 B8 P8 5개. R-03 직접 대응 미확인 및 권리 제한 유지. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P7.md).
+**최신 재개 위치:** P0.8-7 B8(P8) 제한 명시 완료, 누적 43/50. 85 URL/68 고유 tree/blob 일치, A=D 19/B 12 동일·7 변경, Studio 3, project 4, 31 줄 범위/6 시험 파일, EOF 2개 정정, 초기 직접 pin 25 및 4 tree legacy 19 일치, 16 분석, 상대 경로 97/97. 입력 63a07e43035e442f79d9c2d0ff74fd969e9ba1d8 / CI 49964035110 SUCCESS. -7 미체크/14/16, 다음 B9 P9 7개. 권리/복원 제한 유지, 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P8.md).
+
+**직전 -7 B7 이력:** P0.8-7 B7(P7) 제한 명시 완료, 누적 38/50. 133 URL/59 고유 모두 접근/blob 확인, A=D 19/B 17 동일·2 변경, Studio 2, 21 anchor/6 보충 구간/4 시험 파일, EOF 2개 정정, 초기 pin 19 직접+19 상속 일치, 25 분석/계약, 상대 경로 189/189. 입력 24bfb1d8b7fa73578adbda69f92e392fde856afc / CI 49960452806 SUCCESS. -7 미체크/14/16, 다음 B8 P8 5개. R-03 직접 대응 미확인 및 권리 제한 유지. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P7.md).
 
 **직전 -7 B6 이력:** P0.8-7 B6(P6) 제한 명시 완료, 누적 33/50. 154 URL/68 고유 모두 접근/blob 일치, A=B=D 19, Studio 11, 35 기존 anchor 및 보충 구간/시험 assertion, EOF 9개 정정, 초기 pin 36 직접+30 상속 일치, 22 분석/계약, 상대 경로 203/203. 입력 b6da4fc160c108461ce90dd9231b853b9d0d317a / CI 49956979173 SUCCESS. 근거 commit 7b8c773b40e664d7a56585d3832304c314f2e6f4. -7 미체크/14/16, 다음 B7 P7 5개. R-03 직접 대응 미확인, 과거 권리/복원 제한 유지. 실제 NOT_RUN/NOT_CERTIFIED. [검증](plans/P0.8-phase-closure/SOURCE-VERIFICATION-P6.md).
 

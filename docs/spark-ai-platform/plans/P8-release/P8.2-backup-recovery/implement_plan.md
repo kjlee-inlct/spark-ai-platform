@@ -15,7 +15,7 @@ Exact backup manifest, isolated restore verification, explicit recovery and owne
 | lanes/vllm-lane.sh / 52c3ba9a792b9bd2194064e2a727e225669dfe6a | 362–455 prove and EXIT restore boundary, previous unit observation/start/restart; separate test result and verified prior-generation recovery |
 | lanes/ple-table.py / 0dc953032a773a4019c4c8d39a5d5862a29016b8 | 245–335 exact revision/table replacement, in-place or copy/mount and missing copy guard; PLE source/replacement identities, hash and active mapping protection |
 | uninstall.sh / 87f22390a8bd451334c28477e94a1115a32b0cac | 277–309 named units/container removal after ignored stop errors, GPU cap marker; positive terminal proof/owned exact IDs, preserve prior host setting and failed recovery evidence |
-| tests/test_switch_native_restore.py / c3cf0884baa9d0547617de4e330481e227ab3d8d | 1–75 synthetic patch restoration with recorded stub calls/temp paths; keep regression, verify safe harness and actual restoration separately |
+| tests/test_switch_native_restore.py / c3cf0884baa9d0547617de4e330481e227ab3d8d | 1–72 synthetic patch restoration with recorded stub calls/temp paths; keep regression, verify safe harness and actual restoration separately |
 [SA02 삭제 상세](../../../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP-03-UI-DELETE-CLEANUP.md), [SA05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [SA01](../../../audits/source-analysis/SA-01-INSTALL-UPDATE.md), [SA04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md). Existing SA02-F10/F11 and SA04-F07/F08 related P2/P3/P5 risks remain cross-phase, not added to P8 45-count. Studio and historical feat/platform-doctor conditional reference only (F11); no external source re-fetch or adoption.
 
 ## 3. 예정 파일 및 순서
