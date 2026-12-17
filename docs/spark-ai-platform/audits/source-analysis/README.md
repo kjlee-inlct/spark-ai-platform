@@ -60,3 +60,5 @@
 2026-12-18 P1.1 체크 5 검토: SA-03/07/11 기존 분석 범위 유지, 고정 원본 3/3 및 계약 3/3 일치, Reader 결함 2건 수정, 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / CI 50089669007 SUCCESS / 48 tests OK. [소스 검토](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md). P1.1 독립 소스/합성 범위만, 전체 P9 NOT_RUN 및 운영 NOT_CERTIFIED. 최종 수용/통합은 체크 6.
 
 2026-12-18 SA-03 P1.2 확장성 중간 검토: [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md) 및 [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md). 5A exact CI 50177385991 SUCCESS, 5B-1 검증 대기. 기존 외부 원본 분석 및 권리 불변.
+
+2026-12-18 5R-1B 원본 기반 중간 재평가: [Engine/artifact](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B1-ENGINE-ARTIFACT.md), [service boundaries](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B2-SERVICE-BOUNDARIES.md), [caller boundaries](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B3-CALLER-BOUNDARIES.md). SA-03/04/05/06/07 기존 근거 보존, 22/29 정적 declaration 및 대표 실제 호출 대조. 실기·전수 variant/참고 비교 및 계획 판정 미완료, 기존 권리/실패 불변.

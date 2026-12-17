@@ -40,10 +40,10 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 - [x] 5R-0 Agent 규칙/정책/템플릿/ADR/상위 계획·상태 동기화, 문서 검토 및 실제 CI 결과 기록. 정책·활성 계획/Architecture·ADR·연구·P1~P9 상위 계획 반영. 문서/경로/구조 검사 PASS 관측(아래 정확 CI), 전체 CI FAIL; 5B-1 기존 실패는 별도 차단으로 보존. 최종 문서 번호 정정 head 8be8d2f9e15f5a400b28596a30b4a54f861aac22 / CI 50182285806 문서 step 3~5 SUCCESS, 전체 FAIL. 5R-0 문서 반영 범위 완료(제품 수용 아님). 상세 평가 전 제품 구현 보류.
 - [ ] 5R-1 기존 CA01~08/22/29의 actual source·caller/기능·시험, 참고 R-01~03 및 현재 P1.1/1.2 대조. 기능별 KEEP/REUSE/REFACTOR/EXTEND/ADAPT/ADOPT/NEW/DEFER/REJECT/BLOCKED/UNKNOWN와 근거/최소 변경·연결/권리/회귀 기록. 기존 registry와 PluginCatalog, 기존 모델 검증과 신규 Format Registry, 비텍스트/CPU/native/composite 요구 포함.
   - [x] 5R-1A [기존 22/29 선언 및 등록/Recipe 책임 부분 대조](SOURCE-FIRST-5R1A-LANE-INVENTORY.md), 선택 68 blob SAME_BLOB. [신규 원본 ds4/23/30 delta](UPSTREAM-DELTA-2026-12-18.md) 별도 검토.
-  - [ ] 5R-1B CA01~08 helper/launcher/artifact/서비스 유형 및 새 ds4 요구와 실제 caller/시험 대조.
+  - [x] 5R-1B CA01~08 helper/launcher/artifact/서비스 유형 및 새 ds4 요구와 실제 caller/시험 대조.
     - [x] B1 [대표 Engine helper/caller 및 artifact·ds4 차이](SOURCE-FIRST-5R1B1-ENGINE-ARTIFACT.md).
     - [x] B2 [대표 비텍스트/CPU/복합 서비스 및 계약 차이](SOURCE-FIRST-5R1B2-SERVICE-BOUNDARIES.md).
-    - [ ] B3 root install/switch/prepare/lifecycle/proxy 실제 caller, 잔여 variant 및 기존 proof/reader 연결·재사용 판단.
+    - [x] B3 [root install/switch/prepare/lifecycle/proxy 실제 caller와 29 target 정적 대조 및 기존 회귀 연결](SOURCE-FIRST-5R1B3-CALLER-BOUNDARIES.md). 구조 대조 범위 완료, 각 variant 상세/실기 및 실제 구현 연결 검증 잔여.
   - [ ] 5R-1C R-02 실제 runner/recipe 및 R-03 기존 제한, 권리·최소 변경 판단 정리.
 - [ ] 5R-2 P1~P9 영향 및 관련 child 구체 계획·수용 정정, P1.2/1.3/1.4 최소 구현/대표 대상 및 원 회귀/P9 확정. P1.1 선행 정정 필요 시 기존 절차/별도 추적. 신규 Phase 착수 없음.
 - [ ] 5R-3 READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.
@@ -57,3 +57,5 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 2026-12-18 5R-1A 입력 8be8d2f9e15f5a400b28596a30b4a54f861aac22 / CI 50182285806 FAILURE, job 154758051071 step 3~9 SUCCESS, 10 동일 기존 실패, 11/12 skipped. 5R-0 문서 범위 DONE, 5R-1 부분 진행. 다음 5R-1B. 신규 source delta 발견은 실제 채택이 아님.
 
 2026-12-18 5R-1B1/B2 입력 4ad8602f0c9034106275f0718b3ed06589915323 / CI 50184671313 FAILURE, job 154766197070 step 3~9 SUCCESS, 10 동일 기존 mock failure, 11/12 skipped. 대표 구조 대조 완료; 5R-1B3 및 C 잔여. 원본 기존 22/29 및 ds4 후보 별도, 제품 변경 없음.
+
+2026-12-18 5R-1B3 입력 984d45a546c093120d325d23894927a1b4046bf9 / CI 50186372642 FAILURE, job 154772049265 step 3~9 SUCCESS, 10 동일 기존 mock failure, 11/12 skipped. CA01~08 구조/대표 호출 및 전체 target 집합 대조 범위 B 완료, 기존 기능을 대체하는 신규 시스템 필요성 낮음. 다음 5R-1C, 전체 5R-1 미완료. 실제 source/시험 변경 및 원본 채택 없음.
