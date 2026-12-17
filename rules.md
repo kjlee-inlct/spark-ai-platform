@@ -35,3 +35,6 @@ CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위
 
 ## 구현 우선 및 P9 집중 검증 (2026-12-16)
 [구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. P1~P8은 소스 구현 및 exact platform-ci/최소 핵심 관련 단위·계약·필수 안전 검증/검토, 나머지 원 시험은 명시 추적으로 P9에 이관. 기존 시험 명세/FAIL/권리·승인 및 Task ID 유지. DONE은 소스 수용 범위, SOURCE_VERIFIED/TEST_DEFERRED 별도 기록, VERIFIED/CERTIFIED 자동 승격 금지. P8.3/4는 실기 및 릴리스 준비·인계, actual 시험/승인 P9. P0.8-5.9 포함 16 체크포인트 완료/통합 전 P1 금지.
+
+## 계승 우선 개발
+[원본 계승 우선 절차](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)에 따른 실제 소스·재사용·호환 근거 없이 신규 구현에 착수하지 않는다. 원본의 안전 결함은 정정하며 단순 재사용을 이유로 권리/안전/단일 실행 권한을 우회하지 않는다. NEW 및 추상화는 필요한 차이와 소비자/기존 기능 연결로 정당화한다.

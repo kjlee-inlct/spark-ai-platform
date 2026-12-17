@@ -10,7 +10,8 @@
 
 ## 내부 순서
 - [x] 5A 기존 교차 계약 6개 / CI 50177385991 SUCCESS (Recipe 48, Engine 38, 계약 6).
-- [ ] 5B-1: 명시적 EnginePlugin/PluginCatalog, family+adapter version 및 schema/ABI 연결, factory descriptor/10연산 검증, 수명주기/과거 parser 분리. 기존 AdapterRegistry 유지. vLLM/llama.cpp 각각 명시 등록. 8 신규 단위 method 작성, CI PENDING. 새 admission은 catalog 소비 계약을 사용해야 하며 기존 low-level API 자체를 권한 게이트로 간주하지 않는다.
+- [ ] 5B-1: 명시적 EnginePlugin/PluginCatalog, family+adapter version 및 schema/ABI 연결, factory descriptor/10연산 검증, 수명주기/과거 parser 분리. 기존 AdapterRegistry 유지. vLLM/llama.cpp 각각 명시 등록. 8 신규 단위 method 작성, CI 50178988604 FAILURE(1 FAIL), 정정·exact CI 확인 대기. 새 admission은 catalog 소비 계약을 사용해야 하며 기존 low-level API 자체를 권한 게이트로 간주하지 않는다.
+- [ ] 5R: [원본 계승 재평가](SOURCE-FIRST-REASSESSMENT.md) 선행. CA01~08, 기존 등록/검증/실행 경계 및 참고 후보를 대조하고 구현·계획 영향 확정. 5B-2/3·5C 구현/대상은 재평가 판정까지 보류. 원 계획·수용 조건 보존.
 - [ ] 5B-2: format-specific manifest/metadata 검사를 trusted format registry로 분리. 기존 safetensors/GGUF golden bytes/hash/error/reader cleanup/API 호환 및 unknown fail-closed 유지. parse/verify/revalidation/revision 경로 동일 등록 정책. P1.1 DONE 재개 아님, P1.2 내부 영향 검증.
 - [ ] 5B-3: common capability/resource schema와 namespaced optional extension의 경계 검토·필요 최소 보강. core 필수 9 항목/단위와 identity 보존; 미확인 항목 UNKNOWN, raw arbitrary fields 금지. 공통 adapter 중복은 실제 의미가 동일한 부분만 공통화, 독립 validator/builder 유지. 새 공통 의미/백엔드가 필요할 때 버전 변경 및 영향 시험.
 - [ ] 5C: 제3의 자체 합성 Engine + 새 합성 format으로 등록/추가/비활성/폐기, 동일 family 다중 version, 정확 selector/receipt/digest, 기존 두 engine 소스와 Core 수정 없이 추가되는 경계 검증. 실제 vendor/다운로드/자동 import/설치 금지.

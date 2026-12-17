@@ -1,6 +1,6 @@
 # P1.2 — Engine 계약 및 독립 합성 Fixture
 
-상태 IN_PROGRESS 4/6 / P0.8-5.1 부분 B 상세 계획, 실제 구현 진행 중. Parent P1; P1.1 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft; CI 49490370878 FAILURE(task.md 행 형식), 본 checkpoint에서 정정. 예약 branch feat/p1.2-engine-contract, PR 제목 [P1.2] feat: 엔진 계약 및 Fixture, base develop, 선행 P1.1 PR 번호는 실제 착수 시 확인. (계획 당시 신규 branch/PR 미생성). 2026-12-18 P1.1 통합 검증 완료, 실제 branch 생성 및 착수 입력 확인. [착수 근거](START-READINESS.md). PR #11 Draft, 체크 2 DONE, CI 50171634829 SUCCESS (Engine 21/Recipe 48). 체크 3 DONE, CI 50172577344 SUCCESS (Engine 29/Recipe 48). 체크 4 DONE, CI 50175432617 SUCCESS (Engine 38/Recipe 48). 체크 5A PASS(CI 50177385991), 5B-1 구현·검증 대기. [확장성 보강](ENGINE-EXTENSIBILITY.md).
+상태 IN_PROGRESS 4/6 / P0.8-5.1 부분 B 상세 계획, 실제 구현 진행 중. Parent P1; P1.1 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft; CI 49490370878 FAILURE(task.md 행 형식), 본 checkpoint에서 정정. 예약 branch feat/p1.2-engine-contract, PR 제목 [P1.2] feat: 엔진 계약 및 Fixture, base develop, 선행 P1.1 PR 번호는 실제 착수 시 확인. (계획 당시 신규 branch/PR 미생성). 2026-12-18 P1.1 통합 검증 완료, 실제 branch 생성 및 착수 입력 확인. [착수 근거](START-READINESS.md). PR #11 Draft, 체크 2 DONE, CI 50171634829 SUCCESS (Engine 21/Recipe 48). 체크 3 DONE, CI 50172577344 SUCCESS (Engine 29/Recipe 48). 체크 4 DONE, CI 50175432617 SUCCESS (Engine 38/Recipe 48). 체크 5A PASS(CI 50177385991), 5B-1 CI 50178988604 FAIL, [5R 원본 계승 재평가](SOURCE-FIRST-REASSESSMENT.md) 선행. [확장성 보강](ENGINE-EXTENSIBILITY.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — 두 fixture distinct validator/plan 대표 정상(EA-03/05), wrong family/extension(EA-11), owner/generation/health mismatch(EA-06/07/08/09), EA-12 side effect 및 변경 관련 필수 안전 검증. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -65,7 +65,7 @@ P1.3 legacy 선언/읽기 전용 provider, P2 estimate/observation, P3 single Ru
 - [x] vLLM 독립 validator/builder 및 자체 fixture 구현과 관련 RC/EA 실행. [근거](../../../evidence/P1.2/2026-12-18-VLLM-ADAPTER.md).
 - [x] llama.cpp 독립 validator/builder 및 자체 fixture 구현과 관련 RC/EA 실행. [근거](../../../evidence/P1.2/2026-12-18-LLAMACPP-ADAPTER.md).
 - [ ] 양 fixture 10연산/12 EA 명세·asset 완성, 핵심 cross-family/negative/no-side-effect, 관련 RC/기존 layout/명시 revision 필수 검사, 상세 variant P9.1/2 이관.
-  - 세부 순서(사용자 승인 2026-12-18): [5A~5D 및 추가 수용 기준](ENGINE-EXTENSIBILITY.md). 원 EA/RC 및 6개 공식 체크포인트 유지.
+  - 세부 순서(사용자 승인 2026-12-18): [5A~5D 및 추가 수용 기준](ENGINE-EXTENSIBILITY.md). 원 EA/RC 및 6개 공식 체크포인트 유지. [5R](SOURCE-FIRST-REASSESSMENT.md)이 후속 구현보다 선행한다.
 - [ ] SA 마감, 실제 결과/제한/차단 기록, 같은 PR 최종 head에서 task/plan/CURRENT/status/log/라우팅/인계 반영; exact CI/검토/충돌 조건 충족 시 non-force merge, develop SHA/CI 확인 후 P1.3.
 
 ## 6. 예정 시험 (원 명세 보존)
@@ -82,4 +82,4 @@ P08-C01/R01-DELTA-05: EA-02/03/05/11 media capability/UNKNOWN/UNSUPPORTED, no ra
 
 
 ## 진행 이력
-[체크 1~2 진행 이력](PLAN-HISTORY-01.md), [체크 3~4 진행 이력](PLAN-HISTORY-02.md). 현재 체크 4 DONE, 5A PASS, 5B-1 검증 대기. [확장성 보강](ENGINE-EXTENSIBILITY.md). [5A 근거](../../../evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md).
+[체크 1~2 진행 이력](PLAN-HISTORY-01.md), [체크 3~4 진행 이력](PLAN-HISTORY-02.md). 현재 체크 4 DONE, 5A PASS, 5B-1 CI FAIL, 5R 선행. [확장성 보강](ENGINE-EXTENSIBILITY.md). [5A 근거](../../../evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md).

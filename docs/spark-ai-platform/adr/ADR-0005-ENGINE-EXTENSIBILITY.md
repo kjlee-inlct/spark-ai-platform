@@ -13,3 +13,6 @@ Engine의 등장·지원 종료 빈도가 높다. family별 분기가 상위 Run
 
 ## 결과 및 제한
 5B-1 구현은 명시 catalog/factory/validator 연결 및 lifecycle 차단 범위. 5B-2/3 및 5C 실제 검증까지 확장성 완료 아님. 모든 후속 변경은 기존 92 method 및 신규 최소 검사 exact CI, 원 EA/RC/P9 이관, 권리/안전 게이트를 유지한다. 운영 NOT_CERTIFIED.
+
+## 2026-12-18 원본 계승 기반 재평가 (CHANGE_REQUIRED)
+확장성 목표는 유지하되 [ADR-0001](ADR-0001-ALZEO-BASE.md) 및 [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에서 실제 CA01~08/기존 registry·launcher·artifact·서비스 책임과의 연결/중복을 먼저 검토한다. 5B-2/3·5C 구체 구현/선정은 판정 전 보류. SGLang은 유력한 원본 후보이지 단독 검토 또는 즉시 구현 확정 아님. 5B-1 실제 CI 실패/기존 EA와 확장 수용 조건 보존. 기존 권리/운영 승인 불변.
