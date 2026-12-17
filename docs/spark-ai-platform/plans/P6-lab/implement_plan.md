@@ -5,6 +5,9 @@ Status: TODO. Dependencies: P5. Scope: SOURCE_ONLY unless separate approval.
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. benchmark/eval/proposal-only 도구 및 fixture 구현, 핵심 identity/evidence/redaction/rollback 검사 필수. 전체 harness P9.1/2, 실제 성능·안정성 P9.4. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
 
+## P0.8-7 C6 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P6.md) C6-01~04/C1~5 공통 guard 적용. 신규 lab root는 실제 생성 PR에서만 layout 반영. 기존 bench/eval은 script entry와 내부 timeout/호출 수 및 격리·owned process-tree cleanup 확인 후 유한 외부 예산을 명시. 신규 suite 120s 유지. 실제 성능/quality/sandbox/provider는 synthetic proof와 분리, P6 proposal-only 및 별도 승인 유지. 원 시험·권리/승인 보존.
+
 ## Goal
 Comparable benchmark and constrained AI development lab.
 

@@ -22,7 +22,7 @@ Existing C08 historical 300 lines/3 retries observed, not copied thresholds or a
 ## 3. 예정 파일/순서
 | 예정 경로 | 책임 |
 |---|---|
-| lab/autofix/evidence.py, redact.py | typed scoped diagnostic envelope, bounded allowlist/minimization, secret/path/log injection handling |
+| lab/autofix/__init__.py, lab/autofix/evidence.py, redact.py | typed scoped diagnostic envelope, bounded allowlist/minimization, secret/path/log injection handling |
 | lab/autofix/classifier.py, rules.py | evidence-driven failure family, versioned deterministic rules and missing facts |
 | lab/autofix/proposal.py, policy.py | exact base/typed diff/allowlist/lineage, P1 validator + P5 proposal port, no effect |
 | lab/autofix/provider.py, attempts.py | OFF/fake provider port, strict output, budget/attempt/reconcile ledger |
