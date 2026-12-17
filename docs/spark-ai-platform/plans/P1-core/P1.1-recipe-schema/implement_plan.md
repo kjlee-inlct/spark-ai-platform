@@ -1,6 +1,6 @@
 # P1.1 — Recipe schema 및 Digest
 
-상태: IN_PROGRESS 1/6 / SOURCE_ONLY. Parent P1. 선행 P0.8 PR #9 MERGED, develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, CI 50051010946 SUCCESS, READY. feat/p1.1-recipe-schema, PR 제목 [P1.1] feat: Recipe 스키마 및 Digest, base develop. [착수 근거](START-READINESS.md). 2A strict JSON 및 immutable 입력 snapshot 구현; 2B schema/policy/extension 및 자체 envelope fixture 잔여. PR #10 Draft. 관련 신규 CI 결과는 원격 확인.
+상태: IN_PROGRESS 1/6 / SOURCE_ONLY. Parent P1. 선행 P0.8 PR #9 MERGED, develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, CI 50051010946 SUCCESS, READY. feat/p1.1-recipe-schema, PR 제목 [P1.1] feat: Recipe 스키마 및 Digest, base develop. [착수 근거](START-READINESS.md). 2A strict JSON 및 immutable 입력 snapshot 구현; 2B schema/policy/extension 및 자체 envelope fixture 잔여. PR #10 Draft. 2A CI 50067195412 SUCCESS / 7 tests OK, 2B 미완료.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — RC-01/02 정상·golden, RC-05/06 strict 입력, RC-07 pin/no fallback, RC-08/09 무결성·scope·no side effects, RC-11 evidence mismatch 대표 case 및 변경 관련 필수 안전 시험. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
