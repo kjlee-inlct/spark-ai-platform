@@ -14,3 +14,11 @@ tests/fixtures/p1/recipe/fx-vllm-01.json, fx-llamacpp-01.json: 합성 namespace,
 
 ## 다음
 정확 head CI/log 확인 및 schema diff 검토 후 체크 2 완료. 3번 canonical bytes/digest 및 declared mismatch, manifest descriptor completeness/reader/independent golden/byte fixtures. 4번 evidence/provider/revision guard, RC 전체 variant 이관. 단계 2 수용 전 3번으로 넘어가지 않는다.
+
+## 원격 시험·자체 검토 및 수용 (후속)
+
+P1.1 PR #10 Draft, IN_PROGRESS 2/6. 2A/2B strict JSON, RecipeBody, ValidationPolicy/ExtensionValidators 및 두 자체 schema fixture 구현·검증 완료(스키마 범위). 구현 head 90074491e785ff3dd4e4fd5c830a0400c181c461 / platform-ci 50069957334 SUCCESS, policy job 154362587917 step 9, 20 tests in 0.067s OK(신규 13+기존 7). 다음 체크 3 canonical bytes/digest, declared mismatch, manifest/injected reader 및 synthetic byte/golden fixture. 전체 RC variant 미완료, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+- [CI 실행](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50069957334), Ubuntu 24.04 policy job. 지정 recipe unittest 명령 실행 성공(20 method 전부 ok, 0.067s, OK). 기존 layout/링크, 정책 회귀, 인벤토리, 명시 revision 안전 회귀 및 문법 검사 모두 SUCCESS. 기존 SA08-F05 15 refusal cases/valid ref/omitted revision 성공 유지. 로컬 전체 checkout/직접 실행은 NOT_RUN. 선택적 history-evidence 및 p03-runner-probe는 조건 불충족 SKIPPED_BY_POLICY.
+- 자체 검토: schema boundary는 immutable parsed mapping/tuple 사용, unknown key는 parent path만 출력, 정책은 trusted caller 입력, callback 등록은 family/schema exact 및 예외 fail-closed. 일반 생성자 호출 또는 신뢰되지 않는 Python 코드 자체를 sandbox하거나 승인 증거로 취급하지 않는다. 다음 단계에서 canonical API는 parser가 만든 검증 snapshot만 소비하는 계약을 명시하고, digest 및 manifest 성공을 별도 표시한다. 임의 직접 생성자/사용자 코드가 신뢰 경계를 넘는 수단이 되어서는 안 됨. argv·extension의 engine-specific 교차값 및 symbolic reference 해석/실행자 조합은 P1.2 계획의 필수 검증에 남겨둔다. fixture artifact hash는 아직 실제 byte 검증 전이며 선언뿐이다.
+- 2번 체크 수용은 schema/정책/fixture 및 관련 좁은 시험 범위. 전체 RC-01/05/06/07/09의 모든 variant PASS가 아니며 전체 RC 수용과 이관은 4~6번 책임. 실제 engine/model/권리/운영 인증 없음. PR #10 Draft.

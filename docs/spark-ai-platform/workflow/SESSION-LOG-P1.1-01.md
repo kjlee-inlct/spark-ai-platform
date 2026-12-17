@@ -23,3 +23,9 @@ P1.1 PR #10 Draft, 1/6 유지. 2A strict JSON/불변 입력 snapshot 및 자체 
 P1.1 PR #10 Draft, 1/6 유지(2B 구현·시험 작성, 신규 CI 확인 전). 2A strict JSON 7 tests OK / 50067195412 및 기록 head e0f41f046a00fd70fc9323ba99487a9a1591ca6f CI 50067418752 SUCCESS. 2B RecipeBody/ValidationPolicy/ExtensionValidators, 자체 vllm/llamacpp schema fixture 및 부정 시험 작성. 다음 2B exact head CI/로그 검증·결함 수정 후 체크 2 완료, 3 canonical/digest/artifact. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
 
 [구현·시험 근거](../evidence/P1.1/2026-12-17-RECIPE-SCHEMA.md). declared_digest 구문만 검사, 실제 digest 비교/manifest 무결성은 3번. 신규 시험 결과 미확인, Draft 유지.
+
+## 2026-12-17 — 2B 검증 및 체크 2 완료
+
+P1.1 PR #10 Draft, IN_PROGRESS 2/6. 2A/2B strict JSON, RecipeBody, ValidationPolicy/ExtensionValidators 및 두 자체 schema fixture 구현·검증 완료(스키마 범위). 구현 head 90074491e785ff3dd4e4fd5c830a0400c181c461 / platform-ci 50069957334 SUCCESS, policy job 154362587917 step 9, 20 tests in 0.067s OK(신규 13+기존 7). 다음 체크 3 canonical bytes/digest, declared mismatch, manifest/injected reader 및 synthetic byte/golden fixture. 전체 RC variant 미완료, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+[근거](../evidence/P1.1/2026-12-17-RECIPE-SCHEMA.md). 코드 자체 검토: schema 성공과 실제 digest/manifest 검증 분리, immutable parse 결과, trusted policy/callback 경계 및 실행 권한 없음 확인. 3번 검증 전 Candidate 전체 수용 아님. 체크 3부터 순차 재개.
