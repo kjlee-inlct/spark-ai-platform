@@ -153,3 +153,6 @@ SOURCE_ONLY / 입력 project 8be8d2f9e15f5a400b28596a30b4a54f861aac22. R-01 main
 
 ## 후속
 기존 계승 22/29 보존 및 신규 23/30 별도 추적. 5R-1B/C에서 현재 contract와 실제 요구 영향, 관련 권리/위험 및 기존 시험을 비교한다. 전체 8-commit 상세 검토·보존/복원 및 승인된 실제 채택은 기존 UPSTREAM 정책에 따라 추적하며 본 5R 문서에서 자동 port/merge하지 않는다.
+
+## 5R-1B1 추가 직접 조회
+lanes/install-deepseek-v41.sh 정확 blob 8ab8cd8bbebb6c706797cb6011a385d3376a5cdc L176–187,448–520,578,682–688: 40 input parts + assembled model + vision/Engram, 기존 llane_fetch 재사용, assembly 및 published/served SHA 구분, header 변경 후 SHA 검증 및 복원 시도, loopback/proxy auth 및 /v1/models readiness. [B1 상세](SOURCE-FIRST-5R1B1-ENGINE-ARTIFACT.md). 기존 source helper 재사용의 직접 사례이며 전체 delta 승인 또는 운영 검증 아님. 신규 채택 DEFER 유지.
