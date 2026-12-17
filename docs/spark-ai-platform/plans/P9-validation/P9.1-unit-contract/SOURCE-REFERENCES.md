@@ -1,0 +1,17 @@
+# P9.1 — 원본 코드 및 원본 분석 근거
+
+P0.8-6 부분 I / 입력 797922ff0e2eeea2bf631dd402a5fb39b51d89cb, CI 49931130947 SUCCESS. [개별 계획](implement_plan.md), [실행·증거 계약](TRANSFER-LEDGER-CONTRACT.md), [상위](../SOURCE-REFERENCES.md). VL16 자체 그룹(원 572와 별도): 원 시험 복합 키 및 variant 검증. SOURCE_ONLY / NOT_RUN.
+
+A Alzeo d4d82c196e378133670f1c8825537845974c0ce5, B 비교 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4, D project 797922ff0e2eeea2bf631dd402a5fb39b51d89cb. 원 계획의 지정 줄 3개 blob을 원 입력 tree와 D tree에서 확인한 근거를 사용. A/B 비절단 tree 대조. 기존 본문 관측 재사용, 전체 줄 재감사 아님. 비동일 파일 줄 대응/포팅 미확정.
+
+| D 프로젝트/blob | A 원본/blob | B 비교/blob | 원 계획 요구 |
+|---|---|---|---|
+| [tools/platform_ci.py](https://github.com/kjlee-inlct/spark-ai-platform/blob/797922ff0e2eeea2bf631dd402a5fb39b51d89cb/tools/platform_ci.py#L13-L113) / `a74bd42c07d7979cc1b7d9d1ffc0a096ee514002` | N/A / PROJECT_ONLY | N/A | canonical task/path validation, syntax and DAG; preserve mandatory CI, not a product test |
+| [tests/test_platform_ci.py](https://github.com/kjlee-inlct/spark-ai-platform/blob/797922ff0e2eeea2bf631dd402a5fb39b51d89cb/tests/test_platform_ci.py#L12-L53) / `365c0fbe91c0a57d949a531ea37d475f731a5af8` | N/A / PROJECT_ONLY | N/A | isolated tempdir and invalid task/dependency tests; pattern for manifest negative validation |
+| [tests/test_layout.py](https://github.com/kjlee-inlct/spark-ai-platform/blob/797922ff0e2eeea2bf631dd402a5fb39b51d89cb/tests/test_layout.py#L98-L186) / `bfa3409f34da9f6624ca4d23babb0ca2863c7728` | [tests/test_layout.py](https://github.com/hasso5703/alzeo/blob/d4d82c196e378133670f1c8825537845974c0ce5/tests/test_layout.py) / `88e51ac7e72cd01bf34d8b95ef6fb2676b7b3a09` ADAPT | [tests/test_layout.py](https://github.com/hasso5703/alzeo/blob/56c3b64d7d5c8728bbc2ee8361f7553fef3658d4/tests/test_layout.py) / `88e51ac7e72cd01bf34d8b95ef6fb2676b7b3a09` ADAPT 후보 | layout, case collision and links; maintain existing rules |
+
+## 원 시험 책임 및 분석
+[P1 원본·분석](../../P1-core/SOURCE-REFERENCES.md) / [수용](../../P1-core/P1-PLAN-ACCEPTANCE.md); [P2 원본·분석](../../P2-resources/SOURCE-REFERENCES.md) / [수용](../../P2-resources/P2-PLAN-ACCEPTANCE.md); [P3 원본·분석](../../P3-orchestration/SOURCE-REFERENCES.md) / [수용](../../P3-orchestration/P3-PLAN-ACCEPTANCE.md); [P4 원본·분석](../../P4-gateway/SOURCE-REFERENCES.md) / [수용](../../P4-gateway/P4-PLAN-ACCEPTANCE.md); [P5 원본·분석](../../P5-registry/SOURCE-REFERENCES.md) / [수용](../../P5-registry/P5-PLAN-ACCEPTANCE.md); [P6 원본·분석](../../P6-lab/SOURCE-REFERENCES.md) / [수용](../../P6-lab/P6-PLAN-ACCEPTANCE.md); [P7 원본·분석](../../P7-cockpit/SOURCE-REFERENCES.md) / [수용](../../P7-cockpit/P7-PLAN-ACCEPTANCE.md); [P8 원본·분석](../../P8-release/SOURCE-REFERENCES.md) / [수용](../../P8-release/P8-PLAN-ACCEPTANCE.md). [원 그룹 등록부](../TRANSFER-GROUP-INDEX.md), [P9 수용](../P9-PLAN-ACCEPTANCE.md). 원 주요/보충 목적지와 variant는 소유 계획 유지. [SA-08](../../../audits/source-analysis/SA-08-BENCH-TEST-CI.md), [SA 인덱스](../../../audits/source-analysis/README.md), [위험](../../../audits/RISK-REGISTER.md), [P0.8 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md).
+
+## 외부 원본 및 제한
+R-02/R-03 검증 대상은 위 원 Phase의 고정 source/분석을 재사용(이번 신규 조회/채택 없음). P9 자체 harness/evidence INDEPENDENT/N/A 동일 upstream. [권리 G1~8](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [위험 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [보존](../../../workflow/UPSTREAM-ARCHIVE-STATUS.md), [시험 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). 88 위험/24 후보, R-03 G7/복원 UNKNOWN 유지. LINKED_WITH_LIMITATIONS, -6 전역 정합성 및 -7 전수 의미·줄 검증 별도. 실제 승인/시험 NOT_RUN, NOT_CERTIFIED.

@@ -1,0 +1,66 @@
+# P2.3 — PLE·ATS·Storage 및 예약/반환 계약
+
+상태 TODO / P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. 현재 계획만, 실제 branch/제품/fixture/실기 NOT_RUN.
+
+## 1. 목적·범위·입력
+[상위 P2](../implement_plan.md), [P2.1](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [F01/F02/F11](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md).
+목표: engine-specific PLE/ATS capability와 artifact/경로/파일시스템 identity 검증, 물리/논리/상주 용량 분리, 정확한 디스크/인덱스/참조 회계, P2.2와 합성한 admission proposal, immutable 예약 전이 및 release evidence 계약. P3 단일 authority가 실제 commit/mutation 담당. 비목표: 실제 download/copy/unlink/mount/trim/kill/cache flush, 설치 정책/권한 변경, durable journal/lease 소유권 발급(P3), 신규 Registry revision/activation(P5), 운영 복구/정리(P8), 실제 실기 시험(P9 승인). P2.3은 pure 계산·검증 및 read-only adapter 계약, 실제 파일 변경 없음. 실제 준비 artifact writer가 필요하면 P3/P5/P8의 소유 경계로 이관.
+
+## 2. 고정 HEAD 소스 검토 (9개 blob)
+| 경로 / blob | 줄 / 현재 관측 및 보강 |
+|---|---|
+| lanes/flash-ats-check.sh / d9f5e43919383884d2c241ee1a70908f204ae828 | L19–32 첫 GPU, HMM/None 거부, 미보고/timeout rc0; 정확 device 및 UNKNOWN 차단 |
+| lanes/ple-table.py / 0dc953032a773a4019c4c8d39a5d5862a29016b8 | L61–112/129–136/165–215/245–335: shard mapping, 복사 경로·manifest, replacement containment, size-only mounts, SHA/fsync/rename, fixed .part와 stale unlink; source/dest/ownership/revision·reader/writer 검증 |
+| lanes/lanes.sh / d75c47ba8ab76d76bab06bbda481a70a25d92814 | L810–876/963–1049: ref/exists 기반 checkpoint·draft, apparent size 차감, df -BG 단위/unknown, device별 합산; 정확 manifest/physical/inode/quota 회계 |
+| dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | L368–406/428–461/464–584/587–623: refs/keep, inode once, shared store, scan error 생략, deletion/lock/.refs; read-only inventory 재사용 개념, 삭제 승인 아님 |
+| dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | L8474–8526/8534–8577: image ID/digests/stopped containers, registry query, DockerRootDir fallback, nonzero/timeout 및 재확인; inventory 오류≠absence |
+| lanes/engine-preflight.sh / e0087ccea2029c0754867fb1420b5a9ae82f1f67 | L35–48/152–220: remnant/orphan 추정, N/A 제외, 대기/timeout/외부 안내; release 증거 및 ownership 불충분 |
+| systemd/qwen38-flash-launch.sh.template / 38440b0eabdeab14eb31db0ea190176063650d1f | L27–64: sparse table boot rewrite, wildcard 제거, 96 GiB floor 미달 후 launch; 별도 소유/prepare scope 및 fail closed |
+| docs/flash-lane.md / 4b02193cf8f4fedd6dba42f1c41a6066a4d38b41 | L65–86: page-cache folio, 8 budget/47.7 GiB sparse 및 rewrite 보고; 정책값·파일 크기≠상주량/실제 할당 |
+| docs/flash-local-lane.md / 2d1b52b305b78904766e06ac8fa22a68991b6430 | L69–96/172–179: in-place vs local seven-file copy(32 GB, PLE 26.8 GiB와 다른 shard 범위), io_uring 제한 seccomp, unified memory 사례. UPSTREAM_REPORTED, 일반 보장 아님 |
+R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md) 참조. 타 저장소 직접 재조회/실기 재현 없음. Spark Studio prelaunch/pressure, Orchestration lease/headroom 개념만 연결; R09/G7/B02 차단 유지. 기존 Alzeo 호환 동작/소스 미변경. 고정 값 60초/2048 MiB/16 GiB, 96 GiB/180초, 1 GiB 디스크 여유는 원본 동작 기록으로만 보존. 새 실제 threshold는 확정하지 않는다.
+
+## 3. 세부 계약
+- [PLE-STORAGE-CONTRACT.md](PLE-STORAGE-CONTRACT.md): engine-specific capability, artifact identity/path, PLE 생성/복사/in-place, manifest/참조 그래프, FS별 bytes/inodes/quota, failure.
+- [RESERVATION-RELEASE-CONTRACT.md](RESERVATION-RELEASE-CONTRACT.md): immutable ledger view, full proposal, CAS transition, release stable window/receipt, memory/storage 별도 반환, P3 authority 및 경합/복구.
+
+## 4. 예정 구현 파일 및 순서
+| 구분 | 예정 경로 / 책임 |
+|---|---|
+| 신규 | core/storage/__init__.py, artifact_identity.py, path_policy.py — typed scoped locator/manifest/identity 및 검증 |
+| 신규 | core/storage/ple_policy.py — capability/PLE plan/demand, prepare/mount evidence only |
+| 신규 | core/storage/inventory.py, accounting.py — typed refs/FS/disk bytes/inodes/quota, pure budget |
+| 신규 | core/resources/reservation.py, release.py — immutable transitions/stable evaluator |
+| 확장 예정 | core/resources/admission_ports.py (P2.2), memory_policy.py, P2.1 observation ports — 합성 proposal/typed release input, 기존 API와 호환 확인 |
+| 신규 | tests/unit/test_ple_policy.py, test_storage_accounting.py, test_artifact_identity.py, test_reservation.py, test_release.py; tests/contract/test_resource_admission_contract.py; tests/fixtures/p2/storage 및 tests/fixtures/p2/reservations |
+| 문서 | 관련 SA/위험/F01/F02/F11 및 P3.1~3.3/P5/P8 소비 계약, 시험 이관 register |
+- [ ] 최신 P2.1/2.2 소스/CI 및 type/ownership/revision/estimate/plan/clock 확인, SA-04/05/01/02 및 F01/F02/F11·권리·원본 delta 대조.
+- [ ] scoped path/manifest/inventory reader 계약, capability 검증과 PLE 전략·read-only 계획, logical/allocated/resident 분리.
+- [ ] FS별 disk/inode/quota 및 image/cache/staging/rewrite budget, partial/unknown/duplicates/refs 보호, no cleanup credit.
+- [ ] read-only reservation view와 memory/storage 합성 proposal, pure CAS preconditions/transition 및 bounded stable release evaluator, P3/P5/P8 책임 대조.
+- [ ] 시험 자산 및 핵심 필수 검사, 전체 PS/RL 명세 P9 이관, SA 마감, 실제 결과·미확인·차단/권리, 동일 PR 종료 상태/검토/CI 및 통합 확인 후 P2.4.
+
+## 5. 시험 명세 및 실행 시점 (NOT_RUN)
+[구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). PS-01~08, RL-01~05는 신규 계획 trace ID 후보. 기존 RO/MP/위험 ID 보존. 상세 variant P9.1/2, 실제 GB10/PLE/성능 P9.3/4, 저장소 설치/복구 P9.5 별도 승인. 개발 중 최소 대표 및 해당 변경의 필수 안전 검사 수행. 아래 전체 조건은 P9 합격 기준, 소스 수용에는 최소 및 이관.
+| ID | 원 시험 조건 | 개발 중 최소 대표 |
+|---|---|---|
+| PS-01 | exact device/backend ATS/HMM/NONE/UNKNOWN/unsupported, stale/partial/multiple device, no rc0 bypass | wrong device/UNKNOWN 차단 |
+| PS-02 | in-place/copy/rewrite and logical/allocated/resident, no sparse guarantee or PLE double-count | sparse/full demand와 residency 분리 |
+| PS-03 | pinned revision/manifest/index/replacement mapping/hash/size/corrupt/wrong artifact | 동일 size wrong hash 거부 |
+| PS-04 | path traversal, symlink/hardlink/approved external mount, missing target, TOCTOU, writer/reader | escape 및 replaced path 차단 |
+| PS-05 | FS/mount identity, shared roots, separate disk, byte/inode/quota, rounding/overflow/unknown | 같은 FS 한 번, 부족/UNKNOWN 차단 |
+| PS-06 | partial/download/image layer compressed/unpacked/copy staging/rewrite+rollback peak, no unsupported credit | staging peak/중복 차감 방지 |
+| PS-07 | HF refs/shared store/inode/content distinct, partial scan/lock/unknown owners, protected resources | 동일 content≠동일 allocation, unknown 보호 |
+| PS-08 | manifest/prepare/mount/reader status, no file mutation, P2.2 gate conjunction, scope/cancel/deadline | memory eligible + disk blocked → blocked |
+| RL-01 | CAS revision/owner/gen/plan/boot/idempotency/duplicate key/all resources atomic | 경쟁 stale proposal 거부 |
+| RL-02 | pending/active/releasing/blocked/released, no expiry credit, reconciliation/restart and failed side effects | timeout/crash retains liability |
+| RL-03 | stable fresh distinct samples across window, absence proof, pressure/residual/threshold/boot/cancel/timeout | stale/unstable resets; exact stable synthetic |
+| RL-04 | memory vs storage independent release; persistent artifact not freed; foreign/unknown/reader locks | external/reference/partial prevents credit |
+| RL-05 | P2.1/2.2 + P2.3 → P3 minimum port, preflight before drain/post-release re-eval, no authority bypass | conditional vs committable, spies=0 |
+예정 repo root isolated CPU Python 3.12 stdlib, PYTHONDONTWRITEBYTECODE=1, fake reader/clock/authority view 및 tempdir synthetic bytes only. 예정 `python3 -m unittest discover -s tests/unit -p 'test_ple*.py' -v`, `-p 'test_storage*.py'`, `-p 'test_artifact*.py'`, `-p 'test_reservation*.py'`, `-p 'test_release*.py'`, `python3 -m unittest discover -s tests/contract -p 'test_resource*.py' -v`, 관련 P2 memory/resource 및 P1 identity tests; `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py` (각 120s; 축약 패턴은 같은 unittest discover 명령의 인자로 실행, 실제 파일/명령·SHA 확정). 기존 legacy 관련 안전 회귀는 실제 소스와 격리 조건 확인 후 선별. P9 전체 rc0/13 그룹 지정 variant/RO·MP/관련 P1/legacy 회귀, side effect 0. 최소 case 실제 선택과 결과, 전체 이관 ID/variant/명령/환경/기대/실패/목적지/권리·승인 기록; empty suite/skip/FAIL PASS 금지.
+
+## 6. 위험·권리·수용·복구
+[위험·권리 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md): SA04-F03→PS-01, F04/F12→PS-03/04, F05/F13→PS-04/06/07/08, F07/F08→PS-07/08/RL-04, F10/F14/F15→PS-03/04/08, F11→PS-05/06, F02/F09 및 SA05-F04→RL-01~05. SA02-F06/F07/F10 및 SA01-F13/F23/F24의 실제 mutation/복구 책임 유지. R03 G1/G3/G6 조건부, B03 G3/G8 BLOCKED; 관련 R08/R09/B02 및 G7 차단 유지. 외부 코드 복사/신규 artifact 채택 없음.
+소스 수용: PLE/ATS/storage/read-only inventory/transition 계약 및 핵심 필수 시험 PASS, 원 명세/이관 register, P3 소비 가능 경계, exact platform-ci/권리/검토/충돌. 실패 시 owned 소스 non-force revert; 실제 rollback/cleanup/restore 실행은 P3/P5/P8의 별도 승인, 파일 삭제/서비스 변경 금지. 실제 장비/전체 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Git](../../../workflow/GIT-WORKFLOW.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md). 다음 P2.4 fake acceptance harness 및 P2 상위 계획 수용; -5.2 미체크, 5/16 유지.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

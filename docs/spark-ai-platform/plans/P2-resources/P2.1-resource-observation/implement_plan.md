@@ -1,0 +1,59 @@
+# P2.1 — GB10 자원 관측 및 소유권 증거
+
+상태 TODO / P0.8-5.2 부분 A 계획, 구현/실제 관측 NOT_RUN. Parent P2; P1 전체 소스 수용(SOURCE_VERIFIED 및 이관 기록)·실제 통합/CI 및 P2 READY 선행; P9 전체 시험 선행 요구 아님. SOURCE_ONLY. 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, platform-ci 49662582930 SUCCESS. 예약 branch feat/p2.1-resource-observation, PR 제목 [P2.1] feat: 자원 상태 관측, base develop, 선행 P1.4 PR/SHA/CI 실제 착수 시 확인. 구현 branch/PR 미생성.
+
+2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — RO-01 정상 bytes/unknown, RO-02 partial/N/A, RO-03 stale/reboot, RO-04 wrong owner/PID reuse, RO-07 partial/timeout, RO-08 side-effect 대표 case 및 변경 관련 필수 안전 검사. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
+
+## 1. 목적·비목표·근거
+[상위 P2](../implement_plan.md), [P1 계획](../../P1-core/P1-PLAN-ACCEPTANCE.md), [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ENGINE](../../../contracts/ENGINE.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [C-10](../../../research/comparisons/SECURITY-COMPARISON.md), [F02/F11](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md). [보존](../../../workflow/UPSTREAM-ARCHIVE-STATUS.md), [갱신 경계](../../P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md), R-01/02/03 비교는 기존 고정 근거의 범위 내 재사용.
+목표: 읽기 전용 typed observation/field provenance/freshness, memory/driver/ATS/GPU workload/cgroup/filesystem/PLE 관측 입력과 정확한 identity join, UNKNOWN/STALE/partial 구분, synthetic Fake GB10 provider. 비목표: 실제 장비 접근/실행, resource admission/예약·해제(P2.2/2.3), actual PLE 검증(P2.3), Runtime mutation/lease/journal(P3), 모델 다운로드/삭제/설정 변경, 기존 dashboard/preflight 교체, 실기·운영 승인. 기존 호환성 보호 유지.
+
+## 2. 기존 소스 직접 검토
+| 경로 | blob / 줄 및 기존 의미 |
+|---|---|
+| lanes/boxmem.py | 510af274be3da0048c212d9b0c6d81d41d958f26 L74–112: MemTotal kB→bytes, forced memory class 및 static fits_64, 현재 headroom 아님 |
+| lanes/engine-preflight.sh | e0087ccea2029c0754867fb1420b5a9ae82f1f67 L35–220: timeout, Docker 부분 응답, cgroup substring, PID 및 N/A 행 skip, orphan 추정, rc=0에도 외부 GPU 작업 가능 |
+| lanes/flash-ats-check.sh | d9f5e43919383884d2c241ee1a70908f204ae828 L19–32: ATS/HMM/None, 미보고/조회 실패에도 legacy rc=0 |
+| dashboard/cockpit.py | 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 L648–670/790–895/4096–4162/8413–8418: meminfo, statvfs, GPU field fallback, procs None vs [], util 보정, cgroup, wall-time cache 및 foreign_procs skip/threshold, disk -1 |
+| systemd/qwen38-flash-launch.sh.template | 38440b0eabdeab14eb31db0ea190176063650d1f L49–64: 기본 96 GiB floor, 180s 이후 부족해도 시작 |
+위 5개 blob은 기존 SA/지도와 일치. 관측만 읽고 기존 코드/실행 동작 변경 없음. 실제 GB10에서 확인된 값이 아니라 source behavior. 기존 64/128 class, preflight rc0, legacy UI 표시값, HMM/ATS 미보고, orphan heuristic을 신규 admission 성공의 근거로 사용 금지. 특히 procs 조회 성공 빈 목록과 실패/partial/N/A 구별, 전력/활동률로 workload 부재 확정 금지, cgroup/SMI memory를 unified pool에 별도 추가하지 않음. SA04-F01/F02/F03/F06/F09/F11/F15, SA05-F03/F04 및 P08-C02 연결.
+
+## 3~4. 예정 계약·자료형·관측 포트·Freshness 정책
+[관측 계약 상세](OBSERVATION-CONTRACT.md)로 분할했다. 분할 전 [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/385955490dcdd25fcaa29551cd8b358fa071efe0/docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md), blob 910044294fb96fb8eb3dcc946309bbb4fda6bb74, L19~34. 동일 디렉터리, 원문 재결합 EXACT. 실제 구현/시험 NOT_RUN.
+
+## 5. 예정 파일 및 구현 순서
+| 구분 | 파일 및 책임 |
+|---|---|
+| 신규 | core / resources / __init__.py, observation.py — immutable typed fields/snapshot |
+| 신규 | core / resources / observation_ports.py, parsers.py — injected ports 및 strict bounded raw parser |
+| 신규 | core / resources / freshness.py, ownership.py — monotonic/domain 및 exact identity join |
+| 신규 | tests / fixtures / p2 / observations/ — synthetic meminfo/SMI/cgroup/disk/identity/ATS/PLE 및 malformed/partial |
+| 신규 | tests / unit / test_resource_observation.py, test_resource_freshness.py, test_resource_ownership.py |
+| 신규 | tests / contract / test_resource_observation_contract.py — P1 port/synthetic scope & no side effect |
+| 기존 확인 | lanes / boxmem.py, lanes / engine-preflight.sh, lanes / flash-ats-check.sh; dashboard / cockpit.py; systemd / qwen38-flash-launch.sh.template; tests / test_boxmem.py, tests / test_layout.py |
+| 문서 | SA-04/05 기존 근거/인덱스, 계획/상태/Task/log/라우팅/인계 |
+- [ ] P1 실제 수용/통합 및 P2 READY, 최신 source/권리/F02/F11/SA-04/05 및 P1 타입·error/identity 계약 대조.
+- [ ] typed fields/source units, bounded parser·scope 및 scripted fake input 구현.
+- [ ] freshness/collection consistency/partial semantics, exact process/container/service/cgroup identity join 및 external protection 구현.
+- [ ] P1.2 estimates와 다른 observation port, P2.2/2.3 consumer contract; 합성-only side effect spies 및 RO 핵심 필수 검사, 기존 관련 회귀; 전체 RO variant P9.1/2 이관.
+- [ ] 실제 명령/환경/결과/제한 기록, SA 마감 및 영구 문서 동일 PR에 반영. exact head CI/diff/검토 조건 충족 시 non-force merge, develop CI 확인 후 P2.2.
+
+## 6. 시험 명세 (예정, NOT_RUN)
+P2 내부 trace ID 후보 RO-01~08, 기존 위험/시험 ID 변경 없음. P2.4에서 Phase 전체 그룹/variant 확정.
+| ID | 정상/부정 및 기대 결과 |
+|---|---|
+| RO-01 | meminfo 정상/0/missing/duplicate/malformed/overflow/wrong unit, swap reset → 정확 bytes 및 UNKNOWN/INVALID; class/forced hint ≠ availability |
+| RO-02 | SMI complete empty/nonempty/N/A/partial/timeout/denied/unsupported, invalid pid/duplicate → complete vs UNKNOWN, raw util≠heuristic, no false idle |
+| RO-03 | monotonic boundary age=limit/limit+1, future/inverted/reboot/domain mismatch/wall-clock jump/stale cached field → FRESH/STALE/INVALID/UNKNOWN |
+| RO-04 | exact owner mapping, same name/port/cgroup substring, PID reuse, different boot/start/namespace/generation, proc missing/permission, competing external → matched only exact, external/unknown protected |
+| RO-05 | cgroup v2 numeric/max/missing/unsupported v1, overlap/partial; memory cap≠GPU reserve, no double count |
+| RO-06 | statvfs same fs roots, inode missing/zero, unavailable, PLE logical/allocated/resident split, ATS/HMM/None/unknown, driver unsupported, GB10 class override → typed semantics only |
+| RO-07 | collection skew/timeout/cancel/truncation, mixed generations/source failure, partial empty vs full empty, source spoofing → incomplete/blocked, no freshness reset |
+| RO-08 | P1.2 typed estimate/observation/identity scope, fake reader/clock/cancel, no live device/subprocess/network/secret/write/cleanup, legacy files unchanged |
+예정 명령: repo root isolated CPU checkout, Python 3.12 stdlib, PYTHONDONTWRITEBYTECODE=1, synthetic fixtures 및 tempdir만. `python3 -m unittest discover -s tests/unit -p 'test_resource*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_resource*.py' -v`, `python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_engine*.py' -v`, `python3 tests/test_boxmem.py`, `python3 tests/test_layout.py`, `python3 tests/test_platform_ci.py`, `python3 tools/platform_ci.py`, `python3 tools/platform_ci.py --syntax --base <verified-base-sha>` (SHA 치환; 각 120s). 기존 preflight 회귀는 실제 파일/환경을 확인해 fake reader 및 격리된 안전 명령만 선별, 실제 장비 접근 금지. 기대 rc=0/RO-01~08 모든 필수 variant PASS/spy 0; 실제 count/commands/exit/identity/환경/skip/fail 기록. 현재 제품·fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+
+## 7. 위험·권리·수용/복구·재개
+SA04-F01/F06→RO-01/06, F02/F09→RO-02/03/04/07, F03→RO-06, F11/F15→RO-06/07, SA05-F03/F04→RO-04/08; SA04-F04/F05/F07/F08/F10/F12/F13/F14 및 실제 storage/manifest/삭제 P2.3/P3/P5/P8 책임 유지. [위험 등록부](../../../audits/RISK-REGISTER.md), [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md). F02 R03/R09/I02/D02/B02/B03 및 F11 R04/R08/I02, 해당 G1~G8·G7/R03 restore UNKNOWN 유지. 기존 권리·위험 상태 변경 없음, 외부 포팅/실기 미승인. 독립 synthetic parser/reader 우선. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
+Child 소스 수용: RO 8그룹 명세·핵심 필수 variant/관련 P1·legacy 회귀 및 P9 이관, exact platform-ci/검토/충돌/권한, immutable typed contract 및 no real side effects. UNKNOWN/STALE/partial 또는 실패를 launch/release/cleanup 승인으로 사용 금지. 실패 시 독립 owned source만 non-force revert, 기존 관측·제품·증거 보존. 실제 P2.1 착수는 P1 수용·통합/READY 이후. 이번 정적 근거 5 source blobs, 실제 시험 미실행. 다음 P0.8-5.2 부분 B P2.2 상세 계획, 이후 P2.3/2.4/상위 수용; -5.2 미체크, 5/16 유지.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

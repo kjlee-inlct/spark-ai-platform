@@ -1,0 +1,43 @@
+# 외부 원본 갱신 추적 등록부
+
+상태 ACTIVE / SOURCE_ONLY, P0.8-6 부분 J. 입력 35e35aa55241a2ed9956b840d5752928d7c9e24a, PR #9, platform-ci 49934070616 SUCCESS. [원본 정책](../UPSTREAM-POLICY.md), [갱신 경계](../plans/P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md), [보존 현황](UPSTREAM-ARCHIVE-STATUS.md), [전체 원본 추적](../plans/P0.8-phase-closure/SOURCE-TRACE-INDEX.md). 원본의 새 관측, 비교 구간 검토 및 실제 채택은 별개이며, 이 등록부는 권리 승인/전체 원본 감사/포팅 완료 증거가 아니다.
+
+## 고정 기준과 이번 원격 관측
+
+2026-12-17 KST, GitHub branches/main GET 읽기 전용. 이전 [단계 1 관측](../audits/P0.8-BASELINE-ACCEPTANCE.md) 및 [보존 상태](UPSTREAM-ARCHIVE-STATUS.md)의 고정 기록은 변경하지 않는다.
+
+| 연구 ID / repo / ref | 초기 비교 pin | 이번 관측 | 검토 경계 | 실제 채택 |
+|---|---|---|---|---|
+| R-01 [Alzeo](https://github.com/hasso5703/alzeo), refs/heads/main | 56c3b64d7d5c8728bbc2ee8361f7553fef3658d4 | 403c88ea909ef70b83cfe1df20039c2a40acfd0b, 이전 관측과 동일 | 비교 pin→관측 SHA 14 commits/24 paths 정적 변경 검토; 전체 과거 구간 UNKNOWN | 신규 NONE; 계승 d4d82c196e378133670f1c8825537845974c0ce5 유지 |
+| R-02 [Studio](https://github.com/TheAwaken1/Spark-Studio), refs/heads/main | 6062680394b43e487a175c55c877350929fad2b6 | 6062680394b43e487a175c55c877350929fad2b6, 이전 관측과 동일 | 고정 선택 파일/분석만, 전체 이력/채택 경계 UNKNOWN | NONE |
+| R-03 [Orchestration](https://github.com/mARTin-B78/dgx-spark_lite-llm_llama-swap_vllm_llama-cpp_ollama), refs/heads/main | eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd | HTTP 404, UNKNOWN; 이전 관측 pin 보존 | 이전 선택 파일/역사적 감사만, 현재 ref/전체 검토 UNKNOWN | NONE / G7 및 B02 제한 |
+
+R-01/R-02는 이번 읽기 결과에서 직전 관측과 같은 ref다. R-03의 404는 삭제·비공개 전환·변경 없음 중 어느 것도 입증하지 않는다. 원본 담당자/운영자가 접근 및 보호 SHA를 확보할 때 다시 비교한다. private mirror 3/3 및 보호 ref 4/4는 기존 확인 사실, 이번 mirror 재조회 또는 독립 복원 인증 아님. R-01/02 사용자 로컬 restore PASS 보고, R-03 후속 복원 UNKNOWN. ACL, 보호 ruleset, 전체 Git 객체/LFS/submodule, 독립 복구 매체/retention은 운영자 확인 전 UNKNOWN; 임의 prune/삭제/force 금지. 공개 문서에는 비공개 locator 및 권리 원문을 기록하지 않는다.
+
+## 비교 구간과 표기
+
+- 계승 대응(-6 SOURCE-REFERENCES): A=d4d82c196e378133670f1c8825537845974c0ce5, B=56c3b64d7d5c8728bbc2ee8361f7553fef3658d4, D=개별 입력 project SHA. SAME_BLOB은 지정 path/blob만 증명한다.
+- 변경 연구(-2): A=56c3b64d7d5c8728bbc2ee8361f7553fef3658d4, B=403c88ea909ef70b83cfe1df20039c2a40acfd0b, D=9963e0a911d75d4b1a7009fbd6a18160b69770ca. [A: 3-way 24 경로](../audits/P0.8-CONSISTENCY-REVIEW-A.md), [B: 14 commit/24 patch](../audits/P0.8-CONSISTENCY-REVIEW-B.md), [분류](../audits/P0.8-BLOCKER-DISPOSITION.md). 같은 A/B 기호가 다른 비교 구간에 쓰이므로 반드시 full SHA와 문서 범위를 함께 해석한다. 두 구간을 합쳐 최신 upstream을 전수 검토했다고 판단하지 않는다.
+
+## 보류/차단 backlog
+
+등록 키: 연구 ID + canonical repo + ref + full observed commit SHA + candidate ID(필요 시 path/blob). 아래 다섯 행은 R-01/main/403c88ea909ef70b83cfe1df20039c2a40acfd0b 공통, 이전 24-path patch 원문을 그대로 참조한다. 후보 ID R01-DELTA와 권리 R01~R09는 별도 namespace다. 전부 신규 포팅/PR/merge/채택 시험 NOT_RUN.
+
+| 후보 | 판정 | 기존 해소 책임/검증 | 재검토 조건 |
+|---|---|---|---|
+| R01-DELTA-01 | ADAPT / 보류 | P1.3/P3.1/3.2/P7.2/7.3/7.4; P08-C02, G1/G6 | 표시 fallback과 실제 identity 분리, unknown dispatch 차단 |
+| R01-DELTA-02 | ADAPT / 보류 | P1.3 관측, P3.1/3.2/P8.1/8.2; P08-C03, G1/G6 | missing/empty/damaged note와 pending/restore 증거, 원 설치 변경 보호 |
+| R01-DELTA-03 | BLOCKED | P6.2/P7.1~3/P8.1/8.4; P08-C04, G1/G2/G6/G8/B08 | 기존 OpenCode 2.4.3 유지; 2.5.1 정확 source/binary 및 arm64/x64 digest, SBOM/권리, 권한/egress/회귀/rollback 승인 |
+| R01-DELTA-04 | ADAPT / 보류 | P4.1/4.5/P6.5/P8.4; G1/G6 | bounded log wait와 실제 cancel/close/release assertion 분리, 기존 CI 정책 보존 |
+| R01-DELTA-05 | ADAPT / 원본 raw rewrite BLOCKED | P1.2/P4.1/4.2/4.5; P08-C01 G1/G2/G6 | 구조화 text-only 변환과 opaque field 보호, target capability/generation 및 부정/회귀 |
+| R-02 선택 검토 잔여 | DEFER / 전체 경계 UNKNOWN | P1/P2/P5~P8 해당 기능, R04/R05/R06/R07/R08 등 정확 원 권리 | 관련 child 착수 전 delta/source/rights, UI/vendor/data 별도; 실제 복사 미승인 |
+| R-03 ref/rights/restore | BLOCKED (채택), UNKNOWN (현재 관측/복원) | P2/P3/P5, R09/B02/G7; 운영자와 해당 child | 고정 source 접근 및 권리 원문/권리자/제3자 범위, 필요한 독립 보존·복원 증거; 독립 구현과 분리 |
+
+[전역 정합성](../audits/P0.8-GLOBAL-TRACE-REVIEW.md) 및 [기존 위험/권리 이관](../audits/P0.8-RISK-RIGHTS-HANDOFF.md)으로 기능/SA/계약/시험 추적을 연결한다. 역사적 분기 claude/epic-mccarthy-evpuhg REVIEW_ONLY 및 feat/platform-doctor CONDITIONAL_REUSE는 [권리 원문](../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)에 따라 유지, 전체 merge 금지.
+
+## 후속 갱신 및 Port Mapping
+
+새 관측마다 repo/ref, 관측 시간 및 결과, old/new SHA, ancestry/compare 범위, 변경별 exact source/path/blob/줄 또는 patch, F/SA/계약/시험/권리, 판정 및 근거, 책임/보류/재검토 조건, 실제 대상 path/commit 및 검증/rollback을 기록한다. 관측 SHA를 검토 경계나 채택 SHA로 자동 이동시키지 않는다. 승인된 실제 포팅 시에만 PR/merge SHA 및 exact CI/시험/검토/권리 결과 추가; 현재 모든 신규 포팅 결과 NONE/NOT_RUN. 변경 또는 실패 시 기존 정책과 활성 Task 보호, 별도 승인된 sync PR 및 non-force correction/revert. 장비 설치/재시작/삭제/릴리스는 P8/P9 별도 승인. -7에서 정상/신규/이력 변경/404/충돌/CI 실패 및 대화 없는 재개를 문서 검증한다.
+
+## 2026-12-17 P0.8-7 D 관측 갱신
+입력 181af398fe3b4535d2d0c6e1a6bdcfc4b38c3a78 / CI 50007202557 SUCCESS. GitHub main commit 조회: R-01 403c88ea909ef70b83cfe1df20039c2a40acfd0b 및 R-02 6062680394b43e487a175c55c877350929fad2b6 이전 관측과 동일, R-03 HTTP 404 UNKNOWN. 관측/검토/채택 경계 불변, 포팅 NONE, 기존 5 후보 및 권리/보존 제한 유지. 실제 private mirror/Bundle/전체 객체 재검증 NOT_RUN. [D 시나리오](../plans/P0.8-phase-closure/AUTONOMOUS-SCENARIO-VERIFICATION.md).

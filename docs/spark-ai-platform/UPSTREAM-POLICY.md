@@ -82,3 +82,10 @@ Alzeo뿐 아니라 [외부 비교 연구 인덱스](research/README.md)에 등�
 5. P0.8에서 기존 예정 `workflow/UPSTREAM-SYNC-REGISTER.md`를 세 저장소 공통 추적 인덱스로 구체화한다. 저장소 ID/repo/ref와 full commit SHA의 복합키, 각 관측/검토 경계, 변경별 판정·범위·근거·권리/의존성·담당 Task·보류 조건, 관련 R/C/D/F/SA·계약·시험, 채택 commit/PR/merge 및 검증·rollback 결과를 관리한다. 관측된 commit, 검토된 commit, 실제 채택된 변경을 분리한다. 새 참고 저장소는 명시적으로 등록하여 출처/역할/고정 근거/권리 경계를 정의한 뒤 동일 절차를 적용한다.
 
 P0.8-3/-4 공통 정책, -5.1~5.8 관련 기능 계획, -6/-7 추적 및 검증, -8 수용에 함께 반영한다. 이 단계에서 세 저장소의 신규 HEAD 조회, 실제 비교/포팅, 추적 자동화 및 제품/장비 실행은 수행하지 않는다. 기존 15개 체크포인트와 예약 Task는 그대로 유지한다.
+
+## 외부 원본 소스 독립 보존 및 복원 (2026-12-15 사용자 요청)
+[원본 소스 보존·복원 정책](workflow/UPSTREAM-SOURCE-PRESERVATION.md)을 R-01~03의 비교 및 선별 포팅에 적용한다. 최초 계승 baseline과 비교 snapshot, 관측/보존/검토/채택 SHA를 구분한다. 과거 source pin/blob/분석 자료는 독립 백업이 아니다. 권리·장소·접근이 확인된 외부 보존 영역, immutable archive refs, 독립 bundle/복원 증거 및 A→B/A↔D/B↔D 비교와 Port Mapping을 정의한다. 실제 mirror/복제/외부 전송은 별도 승인 범위, 원본/참고 저장소 전체 blind merge 금지. P0.8 기존 단계에서 실제 보존 상태와 구축/복원 책임·시점·차단을 평가한다.
+
+사용자 승인 별도 private 원본 보존 영역의 실제 구축 근거는 [보존 상태](workflow/UPSTREAM-ARCHIVE-STATUS.md)를 확인한다. 원본/제품 repo에 원격 push하지 않으며 승인된 별도 archive 대상의 non-force Push만 허용한다. 최초 기준선·원본 관측·보존 ref·검토·채택 SHA와 권리 상태는 계속 구분한다.
+
+P0.8-6 부분 J: [영구 원본 갱신 등록부](workflow/UPSTREAM-SYNC-REGISTER.md) 신규. 최초 계승, 비교 pin, 관측/검토/채택 및 backlog 구분. 기존 규칙과 역사적 근거 보존.

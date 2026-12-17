@@ -2,11 +2,17 @@
 
 Status: TODO. Dependencies: P6. Scope: SOURCE_ONLY unless separate approval.
 
+## 구현 우선 수용 (2026-12-16)
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. 핵심 API/role/CSRF/권한 및 state error 검사 필수, 전체 UI/CLI/호환/보안 P9.1/2. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
+
+## P0.8-7 C7 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P7.md) C7-01~04/C1~6 공통 guard 적용. control/cli root는 실제 생성 PR에서만 layout 반영, 기존 Handler/relay 통합 및 typed intent/no alternate authority 확인. Legacy 직접 script selector 및 finite 외부 시간 예산, no egress/owned process cleanup, Node fake DOM vs actual browser 증거 분리. 필수 auth/role/CSRF/authority/negative 및 원 시험·권리·승인 유지.
+
 ## Goal
 Unified Cockpit and CLI with safe control API.
 
 ## Read first
-Existing dashboard, approved runtime/gateway contracts.
+Existing dashboard, approved runtime/gateway contracts. [P6 계획 수용 및 P7 인계](../P6-lab/P6-PLAN-ACCEPTANCE.md): scoped redacted immutable report/receipt/status/error/attempt and proposal recommendation, no raw logs or direct engine/tool/Registry writer, explicit role/CSRF and separate P5/P3 authorized intents, no auto resume/activate/rollback, SA09-F08 shared. 실제 P7는 P6 SOURCE_VERIFIED/통합 CI/READY 이후. -5.7 DONE(계획), [P7 계획 수용](P7-PLAN-ACCEPTANCE.md), [위험](P7-RISK-TRACE.md), 다음 -5.8 P8.1.
 
 ## Implementation checklist
 - [ ] P0.7-1 기능 추적 재검토 (F10): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P7.1 control API, P7.2 cockpit, P7.3 CLI/profile, P7.4 UI 수용(모두 F10). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
@@ -30,3 +36,12 @@ Draft; no direct GPU control from UI.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+## 예약 child 상세 계획 (P0.8-5.7 부분 A~D)
+- [ ] [P7.1 Control API](P7.1-control-api/implement_plan.md) — 계획 작성, 실제 TODO; [권한 계약](P7.1-control-api/CONTROL-API-CONTRACT.md), P6 선행.
+- [ ] [P7.2 Cockpit](P7.2-cockpit/implement_plan.md) — 계획 작성, 실제 TODO; [화면 계약](P7.2-cockpit/COCKPIT-VIEW-CONTRACT.md), P7.1 선행.
+- [ ] [P7.3 CLI/Profile](P7.3-cli-profiles/implement_plan.md) — 계획 작성, 실제 TODO; [계약](P7.3-cli-profiles/CLI-PROFILE-CONTRACT.md), P7.2 선행.
+- [ ] [P7.4 UI acceptance](P7.4-ui-acceptance/implement_plan.md) — 계획 작성, 실제 TODO; P7.3 선행.
+실제 수용 체크박스. CT24 management principal/role/scope, session-specific CSRF/revoke/trusted ingress, coherent typed views/receipts and bounded events, no direct execution or authority bypass. UI26 typed scoped views, server-owned journey, no replay/auto resume, legacy relay/UX/a11y and rights. CL26 shared typed CLI and profile/role/mode separation, config provenance and partial receipts. CA14 cross-client authority/legacy/partial/recovery/manifest. 4/4(90 그룹), 20 위험, -5.7 DONE(계획), actual P7 TODO. P8 actual SOURCE_VERIFIED predecessor P7 and integration/READY; next -5.8 P8.1.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

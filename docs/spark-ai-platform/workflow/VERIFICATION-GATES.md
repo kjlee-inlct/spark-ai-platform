@@ -5,7 +5,7 @@
 |---|---|
 | Markdown/문서 | platform-ci 및 문서 검토 |
 | CI 정책 파일 | platform-ci + Workflow diff 및 정책 테스트 검토 |
-| 기능 코드/설정 | platform-ci + 변경 관련 단위/통합/보안 시험 및 검토 |
+| 기능 코드/설정 | platform-ci + 최소 핵심 단위·좁은 계약·변경 관련 필수 안전/통합/보안 시험 및 검토 |
 
 최신 Head, Git 충돌 없음, 승인된 범위, 차단 검토 의견 해결이 공통 조건이다. 전체 CPU 회귀 및 운영 인증은 일반 PR Merge 필수 요소가 아니다. 선택적 시험 미실행/실패만으로 차단하지 않되, 실제 변경 관련 결함은 무시하지 않는다.
 
@@ -17,3 +17,9 @@ Phase 검증, 전체 CPU 회귀, 실제 GB10 시험, 운영 인증, Release는 �
 
 ## Phase 0 종료 및 P1 착수 게이트 (P0.8)
 [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md)의 종합 점검, 기존 차단/제한의 명시적 분류, P1~P8 실행 계획·Task/계약/시험 추적 및 P0.8 종료 PR 통합 검증을 P1 착수 전 충족한다. 이는 계획 수용 게이트이며 일반 Task PR Merge의 검사 목록을 변경하지 않는다. 실제 외부 권리 G1~G8, 전체 CPU·GB10·릴리스·운영 수용은 각 지정 시점의 별도 조건이며 이 단계에서 PASS로 승격하지 않는다.
+
+## Phase 전환 시 다음 계획 재평가
+[자율 개발 및 Phase 전환 규칙](AUTONOMOUS-DEVELOPMENT.md)의 현재 수용·다음 계획 평가 및 통합 후 재확인(READY/CHANGE_REQUIRED/BLOCKED)을 P0→P1 및 이후 Phase 전환마다 적용한다. 이는 다음 Phase 착수 게이트이며 일반 Task PR의 검사 목록이나 별도 운영/실기 승인을 변경하지 않는다.
+
+## 구현 소스 수용과 P9 집중 검증 (2026-12-16)
+[구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)에 따라 P1~P8은 SOURCE_VERIFIED + 명시 TEST_DEFERRED, P9는 전체 실제 시험/실기/Release 수용. 원 시험 조건/기존 실패/권리/운영 승인은 유지. P0.8-5.9 계획과 16/16 체크포인트, P0.8 통합 및 READY를 P1 착수 전 충족. P9에서 실제 필수 검증/승인이 미충족이면 해당 범위 BLOCKED, NOT_CERTIFIED. P8 소스 종료나 PR merge가 운영 인증 아님.

@@ -2,6 +2,12 @@
 
 Status: TODO. Dependencies: P0.8 (includes P0.7). Scope: SOURCE_ONLY unless separate approval.
 
+## 구현 우선 수용 (2026-12-16)
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RC/EA/LG 핵심 검사, 29그룹 상세 P9.1/2. P1.4 harness/manifest 및 최소 검증·이관, P2 READY 평가 유지. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
+
+## P0.8-7 C1 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P1.md)의 C1-01~03을 각 child 실행 전에 적용한다. 최소 관련 case/variant 수집 및 nonzero count, 필수 skip/timeout 확인, exit 0 단독 수용 금지. 제품 부작용 spy와 검토된 격리 테스트 subprocess 구분, 실제 base/inventory Git 객체와 임시 report 경로 확인. 원 시험/합격 조건 및 권리·승인 범위 유지.
+
 ## Goal
 Introduce versioned recipe schema and engine adapter without breaking lanes.
 
@@ -18,6 +24,13 @@ contracts/RECIPE.md, ENGINE.md; P0 lane map.
 - [ ] Test invalid inputs, unsupported capabilities and inherited regression.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+
+## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
+- [ ] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — 계획 작성, 구현 TODO; P0.8 수용·통합 선행.
+- [ ] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — 계획 작성, 구현 TODO; P1.1 선행.
+- [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — 계획 작성, 구현 TODO; P1.2 선행.
+- [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 선행.
+실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. [P1 계획 수용·추적](P1-PLAN-ACCEPTANCE.md) 4/4 child, 29 그룹/10 연산/9 모듈 계획 대조. 다음 -5.2, 후속 -6/-7/-8 재검토 유지. P1 umbrella DONE은 4 child 실제 수용·통합 및 종료 근거 이후, P2 평가 및 READY는 P1.4 책임.
 
 ## Deliverables
 Core contracts, adapters, CPU tests and compatibility docs.
@@ -48,3 +61,5 @@ Draft only; P0.7 defines the minimal P1 technical slice; [P0.8-5.1](../P0.8-phas
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

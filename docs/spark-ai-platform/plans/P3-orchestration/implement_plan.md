@@ -2,6 +2,12 @@
 
 Status: TODO. Dependencies: P2. Scope: SOURCE_ONLY unless separate approval.
 
+## 구현 우선 수용 (2026-12-16)
+[구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. 핵심 ownership/lease/authority/rollback 실패 경계의 좁은 검사 필수, 전체 복구·경합 P9.1/2 및 actual P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
+
+## P0.8-7 C3 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P3.md) C3-01~03 및 [C1](../P0.8-phase-closure/EXECUTION-VERIFICATION-P1.md)/[C2](../P0.8-phase-closure/EXECUTION-VERIFICATION-P2.md) 공통 guard 적용. 독립 writer/SQLite 및 crash/reopen 원 case는 격리 temp DB·별도 connection/process·bounded barrier로 검증, 실제 backend/DB 사용 금지. 관련 기존 proxy 회귀는 localhost fake/ephemeral port/no egress/격리 환경 및 owned teardown 확인 후 선택 실행, 운영 서비스 사용 금지. 최소 필수 시험 및 P9 원 조건·권리 유지.
+
 ## Goal
 Single runtime authority and request orchestration.
 
@@ -19,6 +25,14 @@ contracts/RUNTIME.md, ORCHESTRATION.md; P2 resource gates.
 
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
+## 예약 child 상세 계획 (P0.8-5.3 DONE, 계획 5/5)
+- [ ] [P3.1 Runtime Journal 및 소유권](P3.1-runtime-journal/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.1-runtime-journal/JOURNAL-AUTHORITY-CONTRACT.md). P2 소스 수용·통합/READY 선행.
+- [ ] [P3.2 Lifecycle Manager 및 모델 전환](P3.2-lifecycle-manager/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.2-lifecycle-manager/LIFECYCLE-TRANSITION-CONTRACT.md). P3.1 선행.
+- [ ] [P3.3 Admission 및 Queue](P3.3-admission-queue/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.3-admission-queue/ADMISSION-QUEUE-CONTRACT.md). P3.2 선행.
+- [ ] [P3.4 Pin·Priority·TTL](P3.4-pin-ttl/implement_plan.md) — 계획 작성, 실제 TODO; [상세 계약](P3.4-pin-ttl/PIN-PRIORITY-TTL-CONTRACT.md). P3.3 선행.
+- [ ] [P3.5 복구·경합 수용](P3.5-runtime-acceptance/implement_plan.md) — 계획 작성, 실제 TODO; P3.4 선행.
+실제 수용 체크박스. P3.1 atomic journal/intent/reservation CAS 및 fenced authority, RJ12; P3.2 P2/authority 최소 port로 독립 lifecycle 구현, P3.3 concrete 의존 없음. P4 request lease, P5 persistent artifact, P8 승인 migration. P9 상세 시험 이관 및 최소 필수 검증 유지. LM14 및 bounded rollback; AQ14, bounded queue/coalescing/dispatch; PT12, pin/priority/TTL; OA10 횡단 수용. [P3 계획 수용](P3-PLAN-ACCEPTANCE.md), [위험 50개](P3-RISK-TRACE.md), 5/5·62 그룹, -5.3 DONE(계획). 실제 P3 TODO, 다음 P0.8-5.4 P4.1; actual P4 READY는 P3.5 소스 수용/통합 이후.
+
 ## Deliverables
 Runtime/orchestration modules, negative tests, ownership proof.
 
@@ -30,3 +44,5 @@ Draft; manual/exclusive remains default.
 
 ## Resume
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
+
+[원본 코드·분석 근거](SOURCE-REFERENCES.md)

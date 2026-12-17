@@ -47,3 +47,9 @@ CURRENT.md records integration branch, active task branch (or NONE), PR number/s
 
 ## Task 종료 문서 게이트 (사용자 지시 2026-12-11)
 현재 Task의 수용 조건을 충족하면 **같은 Task PR의 최종 head**에 task.md DONE, 계획 DONE 및 체크리스트, CURRENT, 구현 상태, 세션 로그, 라우팅/인수인계를 함께 반영한다. 그 head에서 필수 CI와 diff를 검토한 뒤 Merge한다. DONE은 산출물 수용 상태이며 PR 실제 통합 여부는 원격 기록과 별도 표기로 구분한다. 아직 발생하지 않은 merge SHA 또는 MERGED 상태를 기록하지 않는다. 실제 merge SHA는 GitHub PR 기록으로 확인하며 후속 Task에 이전 종료 문서 수정을 전가하지 않는다. 이미 통합된 Task의 종료 누락은 별도 추적된 정정 PR로 복구한다. 정정 PR 통합 전 다음 Task 작업 금지. 이미 열린 다음 PR은 비강제 동기화로 중복 diff를 제거한다.
+
+## Phase 전환 계획 검토
+[자율 개발 및 Phase 전환 규칙](AUTONOMOUS-DEVELOPMENT.md)에 따라 현재 Phase 종료 수용 PR에서 다음 Phase 계획 평가/필요한 인계 보강을 기록하고 최종 head 필수 CI/검토 후 통합한다. 실제 merge/develop CI 및 변경 delta를 확인한 뒤 READY인 경우만 다음 leaf Task를 시작한다. 일반 Task merge와 Phase 수용을 구분하며 별도 검토 PR이나 umbrella를 기본 추가하지 않는다. 사용자 보류, 승인 및 정정 PR 조건 유지.
+
+## 구현 우선 검증 및 P9
+[구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)에 따른 필수 최소 검사와 이관 기록을 종료 PR에 포함한다. 기존 exact head platform-ci/검토/권리/충돌/통합 CI 조건 유지. P1~P8 source DONE과 P9 검증/운영 인증 구분, P9 child는 기존 정상 Task 통합 절차를 사용하고 실제 장비/Release 승인 범위 확대 금지.

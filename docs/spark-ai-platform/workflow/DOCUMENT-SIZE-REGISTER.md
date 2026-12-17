@@ -41,3 +41,67 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 16~32 KiB 검토 대상은 아래 12개(입력 tree): task.md 31860; P0.4 계획 32702; RISK-REGISTER 30384; SA-05 28119; SESSION-HANDOFF-PROMPT 22755; SECURITY-AUDIT 19125; RUNTIME-OWNERSHIP-AUDIT 16485; SA-01 상세 02/03/04/05 각각 23270/24447/26456/17983; SESSION-LOG-HISTORY-P0.4-02 20998. 기존 원문 보존형 상세는 변경 시에만 재분할 검토한다. 자동 CI 크기 게이트 미도입. 별도 작업 확대 없이 SA-10 재개.
 
 2026-12-13 P0.5-4 B3d2: SESSION-LOG-P0.5-01.md 15625 bytes 보존, 신규 SESSION-LOG-P0.5-02.md 활성화 및 인덱스 갱신. 기존 본문 이동/삭제 없음. task.md 체크리스트 및 최신 포인터만 갱신.
+
+## 2026-12-15 P0.8 준비 문서 분할
+입력 4c59987b62eb156a2bba320f8767c4088ffc1c35, CI 49383909904 SUCCESS. 사용자 요청으로 상위 계획/과거 이력을 분할했다. 기존 상대 링크 디렉터리 유지, 이동 구간 EXACT 비교 및 분할 전 고정 원문/줄 범위는 각 대표 인덱스에 기록. 실제 P0.8 단계 1 미착수.
+
+| 대표 문서 | 이전 bytes | 변경 예정 bytes | 상세 |
+|---|---:|---:|---|
+| [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md) | 16390 | 13123 | [규칙](../plans/P0.8-phase-closure/PLANNING-RULES.md), [갱신](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md), [완료 기준](../plans/P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md) |
+| [task.md](../../../task.md) | 32244 | 8859 | [이력 1](TASK-HISTORY-01.md), [이력 2](TASK-HISTORY-02.md) |
+| [인수인계](../SESSION-HANDOFF-PROMPT.md) | 30598 | 3478 | [이력 1](../SESSION-HANDOFF-HISTORY-01.md), [이력 2](../SESSION-HANDOFF-HISTORY-02.md) |
+
+신규/이동 상세의 크기: PLANNING-RULES.md 9839 bytes; UPSTREAM-REVIEW-PLAN.md 3707 bytes; CHECKPOINT-ACCEPTANCE.md 6005 bytes; TASK-HISTORY-01.md 13776 bytes; TASK-HISTORY-02.md 10555 bytes; SESSION-HANDOFF-HISTORY-01.md 9092 bytes; SESSION-HANDOFF-HISTORY-02.md 18065 bytes. 16 KiB 이상 원문 이력은 추가 append 없이 보존하고 필요 시 재분할한다. 원격 diff 및 CI는 커밋 후 확인한다.
+
+2026-12-15 분할 위치 정정: 입력 e88aeedd8eb23d8f4eaa310a84918eeae1704417, CI 49385750100 FAILURE, policy job 151996209579 / tests/test_layout.py::test_approved_files_and_a_folder_per_role (root의 TASK-HISTORY-01/02.md 2개). 두 파일을 workflow/로 이동, 이력 1 상대 링크 15개만 docs/spark-ai-platform/ → ../ 재기준화(역변환 EXACT), 이력 2 byte 동일. 원본/최초 분할 blob 및 기록 보존. 이력 1 13476 bytes, 이력 2 10555 bytes. root 허용 목록/CI/제품 코드 변경 없음. 재검증은 신규 head에서 확인.
+
+## 2026-12-15 P0.8-4 상위 계획 2차 분할
+사용자 요청, 입력 9188b40255caa07b359d54d694cd69f0b23d67f7 / CI 49486081026 SUCCESS. [대표 계획](../plans/P0.8-phase-closure/implement_plan.md) 17835 → 14965 bytes, [이력 01](../plans/P0.8-phase-closure/PLAN-HISTORY-01.md) 4946 bytes(분할 전 65–87행 원문). 원래 blob b87a2b6ce23bcf8c5d8069481fb024a93addccf8, 동일 디렉터리 상대 링크 유지. 분할 전 원문 두 구간 재결합 EXACT, 체크리스트 ID/문구 15/15 유지(-4 상태만 DONE). 신규 [공통 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md) 17037 bytes, [보존·갱신 경계](../plans/P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md) 8817 bytes. 상위 계획은 최신 상태/체크리스트/인덱스 위주, 향후 상세는 해당 Phase/child 및 로그 문서에 기록; 이력 원문은 append 금지. 실제 코드/시험 변경 없음. 원격 diff 및 CI는 새 head 확인.
+
+## 2026-12-16 P0.8-5.1 부분 C — P1.3 계획 분할
+입력 68dd8026f7cae8bf5d0d7134e7cba8aa6f3aec59, 원문 blob fab6ef2cc0410d2e97ff674712b920ff3b60482b, 17513 bytes. [P1.3 대표 계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md) 13071 bytes, [인터페이스 상세](../plans/P1-core/P1.3-lane-adapters/LEGACY-INTERFACES.md) 5334 bytes. 원문 L39~49를 동일 디렉터리로 그대로 이동, 원문 재결합 EXACT. 체크리스트/시험/권리/제한 보존, 제품 변경 없음. CI는 신규 head 원격 확인.
+
+## 2026-12-16 P0.8-5.2 부분 A — P2.1 계획 분할
+입력 385955490dcdd25fcaa29551cd8b358fa071efe0, 원문 blob 910044294fb96fb8eb3dcc946309bbb4fda6bb74, 16812 bytes. [대표 계획](../plans/P2-resources/P2.1-resource-observation/implement_plan.md) 9658 bytes, [관측 계약](../plans/P2-resources/P2.1-resource-observation/OBSERVATION-CONTRACT.md) 8060 bytes. 원문 L19~34 동일 디렉터리로 그대로 이동, 재결합 EXACT. 체크리스트/시험/권리/제한 보존. 최신 CI 원격 확인.
+
+## 2026-12-16 P0.8 계획 목표·수용 분할
+입력 21973b5984c349fe70efe109844805d7d3347441, 정책 정합화 후 본문 16392 bytes, [대표](../plans/P0.8-phase-closure/implement_plan.md) 13885 bytes, [목표·수용](../plans/P0.8-phase-closure/PHASE-GOALS-AND-ACCEPTANCE.md) 3061 bytes. 이동 구간 그대로 재결합 EXACT(정책 정합화 후 기준), 변경 전 원문 고정 SHA 보존. 체크리스트 16개(기존 15+신규 -5.9).
+
+## 2026-12-16 정책 반영 중 상세 분할
+기준 e89c2aca4022d823c0d47a4a6ef372b98ac332c3, 동일 디렉터리 원문 이동·정책 조정 후 재결합 EXACT.
+- [공통 경계](../plans/P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md) 13304 bytes, [교차 의존](../plans/P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md) 5066 bytes, 원문 17766 bytes 재결합 EXACT.
+
+## 2026-12-16 P2.2 계획 상세 분리
+[대표](../plans/P2-resources/P2.2-memory-policy/implement_plan.md) 11220 bytes, [상세](../plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md) 16248 bytes. 처음부터 계약/실행 계획 분리, 원문 이동 또는 삭제 없음. P0.8 로그/상위 문서는 16 KiB 기준 확인.
+
+## 2026-12-16 P2.3 상세 분리 및 로그 전환
+[대표](../plans/P2-resources/P2.3-ple-storage/implement_plan.md) 11531 bytes, [PLE/저장소](../plans/P2-resources/P2.3-ple-storage/PLE-STORAGE-CONTRACT.md) 13379 bytes, [예약/반환](../plans/P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md) 13197 bytes. 처음부터 분리 작성, 원문 삭제 없음. [로그 01](SESSION-LOG-P0.8-01.md) 16,098 bytes 원본문 유지 + 다음 링크, [로그 02](SESSION-LOG-P0.8-02.md) 1146 bytes. 기준 fea588cb464715d84bc16ccf06b8de503136545e, 기존 이력 01 전체 보존.
+
+## 후속 분할 이력
+[문서 크기 이력 01](DOCUMENT-SIZE-HISTORY-01.md) — P0.8-5.4 부분 E~5.7 부분 B 원문 보존(동일 폴더, EXACT).
+
+[문서 크기 이력 02](DOCUMENT-SIZE-HISTORY-02.md) — 기존 P0.8-5.7 부분 C~5.9 부분 A 원문 보존, 입력 1891e3b99fa71bb663d2d50c529243a0273f5252, blob c8856d74cc8d349637bc6bd9911b398609b2aa9c, 원문 83행~EOF, 동일 폴더 상대 링크 및 재결합 EXACT.
+
+## 2026-12-17 P0.8-5.9 부분 B
+[P9.2](../plans/P9-validation/P9.2-cpu-integration/implement_plan.md) 및 [실행 격리 계약](../plans/P9-validation/P9.2-cpu-integration/CPU-INTEGRATION-CONTRACT.md) 독립 문서 작성; 크기 등록부 16139 bytes의 상세 이력 분할. 기존 canonical Task/체크리스트 보존. 다음 갱신 전 파일 크기 확인.
+
+
+## 2026-12-17 P0.8-5.9 부분 C
+입력 [고정 commit](https://github.com/kjlee-inlct/spark-ai-platform/tree/f38d099171a41188ab4f8aa0b8910860018c9c21). docs/spark-ai-platform/workflow/TASK-BRANCH-PR-MAP.md blob 2584f39a06822f0c0bf16cc10730887b017f41a6, 원문 116,119행 → TASK-BRANCH-PR-MAP-HISTORY-03.md, 동일 폴더 원문 EXACT; docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md blob ace1331e7e44706da1b3a42aead72d0a6ce00374, 원문 49,51행 → PLAN-HISTORY-06.md, 동일 폴더 원문 EXACT. 기존 체크리스트/Task 행 유지. [라우팅 이력 03](TASK-BRANCH-PR-MAP-HISTORY-03.md), [계획 이력 06](../plans/P0.8-phase-closure/PLAN-HISTORY-06.md). [P9.3](../plans/P9-validation/P9.3-gb10-engine/implement_plan.md) 및 [실기 계약](../plans/P9-validation/P9.3-gb10-engine/GB10-EXECUTION-CONTRACT.md) 독립 문서. 다음 갱신 시 크기 재검토.
+
+[문서 크기 이력 03](DOCUMENT-SIZE-HISTORY-03.md) — 입력 a47d58b0dd645dc72017585537817e51cc4747fd, blob f5b91f7bc766028961d04256b6c821dd2e8074cb, 원문 93행~EOF 동일 폴더, EXACT.
+
+## 2026-12-17 P0.8-6 부분 D
+[세션 로그 인덱스 분할](SESSION-LOG-HISTORY-P0.8-INDEX-01.md): 입력 a47d58b0dd645dc72017585537817e51cc4747fd, blob 4fb299464e8567cbb09c784e8678ab72c187e482, 원문 21행~EOF 동일 폴더, EXACT. [대표 인덱스](SESSION-LOG.md) 및 활성 로그 04 유지. P4 6개 원본 근거 독립 문서. 다음 갱신 전 크기 검사.
+
+## 2026-12-17 P0.8-6 부분 F
+[인수인계 이력 03](../SESSION-HANDOFF-HISTORY-03.md) 입력 bfd1c571c30edfc0deca48d5623e4d9523d45aba, blob 906c02c128eeaa6a3371a610418cf2db6fd2e824, 원문 13~26행 동일 폴더 이동/재결합 EXACT; [대표](../SESSION-HANDOFF-PROMPT.md) 유지. P6 6개 원본 근거 독립 문서. 다음 갱신 전 크기 점검.
+
+## 2026-12-17 P0.8-6 부분 I
+[상태 이력 A~H](../IMPLEMENTATION-STATUS-HISTORY-P0.8-06-A-H.md), 입력 f2fbc9e9d8a35967c67807567ae6e9590b8f0eec, blob aad3e037a32801cb2a92fc20ca924e6febb49205; 부분 A부터 EOF까지 동일 폴더 원문 분할, 재결합 EXACT. [대표](../IMPLEMENTATION-STATUS.md) 최신 갱신.
+
+2026-12-17 P0.8-7 B3: [인수인계 이력 A~I](../SESSION-HANDOFF-HISTORY-P0.8-06.md), 입력 29d6578a804a38cdf218281629a3eaee170af92b, 동일 디렉터리 연속 원문 분리, 재결합 EXACT. [대표](../SESSION-HANDOFF-PROMPT.md) 최신 위치 유지.
+
+2026-12-17 P0.8-7 B5: [상태 이력 A~B4](../IMPLEMENTATION-STATUS-HISTORY-P0.8-07-A-B4.md), 입력 e79a8b11e9eed3b08904400f265592a2d6650c60, 동일 폴더 연속 원문 60행~EOF 분할, 재결합 EXACT. [대표](../IMPLEMENTATION-STATUS.md) 최신 위치 유지.
+
+2026-12-17 B9: [CURRENT 이력 02](CURRENT-HISTORY-P0.8-02.md), [상태 B5~B8](../IMPLEMENTATION-STATUS-HISTORY-P0.8-07-B5-B8.md). 입력 29440604f58116f87f52d4e56fc3b4bf189cf334, 동일 폴더 연속 원문 분할/재결합 EXACT; 상세 blob/줄은 대표 문서 참조.

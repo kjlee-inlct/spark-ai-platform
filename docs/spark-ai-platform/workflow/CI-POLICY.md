@@ -2,10 +2,12 @@
 
 Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 검증·운영 인증을 분리한다.
 
-- platform-ci: 모든 PR 및 main/develop push에서 경량 문서/경로/Task/문법 검사. 일반 Task PR의 필수 CI Gate. 변경 기능에 직접 관련된 단위/통합/보안 시험과 diff 검토도 수행한다.
+- platform-ci: 모든 PR 및 main/develop push에서 경량 문서/경로/Task/문법 검사. 일반 Task PR의 필수 CI Gate. 변경 기능의 최소 핵심 단위·좁은 계약 및 변경 관련 필수 안전/통합/보안 시험과 diff 검토도 수행한다. 상세 variant/광범위 통합은 명시적 P9 이관 대상이다.
 - 기존 ci.yml: 전체 CPU 회귀는 수동 실행 전용, 선택적 진단 및 Phase/Release 수용 근거로 사용한다. 일반 PR 또는 push에서 자동 실행하지 않으며 전체 CPU 회귀 성공·실행 여부는 일반 Task Merge의 필수 요소가 아니다.
 - nightly 및 pin-watch: 수동 실행 전용. 외부 호출/Issue 작성 가능성에 유의. 실제 GPU 시험은 별도 승인. 운영 장비에서 CI 실행 금지.
 - 전체 회귀, 실제 GPU 시험 및 운영 인증은 일반 Task PR Merge와 별개다. 해당 결과가 없거나 관련 없는 선택적 CI가 실패해도 그것만으로 Merge를 차단하지 않는다. 단, 알려진 변경 관련 기능/보안 결함이나 필수 경량 CI 및 관련 시험 실패는 해결하거나 명시적으로 차단 기록한다.
 - CI 변경 자체의 필수 검증: 정책 검사 단위시험, 경로/링크 회귀, Workflow 트리거 및 diff 검토. 실패 검사 무조건 제거 금지. 기존 안전성, offline guard, mutation, coverage, sudoers 등 전체 회귀 검사는 수동 경로에 보존.
 - 선택적 시험 미실행은 NOT_RUN 또는 SKIPPED_BY_POLICY, 실패는 FAIL로 기록한다. PASS로 바꾸지 않는다. 일반 PR Merge를 운영 인증으로 해석하지 않는다.
 - 전체 회귀의 기존 로컬 진입점 tools/ci-local.sh 유지. Phase/Release/운영 수용은 별도의 해당 계획 및 증거에 따라 판정한다. 실제 운영 인증과 main 릴리스에는 기존 별도 승인 조건 유지.
+
+2026-12-16 [구현 우선 및 P9 집중 검증](IMPLEMENTATION-VALIDATION-POLICY.md): P1~P8 소스 수용 후 P9 전체 검증. 기존 workflow와 필수 검사 변경 없음. 알려진 관련 결함, 필수 검증 실패 및 권리 차단 이관으로 우회 금지. 이관은 실제 PASS가 아님.
