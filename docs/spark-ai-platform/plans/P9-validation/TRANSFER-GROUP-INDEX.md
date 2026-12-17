@@ -33,3 +33,11 @@
 | RA-13 | P5.4, P8.4 |
 | RA-14 | P5.4, P8.4 |
 [원 그룹 P1~P4](TRANSFER-GROUPS-P1-P4.md), [원 그룹 P5~P8](TRANSFER-GROUPS-P5-P8.md). 572/572 원 행 owner/ID/주요 목적지 일치 확인(Phase 1은 원문의 공통 P9.1/2 명시 적용). 보충 actual route는 원 수용 문서 및 child 조건에서 -5.9/-6에 전수 확인. P9.1은 전체 인벤토리의 variant 분류/완전성 검증을 담당하지만 P9.2~6 전용 시험을 P9.1에서 실행하지 않는다. 모든 계획 원문 및 과거 FAIL 보존. -6 의미적 누락/조건 전수, -7 구조/실행 가능성, 실제 P1부터 test assets와 result ledger 누적.
+
+## 실제 Child 이관 등록 (계획 인벤토리와 별도)
+
+| Owner | 원 그룹 | 등록 variant | 근거 / 상태 |
+|---|---:|---:|---|
+| P1.1 | 11 | 64 | [이관/소비 계약](../P1-core/P1.1-recipe-schema/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 원장](../../../../tests/manifest/p9/p1.1-rc-transfer.json), TEST_DEFERRED / P9 NOT_RUN, child 최종 수용 전 |
+
+원 572 그룹 총계/원문 불변. 실제 variant는 의미 단위 등록으로 test method 수와 다르며 P9에서 full collection/selector 검증 및 원 조건 대조 필요.

@@ -10,3 +10,7 @@
 
 ## 시험/잔여
 tests/unit/test_recipe_evidence.py 11개 method, exact PASS/FAIL, upstream/heuristic/합성 cross-provenance, NOT_RUN, 10개 identity 차이, scope/N/A/누락, malformed/redaction, recipe change 및 receipt independence, no-I/O, revision guard/forged/current policy. 기존 32개 포함 43 tests 기대. 명령 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_recipe*.py' -v. 신규 CI/log 확인 전 NOT_RUN. RC-03/04/07/09/11 핵심 범위, RC-10 port만. 4B: 원 RC-01~11 variant/이관 등록부, 최소 실행과 남은 원 variant, exact source/CI와 목적지 및 권리/승인 조건 기록; P1.2 signature 전달. 체크 4 미완료. SOURCE_ONLY / 전체 CPU SKIPPED_BY_POLICY / 실제 GB10 NOT_RUN / 운영 NOT_CERTIFIED / R-03 UNKNOWN/G7 유지.
+
+## 2026-12-18 원격 검증 및 4A 수용
+
+구현 head 18d8bbbf9e233cde83cae57a1d72e2c9eff027b4, tree a47eeb2c352b3865c9923f35b16b9a3168d1be68, [CI 50078666862](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50078666862) SUCCESS. policy job 154393111273 step 9, 43 methods 모두 ok, Ran 43 tests in 0.221s / OK(11 신규+32 기존), 기존 문서/경로/정책/layout/명시 revision/문법 모두 SUCCESS. SA08-F05 15 refusal cases, valid ref/omitted revision OK. 선택 job 2개 조건부 skipped. 로컬 직접 실행 NOT_RUN, runner Ubuntu 24.04 image 20261129.29.1, Python 상세 버전 별도 출력 없음. 자체 검토: exact receipt MATCHED와 PASS 구분, FAIL 보존, missing/NA/level/provenance fail closed, guard는 reparse+exact compare, persistence/atomic authority 없음. 단일 receipt로 V8 인증/실제 readiness 부여하지 않음. [4B 이관 및 소비 계약](../../plans/P1-core/P1.1-recipe-schema/TRANSFER-AND-CONSUMER-HANDOFF.md). 체크 4 수용 근거, 최종 SOURCE_VERIFIED 및 P9 full acceptance 아님.
