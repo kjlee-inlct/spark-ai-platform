@@ -25,3 +25,6 @@ P0.8-7 C8(P8) 실행 계획 제한 명시 검토, 누적 35/41 child. 기존 49/
 
 ## 2026-12-17 P0.8-7 C9-A
 P0.8-7 C9-A(P9.1/2) 제한 명시 정적 검토, 누적 37/41 child. 입력 923ee8923e64ec3b2349ddefa7d386055166fdac / CI 49993771550 SUCCESS. 기존 15/15 blob 일치, 예정 5 경로 부재, VL16/IV22 계획 및 원 572/572 owner+ID+주요 route EXACT(35 owner, 550 raw ID). 외부 watchdog·독립 수집·reaper/owned containment·ci-local worktree 경계 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C9-B P9.3~9.6. [검증](../plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P9-A.md). 신규 제품/시험 실행 없음.
+
+## 2026-12-17 P0.8-7 C9-B
+P0.8-7 C9-B(P9.3~9.6) 제한 명시 정적 검토, C 전체 41/41 child. 입력 a917548055c026664d6aaf3c1269a81e00b877dd / CI 49998575276 SUCCESS. 기존 32/32 pin 발생 일치, 신규 명시 시험 4 경로 부재, P9 자체 134/134 고유 ID 및 주요 실기 route 15/11/71/16 확인. 장비 identity·승인 만료/stop·측정 오염·복구 및 최종 증거 경계 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 D. [검증](../plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P9-B.md). 신규 제품/시험 실행 없음.

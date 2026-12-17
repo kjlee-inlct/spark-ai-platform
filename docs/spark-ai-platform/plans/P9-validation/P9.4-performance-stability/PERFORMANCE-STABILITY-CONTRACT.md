@@ -49,3 +49,6 @@ On drift, telemetry deadline, pressure/headroom/thermal/power/queue/budget/quali
  
 ## 5. Evidence
 Ledger binds source/tree, workload/spec, target/engine/recipe/generation, environment, approval, run/item/variant/attempt, exact command/env/timeout, expected/actual counts/events/metrics, quality rubric/results, telemetry samples and gaps, comparability decision, raw protected evidence digest, effects and abort/recovery. Historical FAIL immutable, rerun new attempt; changes invalidate affected evidence. P9.5 receives retained resources and recovery constraints; P9.6 exact final scope/affected rerun. Actual results NOT_RUN, operational certification NOT_CERTIFIED.
+
+## P0.8-7 C9-B 측정 경계
+C9-A synthetic runner guard 적용. 관측기/clock identity, resolution 및 measurement overhead/coverage를 사전 기록한다. flush 거절/미확인 cache, measurement drift, partial/invalid attempt는 원인과 함께 ledger 보존; 새 표본으로 대체하여 실패·분모 은폐 금지. 승인 만료/철회 시 새 부하 중지, 기존 승인된 bounded settlement만 수행하고 terminal/retained witness 또는 operator escalation 기록. [검증](../../P0.8-phase-closure/EXECUTION-VERIFICATION-P9-B.md).

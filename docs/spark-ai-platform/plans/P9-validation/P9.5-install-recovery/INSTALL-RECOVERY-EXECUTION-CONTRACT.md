@@ -38,3 +38,6 @@ Record backup elapsed and consistency point, restore/recovery elapsed from defin
 
 ## 5. Evidence and P9.6 handoff
 Bind owner/group/variant/stage/attempt, trial/source/tree/release, host/install/old-new generations, artifact/profile/config/schema/manifest hashes, command/env/limits/approval/rights, intent and receipt per step, expected/actual/rc/count/time, exact backup/restore verification scope, protected before/after/absence, recovery and RPO/RTO with uncertainties, redacted evidence digest and location. Do not export secrets or private raw paths. Source Git mirrors/protected tags/Bundle remain excluded; R-03 restore UNKNOWN preserved. Historical failure immutable; corrective commit reruns affected scope with new attempts. P9.6 exact final SHA and evidence, release/main/tag/deployment separate. Actual NOT_RUN/NOT_CERTIFIED.
+
+## P0.8-7 C9-B 복구 경계
+C9-A synthetic runner guard 적용. 각 write/restore/cleanup 직전 승인·lease·exact target identity, mount/경로·ref graph를 다시 대조한다. isolated restore destination이 symlink/bind mount 등을 통해 production과 alias하지 않는다는 긍정 증거 필요. 변경/만료/철회/UNKNOWN이면 추가 mutation 금지, 사전 승인된 bounded safe settlement 또는 operator escalation; rollback/cleanup 자동 승인 금지. [검증](../../P0.8-phase-closure/EXECUTION-VERIFICATION-P9-B.md).
