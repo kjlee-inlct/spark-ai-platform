@@ -6,7 +6,7 @@
 |---|---|---|
 | A | 실제 50개 계획 본문, 41 child, 등록/순서/라우팅, 직접 링크, 상대 경로, 상태/문서 크기 | 구조 PASS(정정 포함) |
 | B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | DONE_WITH_LIMITATIONS 50/50, [B1 P1](SOURCE-VERIFICATION-P1.md) / [B2 P2](SOURCE-VERIFICATION-P2.md) / [B3 P3](SOURCE-VERIFICATION-P3.md) / [B4 P4](SOURCE-VERIFICATION-P4.md) / [B5 P5](SOURCE-VERIFICATION-P5.md) / [B6 P6](SOURCE-VERIFICATION-P6.md) / [B7 P7](SOURCE-VERIFICATION-P7.md) / [B8 P8](SOURCE-VERIFICATION-P8.md) / [B9 P9](SOURCE-VERIFICATION-P9.md) 제한 명시 완료, 다음 C |
-| C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | IN_PROGRESS 4/41 — [C1 P1](EXECUTION-VERIFICATION-P1.md), 다음 C2 P2 |
+| C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | IN_PROGRESS 8/41 — [C1 P1](EXECUTION-VERIFICATION-P1.md), [C2 P2](EXECUTION-VERIFICATION-P2.md), 다음 C3 P3 |
 | D | 대화 없는 재개, 실패/충돌/외부 갱신·보존/복원, READY/CHANGE_REQUIRED/BLOCKED 시나리오 | TODO |
 | E | 발견 정정 및 정확 최신 근거/CI, -7 전수 수용과 -8 인계 | TODO |
 
@@ -50,3 +50,5 @@ B9 P9 누적 50/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P9.md)
 
 ## C 진행 기록
 P0.8-7 C1(P1) 계획 실행 가능성 제한 명시 검토, 4/41 child. 신규 예정 42 경로 부재, 기존 16/16, 원 29 그룹/4 owner P9.1/2 대조. 입력 75d791b1a496568e273141cb15cf78c2adb348d3 / CI 49971568273 SUCCESS. 빈 suite/격리 subprocess/고정 base·inventory 조건 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C2 P2.1~2.4. [검증](EXECUTION-VERIFICATION-P1.md).
+
+P0.8-7 C2(P2) 실행 계획 제한 명시 검토, 누적 8/41 child. 기존 18/18, 신규 예정 41 경로(정정 전 40 + package 1) 부재, 원 39 그룹/4 owner 및 주요·보충 이관 확인. 입력 f79fd589b6da87f64677927f9219bc95a20f2361 / CI 49975069001 SUCCESS. package/경로/runner·selector 및 격리 안전 조건 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C3 P3.1~3.5. [검증](EXECUTION-VERIFICATION-P2.md).

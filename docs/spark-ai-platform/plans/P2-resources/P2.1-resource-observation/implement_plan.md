@@ -30,7 +30,7 @@
 | 신규 | tests / fixtures / p2 / observations/ — synthetic meminfo/SMI/cgroup/disk/identity/ATS/PLE 및 malformed/partial |
 | 신규 | tests / unit / test_resource_observation.py, test_resource_freshness.py, test_resource_ownership.py |
 | 신규 | tests / contract / test_resource_observation_contract.py — P1 port/synthetic scope & no side effect |
-| 기존 확인 | lanes / boxmem.py, engine-preflight.sh, flash-ats-check.sh; dashboard / cockpit.py; systemd / qwen38-flash-launch.sh.template; tests / test_boxmem.py, test_layout.py |
+| 기존 확인 | lanes / boxmem.py, lanes / engine-preflight.sh, lanes / flash-ats-check.sh; dashboard / cockpit.py; systemd / qwen38-flash-launch.sh.template; tests / test_boxmem.py, tests / test_layout.py |
 | 문서 | SA-04/05 기존 근거/인덱스, 계획/상태/Task/log/라우팅/인계 |
 - [ ] P1 실제 수용/통합 및 P2 READY, 최신 source/권리/F02/F11/SA-04/05 및 P1 타입·error/identity 계약 대조.
 - [ ] typed fields/source units, bounded parser·scope 및 scripted fake input 구현.

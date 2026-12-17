@@ -27,12 +27,12 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 ## 4. 예정 구현 파일 및 순서
 | 구분 | 예정 경로 / 책임 |
 |---|---|
-| 신규 | core/storage/artifact_identity.py, path_policy.py — typed scoped locator/manifest/identity 및 검증 |
+| 신규 | core/storage/__init__.py, artifact_identity.py, path_policy.py — typed scoped locator/manifest/identity 및 검증 |
 | 신규 | core/storage/ple_policy.py — capability/PLE plan/demand, prepare/mount evidence only |
 | 신규 | core/storage/inventory.py, accounting.py — typed refs/FS/disk bytes/inodes/quota, pure budget |
 | 신규 | core/resources/reservation.py, release.py — immutable transitions/stable evaluator |
 | 확장 예정 | core/resources/admission_ports.py (P2.2), memory_policy.py, P2.1 observation ports — 합성 proposal/typed release input, 기존 API와 호환 확인 |
-| 신규 | tests/unit/test_ple_policy.py, test_storage_accounting.py, test_artifact_identity.py, test_reservation.py, test_release.py; tests/contract/test_resource_admission_contract.py; tests/fixtures/p2/storage 및 reservations |
+| 신규 | tests/unit/test_ple_policy.py, test_storage_accounting.py, test_artifact_identity.py, test_reservation.py, test_release.py; tests/contract/test_resource_admission_contract.py; tests/fixtures/p2/storage 및 tests/fixtures/p2/reservations |
 | 문서 | 관련 SA/위험/F01/F02/F11 및 P3.1~3.3/P5/P8 소비 계약, 시험 이관 register |
 - [ ] 최신 P2.1/2.2 소스/CI 및 type/ownership/revision/estimate/plan/clock 확인, SA-04/05/01/02 및 F01/F02/F11·권리·원본 delta 대조.
 - [ ] scoped path/manifest/inventory reader 계약, capability 검증과 PLE 전략·read-only 계획, logical/allocated/resident 분리.
