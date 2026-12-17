@@ -41,3 +41,5 @@
 | P1.1 | 11 | 64 | [이관/소비 계약](../P1-core/P1.1-recipe-schema/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 원장](../../../../tests/manifest/p9/p1.1-rc-transfer.json), TEST_DEFERRED / P9 NOT_RUN, child 최종 수용 전 |
 
 원 572 그룹 총계/원문 불변. 실제 variant는 의미 단위 등록으로 test method 수와 다르며 P9에서 full collection/selector 검증 및 원 조건 대조 필요.
+
+- P1.1 체크 5 [보충 실행 원장](../../../../tests/manifest/p9/p1.1-rc-review-receipt.json): 기존 원장 11/64 및 역사적 43 method 유지, 수정 head 48 method PASS와 신규 5개 대표 시험 연결. 전체 P9 NOT_RUN, 최종 source acceptance는 체크 6.

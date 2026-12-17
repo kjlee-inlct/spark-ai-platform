@@ -76,3 +76,7 @@ SA-03 REVIEWED (P0.6-2의 엔진 공통 helper와 기존 준비 경계). 실제 
 
 ## P0.7-7 마감 (2026-12-15)
 입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: vLLM/llama.cpp 독립 합성 fixture, ENGINE 10개 연산/EA-01~12, typed plan/observe/probe 및 CA01~08 호환 경계. 실제 runtime·artifact 준비는 P2/P3/P5/P8. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-18 P1.1 체크 5 — 구현 범위 검토
+
+기존 vLLM unit L77–120 및 GGUF installer L99–139 고정 blob 직접 재조회 일치. identity.py의 model/auxiliary scope, GGUF split, safetensors index, exact revision 및 streamed hash 검증은 합성 범위. Reader cleanup RV01/02 정정 및 좁은 계약 시험 PASS. 실제 adapter 10개 연산, PLE/mmproj/non-text 지원, native/profile mapping은 P1.2/1.3/1.4, 실제 provider·runtime은 P2/P3/P5/P8 책임. 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795, CI 50089669007 SUCCESS / 48 tests OK. [소스 검토·원본·계약 근거](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md), [P1.1 계획](../../plans/P1-core/P1.1-recipe-schema/implement_plan.md). 기존 정적 분석/권리/위험/실패 상태 유지, 운영 NOT_CERTIFIED. 상세 결과는 별도 근거에서 관리한다.

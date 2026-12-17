@@ -19,3 +19,7 @@
 | core.contracts.recipe_provider: RecipeProvider.resolve(alias), get_by_digest(digest) -> Result[ValidatedRecipe]; guard_revision(active, candidate, policy, extensions) -> Result[RevisionDecision] | no write/activation/lease. Alias collision 명시 오류, exact digest 반환 또는 실패. P1.3 legacy fake, P5 durable atomic guard/실제 현재 revision 재확인 및 history uniqueness. IDENTICAL/NEW_REVISION은 승인 아님. |
 
 P1.2 [계획](../P1.2-engine-contract/implement_plan.md), P1.3 [계획](../P1.3-lane-adapters/implement_plan.md), [모듈 경계](../../P0.7-p1-scope/P1-MODULE-BOUNDARIES.md). 실제 consumer를 작성하는 시점에 위 signature와 기존 계약을 대조하고 필요한 변경은 근거/영향/시험 기록. P1.2 착수 전 P1.1 최종 PR merge 및 develop CI 필수. 기존 실행 경로 변경·실제 model/image/download/권리 해제 없음.
+
+## 3. 체크 5 변경 및 검증 보충
+
+[보충 실행 원장](../../../../../tests/manifest/p9/p1.1-rc-review-receipt.json) 및 [소스 검토](../../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md): 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / CI 50089669007 SUCCESS / 48 methods OK. 원 64 variants 및 역사적 43 method 기록 불변. ArtifactReader 반환 ArtifactRead의 chunks 및 별도 iterator 정리 책임은 verifier에 있으며, invalid response type 및 반환 전 resource는 provider 책임. 미진입 generator body에 이미 획득한 resource 해제를 의존하지 않는다. 실제 provider는 이 계약과 bounded read/no-follow/TOCTOU를 별도로 검증한다. 신규 5개 method는 RC-03/04/08/09/11에 대표 근거로만 연결하며 전체 variant PASS나 운영 승인을 뜻하지 않는다.

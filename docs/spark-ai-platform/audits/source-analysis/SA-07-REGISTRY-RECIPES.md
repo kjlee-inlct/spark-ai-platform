@@ -89,3 +89,7 @@ SA-07 REVIEWED (P0.6-2 Registry/Recipe identity 및 read-only 설정 관측의 �
 
 ## P0.7-7 마감 (2026-12-15)
 입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: strict schema/digest/trust 및 RC-01~11, manifest/unknown/alias·receipt 분리. 실제 Registry import/activation은 P5. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-18 P1.1 체크 5 — 구현 범위 검토
+
+dashboard/recipes.py L351–445 고정 blob 직접 재조회 일치. GAP01/02의 strict schema/immutable digest/manifest 및 GAP04의 pure revision guard, GAP05의 exact receipt binding을 합성 시험으로 검증. 기존 legacy validate와 registry/activation/alias 조회 변경 없음. GAP03 actual presence/readiness, GAP01 alias·native profile 및 GAP04 durable registry, GAP05 actual evidence는 P1.2/1.3/1.4/P3/P5/P6에 남음. 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795, CI 50089669007 SUCCESS / 48 tests OK. [소스 검토·원본·계약 근거](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md), [P1.1 계획](../../plans/P1-core/P1.1-recipe-schema/implement_plan.md). 기존 정적 분석/권리/위험/실패 상태 유지, 운영 NOT_CERTIFIED. 상세 결과는 별도 근거에서 관리한다.
