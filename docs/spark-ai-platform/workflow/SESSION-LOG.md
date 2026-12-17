@@ -72,3 +72,5 @@ P0.7 PR #8 MERGED, develop 4c59987b62eb156a2bba320f8767c4088ffc1c35 / CI 4938390
 2026-12-17 P0.8-7 C9-A P9.1/2 실행 계획 검토 37/41, 다음 C9-B P9.3~9.6. [검증](../plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P9-A.md), [상세](SESSION-LOG-P0.8-05.md).
 
 2026-12-17 P0.8-7 C9-B P9.3~9.6 실행 계획 검토, C 41/41 제한 명시 완료, 다음 D. [검증](../plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P9-B.md), [상세](SESSION-LOG-P0.8-05.md).
+
+2026-12-17 P0.8-7 D 시나리오 18/18 제한 명시 검토, 다음 E. [검증](../plans/P0.8-phase-closure/AUTONOMOUS-SCENARIO-VERIFICATION.md), [상세](SESSION-LOG-P0.8-05.md).

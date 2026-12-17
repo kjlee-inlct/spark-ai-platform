@@ -1,6 +1,6 @@
 # 자율 개발 판단 및 Phase 전환 검토 규칙
 
-상태: ACTIVE (사용자 요청 2026-12-15, P0.8 준비 문서). 적용: 모든 Agent, P0.8 계획 수립 및 P1~P8 실제 개발·향후 유지보수. 근거: [Git 정책](GIT-WORKFLOW.md), [검증 게이트](VERIFICATION-GATES.md), [CI 정책](CI-POLICY.md), [문서 규약](DOCUMENTATION-STANDARD.md), [원본·참고 갱신 정책](../UPSTREAM-POLICY.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). 현재 작업의 승인 범위와 사용자 보류 지시가 우선하며 이 문서 자체는 실제 장비 실행·백그라운드 작업·권한 확대를 승인하지 않는다. 새로운 구현 Task ID나 매 Phase 별도 검토 PR을 기본적으로 추가하지 않는다.
+상태: ACTIVE (사용자 요청 2026-12-15, P0.8 준비 문서). 적용: 모든 Agent, P0.8 계획 수립 및 P1~P9 실제 개발·검증 및 향후 유지보수. 근거: [Git 정책](GIT-WORKFLOW.md), [검증 게이트](VERIFICATION-GATES.md), [CI 정책](CI-POLICY.md), [문서 규약](DOCUMENTATION-STANDARD.md), [원본·참고 갱신 정책](../UPSTREAM-POLICY.md), [P0.8 계획](../plans/P0.8-phase-closure/implement_plan.md). 현재 작업의 승인 범위와 사용자 보류 지시가 우선하며 이 문서 자체는 실제 장비 실행·백그라운드 작업·권한 확대를 승인하지 않는다. 새로운 구현 Task ID나 매 Phase 별도 검토 PR을 기본적으로 추가하지 않는다.
 
 ## 1. 목표 및 자율 진행 경계
 

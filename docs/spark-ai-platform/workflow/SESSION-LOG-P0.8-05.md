@@ -28,3 +28,6 @@ P0.8-7 C9-A(P9.1/2) 제한 명시 정적 검토, 누적 37/41 child. 입력 923e
 
 ## 2026-12-17 P0.8-7 C9-B
 P0.8-7 C9-B(P9.3~9.6) 제한 명시 정적 검토, C 전체 41/41 child. 입력 a917548055c026664d6aaf3c1269a81e00b877dd / CI 49998575276 SUCCESS. 기존 32/32 pin 발생 일치, 신규 명시 시험 4 경로 부재, P9 자체 134/134 고유 ID 및 주요 실기 route 15/11/71/16 확인. 장비 identity·승인 만료/stop·측정 오염·복구 및 최종 증거 경계 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 D. [검증](../plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P9-B.md). 신규 제품/시험 실행 없음.
+
+## 2026-12-17 P0.8-7 D
+P0.8-7 D 정적 시나리오 검토 완료(제한 명시), 정상/실패/전환/외부 갱신·복원 18개 시나리오. 입력 181af398fe3b4535d2d0c6e1a6bdcfc4b38c3a78 / CI 50007202557 SUCCESS. develop/base 일치, ahead 99/behind 0, R-01/02 관측 동일, R-03 404 UNKNOWN. 정책의 P9 적용 및 현재 16 checkpoint/41 child 표기, 모호한 CI 차단 범위 보강. 실제 P1 착수 BLOCKED(현 Phase 미통합), 복원/제품/실기 NOT_RUN, 운영 NOT_CERTIFIED. -7 미체크/14/16, 다음 E. [검증](../plans/P0.8-phase-closure/AUTONOMOUS-SCENARIO-VERIFICATION.md). 상태 이력 C8~C9 원문 분할, 신규 제품/시험 실행 없음.

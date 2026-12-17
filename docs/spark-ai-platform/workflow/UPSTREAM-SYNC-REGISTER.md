@@ -38,3 +38,6 @@ R-01/R-02는 이번 읽기 결과에서 직전 관측과 같은 ref다. R-03의 
 ## 후속 갱신 및 Port Mapping
 
 새 관측마다 repo/ref, 관측 시간 및 결과, old/new SHA, ancestry/compare 범위, 변경별 exact source/path/blob/줄 또는 patch, F/SA/계약/시험/권리, 판정 및 근거, 책임/보류/재검토 조건, 실제 대상 path/commit 및 검증/rollback을 기록한다. 관측 SHA를 검토 경계나 채택 SHA로 자동 이동시키지 않는다. 승인된 실제 포팅 시에만 PR/merge SHA 및 exact CI/시험/검토/권리 결과 추가; 현재 모든 신규 포팅 결과 NONE/NOT_RUN. 변경 또는 실패 시 기존 정책과 활성 Task 보호, 별도 승인된 sync PR 및 non-force correction/revert. 장비 설치/재시작/삭제/릴리스는 P8/P9 별도 승인. -7에서 정상/신규/이력 변경/404/충돌/CI 실패 및 대화 없는 재개를 문서 검증한다.
+
+## 2026-12-17 P0.8-7 D 관측 갱신
+입력 181af398fe3b4535d2d0c6e1a6bdcfc4b38c3a78 / CI 50007202557 SUCCESS. GitHub main commit 조회: R-01 403c88ea909ef70b83cfe1df20039c2a40acfd0b 및 R-02 6062680394b43e487a175c55c877350929fad2b6 이전 관측과 동일, R-03 HTTP 404 UNKNOWN. 관측/검토/채택 경계 불변, 포팅 NONE, 기존 5 후보 및 권리/보존 제한 유지. 실제 private mirror/Bundle/전체 객체 재검증 NOT_RUN. [D 시나리오](../plans/P0.8-phase-closure/AUTONOMOUS-SCENARIO-VERIFICATION.md).

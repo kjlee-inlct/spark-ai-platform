@@ -1,6 +1,6 @@
 # 외부 원본 소스 보존·복원 및 변경 비교 정책
 
-상태: ACTIVE (정책). 실제 private mirror 3/3 및 고정 보호 tag/commit 4/4 원격 확인(SOURCE_REF_VERIFIED); R-01/R-02 로컬 Bundle 복원 PASS는 사용자 실행 출력, R-03 후속 Bundle/복원 UNKNOWN. 전체 객체·체크섬·서버 보호 설정의 독립 검증 미실행. [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md)를 현재 상태의 기준으로 사용한다. 2026-12-15 사용자 요청. 관련 Task: P0.8 및 이후 P1~P8/유지보수. [Upstream 정책](../UPSTREAM-POLICY.md), [연구 인덱스](../research/README.md), [출처 pin manifest](../audits/external-repository-pins.json), [갱신 계획](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md). 이 문서는 외부 소스 원본의 지속 비교 가능성을 규정한다. 실제 소스 복제/저장소 생성/외부 전송, artifact 다운로드, 운영·자동화 활성화는 이 정책 커밋으로 승인하거나 실행하지 않는다.
+상태: ACTIVE (정책). 실제 private mirror 3/3 및 고정 보호 tag/commit 4/4 원격 확인(SOURCE_REF_VERIFIED); R-01/R-02 로컬 Bundle 복원 PASS는 사용자 실행 출력, R-03 후속 Bundle/복원 UNKNOWN. 전체 객체·체크섬·서버 보호 설정의 독립 검증 미실행. [최신 보존 상태](UPSTREAM-ARCHIVE-STATUS.md)를 현재 상태의 기준으로 사용한다. 2026-12-15 사용자 요청. 관련 Task: P0.8 및 이후 P1~P9/유지보수. [Upstream 정책](../UPSTREAM-POLICY.md), [연구 인덱스](../research/README.md), [출처 pin manifest](../audits/external-repository-pins.json), [갱신 계획](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md). 이 문서는 외부 소스 원본의 지속 비교 가능성을 규정한다. 실제 소스 복제/저장소 생성/외부 전송, artifact 다운로드, 운영·자동화 활성화는 이 정책 커밋으로 승인하거나 실행하지 않는다.
 
 ## 1. 정책 수립 당시 보존 상태와 최초 복구 기준 (역사적 기록)
 
@@ -76,7 +76,7 @@ P0.8-6의 예정 [UPSTREAM-SYNC-REGISTER.md] 경로(workflow/UPSTREAM-SYNC-REGIS
 
 ## 5. P0.8 수용과 실행 제한
 
-[갱신 계획](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md)에 -1 보존/접근 실태, -2 분석 연결 및 delta, -3 권리/접근/장치 차단, -4 보존 방식·위치·권한·복원 기준과 실제 구축 담당/시점, -5.n 필요한 영향, -6 Manifest/추적, -7 정상·오류·복원 비교 시나리오, -8 준비도 및 착수 차단 판정을 배치한다. 실제 장치가 필요하면 승인 및 검증 책임/정확 수행 시점을 명시한다. P0.8 종료를 위해 모든 저장소를 무조건 복제하거나 권리를 해제하지 않는다. 반대로 미구축/미복원을 준비 완료로 위장하지 않는다. 필요한 원본 보존·비교 근거가 확보되지 않은 후속 채택은 차단하며 P1 착수와 Phase 0 종료에 필요한 조건은 별도로 평가한다. 계획 확정과 물리 보존/복원 시험 성공은 독립 결과로 기록한다. 기존 15개 체크포인트/35개 Child 및 별도 운영 승인 유지.
+[갱신 계획](../plans/P0.8-phase-closure/UPSTREAM-REVIEW-PLAN.md)에 -1 보존/접근 실태, -2 분석 연결 및 delta, -3 권리/접근/장치 차단, -4 보존 방식·위치·권한·복원 기준과 실제 구축 담당/시점, -5.n 필요한 영향, -6 Manifest/추적, -7 정상·오류·복원 비교 시나리오, -8 준비도 및 착수 차단 판정을 배치한다. 실제 장치가 필요하면 승인 및 검증 책임/정확 수행 시점을 명시한다. P0.8 종료를 위해 모든 저장소를 무조건 복제하거나 권리를 해제하지 않는다. 반대로 미구축/미복원을 준비 완료로 위장하지 않는다. 필요한 원본 보존·비교 근거가 확보되지 않은 후속 채택은 차단하며 P1 착수와 Phase 0 종료에 필요한 조건은 별도로 평가한다. 계획 확정과 물리 보존/복원 시험 성공은 독립 결과로 기록한다. 최초 정책 수립 당시 15개 체크포인트/35개 Child; 이후 P9 추가로 현행 16개/41개. 기존 조건 및 별도 운영 승인 유지.
 
 ## 초기 구축 시도 및 차단 이력 (2026-12-15 사용자 요청)
 [원본 보존 실행 절차](UPSTREAM-ARCHIVE-RUNBOOK.md)와 로컬 archive 도구를 연결한다. 사용자 승인된 원본 보존 작업을 시도했으나 실제 Git 네트워크 DNS 차단 및 독립 비공개 저장소 생성/Push 도구 부재. R-03 권리 원문/범위 게이트 유지. 실제 source archive/bundle 미생성, 격리 합성 시험 PASS만 별도 기록. 당시 실제 private 보관 위치 및 실행 결과는 운영자 환경에서 확인할 필요가 있었다. 이후 구축 결과는 아래 최신 기록을 따른다. 최초 최소 bundle 복원 검사는 권장하며 생략 시 NOT_RUN; 제품·실기 시험과 무관. 이전 정책의 실제 검증 요구와 미확인 상태는 유지.
