@@ -5,6 +5,9 @@ Status: TODO. Dependencies: P0.8 (includes P0.7). Scope: SOURCE_ONLY unless sepa
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RC/EA/LG 핵심 검사, 29그룹 상세 P9.1/2. P1.4 harness/manifest 및 최소 검증·이관, P2 READY 평가 유지. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
 
+## P0.8-7 C1 사전 실행 검토
+[실행 가능성 검증](../P0.8-phase-closure/EXECUTION-VERIFICATION-P1.md)의 C1-01~03을 각 child 실행 전에 적용한다. 최소 관련 case/variant 수집 및 nonzero count, 필수 skip/timeout 확인, exit 0 단독 수용 금지. 제품 부작용 spy와 검토된 격리 테스트 subprocess 구분, 실제 base/inventory Git 객체와 임시 report 경로 확인. 원 시험/합격 조건 및 권리·승인 범위 유지.
+
 ## Goal
 Introduce versioned recipe schema and engine adapter without breaking lanes.
 

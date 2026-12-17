@@ -52,7 +52,7 @@ repo-relative 예정 경로(신규 파일 미생성).
 | 신규 | tests / fixtures / p1 / legacy/ — source-bound golden inventory 및 자체 작성 fake note/unit/observation, 실제 secrets 없음 |
 | 신규 | tests / unit / test_legacy_catalog.py, test_legacy_profiles.py, test_legacy_observation.py |
 | 신규 | tests / contract / test_legacy_provider_contract.py, test_legacy_compatibility.py |
-| 기존 확인 | lanes / lane_registry.py, boxmem.py, switch-model.sh, install.sh, dashboard / recipes.py, cockpit.py, lifecycle.py — 변경 없는 호환 baseline |
+| 기존 확인 | lanes / lane_registry.py, lanes / boxmem.py, switch-model.sh, install.sh, dashboard / recipes.py, cockpit.py, lifecycle.py — 변경 없는 호환 baseline |
 | 기존 회귀 | tests / test_lane_registry.py, test_boxmem.py, test_patch_yarn.py, test_patch_kv.py, test_layout.py; 검사 변경은 실제 필요 근거가 있을 때만, P1.1/1.2 root package 허용 상태 재확인 |
 | 문서 | SA-03/07/11 상세·Lane/CA/CD 지도 변경 근거, task/plan/CURRENT/status/log/라우팅/인계 |
 - [ ] 선행 P1.2 실제 통합/CI 및 P1.1/1.2 타입·권리/SA/F01/F03, 최신 source pins/delta 확인. 기존 22/29/8 기준에서 변경이 있으면 원인·영향 기록, 기준을 silent overwrite하지 않음.
