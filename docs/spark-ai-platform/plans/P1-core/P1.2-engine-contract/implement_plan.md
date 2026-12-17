@@ -1,6 +1,6 @@
 # P1.2 — Engine 계약 및 독립 합성 Fixture
 
-상태 IN_PROGRESS 1/6 / P0.8-5.1 부분 B 상세 계획, 실제 구현 NOT_RUN. Parent P1; P1.1 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft; CI 49490370878 FAILURE(task.md 행 형식), 본 checkpoint에서 정정. 예약 branch feat/p1.2-engine-contract, PR 제목 [P1.2] feat: 엔진 계약 및 Fixture, base develop, 선행 P1.1 PR 번호는 실제 착수 시 확인. (계획 당시 신규 branch/PR 미생성). 2026-12-18 P1.1 통합 검증 완료, 실제 branch 생성 및 착수 입력 확인. [착수 근거](START-READINESS.md). PR #11 Draft, 신규 구현/시험 NOT_RUN.
+상태 IN_PROGRESS 1/6 / P0.8-5.1 부분 B 상세 계획, 실제 구현 진행 중. Parent P1; P1.1 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft; CI 49490370878 FAILURE(task.md 행 형식), 본 checkpoint에서 정정. 예약 branch feat/p1.2-engine-contract, PR 제목 [P1.2] feat: 엔진 계약 및 Fixture, base develop, 선행 P1.1 PR 번호는 실제 착수 시 확인. (계획 당시 신규 branch/PR 미생성). 2026-12-18 P1.1 통합 검증 완료, 실제 branch 생성 및 착수 입력 확인. [착수 근거](START-READINESS.md). PR #11 Draft, 체크 2A 시험 PASS, 체크 2B CI PENDING.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — 두 fixture distinct validator/plan 대표 정상(EA-03/05), wrong family/extension(EA-11), owner/generation/health mismatch(EA-06/07/08/09), EA-12 side effect 및 변경 관련 필수 안전 검증. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -47,7 +47,7 @@ P1.3 legacy 선언/읽기 전용 provider, P2 estimate/observation, P3 single Ru
 위 argv는 synthetic 논리 token이며 운영 명령 아님. 허용 enum 및 positive int context/concurrency/slots, GMU 1..10000 bp 범위; family별 검증 및 allowlisted field→token builder만. arbitrary option passthrough 금지. 실제 vendor capability/slot guarantee 아님. 2 shard/4 part/draft 자체 생성 bytes, 독립 hashlib expected manifest 및 corruption/missing 변형; 실제 format parsing 인증 아님. 서로 다른 concrete validator와 builder, 공통 값/ports만 공유. 합성 namespace는 다운로드 대상이 아니며 scripted observations/transport 및 fail-on-call real executor/network/secret/write spies 사용. 두 capability matrix는 의도적으로 서로 다른 SUPPORTED/UNSUPPORTED/UNKNOWN을 포함.
 
 ## 5. 예정 파일·구현 순서
-경로는 repo-relative 예정, 제품 파일 미생성.
+경로는 repo-relative 계획; 공통 계약 파일 구현, family별 구현은 후속.
 | 구분 | 경로 / 책임 |
 |---|---|
 | 신규 | core / contracts / engine.py — Protocol, common types |
@@ -97,3 +97,5 @@ P08-C01/R01-DELTA-05: EA-02/03/05/11 media capability/UNKNOWN/UNSUPPORTED, no ra
 2026-12-18 체크 1 DONE(착수 입력). 다음 체크 2. 신규 제품 구현/시험 NOT_RUN; PR #11 Draft.
 
 2026-12-18 체크 2A 부분 진행: [공통 값 및 주입 경계](../../../evidence/P1.2/2026-12-18-COMMON-VALUES.md). 체크 2A 공통 값/identity/freshness/port/dispatch 및 9개 단위시험 작성, CI PENDING(신규 head 미조회). 다음 2B immutable LaunchPlan/StopPlan, artifact binding, health/generation/metric 자료형 및 10연산 Protocol/guard 구현·검증. 체크 2 미완료, 전체 1/6.
+
+2026-12-18 체크 2B: 체크 2A CI 50161673418 SUCCESS (Engine 9, Recipe 48 tests OK). 체크 2B 공통 plan/evidence/10연산 Protocol 및 guarded provider 구현, 신규 12개 method 작성; exact CI PENDING. 전체 1/6, 체크 2는 2B 필수 CI 확인 후 수용. 다음 체크 3 vLLM. [2B 근거](../../../evidence/P1.2/2026-12-18-COMMON-PLANS-PORTS.md).

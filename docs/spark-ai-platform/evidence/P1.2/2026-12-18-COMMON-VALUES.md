@@ -9,3 +9,5 @@
 - 시험: tests/unit/test_engine_contract.py의 9 method, EA-02/04/06/11/12 일부 대표. 명령 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -v. 기존 Recipe 시험 및 안전/경로/문법 검사 유지. 신규 실제 CI 실행 결과 미확인(PENDING); 로컬 실행 NOT_RUN. 9는 작성한 method 수이지 실행 수 아님. 전체 원 EA 및 RC 이관/검증은 후속.
 
 다음 2B: immutable LaunchPlan/StopPlan과 exact artifact manifest binding, typed health/generation/metric, bounded provider 전후 검사 및 10연산 Protocol. 체크 2 미체크. 실제 GPU/운영/권리 미변경, R-03 UNKNOWN/G7, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+
+2026-12-18 실제 2A CI 50161673418 SUCCESS, 정확 head 853fed1a1d2f226e16efdf72c146062e556e1476, policy job 154686028124 step 10 Ran 9 tests in 0.005s, 9 method OK, step 9 Recipe 48 tests in 0.175s OK. 기존 필수 검사 성공. 2A 범위 수용, 전체 체크 2는 2B 검증까지 미체크.

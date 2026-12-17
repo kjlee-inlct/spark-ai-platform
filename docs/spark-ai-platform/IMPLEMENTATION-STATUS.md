@@ -8,7 +8,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P0.8 | DONE 16/16 / PR #9 MERGED / develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, push CI 50051010946 SUCCESS | [최종 평가](plans/P0.8-phase-closure/P0.8-FINAL-EVALUATION.md) |
 | P1 | IN_PROGRESS (1/4 child DONE·통합 완료; P1.2 착수) | [상위](plans/P1-core/implement_plan.md) |
 | P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 MERGED | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
-| P1.2 | IN_PROGRESS 1/6; 2A 소스/시험 작성, CI PENDING | [착수](plans/P1-core/P1.2-engine-contract/START-READINESS.md) |
+| P1.2 | IN_PROGRESS 1/6; 2B 소스/시험 작성, CI PENDING | [착수](plans/P1-core/P1.2-engine-contract/START-READINESS.md) |
 | P1.3~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
@@ -16,4 +16,4 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 
 [원문 이력](IMPLEMENTATION-STATUS-HISTORY-P0.8-CLOSURE.md) — 입력 c2dec65c7f8aafb47badaa0d9eb4407be21effdd, blob 81124d1808dae18f056a12801de4ebd0908ffe3f, 전체 원문 EXACT(동일 디렉터리).
 
-최신 통합/재개: P1.1 DONE 6/6, PR #10 MERGED, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c / push CI 50158413670 SUCCESS; 최종 head 9e0e8229ce33d7485c835c43ddad4e14a6a36178 / CI 50096194078 SUCCESS (48 tests OK). P1.2 IN_PROGRESS 1/6(착수 입력 확인), feat/p1.2-engine-contract; PR #11 Draft. 체크 2A 공통 값/identity/freshness/port/dispatch 및 9개 단위시험 작성, CI PENDING(신규 head 미조회). 다음 2B immutable LaunchPlan/StopPlan, artifact binding, health/generation/metric 자료형 및 10연산 Protocol/guard 구현·검증. 체크 2 미완료, 전체 1/6.
+최신 통합/재개: P1.1 DONE 6/6, PR #10 MERGED, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c / push CI 50158413670 SUCCESS; 최종 head 9e0e8229ce33d7485c835c43ddad4e14a6a36178 / CI 50096194078 SUCCESS (48 tests OK). P1.2 IN_PROGRESS 1/6(착수 입력 확인), feat/p1.2-engine-contract; PR #11 Draft. 체크 2A CI 50161673418 SUCCESS (Engine 9, Recipe 48 tests OK). 체크 2B 공통 plan/evidence/10연산 Protocol 및 guarded provider 구현, 신규 12개 method 작성; exact CI PENDING. 전체 1/6, 체크 2는 2B 필수 CI 확인 후 수용. 다음 체크 3 vLLM.

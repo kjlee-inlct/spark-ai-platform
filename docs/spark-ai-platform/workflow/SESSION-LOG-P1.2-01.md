@@ -5,3 +5,5 @@
 Draft PR #11 실제 생성 완료, head 143f31e48bd3b3695d3cd80404338f7cb7d4ae95, CI 50159079408 in_progress 관측. 다음 체크 2, 코드·신규 시험 NOT_RUN.
 
 2026-12-18 체크 2A: 입력 f2d8f444b00c14512471b95dd19b6dc295870e67 / CI 50159193579 SUCCESS. 공통 값·주입 port·explicit registry, 9개 시험 작성, 기존 root layout 검사에 engines 추가 및 platform-ci 좁은 시험 step 추가. [근거](../evidence/P1.2/2026-12-18-COMMON-VALUES.md). 체크 2A 공통 값/identity/freshness/port/dispatch 및 9개 단위시험 작성, CI PENDING(신규 head 미조회). 다음 2B immutable LaunchPlan/StopPlan, artifact binding, health/generation/metric 자료형 및 10연산 Protocol/guard 구현·검증. 체크 2 미완료, 전체 1/6. 실제 엔진/네트워크/운영 미실행.
+
+2026-12-18 체크 2A CI 50161673418 SUCCESS (Engine 9, Recipe 48 tests OK). 체크 2B 공통 plan/evidence/10연산 Protocol 및 guarded provider 구현, 신규 12개 method 작성; exact CI PENDING. 전체 1/6, 체크 2는 2B 필수 CI 확인 후 수용. 다음 체크 3 vLLM. [2B 근거](../evidence/P1.2/2026-12-18-COMMON-PLANS-PORTS.md). 실제 GPU/운영 NOT_RUN.

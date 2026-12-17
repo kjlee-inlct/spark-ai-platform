@@ -8,8 +8,11 @@ from datetime import datetime, timedelta
 from enum import StrEnum
 from typing import Mapping
 
-from .identity import ValidatedRecipe, canonical_json_bytes, recipe_digest
-from .recipe import CAPABILITIES, INT_MAX, RESOURCE_UNITS, Result, ResultStatus, ValidationIssue
+from .identity import ArtifactCheck, ValidatedRecipe, canonical_json_bytes, parse_recipe, recipe_digest
+from .recipe import (
+    CAPABILITIES, INT_MAX, RESOURCE_UNITS, ExtensionValidators, Result, ResultStatus,
+    ValidationIssue, ValidationPolicy,
+)
 
 
 def failure(status: ResultStatus, code: str) -> Result:
@@ -246,3 +249,280 @@ def current_owned(expected: ExpectedIdentity, observation: Observation,
     if age.status is not ResultStatus.OK:
         return Result(age.status, issue=age.issue)
     return match_generation(expected, observation.observed)
+
+
+@dataclass(frozen=True, slots=True)
+class EngineValidatedRecipe:
+    """Family validator가 재검증한 선언. 실행 허가 또는 byte 확인이 아니다."""
+    recipe: ValidatedRecipe
+    descriptor: EngineDescriptor
+
+
+def validate_engine_recipe(recipe: ValidatedRecipe, family: str, policy: ValidationPolicy,
+                           extensions: ExtensionValidators) -> Result[EngineValidatedRecipe]:
+    """직접 조립한 선언/manifest를 그대로 신뢰하지 않고 P1.1 parser로 재검증."""
+    if type(recipe) is not ValidatedRecipe or not is_id(family):
+        return failure(ResultStatus.INVALID, "ENGINE_RECIPE_INPUT")
+    try:
+        raw = canonical_json_bytes({"body": recipe.body.fields, "declared_digest": recipe.digest})
+        parsed = parse_recipe(raw, policy, extensions)
+        if parsed.status is not ResultStatus.OK:
+            return Result(parsed.status, issue=parsed.issue)
+        if parsed.value != recipe:
+            return failure(ResultStatus.INVALID, "RECIPE_SNAPSHOT_MISMATCH")
+        descriptor = descriptor_from_recipe(parsed.value)
+        if descriptor.status is not ResultStatus.OK:
+            return Result(descriptor.status, issue=descriptor.issue)
+        if descriptor.value.family != family:
+            return failure(ResultStatus.UNSUPPORTED, "ENGINE_FAMILY_MISMATCH")
+        return Result(ResultStatus.OK, EngineValidatedRecipe(parsed.value, descriptor.value))
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return failure(ResultStatus.INVALID, "ENGINE_RECIPE_INVALID")
+
+
+class PlanScope(StrEnum):
+    SYNTHETIC = "SYNTHETIC"
+
+
+@dataclass(frozen=True, slots=True)
+class ScopedMount:
+    root_id: str
+    relative_path: str
+    target_id: str
+    read_only: bool
+
+    def __post_init__(self):
+        require(is_id(self.root_id) and is_id(self.target_id)
+                and type(self.read_only) is bool and self.read_only, "PLAN_MOUNT")
+        require(type(self.relative_path) is str and len(self.relative_path) <= 4096
+                and all(re.fullmatch(r"[A-Za-z0-9_.-]+", part) and part not in (".", "..")
+                        for part in self.relative_path.split("/")), "PLAN_MOUNT_PATH")
+
+
+def _argv_token(token: object) -> bool:
+    # 공통 구문 한계. 실제 family allowlist 및 값의 의미 검증은 별도.
+    return type(token) is str and len(token) <= 256 and re.fullmatch(
+        r"(?:-{1,2}[A-Za-z][A-Za-z0-9_-]*|[A-Za-z0-9][A-Za-z0-9_.:-]*)", token
+    ) is not None
+
+
+_DENIED_FLAGS = frozenset({"trust-remote-code", "remote-code", "api-key", "api-key-file",
+                           "token", "password", "secret", "hook", "shell"})
+
+
+@dataclass(frozen=True, slots=True)
+class LaunchPlan:
+    """합성 계획 only. 직접 생성한 값도 운영 실행권/receipt가 아니다."""
+    recipe_digest: str
+    engine_digest: str
+    model_manifest_digest: str
+    argv: tuple[str, ...]
+    env: tuple[tuple[str, int | bool | str], ...]
+    mounts: tuple[ScopedMount, ...]
+    port: int
+    bind_policy: str
+    secret_refs: tuple[str, ...]
+    policy_id: str
+    scope: PlanScope
+    artifact_count: int
+    artifact_size_bytes: int
+    schema_version: int = 1
+
+    def __post_init__(self):
+        require(all(is_digest(x) for x in (self.recipe_digest, self.engine_digest,
+                                           self.model_manifest_digest)), "PLAN_IDENTITY")
+        require(type(self.schema_version) is int and self.schema_version == 1
+                and self.scope is PlanScope.SYNTHETIC, "PLAN_SCHEMA_SCOPE")
+        require(type(self.argv) is tuple and 0 < len(self.argv) <= 128
+                and all(_argv_token(x) for x in self.argv)
+                and not self.argv[0].startswith("-"), "PLAN_ARGV")
+        require(all(x.lstrip("-").lower().replace("_", "-") not in _DENIED_FLAGS
+                    for x in self.argv if x.startswith("-")), "PLAN_UNSAFE_FLAG")
+        require(type(self.env) is tuple and all(
+            type(x) is tuple and len(x) == 2 and type(x[0]) is str
+            and re.fullmatch(r"[A-Z_][A-Z0-9_]{0,63}", x[0])
+            and not any(k in x[0] for k in ("TOKEN", "SECRET", "PASSWORD", "API_KEY",
+                                            "CREDENTIAL", "PRELOAD", "PYTHONPATH"))
+            and (type(x[1]) is bool or is_uint(x[1]) or is_id(x[1]))
+            for x in self.env), "PLAN_ENV")
+        require(len({x[0] for x in self.env}) == len(self.env), "PLAN_ENV_DUPLICATE")
+        require(type(self.mounts) is tuple and all(type(x) is ScopedMount for x in self.mounts)
+                and len({x.target_id for x in self.mounts}) == len(self.mounts), "PLAN_MOUNTS")
+        require(is_uint(self.port, 65535) and self.port > 0 and self.bind_policy == "loopback",
+                "PLAN_PORT")
+        require(type(self.secret_refs) is tuple and all(is_id(x) for x in self.secret_refs)
+                and len(set(self.secret_refs)) == len(self.secret_refs)
+                and is_id(self.policy_id), "PLAN_POLICY")
+        require(is_uint(self.artifact_count) and self.artifact_count > 0
+                and is_uint(self.artifact_size_bytes), "PLAN_ARTIFACT_COUNT")
+
+    def canonical_body(self) -> dict:
+        return {
+            "schema_version": self.schema_version, "scope": self.scope.value,
+            "recipe_digest": self.recipe_digest, "engine_digest": self.engine_digest,
+            "model_manifest_digest": self.model_manifest_digest, "argv": self.argv,
+            "env": self.env, "mounts": tuple(
+                (m.root_id, m.relative_path, m.target_id, m.read_only) for m in self.mounts),
+            "port": self.port, "bind_policy": self.bind_policy, "secret_refs": self.secret_refs,
+            "policy_id": self.policy_id, "artifact_count": self.artifact_count,
+            "artifact_size_bytes": self.artifact_size_bytes,
+        }
+
+    @property
+    def plan_digest(self) -> str:
+        return digest(self.canonical_body())
+
+    def expected_identity(self) -> ExpectedIdentity:
+        return ExpectedIdentity(self.recipe_digest, self.engine_digest,
+                                self.model_manifest_digest, self.plan_digest)
+
+
+def build_synthetic_launch_plan(
+    validated: EngineValidatedRecipe, artifact_check: Result[ArtifactCheck],
+    scope: PlanScope, argv: tuple[str, ...], *, policy: ValidationPolicy,
+    extensions: ExtensionValidators, allowed_flags: frozenset[str],
+) -> Result[LaunchPlan]:
+    """Trusted family builder의 구조화 token만 받는다. 임의 argv 실행 API 아님.
+
+    P1.1 ArtifactCheck는 injected reader의 byte 일치 결과이며 서명된 증거가 아니다.
+    이 함수는 선언과 정확하게 연결하고 실제 provider/권한/TOCTOU는 후속 책임이다.
+    """
+    if type(validated) is not EngineValidatedRecipe or scope is not PlanScope.SYNTHETIC:
+        return failure(ResultStatus.BLOCKED, "PLAN_SCOPE_OR_INPUT")
+    try:
+        rechecked = validate_engine_recipe(validated.recipe, validated.descriptor.family,
+                                           policy, extensions)
+        if rechecked.status is not ResultStatus.OK:
+            return Result(rechecked.status, issue=rechecked.issue)
+        if rechecked.value != validated:
+            return failure(ResultStatus.INVALID, "ENGINE_VALIDATED_MISMATCH")
+        recipe = rechecked.value.recipe
+        if recipe.body.fields["trust_class"] != "synthetic":
+            return failure(ResultStatus.BLOCKED, "PLAN_NOT_SYNTHETIC")
+        if (type(artifact_check) is not Result or artifact_check.status is not ResultStatus.OK
+                or artifact_check.issue is not None or type(artifact_check.value) is not ArtifactCheck):
+            return failure(ResultStatus.BLOCKED, "PLAN_ARTIFACT_UNVERIFIED")
+        check = artifact_check.value
+        descriptors = tuple(x for c in recipe.manifest.components for x in c.artifacts)
+        if (check.manifest_digest != recipe.manifest.digest
+                or not is_uint(check.artifact_count) or not is_uint(check.size_bytes)
+                or check.artifact_count != len(descriptors)
+                or check.size_bytes != sum(x.size_bytes for x in descriptors)):
+            return failure(ResultStatus.STALE, "PLAN_ARTIFACT_MISMATCH")
+        settings = recipe.body.fields["settings"]
+        if (type(argv) is not tuple or not argv or not all(_argv_token(x) for x in argv)
+                or argv[0] != settings["argv"][0]["value"]
+                or type(allowed_flags) is not frozenset
+                or any(x not in allowed_flags for x in argv if x.startswith("-"))):
+            return failure(ResultStatus.BLOCKED, "PLAN_ARGV_NOT_ALLOWED")
+        plan = LaunchPlan(
+            recipe.digest, validated.descriptor.engine_digest, recipe.manifest.digest, argv,
+            tuple(sorted(settings["env"].items())),
+            tuple(ScopedMount(**x) for x in settings["mounts"]), settings["port"],
+            settings["bind_policy"], tuple(settings["secret_refs"]),
+            recipe.body.fields["orchestration"]["policy_id"], scope,
+            check.artifact_count, check.size_bytes,
+        )
+        # Canonical serialization must also succeed before returning a plan.
+        plan.plan_digest
+        return Result(ResultStatus.OK, plan)
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return failure(ResultStatus.INVALID, "PLAN_INVALID")
+
+
+class StopReason(StrEnum):
+    REQUESTED = "REQUESTED"
+    SWITCH = "SWITCH"
+    RECOVERY = "RECOVERY"
+
+
+@dataclass(frozen=True, slots=True)
+class StopPlan:
+    identity: ExpectedIdentity
+    policy_id: str
+    reason: StopReason
+    observed_at: SampleTime
+
+    def __post_init__(self):
+        require(type(self.identity) is ExpectedIdentity and self.identity.generation_bound
+                and is_id(self.policy_id) and type(self.reason) is StopReason
+                and type(self.observed_at) is SampleTime, "STOP_PLAN_TYPE")
+
+
+def build_stop_plan(expected: ExpectedIdentity, observation: Observation, now: SampleTime,
+                    max_age_ns: int, policy_id: str, reason: StopReason) -> Result[StopPlan]:
+    if not is_id(policy_id) or type(reason) is not StopReason:
+        return failure(ResultStatus.INVALID, "STOP_POLICY")
+    checked = current_owned(expected, observation, now, max_age_ns)
+    if checked.status is not ResultStatus.OK:
+        return Result(checked.status, issue=checked.issue)
+    return Result(ResultStatus.OK, StopPlan(checked.value, policy_id, reason, observation.sampled_at))
+
+
+@dataclass(frozen=True, slots=True)
+class DiscoveryResult:
+    declared: EngineDescriptor
+    observed: EngineDescriptor | None
+    presence: Presence
+    source_id: str
+    sampled_at: SampleTime
+
+    def __post_init__(self):
+        require(type(self.declared) is EngineDescriptor
+                and (self.observed is None or type(self.observed) is EngineDescriptor)
+                and type(self.presence) is Presence and is_id(self.source_id)
+                and type(self.sampled_at) is SampleTime, "DISCOVERY_TYPE")
+        require((self.presence is Presence.PRESENT) == (self.observed is not None),
+                "DISCOVERY_PRESENCE")
+
+
+@dataclass(frozen=True, slots=True)
+class HealthEvidence:
+    identity: ExpectedIdentity
+    healthy: bool
+    sampled_at: SampleTime
+    scope: PlanScope = PlanScope.SYNTHETIC
+
+    def __post_init__(self):
+        require(type(self.identity) is ExpectedIdentity and self.identity.generation_bound
+                and type(self.healthy) is bool and type(self.sampled_at) is SampleTime
+                and self.scope is PlanScope.SYNTHETIC, "HEALTH_EVIDENCE")
+
+
+@dataclass(frozen=True, slots=True)
+class GenerationEvidence:
+    identity: ExpectedIdentity
+    generated_tokens: int
+    sampled_at: SampleTime
+    scope: PlanScope = PlanScope.SYNTHETIC
+
+    def __post_init__(self):
+        require(type(self.identity) is ExpectedIdentity and self.identity.generation_bound
+                and is_uint(self.generated_tokens, 16) and self.generated_tokens > 0
+                and type(self.sampled_at) is SampleTime
+                and self.scope is PlanScope.SYNTHETIC, "GENERATION_EVIDENCE")
+
+
+# Narrow synthetic metric schema; no inferred GPU headroom or rate conversion.
+METRIC_UNITS = (("resident_bytes", "bytes"), ("kv_bytes", "bytes"),
+                ("active_slots", "slots"), ("generated_tokens", "tokens"),
+                ("elapsed_ns", "ns"))
+
+
+@dataclass(frozen=True, slots=True)
+class MetricSample:
+    name: str
+    value: int | None
+    unit: str
+    source_id: str
+    sampled_at: SampleTime
+    identity: ExpectedIdentity
+    state: EstimateState
+
+    def __post_init__(self):
+        require((self.name, self.unit) in METRIC_UNITS and is_id(self.source_id)
+                and type(self.sampled_at) is SampleTime
+                and type(self.identity) is ExpectedIdentity and self.identity.generation_bound
+                and type(self.state) is EstimateState, "METRIC_TYPE")
+        require(self.value is None if self.state is EstimateState.UNAVAILABLE
+                else is_uint(self.value), "METRIC_VALUE")

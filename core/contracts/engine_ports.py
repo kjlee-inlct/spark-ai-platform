@@ -4,8 +4,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Protocol
 
-from .engine import ExpectedIdentity, Observation, SampleTime, is_id, is_uint, require
-from .recipe import Result
+from .engine import (
+    CapabilityMatrix, DiscoveryResult, EngineDescriptor, EngineValidatedRecipe, ExpectedIdentity,
+    GenerationEvidence, HealthEvidence, LaunchPlan, MetricSample, Observation, PlanScope,
+    ResourceEstimate, SampleTime, StopPlan, StopReason, is_id, is_uint, require,
+)
+from .identity import ArtifactCheck, ValidatedRecipe
+from .recipe import Result, ValidationPolicy
 
 MAX_TIMEOUT_NS = 5_000_000_000
 DEFAULT_TIMEOUT_NS = 1_000_000_000
@@ -83,3 +88,46 @@ class ProbeTransport(Protocol):
                 cancel: CancellationToken) -> Result[ProbeReply]:
         """provider는 deadline/cancel을 준수해야 하며 실제 transport는 후속 Task."""
         ...
+
+
+class DiscoveryReader(Protocol):
+    def discover(self, descriptor: EngineDescriptor, deadline: Deadline) -> Result[DiscoveryResult]: ...
+
+
+class MetricReader(Protocol):
+    def read(self, expected: ExpectedIdentity, deadline: Deadline) -> Result[tuple[MetricSample, ...]]: ...
+
+
+class EngineAdapter(Protocol):
+    """ENGINE 10 operations; no start/stop execution or real transport."""
+
+    def discover(self, query: EngineDescriptor, inventory: DiscoveryReader,
+                 deadline: Deadline, clock: Clock) -> Result[DiscoveryResult]: ...
+
+    def capabilities(self, descriptor: EngineDescriptor) -> Result[CapabilityMatrix]: ...
+
+    def validate_recipe(self, recipe: ValidatedRecipe,
+                        policy: ValidationPolicy) -> Result[EngineValidatedRecipe]: ...
+
+    def estimate_resources(self, validated: EngineValidatedRecipe,
+                           profile: tuple[ResourceEstimate, ...]) -> Result[tuple[ResourceEstimate, ...]]: ...
+
+    def build_launch_plan(self, validated: EngineValidatedRecipe, artifact_check: Result[ArtifactCheck],
+                          scope: PlanScope, policy: ValidationPolicy) -> Result[LaunchPlan]: ...
+
+    def observe(self, expected: ExpectedIdentity, inventory: InventoryReader,
+                deadline: Deadline, clock: Clock, max_age_ns: int) -> Result[Observation]: ...
+
+    def health(self, expected: ExpectedIdentity, transport: ProbeTransport, deadline: Deadline,
+               cancel: CancellationToken, clock: Clock) -> Result[HealthEvidence]: ...
+
+    def generation_probe(self, expected: ExpectedIdentity, request: ProbeRequest,
+                         transport: ProbeTransport, deadline: Deadline, cancel: CancellationToken,
+                         clock: Clock) -> Result[GenerationEvidence]: ...
+
+    def stop_plan(self, expected: ExpectedIdentity, observation: Observation, now: SampleTime,
+                  max_age_ns: int, policy_id: str, reason: StopReason) -> Result[StopPlan]: ...
+
+    def collect_metrics(self, expected: ExpectedIdentity, reader: MetricReader,
+                        deadline: Deadline, clock: Clock,
+                        max_age_ns: int) -> Result[tuple[MetricSample, ...]]: ...
