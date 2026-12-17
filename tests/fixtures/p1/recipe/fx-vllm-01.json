@@ -1,0 +1,154 @@
+{
+  "body": {
+    "schema_version": 1,
+    "canonical_version": 1,
+    "recipe_id": "fx-vllm-01",
+    "revision": "r1",
+    "trust_class": "synthetic",
+    "provenance": {
+      "source_id": "self-fixture",
+      "source_revision": "4444444444444444444444444444444444444444"
+    },
+    "model": {
+      "source": {
+        "kind": "repo",
+        "repo_id": "synthetic/vllm-model"
+      },
+      "immutable_revision": "1111111111111111111111111111111111111111",
+      "format": "safetensors",
+      "quantization": "nvfp4",
+      "artifacts": [
+        {
+          "role": "index",
+          "path": "model.index.json",
+          "size_bytes": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "revision": "1111111111111111111111111111111111111111"
+        },
+        {
+          "role": "shard",
+          "path": "shard-1.safetensors",
+          "size_bytes": 1,
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "revision": "1111111111111111111111111111111111111111"
+        },
+        {
+          "role": "shard",
+          "path": "shard-2.safetensors",
+          "size_bytes": 1,
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "revision": "1111111111111111111111111111111111111111"
+        }
+      ]
+    },
+    "engine": {
+      "family": "vllm",
+      "adapter_version": "1",
+      "platform": "linux-arm64",
+      "image_digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "settings": {
+      "context_tokens": {
+        "mode": "numeric",
+        "value": 4096
+      },
+      "concurrency": {
+        "mode": "numeric",
+        "value": 2
+      },
+      "served_alias": "synthetic-model",
+      "argv": [
+        {
+          "kind": "executable",
+          "value": "vllm"
+        },
+        {
+          "kind": "literal",
+          "value": "serve"
+        },
+        {
+          "kind": "reference",
+          "value": "model"
+        },
+        {
+          "kind": "option",
+          "name": "--revision",
+          "value": "model_revision"
+        },
+        {
+          "kind": "option",
+          "name": "--max-model-len",
+          "value": 4096
+        }
+      ],
+      "env": {
+        "SYNTHETIC_MODE": "test"
+      },
+      "mounts": [
+        {
+          "root_id": "fixture-root",
+          "relative_path": "models",
+          "target_id": "model-dir",
+          "read_only": true
+        }
+      ],
+      "port": 18001,
+      "bind_policy": "loopback",
+      "secret_refs": [
+        "backend-auth"
+      ]
+    },
+    "resources": {
+      "policy": "fixed",
+      "estimates": {
+        "weights": {
+          "state": "estimated",
+          "value": 1,
+          "unit": "bytes",
+          "source_id": "fixture"
+        },
+        "kv": {
+          "state": "unavailable",
+          "value": null,
+          "unit": "bytes",
+          "source_id": "fixture"
+        }
+      }
+    },
+    "capabilities": {
+      "kind": "text",
+      "version": 1,
+      "generation": "SUPPORTED",
+      "streaming": "SUPPORTED",
+      "tools": "UNKNOWN",
+      "embeddings": "UNSUPPORTED",
+      "vision": "UNSUPPORTED",
+      "speculative_decoding": "UNKNOWN",
+      "ple": "UNKNOWN",
+      "context": "SUPPORTED",
+      "logprobs": "UNKNOWN"
+    },
+    "orchestration": {
+      "policy_id": "fixture-exclusive",
+      "gpu_mode": "exclusive"
+    },
+    "verification_plan": {
+      "plan_id": "fixture-plan",
+      "test_version": "1",
+      "required_levels": [
+        0,
+        1
+      ]
+    },
+    "extensions": {
+      "family": "vllm",
+      "schema_version": 1,
+      "data": {
+        "max_model_len": 4096,
+        "max_num_seqs": 2,
+        "gmu_basis_points": 8000,
+        "kv_dtype": "fp8"
+      }
+    }
+  }
+}
