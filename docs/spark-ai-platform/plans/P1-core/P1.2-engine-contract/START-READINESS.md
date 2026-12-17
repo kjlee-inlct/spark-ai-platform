@@ -11,3 +11,5 @@
 
 ## 판정 및 다음 작업
 체크 1 착수 입력 READY, 1/6. 기존 matching branch/PR 없음 확인 후 최신 develop에서 feat/p1.2-engine-contract 생성. 동일 SHA 상태에서 Draft PR 생성 시 GitHub 422(no commits between branches), 본 문서 commit 후 PR 생성. 신규 구현/시험 NOT_RUN. 다음 체크 2: common contract/ports/immutable plan/observation/estimate/evidence/explicit dispatch 및 관련 시험. 실제 GPU/모델/서비스/다운로드/삭제/배포 금지. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+
+실제 Draft [PR #11](https://github.com/kjlee-inlct/spark-ai-platform/pull/11) 생성 완료. 착수 기록 head 143f31e48bd3b3695d3cd80404338f7cb7d4ae95, CI 50159079408 확인 대상. 이전 422는 동일 SHA에 대한 생성 요청 거절이며 제품 결함 아님.

@@ -137,4 +137,4 @@ P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06a
 
 2026-12-17 P1.1 PR #10 Draft, feat/p1.1-recipe-schema, base develop, DONE 6/6 산출물 SOURCE_VERIFIED/TEST_DEFERRED, 통합 전. [최종 평가](../plans/P1-core/P1.1-recipe-schema/FINAL-EVALUATION.md). 최종 head CI/review와 실제 merge/develop CI는 원격 확인. P1.2 이후 예약 유지.
 
-2026-12-18 P1.1 DONE 6/6, PR #10 MERGED, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c / push CI 50158413670 SUCCESS; 최종 head 9e0e8229ce33d7485c835c43ddad4e14a6a36178 / CI 50096194078 SUCCESS (48 tests OK). P1.2 IN_PROGRESS 1/6(착수 입력 확인), feat/p1.2-engine-contract; PR 생성 전. 다음 체크 2 공통 contract/ports 및 dispatch 구현. 신규 제품 코드/시험 NOT_RUN. [착수 근거](../plans/P1-core/P1.2-engine-contract/START-READINESS.md).
+2026-12-18 P1.1 DONE 6/6, PR #10 MERGED, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c / push CI 50158413670 SUCCESS; 최종 head 9e0e8229ce33d7485c835c43ddad4e14a6a36178 / CI 50096194078 SUCCESS (48 tests OK). P1.2 IN_PROGRESS 1/6(착수 입력 확인), feat/p1.2-engine-contract; PR #11 Draft. 다음 체크 2 공통 contract/ports 및 dispatch 구현. 신규 제품 코드/시험 NOT_RUN. [착수 근거](../plans/P1-core/P1.2-engine-contract/START-READINESS.md).
