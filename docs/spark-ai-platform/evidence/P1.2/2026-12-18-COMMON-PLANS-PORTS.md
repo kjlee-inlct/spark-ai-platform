@@ -10,3 +10,7 @@
 - test_engine_plans_ports.py 12 method 작성(2A 9 + 2B 12 = 21 예상), 기존 Recipe 48 및 필수 CI 유지. EA-01/05/06/07/08/09/10/11/12 대표 공통 경계 시험. 실제 2B 결과 PENDING, 로컬 NOT_RUN, full EA/RC P9 이관 및 양 family 구현 후 검증은 후속.
 
 체크 2는 exact CI 및 count/관련 오류 검증 후에만 완료. 다음 체크 3 vLLM independent validator/builder/fixture. 운영 NOT_CERTIFIED, 전체 CPU SKIPPED_BY_POLICY, 실제 GB10/외부 권리/실행 NOT_RUN.
+
+## 실제 2B 실행 결과 및 수용
+
+정확 head 04e947c1c41a8666fdabd470d5d99cedf66628de, [platform-ci 50171634829](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50171634829) completed SUCCESS. policy job 154720928570 step 10: Ran 21 tests in 0.044s / OK (2A 9 + 2B 12, fail/error/skip 0); step 9: Ran 48 tests in 0.192s / OK. 필수 step 3~11 모두 SUCCESS, 조건부 history-evidence/p03-runner-probe skipped. 전체 CPU SKIPPED_BY_POLICY, 로컬 별도 실행 NOT_RUN. 2B 공통 계약 범위 수용, 체크 2 DONE. 신규 family 구현/fixture 및 EA/RC 전체는 아직 수용 아님. 다음 체크 3 vLLM, 실제 provider/실행/운영 권한 없음. Plan helper의 trusted family argv 의미 검증과 provider 자체 bounded 반환 책임은 명시 제한으로 유지.
