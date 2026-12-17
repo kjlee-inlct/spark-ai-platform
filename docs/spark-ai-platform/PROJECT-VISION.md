@@ -18,3 +18,6 @@ Spark AI Platform은 Alzeo의 Git 이력을 계승하는 독립 GB10 추론 운�
 
 ## 배포 방향
 Minimal, Standard, Multi-Model, Developer, AI Lab, Full, Custom 프로파일을 설계한다. Native Gateway를 기본으로 두고 LiteLLM은 선택적 통합으로 검토한다. 초기 기본 동작은 기존 Alzeo 호환 모드 및 수동 단일 모델 운용이며 자동 전환은 별도 수용 이후 활성화한다.
+
+## 개발 출발점 (2026-12-18)
+독립 저장소는 별도 거버넌스이며 greenfield 구축이 아니다. Alzeo 기존 제품 기능과 소스를 우선 계승·개선·확장하고 Spark Studio/Orchestration Stack의 적합한 기능을 권리/안전 경계 안에서 반영한다. 신규 구현은 기존으로 충족하지 못한 차이만 대상으로 한다. [ADR-0001](adr/ADR-0001-ALZEO-BASE.md), [자율 개발 3절](workflow/AUTONOMOUS-DEVELOPMENT.md).

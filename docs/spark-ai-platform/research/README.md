@@ -117,3 +117,5 @@ P0.4 8/8 문서 수용 완료. 현재 통합 상태는 [CURRENT](../workflow/CUR
 [입력 기준선 및 선행 수용 근거](../audits/P0.8-BASELINE-ACCEPTANCE.md)에서 실제 원본 main 3/3 조회값과 기존 보존 기록을 대조했다. R-01 비교 pin 이후 SHA 변경, R-02/03 동일. 변경 상세 분석은 P0.8-2이며 기존 권리·복원 제한 유지.
 
 2026-12-15 P0.8-2: [고정 R-01 변경 영향 및 정합성 수용](../audits/P0.8-CONSISTENCY-REVIEW-B.md), 24개 변경 경로/5 후보/4 검토 항목. 기존 R/C/D와 F 추적 보존, 채택/포팅 미실행. 다음 -3에서 차단 분류.
+
+2026-12-18 원본 계승·확장 및 참고 선별 반영: 기존 R/C/D 근거를 재활용하여 [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 실제 구현 판단에 연결한다. 기존 분석·권리·실패 보존.

@@ -23,3 +23,6 @@ Phase 검증, 전체 CPU 회귀, 실제 GB10 시험, 운영 인증, Release는 �
 
 ## 구현 소스 수용과 P9 집중 검증 (2026-12-16)
 [구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)에 따라 P1~P8은 SOURCE_VERIFIED + 명시 TEST_DEFERRED, P9는 전체 실제 시험/실기/Release 수용. 원 시험 조건/기존 실패/권리/운영 승인은 유지. P0.8-5.9 계획과 16/16 체크포인트, P0.8 통합 및 READY를 P1 착수 전 충족. P9에서 실제 필수 검증/승인이 미충족이면 해당 범위 BLOCKED, NOT_CERTIFIED. P8 소스 종료나 PR merge가 운영 인증 아님.
+
+## 기존 기능 계승 및 확장 수용 (2026-12-18)
+[자율 개발 3절](AUTONOMOUS-DEVELOPMENT.md)의 실제 source·재사용·차이·최소 변경 및 연결/호환 회귀를 착수와 수용에서 대조한다. 중복 책임/원본 기능 누락/권리·안전 우회/설명되지 않은 호환 손실은 관련 수용 차단. 합성 지원과 실제 기존 기능 지원 구분. 일반 Merge 검사 목록/P9/운영 승인 불변.

@@ -34,3 +34,7 @@ core/{contracts,lifecycle,orchestration,resources,storage,journal,verification};
 
 ## 신뢰 경계
 인터넷 레시피, 모델 메타데이터, 로그, Agent 응답은 신뢰하지 않는 입력이다. 명령은 구조화 argv 및 허용된 mount/env로 구성하며 shell 평가를 금지한다. 인증·역할·CSRF·비밀정보 제거·감사 기록을 제어 API에 적용한다. API 포트와 관리 포트는 분리하고 엔진 직접 포트는 기본 loopback이다.
+
+## 원본 기반 점진적 확장 (2026-12-18)
+[ADR-0001](adr/ADR-0001-ALZEO-BASE.md)의 기존 구현이 기술적 출발점이다. 위 목표 구조/package는 책임 경계이지 재작성 지시가 아니다. lanes/systemd의 Engine/Installer, dashboard/lifecycle.py 및 Cockpit, servers/keepalive-proxy.py, 다운로드/GB10/PLE/ATS/bench/tests의 기존 구현을 보존·재사용·정정한다. 신규 contract/plugin/registry는 기존 진입점·상태·권한·기능에 대한 실제 최소 연결을 입증한다. 병렬 제어권 활성화 금지.
+[CA01~08/22 Lane/29 target](audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md)의 text/non-text, CPU/GPU, native/container/composite 차이부터 검토한다. 모든 서비스에 동일 generation probe 또는 GPU/Docker를 강제하지 않는다. 모델 형식/Engine/서비스/실행/자원/protocol 의미를 구분하되 새 layer는 실제 차이와 소비자 근거로 결정한다. 참고 기능은 [통합 매트릭스](INTEGRATION-MATRIX.md)와 권리 조건에 따라 선별한다. [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md) 전 후속 구현 보류.

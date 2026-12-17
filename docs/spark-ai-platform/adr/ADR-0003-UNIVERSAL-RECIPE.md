@@ -54,3 +54,6 @@ SA-03/07/11 및 Lane·제어 경로 매핑 결과를 대조한 후 대안, 결�
 
 ## P1.2 확장성 보강 (2026-12-18)
 [ADR-0005](ADR-0005-ENGINE-EXTENSIBILITY.md)는 본 ADR의 immutable Recipe/typed extension/단일 Runtime 권한을 유지하면서 명시적 plugin 등록/버전/지원 종료/format 확장 및 검증 경계를 구체화한다. 기존 ADR을 대체하지 않으며 실제 외부 plugin 채택 또는 활성화 승인 아님.
+
+## 2026-12-18 원본 연결 재평가
+immutable Recipe/typed extension 결정 유지. 기존 lane_registry.py, recipes/설정·pin·모델 검증 경로의 실제 의미와 중복 책임을 [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에서 대조한다. 합성 구현을 원본 전체 기능 연결로 간주하지 않는다. 공통 계약 변화는 실제 차이/버전/호환/안전 근거 필요. P1.1 통합 이력 보존.

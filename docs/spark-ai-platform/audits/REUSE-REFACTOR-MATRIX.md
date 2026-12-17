@@ -41,3 +41,6 @@
 
 ## P0.5-7 권리 경계 연결
 [단계 5 후보 분류](EXTERNAL-SOURCE-AUDIT-P0.5-5.md) 및 [단계 7 게이트](EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 후속 재사용/리팩토링 검토에 적용한다. 기존 안전 감사 후보는 유지하며 권리 및 실제 채택 조건을 별도 충족한다.
+
+## 2026-12-18 실제 구현과 연결
+기존 PATH_ONLY 및 P0.4 후보 이력 보존. [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md)의 기능별 actual source/호환/재사용 결정 및 [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에 연결. 안전·권리 미충족은 KEEP으로 승격하지 않는다.
