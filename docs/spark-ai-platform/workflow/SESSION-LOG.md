@@ -8,4 +8,4 @@
 
 [원문 이력](SESSION-LOG-INDEX-HISTORY-P0.8-CLOSURE.md) — 입력 c2dec65c7f8aafb47badaa0d9eb4407be21effdd, blob b4effe76515ceedf0daa3161a0532eb215e57976, 전체 원문 EXACT(동일 디렉터리).
 
-최신: P1.1 DONE 6/6, PR #10 MERGED, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c / push CI 50158413670 SUCCESS; 최종 head 9e0e8229ce33d7485c835c43ddad4e14a6a36178 / CI 50096194078 SUCCESS (48 tests OK). P1.2 IN_PROGRESS 1/6(착수 입력 확인), feat/p1.2-engine-contract; PR #11 Draft. 다음 체크 2 공통 contract/ports 및 dispatch 구현. 신규 제품 코드/시험 NOT_RUN.
+최신: P1.1 DONE 6/6, PR #10 MERGED, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c / push CI 50158413670 SUCCESS; 최종 head 9e0e8229ce33d7485c835c43ddad4e14a6a36178 / CI 50096194078 SUCCESS (48 tests OK). P1.2 IN_PROGRESS 1/6(착수 입력 확인), feat/p1.2-engine-contract; PR #11 Draft. 체크 2A 공통 값/identity/freshness/port/dispatch 및 9개 단위시험 작성, CI PENDING(신규 head 미조회). 다음 2B immutable LaunchPlan/StopPlan, artifact binding, health/generation/metric 자료형 및 10연산 Protocol/guard 구현·검증. 체크 2 미완료, 전체 1/6.

@@ -95,3 +95,5 @@ SA01-F25 → EA-03/05/11/12, SA04-F10/F14 → EA-01/04/05/06/08/10, SA01-F16/SA0
 P08-C01/R01-DELTA-05: EA-02/03/05/11 media capability/UNKNOWN/UNSUPPORTED, no raw rewrite. P4 구조적 mapping 책임. [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md). 기존 시험 variant, NOT_RUN.
 
 2026-12-18 체크 1 DONE(착수 입력). 다음 체크 2. 신규 제품 구현/시험 NOT_RUN; PR #11 Draft.
+
+2026-12-18 체크 2A 부분 진행: [공통 값 및 주입 경계](../../../evidence/P1.2/2026-12-18-COMMON-VALUES.md). 체크 2A 공통 값/identity/freshness/port/dispatch 및 9개 단위시험 작성, CI PENDING(신규 head 미조회). 다음 2B immutable LaunchPlan/StopPlan, artifact binding, health/generation/metric 자료형 및 10연산 Protocol/guard 구현·검증. 체크 2 미완료, 전체 1/6.
