@@ -142,3 +142,5 @@ P0.6 DONE 7/7 (정적 분석·설계 산출물 수용): 입력 c71db21b924d9d06a
 2026-12-18 P1.2 PR #11 Draft, IN_PROGRESS 2/6. 체크 2 DONE(공통 계약 범위), head 04e947c1c41a8666fdabd470d5d99cedf66628de / CI 50171634829 SUCCESS, Engine 21 tests OK (2A 9 + 2B 12), Recipe 48 tests OK. 다음 체크 3 vLLM 독립 validator/builder 및 fixture. 실제 운영 NOT_CERTIFIED. [공통 계약 근거](../evidence/P1.2/2026-12-18-COMMON-PLANS-PORTS.md).
 
 2026-12-18 P1.2 PR #11 Draft, IN_PROGRESS 3/6. 체크 3 DONE(CA02 합성 범위), head 48d36ca6a89555730d30dde48a395d25db10fd5f / CI 50172577344 SUCCESS, Engine 29 tests OK (vLLM 8), Recipe 48 tests OK. 다음 체크 4 llama.cpp 독립 validator/builder 및 fixture. [CA02 근거](../evidence/P1.2/2026-12-18-VLLM-ADAPTER.md).
+
+2026-12-18 P1.2 PR #11 Draft, IN_PROGRESS 4/6. 체크 4 DONE(CA03 합성 범위), head 56c6a1ebe1af45fe0b275616c84fae7740c799fe / CI 50175432617 SUCCESS, Engine 38 tests OK (llama.cpp 9), Recipe 48 tests OK. 다음 체크 5 양 family 통합 계약/EA·RC/P9 이관. [CA03 근거](../evidence/P1.2/2026-12-18-LLAMACPP-ADAPTER.md).

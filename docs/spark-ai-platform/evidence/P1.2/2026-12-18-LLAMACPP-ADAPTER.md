@@ -10,3 +10,7 @@
 - 테스트 9 method 작성: golden, invalid ext/argv, missing/duplicate/wrong draft/parts, optional draft 및 digest, corrupt/missing bytes, permissive stub 우회 차단, capability/estimate 및 10연산 spy. 기존 CI step 10으로 Engine 38(29+9) 예상, step 9 Recipe 48. 실제 최신 head CI PENDING, 로컬 NOT_RUN. 작성 수는 실행 수 아님.
 
 체크 4는 정확 CI·로그 확인 후만 체크. 다음 체크 5 cross-family/12 EA/관련 RC·P9 이관, 실제 전체 P9 NOT_RUN. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+## 실제 CA03 수용
+
+정확 head 56c6a1ebe1af45fe0b275616c84fae7740c799fe, [CI 50175432617](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50175432617) SUCCESS; policy job 154734189445 step 10 Ran 38 tests in 0.170s OK (신규 CA03 9/9), step 9 Ran 48 tests in 0.190s OK, 필수 step 3~11 SUCCESS, 조건부 두 job skipped. 실제 로그 확인, Engine/Recipe fail/error/skip 0. 체크 4 DONE, 좁은 합성 범위만. 전체 EA/RC variants 및 P9 이관은 체크 5. 전체 CPU SKIPPED_BY_POLICY, 실제 엔진/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
