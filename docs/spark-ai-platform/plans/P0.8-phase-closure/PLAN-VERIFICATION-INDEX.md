@@ -1,0 +1,38 @@
+# P0.8-7 — 계획 전수 검증 인덱스
+
+상태 IN_PROGRESS / SOURCE_ONLY. 입력 d0318afa7f7c5f9d141ea125b9caa1eba0517b87, PR #9 Draft, platform-ci 49935905310 SUCCESS. [상위 계획](implement_plan.md), [수용 기준](CHECKPOINT-ACCEPTANCE.md), [원본 전수 확인 요구](FINAL-EVALUATION-AND-SOURCE-LINKS.md), [단계 6 정합성](../../audits/P0.8-GLOBAL-TRACE-REVIEW.md). 제품/fixture/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
+| 부분 | 검증 범위 | 판정 |
+|---|---|---|
+| A | 실제 50개 계획 본문, 41 child, 등록/순서/라우팅, 직접 링크, 상대 경로, 상태/문서 크기 | 구조 PASS(정정 포함) |
+| B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | TODO, P1부터 |
+| C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | TODO |
+| D | 대화 없는 재개, 실패/충돌/외부 갱신·보존/복원, READY/CHANGE_REQUIRED/BLOCKED 시나리오 | TODO |
+| E | 발견 정정 및 정확 최신 근거/CI, -7 전수 수용과 -8 인계 | TODO |
+
+## 부분 A — 구조/라우팅 검증
+
+GitHub recursive tree(truncated=false), task.md 및 [예약 라우팅](../../workflow/TASK-BRANCH-PR-MAP.md) 실제 파싱. 50개 plan 본문을 Phase 1~3, 4~6, 7~9로 나누어 전부 읽었다. 제목 ID, 직접 SOURCE-REFERENCES.md 연결, 상대 Markdown 링크 대상, 실제 체크박스 상태, UTF-8 bytes, 첫 문단 dependency/branch/PR 제목 및 계획 절 구조를 비교. 링크 검사는 경로 존재 범위이며 외부 URL, fragment 및 source line/의미는 B에서 검증.
+
+| Phase | parent | child | 본문 상대 링크(발생 횟수) | 직접 링크 |
+|---|---:|---:|---:|---:|
+| P1 | 1 | 4 | 151 | 5/5 |
+| P2 | 1 | 4 | 112 | 5/5 |
+| P3 | 1 | 5 | 142 | 6/6 |
+| P4 | 1 | 5 | 127 | 6/6 |
+| P5 | 1 | 4 | 115 | 5/5 |
+| P6 | 1 | 5 | 146 | 6/6 |
+| P7 | 1 | 4 | 120 | 5/5 |
+| P8 | 1 | 4 | 129 | 5/5 |
+| P9 | 1 | 6 | 125 | 7/7 |
+| 합계 | 9 | 41 | 1167 | 50/50 |
+
+- task.md P1~P9 50행, 고유 ID 50, 경로/전용 근거 파일 존재 50/50, 상태 TODO·미체크 50/50. 41 child 라우팅 ID/branch/PR 제목 고유 41/41, master branch/선행 일치. 실제 leaf 순서 P1.1~P1.4 → P2.1~2.4 → P3.1~3.5 → P4.1~4.5 → P5.1~5.4 → P6.1~6.5 → P7.1~7.4 → P8.1~8.4 → P9.1~9.6.
+- DAG: child→선행 수용 41 edge (첫 child P0.8 또는 직전 parent 수용, 이후 직전 child), parent→자기 child 수용 41 edge. P0.8을 외부 선행 terminal로 두고 50 node/82 edge DFS. 미등록/중복/순환/라우팅 차이 0. parent는 별도 실행 PR이 아닌 수용 집계; 실제 package import 그래프는 구현 전 검토.
+- 모든 계획 제목 ID/직접 링크 50/50, 본문 상대 경로 1167/1167, 깨진 대상 0. 41 child 실제 완료 체크 0, P1~8 상위 실제 체크 0. P9 상위 [x] 1개는 P0.8-5.9 계획 작성 체크이며 실제 시험은 미체크. 모두 16 KiB 미만(최대 P1.1 16287 bytes, P1.2 16157 bytes는 다음 확장 시 분할 검토). 기존 체크박스 보존.
+- 41 child 본문에서 목적/범위, 소스·설계/예정 파일, 작업 체크리스트, 시험/수용·복구 절 확인. 이는 구조 확인이며 실행 명령의 정확성과 모든 variant의 충분성은 C에서 확인. P9.3~5 실제 명령은 승인된 환경/대상 receipt와 결합하므로 pytest 문자열 유무만으로 실패 판정하지 않는다.
+- 발견 A-1: P8.4 본문에 정확 예약 PR 제목이 없고 라우팅에만 존재. 기존 예약 제목을 첫 문단에 추가, ID/순서/branch 변경 없음.
+- 발견 A-2: 라우팅의 P0.8 대표 행 6/16과 최신 이력 14/16 불일치. 대표 행 14/16 정정. 기존 6/16 역사적 의미는 이전 입력 SHA 및 로그에 보존. 완료 기준 상단의 작성 당시 12/16 표시를 명시적인 역사적 입력 상태로 구분, 현재 14/16 및 -7 진행 링크 추가. 실제 P0.8-6 수용 확인됨.
+- [전수 확인 요구](FINAL-EVALUATION-AND-SOURCE-LINKS.md)의 첫 번째 체크만 완료(구조 범위). P0.8-7 전체 체크 미완료. B/C/D/E에 필요한 증거 미확인 상태를 PASS로 승격하지 않는다.
+
+다음 B: P1 parent/4 child의 직접 원본 및 분석 문서부터 확인, 정확 URL/commit/path/blob/line(또는 symbol) 및 SAME_BLOB/ADAPT/INDEPENDENT/UNKNOWN/BLOCKED를 구분. R-03 404 및 G7/restore 제한은 기존 원문 유지, 원본 접근 실패를 변경 없음/검증 성공으로 처리 금지. 부분 단위 근거 기록과 commit, 동일 PR 유지.

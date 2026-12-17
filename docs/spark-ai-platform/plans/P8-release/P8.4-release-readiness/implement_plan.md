@@ -1,6 +1,6 @@
 # P8.4 — 릴리스 후보 준비 및 P9 인계
 
-상태 TODO / P0.8-5.8 부분 D 계획. 입력 47ba24b07f58986c27417e4fd1489033d458bd88, PR #9 Draft, platform-ci 49819969538 SUCCESS(policy SUCCESS, 선택 job 2개 SKIPPED). 실제 선행 P8.3 SOURCE_VERIFIED/통합 CI/READY. 예약 branch docs/p8.4-release-readiness, base develop. 실제 PR 미생성. SOURCE_ONLY.
+상태 TODO / P0.8-5.8 부분 D 계획. 입력 47ba24b07f58986c27417e4fd1489033d458bd88, PR #9 Draft, platform-ci 49819969538 SUCCESS(policy SUCCESS, 선택 job 2개 SKIPPED). 실제 선행 P8.3 SOURCE_VERIFIED/통합 CI/READY. 예약 branch docs/p8.4-release-readiness, PR [P8.4] docs: 릴리스 후보 준비 및 P9 인계, base develop. 실제 PR 미생성. SOURCE_ONLY.
 
 ## 1. 목표 및 경계
 [상위](../implement_plan.md), [P8 수용](../P8-PLAN-ACCEPTANCE.md), [위험 추적](../P8-RISK-TRACE.md), [설치 계약](../P8.1-installer/INSTALL-MIGRATION-CONTRACT.md), [복구 계약](../P8.2-backup-recovery/BACKUP-RECOVERY-CONTRACT.md), [GB10 절차](../P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md), [P9](../../P9-validation/implement_plan.md). P8.4 prepares version-bound candidate evidence and source readiness, not actual release/hardware acceptance. P9.6 final acceptance and separate main/tag/publish approval. No archive upload, external issue, download, build, installation, GPU or operation here.
