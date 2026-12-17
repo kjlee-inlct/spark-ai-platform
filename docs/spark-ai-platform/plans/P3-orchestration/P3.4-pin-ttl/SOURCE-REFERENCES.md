@@ -32,3 +32,5 @@ R09 G1/G7/G6 및 B02 G1/G7/G8, G7 허가 원문/권리자·제3자 범위 미확
 
 ## 상태
 LINKED_WITH_LIMITATIONS. 신규 journal/transition/queue/pin/fake harness는 INDEPENDENT/N/A 동일 upstream 구현; 기존 원본은 요구·회귀·차이 근거. -7 전수 의미·줄/variant·권리 재검증. 실제 SOURCE_VERIFIED/READY/운영 승인 없음.
+
+2026-12-17 P0.8-7 B3: [원본·분석 재검증 및 assertion 보충](../../P0.8-phase-closure/SOURCE-VERIFICATION-P3.md). 고정 blob/줄 확인, R-03 404 UNKNOWN 및 권리/시험 제한 유지. VERIFIED_WITH_LIMITATIONS, 실제 NOT_RUN.

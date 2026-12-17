@@ -55,3 +55,6 @@ P0.8-7 부분 B1(P1) 완료(제한 명시): 5/50 근거 문서, 고정 원본 UR
 
 ## 2026-12-17 P0.8-7 B2
 P0.8-7 B2(P2) 완료(제한 명시): 누적 10/50. P2 URL 166 발생/49 고유, 161/166·48/49 접근/blob 확인, R-03 5회/1경로 404 UNKNOWN. A=B=D 15, Studio 3, 기존 18 고유 구간(oomguard EOF L66 정정), 보충 줄 직접 조회, 초기 plan pin 22 직접+15 상속 path/blob 일치, 21 분석/계약 문서, 상대 경로 140/140. 입력 1e863a2c598d010eac8054f121ac1ca9d1077257 / CI 49945530097 SUCCESS. -7 미체크/14/16, 다음 B3 P3 6개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P2.md).
+
+## 2026-12-17 P0.8-7 B3
+P0.8-7 B3(P3) 제한 명시 완료, 누적 16/50. 172 URL/58 고유, 151/172·50/58 접근/blob 확인, R-03 21 발생/8경로 404 UNKNOWN. A=D 16/B 12 동일·4 변경, Studio 2, 18 고유 anchor 및 보충 본문/4개 실제 test assertion 조회, 초기 pin 22 직접+16 상속 일치, 29 분석/계약, 상대 경로 227/227. 입력 29d6578a804a38cdf218281629a3eaee170af92b / CI 49947265148 SUCCESS. -7 미체크/14/16, 다음 B4 P4 6개. 실제 NOT_RUN/NOT_CERTIFIED. [검증](../plans/P0.8-phase-closure/SOURCE-VERIFICATION-P3.md). 인수인계 이력 분할 원문 보존.

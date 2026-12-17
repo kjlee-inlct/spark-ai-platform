@@ -12,7 +12,7 @@
 | dashboard/lifecycle.py / 39671d1ecb574593fca4513692d44f77fc282439 | 654–721: missing state stopped 기본, BUSY/orphan guard, warning; UNKNOWN 및 exact authority 증거 아님 |
 | dashboard/cockpit.py / 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4 | 5574–5748/9078–9151: action allowlist/argv, LIFE_LOCK snapshot 이후 JOB_LOCK, process-local job/thread; CLI/다른 daemon과 공유 안 됨 |
 | lanes/lanes.sh / d75c47ba8ab76d76bab06bbda481a70a25d92814 | 1310–1403: PID/start marker 및 rename, stale 제거, same UID/HOME 탐색 실패 생략; marker≠lease |
-| systemd/qwen38-sglang.service.template / 8def25df64d5b5d9a3f0b2c32ed69de98c0a6305 | 10–25/81–90: Conflicts/After, name-based rm/stop 및 오류 무시, Restart=always; generation fencing 없음 |
+| systemd/qwen38-sglang.service.template / 8def25df64d5b5d9a3f0b2c32ed69de98c0a6305 | 10–25/81–89: Conflicts/After, name-based rm/stop 및 오류 무시, Restart=always; generation fencing 없음 |
 | lanes/run.sh / 78b89624a493a9bf4d19780db0be6f27c0b77b2f | 120–150: service/name/port/GPU guard 후 직접 run; SMI 실패 빈 결과 및 check-to-act race |
 | dashboard/registry.py / 14c9f22c35d28bbb8ec873b2a8e95482d46ad202 | 587–625: plan 적용 시 삭제/refs rewrite, 다단계 effect; P3 lease/P5/P8 scoped ownership 필요 |
 | lanes/engine-preflight.sh / e0087ccea2029c0754867fb1420b5a9ae82f1f67 | 152–220: holder N/A skip/remnant 추정/other 안내 및 rc0; 완전 관측/소유권/안정 반환 아님 |
