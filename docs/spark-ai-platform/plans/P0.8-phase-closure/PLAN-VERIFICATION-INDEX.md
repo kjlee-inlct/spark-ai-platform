@@ -5,7 +5,7 @@
 | 부분 | 검증 범위 | 판정 |
 |---|---|---|
 | A | 실제 50개 계획 본문, 41 child, 등록/순서/라우팅, 직접 링크, 상대 경로, 상태/문서 크기 | 구조 PASS(정정 포함) |
-| B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | IN_PROGRESS 16/50, [B1 P1](SOURCE-VERIFICATION-P1.md) / [B2 P2](SOURCE-VERIFICATION-P2.md) / [B3 P3](SOURCE-VERIFICATION-P3.md) 제한 명시 완료, 다음 P4 |
+| B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | IN_PROGRESS 22/50, [B1 P1](SOURCE-VERIFICATION-P1.md) / [B2 P2](SOURCE-VERIFICATION-P2.md) / [B3 P3](SOURCE-VERIFICATION-P3.md) / [B4 P4](SOURCE-VERIFICATION-P4.md) 제한 명시 완료, 다음 P5 |
 | C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | TODO |
 | D | 대화 없는 재개, 실패/충돌/외부 갱신·보존/복원, READY/CHANGE_REQUIRED/BLOCKED 시나리오 | TODO |
 | E | 발견 정정 및 정확 최신 근거/CI, -7 전수 수용과 -8 인계 | TODO |
@@ -41,3 +41,4 @@ GitHub recursive tree(truncated=false), task.md 및 [예약 라우팅](../../wor
 B1 P1 5/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P1.md). 97 URL 발생/48 고유, 91/97·46/48 접근/blob 확인, R-03 6 발생/2 고유 404 UNKNOWN. 18 고유 줄 범위와 보충 본문 직접 조회, 16 과거 pin/path/blob, 21 고유 분석·계약 문서, 상대 경로 138/138. 다음 B2 P2 5개. -7 미체크.
 B2 P2 누적 10/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P2.md). 166 URL/49 고유, 161/166·48/49 접근/blob 확인, R-03 5발생/1고유 404 UNKNOWN. 18 기존 구간(EOF L66 정정), 보충 줄, 22 직접+15 상속 pin/blob, 21 분석/계약, 상대 경로 140/140. 다음 B3 P3 6개. -7 미체크.
 B3 P3 누적 16/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P3.md). 172 URL/58 고유, 151/172·50/58 접근/blob 확인, R-03 21발생/8고유 404 UNKNOWN. 18 구간, 보충 줄/4 시험 assertion, 22 직접+16 상속 pin/blob, 29 분석/계약, 상대 경로 227/227. unit EOF L89 정정. 다음 B4 P4 6개. -7 미체크.
+B4 P4 누적 22/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P4.md). 163 URL/48 고유, 146/163·43/48 접근/blob 확인, R-03 17발생/5고유 404 UNKNOWN. 18 anchor/17 보충 proxy 구간/7 시험 assertion, 18 직접+14 상속 pin/blob, 20 분석/계약, 상대 경로 167/167. 다음 B5 P5 5개. -7 미체크.
