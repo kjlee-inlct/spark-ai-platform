@@ -51,3 +51,9 @@ P1.1 PR #10 Draft, IN_PROGRESS 4/6. 체크 4A 구현 head 18d8bbbf9e233cde83cae5
 ## 2026-12-18 — 체크 5A 코드 검토 및 Reader 결함 수정
 
 입력 337499605e9971c3ea3ba94dccd89cc621b67ef5 / platform-ci 50088184165 SUCCESS. ArtifactRead가 상태/observed identity 검사를 통과하지 못하면 chunks close가 누락되는 결함 및 close 속성 접근 예외의 raw 전파 가능성을 확인. Reader cleanup 수정, 3개 unit + 2개 좁은 contract smoke 작성(기존 43 포함 48 method 기대, 신규 CI 미확인). [검토 근거](../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md). 체크 5A/5B 미완료, 4/6 유지, Draft. 다음 exact CI/log 확인 및 SA/trace 마감.
+
+## 2026-12-18 — 체크 5 검증 및 소스 추적 마감
+
+P1.1 PR #10 Draft, IN_PROGRESS 5/6. 체크 5A RV01/02 수정 head 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / platform-ci 50089669007 SUCCESS, policy job 154432138548 step 9, 48 tests in 0.243s OK(5 신규+43 기존), 기존 명시 revision 및 필수 검사 성공. 5B 원본 3/3, 계약 3/3 exact, SA-03/07/11 및 P9 보충 원장 연결 head 2fc95c37e758ea8655bb1149d21dc7ce5b503488. 원 RC 11/64 및 역사적 실행 보존, 전체 P9 NOT_RUN. 다음 체크 6 최종 수용 근거·exact head CI/review/merge 및 develop CI 확인, 이후 P1.2. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+[검토 근거](../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md). P9 보충 실행 원장은 원장 원문 및 43개 역사적 PASS를 변경하지 않음. 최종 수용 전 최신 문서 head CI 확인, PR Draft 유지.
