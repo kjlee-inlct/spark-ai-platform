@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "llama-server",
+    "-m",
+    "FIRST_PART",
+    "--alias",
+    "synthetic-model",
+    "-c",
+    "4096",
+    "--parallel",
+    "2",
+    "--cache-type-k",
+    "q8",
+    "--cache-type-v",
+    "q8",
+    "--mmap",
+    "-md",
+    "DRAFT_REF"
+  ],
+  "artifact_count": 5,
+  "artifact_size_bytes": 240,
+  "scope": "SYNTHETIC"
+}
