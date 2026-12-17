@@ -25,3 +25,6 @@ Planning status and actual results separate. NOT_RUN, SKIPPED_BY_POLICY, BLOCKED
 
 ## 4. Planned verification
 Strict schema, duplicate/collision, missing/extra ID, orphan variant, invalid destination, missing source, invalid expected result, stale commit/digest, mixed attempts, skip/empty/timeout, historical FAIL retention, unsafe argv/path/secret, no-effect and redaction. Validate fixtures in temporary directories with synthetic identities and deterministic expected values. Actual output and paths fixed at implementation, no test executed by P0.8.
+
+## P0.8-7 C9-A 실행 경계 보강
+unittest discover 명령만으로 case timeout/격리/수집 완전성은 보장되지 않는다. 독립 기대 ID/수집 ID/실행 ID를 비교하고 실제 per-case 120s 계획 ceiling과 전체 stage wall deadline을 reviewed supervisor 또는 동등한 강제 가능한 runner에서 적용한다. timeout 시 owned child containment 및 witness cleanup 확인; 불가 시 BLOCKED/FAIL. 단순 rc=0/skip/empty suite 금지. 실제 runner/manifest/asset 확정 전 실행 불가. [검증](../../P0.8-phase-closure/EXECUTION-VERIFICATION-P9-A.md).

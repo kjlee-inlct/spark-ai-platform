@@ -66,3 +66,5 @@
 [상태 이력 C4~C7](IMPLEMENTATION-STATUS-HISTORY-P0.8-07-C4-C7.md) — 분할 입력 c2b99e4dc486ea3dcbf9cb8556e9fc246551736a, 원본 blob 63fdca1e2cb4218a564faa6c5cf689d592cd15fe, 66행~EOF 동일 디렉터리 원문 이동, 재결합 EXACT.
 
 2026-12-17 P0.8-7 C8(P8) 실행 계획 제한 명시 검토, 누적 35/41 child. 기존 49/49, 신규 예정 35 경로(기존 구체 30+package 2+logical 3 경로 고정) 부재, 원 94 그룹/4 owner 주요·보충 이관 확인. 입력 c2b99e4dc486ea3dcbf9cb8556e9fc246551736a / CI 49991395516 SUCCESS. installer/recovery root·wall 및 destructive 시험 격리·handoff 경로·self-reference/권리 경계 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C9 P9.1~9.6. [검증](plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P8.md).
+
+2026-12-17 P0.8-7 C9-A(P9.1/2) 제한 명시 정적 검토, 누적 37/41 child. 입력 923ee8923e64ec3b2349ddefa7d386055166fdac / CI 49993771550 SUCCESS. 기존 15/15 blob 일치, 예정 5 경로 부재, VL16/IV22 계획 및 원 572/572 owner+ID+주요 route EXACT(35 owner, 550 raw ID). 외부 watchdog·독립 수집·reaper/owned containment·ci-local worktree 경계 보강. 실제 NOT_RUN/NOT_CERTIFIED, -7 미체크/14/16, 다음 C9-B P9.3~9.6. [검증](plans/P0.8-phase-closure/EXECUTION-VERIFICATION-P9-A.md).
