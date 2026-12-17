@@ -58,3 +58,6 @@ SA01-F16→RC-07/LG-03/04, SA01-F25→RC-07/09/EA-03/05/11/12/LG-04, SA04-F10→
 [계획 수용·추적](../P1-PLAN-ACCEPTANCE.md) 29/10/9 및 4 child 계획 대조. 실제 manifest/제품/fixture/시험/closure 미생성, 실제 체크박스 전부 미체크. P1.4 실제 착수는 P1.3 통합 후. P0.8 계획 재개는 -5.1 수용 기록 후 -5.2 P2.1, 이후 -6/-7/-8 재검토 유지.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 계승 기반 재평가 선행 (2026-12-18)
+[5R](../P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)와 P1.3 실제 연결을 반영해 22/29/CA01~08 기존 동작 및 서비스/실행 유형 대표 수용·명시 보류를 대조한다. 기존 두 fixture/29 그룹/원 variant는 하한으로 보존, 추가 수용은 실제 차이와 안정 ID/P9 연결. 합성 PASS를 운영 지원으로 승격 금지. P1.3 통합 및 READY 이후 착수.

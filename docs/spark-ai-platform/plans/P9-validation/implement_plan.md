@@ -28,3 +28,6 @@ P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
 
 2026-12-17 P0.8-7 [전수 수용](../P0.8-phase-closure/PLAN-VERIFICATION-ACCEPTANCE.md) DONE_WITH_LIMITATIONS(계획), 실제 P9 TODO/NOT_RUN. 원 시험 조건 및 실제 승인/variant 제한 유지.
+
+## 원본 계승 우선 실행 검토 (2026-12-18)
+[자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 Alzeo test/bench/설치·복구 및 신규·참고 시험 중복/누락, 전체 이관 원 명세와 실제 증거/승인. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.

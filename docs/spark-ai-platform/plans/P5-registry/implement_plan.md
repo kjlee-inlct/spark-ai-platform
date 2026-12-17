@@ -45,3 +45,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 실제 수용 체크박스. P5.1 IR18, P1 canonical identity, durable immutable SQLite candidate, scoped reader/internal writer/CAS, separate P3 journal and conservative references, actual activation P5.3. P5.2 SI20, strict versioned subset, parser rights, no-effect dry-run and separately authorized immutable registration, no activation. P5.3 FA22, proposal-only Forge, scoped stage/P3 prepare/P2 reservation, immutable manifest and atomic catalog CAS, snapshot/rollback/reconcile, runtime separate. P5.4 RA14, 74-group manifest/18 risks/rights/P9, P6 proposal-only/evidence handoff. 4/4(74 그룹), -5.5 DONE(계획), 실제 모든 체크박스 유지. 다음 -5.6 P6.1.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 원본 계승 우선 실행 검토 (2026-12-18)
+[자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 Lane/recipes/pin/model 파일 관리와 Studio Forge/Registry/Recipe/import; 권위 데이터/ID 보존, 중복 registry 회피. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.

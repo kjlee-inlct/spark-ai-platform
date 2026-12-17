@@ -37,7 +37,7 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 상위 계획 비교에서 검토 범위 식별, 개별 child 전체 적합성/구체 변경은 TODO. 현재 Phase/Task ID/의존성/원 수용 조건 유지, 후속 조기 구현 금지.
 
 ## 내부 순서 (공식 6개 유지)
-- [ ] 5R-0 Agent 규칙/정책/템플릿/ADR/상위 계획·상태 동기화, 문서 검토 및 실제 CI 결과 기록. 현재 1차 정책·활성 계획 반영, 나머지 문서 연결 잔여.
+- [ ] 5R-0 Agent 규칙/정책/템플릿/ADR/상위 계획·상태 동기화, 문서 검토 및 실제 CI 결과 기록. 정책·활성 계획/Architecture·ADR·연구·P1~P9 상위 계획 반영. 정확 최신 CI 및 문서 검토 결과 확인 대기; 5B-1 기존 실패는 별도 차단으로 보존. 상세 평가 전 제품 구현 보류.
 - [ ] 5R-1 기존 CA01~08/22/29의 actual source·caller/기능·시험, 참고 R-01~03 및 현재 P1.1/1.2 대조. 기능별 KEEP/REUSE/REFACTOR/EXTEND/ADAPT/ADOPT/NEW/DEFER/REJECT/BLOCKED/UNKNOWN와 근거/최소 변경·연결/권리/회귀 기록. 기존 registry와 PluginCatalog, 기존 모델 검증과 신규 Format Registry, 비텍스트/CPU/native/composite 요구 포함.
 - [ ] 5R-2 P1~P9 영향 및 관련 child 구체 계획·수용 정정, P1.2/1.3/1.4 최소 구현/대표 대상 및 원 회귀/P9 확정. P1.1 선행 정정 필요 시 기존 절차/별도 추적. 신규 Phase 착수 없음.
 - [ ] 5R-3 READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.

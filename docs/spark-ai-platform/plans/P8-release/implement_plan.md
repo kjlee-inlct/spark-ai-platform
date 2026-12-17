@@ -48,3 +48,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 실제 수용 체크박스. IN28 source sync/release/device independent, pure plan, ownership and approved staged transaction, legacy preservation, protected data removal delegated P8.2. BR28 manifest/verified isolated restore/ownership/partial receipt and selective cleanup. HW20 trial preparation/P9 execution handoff. 4/4(94 그룹), 45 P8 original risks retained, -5.8 DONE(계획), next -5.9. 실제 체크박스 미체크 유지.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 원본 계승 우선 실행 검토 (2026-12-18)
+[자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 Installer/update/uninstall/Doctor/recovery/backup 및 참고 진단·복구; migration/rollback/권리/운영 승인. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.

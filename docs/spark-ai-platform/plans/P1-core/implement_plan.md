@@ -27,7 +27,7 @@ contracts/RECIPE.md, ENGINE.md; P0 lane map.
 
 ## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
 - [x] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — DONE 6/6 산출물 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 MERGED, develop push CI 50158413670 SUCCESS. [최종 평가](P1.1-recipe-schema/FINAL-EVALUATION.md).
-- [ ] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — 4/6, 체크 4 llama.cpp DONE(CI 50175432617 SUCCESS), 5A PASS, 5B~5D 확장성 보강 및 P9 이관 진행([세부](P1.2-engine-contract/ENGINE-EXTENSIBILITY.md)). [착수 근거](P1.2-engine-contract/START-READINESS.md).
+- [ ] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — 4/6, 체크 4 llama.cpp DONE(CI 50175432617 SUCCESS), 5A PASS, 5B-1 CI FAIL, [5R 원본 계승 재평가](P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md) 우선; 5B~5D 후속 구현 보류. [착수 근거](P1.2-engine-contract/START-READINESS.md).
 - [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — 계획 작성, 구현 TODO; P1.2 선행.
 - [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 선행.
 실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. [P1 계획 수용·추적](P1-PLAN-ACCEPTANCE.md) 4/4 child, 29 그룹/10 연산/9 모듈 계획 대조. 다음 -5.2, 후속 -6/-7/-8 재검토 유지. P1 umbrella DONE은 4 child 실제 수용·통합 및 종료 근거 이후, P2 평가 및 READY는 P1.4 책임.
@@ -63,3 +63,6 @@ Draft only; P0.7 defines the minimal P1 technical slice; [P0.8-5.1](../P0.8-phas
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 원본 계승 우선 실행 검토 (2026-12-18)
+[자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 lane_registry/recipes/engine helpers/systemd와 CA01~08 및 신규 계약/등록의 중복·연결; P1.1 통합 이력 보존, P1.2 5R 선행. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
