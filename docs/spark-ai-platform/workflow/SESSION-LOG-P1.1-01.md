@@ -5,3 +5,9 @@
 P0.8 PR #9 MERGED, develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, push CI 50051010946 SUCCESS, merge tree EXACT. P1.1 READY → IN_PROGRESS 1/6(입력 재검토), feat/p1.1-recipe-schema, base develop. P1 기존 16 pin 일치/예정 42 부재, R-01/02 main 동일, R-03 404 UNKNOWN/G7 유지. 독립 SOURCE_ONLY, 제품/fixture/실기 NOT_RUN. 다음: package/immutable types/strict JSON/typed error/policy/extension validation 및 자체 fixture. PR은 원격 head 기준 조회.
 
 [실제 통합/착수 검토](../plans/P1-core/P1.1-recipe-schema/START-READINESS.md). 제품 코드/fixture 미생성. 실제 P1.1 관련 단위시험 NOT_RUN; 선행 통합 CI 성공만 확인. 작업 브랜치 생성, 영구 문서 정합화. 다음 체크 2번. 신규 PR은 Draft로 생성/원격 확인, exact head CI와 PR 번호는 후속 체크포인트에 기록. 이전 Task 종료 상태를 수정하기 위한 별도 정정 PR이 아니며, 이번 기록은 실제 통합 후 다음 Task 착수 확인이다.
+
+## 2026-12-17 — 2A 부분 구현
+
+P1.1 PR #10 Draft, 1/6 유지. 2A strict JSON/불변 입력 snapshot 및 자체 구문 단위시험 구현, core root와 좁은 CI 추가. 입력 d28a924582f535024e647364dbb1a819abbc102b / CI 50057373267 SUCCESS(이전 head). 신규 suite/CI 미확인, 전체 CPU SKIPPED_BY_POLICY, 실제 운영 NOT_CERTIFIED. 다음 2B RecipeBody/policy/extension validation 및 자체 schema fixture, 2A CI 확인. R-03 UNKNOWN/G7 및 기존 권리·위험 유지.
+
+[구현·시험 근거](../evidence/P1.1/2026-12-17-STRICT-JSON.md). 로컬 GitHub DNS 실패로 전체 checkout 및 직접 실행 불가. 신규 CI 결과로 검증 예정; 체크 2 미완료, PR Draft 유지.

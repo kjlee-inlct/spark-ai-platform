@@ -18,7 +18,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 ROOT_FILES = {"README.md", "LICENSE", "CHANGELOG.md", "CITATION.cff", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",
               "SECURITY.md", ".gitignore", "get.sh", "install.sh", "uninstall.sh", "switch-model.sh",
               "AGENTS.md", "CLAUDE.md", "GEMINI.md", "agent.md", "rules.md", "task.md"}
-ROOT_DIRS = {".github", "bench", "clients", "dashboard", "docs", "images", "lanes", "servers", "systemd", "tests", "tools"}
+ROOT_DIRS = {".github", "bench", "clients", "core", "dashboard", "docs", "images", "lanes", "servers", "systemd", "tests", "tools"}
 ROLE = "|".join(sorted(ROOT_DIRS - {".github"}))
 PATH = r"[A-Za-z0-9_][A-Za-z0-9_./-]*(?![A-Za-z0-9_./$*{<\[\\-])"   # a variable, a glob, a placeholder or a regex after it: no path
 # bases that name the repository's root: what follows them is a path from it
