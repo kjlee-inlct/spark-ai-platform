@@ -1,6 +1,6 @@
 # P1.1 — Recipe schema 및 Digest
 
-상태: TODO / 상세 계획 초안 작성 (P0.8-5.1 부분 산출물, 실제 구현 NOT_RUN). Parent P1, 선행 P0.8 16/16 수용·PR #9 통합·develop CI·READY 확인. SOURCE_ONLY. 계획 입력 8ab5758295992ff777b73d033e7bd75769a28648, platform-ci 49488806328 SUCCESS. 실제 P1.1 착수 전 최신 통합 SHA 및 외부 변경 영향 재확인. 예약 branch feat/p1.1-recipe-schema, PR 제목 [P1.1] feat: Recipe 스키마 및 Digest, base develop, 선행 PR #9. 신규 branch/PR 미생성.
+상태: IN_PROGRESS 1/6 / SOURCE_ONLY. Parent P1. 선행 P0.8 PR #9 MERGED, develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, CI 50051010946 SUCCESS, READY. feat/p1.1-recipe-schema, PR 제목 [P1.1] feat: Recipe 스키마 및 Digest, base develop. [착수 근거](START-READINESS.md). 실제 제품 구현/시험 NOT_RUN.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — RC-01/02 정상·golden, RC-05/06 strict 입력, RC-07 pin/no fallback, RC-08/09 무결성·scope·no side effects, RC-11 evidence mismatch 대표 case 및 변경 관련 필수 안전 시험. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -37,7 +37,7 @@
 | 신규 | tests / fixtures / p1 / recipe/ — 자체 생성 JSON, golden bytes, synthetic bytes/manifest |
 | 기존 검토/필요 수정 | tests / test_layout.py — core root 추가만 반영, 기존 exact layout/링크 검사 보존; tools / platform_ci.py 정책/문법 검사 영향 확인 |
 | 기존 문서 | RECIPE 계약/ADR-0003는 의미 변경 발생 시 기존 규약에 따라 기록; SA-03/07/11 상세, task/계획/상태/로그 |
-- [ ] 최신 SHA/선행 수용, SA-03/07/11 및 F01/F07, 권리·원본 delta를 해당 범위에서 재검토한다. layout 정책 변경 전 root/링크 회귀 확인.
+- [x] 최신 SHA/선행 수용, SA-03/07/11 및 F01/F07, 권리·원본 delta를 해당 범위에서 재검토한다. layout 정책 변경 전 root/링크 회귀 확인.
 - [ ] package/immutable types, strict JSON, typed error, policy/extension validation과 자체 schema fixture 작성.
 - [ ] canonicalization/golden, manifest identity/injected reader, no-side-effect/invalid tests 작성 및 실행.
 - [ ] evidence binding/RecipeProvider port 및 pure revision guard, 관련 RC 최소 필수 검사 실행, 전체 variant P9.1/2 이관. P1.2 전달할 signature/제약 기록.
@@ -64,7 +64,7 @@
 
 ## 5. 위험/수용/복구
 SA01-F16/F25, SA04-F10/F14 (REVIEW/NOT_RUN) → RC-07/09, RC-08, RC-03/11; 기존 SA08-F05 CLOSED/PASS_SOURCE_ONLY 변경 금지. R01/R05/I01/I02/D02/D05/B01/B03/B08 및 연계 R09/B02 G7 유지. G1~G8 적용 후보 실제 채택 전에 권리·pin·보존/복원·검증; 독립 표준 라이브러리와 합성 fixture 경로, 실제 model/image/third-party source 미사용. [차단 판정](../../../audits/P0.8-BLOCKER-DISPOSITION.md) 및 [위험 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md) 유지. P08-C01~04 후속 책임 유지. 실제 운영/다운로드/실기/외부 전송/삭제 금지.
-Child 소스 수용: RC 핵심 필수 검사 및 전체 RC-01~11 variant 이관 근거, immutable/no-side-effect, exact head platform-ci, 관련 시험 및 검토, no blocking diff/conflict. P1.4 소스 수용/29 그룹 manifest 및 P2 계획 평가, 전체 실행 P9.1/2 별도. 실제 사용자는 아직 P0.8 단계이며 P1.1 체크박스 전체 미체크. 실패 시 잘못된 candidate/receipt 반환 금지, no activation; 기존 파일과 서비스 보존, owned 변경 non-force revert, 실패/부분 증거 유지. [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [Git 정책](../../../workflow/GIT-WORKFLOW.md), [시험 규약](../../../workflow/TESTING-STANDARD.md), [검증 게이트](../../../workflow/VERIFICATION-GATES.md).
+Child 소스 수용: RC 핵심 필수 검사 및 전체 RC-01~11 variant 이관 근거, immutable/no-side-effect, exact head platform-ci, 관련 시험 및 검토, no blocking diff/conflict. P1.4 소스 수용/29 그룹 manifest 및 P2 계획 평가, 전체 실행 P9.1/2 별도. P1.1 입력 검토 1/6 완료, 실제 구현 체크 미완료. 실패 시 잘못된 candidate/receipt 반환 금지, no activation; 기존 파일과 서비스 보존, owned 변경 non-force revert, 실패/부분 증거 유지. [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [Git 정책](../../../workflow/GIT-WORKFLOW.md), [시험 규약](../../../workflow/TESTING-STANDARD.md), [검증 게이트](../../../workflow/VERIFICATION-GATES.md).
 
 ## 6. 계획 증거 및 재개
 P0.8-5.1 부분 A: P1.1 계획 문서 작성, 고정 입력에서 계약/기술 명세/위험/기존 2개 blob/ROOT_DIRS 확인. 설계 수치와 signature는 독립 계획 제안이며 -6/-7 및 구현 전 계약/호환 재검토. 실제 full golden/fixture, 제품 시험 NOT_RUN. P0.8-5.1 미체크; 다음 P1.2 상세 계획 → P1.3 → P1.4 → P1 상위 29 그룹/10 연산/9 모듈 및 4 child 정합성 수용. 실제 구현 재개는 P0.8 통합/READY 이후 첫 체크박스.

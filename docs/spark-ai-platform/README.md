@@ -1,6 +1,6 @@
 # Spark AI Platform — 독립 프로젝트 개발 문서
 
-상태: Phase 0 / P0.5 8/8 DONE·PR #6 MERGED / P0.6 DONE 7/7·PR #7 MERGED / P0.7 DONE 7/7·PR #8 MERGED / P0.8 DONE 16/16(계획)·PR #9 통합 대기 / 운영 미인증 (2026-12-17). 실제 PR 통합 상태와 다음 작업 허용 여부는 [CURRENT](workflow/CURRENT.md) 및 원격 PR을 확인한다.
+상태: Phase 0 / P0.5 8/8 DONE·PR #6 MERGED / P0.6 DONE 7/7·PR #7 MERGED / P0.7 DONE 7/7·PR #8 MERGED / P0.8 DONE 16/16·PR #9 MERGED / P1.1 IN_PROGRESS / 운영 미인증 (2026-12-17). 실제 PR 통합 상태와 다음 작업 허용 여부는 [CURRENT](workflow/CURRENT.md) 및 원격 PR을 확인한다.
 
 이 디렉터리는 신규 프로젝트의 규범 문서다. 저장소 루트 README 및 기존 docs는 Alzeo 기준선 자료이며 신규 플랫폼의 구현 완료를 뜻하지 않는다. 기존 동작과 저작권 고지를 유지한다.
 
