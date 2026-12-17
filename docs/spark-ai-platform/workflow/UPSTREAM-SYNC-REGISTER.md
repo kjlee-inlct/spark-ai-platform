@@ -41,3 +41,6 @@ R-01/R-02는 이번 읽기 결과에서 직전 관측과 같은 ref다. R-03의 
 
 ## 2026-12-17 P0.8-7 D 관측 갱신
 입력 181af398fe3b4535d2d0c6e1a6bdcfc4b38c3a78 / CI 50007202557 SUCCESS. GitHub main commit 조회: R-01 403c88ea909ef70b83cfe1df20039c2a40acfd0b 및 R-02 6062680394b43e487a175c55c877350929fad2b6 이전 관측과 동일, R-03 HTTP 404 UNKNOWN. 관측/검토/채택 경계 불변, 포팅 NONE, 기존 5 후보 및 권리/보존 제한 유지. 실제 private mirror/Bundle/전체 객체 재검증 NOT_RUN. [D 시나리오](../plans/P0.8-phase-closure/AUTONOMOUS-SCENARIO-VERIFICATION.md).
+
+## 2026-12-18 5R-1A 신규 관측
+R-01 main 9255180436e10c7d47d8da339d9e6f0e18f6e9c7 (직전 관측 403c88ea909ef70b83cfe1df20039c2a40acfd0b, ahead 8/behind 0, 131 paths). 실제 latest lane_registry 23/30 및 ds4 신규. [신규 delta 인벤토리·부분 영향](../plans/P1-core/P1.2-engine-contract/UPSTREAM-DELTA-2026-12-18.md). 관측 SHA만 갱신; 기존 전체 검토/채택·계승 기준선 및 과거 5 후보는 유지. 새 변경 전체 상세 분류·권리/보존/복원 검증 TODO, 신규 채택 DEFER/NONE, 실제 포팅 NOT_RUN. R-02 6062680394b43e487a175c55c877350929fad2b6 동일, R-03 404 UNKNOWN/B02/G7. 기존 archive 상태는 이전 관측 기준, 새 SHA 보존 미확인.

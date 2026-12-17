@@ -37,8 +37,11 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 상위 계획 비교에서 검토 범위 식별, 개별 child 전체 적합성/구체 변경은 TODO. 현재 Phase/Task ID/의존성/원 수용 조건 유지, 후속 조기 구현 금지.
 
 ## 내부 순서 (공식 6개 유지)
-- [ ] 5R-0 Agent 규칙/정책/템플릿/ADR/상위 계획·상태 동기화, 문서 검토 및 실제 CI 결과 기록. 정책·활성 계획/Architecture·ADR·연구·P1~P9 상위 계획 반영. 문서/경로/구조 검사 PASS 관측(아래 정확 CI), 전체 CI FAIL; 5B-1 기존 실패는 별도 차단으로 보존. 최종 문서 번호 정정 head 재검증 대기. 상세 평가 전 제품 구현 보류.
+- [x] 5R-0 Agent 규칙/정책/템플릿/ADR/상위 계획·상태 동기화, 문서 검토 및 실제 CI 결과 기록. 정책·활성 계획/Architecture·ADR·연구·P1~P9 상위 계획 반영. 문서/경로/구조 검사 PASS 관측(아래 정확 CI), 전체 CI FAIL; 5B-1 기존 실패는 별도 차단으로 보존. 최종 문서 번호 정정 head 8be8d2f9e15f5a400b28596a30b4a54f861aac22 / CI 50182285806 문서 step 3~5 SUCCESS, 전체 FAIL. 5R-0 문서 반영 범위 완료(제품 수용 아님). 상세 평가 전 제품 구현 보류.
 - [ ] 5R-1 기존 CA01~08/22/29의 actual source·caller/기능·시험, 참고 R-01~03 및 현재 P1.1/1.2 대조. 기능별 KEEP/REUSE/REFACTOR/EXTEND/ADAPT/ADOPT/NEW/DEFER/REJECT/BLOCKED/UNKNOWN와 근거/최소 변경·연결/권리/회귀 기록. 기존 registry와 PluginCatalog, 기존 모델 검증과 신규 Format Registry, 비텍스트/CPU/native/composite 요구 포함.
+  - [x] 5R-1A [기존 22/29 선언 및 등록/Recipe 책임 부분 대조](SOURCE-FIRST-5R1A-LANE-INVENTORY.md), 선택 68 blob SAME_BLOB. [신규 원본 ds4/23/30 delta](UPSTREAM-DELTA-2026-12-18.md) 별도 검토.
+  - [ ] 5R-1B CA01~08 helper/launcher/artifact/서비스 유형 및 새 ds4 요구와 실제 caller/시험 대조.
+  - [ ] 5R-1C R-02 실제 runner/recipe 및 R-03 기존 제한, 권리·최소 변경 판단 정리.
 - [ ] 5R-2 P1~P9 영향 및 관련 child 구체 계획·수용 정정, P1.2/1.3/1.4 최소 구현/대표 대상 및 원 회귀/P9 확정. P1.1 선행 정정 필요 시 기존 절차/별도 추적. 신규 Phase 착수 없음.
 - [ ] 5R-3 READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.
 
@@ -47,3 +50,5 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 
 ## 5R-0 문서 반영 검증 기록 (2026-12-18)
 문서 전용 3개 commit: d45f5da422c9ce3302df3d99c7e5e9e80ea57d12 / CI 50181605987, 186710bed93f58c8d059b3812b583b310235cf61 / CI 50181966472, b77c22d968697d6585356b059ce74e3640bc9a08 / CI 50182073877. 세 run 필수 문서/경로·정책·구조/링크 step 3~5 SUCCESS, step 6~9 SUCCESS, step 10 FAILURE, 11/12 skipped. 최신 job 154757311469 로그: 같은 test_catalog_does_not_import_or_execute_plugin_by_name, AssertionError: dynamic import, Ran 46 tests, failures=1. 신규 문서 결함으로 인한 실패는 관측되지 않음; 전체 CI FAIL 유지. GitHub compare로 이전 3bacda72be77a5db8ad34aa2de05abd63ad8b9af 대비 44개 Markdown만 변경 확인. 정책 중복 절 번호를 3.1/3.1.1/3.1.2로 정정하고 기존 3절 제목/4절 이력 보존. 기존 TASK-BRANCH-PR-MAP.md 18,208 bytes(16 KiB 검토), 안정적인 표/이력과 기존 링크 보존을 위해 이번에는 소량 append만 유지, 분할은 별도 정리 검토. 5R-0의 최종 문서 검증 결과 확인 후 5R-1; 상세 감사 진행은 SOURCE_ONLY, 제품/시험 변경 및 Merge 금지 상태 유지.
+
+2026-12-18 5R-1A 입력 8be8d2f9e15f5a400b28596a30b4a54f861aac22 / CI 50182285806 FAILURE, job 154758051071 step 3~9 SUCCESS, 10 동일 기존 실패, 11/12 skipped. 5R-0 문서 범위 DONE, 5R-1 부분 진행. 다음 5R-1B. 신규 source delta 발견은 실제 채택이 아님.
