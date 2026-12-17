@@ -29,3 +29,9 @@ P1.1 PR #10 Draft, 1/6 유지(2B 구현·시험 작성, 신규 CI 확인 전). 2
 P1.1 PR #10 Draft, IN_PROGRESS 2/6. 2A/2B strict JSON, RecipeBody, ValidationPolicy/ExtensionValidators 및 두 자체 schema fixture 구현·검증 완료(스키마 범위). 구현 head 90074491e785ff3dd4e4fd5c830a0400c181c461 / platform-ci 50069957334 SUCCESS, policy job 154362587917 step 9, 20 tests in 0.067s OK(신규 13+기존 7). 다음 체크 3 canonical bytes/digest, declared mismatch, manifest/injected reader 및 synthetic byte/golden fixture. 전체 RC variant 미완료, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
 
 [근거](../evidence/P1.1/2026-12-17-RECIPE-SCHEMA.md). 코드 자체 검토: schema 성공과 실제 digest/manifest 검증 분리, immutable parse 결과, trusted policy/callback 경계 및 실행 권한 없음 확인. 3번 검증 전 Candidate 전체 수용 아님. 체크 3부터 순차 재개.
+
+## 2026-12-17 — 체크 3 Recipe identity 및 artifact 구현
+
+P1.1 PR #10 Draft, IN_PROGRESS 2/6, 체크 3 구현·시험 작성(신규 CI 확인 전). 2A/2B 20 tests OK, 기록 head 8c81e2d9a5cf5a214a560edbed09fcda979db662 / platform-ci 50070333700 SUCCESS. canonical v1/digest, ValidatedRecipe, scoped manifest/streamed artifact reader, 두 independent golden/실제 synthetic bytes 및 부정 시험 추가. 다음 신규 exact CI/log 및 자체 검토 후 체크 3 수용, 체크 4 evidence/provider/revision guard·P9 이관. 전체 RC variant 미완료, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
+
+[근거](../evidence/P1.1/2026-12-17-RECIPE-IDENTITY.md). 신규 관련 시험은 아직 CI 확인 전. 선언과 byte check/권리/운영 수용 분리 유지.

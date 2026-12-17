@@ -21,22 +21,22 @@
         {
           "role": "index",
           "path": "model.index.json",
-          "size_bytes": 1,
-          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size_bytes": 103,
+          "sha256": "25cd754187b98c370f9168ed6f96b03f6f215ddba8be908c590c2a1cc72d7d9d",
           "revision": "1111111111111111111111111111111111111111"
         },
         {
           "role": "shard",
           "path": "shard-1.safetensors",
-          "size_bytes": 1,
-          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "size_bytes": 41,
+          "sha256": "4cc73bab234527d2a7600a39af97cfb0fff01419ec9853056233017e7800bc78",
           "revision": "1111111111111111111111111111111111111111"
         },
         {
           "role": "shard",
           "path": "shard-2.safetensors",
-          "size_bytes": 1,
-          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "size_bytes": 41,
+          "sha256": "36e728e5919921c5bcccf7ce912eedd60fe7b26347d76e73dec63b51e0b9f91c",
           "revision": "1111111111111111111111111111111111111111"
         }
       ]

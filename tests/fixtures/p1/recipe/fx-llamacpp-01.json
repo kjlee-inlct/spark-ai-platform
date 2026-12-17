@@ -20,30 +20,30 @@
       "artifacts": [
         {
           "role": "part",
-          "path": "model-1.gguf",
-          "size_bytes": 1,
-          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "path": "model-00001-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "8fcca1b21fe6c0b65bcbc875fd301a0a7fdd0bc554d9461a42693c092ceac9b2",
           "revision": "2222222222222222222222222222222222222222"
         },
         {
           "role": "part",
-          "path": "model-2.gguf",
-          "size_bytes": 1,
-          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "path": "model-00002-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "d7d760a5c3cffa96bbe05c9ec0b64d5684e224467dfd8d17ba6f4fa7f3b3b80e",
           "revision": "2222222222222222222222222222222222222222"
         },
         {
           "role": "part",
-          "path": "model-3.gguf",
-          "size_bytes": 1,
-          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "path": "model-00003-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "8063213bc22f3ef3ea102eca4eab54175078219bd1e97c267f097eeed4b8d126",
           "revision": "2222222222222222222222222222222222222222"
         },
         {
           "role": "part",
-          "path": "model-4.gguf",
-          "size_bytes": 1,
-          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "path": "model-00004-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "bb6be226500bc0a3810fb38f64554c6e074cf41bc05df38e344843c286d1c3df",
           "revision": "2222222222222222222222222222222222222222"
         }
       ],
@@ -58,8 +58,8 @@
           {
             "role": "draft",
             "path": "draft.gguf",
-            "size_bytes": 1,
-            "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "size_bytes": 36,
+            "sha256": "c2f1856a0a1d486563004847f5862761be1c03a73079ef7127a918fc3ac77c77",
             "revision": "3333333333333333333333333333333333333333"
           }
         ]
