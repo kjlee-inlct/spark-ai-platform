@@ -90,3 +90,7 @@ SA-11 REVIEWED (필요 제품 문서 12개, 계약 6종, ADR 입력 4종의 선�
 
 ## P0.7-7 마감 (2026-12-15)
 입력 019b07134e18ffa035f156e8230775a97fe9053d, CI 49380889890 SUCCESS. 이전 P0.7-2 원본 대조 및 기존 GAP을 유지한다. 후속 수용 명세 연결: 4 ADR ACCEPTED_DESIGN, P1.1~1.4 및 9개 논리 모듈/29개 시험 그룹, P2~P8 계약 소비와 P0.8 전체 정합성. 원본/참고 갱신 정책도 후속 변경 영향 검토의 입력. [종료 보고서](../P0.7-CLOSURE.md), [P1 기술 인계](../../plans/P0.7-p1-scope/P1-DESIGN-HANDOFF.md). 새 소스 결함/위험 해소/실행 검증을 주장하지 않는다. 실제 제품 시험 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 2026-12-18 P1.1 체크 5 — 구현 범위 검토
+
+RECIPE/ENGINE/ADR-0003 고정 3/3 blob 일치. GAP05 evidence identity 및 provenance 분리와 GAP03 plan/effect 경계의 P1.1 입력 부분만 구현. 기존 Lane/target/API/비텍스트 범위는 미축소, 실제 호환성 및 운영은 후속 책임. 원 11 그룹/64 semantic variant TEST_DEFERRED, 48 method PASS는 해당 head의 좁은 증거만. 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795, CI 50089669007 SUCCESS / 48 tests OK. [소스 검토·원본·계약 근거](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md), [P1.1 계획](../../plans/P1-core/P1.1-recipe-schema/implement_plan.md). 기존 정적 분석/권리/위험/실패 상태 유지, 운영 NOT_CERTIFIED. 상세 결과는 별도 근거에서 관리한다.

@@ -30,3 +30,7 @@ A = Alzeo 계승 d4d82c196e378133670f1c8825537845974c0ce5, B = 비교 56c3b64d7d
 LINKED_WITH_LIMITATIONS: 지정 원본/계승 및 분석 링크 작성, P1 실제 variant/전수 의미 및 줄 범위 재검증은 -7; R-03 접근·권리·복원 UNKNOWN/BLOCKED 유지(직접 관련 채택 책임 P2/P3/P5, P1 독립 경로). 실제 구현 시 정확 source delta와 권리, 관련 안전 시험 재확인. 기존 체크리스트/판정 변경 없음.
 
 2026-12-17 P0.8-7 B1: [직접 원본·분석 재검증 및 보충 줄](../../P0.8-phase-closure/SOURCE-VERIFICATION-P1.md). 접근 가능한 정확 blob/줄 확인, R-03 404 UNKNOWN 및 실제 권리/시험 제한 유지. 계획 근거 VERIFIED_WITH_LIMITATIONS, 실제 구현 NOT_RUN.
+
+## 2026-12-18 P1.1 실제 구현 검토
+
+입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / CI 50089669007 SUCCESS. 계승 원본 3/3 및 RECIPE/ENGINE/ADR-0003 3/3 고정 blob 직접 대조 일치. 이전 외부 R-02/R-03 관측과 권리 제한을 유지(이번 외부 원격 재조회 없음). 신규 독립 구현/테스트 및 실제 변경 범위, SA-03/07/11 연결, RV01/02 수정과 48개 관련 시험은 [소스 검토](../../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md) 참조. 실제 권리/호환/운영 PASS 아님. P9 전체 NOT_RUN.

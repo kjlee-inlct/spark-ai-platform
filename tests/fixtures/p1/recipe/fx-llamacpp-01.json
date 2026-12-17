@@ -1,0 +1,175 @@
+{
+  "body": {
+    "schema_version": 1,
+    "canonical_version": 1,
+    "recipe_id": "fx-llamacpp-01",
+    "revision": "r1",
+    "trust_class": "synthetic",
+    "provenance": {
+      "source_id": "self-fixture",
+      "source_revision": "4444444444444444444444444444444444444444"
+    },
+    "model": {
+      "source": {
+        "kind": "repo",
+        "repo_id": "synthetic/llamacpp-model"
+      },
+      "immutable_revision": "2222222222222222222222222222222222222222",
+      "format": "gguf",
+      "quantization": "q4",
+      "artifacts": [
+        {
+          "role": "part",
+          "path": "model-00001-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "8fcca1b21fe6c0b65bcbc875fd301a0a7fdd0bc554d9461a42693c092ceac9b2",
+          "revision": "2222222222222222222222222222222222222222"
+        },
+        {
+          "role": "part",
+          "path": "model-00002-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "d7d760a5c3cffa96bbe05c9ec0b64d5684e224467dfd8d17ba6f4fa7f3b3b80e",
+          "revision": "2222222222222222222222222222222222222222"
+        },
+        {
+          "role": "part",
+          "path": "model-00003-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "8063213bc22f3ef3ea102eca4eab54175078219bd1e97c267f097eeed4b8d126",
+          "revision": "2222222222222222222222222222222222222222"
+        },
+        {
+          "role": "part",
+          "path": "model-00004-of-00004.gguf",
+          "size_bytes": 51,
+          "sha256": "bb6be226500bc0a3810fb38f64554c6e074cf41bc05df38e344843c286d1c3df",
+          "revision": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "draft": {
+        "source": {
+          "kind": "repo",
+          "repo_id": "synthetic/draft"
+        },
+        "immutable_revision": "3333333333333333333333333333333333333333",
+        "format": "gguf",
+        "artifacts": [
+          {
+            "role": "draft",
+            "path": "draft.gguf",
+            "size_bytes": 36,
+            "sha256": "c2f1856a0a1d486563004847f5862761be1c03a73079ef7127a918fc3ac77c77",
+            "revision": "3333333333333333333333333333333333333333"
+          }
+        ]
+      }
+    },
+    "engine": {
+      "family": "llamacpp",
+      "adapter_version": "1",
+      "platform": "linux-arm64",
+      "image_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    "settings": {
+      "context_tokens": {
+        "mode": "numeric",
+        "value": 4096
+      },
+      "concurrency": {
+        "mode": "numeric",
+        "value": 2
+      },
+      "served_alias": "synthetic-model",
+      "argv": [
+        {
+          "kind": "executable",
+          "value": "llama-server"
+        },
+        {
+          "kind": "option",
+          "name": "-m",
+          "value": "first_part"
+        },
+        {
+          "kind": "option",
+          "name": "-c",
+          "value": 4096
+        },
+        {
+          "kind": "option",
+          "name": "-md",
+          "value": "draft"
+        }
+      ],
+      "env": {},
+      "mounts": [
+        {
+          "root_id": "fixture-root",
+          "relative_path": "models",
+          "target_id": "model-dir",
+          "read_only": true
+        }
+      ],
+      "port": 18002,
+      "bind_policy": "loopback",
+      "secret_refs": [
+        "backend-auth"
+      ]
+    },
+    "resources": {
+      "policy": "fixed",
+      "estimates": {
+        "weights": {
+          "state": "estimated",
+          "value": 1,
+          "unit": "bytes",
+          "source_id": "fixture"
+        },
+        "kv": {
+          "state": "unavailable",
+          "value": null,
+          "unit": "bytes",
+          "source_id": "fixture"
+        }
+      }
+    },
+    "capabilities": {
+      "kind": "text",
+      "version": 1,
+      "generation": "SUPPORTED",
+      "streaming": "SUPPORTED",
+      "tools": "UNSUPPORTED",
+      "embeddings": "UNSUPPORTED",
+      "vision": "UNSUPPORTED",
+      "speculative_decoding": "SUPPORTED",
+      "ple": "UNSUPPORTED",
+      "context": "SUPPORTED",
+      "logprobs": "UNKNOWN"
+    },
+    "orchestration": {
+      "policy_id": "fixture-exclusive",
+      "gpu_mode": "exclusive"
+    },
+    "verification_plan": {
+      "plan_id": "fixture-plan",
+      "test_version": "1",
+      "required_levels": [
+        0,
+        1
+      ]
+    },
+    "extensions": {
+      "family": "llamacpp",
+      "schema_version": 1,
+      "data": {
+        "context_tokens": 4096,
+        "slots": 2,
+        "kv_type_k": "q8",
+        "kv_type_v": "q8",
+        "load_mode": "lazy",
+        "spec_type": "draft"
+      }
+    }
+  }
+}

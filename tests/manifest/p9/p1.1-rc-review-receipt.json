@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "record_kind": "P1_1_TRANSFER_REVIEW_SUPPLEMENT",
+  "owner_task": "P1.1",
+  "original_inventory": {
+    "commit": "2844443c7abfbf0007488d63f7595320d8db0b3c",
+    "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+    "blob": "24d458fb04788b6e9f4a93a940805d4297b445b8",
+    "groups": 11,
+    "variants": 64
+  },
+  "source_commit": "8ea0fea6eb925451bcfa0beafa83a7d53384e795",
+  "source_tree": "aeb263826343405d4467be1b8e6d64da1bbfedc8",
+  "source_assets_delta": {
+    "core/contracts/identity.py": "07b111cb84d84f4f9052e59c50bb1d9c6f5c968d",
+    "tests/unit/test_recipe_identity.py": "89e0c74eb3ce99e11d4519968d0d7f1116a43a2f",
+    "tests/unit/test_recipe_contract_chain.py": "7bd7947fff9b84e5e30b0222ff9ed99833c1d79e"
+  },
+  "previous_execution_preserved": "P1.1-4A-50078666862-step9; 43 method historical only",
+  "execution": {
+    "attempt_id": "P1.1-5A-50089669007-step9",
+    "commit": "8ea0fea6eb925451bcfa0beafa83a7d53384e795",
+    "tree": "aeb263826343405d4467be1b8e6d64da1bbfedc8",
+    "run_id": 50089669007,
+    "job_id": 154432138548,
+    "step": 9,
+    "runner": "GitHub Actions Ubuntu 24.04 image 20261129.29.1",
+    "python_version": "not separately printed",
+    "command_argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/unit",
+      "-p",
+      "test_recipe*.py",
+      "-v"
+    ],
+    "working_dir": ".",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "method_ids": [
+      "test_recipe_body.RecipeSchemaTests.test_argv_and_env_and_secret_denied",
+      "test_recipe_body.RecipeSchemaTests.test_declared_digest_is_not_verified_at_schema_boundary",
+      "test_recipe_body.RecipeSchemaTests.test_distinct_valid_fixtures_and_immutable_body",
+      "test_recipe_body.RecipeSchemaTests.test_extension_dispatch_and_redacted_failure",
+      "test_recipe_body.RecipeSchemaTests.test_local_root_and_manifest_binding",
+      "test_recipe_body.RecipeSchemaTests.test_missing_unknown_and_version",
+      "test_recipe_body.RecipeSchemaTests.test_mutable_pin_digest_and_engine_union",
+      "test_recipe_body.RecipeSchemaTests.test_native_default_distinct_no_fallback",
+      "test_recipe_body.RecipeSchemaTests.test_no_io_during_validation",
+      "test_recipe_body.RecipeSchemaTests.test_numeric_fields_not_coerced",
+      "test_recipe_body.RecipeSchemaTests.test_paths_and_mounts",
+      "test_recipe_body.RecipeSchemaTests.test_resource_unknown_zero_and_units",
+      "test_recipe_body.RecipeSchemaTests.test_trust_platform_and_orchestration_policy",
+      "test_recipe_contract_chain.ContractChainTests.test_invalid_envelope_never_enters_reader_or_receipt_stage",
+      "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+      "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+      "test_recipe_evidence.EvidenceTests.test_exact_pass_and_fail_preserve_outcome_no_level_promotion",
+      "test_recipe_evidence.EvidenceTests.test_explicit_scope_and_no_wildcards",
+      "test_recipe_evidence.EvidenceTests.test_malformed_and_redacted",
+      "test_recipe_evidence.EvidenceTests.test_no_io_or_runtime",
+      "test_recipe_evidence.EvidenceTests.test_nonexecuted_receipts_never_match_pass",
+      "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+      "test_recipe_evidence.EvidenceTests.test_upstream_heuristic_and_cross_provenance_not_local_pass",
+      "test_recipe_evidence.RevisionTests.test_current_policy_rechecked_no_fallback",
+      "test_recipe_evidence.RevisionTests.test_unchanged_changed_and_new_revision",
+      "test_recipe_evidence.RevisionTests.test_wrong_id_and_forged_identity_rejected",
+      "test_recipe_identity.IdentityTests.test_absent_shard_draft_and_same_size_corruption",
+      "test_recipe_identity.IdentityTests.test_declared_digest_compare",
+      "test_recipe_identity.IdentityTests.test_forged_manifest_no_reader_calls",
+      "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+      "test_recipe_identity.IdentityTests.test_identity_changes",
+      "test_recipe_identity.IdentityTests.test_index_weight_map_exact_and_nonempty",
+      "test_recipe_identity.IdentityTests.test_invalid_reader_chunk_and_generator_close",
+      "test_recipe_identity.IdentityTests.test_local_manifest_pin_and_policy",
+      "test_recipe_identity.IdentityTests.test_manifest_completeness",
+      "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+      "test_recipe_identity.IdentityTests.test_reader_cleanup_before_iteration",
+      "test_recipe_identity.IdentityTests.test_reader_distinct_resources_and_cleanup_error",
+      "test_recipe_identity.IdentityTests.test_reader_iter_failure_still_closes_source",
+      "test_recipe_identity.IdentityTests.test_reader_scope_revision_and_unavailable",
+      "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+      "test_recipe_schema.StrictJsonTests.test_depth_ignores_escaped_quotes_and_brackets",
+      "test_recipe_schema.StrictJsonTests.test_duplicate_keys_and_redaction",
+      "test_recipe_schema.StrictJsonTests.test_immutable_nested_snapshot",
+      "test_recipe_schema.StrictJsonTests.test_limits",
+      "test_recipe_schema.StrictJsonTests.test_numbers",
+      "test_recipe_schema.StrictJsonTests.test_root_and_malformed",
+      "test_recipe_schema.StrictJsonTests.test_unicode"
+    ],
+    "expected": 48,
+    "executed": 48,
+    "pass": 48,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "exit_code": 0,
+    "elapsed_test_seconds": 0.243,
+    "outcome": "PASS",
+    "assertion_summary": "Ran 48 tests in 0.243s / OK",
+    "log_locator": "https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50089669007/job/154432138548",
+    "raw_log_hash": null,
+    "raw_log_hash_reason": "remote locator and exact test identity recorded; raw protected log digest not captured",
+    "timeout": "no timeout observed; not per-case supervised"
+  },
+  "new_method_ids": [
+    "test_recipe_contract_chain.ContractChainTests.test_invalid_envelope_never_enters_reader_or_receipt_stage",
+    "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+    "test_recipe_identity.IdentityTests.test_reader_cleanup_before_iteration",
+    "test_recipe_identity.IdentityTests.test_reader_distinct_resources_and_cleanup_error",
+    "test_recipe_identity.IdentityTests.test_reader_iter_failure_still_closes_source"
+  ],
+  "representative_variant_links": [
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "stream-failure",
+      "method": "test_recipe_identity.IdentityTests.test_reader_cleanup_before_iteration",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "stream-failure",
+      "method": "test_recipe_identity.IdentityTests.test_reader_distinct_resources_and_cleanup_error",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "stream-failure",
+      "method": "test_recipe_identity.IdentityTests.test_reader_iter_failure_still_closes_source",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "variant_id": "side-effect-spies",
+      "method": "test_recipe_contract_chain.ContractChainTests.test_invalid_envelope_never_enters_reader_or_receipt_stage",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "variant_id": "same-active-revision",
+      "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "binding-all",
+      "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "hash-size",
+      "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "identity-stale",
+      "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+      "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+    }
+  ],
+  "regression": {
+    "step": 8,
+    "outcome": "PASS",
+    "assertion_summary": "SA08-F05: 15 refusal cases, valid ref and omitted revision OK"
+  },
+  "review_findings": [
+    {
+      "id": "P1.1-RV01",
+      "status": "FIXED_AND_RELATED_TEST_PASS"
+    },
+    {
+      "id": "P1.1-RV02",
+      "status": "FIXED_AND_RELATED_TEST_PASS"
+    }
+  ],
+  "disposition": "TEST_DEFERRED",
+  "p9_result": "NOT_RUN",
+  "note": "No original group/variant count or earlier receipt overwritten; P9 full selectors/collection and downstream provider/adapter/registry/actual execution remain unverified. Final source acceptance is checkpoint 6."
+}

@@ -1,0 +1,3884 @@
+{
+  "schema_version": 1,
+  "record_kind": "P1_1_TRANSFER_INVENTORY",
+  "state": "TEST_DEFERRED_SOURCE_CHECKPOINT_4_PENDING",
+  "source_repo": "kjlee-inlct/spark-ai-platform",
+  "source_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+  "source_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+  "source_acceptance": "IN_PROGRESS; final SOURCE_VERIFIED requires checkpoints 5/6 and exact integration",
+  "original_group_count": 11,
+  "transfer_variant_records": 64,
+  "counts_note": "Stable semantic variant records, not collected unittest count. Each may require multiple assertions/inputs; full P9 collection must expand/verify. Original rows immutable. No P9 execution.",
+  "source_assets_and_golden_digests": {
+    "git_blob_sha": {
+      "core/contracts/recipe.py": "1e7b261a588e4261365a96bed9dad07f28b023d7",
+      "core/contracts/identity.py": "5696b18571a646349ac9d23d6f2fe095610ab305",
+      "core/contracts/recipe_provider.py": "c430dd10896686a0f7a6d277787b9aa3fb2882d3",
+      "core/verification/evidence.py": "d026de4c9efb85220bded97f4582d20aed1736aa",
+      "tests/unit/test_recipe_schema.py": "54d1a04f422523971d599642d36815b8595b617e",
+      "tests/unit/test_recipe_body.py": "71fbdb89ed512149cdf7d4ac65bbe67036138a3c",
+      "tests/unit/test_recipe_identity.py": "36f8ad8be4e7c16839f1b60727db7f836f81fffb",
+      "tests/unit/test_recipe_evidence.py": "a779e3212e7886c530cd2e8a53a76901ad108296",
+      "tests/fixtures/p1/recipe/fx-vllm-01.json": "ae9579db34d8da6b78657c13a556480e06b9cc05",
+      "tests/fixtures/p1/recipe/fx-llamacpp-01.json": "e1c86946d686445af3f5b16e28cca0ab8e9b8c7c",
+      "tests/fixtures/p1/recipe/fx-vllm-01-bytes.json": "73c94f98cf5111ce5e365c01e943692ba03005fb",
+      "tests/fixtures/p1/recipe/fx-llamacpp-01-bytes.json": "4183f06b8803651b8a0c1f792e2c9cf82dde0ef7",
+      "tests/fixtures/p1/recipe/fx-vllm-01.golden.json": "1903549b455e3f445cb4712ea44136d01c7a8807",
+      "tests/fixtures/p1/recipe/fx-llamacpp-01.golden.json": "ffc9753006712370eeded8e0d228f9a402c81f11",
+      "tests/fixtures/p1/recipe/golden-digests.json": "4eaad18d7953fd7620514310a49b2effa1db055e",
+      ".github/workflows/platform-ci.yml": "ddcf737afa0313b9796f39adea2fa413ad896aa9"
+    },
+    "golden_path": "tests/fixtures/p1/recipe/golden-digests.json",
+    "synthetic_only": true
+  },
+  "historical_execution": [
+    {
+      "attempt_id": "P1.1-4A-50078666862-step9",
+      "scope": "minimum relevant methods only",
+      "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+      "tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+      "run_id": 50078666862,
+      "job_id": 154393111273,
+      "step": 9,
+      "log_locator": "https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50078666862/job/154393111273",
+      "runner": "GitHub Actions Ubuntu 24.04 image 20261129.29.1",
+      "python_version": "not printed separately in available log",
+      "shell": "/usr/bin/bash -e",
+      "command_argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_recipe*.py",
+        "-v"
+      ],
+      "working_dir": ".",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-17T14:41:34.8600973Z",
+      "ended_utc": "2026-12-17T14:41:35.2219825Z",
+      "expected_methods": 43,
+      "executed_methods": 43,
+      "pass_methods": 43,
+      "fail_methods": 0,
+      "error_methods": 0,
+      "skip_methods": 0,
+      "elapsed_test_seconds": 0.221,
+      "exit_code": 0,
+      "timeout": "no timeout observed; not per-case supervised",
+      "outcome": "PASS",
+      "method_ids": [
+        "test_recipe_body.RecipeSchemaTests.test_argv_and_env_and_secret_denied",
+        "test_recipe_body.RecipeSchemaTests.test_declared_digest_is_not_verified_at_schema_boundary",
+        "test_recipe_body.RecipeSchemaTests.test_distinct_valid_fixtures_and_immutable_body",
+        "test_recipe_body.RecipeSchemaTests.test_extension_dispatch_and_redacted_failure",
+        "test_recipe_body.RecipeSchemaTests.test_local_root_and_manifest_binding",
+        "test_recipe_body.RecipeSchemaTests.test_missing_unknown_and_version",
+        "test_recipe_body.RecipeSchemaTests.test_mutable_pin_digest_and_engine_union",
+        "test_recipe_body.RecipeSchemaTests.test_native_default_distinct_no_fallback",
+        "test_recipe_body.RecipeSchemaTests.test_no_io_during_validation",
+        "test_recipe_body.RecipeSchemaTests.test_numeric_fields_not_coerced",
+        "test_recipe_body.RecipeSchemaTests.test_paths_and_mounts",
+        "test_recipe_body.RecipeSchemaTests.test_resource_unknown_zero_and_units",
+        "test_recipe_body.RecipeSchemaTests.test_trust_platform_and_orchestration_policy",
+        "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+        "test_recipe_evidence.EvidenceTests.test_exact_pass_and_fail_preserve_outcome_no_level_promotion",
+        "test_recipe_evidence.EvidenceTests.test_explicit_scope_and_no_wildcards",
+        "test_recipe_evidence.EvidenceTests.test_malformed_and_redacted",
+        "test_recipe_evidence.EvidenceTests.test_no_io_or_runtime",
+        "test_recipe_evidence.EvidenceTests.test_nonexecuted_receipts_never_match_pass",
+        "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+        "test_recipe_evidence.EvidenceTests.test_upstream_heuristic_and_cross_provenance_not_local_pass",
+        "test_recipe_evidence.RevisionTests.test_current_policy_rechecked_no_fallback",
+        "test_recipe_evidence.RevisionTests.test_unchanged_changed_and_new_revision",
+        "test_recipe_evidence.RevisionTests.test_wrong_id_and_forged_identity_rejected",
+        "test_recipe_identity.IdentityTests.test_absent_shard_draft_and_same_size_corruption",
+        "test_recipe_identity.IdentityTests.test_declared_digest_compare",
+        "test_recipe_identity.IdentityTests.test_forged_manifest_no_reader_calls",
+        "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+        "test_recipe_identity.IdentityTests.test_identity_changes",
+        "test_recipe_identity.IdentityTests.test_index_weight_map_exact_and_nonempty",
+        "test_recipe_identity.IdentityTests.test_invalid_reader_chunk_and_generator_close",
+        "test_recipe_identity.IdentityTests.test_local_manifest_pin_and_policy",
+        "test_recipe_identity.IdentityTests.test_manifest_completeness",
+        "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+        "test_recipe_identity.IdentityTests.test_reader_scope_revision_and_unavailable",
+        "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+        "test_recipe_schema.StrictJsonTests.test_depth_ignores_escaped_quotes_and_brackets",
+        "test_recipe_schema.StrictJsonTests.test_duplicate_keys_and_redaction",
+        "test_recipe_schema.StrictJsonTests.test_immutable_nested_snapshot",
+        "test_recipe_schema.StrictJsonTests.test_limits",
+        "test_recipe_schema.StrictJsonTests.test_numbers",
+        "test_recipe_schema.StrictJsonTests.test_root_and_malformed",
+        "test_recipe_schema.StrictJsonTests.test_unicode"
+      ],
+      "assertion_summary": "Ran 43 tests in 0.221s / OK",
+      "raw_log_hash": null,
+      "raw_log_hash_reason": "Exact CI locator retained; protected raw log digest not independently captured. P9 requires new evidence."
+    },
+    {
+      "attempt_id": "P1.1-4A-50078666862-step8",
+      "scope": "existing explicit revision regression",
+      "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+      "tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+      "run_id": 50078666862,
+      "job_id": 154393111273,
+      "step": 8,
+      "assertion_summary": "SA08-F05: 15 refusal cases, valid ref and omitted revision OK; test_patch_yarn OK",
+      "outcome": "PASS"
+    }
+  ],
+  "groups": [
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-01",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 64,
+          "original_row": "| RC-01 | 두 합성 정상 Recipe; explicit native/default, typed extension | strict validation 성공, immutable body 및 digest 반환; 다른 format/engine identity 구분 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 51,
+          "original_row": "| RC-01 | FX-VLLM-01 및 FX-LLAMACPP-01에 대응하는 독립 synthetic envelope와 stub validators, native/default/missing 차이, immutable snapshot 및 digest 성공 |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "vllm-normal",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "vLLM synthetic envelope, immutable body and digest",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_distinct_valid_fixtures_and_immutable_body",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "llamacpp-normal",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "llama.cpp distinct synthetic envelope/format/extension, immutable body and digest",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_distinct_valid_fixtures_and_immutable_body",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "native-default",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "explicit native/default/missing/numeric distinct; no fallback",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_native_default_distinct_no_fallback",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "extension-cross-contract",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "both concrete family validators and native/default selection; P1.2/P1.3 prerequisite",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 65,
+          "original_row": "| RC-02 | key 순서/공백만 변경, 동일 canonical body | 동일 digest/bytes, 독립 golden vector 일치 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 52,
+          "original_row": "| RC-02 | 순서/공백 permutation, 위 primitive 및 full body 독립 golden, NFC/escape/array order 테스트 |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "order-whitespace",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "key order and whitespace do not alter digest",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "primitive-golden",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "independent primitive bytes and digest",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "vllm-golden",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "fixed vLLM full golden bytes and digest",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "llamacpp-golden",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "fixed llama.cpp full golden bytes and digest",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "unicode-array",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "NFC/Unicode/escaping and array order",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "expanded-corpus",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "expanded Unicode ordering/control escaping/default/absent and permutation corpus",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 66,
+          "original_row": "| RC-03 | revision/image/model hash/quant/draft/tokenizer/PLE/context/argv 순서/정책·verification plan 중 하나 변경 | 각각 새 digest; 이전 evidence는 해당 변경 영향에 대해 재사용 불가 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 53,
+          "original_row": "| RC-03 | revision/image/format/quant/draft/tokenizer/PLE/view/context/argv/verification policy 각 1필드 변경 → digest 변경, 이전 receipt STALE |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [
+        "SA04-F10",
+        "SA04-F14"
+      ],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "recipe-revision",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "change recipe revision changes digest; old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "engine-image-adapter",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "change image/native engine descriptor or adapter version; digest and engine binding change; old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "model-revision-format",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "change model revision or format with valid pinned descriptors; digest changes, old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "model-hash-quant",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "change artifact hash or quantization; digest changes, old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "draft-tokenizer-ple-view",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "separate mutations of auxiliary identities; digest changes, old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "context-concurrency",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "change context/concurrency and matching extension/argv; digest changes, old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "argv-order",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "change valid argv ordering; digest changes, old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "orchestration-verification",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "change policy/verification plan; digest changes, old receipt stale",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "binding-all",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "ten evidence identity dimensions exact, mismatch STALE",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 67,
+          "original_row": "| RC-04 | 기존 activated revision 수정 요청, digest 불일치 또는 외부 receipt 변경 | in-place 변경 거부; 새 revision 필요. digest 불일치 거부; 별도 receipt는 identity를 바꾸지 않음 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 54,
+          "original_row": "| RC-04 | 동일 active ID/revision 변경 pure guard 거부, envelope digest mismatch 거부, 별도 receipt 변동 digest 동일 |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "same-active-revision",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "same ID/revision changed digest BLOCKED; no mutation",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.RevisionTests.test_unchanged_changed_and_new_revision",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_no_io_or_runtime",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "new-revision",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "new revision candidate only; same old idempotent; wrong ID/forged digest/manifest rejected",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.RevisionTests.test_unchanged_changed_and_new_revision",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.RevisionTests.test_wrong_id_and_forged_identity_rejected",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "declared-digest",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "declared digest match/mismatch; separate syntax check",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_declared_digest_compare",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_declared_digest_is_not_verified_at_schema_boundary",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "receipt-outside-body",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "external receipt change does not change digest",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "atomic-registry",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "P5 atomic compare/revision uniqueness/no mutation and rollback under concurrent active updates",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-05",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 68,
+          "original_row": "| RC-05 | unknown schema/key/중첩 key/extension namespace, duplicate key, 누락 필수 필드 | 명시 검증 오류; 임의 무시/기본값 강제 금지 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 55,
+          "original_row": "| RC-05 | root/nested unknown, duplicate key, unsupported version/extension, missing required, size/depth/node limit → typed error |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "unknown-root-nested",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "unknown fields and missing required fields rejected without raw input",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_missing_unknown_and_version",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "duplicate-key",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "duplicate key rejection/redaction",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_duplicate_keys_and_redaction",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "unsupported-version-extension",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "unsupported schema/canonical version and extension namespace/version; cross-family invalid",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_missing_unknown_and_version",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_extension_dispatch_and_redacted_failure",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "limits",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "size/depth/node/string limits and malformed JSON/root",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_limits",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_root_and_malformed",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_depth_ignores_escaped_quotes_and_brackets",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "expanded-fields",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "all required/optional nested fields and independent extension permutations, limit edge combinations",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-06",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 69,
+          "original_row": "| RC-06 | int 필드 bool/float/string, 음수/0/범위 초과, NaN/Infinity | 필드별 타입/범위 및 비유한 수 거부 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 56,
+          "original_row": "| RC-06 | bool/string/float→int coercion 거부, overflow/negative/zero/NaN/Infinity, range/invalid UTF8/NFC/surrogate |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "numeric-type",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "bool/string/null/float -> int coercion prohibited",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_numeric_fields_not_coerced",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_numbers",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "range",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "negative/zero/range/int64 overflow, port, GMU and resource units",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_numeric_fields_not_coerced",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_numbers",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_resource_unknown_zero_and_units",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_extension_dispatch_and_redacted_failure",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "nonfinite",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "NaN/Infinity/decimal literals refused",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_numbers",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "unicode",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "invalid UTF8/NFC/surrogate rejection",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_schema.StrictJsonTests.test_unicode",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "all-numeric-fields",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "all field numeric type/range combinations including extension and scaled resources",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-07",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 70,
+          "original_row": "| RC-07 | branch/tag/latest-only, missing/empty/dangling revision, 잘못된 digest | 거부, fallback/write 0 (SA01-F16/F25; 기존 SA08-F05 회귀 유지) |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 57,
+          "original_row": "| RC-07 | mutable/missing/dangling pin, bad digest; synthetic resolver unknown/absent, fallback 및 write spy=0, 기존 SA08-F05 회귀 유지 |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [
+        "SA01-F16",
+        "SA01-F25",
+        "SA08-F05"
+      ],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "mutable-pin",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "tag/branch/latest/empty/bad digest/wrong union rejected, no fallback",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_mutable_pin_digest_and_engine_union",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "local-pin",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "local root/path manifest digest mismatch and root denied before reader",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_local_manifest_pin_and_policy",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_local_root_and_manifest_binding",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "resolver-missing",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "missing/dangling revision or synthetic provider absent/unknown explicit; no fallback/write",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "explicit-revision-regression",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "regression",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "SA08-F05 15 refusal cases + valid ref/omitted revision; test_patch_yarn CI step 8",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "tests/test_patch_yarn.py"
+          ],
+          "selector_state": "EXISTING_REGRESSION",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step8",
+              "scope": "EXISTING_REGRESSION_PASS"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "no-fallback-policy",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "current policy rechecked, no fallback or forbidden side effect",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.RevisionTests.test_current_policy_rechecked_no_fallback",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_no_io_during_validation",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 71,
+          "original_row": "| RC-08 | 잘못된 format/manifest, same-size corruption, wrong revision, missing shard/part/draft, empty index, unreadable | integrity/identity 실패 또는 UNKNOWN; READY 불가 (SA04-F10/F14) |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 58,
+          "original_row": "| RC-08 | wrong revision/format/hash, same-size corruption, missing shard/part/draft, empty index, unreadable→UNKNOWN 또는 invalid; no ready |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [
+        "SA04-F10",
+        "SA04-F14"
+      ],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "format-completeness",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "wrong format/roles/manifest, duplicate path, missing split part, empty index descriptor",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_manifest_completeness",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_forged_manifest_no_reader_calls",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "hash-size",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "same-size corruption and wrong size rejected",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_absent_shard_draft_and_same_size_corruption",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "missing-artifact",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "missing shard/part/draft invalid",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_absent_shard_draft_and_same_size_corruption",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "index-membership",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "empty/malformed index and missing/extra shard membership invalid",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_index_weight_map_exact_and_nonempty",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "observed-pin",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "wrong observed revision/identity stale, unreadable/unknown/block explicit",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_reader_scope_revision_and_unavailable",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "stream-failure",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "invalid chunks and early close fail closed",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_invalid_reader_chunk_and_generator_close",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "auxiliary-corpus",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "all tokenizer/PLE/view/draft role/scope/format/hash and expanded stream/corruption cases",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "provider-to-runtime",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "P2/P3/P5 provider fake/temp data, invalid/unknown cannot become READY; no actual model",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 72,
+          "original_row": "| RC-09 | 경로 traversal/symlink escape, 외부 root, 임의 mount/env/secret 값/credential template/shell/hook/remote-code | 거부 또는 권리/승인 BLOCKED; 실행/파일 변경/secret 로그 0 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 59,
+          "original_row": "| RC-09 | traversal/symlink/outside root, arbitrary mount/env/argv/shell/hook/remote-code/credential template/secret literal, deny; redacted error, real calls/write=0 |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [
+        "SA01-F16",
+        "SA01-F25"
+      ],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "path-scope",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "traversal and outside root denied; RO mount scope enforced",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_paths_and_mounts",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_local_manifest_pin_and_policy",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "argv-env-secret",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "arbitrary argv/env/mount/remote-code flag/secret literal denied, redacted",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_argv_and_env_and_secret_denied",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_paths_and_mounts",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "trust-policy",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "unapproved trust/platform/bind/orchestration blocked",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_trust_platform_and_orchestration_policy",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "side-effect-spies",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "schema/artifact/evidence/guard I/O, network and process calls zero",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_no_io_during_validation",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_no_io_or_runtime",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "expanded-denial",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "all shell/hook/credential-template/remote-code and secret log/write spies, malformed values",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "provider-symlink",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "P2/P5 symlink/ownership/no-follow/TOCTOU isolation, temp own fixture only",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-10",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 73,
+          "original_row": "| RC-10 | alias 같고 revision/quant/engine 다름; legacy native 생략 및 1m/64 profile 의미 | alias와 digest 분리, 기존 선택 의미 보존; 실제 레거시 기본값을 임의 변경하지 않음 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 60,
+          "original_row": "| RC-10 | alias collision → explicit ambiguous, immutable lookup by digest, native/default/1m/64 distinct profile 의미 보존(P1.3에서 실제 매핑 검증) |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "alias-not-identity",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "served alias changes digest, external lookup alias outside body; same alias different revision/quant/engine distinct",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "alias-ambiguous",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "P1.3 provider alias collision explicit ambiguous/missing/unavailable, no value or fallback",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "digest-lookup",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "P1.3/P5 exact immutable digest lookup or failure",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "native-profile",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "legacy native/default/1m/64 and existing profile semantics distinct",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_body.RecipeSchemaTests.test_native_default_distinct_no_fallback",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 74,
+          "original_row": "| RC-11 | upstream-reported, heuristic, 미실행/실패 evidence; mismatched engine/model/hardware/test version | 검증 수준 자동 승격 금지; V0~V8 기존 의미와 영향 무효화 유지 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md",
+          "blob": "1f23da99633c38b1c653ddeba54497dab2be2eb4",
+          "line": 61,
+          "original_row": "| RC-11 | upstream/heuristic/NOT_RUN/FAIL/identity mismatch, V0~V8 승격 금지, hardware/test/environment 변경 stale; unrelated evidence는 body 불변 |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/adr/ADR-0003-UNIVERSAL-RECIPE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/SOURCE-REFERENCES.md"
+      ],
+      "risk_refs": [
+        "SA04-F10",
+        "SA04-F14"
+      ],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "IN_PROGRESS",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md"
+      },
+      "variants": [
+        {
+          "variant_id": "upstream-heuristic",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "upstream/heuristic and synthetic-to-local mismatch not local PASS",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_upstream_heuristic_and_cross_provenance_not_local_pass",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "nonexecuted-fail",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "NOT_RUN/skipped/BLOCKED/UNKNOWN cannot PASS; MATCHED FAIL remains FAIL",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_nonexecuted_receipts_never_match_pass",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_exact_pass_and_fail_preserve_outcome_no_level_promotion",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "identity-stale",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "all ten evidence identity dimensions stale on mismatch",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "scope-required",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "explicit N/A reason, missing identity no wildcard, invalid level/malformed redacted",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_explicit_scope_and_no_wildcards",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_malformed_and_redacted",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "receipt-independence",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "external receipt change no body digest change",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.1-4A-50078666862-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "level-corpus",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "V0~V8 full scope/outcome/provenance matrix; aggregate level/approval separate",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact final input, reviewed isolated CPU test and explicit collection inventory"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        },
+        {
+          "variant_id": "consumer-binding",
+          "spec_revision": 1,
+          "level": "L4",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests",
+          "expected_assertion": "P1.2/P3/P6/P9 expected identity, producer authentication, invalidation and level aggregation/approval; synthetic only",
+          "expected_outcome": "All specified assertions hold; no unexpected skip/FAIL/error or forbidden effect. Negative rejection is an assertion, not execution failure.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Downstream source contract/fixture implemented and reviewed",
+            "P9.1 applicable evidence and P9.2 scope gate"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no GPU/model/network/operating service/privilege/external mutation",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full original variant and exact P9 input execution deferred by implementation-validation policy. Historical narrow method PASS is not P9 PASS.",
+          "from_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+          "from_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Full variant selector/collection and per-case timeout enforcement must be verified before P9 execution",
+            "Existing rights and approval limits retained; R-03 UNKNOWN/G7",
+            "No actual artifact/model/engine/operational certification"
+          ]
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "evaluated_commit": "18d8bbbf9e233cde83cae57a1d72e2c9eff027b4",
+    "evaluated_tree": "a47eeb2c352b3865c9923f35b16b9a3168d1be68",
+    "required_evidence": [
+      "P1.1-4A-50078666862-step9",
+      "P1.1-4A-50078666862-step8"
+    ],
+    "status": "TRANSFER_INVENTORY_RECORDED_PENDING_CHECKPOINT_4_ACCEPTANCE",
+    "review": "agent self-review; final PR review pending",
+    "next": "P1.1 checkpoint 4B consumer handoff and status update, then 5/6",
+    "missing": [
+      "P9 full exact-input variant execution",
+      "Downstream provider/adapter/registry/consumer variants",
+      "Final PR exact-head source acceptance and develop integration"
+    ]
+  }
+}

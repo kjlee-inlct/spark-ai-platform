@@ -1,0 +1,5 @@
+{
+  "model/model.index.json": "{\"weight_map\":{\"synthetic.tensor.0\":\"shard-1.safetensors\",\"synthetic.tensor.1\":\"shard-2.safetensors\"}}\n",
+  "model/shard-1.safetensors": "synthetic-vllm-model-shard-1.safetensors\n",
+  "model/shard-2.safetensors": "synthetic-vllm-model-shard-2.safetensors\n"
+}
