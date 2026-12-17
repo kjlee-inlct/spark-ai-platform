@@ -5,7 +5,7 @@
 | 부분 | 검증 범위 | 판정 |
 |---|---|---|
 | A | 실제 50개 계획 본문, 41 child, 등록/순서/라우팅, 직접 링크, 상대 경로, 상태/문서 크기 | 구조 PASS(정정 포함) |
-| B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | IN_PROGRESS 33/50, [B1 P1](SOURCE-VERIFICATION-P1.md) / [B2 P2](SOURCE-VERIFICATION-P2.md) / [B3 P3](SOURCE-VERIFICATION-P3.md) / [B4 P4](SOURCE-VERIFICATION-P4.md) / [B5 P5](SOURCE-VERIFICATION-P5.md) / [B6 P6](SOURCE-VERIFICATION-P6.md) 제한 명시 완료, 다음 P7 |
+| B | 50 SOURCE-REFERENCES 및 계획 내 고정 원본 repo/ref/path/blob/줄·분석 링크, 확인/독립/권리/접근 제한 구분 | IN_PROGRESS 38/50, [B1 P1](SOURCE-VERIFICATION-P1.md) / [B2 P2](SOURCE-VERIFICATION-P2.md) / [B3 P3](SOURCE-VERIFICATION-P3.md) / [B4 P4](SOURCE-VERIFICATION-P4.md) / [B5 P5](SOURCE-VERIFICATION-P5.md) / [B6 P6](SOURCE-VERIFICATION-P6.md) / [B7 P7](SOURCE-VERIFICATION-P7.md) 제한 명시 완료, 다음 P8 |
 | C | 41 child 실제/예정 파일, 명령/cwd/환경/fixture·expected/timeout/rollback·승인 및 SA·이관 | TODO |
 | D | 대화 없는 재개, 실패/충돌/외부 갱신·보존/복원, READY/CHANGE_REQUIRED/BLOCKED 시나리오 | TODO |
 | E | 발견 정정 및 정확 최신 근거/CI, -7 전수 수용과 -8 인계 | TODO |
@@ -44,3 +44,4 @@ B3 P3 누적 16/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P3.md)
 B4 P4 누적 22/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P4.md). 163 URL/48 고유, 146/163·43/48 접근/blob 확인, R-03 17발생/5고유 404 UNKNOWN. 18 anchor/17 보충 proxy 구간/7 시험 assertion, 18 직접+14 상속 pin/blob, 20 분석/계약, 상대 경로 167/167. 다음 B5 P5 5개. -7 미체크.
 B5 P5 누적 27/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P5.md). 104 URL/32 고유, 94/104·30/32 접근/blob 확인, R-03 10발생/2고유 404 UNKNOWN. 18 anchor/13 보충 구간, EOF 6개 정정, 18 직접+18 상속 pin/blob, 23 분석/계약, 상대 경로 159/159. 다음 B6 P6 6개. -7 미체크.
 B6 P6 누적 33/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P6.md). 154 URL/68 고유 모두 확인, 35 anchor/보충 본문·assertion, EOF 9개 정정, 36 직접+30 상속 pin/blob, 22 분석/계약, 상대 경로 203/203. R-03 동일 구현 미확인, 과거 제한 유지. 다음 B7 P7 5개. -7 미체크.
+B7 P7 누적 38/50: [정확 원본 및 분석 검증](SOURCE-VERIFICATION-P7.md). 133 URL/59 고유 모두 확인, A=D 19/B 17 동일·2 변경, Studio 2, 21 anchor/6 보충/4 시험 파일, EOF 2개 정정, 19 직접+19 상속 pin/blob, 25 분석/계약, 상대 경로 189/189. 다음 B8 P8 5개. -7 미체크.

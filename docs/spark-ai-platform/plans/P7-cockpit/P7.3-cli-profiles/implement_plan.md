@@ -12,11 +12,11 @@ Unified management CLI consumes same typed Control API as Cockpit; explicit non-
 |---|---|
 | clients/oc-fit-limits.py / 164c4260b2e419849735713fdc5c03bc144ab5d2 | 505–574 multiple artifact/user/shadow config edits, partial rc, optional restart and regeneration. Need exact per-file plan/receipt, no unapproved restart, report partial |
 | clients/pair.py / 4a2bb0ea269c7685621f80dc24483e0c26bd2e6f | 646–683 local unpair then remote notification, remote failure reported; distinguish local/remote proof and reconciliation, no implicit SSH |
-| clients/oc-permissions.py / cb9f794aa848e736847aa393ca2821db36892b6c | 1–65 server matcher normalization/wildcards; do not equate client pattern with management authority |
+| clients/oc-permissions.py / cb9f794aa848e736847aa393ca2821db36892b6c | 1–27 server matcher normalization/wildcards; do not equate client pattern with management authority |
 | clients/claude-local.py / 447fb36c0a3b55606c69eae1b6940af304bf3e76 | 205–235 default permission-mode and caller override, separate upstream subcommands; explicit upstream bypass flags never accepted as management capability |
 | clients/oc-merge-limits.py / d6324ee409e58b094dbb62680c2cd193edda6cfa | 1–95 targeted merge/backup, documented rc 0/1/3 and v1/v2 ordered permission schema; preserve user data, validate actual parser/transaction before adoption |
 | install.sh / 392533e641cc49e04a7970b43ee2d03f89946a2a | 1–110 pinned defaults, env capture, atomic file replacement helper and unsupported knob warnings; explicit provenance/override, do not run installer in CLI planning |
-| lanes/conformity.py / 73ce683f29a63c0192a5552027a83faf59663ed7 | 585–717 lock/installed.json choice and recommendation, absent record, conservative keep on error; observation/recommendation/explicit choice/effective state distinct, no false installed status |
+| lanes/conformity.py / 73ce683f29a63c0192a5552027a83faf59663ed7 | 585–716 lock/installed.json choice and recommendation, absent record, conservative keep on error; observation/recommendation/explicit choice/effective state distinct, no false installed status |
 Existing D04 profile proposal (8 candidates including Enterprise), C08/C10, P0.4 SA01/02/05/06/09 and F10 retained. No new external code, dependency, UI asset or actual client configuration. Existing upstream tool-specific semantics require version-matched verification later.
 
 ## 3. 예정 파일 및 순서
