@@ -286,7 +286,11 @@ class ArtifactReader(Protocol):
 
         ABSENT/UNKNOWN/BLOCKED are explicit, no fetch or fallback. Provider
         owns root/symlink/no-follow/TOCTOU and closes any underlying handles.
-        P1 only uses isolated synthetic readers.
+        P1 only uses isolated synthetic readers. For a returned ArtifactRead,
+        the verifier owns close() on its chunks and any distinct iterator.
+        An unopened generator must not depend on entering its body to release
+        resources acquired by read(). Invalid response types remain the
+        provider's responsibility.
         """
         ...
 
@@ -322,10 +326,15 @@ def _index_members(raw: bytes, component: ComponentManifest,
 def _verify_one(reader: ArtifactReader, component: ComponentManifest,
                 descriptor: ArtifactDescriptor, loc: str) -> int:
     req = ArtifactRequest(component.scope, component.source, component.format, descriptor)
-    stream = None
+    chunks = stream = None
     try:
         response = reader.read(req)
-        if type(response) is not ArtifactRead or type(response.state) is not ArtifactReadState:
+        if type(response) is not ArtifactRead:
+            _bad("INVALID_READER_RESPONSE", loc, ResultStatus.FAILED)
+        # Claim cleanup ownership before checking status/identity, but never
+        # iterate a response whose scope or identity has not been accepted.
+        chunks = response.chunks
+        if type(response.state) is not ArtifactReadState:
             _bad("INVALID_READER_RESPONSE", loc, ResultStatus.FAILED)
         if response.state == ArtifactReadState.ABSENT:
             _bad("ARTIFACT_ABSENT", loc)
@@ -338,7 +347,7 @@ def _verify_one(reader: ArtifactReader, component: ComponentManifest,
         digest = hashlib.sha256()
         size = 0
         index = bytearray() if descriptor.role == "index" else None
-        stream = iter(response.chunks)
+        stream = iter(chunks)
         for chunk in stream:
             if type(chunk) is not bytes or not 0 < len(chunk) <= MAX_CHUNK_BYTES:
                 _bad("INVALID_ARTIFACT_CHUNK", loc, ResultStatus.FAILED)
@@ -362,14 +371,22 @@ def _verify_one(reader: ArtifactReader, component: ComponentManifest,
     except Exception:
         _bad("ARTIFACT_READER_FAILED", loc, ResultStatus.FAILED)
     finally:
-        # A generator may own resources and must be closed on early rejection.
-        if stream is not None:
-            close = getattr(stream, "close", None)
-            if callable(close):
-                try:
+        # Release both distinct resources, including pre-iteration rejection
+        # and iter() failure. A close failure must not escape as a raw error
+        # or prevent attempting to close the other resource.
+        cleanup_failed = False
+        resources = (stream,) if stream is chunks else (stream, chunks)
+        for resource in resources:
+            if resource is None:
+                continue
+            try:
+                close = getattr(resource, "close", None)
+                if callable(close):
                     close()
-                except Exception:
-                    _bad("ARTIFACT_READER_CLOSE_FAILED", loc, ResultStatus.FAILED)
+            except Exception:
+                cleanup_failed = True
+        if cleanup_failed:
+            _bad("ARTIFACT_READER_CLOSE_FAILED", loc, ResultStatus.FAILED)
 
 
 def verify_artifacts(manifest: ArtifactManifest, reader: ArtifactReader,

@@ -241,6 +241,78 @@ class IdentityTests(unittest.TestCase):
         self.check_failure(candidate, FakeReader({}, invalid), "INVALID_ARTIFACT_CHUNK", ResultStatus.FAILED)
         self.assertEqual(closed, [True])
 
+    def test_reader_cleanup_before_iteration(self):
+        candidate = self.candidate()
+
+        class OpenChunks:
+            def __init__(self):
+                self.iterations = self.closes = 0
+
+            def __iter__(self):
+                self.iterations += 1
+                raise AssertionError("unaccepted stream iterated")
+
+            def close(self):
+                self.closes += 1
+
+        for state, status, code in (
+            (ArtifactReadState.PRESENT, ResultStatus.STALE, "ARTIFACT_IDENTITY_MISMATCH"),
+            (ArtifactReadState.UNKNOWN, ResultStatus.UNKNOWN, "ARTIFACT_UNAVAILABLE"),
+            (ArtifactReadState.BLOCKED, ResultStatus.BLOCKED, "ARTIFACT_SCOPE_BLOCKED"),
+            (ArtifactReadState.ABSENT, ResultStatus.INVALID, "ARTIFACT_ABSENT"),
+            ("PRESENT", ResultStatus.FAILED, "INVALID_READER_RESPONSE"),
+        ):
+            with self.subTest(state=state):
+                chunks = OpenChunks()
+                def reply(req):
+                    wrong = replace(req, descriptor=replace(req.descriptor, revision="0"*40))
+                    return ArtifactRead(state, wrong, chunks)
+                self.check_failure(candidate, FakeReader({}, reply), code, status)
+                self.assertEqual((chunks.iterations, chunks.closes), (0, 1))
+
+    def test_reader_distinct_resources_and_cleanup_error(self):
+        candidate = self.candidate()
+        events = []
+
+        class Iterator:
+            def __iter__(self):
+                return self
+
+            def __next__(self):
+                return b""
+
+            @property
+            def close(self):
+                events.append("iterator-close")
+                raise RuntimeError("private_marker")
+
+        class Chunks:
+            def __iter__(self):
+                return Iterator()
+
+            def close(self):
+                events.append("chunks-close")
+
+        reader = FakeReader({}, lambda req: ArtifactRead(ArtifactReadState.PRESENT, req, Chunks()))
+        self.check_failure(candidate, reader, "ARTIFACT_READER_CLOSE_FAILED", ResultStatus.FAILED)
+        self.assertEqual(events, ["iterator-close", "chunks-close"])
+
+    def test_reader_iter_failure_still_closes_source(self):
+        candidate = self.candidate()
+        events = []
+
+        class Chunks:
+            def __iter__(self):
+                raise OSError("private_marker")
+
+            def close(self):
+                events.append("close")
+
+        reader = FakeReader({}, lambda req: ArtifactRead(ArtifactReadState.PRESENT, req, Chunks()))
+        self.check_failure(candidate, reader, "ARTIFACT_UNAVAILABLE", ResultStatus.UNKNOWN)
+        self.assertEqual(events, ["close"])
+
+
     def test_forged_manifest_no_reader_calls(self):
         candidate = self.candidate()
         reader = FakeReader(payloads())
