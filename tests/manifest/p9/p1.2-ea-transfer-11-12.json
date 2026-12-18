@@ -1,0 +1,2366 @@
+{
+  "schema_version": 1,
+  "record_kind": "P1_2_EA_TRANSFER_GROUP_SHARD",
+  "index": "tests/manifest/p9/p1.2-ea-transfer.json",
+  "source_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+  "source_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+  "groups": [
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-11",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 92,
+          "original_row": "| EA-11 cross-family | 동일 alias/일부 공통 설정, 잘못된 GGUF part, vLLM 전용 extension을 llama.cpp에 전달 | 서로 다른 engine/format/identity/argv; unsupported의 명시 오류 및 실제 실행 금지 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/ORIGINAL-EA-TEST-PLAN.md",
+          "blob": "d0c2f3dcbb41dc5068ad5d1d09ac48b339ddbfd2",
+          "line": 19,
+          "original_row": "| EA-11 | same alias/different digest, cross-family ext/format, missing GGUF part → distinct plan/identity, reject incompatible |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1-PLAN-ACCEPTANCE.md",
+          "blob": "9690694e9ddcfbce159bfdcb49a6ffe77e1c6864",
+          "line": 39,
+          "original_row": "| EA-11 | P1.2 | cross-family distinct/invalid |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/ENGINE.md",
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/contracts/RESOURCE.md",
+        "docs/spark-ai-platform/contracts/RUNTIME.md",
+        "docs/spark-ai-platform/adr/ADR-0005-ENGINE-EXTENSIBILITY.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/SOURCE-REFERENCES.md",
+        "docs/spark-ai-platform/audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md"
+      ],
+      "risk_refs": [
+        "SA01-F25",
+        "SA01-F16",
+        "SA08-F05"
+      ],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "PENDING_CHECKPOINT_6",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/implement_plan.md"
+      },
+      "expected_variant_coverage": 13,
+      "variants": [
+        {
+          "variant_id": "same-alias-distinct-plans",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Both directions and distinct identities; independently collect each intended assertion",
+          "expected_assertion": "same served alias/common settings, independent format/recipe/engine/model/plan digest and argv/capabilities; receipt stale",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_dispatch_distinct_plans_and_receipts",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_same_alias_new_digest_and_policy_recheck",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-03:recipe-revision",
+            "P1.1:RC-03:engine-image-adapter",
+            "P1.1:RC-10:alias-not-identity"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "cross-family-rejection-both-directions",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Both directions and distinct identities; independently collect each intended assertion",
+          "expected_assertion": "wrong engine extension/manifest/artifact profile/receipt/format across vLLM↔llama; no fallback",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/contract",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_cross_family_declared_recipe_plan_and_artifacts",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "missing-gguf-part-draft",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Exact named fixture and specified assertions",
+          "expected_assertion": "missing/corrupt split part or draft / vLLM-only extension llama rejects; no invalid plan",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_missing_split_and_draft_manifest",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_missing_or_corrupt_part_and_draft_bytes",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_exact_argv_and_wrong_format",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-08:missing-artifact",
+            "P1.1:RC-08:auxiliary-corpus"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "receipt-no-promotion",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Both directions and distinct identities; independently collect each intended assertion",
+          "expected_assertion": "same label but other engine/recipe/generation/provenance => STALE/UNKNOWN; MATCHED FAIL preserved",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_recipe*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_dispatch_distinct_plans_and_receipts",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step9",
+              "method": "test_recipe_evidence.EvidenceTests.test_exact_pass_and_fail_preserve_outcome_no_level_promotion",
+              "test_path": "tests/unit/test_recipe_evidence.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-03:binding-all",
+            "P1.1:RC-04:receipt-outside-body",
+            "P1.1:RC-11:upstream-heuristic",
+            "P1.1:RC-11:nonexecuted-fail",
+            "P1.1:RC-11:identity-stale",
+            "P1.1:RC-11:scope-required",
+            "P1.1:RC-11:receipt-independence"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "consumer-cross-family",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L4",
+          "category": "integration",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "P1.3/P3/P5/P6 exact registry/plan/receipt propagation; same alias different family/digest not fallback",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Downstream actual source/fake provider contract implemented, P9.1 applicable verified, P9.2 explicit integration selectors and isolated witness/owned cleanup"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [],
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "related_rc_variant_keys": [
+            "P1.1:RC-10:alias-ambiguous",
+            "P1.1:RC-10:digest-lookup",
+            "P1.1:RC-11:consumer-binding"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "plugin-lifecycle-history",
+          "spec_revision": 1,
+          "origin": "5B-1",
+          "origin_ref": "origin_spec_refs.5B-1",
+          "implementation_evidence": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md",
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "DEPRECATED/DISABLED/RETIRED 신규 선택 차단, retained read-only validator로 과거 declaration 복원; 다른 plugin untouched",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_plugins.PluginCatalogTests.test_lifecycle_blocks_new_selection_preserves_historical_validation",
+              "test_path": "tests/unit/test_engine_plugins.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "plugin-tombstone",
+          "spec_revision": 1,
+          "origin": "5B-1",
+          "origin_ref": "origin_spec_refs.5B-1",
+          "implementation_evidence": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md",
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "retired factory/validator absent metadata-only describe, resolution BLOCKED, historical parser unavailable; persisted receipt unchanged",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_plugins.PluginCatalogTests.test_retired_code_absent_and_metadata_still_readable",
+              "test_path": "tests/unit/test_engine_plugins.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "format-v1-golden-compat",
+          "spec_revision": 1,
+          "origin": "5B-2",
+          "origin_ref": "origin_spec_refs.5B-2",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md",
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "default vs explicit registry v1 safetensors/GGUF golden bytes/hash/manifest/read/plan semantics same",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_recipe*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_recipe*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step9",
+              "method": "test_recipe_formats.FormatRegistryTests.test_default_and_explicit_builtin_v1_golden_identity",
+              "test_path": "tests/unit/test_recipe_formats.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-02:order-whitespace",
+            "P1.1:RC-02:vllm-golden",
+            "P1.1:RC-02:llamacpp-golden",
+            "P1.1:RC-03:model-revision-format"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "third-explicit-composition",
+          "spec_revision": 1,
+          "origin": "5C",
+          "origin_ref": "origin_spec_refs.5C",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md",
+          "level": "L3",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "fx-sglang-synthetic-01"
+          ],
+          "coverage_rule": "Original pair and third synthetic composition; independent exact validation, no actual vendor",
+          "expected_assertion": "third synthetic native text catalog + toy format independent registration; original two engines and golden plans unchanged, wrong family check denied",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/contract",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_sglang_synthetic_contract.SGLangSyntheticContract.test_explicit_three_family_composition_old_catalog_and_golden_unchanged",
+              "test_path": "tests/contract/test_engine_sglang_synthetic_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "third-lifecycle-history",
+          "spec_revision": 1,
+          "origin": "5C",
+          "origin_ref": "origin_spec_refs.5C",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md",
+          "level": "L3",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "fx-sglang-synthetic-01"
+          ],
+          "coverage_rule": "Third synthetic scope, v1/v2 only when stated; no actual vendor",
+          "expected_assertion": "SG disabled/deprecated/retired exact resolution + historical replay, metadata tombstone, factory not called",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/contract",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_sglang_synthetic_contract.SGLangSyntheticContract.test_lifecycle_historical_replay_and_tombstone",
+              "test_path": "tests/contract/test_engine_sglang_synthetic_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "third-golden-receipt-identity",
+          "spec_revision": 1,
+          "origin": "5C",
+          "origin_ref": "origin_spec_refs.5C",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md",
+          "level": "L3",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "fx-sglang-synthetic-01"
+          ],
+          "coverage_rule": "Third synthetic scope, v1/v2 only when stated; no actual vendor",
+          "expected_assertion": "four independent fixed golden identity hashes (recipe/engine/manifest/plan), v2 stale receipt, local provenance unknown",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/contract",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_sglang_synthetic_contract.SGLangSyntheticContract.test_golden_and_receipt_identity_no_promotion",
+              "test_path": "tests/contract/test_engine_sglang_synthetic_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-03:binding-all",
+            "P1.1:RC-10:alias-not-identity",
+            "P1.1:RC-11:upstream-heuristic",
+            "P1.1:RC-11:identity-stale"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "plugin-consumer-lifecycle",
+          "spec_revision": 1,
+          "origin": "5B-1",
+          "origin_ref": "origin_spec_refs.5B-1",
+          "implementation_evidence": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md",
+          "level": "L4",
+          "category": "integration",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "fx-sglang-synthetic-01"
+          ],
+          "coverage_rule": "Original pair and third synthetic composition; independent exact validation, no actual vendor",
+          "expected_assertion": "P3/P5 actual consumer catalog eligible snapshot/ABI exact and admission recheck; retained metadata/history without factory, existing identifier preserved; no direct runtime fallback",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Downstream actual source/fake provider contract implemented, P9.1 applicable verified, P9.2 explicit integration selectors and isolated witness/owned cleanup"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [],
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "third-consumer-extension",
+          "spec_revision": 1,
+          "origin": "5C",
+          "origin_ref": "origin_spec_refs.5C",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md",
+          "level": "L4",
+          "category": "integration",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "fx-sglang-synthetic-01"
+          ],
+          "coverage_rule": "Original pair and third synthetic composition; independent exact validation, no actual vendor",
+          "expected_assertion": "P1.3/P3/P5 actual trusted composition extension with lifecycle/version/identity/receipt and format proof; no product-core family branches or actual vendor support assertion",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Downstream actual source/fake provider contract implemented, P9.1 applicable verified, P9.2 explicit integration selectors and isolated witness/owned cleanup"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [],
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "related_rc_variant_keys": [
+            "P1.1:RC-11:consumer-binding"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        }
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-12",
+      "source_phase": "P1",
+      "spec_refs": [
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+          "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+          "line": 93,
+          "original_row": "| EA-12 side effects | 모든 연산 성공/실패 경로에 fail-on-call executor/network/host write/credential spy | fake 관측만 허용, real subprocess/docker/systemd/network/download/install/fetch/prepare/cleanup/secret read/host mutation 0; 테스트 자체 합성 temp file 생성은 격리 허용 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/ORIGINAL-EA-TEST-PLAN.md",
+          "blob": "d0c2f3dcbb41dc5068ad5d1d09ac48b339ddbfd2",
+          "line": 20,
+          "original_row": "| EA-12 | 10연산 × 양 fixture × 정상/오류 spies: actual subprocess/docker/systemd/network/download/secret/write/start/stop/restore 0; temp bytes 허용 |"
+        },
+        {
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "path": "docs/spark-ai-platform/plans/P1-core/P1-PLAN-ACCEPTANCE.md",
+          "blob": "9690694e9ddcfbce159bfdcb49a6ffe77e1c6864",
+          "line": 40,
+          "original_row": "| EA-12 | P1.2 | real side effects 0 |"
+        }
+      ],
+      "requirement_refs": [
+        "docs/spark-ai-platform/contracts/ENGINE.md",
+        "docs/spark-ai-platform/contracts/RECIPE.md",
+        "docs/spark-ai-platform/contracts/RESOURCE.md",
+        "docs/spark-ai-platform/contracts/RUNTIME.md",
+        "docs/spark-ai-platform/adr/ADR-0005-ENGINE-EXTENSIBILITY.md",
+        "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/SOURCE-REFERENCES.md",
+        "docs/spark-ai-platform/audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md"
+      ],
+      "risk_refs": [
+        "SA01-F25"
+      ],
+      "rights_refs": [
+        "R01",
+        "R05",
+        "I01",
+        "I02",
+        "D02",
+        "D05",
+        "B01",
+        "B03",
+        "B08",
+        "R09/B02:G7"
+      ],
+      "source_acceptance": {
+        "status": "PENDING_CHECKPOINT_6",
+        "evidence": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/implement_plan.md"
+      },
+      "expected_variant_coverage": 14,
+      "variants": [
+        {
+          "variant_id": "no-effect-discover",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 descriptor/presence 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_plans_ports.GuardTests.test_protocol_ten_operations",
+              "test_path": "tests/unit/test_engine_plans_ports.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-capabilities",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 matrix 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-validate-recipe",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 recipe validation 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-09:side-effect-spies"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-estimate-resources",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 resource profile 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-build-launch-plan",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 LaunchPlan 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-09:side-effect-spies"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-observe",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 observation 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-health",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 health evidence 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-generation-probe",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 generation evidence 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-stop-plan",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 StopPlan 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "no-effect-collect-metrics",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L3",
+          "category": "normal_and_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "양 original fixture 별 metrics 정상 및 오류의 독립 실행; real subprocess/docker/systemd/network/download/fetch/install/prepare/cleanup/secret read/host write/start/stop/restore 호출 0, 승인된 test-owned temp bytes만 허용",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_fixture_contract.EngineFixtureContract.test_all_operations_positive_negative_no_external_effect",
+              "test_path": "tests/contract/test_engine_fixture_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_vllm.VllmTests.test_ten_operations_with_injected_ports_only",
+              "test_path": "tests/unit/test_engine_vllm.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            },
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_llama_cpp.LlamaCppTests.test_ten_operations_injected_only",
+              "test_path": "tests/unit/test_engine_llama_cpp.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ],
+          "command_note": "Multiple exact historical suite commands: resolve selector per source and independent collection; not one full variant command."
+        },
+        {
+          "variant_id": "cross-phase-no-effects",
+          "spec_revision": 1,
+          "origin": "EA_ORIGINAL",
+          "origin_ref": "group.spec_refs",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md",
+          "level": "L4",
+          "category": "integration",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "실제 소비 계약의 CPU/Fake GB10 isolation에서 양 fixture 10연산 정상/오류 및 scripted sequences, real-effect spies + 외부 sandbox/witness/owned cleanup; mock만으로 인증 금지",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.2"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Downstream actual source/fake provider contract implemented, P9.1 applicable verified, P9.2 explicit integration selectors and isolated witness/owned cleanup"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "reviewed_representative_commands": [],
+          "selector_state": "VARIANT_ASSET_REQUIRED",
+          "minimum_evidence_refs": [],
+          "related_rc_variant_keys": [
+            "P1.1:RC-09:expanded-denial"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "FULL_VARIANT_NOT_RUN",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.2",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "plugin-no-dynamic-import",
+          "spec_revision": 1,
+          "origin": "5B-1",
+          "origin_ref": "origin_spec_refs.5B-1",
+          "implementation_evidence": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md",
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "명칭 기반 import/exec/install/secret/network 없음, fail-on-call targets 0; 과거 mock setup FAIL 원 증거 보존",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_plugins.PluginCatalogTests.test_catalog_does_not_import_or_execute_plugin_by_name",
+              "test_path": "tests/unit/test_engine_plugins.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-09:side-effect-spies"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "optional-no-effect",
+          "spec_revision": 1,
+          "origin": "5B-3",
+          "origin_ref": "origin_spec_refs.5B-3",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md",
+          "level": "L2",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01"
+          ],
+          "coverage_rule": "Each original fixture separately; normal/negative as stated; representative method does not prove all subtests",
+          "expected_assertion": "optional capability lookup and profile validation have no file/process/network side effects",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/unit",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/unit",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step10",
+              "method": "test_engine_extensions.OptionalEngineExtensionTests.test_optional_lookup_and_profile_validation_no_effect",
+              "test_path": "tests/unit/test_engine_extensions.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        },
+        {
+          "variant_id": "third-all-ten-no-effect",
+          "spec_revision": 1,
+          "origin": "5C",
+          "origin_ref": "origin_spec_refs.5C",
+          "implementation_evidence": "docs/spark-ai-platform/evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md",
+          "level": "L3",
+          "category": "boundary_or_negative",
+          "fixture_identity_ref": "source_assets_and_golden_digests.fixtures",
+          "required_fixtures": [
+            "fx-sglang-synthetic-01"
+          ],
+          "coverage_rule": "Third synthetic scope, v1/v2 only when stated; no actual vendor",
+          "expected_assertion": "third v1 all 10 positive/negative operations and optional profile in no-effect spies; synthetic logical executable only",
+          "expected_outcome": "All specified assertions hold; required negative rejections and no forbidden effect; no missing/extra/unexpected skip/timeout/FAIL/error. Cannot establish actual operation or readiness.",
+          "routes": [
+            "P9.1"
+          ],
+          "prerequisites": [
+            "Exact integrated P9 input, independently verified selector and variant-expanded collection; no orphan/empty/unexpected skip",
+            "Reviewed unprivileged isolated CPU/fake scope and enforced per-case deadline; no real runtime/SDK/model/GPU/host access",
+            "Current fixture/test/runner/config digests, prior FAIL and rights/approval check; stale evidence rejected",
+            "Applicable pure unit/contract assertions collected with required per-family permutations"
+          ],
+          "approval_scope": "SOURCE_ONLY; isolated synthetic CPU; no network except explicitly approved P9.2 fixture-owned isolated transport; no GPU/model/real service/privilege/external write/download",
+          "timeout_seconds": 120,
+          "timeout_note": "Planned per-case ceiling, enforce independently in P9 runner; no per-case timeout proof claimed for existing CI",
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/contract",
+            "-p",
+            "test_engine*.py",
+            "-v"
+          ],
+          "reviewed_representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/contract",
+              "-p",
+              "test_engine*.py",
+              "-v"
+            ]
+          ],
+          "selector_state": "REPRESENTATIVE_EXISTING_METHODS",
+          "minimum_evidence_refs": [
+            {
+              "attempt_id": "P1.2-50249323663-step11",
+              "method": "test_engine_sglang_synthetic_contract.SGLangSyntheticContract.test_all_ten_operations_no_effect_and_exact_identity",
+              "test_path": "tests/contract/test_engine_sglang_synthetic_contract.py",
+              "scope": "METHOD_OK_REPRESENTATIVE_NOT_FULL_VARIANT"
+            }
+          ],
+          "related_rc_variant_keys": [
+            "P1.1:RC-09:side-effect-spies"
+          ],
+          "disposition": "TEST_DEFERRED",
+          "prior_scope": "REPRESENTATIVE_METHOD_OR_STEP_PASS",
+          "p9_result": "NOT_RUN",
+          "reason": "Full expanded variant incl. per-family and actual exact P9 integrated input deferred; historical minimum CI is not full P9 PASS.",
+          "from_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+          "from_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+          "due_stage": "P9.1",
+          "unresolved_conditions": [
+            "Independent expanded variant inventory, selector, assertions, deadline, isolated effect evidence and final exact input required",
+            "Original risk/rights/approval gates retained; R-03 G7/B02 UNKNOWN; ds4 DEFER",
+            "No actual runtime, capacity, compatibility, or operational certification"
+          ]
+        }
+      ]
+    }
+  ]
+}

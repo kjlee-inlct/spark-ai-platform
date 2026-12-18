@@ -79,3 +79,9 @@ Child 소스 수용: LG-01~05 및 관련 RC/EA 핵심 필수 검사 PASS/상세 
 계획 증거: 입력 고정 SHA 원문 정적 대조 22/29/9/9 및 기존 8 CA 지도. JS 정적 검사 범위이지 제품 시험 PASS 아님. 실제 구현/fixture/시험 NOT_RUN. P0.8-5.1 부분 C, 다음 P1.4 상세 계획 및 P1 상위 29 그룹/10연산/9 모듈/4 child 정합성 수용. P1.3 실제 체크박스 전체 미체크.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 계승 기반 재평가 선행 (2026-12-18)
+[5R](../P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에서 기존 lane_registry.py/launcher/installer/systemd와 Recipe/Plugin의 실제 기능 및 중복·연결을 대조하여 22/29/CA01~08 호환 보강을 정한다. 단순 선언 보존은 원본 기능 연결 완료가 아니다. 기존 수용 및 보류·권리 불변, P1.2 통합/READY 후만 착수.
+
+### 5R-2A 구체 인계 (계획, 기존 TODO 유지)
+[계승 연결 및 대표 CA별 수용/회귀](../P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md) 3절을 착수 시 적용. 실제 기존 lane_registry/recipes/profile/registry pure helper를 우선 재사용하고 중복 builtin/target 원장 금지. 기존 두 fixture 및 22/29/8/9 유지, 조건부 CA01 합성 mapping, CA03 audio·CA04~08 read-only/typed unsupported 및 기존 회귀. P1.2 exact 통합/판정 후 실제 착수; 원 LG/RC/EA·권리 및 관리 경로 기본 비활성 불변.

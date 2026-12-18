@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "record_kind": "P1_2_TRANSFER_INVENTORY_INDEX",
+  "state": "TEST_DEFERRED_SOURCE_CHECKPOINT_5D_PENDING",
+  "source_repo": "kjlee-inlct/spark-ai-platform",
+  "source_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+  "source_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+  "source_acceptance": "IN_PROGRESS; final SOURCE_VERIFIED requires checkpoint 6 exact review and integration",
+  "original_group_count": 12,
+  "transfer_variant_records": 110,
+  "counts": {
+    "original": 70,
+    "extension": 40,
+    "p91": 93,
+    "p92": 17,
+    "representative": 93,
+    "asset_required": 17
+  },
+  "counts_note": "Semantic variant records not test methods; original 12 groups unchanged and expansion variants scoped under existing EA IDs; P9.1/2 route distinct; 572/35 group inventory not changed. Each required fixture/additional permutation independently collected by P9; P1.1 RC 11/64 references not counted again.",
+  "source_assets_and_golden_digests": {
+    "git_blob_sha": {
+      ".github/workflows/platform-ci.yml": "68f4d592d2ca157792ec5e7f8a30d48d01efe34e",
+      "core/contracts/__init__.py": "16aa48b70036f63f3cd178627ce21ceaa66d7337",
+      "core/contracts/artifact_formats.py": "22d506f407987307b380a64f9841521fee017dde",
+      "core/contracts/engine.py": "4c1ebd2c09766c35509cada2519e3687eb940986",
+      "core/contracts/engine_ports.py": "354dc50b92df5e41e8ce68c296f0ae0852aeb31e",
+      "core/contracts/identity.py": "d735bad8f21288e170cb837460150648b2d8d7d1",
+      "core/contracts/recipe.py": "a0de8c3830f0fee984a8b154c1ff9b84dbaca785",
+      "core/contracts/recipe_provider.py": "c430dd10896686a0f7a6d277787b9aa3fb2882d3",
+      "core/verification/__init__.py": "aa3d9a1dca380d6b9940b40748e4427e9fa9f8be",
+      "core/verification/evidence.py": "d026de4c9efb85220bded97f4582d20aed1736aa",
+      "engines/__init__.py": "15539a5a2c444a79d0c1ece7207a4b15c987e333",
+      "engines/base.py": "dd4a23246883bfa7aebae65ee8cf46aa65b1bebb",
+      "engines/llama_cpp/__init__.py": "46b2dccf688a9719e3d4b939d984bc54c01281de",
+      "engines/llama_cpp/adapter.py": "d5381ccc3839d53430bb52675e14a3b86433cc12",
+      "engines/llama_cpp/extension.py": "2e64ddbd77bafcae15043a71661efc05aea85d44",
+      "engines/llama_cpp/plugin.py": "d8f81d0282bb036b9b95094dc3b4e32b2e7ee10f",
+      "engines/registry.py": "b35f19841400042618d5f7e06995da8ad43adc45",
+      "engines/sglang_synthetic/__init__.py": "8a9ed6f5b0965b22c79562644291a37145491c06",
+      "engines/sglang_synthetic/adapter.py": "2fb7b67f7d7e4ebc26f5731f638b3b33ee1f8321",
+      "engines/sglang_synthetic/extension.py": "0fb510d6d153ef16c7e406e124b0b244be46549f",
+      "engines/sglang_synthetic/format.py": "620afafb2a7525152c7e42579576ceb40606b2f7",
+      "engines/sglang_synthetic/plugin.py": "ee7620bedef52f1b6d1b6b01068ea168d11e7741",
+      "engines/vllm/__init__.py": "21c1ff5a34909c30bd3c740b26f12770f05d4b31",
+      "engines/vllm/adapter.py": "7f9e9a3da0547f1b7c07de8f8326c344dd1f8e1f",
+      "engines/vllm/extension.py": "2d3391025dd5c78372545f9bbeea91d51d81c70e",
+      "engines/vllm/plugin.py": "8404b3d2129f477c78d7db0e6c8e19d6ac6b4bc1",
+      "tests/contract/test_engine_fixture_contract.py": "38241944d78632b1143ccbe1a0a0e752534b9ec1",
+      "tests/contract/test_engine_sglang_synthetic_contract.py": "184a5a281ae94b9c306024490596f4048c952bf0",
+      "tests/fixtures/p1/engines/fx-llamacpp-engine-01-plan.json": "e9f3c5dc065d4c2fa3c9a5b7a9abb3254df5a957",
+      "tests/fixtures/p1/engines/fx-llamacpp-engine-01.json": "60418015098f5b47d19e9b74c3767b73b9090a0c",
+      "tests/fixtures/p1/engines/fx-sglang-synthetic-01-bytes.json": "cfc34dc4ae9e4297ef18d5019549c7996f082991",
+      "tests/fixtures/p1/engines/fx-sglang-synthetic-01-plan.json": "278ba4f63610e682d20f84cae47523107aad4b9d",
+      "tests/fixtures/p1/engines/fx-sglang-synthetic-01.json": "ed86232def3bdb3726c7cefb8de5a9a9ba91d8cd",
+      "tests/fixtures/p1/engines/fx-vllm-engine-01-plan.json": "71a20f971b2ca0136543578a5d7dd9841ffb82eb",
+      "tests/fixtures/p1/engines/fx-vllm-engine-01.json": "bf054ced738a1cb94f73b668db02fced7e55b39e",
+      "tests/fixtures/p1/recipe/fx-llamacpp-01-bytes.json": "4183f06b8803651b8a0c1f792e2c9cf82dde0ef7",
+      "tests/fixtures/p1/recipe/fx-llamacpp-01.golden.json": "ffc9753006712370eeded8e0d228f9a402c81f11",
+      "tests/fixtures/p1/recipe/fx-llamacpp-01.json": "e1c86946d686445af3f5b16e28cca0ab8e9b8c7c",
+      "tests/fixtures/p1/recipe/fx-vllm-01-bytes.json": "73c94f98cf5111ce5e365c01e943692ba03005fb",
+      "tests/fixtures/p1/recipe/fx-vllm-01.golden.json": "1903549b455e3f445cb4712ea44136d01c7a8807",
+      "tests/fixtures/p1/recipe/fx-vllm-01.json": "ae9579db34d8da6b78657c13a556480e06b9cc05",
+      "tests/fixtures/p1/recipe/golden-digests.json": "4eaad18d7953fd7620514310a49b2effa1db055e",
+      "tests/test_layout.py": "e4321dba6700a331eaa44cc0f079d1c669e613da",
+      "tests/test_patch_kv.py": "e380b58e29ec22dfcdc5303c6e2dbff569836d14",
+      "tests/test_patch_yarn.py": "746a507bf7d39e11fb73110a0ce5144a23a845b1",
+      "tests/test_platform_ci.py": "365c0fbe91c0a57d949a531ea37d475f731a5af8",
+      "tests/unit/test_engine_contract.py": "f3ffb51c29cf47fca2b9cead98770e8e67384b2d",
+      "tests/unit/test_engine_extensions.py": "7cd700eeac52767b4eda11f032897ab5cb0e11ca",
+      "tests/unit/test_engine_llama_cpp.py": "873bea1b01709c5ffbed2d0c0d28665de78d875b",
+      "tests/unit/test_engine_plans_ports.py": "4f904442d5828a78986cb075c80086d081bc1a5b",
+      "tests/unit/test_engine_plugins.py": "253a2a26bbed92e6de285ae4b8c4d7aa3df9b2e2",
+      "tests/unit/test_engine_vllm.py": "3197e5ef7146bf4cc9603293bb61bac6fefbfe5b",
+      "tests/unit/test_recipe_body.py": "71fbdb89ed512149cdf7d4ac65bbe67036138a3c",
+      "tests/unit/test_recipe_contract_chain.py": "7bd7947fff9b84e5e30b0222ff9ed99833c1d79e",
+      "tests/unit/test_recipe_evidence.py": "a779e3212e7886c530cd2e8a53a76901ad108296",
+      "tests/unit/test_recipe_formats.py": "21c67517be3a20b4ad747d5ca5d6ae786b3436a5",
+      "tests/unit/test_recipe_identity.py": "89e0c74eb3ce99e11d4519968d0d7f1116a43a2f",
+      "tests/unit/test_recipe_schema.py": "54d1a04f422523971d599642d36815b8595b617e",
+      "tools/platform_ci.py": "a74bd42c07d7979cc1b7d9d1ffc0a096ee514002"
+    },
+    "fixtures": {
+      "vllm": {
+        "id": "FX-VLLM-01",
+        "family": "vllm",
+        "recipe": "tests/fixtures/p1/engines/fx-vllm-engine-01.json",
+        "byte_fixture": "tests/fixtures/p1/recipe/fx-vllm-01-bytes.json",
+        "golden_plan": "tests/fixtures/p1/engines/fx-vllm-engine-01-plan.json",
+        "scope": "SYNTHETIC",
+        "git_blob_sha": {
+          "tests/fixtures/p1/engines/fx-vllm-engine-01.json": "bf054ced738a1cb94f73b668db02fced7e55b39e",
+          "tests/fixtures/p1/recipe/fx-vllm-01-bytes.json": "73c94f98cf5111ce5e365c01e943692ba03005fb",
+          "tests/fixtures/p1/engines/fx-vllm-engine-01-plan.json": "71a20f971b2ca0136543578a5d7dd9841ffb82eb"
+        },
+        "golden": {
+          "argv": [
+            "vllm",
+            "serve",
+            "MODEL_REF",
+            "--revision",
+            "1111111111111111111111111111111111111111",
+            "--served-model-name",
+            "synthetic-model",
+            "--max-model-len",
+            "4096",
+            "--max-num-seqs",
+            "2",
+            "--gpu-memory-utilization",
+            "0.8000",
+            "--kv-cache-dtype",
+            "fp8"
+          ],
+          "artifact_count": 3,
+          "artifact_size_bytes": 185,
+          "scope": "SYNTHETIC"
+        }
+      },
+      "llama": {
+        "id": "FX-LLAMACPP-01",
+        "family": "llamacpp",
+        "recipe": "tests/fixtures/p1/engines/fx-llamacpp-engine-01.json",
+        "byte_fixture": "tests/fixtures/p1/recipe/fx-llamacpp-01-bytes.json",
+        "golden_plan": "tests/fixtures/p1/engines/fx-llamacpp-engine-01-plan.json",
+        "scope": "SYNTHETIC",
+        "git_blob_sha": {
+          "tests/fixtures/p1/engines/fx-llamacpp-engine-01.json": "60418015098f5b47d19e9b74c3767b73b9090a0c",
+          "tests/fixtures/p1/recipe/fx-llamacpp-01-bytes.json": "4183f06b8803651b8a0c1f792e2c9cf82dde0ef7",
+          "tests/fixtures/p1/engines/fx-llamacpp-engine-01-plan.json": "e9f3c5dc065d4c2fa3c9a5b7a9abb3254df5a957"
+        },
+        "golden": {
+          "argv": [
+            "llama-server",
+            "-m",
+            "FIRST_PART",
+            "--alias",
+            "synthetic-model",
+            "-c",
+            "4096",
+            "--parallel",
+            "2",
+            "--cache-type-k",
+            "q8",
+            "--cache-type-v",
+            "q8",
+            "--mmap",
+            "-md",
+            "DRAFT_REF"
+          ],
+          "artifact_count": 5,
+          "artifact_size_bytes": 240,
+          "scope": "SYNTHETIC"
+        }
+      },
+      "sg": {
+        "id": "fx-sglang-synthetic-01",
+        "family": "sglang-synthetic",
+        "recipe": "tests/fixtures/p1/engines/fx-sglang-synthetic-01.json",
+        "byte_fixture": "tests/fixtures/p1/engines/fx-sglang-synthetic-01-bytes.json",
+        "golden_plan": "tests/fixtures/p1/engines/fx-sglang-synthetic-01-plan.json",
+        "scope": "SYNTHETIC",
+        "v2": "derived variant in tests/contract/test_engine_sglang_synthetic_contract.py::variant; no separate real vendor pin",
+        "git_blob_sha": {
+          "tests/fixtures/p1/engines/fx-sglang-synthetic-01.json": "ed86232def3bdb3726c7cefb8de5a9a9ba91d8cd",
+          "tests/fixtures/p1/engines/fx-sglang-synthetic-01-bytes.json": "cfc34dc4ae9e4297ef18d5019549c7996f082991",
+          "tests/fixtures/p1/engines/fx-sglang-synthetic-01-plan.json": "278ba4f63610e682d20f84cae47523107aad4b9d"
+        },
+        "golden": {
+          "recipe_digest": "sha256:2fb5e9afd35c475ae02fccdbca603ca81a8e924729cd2837b8ce53c5973230bd",
+          "engine_digest": "sha256:08c0fa9567ca73a1e3d7a0c5caa3f8ecf8392197599b2a29720dde2f1bf99c13",
+          "model_manifest_digest": "sha256:62f0c1d47e09adca2f3c4cfcc8f17c6db897e465b595cb8904966cf3ad2ce501",
+          "plan_digest": "sha256:2251ee9e5ffac0203c33d9e091ad384dded9a9b7e662638bad7ca1c39fc27013",
+          "argv": [
+            "sglang-fixture",
+            "MODEL_REF",
+            "--fixture-context",
+            "1000000",
+            "--fixture-slots",
+            "64",
+            "--fixture-static-fraction",
+            "7250",
+            "--fixture-profile",
+            "1"
+          ],
+          "artifact_count": 2,
+          "artifact_size_bytes": 78,
+          "scope": "SYNTHETIC"
+        }
+      }
+    },
+    "recipe_golden": "tests/fixtures/p1/recipe/golden-digests.json",
+    "recipe_golden_values": {
+      "vllm": {
+        "recipe": "sha256:5d2fcba463780e18a49010858a53938ff45088b1897c53b9158d7719a68f9b70",
+        "model": "sha256:329746f09138e6227f31798b8b1d2c283b898f89e13b0a8657c843fa48b9413b"
+      },
+      "llamacpp": {
+        "recipe": "sha256:c30c5547e511cd8a3d0ac190a52f91c8dd403f99501cef23864d7fb970ed0b1d",
+        "model": "sha256:92a4a8a910e614ebddd047143b90c2306b563037b8da09908feb504e2d24a396"
+      }
+    },
+    "note": "vLLM/llama plan golden contains argv/count/size/scope; third also contains digest; recipe golden belongs to P1.1, not the Engine recipe digest",
+    "synthetic_only": true
+  },
+  "prior_receipts": {
+    "path": "tests/manifest/p9/p1.2-ea-minimum-receipts.json",
+    "actual_reference": 50249323663,
+    "observed_methods": {
+      "recipe": 58,
+      "engine": 56,
+      "cross_contract": 14
+    },
+    "historical_failures": [
+      50178988604,
+      50234254558
+    ],
+    "correction": 50235248135,
+    "original_rc_crosslinks": "tests/manifest/p9/p1.2-rc-crosslinks.json"
+  },
+  "common_original_commands": {
+    "source": {
+      "repo": "kjlee-inlct/spark-ai-platform",
+      "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+      "path": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/ORIGINAL-EA-TEST-PLAN.md",
+      "blob": "d0c2f3dcbb41dc5068ad5d1d09ac48b339ddbfd2",
+      "line": 21,
+      "original_row": "실행 예정: repo root isolated CPU checkout, Python 3.12 stdlib, PYTHONDONTWRITEBYTECODE=1, fake clock/transport/inventory/metrics/cancel 및 tempfile. 실제 engine/SDK/model 미설치. `python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -v`, `python3 -m unittest discover -s tests/contract -p 'test_engine*.py' -v`, `python3 -m unittest discover -s tests/unit -p 'test_recipe*.py' -v`, `python3 tools/platform_ci.py`, `python3 tests/test_platform_ci.py`, `python3 tests/test_layout.py`, `python3 tests/test_patch_yarn.py`, `python3 tests/test_patch_kv.py`(각 timeout 120s), `python3 tools/platform_ci.py --syntax --base <verified-base-sha>`(SHA 치환). 기대 rc=0, 모든 지정 variant, 양 fixture별 10연산/12 그룹 및 관련 RC 유지, spies 0. 실제 count/환경/명령/exit/SHA 및 실패/skip 기록. 전체 CPU SKIPPED_BY_POLICY, GB10 NOT_RUN, 운영 NOT_CERTIFIED."
+    },
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_recipe*.py",
+        "-v"
+      ],
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_engine*.py",
+        "-v"
+      ],
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/contract",
+        "-p",
+        "test_engine*.py",
+        "-v"
+      ],
+      [
+        "python3",
+        "tools/platform_ci.py"
+      ],
+      [
+        "python3",
+        "tests/test_platform_ci.py"
+      ],
+      [
+        "python3",
+        "tests/test_layout.py"
+      ],
+      [
+        "python3",
+        "tests/test_patch_yarn.py"
+      ],
+      [
+        "python3",
+        "tests/test_patch_kv.py"
+      ],
+      [
+        "python3",
+        "tools/platform_ci.py",
+        "--syntax",
+        "--base",
+        "<verified-base-sha>"
+      ]
+    ],
+    "current_scope": "Historical exact mandatory CI PASS; P9 future reviewed runner/selector and original commands kept; placeholder base cannot execute without exact verified substitution."
+  },
+  "groups": [
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-01",
+      "expected_variant_coverage": 9,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-01-03.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-02",
+      "expected_variant_coverage": 8,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-01-03.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-03",
+      "expected_variant_coverage": 17,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-01-03.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-04",
+      "expected_variant_coverage": 12,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-04-05.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-05",
+      "expected_variant_coverage": 14,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-04-05.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-06",
+      "expected_variant_coverage": 5,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-06-10.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-07",
+      "expected_variant_coverage": 5,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-06-10.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-08",
+      "expected_variant_coverage": 5,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-06-10.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-09",
+      "expected_variant_coverage": 4,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-06-10.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-10",
+      "expected_variant_coverage": 4,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-06-10.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-11",
+      "expected_variant_coverage": 13,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-11-12.json"
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-12",
+      "expected_variant_coverage": 14,
+      "shard": "tests/manifest/p9/p1.2-ea-transfer-11-12.json"
+    }
+  ],
+  "decision": {
+    "evaluated_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+    "evaluated_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+    "status": "TRANSFER_INVENTORY_RECORDED_PENDING_CHECKPOINT_5D_ACCEPTANCE",
+    "review": "Agent static source/CI/ledger cross-check; final P1.2 checkpoint 6 review pending",
+    "next": "5D exact CI and remote ledger validation, then P1.2 checkpoint 6",
+    "missing": [
+      "P9 expanded full variant collection/run and exact integrated evidence",
+      "P9.2 downstream consumers / runner / sandbox and watchdog",
+      "P1.2 final source acceptance and integration"
+    ]
+  },
+  "rights_guard": {
+    "risk_refs": "docs/spark-ai-platform/audits/RISK-REGISTER.md",
+    "rights": "docs/spark-ai-platform/audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md",
+    "handoff": "docs/spark-ai-platform/audits/P0.8-RISK-RIGHTS-HANDOFF.md",
+    "archive": "docs/spark-ai-platform/workflow/UPSTREAM-ARCHIVE-STATUS.md",
+    "state": "Original G1~G8/87 REVIEW NOT_RUN + SA08-F05 CLOSED PASS_SOURCE_ONLY and R-03 G7/B02 UNKNOWN preserved; no new real source/vendor adoption"
+  },
+  "origin_spec_refs": {
+    "5B-1": {
+      "repo": "kjlee-inlct/spark-ai-platform",
+      "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+      "path": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md",
+      "blob": "6c2fd6531c10cd076c5e055697b736f060979fc6",
+      "line": 13,
+      "original_row": "- [x] 5B-1: 명시적 EnginePlugin/PluginCatalog, family+adapter version 및 schema/ABI 연결, factory descriptor/10연산 검증, 수명주기/과거 parser 분리. 기존 AdapterRegistry 유지. vLLM/llama.cpp 각각 명시 등록. 8 신규 단위 method 작성, CI 50178988604 FAILURE(1 FAIL), 5R-3 mock 준비만 정정; exact CI 50235248135 SUCCESS(Recipe 48/Engine 46/교차 6). 새 admission은 catalog 소비 계약을 사용해야 하며 기존 low-level API 자체를 권한 게이트로 간주하지 않는다."
+    },
+    "5B-3": {
+      "repo": "kjlee-inlct/spark-ai-platform",
+      "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+      "path": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md",
+      "blob": "6c2fd6531c10cd076c5e055697b736f060979fc6",
+      "line": 16,
+      "original_row": "- [x] 5B-3: common capability/resource schema와 namespaced optional extension의 경계 검토·필요 최소 보강. core 필수 9 항목/단위와 identity 보존; 미확인 항목 UNKNOWN, raw arbitrary fields 금지. 공통 adapter 중복은 실제 의미가 동일한 부분만 공통화, 독립 validator/builder 유지. 새 공통 의미/백엔드가 필요할 때 버전 변경 및 영향 시험. [구현 근거](../../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md): 5B-3 DONE(CI 50246890205 SUCCESS), 다음 5C 한정 READY."
+    },
+    "5B-2": {
+      "repo": "kjlee-inlct/spark-ai-platform",
+      "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+      "path": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md",
+      "blob": "6c2fd6531c10cd076c5e055697b736f060979fc6",
+      "line": 15,
+      "original_row": "- [x] 5B-2: format-specific manifest/metadata 검사를 trusted format registry로 분리. 기존 safetensors/GGUF golden bytes/hash/error/reader cleanup/API 호환 및 unknown fail-closed 유지. parse/verify/revalidation/revision 경로 동일 등록 정책. P1.1 DONE 재개 아님, P1.2 내부 영향 검증. [구현 근거](../../../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md): 5B-2 DONE(CI 50245164717 SUCCESS), 다음 5B-3 한정 READY."
+    },
+    "5C": {
+      "repo": "kjlee-inlct/spark-ai-platform",
+      "commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+      "path": "docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md",
+      "blob": "6c2fd6531c10cd076c5e055697b736f060979fc6",
+      "line": 17,
+      "original_row": "- [x] 5C: 제3의 자체 합성 Engine + 새 합성 format으로 등록/추가/비활성/폐기, 동일 family 다중 version, 정확 selector/receipt/digest, 기존 두 engine 소스와 Core 수정 없이 추가되는 경계 검증. 실제 vendor/다운로드/자동 import/설치 금지. [구현 근거](../../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): 5C DONE(CI 50249128524 SUCCESS, 58/56/14); 다음 5D 한정 READY."
+    }
+  },
+  "variant_shards": [
+    {
+      "path": "tests/manifest/p9/p1.2-ea-transfer-01-03.json",
+      "original_group_ids": [
+        "EA-01",
+        "EA-02",
+        "EA-03"
+      ],
+      "variant_count": 34
+    },
+    {
+      "path": "tests/manifest/p9/p1.2-ea-transfer-04-05.json",
+      "original_group_ids": [
+        "EA-04",
+        "EA-05"
+      ],
+      "variant_count": 26
+    },
+    {
+      "path": "tests/manifest/p9/p1.2-ea-transfer-06-10.json",
+      "original_group_ids": [
+        "EA-06",
+        "EA-07",
+        "EA-08",
+        "EA-09",
+        "EA-10"
+      ],
+      "variant_count": 23
+    },
+    {
+      "path": "tests/manifest/p9/p1.2-ea-transfer-11-12.json",
+      "original_group_ids": [
+        "EA-11",
+        "EA-12"
+      ],
+      "variant_count": 27
+    }
+  ],
+  "static_review": {
+    "original_group_ids": [
+      "EA-01",
+      "EA-02",
+      "EA-03",
+      "EA-04",
+      "EA-05",
+      "EA-06",
+      "EA-07",
+      "EA-08",
+      "EA-09",
+      "EA-10",
+      "EA-11",
+      "EA-12"
+    ],
+    "unique_qualified_variant_keys": 110,
+    "counts_by_route": {
+      "P9.1": 93,
+      "P9.2": 17
+    },
+    "referenced_rc_variants": 64,
+    "linked_current_ci_method_count": 128,
+    "static_current_source_method_count": 128,
+    "exact_latest_ci_method_counts": [
+      58,
+      56,
+      14
+    ],
+    "checks": "all EA rows preserved, stable key/route/fixture/receipt refs consistent, all 128 exact current methods linked via EA or RC, referenced original RC manifests not changed, all P9 NOT_RUN; not P9 schema/runner validation"
+  }
+}

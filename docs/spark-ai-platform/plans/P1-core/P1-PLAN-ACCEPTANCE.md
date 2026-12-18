@@ -1,15 +1,15 @@
 # P1 — P0.8-5.1 계획 수용 및 추적
 
-계획 범위 수용 / 실제 P1 TODO, 제품 시험 NOT_RUN. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, CI 49660125768 SUCCESS, PR #9 Draft. [상위](implement_plan.md), [공통 규칙](../P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](../P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [템플릿](../TEMPLATE.md), [P0.7 시험 원문](../P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md), [모듈 원문](../P0.7-p1-scope/P1-MODULE-BOUNDARIES.md). 계획 추적표이며 실제 case manifest/제품 시험 결과 아님.
+계획 수용 당시 기록: 실제 P1 TODO, 제품 시험 NOT_RUN. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, CI 49660125768 SUCCESS, PR #9 Draft. [상위](implement_plan.md), [공통 규칙](../P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](../P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [템플릿](../TEMPLATE.md), [P0.7 시험 원문](../P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md), [모듈 원문](../P0.7-p1-scope/P1-MODULE-BOUNDARIES.md). 계획 추적표이며 실제 case manifest/제품 시험 결과 아님.
 
 ## 1. 계획 4/4 및 의존
 | Child / 선행 | 상세 계획 / 책임 | 실제 상태 |
 |---|---|---|
-| P1.1 / P0.8 | [Recipe](P1.1-recipe-schema/implement_plan.md) schema/digest/trust/evidence/provider | TODO |
-| P1.2 / P1.1 | [Engine](P1.2-engine-contract/implement_plan.md) distinct fixtures/typed plans | TODO |
+| P1.1 / P0.8 | [Recipe](P1.1-recipe-schema/implement_plan.md) schema/digest/trust/evidence/provider | DONE, PR #10 MERGED |
+| P1.2 / P1.1 | [Engine](P1.2-engine-contract/implement_plan.md) distinct fixtures/typed plans | DONE 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #11 통합 전 |
 | P1.3 / P1.2 | [Legacy](P1.3-lane-adapters/implement_plan.md), [interface](P1.3-lane-adapters/LEGACY-INTERFACES.md) read-only 22/29/8 | TODO |
 | P1.4 / P1.3 | [Acceptance](P1.4-core-acceptance/implement_plan.md) 29 그룹/다음 Phase 평가 | TODO |
-P1 umbrella는 집계, 별도 구현 PR 없음. P1 DONE은 4 child 실제 수용·통합 및 종료 근거 이후. P0.8→P1.1→P1.2→P1.3→P1.4, P1→P2, 기존 예약 branch/PR 유지. 실제 branch 미생성.
+P1 umbrella는 집계, 별도 구현 PR 없음. P1 DONE은 4 child 실제 수용·통합 및 종료 근거 이후. P0.8→P1.1→P1.2→P1.3→P1.4, P1→P2, 기존 예약 branch/PR 유지. 계획 당시 실제 branch 미생성. 현재 실제 상태는 상위 계획/PR 기록 참조.
 
 ## 2. 29개 시험 그룹
 모든 행 P1.4에서 manifest/핵심 검사·이관 확인, P9.1/2에서 전체 필수 variant 재검증; 상세 정상/부정/회귀·명령·기대값은 소유 child 및 P0.7 원문을 유지. 전부 NOT_RUN.
@@ -73,3 +73,5 @@ core/engines root 추가는 P1.1/1.2 해당 역할만 layout 검사에 반영. c
 
 ## 2026-12-16 정책 정합화
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). 기존 29 ID/10연산/9모듈/4 child 계획 수용 유지. P1.1~1.4 전체 명세/시험 asset 및 핵심 필수 실행 구분 반영; 상세 실행 P9.1/2, 실제 P1 SOURCE_VERIFIED/TEST_DEFERRED 및 P2 READY 평가. 기존 29/29 정적 ID 대조는 실제 시험 PASS가 아니다. P9 실행 이전 NOT_RUN/NOT_CERTIFIED 유지, -5.9/-6/-7/-8 재검토.
+
+2026-12-19 [P1.2 최종 평가](P1.2-engine-contract/FINAL-EVALUATION.md), [EA 이관](P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md). 29 원 그룹/9 모듈 유지; 제3 자체 합성 plugin/format과 110 EA 이관 및 RC 64 참조. P1.3 착수는 실제 통합·CI 후, P1.4 전체 수용 및 P9 미실행.

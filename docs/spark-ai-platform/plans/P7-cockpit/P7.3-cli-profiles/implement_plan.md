@@ -77,3 +77,6 @@ Acceptance: shared management authority, deterministic typed profile/precedence,
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C02/C04 / R01-DELTA-01/03: CL-02/08/15/18/19/20: 빈 flag·unknown unit의 선언/관측 fallback 구분, stale/missing identity에서 action deny. 2.4.3 pin과 2.5.1 후보/arch digest·rights 분리, profile 선택으로 새 artifact 설치·credential/agent 실행 우회 금지; G1/G2/G6/G8/B08 유지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md): 기존 CLI/profile/merge/config/pair helper와 exit/flags KEEP; same P7.1 control API, declared/observed/recommended/approved 분리, exact version/owner/digest 및 per-file receipt/unknown remote. No raw command/profile auto-install/restart/unapproved SSH/credential/tool grants. CL26 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

@@ -98,3 +98,6 @@
 | [P8](../../plans/P8-release/implement_plan.md) | F01/F11/F12 | P8.1 installer(F01/F12), P8.2 backup/recovery(F01/F11/F12), P8.3 별도 승인 실기(F01/F11/F12), P8.4 release readiness(세 기능 전체) |
 
 P0.4 감사 책임인 F11 이력 유지. P1~P8의 모든 기존 checklist 및 의존성 유지. G1~G8·B 후보·별도 운영 승인 경계 변경 없음.
+
+## 2026-12-18 실행 적용
+F01~F12 기존 역할·근거 보존. 해당 Task에서 Alzeo 충족 범위/참고 추가 차이 및 KEEP/REUSE/REFACTOR/EXTEND/ADAPT/ADOPT/NEW 또는 보류·차단, actual caller·회귀·권리를 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)과 연결한다. 후보를 채택/지원 인증으로 승격하지 않는다.

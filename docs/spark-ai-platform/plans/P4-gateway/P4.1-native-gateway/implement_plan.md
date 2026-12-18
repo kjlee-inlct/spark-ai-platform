@@ -68,3 +68,6 @@ NG-01~16 계획 그룹. P9.1/2 전체 variant, actual P9.3 approved route/engine
 
 ### P0.8-6 원본 변경 후보 추적
 R01-DELTA-04/05 및 P08-C01: NG-07/11/12/13의 text-only/opaque 보존, capability/generation 및 bounded log wait·actual cancel/close/release assertion을 분리한다. log/transport 종료만으로 release PASS 금지, raw rewrite 금지. [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md). 기존 시험 variant, NOT_RUN.
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md): 기존 keepalive-proxy의 door/key·body/framing budget·hold/guard·abort 및 단일 dispatch 재사용. P3 exact generation/lease/READY 및 typed terminal 포트만 보강, auth-before-body 및 no parallel ingress/authority. legacy 예외는 관리형 신뢰 증거 아님. NG16 및 기존 proxy 회귀 유지. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.

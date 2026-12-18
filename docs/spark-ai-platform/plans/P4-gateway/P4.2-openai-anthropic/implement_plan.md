@@ -63,3 +63,6 @@ PA-01~18 신규 계획 그룹, NG16 유지. P9.1/2 전체 variant, P9.3 separate
 수용: supported subset matrix, request validation/typed error, exact target+lease/terminal, SSE/usage/tool/media/reasoning semantics, no hidden rewrite or replay, P4.1 safety and affected legacy checks, mandatory tests/CI/review/SA/P9 register. Git owned non-force revert; actual listener/credential/service migration P8. [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 P0.8-5.4 부분 C P4.3 Ollama Adapter, P4 계획 2/5(34 그룹), P0.8 7/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md): 기존 lane별 reasoning/tool/media/count/SSE mapping 및 keepalive 재사용. P1G-04/06 capability별 typed allowlist, opaque/non-target parity와 unsupported explicit refusal, 실제 tool 실행/hidden replay/false terminal 금지. PA18 및 기존 회귀 유지. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.

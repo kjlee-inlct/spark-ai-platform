@@ -66,3 +66,6 @@ SI20 new groups; IR18 retained. P9.1/2 all synthetic/contract variants, P9.3 sep
 [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). Acceptance: explicit supported format/version and field coverage, no-effect dry-run, strict canonical mapping, distinct approval and immutable registration, rights/CI/minimum tests/SA/P9 trace. Owned non-force revert; actual activation/migration separate. 다음 -5.5 부분 C P5.3 Forge/activation, P5 계획 2/4(38 그룹), P0.8 8/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md): SparkRun pinned mapping ADAPT(외부 참조 6/6 일치), strict version/source digest/typed explicit fields, JSON preview no effect, YAML 권리/parser 전 BLOCKED. include/hook/command/env/mount/unknown 거부; P1G-02/03 및 SGLang 5C 조건. SI20 원 범위 유지, R-03 복사 금지. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.

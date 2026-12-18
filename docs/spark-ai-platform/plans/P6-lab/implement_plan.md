@@ -46,3 +46,8 @@ Start at first unchecked item after dependency verification. Update [master chec
 실제 수용 체크박스. BM22 pinned identity/workload, metric semantics/coverage and comparability, P3/P2 authority, rights/no live execution, P9 handoff. EV24 strict full JSON/call identity, mock broker and isolated workspace, trusted grader, all-case coverage and immutable evidence, no real agent/code execution. AF22 redacted typed evidence, deterministic rules and strict proposal, provider OFF, no direct effects, bounded attempts and independent regression/approval/rollback handoff. OP22 matched objective/workload/environment, uncertainty, independent quality/resource guardrails, typed bounded recommendation-only, no automatic launch/activate/rollback. LA14 횡단 수용. [P6 전체 계획 수용](P6-PLAN-ACCEPTANCE.md), [위험 추적](P6-RISK-TRACE.md). 5/5(104 그룹), -5.6 DONE(계획), 실제 P6 TODO, 다음 -5.7 P7.1.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 원본 계승 우선 실행 검토 (2026-12-18)
+[자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 bench/eval 및 Studio Bench/Tool Eval/Agent Lab/Optimizer; workload 호환, proposal-only 및 최소 신규 구현. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
+
+5R-2B3 [상세 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md): 5/5 child, project 20/20+Studio 16/16 fixed 참조 일치. 기존 benchmark/eval 활용, exact receipts/품질·측정 scope, Auto-Fix/Optimizer proposal-only 및 P3/P5 승인 분리. 원 104 그룹/권리/의존 유지; 실제 TODO/NOT_RUN.

@@ -64,3 +64,6 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 소스 수용: PLE/ATS/storage/read-only inventory/transition 계약 및 핵심 필수 시험 PASS, 원 명세/이관 register, P3 소비 가능 경계, exact platform-ci/권리/검토/충돌. 실패 시 owned 소스 non-force revert; 실제 rollback/cleanup/restore 실행은 P3/P5/P8의 별도 승인, 파일 삭제/서비스 변경 금지. 실제 장비/전체 시험 NOT_RUN, 운영 NOT_CERTIFIED. [Git](../../../workflow/GIT-WORKFLOW.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md). 다음 P2.4 fake acceptance harness 및 P2 상위 계획 수용; -5.2 미체크, 5/16 유지.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). PLE/table·ATS·fetch·registry 참조 및 회계 기능 우선 재사용. P1G-02/03 strict manifest 정책 단일 소비, logical/allocated/resident 및 FS/inode/reader 구분. PS/RL 원 조건, pure CAS/settlement만, 실제 writer P3/P5/P8. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

@@ -58,3 +58,29 @@
 2026-12-15 P0.8-2: [종합 정합성 및 R-01 영향](../P0.8-CONSISTENCY-REVIEW-B.md) 수용. SA-01~11의 기존 범위 및 제한 유지. 신규 변경 후보는 관련 SA/위험/F/계약과 연결, 실제 채택 및 제품 시험 미실행. 다음 -3에서 책임/해소 기준 분류.
 
 2026-12-18 P1.1 체크 5 검토: SA-03/07/11 기존 분석 범위 유지, 고정 원본 3/3 및 계약 3/3 일치, Reader 결함 2건 수정, 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795 / CI 50089669007 SUCCESS / 48 tests OK. [소스 검토](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md). P1.1 독립 소스/합성 범위만, 전체 P9 NOT_RUN 및 운영 NOT_CERTIFIED. 최종 수용/통합은 체크 6.
+
+2026-12-18 SA-03 P1.2 확장성 중간 검토: [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md) 및 [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md). 5A exact CI 50177385991 SUCCESS, 5B-1 검증 대기. 기존 외부 원본 분석 및 권리 불변.
+
+2026-12-18 5R-1B 원본 기반 중간 재평가: [Engine/artifact](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B1-ENGINE-ARTIFACT.md), [service boundaries](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B2-SERVICE-BOUNDARIES.md), [caller boundaries](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B3-CALLER-BOUNDARIES.md). SA-03/04/05/06/07 기존 근거 보존, 22/29 정적 declaration 및 대표 실제 호출 대조. 실기·전수 variant/참고 비교 및 계획 판정 미완료, 기존 권리/실패 불변.
+
+2026-12-18 5R-2A SA-03/07/11 현재 계약 및 기존 소비 경계 대조: [P1 계약 및 최소 보강](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [Legacy 수용 및 회귀](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 고정 source의 실제 함수/제한, 새 gap ID와 owner/검증/보류, 기존 SA 증거 유지. 계획 검토만 완료, 제품/운영 인증 아님.
+
+2026-12-18 5R-2B1 [P2 자원](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md)/[P3 Runtime](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md) 9개 child 계획 대조, SA-02/04/05/06 및 C-04/05 기존 근거·44/44 참조 blob 일치, R-02 ADAPT 후보/R-03 접근·권리 차단 유지. 실제 채택/시험 없음; 다음 P4/P5.
+
+2026-12-18 5R-2B2 [P4](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md) 9개 child, SA-06/07/10 근거 및 project 24/24·external 12/12 참조 일치. 기존 권리/회귀 유지, 실제 적용/시험 없음; 다음 P6/P7.
+
+2026-12-18 5R-2B3 [P6](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md)/[P7](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md) 9개 child, SA-08/09/06 및 project 39/39·Studio 16/16 참조 일치. 기존 권리/회귀 유지, 실제 채택/시험 없음; 다음 P8/P9.
+
+2026-12-18 5R-2B4 [P8](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md) 10개 child, SA-01/02/04/05/06/08/09/10, 68/72 참조 일치·4 현재 delta(2 paths) 대조. 원 그룹/권리/회귀·승인 유지; 계획만 완료, 다음 5R-3.
+
+2026-12-18 [5R-3 종합 판정](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md) DONE, P1G-01~06와 37/37 child 계획/원 그룹 보존. 5B-1 기존 mock 준비 실패만 정정, exact CI 50235248135 SUCCESS(46 Engine/48 Recipe/6 교차). 5B-2 한정 READY, 실제 제품/운영/권리 수용 아님.
+
+2026-12-18 5B-2 SA-03/07 [형식 검증 원본 계승 및 구현 근거](../../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md). 기존 실제 경로/고정 blob·함수/reader·guard 연결, 신규 trusted snapshot만 보강. 로컬 및 exact CI 50245164717 58/46/6 PASS; 5B-2 DONE, 외부 채택/운영 수용 없음.
+
+2026-12-18 5B-3 SA-03/07 [Capability/Resource 구현·원본 의미 및 소비 경계](../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md): 현재 고정 blob, 5R-1B2 CPU/thread/static fraction·GMU/nontext 차이, 기존 profile 동일 비교 재사용 및 typed optional namespace. 로컬 및 exact CI 50246890205 58/56/6 PASS; 5B-3 DONE. 외부 채택/운영 없음.
+
+2026-12-18 5C SA-03/07 [CA01 자체 합성 확장 통합](../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): P1G-05의 native/text·static fraction/DFLASH 차이를 좁은 합성 계약으로 표현; 실제 vendor/pin/format/code 채택 없음. 기존 소스 불변, 로컬 및 exact CI 50249128524 58/56/14 PASS, 5C DONE.
+
+2026-12-19 5D SA-03/07/08 [EA/RC 확장성 검증 이관](../../evidence/P1.2/2026-12-19-EA-TRANSFER.md): 원 EA12, RC11/64 참조, P9.1 93/P9.2 17 stable variant, 59 현재 blob/128 method 및 8 주요 CI run(FAIL 2/정정) 연결. 기존 소스/권리/FAIL/전체 P9 NOT_RUN 보존. 이관 5D DONE / exact CI 50409344839 SUCCESS, 원장 7/7 및 기존 374/374 blob 일치.
+
+2026-12-19 체크 6 SA-03/07/11 및 관련 SA-04/08 [소스 검토](../../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md), [P1.2 최종 평가](../../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md): 173 paths, 기존 비문서 4만 수정/삭제 0, 59 pins 및 P1.3 계획 9 pins 일치, exact CI 50409669486 SUCCESS(128 methods). 제한 SOURCE_VERIFIED + TEST_DEFERRED; 실제 운영·권리·전수 P9 수용 아님.

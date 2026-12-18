@@ -51,3 +51,6 @@ CA14 new; original 76 groups and original conditions preserved. P9.1/2 full unit
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C02 / R01-DELTA-01: CA-04/05/06/10/14: UI/CLI 동일한 typed unknown, declared vs observed port, two comment formats/empty flag/unknown unit legacy 표시와 managed dispatch 차단을 검증한다. stale/unknown에서는 action/relay 효과 없음; 기존 수용 및 G1/G6 유지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md): CT24+UI26+CL26+CA14=90 및 모든 variants 유지. 기존 isolated loopback/fake DOM/a11y harness 우선, cross-client same policy/session/revoke/no-bypass/partial/unknown, exact P8 manifest 및 P9 evidence. Fake DOM≠actual browser/operational proof. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

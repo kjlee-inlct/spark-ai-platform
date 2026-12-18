@@ -1,8 +1,8 @@
 # Spark AI Platform — 독립 프로젝트 개발 문서
 
-상태: Phase 0 / P0.5 8/8 DONE·PR #6 MERGED / P0.6 DONE 7/7·PR #7 MERGED / P0.7 DONE 7/7·PR #8 MERGED / P0.8 DONE 16/16·PR #9 MERGED / P1.1 IN_PROGRESS / 운영 미인증 (2026-12-17). 실제 PR 통합 상태와 다음 작업 허용 여부는 [CURRENT](workflow/CURRENT.md) 및 원격 PR을 확인한다.
+상태: P0 DONE·PR #9 MERGED / P1.1 DONE·PR #10 MERGED / P1.2 IN_PROGRESS 4/6·PR #11 Draft / 5R 계승 재평가·5B-1 CI FAIL / 운영 미인증 (2026-12-18). 실제 PR 통합 상태와 다음 작업 허용 여부는 [CURRENT](workflow/CURRENT.md) 및 원격 PR을 확인한다.
 
-이 디렉터리는 신규 프로젝트의 규범 문서다. 저장소 루트 README 및 기존 docs는 Alzeo 기준선 자료이며 신규 플랫폼의 구현 완료를 뜻하지 않는다. 기존 동작과 저작권 고지를 유지한다.
+이 디렉터리는 Alzeo 기반 확장 프로젝트의 규범 문서다. Alzeo 기존 코드 및 기능이 개발 출발점이며 Spark Studio/Orchestration Stack은 선택적 참고·통합 대상이다. 루트 README와 기존 docs의 계승 자료, 기존 동작 및 저작권 고지를 보존한다. [원본 계승 우선 절차](workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)를 따른다. 원본 기능 설명은 신규 플랫폼 검증 완료를 뜻하지 않는다.
 
 | 문서 | 역할 |
 |---|---|
@@ -16,7 +16,7 @@
 | [DEVELOPMENT-RULES](DEVELOPMENT-RULES.md) | 변경, 검증, 운영 승인 |
 | [IMPLEMENTATION-STATUS](IMPLEMENTATION-STATUS.md) | 실제 진행 상태 |
 | [SESSION-HANDOFF-PROMPT](SESSION-HANDOFF-PROMPT.md) | 다음 세션 진입점 |
-| [Recipe](contracts/RECIPE.md), [Engine](contracts/ENGINE.md), [Runtime](contracts/RUNTIME.md) | 실행 계약 초안 |
+| [Recipe](contracts/RECIPE.md), [Engine](contracts/ENGINE.md), [Runtime](contracts/RUNTIME.md) | 실행 계약 초안; [Engine 확장성 ADR](adr/ADR-0005-ENGINE-EXTENSIBILITY.md) |
 | [Resource](contracts/RESOURCE.md), [Gateway](contracts/GATEWAY.md), [Orchestration](contracts/ORCHESTRATION.md) | 운영 계약 초안 |
 | [Integration matrix](INTEGRATION-MATRIX.md) | 원본 기능별 통합 계획 |
 

@@ -51,3 +51,6 @@ LA14 신규; 원 90개 유지. Mandatory child safety/negative/contract/regressi
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 R01-DELTA-04: LA-11/13/14: bounded log wait는 cancel/close/lease release와 독립 assertion으로 분리. fake log 발생 또는 transport 종료만으로 terminal/release PASS 금지, timeout/partial retained. 기존 CI 정책/G1/G6 유지, 외부 시험 포팅 미승인. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md): BM22+EV24+AF22+OP22+LA14=104 및 모든 variants 유지. 기존 harness 우선, isolated real validator/read port 및 deterministic fake authority/broker, no actual load/worker/provider; log/EOF와 terminal/release 독립, P7 read-only redacted receipt 및 P9 exact evidence handoff. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

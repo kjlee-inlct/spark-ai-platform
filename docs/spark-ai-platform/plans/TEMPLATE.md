@@ -56,3 +56,8 @@ Follow [문서 규약](../workflow/DOCUMENTATION-STANDARD.md) and standing Git d
 
 ## 구현 우선 및 P9 이관 필수 항목 (2026-12-16)
 [구현·검증 정책](../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. P1~P8 child는 원 시험 ID/variant 및 전체 합격 조건을 보존하고 최소 필수 실행 vs P9 이관을 구분한다. 구현/시험 자산 작성, 변경 관련 정상·핵심 실패·좁은 계약/필수 안전 시험, exact CI 및 소스 수용, 이관 manifest 필드·목적지·NOT_RUN/FAIL/승인 조건을 명시. 마지막 child는 소스 수용과 다음 계획 평가. P9 child는 기존 14 항목을 사용하여 actual 시험/명령/환경/승인/rollback/정정 재시험 및 증거의 최종 scope를 구체화한다. P9.6은 최종 수용 및 유지보수 인계, 운영 승인 별도.
+
+## 원본 계승 우선 착수·수용 (2026-12-18)
+- [ ] [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md)의 원본/참고 actual source·caller/시험·권리, 기존 동작과 차이를 대조하고 기능별 재사용 판단과 READY/CHANGE_REQUIRED/BLOCKED 기록.
+- [ ] KEEP/REUSE/REFACTOR/EXTEND/ADAPT/ADOPT/NEW/DEFER/REJECT/BLOCKED/UNKNOWN 및 이유; NEW/추상화 대안, 기존 수정·신규 파일, 실제 연결점/소비자, 권리·안전·호환/rollback·기존 회귀/신규 시험/P9.
+- [ ] 수용에서 실제 diff/기존 기능 보존·중복 책임·연결 및 관련 시험/정확 CI 확인. 기존 완료/실패/원 시험 보존.

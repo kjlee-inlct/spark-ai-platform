@@ -62,3 +62,6 @@ RJ-01~12 신규 계획 trace 그룹 후보; 기존 P1/P2 ID 및 위험 유지. �
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/empty/damaged note를 positive observed identity/prepared generation으로 승격하지 않는다. source note와 runtime identity 불일치, stale journal/restart 시 UNKNOWN_HELD/blocked, dispatch/변경 없음. G1/G6 전 포팅 금지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). 기존 cockpit/lifecycle allowlist·PID/start marker는 읽기 증거, durable authority 아님. 하나의 writer/fence/intent/CAS, P2 pure transition consume, external observe-only·P1 exact member/owner. RJ12 및 기존 회귀 보존. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

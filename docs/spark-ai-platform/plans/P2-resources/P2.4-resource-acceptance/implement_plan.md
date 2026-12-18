@@ -49,3 +49,6 @@ OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,
 소스 수용: 4 child SOURCE_VERIFIED+이관, harness/manifest 및 필수 최소 검사 실제 PASS, no relevant defect, exact CI/검토/권리/충돌, P3 최소 포트·계획 평가. 실패 시 원 ID/재현/근거 기록, owned source/test만 non-force revert 또는 좁은 정정, 실제 운영/외부 자원 변경 금지. P3 계획 차이는 CHANGE_REQUIRED/BLOCKED 및 보강. P2.4 실제 TODO.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). 원 31+8 그룹·P1 29 및 확장성 receipt, legacy class/rc0/PLE-size vs hash/FOREIGN·nontext·release domain 대표 회귀. P3 실제 소비 및 READY 재평가, P9 이관 유지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

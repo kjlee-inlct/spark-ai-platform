@@ -8,13 +8,15 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
-import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from types import MappingProxyType
 from typing import Iterable, Mapping, Protocol
 
+from .artifact_formats import (
+    DEFAULT_FORMAT_REGISTRY, MAX_INDEX_BYTES, ArtifactFormatRegistry, FormatHandler, FormatIssue,
+)
 from .recipe import (
     INT_MAX, INT_MIN, MAX_BYTES, MAX_DEPTH, MAX_NODES, MAX_STRING,
     ExtensionValidators, RecipeBody, Result, ResultStatus, ValidationIssue,
@@ -23,7 +25,6 @@ from .recipe import (
 )
 
 MAX_CHUNK_BYTES = 1024 * 1024
-MAX_INDEX_BYTES = MAX_BYTES
 _MAPPING_TYPES = (dict, MappingProxyType)
 
 
@@ -111,6 +112,8 @@ class ArtifactManifest:
     model: Mapping[str, object]
     components: tuple[ComponentManifest, ...]
     digest: str
+    # Explicit registration snapshot is transient; v1 canonical bytes unchanged.
+    format_registry: ArtifactFormatRegistry | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,54 +150,65 @@ def local_manifest_digest(source: Mapping[str, object], format: str,
     return _sha(canonical_json_bytes(payload))
 
 
-_SPLIT_GGUF = re.compile(r"(.+)-([0-9]{5})-of-([0-9]{5})\.gguf")
+def _registry(policy: ValidationPolicy) -> ArtifactFormatRegistry:
+    registry = policy.format_registry
+    if registry is None:
+        return DEFAULT_FORMAT_REGISTRY
+    if type(registry) is not ArtifactFormatRegistry:
+        _bad("INVALID_FORMAT_REGISTRY", "$.body.model", ResultStatus.FAILED)
+    # An additive v1 policy may omit a built-in, but cannot change its
+    # existing validation semantics under the same scope/format name.
+    for entry in registry.entries:
+        builtin = DEFAULT_FORMAT_REGISTRY.get(entry.scope, entry.format)
+        if builtin is not None and entry is not builtin:
+            _bad("FORMAT_BUILTIN_OVERRIDE", "$.body.model", ResultStatus.BLOCKED)
+    return registry
 
 
-def _completeness(component: ComponentManifest, path: str) -> None:
+def _handler(component: ComponentManifest, registry: ArtifactFormatRegistry,
+             path: str) -> FormatHandler | None:
+    # v1 auxiliary formats remain opaque, never a semantic format proof.
+    if component.scope in {"tokenizer", "ple", "view"}:
+        return None
+    handler = registry.get(component.scope, component.format)
+    if handler is None:
+        _bad("UNSUPPORTED_ARTIFACT_FORMAT", path, ResultStatus.UNSUPPORTED)
+    return handler
+
+
+def _format_check(callback, path: str, *args) -> None:
+    # Trusted callbacks still fail closed; no raw exception or returned text.
+    try:
+        issue = callback(*args)
+    except Exception:
+        _bad("FORMAT_HANDLER_FAILED", path, ResultStatus.FAILED)
+    if issue is not None:
+        if type(issue) is not FormatIssue:
+            _bad("FORMAT_HANDLER_FAILED", path, ResultStatus.FAILED)
+        _bad(issue.value, path)
+
+
+def _completeness(component: ComponentManifest, path: str,
+                  registry: ArtifactFormatRegistry) -> None:
     entries = component.artifacts
-    roles = [a.role for a in entries]
     if len({a.path for a in entries}) != len(entries):
         _bad("DUPLICATE_ARTIFACT_PATH", path)
     if any(a.size_bytes == 0 for a in entries):
         _bad("EMPTY_ARTIFACT", path)
-    if component.scope in {"tokenizer", "ple", "view"}:
+    handler = _handler(component, registry, path)
+    if handler is None:
         if any(a.role != component.scope for a in entries):
             _bad("ARTIFACT_ROLE_CONFLICT", path)
-        # These auxiliary formats are opaque here; no vendor parsing implied.
         return
-    if component.format == "safetensors":
-        single_roles = {"weights"} if component.scope == "model" else {"weights", "draft"}
-        if len(entries) == 1 and roles[0] in single_roles:
-            if not entries[0].path.endswith(".safetensors"):
-                _bad("ARTIFACT_FORMAT", path)
-            return
-        if (roles.count("index") != 1 or roles.count("shard") < 1
-                or set(roles) != {"index", "shard"}):
-            _bad("INCOMPLETE_SAFETENSORS", path)
-        for a in entries:
-            if a.role == "index":
-                if not a.path.endswith(".json") or a.size_bytes > MAX_INDEX_BYTES:
-                    _bad("INVALID_INDEX_DESCRIPTOR", path)
-            elif not a.path.endswith(".safetensors"):
-                _bad("ARTIFACT_FORMAT", path)
-        return
-    if component.format == "gguf":
-        if any(not a.path.endswith(".gguf") for a in entries):
-            _bad("ARTIFACT_FORMAT", path)
-        single_roles = {"weights", "part"} if component.scope == "model" else {"weights", "part", "draft"}
-        split = [_SPLIT_GGUF.fullmatch(a.path) for a in entries]
-        if len(entries) == 1 and split[0] is None and roles[0] in single_roles:
-            return
-        if any(m is None for m in split) or set(roles) != {"part"}:
-            _bad("INCOMPLETE_GGUF", path)
-        prefix = split[0][1]
-        count = int(split[0][3])
-        if (count < 2 or len(entries) != count
-                or any(m[1] != prefix or int(m[3]) != count for m in split)
-                or {int(m[2]) for m in split} != set(range(1, count + 1))):
-            _bad("INCOMPLETE_GGUF", path)
-        return
-    _bad("UNSUPPORTED_ARTIFACT_FORMAT", path, ResultStatus.UNSUPPORTED)
+    # Preserve v1 format-specific error ordering. Common role/bound checks
+    # still run even if an additional trusted handler returns success.
+    _format_check(handler.validate_manifest, path, component)
+    for entry in entries:
+        if entry.role not in handler.roles:
+            _bad("ARTIFACT_ROLE_CONFLICT", path)
+        rule = handler.metadata_for(entry.role)
+        if rule is not None and entry.size_bytes > rule.max_bytes:
+            _bad("FORMAT_METADATA_LIMIT", path)
 
 
 def _manifest(model: Mapping[str, object], policy: ValidationPolicy) -> ArtifactManifest:
@@ -206,6 +220,7 @@ def _manifest(model: Mapping[str, object], policy: ValidationPolicy) -> Artifact
         _bad("INVALID_MANIFEST", "$.body.model")
     model = parsed.value.root
     _model(model, "$.body.model", policy)
+    registry = _registry(policy)
     components = []
     seen = set()
     for scope in ("model", "tokenizer", "draft", "ple", "view"):
@@ -221,7 +236,7 @@ def _manifest(model: Mapping[str, object], policy: ValidationPolicy) -> Artifact
                 _bad("LOCAL_MANIFEST_DIGEST_MISMATCH", loc)
         entries = tuple(ArtifactDescriptor(**a) for a in item["artifacts"])
         component = ComponentManifest(scope, source, revision, item["format"], entries)
-        _completeness(component, loc)
+        _completeness(component, loc, registry)
         for a in entries:
             # Same physical source/path cannot carry conflicting roles, even
             # if an auxiliary descriptor names it. Distinct revisions may share a path.
@@ -233,7 +248,7 @@ def _manifest(model: Mapping[str, object], policy: ValidationPolicy) -> Artifact
                 _bad("DUPLICATE_ARTIFACT_PATH", loc)
             seen.add(key)
         components.append(component)
-    return ArtifactManifest(model, tuple(components), _sha(raw))
+    return ArtifactManifest(model, tuple(components), _sha(raw), policy.format_registry)
 
 
 def parse_recipe(raw: bytes, policy: ValidationPolicy,
@@ -301,31 +316,14 @@ class ArtifactCheck:
     artifact_count: int
     size_bytes: int
     # No readiness, evidence level or hardware scope asserted by byte equality.
-
-
-def _index_members(raw: bytes, component: ComponentManifest,
-                   descriptor: ArtifactDescriptor, loc: str) -> None:
-    parsed = parse_strict_json(raw)
-    if parsed.issue is not None:
-        _bad("INVALID_INDEX", loc)
-    index = parsed.value.root
-    weight_map = index.get("weight_map")
-    if (set(index) - {"metadata", "weight_map"} or not isinstance(weight_map, Mapping)
-            or not weight_map or ("metadata" in index and not isinstance(index["metadata"], Mapping))):
-        _bad("INVALID_INDEX", loc)
-    prefix = descriptor.path.rpartition("/")[0]
-    prefix = prefix + "/" if prefix else ""
-    if any(type(value) is not str for value in weight_map.values()):
-        _bad("INVALID_INDEX", loc)
-    actual = {prefix + value for value in weight_map.values()}
-    expected = {a.path for a in component.artifacts if a.role == "shard"}
-    if actual != expected:
-        _bad("INDEX_SHARD_MISMATCH", loc)
+    format_registry: ArtifactFormatRegistry | None = field(default=None, repr=False)
 
 
 def _verify_one(reader: ArtifactReader, component: ComponentManifest,
-                descriptor: ArtifactDescriptor, loc: str) -> int:
+                descriptor: ArtifactDescriptor, loc: str,
+                handler: FormatHandler | None) -> int:
     req = ArtifactRequest(component.scope, component.source, component.format, descriptor)
+    rule = handler.metadata_for(descriptor.role) if handler is not None else None
     chunks = stream = None
     try:
         response = reader.read(req)
@@ -346,7 +344,7 @@ def _verify_one(reader: ArtifactReader, component: ComponentManifest,
             _bad("ARTIFACT_IDENTITY_MISMATCH", loc, ResultStatus.STALE)
         digest = hashlib.sha256()
         size = 0
-        index = bytearray() if descriptor.role == "index" else None
+        metadata = bytearray() if rule is not None else None
         stream = iter(chunks)
         for chunk in stream:
             if type(chunk) is not bytes or not 0 < len(chunk) <= MAX_CHUNK_BYTES:
@@ -355,14 +353,16 @@ def _verify_one(reader: ArtifactReader, component: ComponentManifest,
             if size > descriptor.size_bytes:
                 _bad("ARTIFACT_SIZE_MISMATCH", loc)
             digest.update(chunk)
-            if index is not None:
-                index.extend(chunk)
+            if metadata is not None:
+                if size > rule.max_bytes:
+                    _bad("FORMAT_METADATA_LIMIT", loc)
+                metadata.extend(chunk)
         if size != descriptor.size_bytes:
             _bad("ARTIFACT_SIZE_MISMATCH", loc)
         if not hmac.compare_digest(digest.hexdigest(), descriptor.sha256):
             _bad("ARTIFACT_HASH_MISMATCH", loc)
-        if index is not None:
-            _index_members(bytes(index), component, descriptor, loc)
+        if metadata is not None:
+            _format_check(rule.validate, loc, bytes(metadata), component, descriptor)
         return size
     except _IdentityRejected:
         raise
@@ -402,13 +402,15 @@ def verify_artifacts(manifest: ArtifactManifest, reader: ArtifactReader,
         checked = _manifest(manifest.model, policy)
         if checked != manifest:
             _bad("MANIFEST_IDENTITY_MISMATCH", "$.body.model")
+        registry = _registry(policy)
         count = size = 0
         for i, component in enumerate(checked.components):
+            handler = _handler(component, registry, f"$.manifest.components[{i}]")
             for j, descriptor in enumerate(component.artifacts):
                 loc = f"$.manifest.components[{i}].artifacts[{j}]"
-                size += _verify_one(reader, component, descriptor, loc)
+                size += _verify_one(reader, component, descriptor, loc, handler)
                 count += 1
-        return Result(ResultStatus.OK, ArtifactCheck(checked.digest, count, size))
+        return Result(ResultStatus.OK, ArtifactCheck(checked.digest, count, size, checked.format_registry))
     except (_IdentityRejected, _SchemaRejected) as exc:
         return Result(exc.status, issue=exc.issue)
     except (ValueError, TypeError, RecursionError, UnicodeError):

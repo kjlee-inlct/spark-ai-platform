@@ -57,3 +57,6 @@ SA04-F01/F06→RO-01/06, F02/F09→RO-02/03/04/07, F03→RO-06, F11/F15→RO-06/
 Child 소스 수용: RO 8그룹 명세·핵심 필수 variant/관련 P1·legacy 회귀 및 P9 이관, exact platform-ci/검토/충돌/권한, immutable typed contract 및 no real side effects. UNKNOWN/STALE/partial 또는 실패를 launch/release/cleanup 승인으로 사용 금지. 실패 시 독립 owned source만 non-force revert, 기존 관측·제품·증거 보존. 실제 P2.1 착수는 P1 수용·통합/READY 이후. 이번 정적 근거 5 source blobs, 실제 시험 미실행. 다음 P0.8-5.2 부분 B P2.2 상세 계획, 이후 P2.3/2.4/상위 수용; -5.2 미체크, 5/16 유지.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). 기존 boxmem/class, preflight/cockpit 관측·ATS 및 source 단위를 재사용. 64/128 class, rc0, partial/N/A 및 UI fallback을 실제 availability/owner 증거로 승격 금지. P1 typed estimate/observation/identity 및 비텍스트/member 구분, RO-01~08/관련 기존 회귀 유지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

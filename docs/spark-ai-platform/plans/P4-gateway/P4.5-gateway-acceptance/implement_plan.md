@@ -50,3 +50,6 @@ P5 supplies immutable RecipeProvider/read snapshot, authorized revision/digest/c
 
 ### P0.8-6 원본 변경 후보 추적
 R01-DELTA-04/05 및 P08-C01: GA-05/06/07/08에서 supported chat/messages/responses media, nested opaque/tool metadata, escaped JSON/duplicate/invalid/size/depth, non-target lane/text-only byte parity와 bounded log wait/actual terminal proof 부정·회귀를 검증한다. G1/G2/G6, 기존 CI·lease 정책 유지. [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md). 기존 시험 variant, NOT_RUN.
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md): NG16+PA18+OL18+LGW16+GA12=80 및 모든 variant 유지. legacy proxy harness 우선, role/route/body/lease/terminal/no-bypass, partial cut/abort 및 P5 read-only immutable snapshot/active lease를 횡단 확인. P9 이관, 외부 미채택/미실행은 PASS 아님. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.

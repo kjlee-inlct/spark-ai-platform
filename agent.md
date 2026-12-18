@@ -1,7 +1,7 @@
 # Agent handbook (tool-neutral)
 
 ## Identity and purpose
-Repository: kjlee-inlct/spark-ai-platform; discover active branch from CURRENT and live refs/PRs; initial integration: develop; immutable Alzeo baseline: d4d82c196e378133670f1c8825537845974c0ce5. Independent project, not a continuation of another project. Alzeo is base, Spark Studio development features are candidates, Orchestration Stack design reference only until licensing cleared.
+Repository: kjlee-inlct/spark-ai-platform; discover active branch from CURRENT and live refs/PRs; initial integration: develop; immutable Alzeo baseline: d4d82c196e378133670f1c8825537845974c0ce5. Independently governed repository and product evolved from Alzeo's existing code and functionality, not a greenfield replacement or continuation of OrcaRouter. Alzeo is the functional/source baseline; Spark Studio and Orchestration Stack are selective reference candidates subject to existing rights gates.
 
 ## Reading order
 - [AGENTS.md](AGENTS.md) and [rules.md](rules.md): mandatory behavior.
@@ -38,3 +38,6 @@ CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위
 
 ## 구현 우선 및 P9 집중 검증 (2026-12-16)
 [구현·검증 정책](docs/spark-ai-platform/workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용. P1~P8은 소스 구현 및 exact platform-ci/최소 핵심 관련 단위·계약·필수 안전 검증/검토, 나머지 원 시험은 명시 추적으로 P9에 이관. 기존 시험 명세/FAIL/권리·승인 및 Task ID 유지. DONE은 소스 수용 범위, SOURCE_VERIFIED/TEST_DEFERRED 별도 기록, VERIFIED/CERTIFIED 자동 승격 금지. P8.3/4는 실기 및 릴리스 준비·인계, actual 시험/승인 P9. P0.8-5.9 포함 16 체크포인트 완료/통합 전 P1 금지.
+
+## 구현 착수 판단 (2026-12-18)
+SELECT와 EXECUTE 사이에 [원본 계승 우선 절차](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)를 적용한다: 기존 Alzeo/current 구현·caller·시험 → P0 분석 → 참고 기능 비교 → 재사용/최소 변경 결정 → 계획 반영. NEW 또는 추가 추상화는 기존 구현으로 충족하지 못하는 차이와 대안·실제 연결점·회귀를 기록한다. CHANGE_REQUIRED/BLOCKED인 의존 구현은 보류. 기존 안전/권리 게이트 유지.

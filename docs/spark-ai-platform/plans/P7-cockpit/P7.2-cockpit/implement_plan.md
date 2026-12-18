@@ -76,3 +76,6 @@ Acceptance: exact P7.1 contract/roles, legacy parity, safe state projection and 
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C02/C04 / R01-DELTA-01/03: UI-05/07/11/20/21: unknown unit/flag/port의 legacy 표시 fallback은 실제 ready·relay identity 아님; stale/missing/mismatch는 표시하되 dispatch/relay credential/auto-resume 금지. OpenCode 2.5.1은 기존 2.4.3 증거로 인증하지 않으며 exact artifact/rights/egress/session 검증 및 별도 승인 필요. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md): 기존 Dashboard layout/navigation/lane/agent/traffic/action sheet/a11y KEEP. browser journey는 P3 typed operation/journal/receipt로 이관, stale/missing≠stop/READY, exact relay ID 전 credentials/frame 금지. P5 catalog와 P6 redacted evidence/proposals read-only. UI26 유지, 외부 UI assets 채택 없음. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

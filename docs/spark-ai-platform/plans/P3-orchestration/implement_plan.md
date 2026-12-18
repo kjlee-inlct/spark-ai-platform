@@ -46,3 +46,9 @@ Draft; manual/exclusive remains default.
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 원본 계승 우선 실행 검토 (2026-12-18)
+[자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 lifecycle/switch/systemd/owner/restore와 참고 admission/priority/pin/TTL/queue; 단일 authority의 최소 보강. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
+
+### 5R-2B1 계획 재평가 (2026-12-18)
+[P3 Runtime 권한·Lifecycle·Admission 계승 및 Child 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md): 5/5 child 계획 검토, 22/22 원 근거 blob 동일. P2 실제 READY 선행, 기존 실행 경계 및 single writer, 원 52+10 그룹/권리 유지. 실제 구현 TODO.

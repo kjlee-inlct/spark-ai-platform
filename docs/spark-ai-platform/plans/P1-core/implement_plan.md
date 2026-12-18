@@ -1,6 +1,6 @@
 # P1 — Recipe and engine adapters
 
-Status: IN_PROGRESS (1/4 child 산출물 DONE; P1.1 통합 전, P1.2 TODO). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
+Status: IN_PROGRESS (2/4 child 산출물 DONE; P1.1 통합 완료, P1.2 PR #11 최종 통합 전). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RC/EA/LG 핵심 검사, 29그룹 상세 P9.1/2. P1.4 harness/manifest 및 최소 검증·이관, P2 READY 평가 유지. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -26,8 +26,8 @@ contracts/RECIPE.md, ENGINE.md; P0 lane map.
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
-- [x] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — DONE 6/6 산출물 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 통합 전. [최종 평가](P1.1-recipe-schema/FINAL-EVALUATION.md); 실제 develop CI 확인 전 P1.2 금지.
-- [ ] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — 계획 작성, 구현 TODO; P1.1 선행.
+- [x] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — DONE 6/6 산출물 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 MERGED, develop push CI 50158413670 SUCCESS. [최종 평가](P1.1-recipe-schema/FINAL-EVALUATION.md).
+- [x] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전. [최종 평가](P1.2-engine-contract/FINAL-EVALUATION.md).
 - [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — 계획 작성, 구현 TODO; P1.2 선행.
 - [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 선행.
 실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. [P1 계획 수용·추적](P1-PLAN-ACCEPTANCE.md) 4/4 child, 29 그룹/10 연산/9 모듈 계획 대조. 다음 -5.2, 후속 -6/-7/-8 재검토 유지. P1 umbrella DONE은 4 child 실제 수용·통합 및 종료 근거 이후, P2 평가 및 READY는 P1.4 책임.
@@ -63,3 +63,8 @@ Draft only; P0.7 defines the minimal P1 technical slice; [P0.8-5.1](../P0.8-phas
 Start at first unchecked item after dependency verification. Update [master checklist](../../../../task.md), [CURRENT](../../workflow/CURRENT.md), [status](../../IMPLEMENTATION-STATUS.md) and [session log](../../workflow/SESSION-LOG.md) with each checkpoint.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 원본 계승 우선 실행 검토 (2026-12-18)
+[자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 lane_registry/recipes/engine helpers/systemd와 CA01~08 및 신규 계약/등록의 중복·연결; P1.1 통합 이력 보존, P1.2 5R 선행. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
+
+5R-2A 실제 P1 계약/계승 연결 검토: [gap/최소 보강](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4 수용](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 기존 P1.1 DONE 및 원 RC, EA, LG 29그룹/22·29·8 하한 보존. 실제 구현 CHANGE_REQUIRED; P1.2 5R-2B/3 및 순차 통합 선행.

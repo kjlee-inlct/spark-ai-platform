@@ -79,3 +79,6 @@ Acceptance: exact manifest and recoverability scope, isolated integrity check, e
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C03 / R01-DELTA-02: BR-02/10/12/14/15: missing/empty/corrupt source note, 다른 generation·runtime mismatch에서 이전 manifest/serving을 보존. note 복구와 actual runtime readiness는 별도 증거, 실패/부분 restore는 unknown-held, 승인 없는 retry/cleanup 금지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B4 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md): 기존 registry/cockpit protected deletion plan/guards, PLE and prior lane restore KEEP. exact owner+closed refs/hash/active/terminal, scoped backup manifest and actual restore proof separate, source archive≠device backup. Foreign/unknown/shared active 보호, new P3 generation; no delete/retry/restore without approval. BR28 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

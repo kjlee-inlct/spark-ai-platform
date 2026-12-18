@@ -53,3 +53,6 @@ P0.5에서 각 후보에 immutable revision, source path/blob/줄, SPDX/notice, 
 
 ## 2026-12-14 최신 분류
 [단계 5 등록부](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md)를 최신 후보 분류 기준으로 사용한다. 초기 표의 역사적 판단과 사용자 보고 MIT 허가 근거는 보존한다. 신규 실제 채택/복사/배포 승인은 아니다.
+
+## 2026-12-18 후보에서 구현 판단으로 연결
+D-03 기존 후보·권리 제한 보존. [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md)에서 exact source/caller/시험·차이로 기능별 KEEP/REUSE/REFACTOR/EXTEND/ADAPT/ADOPT/NEW/DEFER/REJECT/BLOCKED/UNKNOWN를 선택한다. NEW/추상화는 기존 구현으로 해결하지 못한 이유·대안·최소 변경·실제 연결 필수. [5R](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md). R-03 G7/접근 UNKNOWN/B02 유지.

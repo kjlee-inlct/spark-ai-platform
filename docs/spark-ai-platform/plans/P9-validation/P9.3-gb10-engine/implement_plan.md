@@ -58,3 +58,6 @@ GV22 are new validation groups separate from original groups. [실기 계약](GB
 All applicable original P9.3 and GV variants accepted on exact candidate/device scope, required measurements and no unauthorized effects or mandatory unresolved failures. Unsupported variant only NOT_APPLICABLE with reviewed contract evidence; required unsupported capability BLOCKED. Approval or environment missing => BLOCKED, current actual NOT_RUN. Original 88 risks and 24 candidates, F01/F11/F12 and G1~G8 preserved; R-03 G7/restore UNKNOWN, B01/B03/B08 restrictions unchanged. No generalization to untested lane/device, no release/main/tag/operational certification. P9.4 READY only on exact integrated CI and accepted functional scope plus independent performance approval. Next P9.4 plan, -5.9 unchecked.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B4 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): P8 approved trial manifest와 기존 engine-preflight/flash-ats/boxmem/switch/health-no-generation boundaries; unknown ATS-required fail closed, no health-only readiness, P3 exact lease/generation/owned terminal; P1 composite/nontext separate proof. GV22, actual separately approved; no real GPU now. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

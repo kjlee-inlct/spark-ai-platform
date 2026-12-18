@@ -91,3 +91,6 @@ P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48b
 | [ADR-0004](adr/ADR-0004-NATIVE-GATEWAY.md) | Native Gateway 기본, protocol 분리, LiteLLM 선택적 outer | F05/F06/F10, CD07/09/12 |
 
 위 표는 기존 F/CA/CD의 설계 연결이며 실제 채택 허가가 아니다. [후보별 G1~G8](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [Lane 지도](audits/LANE-CONTRACT-MAP.md), [제어권 지도](audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md)를 기준으로 실제 구현 전 검증한다. 상세 계약 v0는 기존 상태 유지. 단계 6 migration/rollback, P0.7 수용 시험 연결, P0.8 전체 실행 계획 구체화가 남아 있다.
+
+## 2026-12-18 구현 판단 연계
+기존 매트릭스는 계승/선별 후보의 기준이며 실제 구현은 [자율 개발 3절](workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에서 원본 연결·신규 필요성·회귀를 판단한다. F/SA/R/C/D·권리/차단 보존.

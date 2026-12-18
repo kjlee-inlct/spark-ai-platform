@@ -61,3 +61,6 @@
 Child 소스 수용: typed deterministic calculation, exact per-family/scope/units, no false reservation/READY, 핵심 필수 시험 PASS, 전체 MP 명세/이관 register 및 exact platform-ci/검토/권리/충돌. UNKNOWN/STALE/INSUFFICIENT은 승인 아님. 실제 상세 시험 P9; 이전 FAIL 보존, 운영 NOT_CERTIFIED. 실패 시 신규 owned 소스 non-force revert, 기존 legacy/운영·증거 보존; 실제 allocation/stop/recovery 직접 수행 금지. [Git](../../../workflow/GIT-WORKFLOW.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md). 다음 P0.8-5.2 부분 C P2.3, 이후 P2.4/상위 계획 수용. -5.2 미체크, 5/16 유지.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). 기존 engine-specific knob/native/1m/64 및 pool history 유지. P1G-04 단위/assumption/provenance 소비, UMA single-pool 및 기존 fixed/adaptive/profiled pure proposal; 미지원 hybrid/derived/nontext/PLE는 UNKNOWN. MP-01~10 및 기존 회귀 보존, R-03 수치 직접 채택 금지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

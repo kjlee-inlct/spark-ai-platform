@@ -60,3 +60,6 @@ HW20 preparation groups. Required minimum preparation checks: manifest schema/id
 SA01-F01~F10/F11~F13/F17~F28, SA02-F05, SA04-F05, SA05-F02/F05~F10, SA06-F01/F06/F07, SA08-F01/F03/F04/F06, SA09-F02/F04/F06/F07: all 45 original P8 risks remain REVIEW/NOT_RUN; HW01~20 link via IN/BR plans and P8.4 exact trace. F01/F11/F12 union R01/R03/R04/R08/I01/I02/D02/D05/B01/B03/B08, G1/G2/G3/G4/G5/G6/G8, B01/B03/B08 blocked; inherited owner scopes unchanged; R-03 G7 restore UNKNOWN. No new adoption or operational rights. Acceptance: preparation coverage and blocked parameters explicit, P9 routes, exact recovery and evidence, required synthetic checks and CI when implemented. No actual hardware PASS, no source/runtime change here. Owned non-force Git revert only, actual recovery separately approved. P8 3/4(IN28+BR28+HW20=76), P0.8 11/16, next P8.4, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B4 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md): 기존 preflight/smoke/bench/concurrency/restore source/test 재사용, 정확 trial identity/ownership/ATS/PLE/all-domain limits/lease/capability-specific proof and rollback. HW20 준비만, actual P9.3/4/5 별도 승인; no invented threshold/health-only readiness. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

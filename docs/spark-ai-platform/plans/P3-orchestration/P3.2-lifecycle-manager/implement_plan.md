@@ -63,3 +63,6 @@ LM-01~14 신규 계획 그룹. 전체 variant P9.1/2, 실제 승인된 전환/�
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C02/C03 / R01-DELTA-01/02: LM-02/03/08/11/12: 표시 포트만 일치 또는 note 부재/빈 값/손상/다른 generation인 target preflight·prepare에서 source를 보호한다. 기존 serving 중단 및 target dispatch 금지, 승인된 reconcile/rollback 후 새 positive identity/readiness 필요. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). 기존 renderer·prepare/pending/switch/fetch/proof·service 경계 REUSE, 단일 durable transition/fake executor로 연결. exact stop/release/new admission/health+capability proof; nontext/composite UNKNOWN/UNSUPPORTED 및 새 generation rollback. LM14/기존 회귀 유지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

@@ -81,3 +81,6 @@ Acceptance: exact source/manifest, pure plan, explicit ownership/approval/transa
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C03/C04 / R01-DELTA-02/03: IN-05/09/12/14/18: missing/empty/corrupt note와 source/runtime mismatch를 구분하고 기존 serving/설치 상태를 보호, 임의 prepare/retry 금지. OpenCode 2.4.3 유지, 2.5.1 별도 source/binary/arch digest/SBOM·권리·permission/egress/session/rollback 검증 전 설치/배포 금지. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B4 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md): 기존 get/install/prepare/switch/renderer/dashboard/agent helper KEEP. P7 typed manifest/approval, read-only plan vs actual staged refs/config/installation, exact owner/digest/per-file receipt/partial reconcile; no forced clone reset/blind rerun/parallel P3 writer. 기존 no-boot/pending/choices 및 IN28 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

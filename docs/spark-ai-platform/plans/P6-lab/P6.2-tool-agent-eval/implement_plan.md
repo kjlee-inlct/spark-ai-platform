@@ -78,3 +78,6 @@ EV24 groups, BM22 retained. P9.1/2 full synthetic/contract variants; P9.3 separa
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C04 / R01-DELTA-03: EV-01/02/03/10/14/19: 기존 OpenCode 2.4.3 pin 유지. 2.5.1/arm64·x64 다른 artifact에 기존 권한/loopback/compaction 증거 재사용 금지. exact source/binary digest/SBOM·G1/G2/G6/G8/B08 및 scope/egress/tool/session/rollback 부정 variant; 누락·미승인 시 blocked, synthetic만 허용. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md): 기존 bench-agent 및 eval drivers/exit/slope 재사용, strict full JSON/all-call/independent oracle, scoped fake broker·owned fixture/terminal evidence. infrastructure error vs model failure, no generated code/shell/external corpus acquisition, actual sandbox/rights/2.4.3 vs 2.5.1 별도. EV24 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

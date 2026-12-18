@@ -45,3 +45,6 @@ Alzeo 계승 기준선 d4d82c196e378133670f1c8825537845974c0ce5 및 기존 이�
 
 ## P0.6-6 migration 연결
 [Migration/rollback 설계](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md): MG00~08 개발·검증 순서, RC00~06 운영 전환 후보 게이트 및 복귀 조건. 이 ADR의 ACCEPTED_DESIGN 및 기존 승인/제약을 변경하지 않는다. 실제 전환 NOT_RUN.
+
+## 2026-12-18 계승 우선 결정 실행 보강
+기존 ACCEPTED_DESIGN 유지. 독립 프로젝트는 별도 저장소·거버넌스이며 greenfield 구현이 아니다. 기존 Lane/Installer/Runtime/Proxy/Registry/Cockpit/시험 및 실제 caller를 개발 시작점으로 삼고 원본 안전 결함은 정정한다. R-02/R-03 선별 채택/독립 확장과 권리 게이트 유지. [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md), [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md). 기존 완료/권리/운영 제한 불변.

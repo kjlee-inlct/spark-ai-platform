@@ -59,3 +59,6 @@ AQ-01~14 신규 계획 그룹, 기존 RJ12/LM14 유지. 전체 variant P9.1/2, �
 수용: bounded queue/atomic metadata/one transition/same recipe readiness, fail-closed admission & cancellation, no P3.4 concrete import, P4 request lease port, 필수 최소 검사/CI/검토/P9 이관. Git rollback non-force owned revert, 운영 recovery P3.2/P8 별도. [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 P0.8-5.3 부분 D P3.4 Pin·Priority·TTL, 계획 3/5, P0.8 6/16. 운영 NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). proxy hold/body budget/abort dialect 보존, P3 immutable ticket/authority lease/terminal proof만 보강, P4 transport/payload 소유. 같은 endpoint의 다른 target에 자동 replay 금지, manual/exclusive 기본. AQ14 및 기존 회귀 유지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

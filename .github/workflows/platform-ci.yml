@@ -37,6 +37,10 @@ jobs:
           python3 tests/test_patch_kv.py
       - name: Recipe 핵심 입력 경계 단위시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_recipe*.py' -v
+      - name: Engine 공통 계약 핵심 단위시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -v
+      - name: Engine 양 family 교차 계약 핵심 시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_engine*.py' -v
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

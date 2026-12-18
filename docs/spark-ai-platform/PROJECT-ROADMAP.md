@@ -27,3 +27,6 @@ Execution tracking is canonical in [task.md](../../task.md), with [per-task impl
 Phase의 전체 검증 목표는 원 조건을 보존하되 P1~P8의 종료는 SOURCE_VERIFIED 및 TEST_DEFERRED 기록, P9는 실제 원 시험 수용이다. 개별 Task PR Merge 조건과 구분한다. 전체 CPU 회귀/운영 인증 미실행 자체는 일반 PR Merge 차단 사유가 아니다.
 
 각 Phase 종료 시 [다음 Phase 계획 재평가](workflow/AUTONOMOUS-DEVELOPMENT.md)를 수행한다. 실제 구현·검증 결과와 다음 계획의 차이만 보완하고 현재 Phase 수용/통합과 다음 Phase READY 판정을 구분한다. P0.8에서 정한 상세 계획도 매 전환에서 실제 근거에 맞춰 갱신하며 기존 승인/안전/검증 경계는 유지한다.
+
+## 원본 기반 Phase 실행 (2026-12-18)
+기존 Task ID/의존성/수용 조건은 유지한다. P1~P9는 Alzeo 기능 계승·개선·확장과 참고 기능 선별 통합 단계다. [자율 개발 3절](workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 검토 범위를 child 착수와 전환 평가에 적용한다. P0 재실행·완료 기록 변경·전 Engine 즉시 구현 불필요.

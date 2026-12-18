@@ -57,3 +57,6 @@ PT-01~12 신규 계획 그룹; 기존 RJ12/LM14/AQ14 유지. 전체 variant P9.1
 수용: pin scope/expiry/권한 검증, priority 안전 경계, idle completion evidence 및 timer CAS, no premature release/unauthorized eviction, P3.2/3.3 provider integration, P4 completion handoff, 필수 최소 검사/CI/검토/P9 register. Git rollback owned non-force revert, 실제 정책/DB/서비스 복귀 P8 별도. [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 -5.3 부분 E P3.5 복구·경합 수용 및 P3 전체 계획 마감; P3 계획 4/5(52 그룹), P0.8 6/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). boot 선택/legacy idle 표시와 scoped runtime pin/priority/verified terminal TTL 분리. proposal only, CAS/close gate 및 기존 authority; priority/expiry/pressure 외부/unknown 보호 우회 금지. PT12/기존 회귀 보존. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
