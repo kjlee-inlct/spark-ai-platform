@@ -9,7 +9,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1 | IN_PROGRESS (2/4 child DONE·통합 완료; P1.3 착수) | [상위](plans/P1-core/implement_plan.md) |
 | P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 MERGED | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
-| P1.3 | IN_PROGRESS 1/6; 체크 1 READY, Draft PR 생성 예정 | [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md) |
+| P1.3 | IN_PROGRESS 1/6; 체크 1 READY, PR #12 Draft | [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md) |
 | P1.4~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
@@ -31,4 +31,6 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 
 **2026-12-19 P1.2 종료 전 평가 이력:** P1.2 DONE 6/6 (SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전). 평가 head aadf354b31692871df96110546c6aca8d1f1c557, tree b9f21c01d8a13f82ef96dd51568cbc24e39f86c1, [CI 50409669486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409669486) SUCCESS, policy job 155532619287 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 128 methods. EA 12/110 (P9.1 93/P9.2 17), RC 11/64 참조·불변; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 최종 문서 exact head CI·검토·권한·충돌 확인 및 실제 merge/develop push CI 확인 후에만 P1.3 착수. [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md).
 
-**최신:** P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods). P1.3 IN_PROGRESS 1/6, refactor/p1.3-lane-adapters, 체크 1 착수 입력 READY(정적 대조), Draft PR 생성 예정. 다음 체크 2 immutable declaration reader/CA map/target index 및 독립 golden inventory. 제품 변경/관련 P1.3 시험 NOT_RUN. [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md).
+**최신:** P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods). P1.3 IN_PROGRESS 1/6, refactor/p1.3-lane-adapters, 체크 1 착수 입력 READY(정적 대조), PR #12 Draft. 다음 체크 2 immutable declaration reader/CA map/target index 및 독립 golden inventory. 제품 변경/관련 P1.3 시험 NOT_RUN. [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md).
+
+**체크 1 실제 검증:** PR #12 Draft, 착수 head 294b3d21a09cf2b4d5f4c6b004cde291fd401f7f, tree a7af806df42fd206522c433cdf74ca035c8cf591, [CI 50413333895](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50413333895) SUCCESS, policy job 155545016222 step 3~12 SUCCESS; 실제 checkout a0d6b82860d42af4b54f852fa8d454257ee2d518 tree 일치, 128 methods(58/56/14), SA08-F05 guard PASS. 19 Markdown 변경, 삭제 0, 이력 원문 2/2 blob exact. 다음 체크 2 한정 READY(마감 문서 exact CI 및 최신 delta 확인 후).

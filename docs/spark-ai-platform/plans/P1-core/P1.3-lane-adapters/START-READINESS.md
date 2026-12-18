@@ -48,3 +48,7 @@
 ## 6. 착수 판정 및 다음 단계
 
 READY — 체크 1 입력 확인 완료(1/6). 최신 develop `103a56670a436a339d0247bfe6af5f758fbdd4b0`, 열린 PR 없음, 예약 branch matching-ref 없음 및 과거/현재 exact head PR 검색 없음 확인 후 `refactor/p1.3-lane-adapters` 생성. 착수 문서 commit 후 Draft PR 생성, exact CI 후 체크 2 진행. 실제 신규 legacy 구현/fixture/test NOT_RUN. 다음 **immutable declaration reader/CA map/target index, source provenance 및 독립 golden inventory**. 실제 신규 source를 별도 무단 registry/실행 경로로 만들지 않으며 P1.3 외 Task 착수 금지.
+
+## 7. 실제 PR 생성 및 착수 CI
+
+PR #12 Draft, 착수 head 294b3d21a09cf2b4d5f4c6b004cde291fd401f7f, tree a7af806df42fd206522c433cdf74ca035c8cf591, [CI 50413333895](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50413333895) SUCCESS, policy job 155545016222 step 3~12 SUCCESS; 실제 checkout a0d6b82860d42af4b54f852fa8d454257ee2d518 tree 일치, 128 methods(58/56/14), SA08-F05 guard PASS. 19 Markdown 변경, 삭제 0, 이력 원문 2/2 blob exact. 다음 체크 2 한정 READY(마감 문서 exact CI 및 최신 delta 확인 후). 실제 CI Recipe 58 tests (0.335s), Engine 56 (0.273s), 교차 계약 14 (0.259s), OK. 조건부 history-evidence/p03-runner-probe skipped. [PR #12](https://github.com/kjlee-inlct/spark-ai-platform/pull/12). 체크 1 DONE 1/6, 제품/fixture/test/Workflow 신규 변경 없음. 이 마감 문서 commit 의 exact CI는 push 후 원격 확인.
