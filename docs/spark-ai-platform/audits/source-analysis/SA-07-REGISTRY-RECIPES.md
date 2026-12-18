@@ -96,3 +96,5 @@ dashboard/recipes.py L351–445 고정 blob 직접 재조회 일치. GAP01/02의
 
 ## 2026-12-18 5R-2A 계약 검토
 [현재 source·gap 및 기존 데이터 경계](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md) 및 [legacy projection](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 원본 registry/recipes 조회 재사용, strict v1 별개. 중복 builtin/target 원장 금지, P1.3/P5 소비/정정 조건 명시. 기존 위험/실패/권리 유지.
+
+2026-12-19 P1.2 [최종 소스 검토](../../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md): SOURCE_VERIFIED/TEST_DEFERRED, 기존 원본/위험·권리 유지.

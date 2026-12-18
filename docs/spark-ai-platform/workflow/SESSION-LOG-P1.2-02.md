@@ -40,3 +40,9 @@
 ## 2026-12-19 5D 수용 및 공식 체크 5 완료
 - 이관 head 991f509600a89f4b90c1338590b88267a350a981, tree 78e319618c4d595ec247602f1d8dd0e434446ab6, [CI 50409344839](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409344839) SUCCESS, policy job 155531548290 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 문법 PASS. 실제 checkout 143d661ee1f23346d871c9f70bd6803d0ac056b4 tree 동일, exact 128 method ID 일치. 조건부 history-evidence/p03-runner-probe skipped. 원격 delta 24 files(기존 문서 15 수정, 신규 문서 2/원장 7); 원장 Git blob/size 7/7 일치, 기존 Core/Engine/test/Fixture/workflow 374/374 동일(실제 source fixture 및 P1.1 RC 원장 변경 0). [검증](../evidence/P1.2/2026-12-19-EA-TRANSFER.md).
 - 5D DONE, 공식 5/6. 다음 6 최종 평가/SA/권리/실제 결과 및 source acceptance, PR 리뷰/delta/최종 exact CI, Merge 근거 기록 및 develop CI; 이후 P1.3 준비. 최종 문서 CI는 push 후 확인. 전체 P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 실제 운영 NOT_CERTIFIED, R-03 G7/B02 UNKNOWN, ds4 DEFER, PR Draft/Merge 보류.
+
+## 2026-12-19 체크 6 최종 평가 및 통합 전 종료
+
+P1.2 DONE 6/6 (SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전). 평가 head aadf354b31692871df96110546c6aca8d1f1c557, tree b9f21c01d8a13f82ef96dd51568cbc24e39f86c1, [CI 50409669486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409669486) SUCCESS, policy job 155532619287 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 128 methods. EA 12/110 (P9.1 93/P9.2 17), RC 11/64 참조·불변; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 최종 문서 exact head CI·검토·권한·충돌 확인 및 실제 merge/develop push CI 확인 후에만 P1.3 착수.
+
+[최종 평가](../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md), [소스 검토](../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md). 전체 173 files/0 삭제, 기존 비문서 4만 수정, source pin 59/59 및 P1.3 계획 9/9 동일. review/thread 0/0, mergeable/clean, develop protected=false, rules endpoint 제한. 원본·권리/기존 실패 유지. 최종 문서만 수정, 별도 P1.3 구현/branch 생성 없음.

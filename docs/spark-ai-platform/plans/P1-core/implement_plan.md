@@ -1,6 +1,6 @@
 # P1 — Recipe and engine adapters
 
-Status: IN_PROGRESS (1/4 child DONE·통합 완료; P1.2 IN_PROGRESS 4/6). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
+Status: IN_PROGRESS (2/4 child 산출물 DONE; P1.1 통합 완료, P1.2 PR #11 최종 통합 전). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RC/EA/LG 핵심 검사, 29그룹 상세 P9.1/2. P1.4 harness/manifest 및 최소 검증·이관, P2 READY 평가 유지. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -27,7 +27,7 @@ contracts/RECIPE.md, ENGINE.md; P0 lane map.
 
 ## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
 - [x] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — DONE 6/6 산출물 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 MERGED, develop push CI 50158413670 SUCCESS. [최종 평가](P1.1-recipe-schema/FINAL-EVALUATION.md).
-- [ ] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — 4/6, 체크 4 llama.cpp DONE(CI 50175432617 SUCCESS), 5A PASS, 5B-1 CI FAIL, [5R 원본 계승 재평가](P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md) 우선; 5B~5D 후속 구현 보류. [착수 근거](P1.2-engine-contract/START-READINESS.md).
+- [x] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전. [최종 평가](P1.2-engine-contract/FINAL-EVALUATION.md).
 - [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — 계획 작성, 구현 TODO; P1.2 선행.
 - [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 선행.
 실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. [P1 계획 수용·추적](P1-PLAN-ACCEPTANCE.md) 4/4 child, 29 그룹/10 연산/9 모듈 계획 대조. 다음 -5.2, 후속 -6/-7/-8 재검토 유지. P1 umbrella DONE은 4 child 실제 수용·통합 및 종료 근거 이후, P2 평가 및 READY는 P1.4 책임.

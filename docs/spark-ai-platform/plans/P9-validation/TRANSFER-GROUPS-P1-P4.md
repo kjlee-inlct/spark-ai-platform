@@ -46,3 +46,5 @@
 | P4.4 | LGW-01, LGW-02, LGW-03, LGW-04, LGW-05, LGW-06, LGW-07, LGW-08, LGW-09, LGW-10, LGW-11, LGW-12, LGW-13, LGW-14, LGW-15, LGW-16 | P9.1/2 | 16 |
 | P4.5 | GA-01, GA-02, GA-03, GA-04, GA-05, GA-06, GA-07, GA-08, GA-09, GA-10, GA-11 | P9.2 | 11 |
 | P4.5 | GA-12 | P9.1/2 | 1 |
+
+2026-12-19 [P1.2 실제 이관/소스 수용](../P1-core/P1.2-engine-contract/FINAL-EVALUATION.md): 원 P1 29 그룹 불변, EA 12/110, P1.1 RC 원장 참조만. 전체 P9 실제 실행 NOT_RUN.

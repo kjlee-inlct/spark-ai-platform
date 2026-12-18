@@ -19,3 +19,5 @@
 최신 5C DONE(CI 50249128524 SUCCESS), 다음 5D 한정 READY. [활성 로그 02](SESSION-LOG-P1.2-02.md), [근거](../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md), 4/6 유지.
 
 2026-12-19 최신 5D DONE(CI 50409344839 SUCCESS), 다음 체크 6, [인계](../plans/P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md), [근거](../evidence/P1.2/2026-12-19-EA-TRANSFER.md), [활성 로그 02](SESSION-LOG-P1.2-02.md), 5/6.
+
+**2026-12-19 최신 체크 6:** P1.2 DONE 6/6 (SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전). 평가 head aadf354b31692871df96110546c6aca8d1f1c557, tree b9f21c01d8a13f82ef96dd51568cbc24e39f86c1, [CI 50409669486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409669486) SUCCESS, policy job 155532619287 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 128 methods. EA 12/110 (P9.1 93/P9.2 17), RC 11/64 참조·불변; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 최종 문서 exact head CI·검토·권한·충돌 확인 및 실제 merge/develop push CI 확인 후에만 P1.3 착수. [최종 평가](../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md), [상세 로그](SESSION-LOG-P1.2-02.md).

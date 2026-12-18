@@ -1,6 +1,6 @@
 # P1.2 — Engine 계약 및 독립 합성 Fixture
 
-상태 IN_PROGRESS 5/6 / P0.8-5.1 부분 B 상세 계획, 실제 구현 진행 중. Parent P1; P1.1 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 68bbe8e2c86b0b86285a452eb5160c71ecb51197, PR #9 Draft; CI 49490370878 FAILURE(task.md 행 형식), 본 checkpoint에서 정정. 예약 branch feat/p1.2-engine-contract, PR 제목 [P1.2] feat: 엔진 계약 및 Fixture, base develop, 선행 P1.1 PR 번호는 실제 착수 시 확인. (계획 당시 신규 branch/PR 미생성). 2026-12-18 P1.1 통합 검증 완료, 실제 branch 생성 및 착수 입력 확인. [착수 근거](START-READINESS.md). PR #11 Draft, 체크 2 DONE, CI 50171634829 SUCCESS (Engine 21/Recipe 48). 체크 3 DONE, CI 50172577344 SUCCESS (Engine 29/Recipe 48). 체크 4 DONE, CI 50175432617 SUCCESS (Engine 38/Recipe 48). 체크 5A PASS(CI 50177385991), 5B-1 CI 50178988604 FAIL, [5R 원본 계승 재평가](SOURCE-FIRST-REASSESSMENT.md) 선행. [확장성 보강](ENGINE-EXTENSIBILITY.md).
+상태 DONE 6/6 / SOURCE_VERIFIED + TEST_DEFERRED / PR #11 통합 전. [최종 평가·merge 근거](FINAL-EVALUATION.md), [이전 상태 원문](PLAN-HISTORY-03.md), [착수](START-READINESS.md). SOURCE_ONLY. 예약 branch feat/p1.2-engine-contract, base develop. 종료 문서 exact CI/검토·충돌 및 실제 develop push CI 확인 전 P1.3 착수 금지.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — 두 fixture distinct validator/plan 대표 정상(EA-03/05), wrong family/extension(EA-11), owner/generation/health mismatch(EA-06/07/08/09), EA-12 side effect 및 변경 관련 필수 안전 검증. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -66,14 +66,14 @@ P1.3 legacy 선언/읽기 전용 provider, P2 estimate/observation, P3 single Ru
 - [x] llama.cpp 독립 validator/builder 및 자체 fixture 구현과 관련 RC/EA 실행. [근거](../../../evidence/P1.2/2026-12-18-LLAMACPP-ADAPTER.md).
 - [x] 양 fixture 10연산/12 EA 명세·asset 완성, 핵심 cross-family/negative/no-side-effect, 관련 RC/기존 layout/명시 revision 필수 검사, 상세 variant P9.1/2 이관.
   - 세부 순서(사용자 승인 2026-12-18): [5A~5D 및 추가 수용 기준](ENGINE-EXTENSIBILITY.md). 원 EA/RC 및 6개 공식 체크포인트 유지. [5R](SOURCE-FIRST-REASSESSMENT.md)이 후속 구현보다 선행한다.
-- [ ] SA 마감, 실제 결과/제한/차단 기록, 같은 PR 최종 head에서 task/plan/CURRENT/status/log/라우팅/인계 반영; exact CI/검토/충돌 조건 충족 시 non-force merge, develop SHA/CI 확인 후 P1.3.
+- [x] SA 마감, 실제 결과/제한/차단 기록, 같은 PR 최종 head에서 task/plan/CURRENT/status/log/라우팅/인계 반영. 통합 별도 게이트: exact CI/검토/충돌 조건 충족 시 non-force merge, develop SHA/CI 확인 후 P1.3.
 
 ## 6. 예정 시험 (원 명세 보존)
 [원 EA 시험·명령·합격 조건](ORIGINAL-EA-TEST-PLAN.md). 원 조건 전체 유지, 5D에서 이관.
 
 ## 7. 위험·수용·재개
 SA01-F25 → EA-03/05/11/12, SA04-F10/F14 → EA-01/04/05/06/08/10, SA01-F16/SA08-F05 → RC-07 및 EA-05/11 pin guard. 기존 REVIEW/NOT_RUN 및 CLOSED 범위 유지. R01/R05/I01/I02/D02/D05/B01/B03/B08, R09/B02 G7 등 [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md) 유지, 독립 synthetic path 우선. [차단 판정](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [위험·권리 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md). 소스 수용: 양 family distinct 구현 및 10연산/12그룹/관련 RC 명세·필수 핵심 검사 PASS/상세 이관, platform-ci exact head, diff/권한/충돌/차단 검토; P1.4 전체 29 그룹 manifest, 실제 전체 실행 P9.1/2 별도. 실패 시 fail-closed 및 owned 변경만 non-force revert, 기존 legacy/identity/실패 증거 보존. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
-계획 증거: 고정 입력에서 두 원본 blob 재조회 일치 및 10연산/12 EA/2 fixture/직접 위험 연결. signature 및 제한은 후속 소비 요구와 검토할 제안. 실제 구현/시험 NOT_RUN. P0.8-5.1 부분 B, 다음 P1.3 상세 계획, 이후 P1.4/상위 정합성. P1.2 실제 체크박스 전부 미체크, P0.8 통합·P1.1 수용 이후 착수.
+계획 당시 기록(현재 실제 상태는 최종 평가 참조): 고정 입력에서 두 원본 blob 재조회 일치 및 10연산/12 EA/2 fixture/직접 위험 연결. signature 및 제한은 후속 소비 요구와 검토할 제안. 실제 구현/시험 NOT_RUN. P0.8-5.1 부분 B, 다음 P1.3 상세 계획, 이후 P1.4/상위 정합성. P1.2 실제 체크박스 전부 미체크, P0.8 통합·P1.1 수용 이후 착수.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
 
@@ -86,4 +86,6 @@ P08-C01/R01-DELTA-05: EA-02/03/05/11 media capability/UNKNOWN/UNSUPPORTED, no ra
 
 5R-2A 계획 검토 완료: [계약/최소 보강](SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4·P9 수용 계획](SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 다음 5R-2B, 이후 5R-3; 5B-1 FAIL/4/6 및 5B-2/3·5C 구현 보류 유지.
 
-5R-2B1 [P2](SOURCE-FIRST-5R2B1-P2-RESOURCES.md)/[P3](SOURCE-FIRST-5R2B1-P3-RUNTIME.md) 9/9 child 계획 검토 완료. 5R-2B2 [P4](SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5](SOURCE-FIRST-5R2B2-P5-REGISTRY.md) 9/9 child 검토 완료. 5R-2B3 [P6](SOURCE-FIRST-5R2B3-P6-LAB.md)/[P7](SOURCE-FIRST-5R2B3-P7-COCKPIT.md) 9/9 child 검토 완료. 5R-2B4 [P8](SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9](SOURCE-FIRST-5R2B4-P9-VALIDATION.md) 10/10 검토 완료. 5R DONE [판정](SOURCE-FIRST-5R3-DISPOSITION.md); 5B-1 PASS(CI 50235248135), 5B-2 DONE([근거](../../../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md), CI 50245164717), 5B-3 DONE([근거](../../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md), CI 50246890205), 5C DONE([근거](../../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md), CI 50249128524), 5D DONE([인계](TRANSFER-AND-CONSUMER-HANDOFF.md), CI 50409344839), 5/6; 다음 6.
+5R-2B1 [P2](SOURCE-FIRST-5R2B1-P2-RESOURCES.md)/[P3](SOURCE-FIRST-5R2B1-P3-RUNTIME.md) 9/9 child 계획 검토 완료. 5R-2B2 [P4](SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5](SOURCE-FIRST-5R2B2-P5-REGISTRY.md) 9/9 child 검토 완료. 5R-2B3 [P6](SOURCE-FIRST-5R2B3-P6-LAB.md)/[P7](SOURCE-FIRST-5R2B3-P7-COCKPIT.md) 9/9 child 검토 완료. 5R-2B4 [P8](SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9](SOURCE-FIRST-5R2B4-P9-VALIDATION.md) 10/10 검토 완료. 5R DONE [판정](SOURCE-FIRST-5R3-DISPOSITION.md); 5B-1 PASS(CI 50235248135), 5B-2 DONE([근거](../../../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md), CI 50245164717), 5B-3 DONE([근거](../../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md), CI 50246890205), 5C DONE([근거](../../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md), CI 50249128524), 5D DONE([인계](TRANSFER-AND-CONSUMER-HANDOFF.md), CI 50409344839), 5/6 당시 다음 6.
+
+2026-12-19 체크 6 산출물 DONE: [최종 평가](FINAL-EVALUATION.md). 실제 통합 및 develop CI는 원격 PR/Actions로 확인.

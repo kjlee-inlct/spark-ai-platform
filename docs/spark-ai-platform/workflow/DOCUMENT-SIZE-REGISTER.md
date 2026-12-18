@@ -86,3 +86,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 
 ## 2026-12-18 P1.2 5R-3
 [로그 01](SESSION-LOG-P1.2-01.md) 15,804 bytes 원문 그대로 보존, [02](SESSION-LOG-P1.2-02.md)로 신규 기록 전환. [5R-3 판정](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md) 독립 문서. 원 Task/체크/근거 유지.
+
+## 2026-12-19 P1.2 종료 문서 정리
+
+[CURRENT 원문](CURRENT-HISTORY-P1.2-CLOSURE.md) 및 [인계 원문](../SESSION-HANDOFF-HISTORY-P1.2-CLOSURE.md) 입력 전체 EXACT 보존. [라우팅 이력 05](TASK-BRANCH-PR-MAP-HISTORY-05.md)에 기존 map `cdb338712e552d981eaec5455f11407bd7e2a14e`(18,208 bytes) L91~137 이동, 원문 유지. [계획 이력 03](../plans/P1-core/P1.2-engine-contract/PLAN-HISTORY-03.md)에 기존 16,261 bytes 문서 상태행 보존, 새 [최종 평가](../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md)/[별도 소스 검토](../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md)로 상세 분리. 기존 Task/ID/권리/FAIL 보존.
