@@ -73,3 +73,6 @@ BM22 groups; P9.1/2 all synthetic/contract variants, P9.3 separately approved ex
 [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). Acceptance: deterministic metric goldens, exact manifest/identity, explicit comparability/UNKNOWN and all-attempt evidence, no unsafe load/side effects, actual minimum checks/CI/SA/P9 ledger. Owned non-force revert; real runtime rollback P3 and P8/P9 separately. Next -5.6 부분 B P6.2 Tool/Agent Eval, P6 plan 1/5, P0.8 9/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md): 기존 bench workload·median/matrix/SystemOne/concurrency regression KEEP. monotonic TTFT/ITL·exact usage와 approximate/untimed 분리, immutable RunSpec+P3 lease/P4 receipt·all attempts·matched env/cache/thermal. P1G-06 nontext unit 별도, legacy side lane closure를 managed 직접 stop으로 재사용 금지. BM22 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

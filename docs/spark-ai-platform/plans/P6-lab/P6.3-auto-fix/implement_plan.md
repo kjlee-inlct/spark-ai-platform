@@ -68,3 +68,6 @@ AF22; BM22+EV24 retained. P9.1/2 all synthetic/contract variants, P9.3 separatel
 Acceptance: exact scoped evidence, redaction before any provider, deterministic proposal or explicit no-proposal, protected fields, P1/P5 validation, no mutation/dispatch, bounded attempts, independent regression/approval handoff, mandatory tests/CI/SA/P9 ledger. Owned non-force Git revert only; operational rollback separate P5/P3/P8/P9. Next P6.4 Optimizer; P6 3/5(68 groups), P0.8 9/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md): Studio autofix와 기존 diagnostics/auto-continue 대비: typed scoped read-only evidence와 hypothesis→allowlisted diff→P1 validator/P5 proposal만 ADAPT. provider OFF, no raw context/CLI/login/auto resume/force-stop/registry write/rollback. Silence와 terminal 독립. AF22 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

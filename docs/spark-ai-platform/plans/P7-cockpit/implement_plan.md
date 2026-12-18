@@ -48,3 +48,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 ## 원본 계승 우선 실행 검토 (2026-12-18)
 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 Cockpit/CLI/Handler/auth 및 Studio UI; 기존 UX/API/단일 제어권·관련 회귀. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
+
+5R-2B3 [상세 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md): 4/4 child, project 19/19 참조 일치. 기존 Cockpit/auth/relay/CLI/UX 재사용, typed same control API/권한·P3 authoritative journey, P6 read-only receipts와 P8 manifest. 원 90 그룹/권리/의존 유지; 실제 TODO/NOT_RUN.

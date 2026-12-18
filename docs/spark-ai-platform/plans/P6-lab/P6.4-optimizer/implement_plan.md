@@ -64,3 +64,6 @@ OP22 + existing BM22/EV24/AF22 = 90 groups. P9.1/2 complete synthetic and contra
 Acceptance: pinned objective/identity, comparable evidence, typed policy/candidate, quality/resource/authority fail-closed, bounded no-effect recommendation, terminal and rollback handoff, mandatory checks/CI/SA/P9 ledger. Owned non-force Git revert only; operational restoration P5/P3/P8/P9 authority. Next P6.5 Lab acceptance, P6 4/5(90 groups), P0.8 9/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md): 기존 BM/EV receipts·Studio optimizer의 matched trial 개념만 ADAPT. exact digest/units/quality/resource/coverage/uncertainty, controlled axes/order/cache/thermal, fail/partial/incomparable retained. P3/P5 separately approved trial, recommendation-only/no auto winner activate/restore/prune. OP22 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

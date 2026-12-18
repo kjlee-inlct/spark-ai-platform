@@ -68,3 +68,5 @@
 2026-12-18 5R-2B1 [P2 자원](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md)/[P3 Runtime](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md) 9개 child 계획 대조, SA-02/04/05/06 및 C-04/05 기존 근거·44/44 참조 blob 일치, R-02 ADAPT 후보/R-03 접근·권리 차단 유지. 실제 채택/시험 없음; 다음 P4/P5.
 
 2026-12-18 5R-2B2 [P4](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md) 9개 child, SA-06/07/10 근거 및 project 24/24·external 12/12 참조 일치. 기존 권리/회귀 유지, 실제 적용/시험 없음; 다음 P6/P7.
+
+2026-12-18 5R-2B3 [P6](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md)/[P7](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md) 9개 child, SA-08/09/06 및 project 39/39·Studio 16/16 참조 일치. 기존 권리/회귀 유지, 실제 채택/시험 없음; 다음 P8/P9.

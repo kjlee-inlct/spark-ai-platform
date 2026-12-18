@@ -1,0 +1,49 @@
+# 5R-2B3 — P6 Lab 원본 계승 및 Child 계획
+
+상태: 계획 재평가 완료 / 실제 구현 TODO / SOURCE_ONLY. 2026-12-18 KST. 입력 `b21ac4192b6b2a1b46b4ae5cf7ea9b7cdaec4071`, tree `44ec4d051453eae0c35f113809659c57d07d61a9`, PR #11 Draft. [5R](SOURCE-FIRST-REASSESSMENT.md), [P1 gap](SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P3](SOURCE-FIRST-5R2B1-P3-RUNTIME.md), [P4](SOURCE-FIRST-5R2B2-P4-GATEWAY.md), [P5](SOURCE-FIRST-5R2B2-P5-REGISTRY.md), [참고 비교](SOURCE-FIRST-5R1C-REFERENCE-ADOPTION.md), [P6 상위](../../P6-lab/implement_plan.md), [수용](../../P6-lab/P6-PLAN-ACCEPTANCE.md), [P7](SOURCE-FIRST-5R2B3-P7-COCKPIT.md). 기존 시험·ID·권리·순서 대체 아님.
+
+## 1. 고정 원본·기존 시험 확인
+
+P6.1~6.5 상세 계획 5/5, 계약 및 상위 수용 재조회. 고정 참조 표: P6.1 project 9 + Studio 2, P6.2 project 9 + Studio 4, P6.3 project 2 + Studio 5, P6.4 Studio 5, P6.5 이전 근거 재사용. Project 20/20 SAME_BLOB(19 unique), Studio 16/16 SAME_BLOB(11 unique), 모두 지정 commit의 nontruncated tree 대조; P7 프로젝트 19/19와 합계 39/39(38 unique). 표의 대표 본문/선언을 다음처럼 재조회; 그 외 원 고정 근거/SA-08/09 재사용, full audit·실제 실행 아님.
+
+| 현재 project 경로 및 blob/줄 | 실제 관측과 설계 차이 |
+|---|---|
+| [bench/bench.sh](https://github.com/kjlee-inlct/spark-ai-platform/blob/b21ac4192b6b2a1b46b4ae5cf7ea9b7cdaec4071/bench/bench.sh#L108-L203) c897737fc805b531ee91f6d67181971154e35884 L108–203 | usage 또는 chunk fallback, reasoning/content first/last timestamp, legacy greedy median. 기존 workload/측정 경로를 재사용하되 monotonic clock·verified token provenance·전체 attempt denominator 추가. chunk는 근사치, untimed 제외는 legacy 표시이지 complete proof 아님. |
+| bench/bench-matrix.sh 3bb4a6c8bdc5152e65f907d1710bffb598305557 L47–96 | paired 80/680 max token delta; usage 없으면 refusal, 작은 차이는 unreliable. paired estimate를 직접 prefill/decode 실측으로 표시 금지; order/cache/short answer 제어 및 NOT_COMPARABLE. |
+| bench/bench-systemone.py e30cff5e5f176cd669f069b331e5b5f2f954857c L435–510 | target/item/model name 기반 resume, 다수 응답 이름이 섞이면 실패, error rows/parallel append. 그대로 활용할 수 있는 output/result semantics와 exact run/recipe/artifact/generation/workload digest·resume terminal 보강을 구분. |
+| bench/conc-check.py e0183c726acb08c638b79134da225fba8bb60b3c L72–152 | exact/contaminated/verbose/wrong 결과, fixed workload. contamination signal은 원인·보안 보증 아님. 모든 시도 및 exception 분모/동시성 identity를 보존. |
+| bench/bench-agent.py f501c39918d4be221ac4d28acea0651727bfa161 L90–202; bench/evals/humaneval.py cab7596110d7d057724e31fbbd1bd1a059840605 L14–26; bench/evals/README.md f69522ec44683bf7ed0f8a185b950a9ba8ac2e75 L3–28 | multi-turn 시간/timeout, 단일 greedy sample/pass@1 잡음, missing runtime/fork 에러가 empty score로 보이는 기존 이슈. workload/fixture/verifier 계약 분리, infra error vs task failure, temperature 0은 determinism 근거 아님. no generated code 실행/다운로드. |
+| tests/test_bench_median.py e75d41a83e87d33a8e862f46ffd09acaf8abc09a L56–83; dashboard/tests/test_benches_close_side_lanes.py c01b8c0e6da765dfafcc8853249bf8466ae9a5ee L23–55 | legacy median의 untimed 제외 및 모든 side lane closure 테스트 선언. 기존 regression 보존하되 managed bench는 스스로 stop하지 않고 P3 approved admission/lifecycle에 맡김; 실제 시험 미실행. |
+| tools/extras/opencode/auto-continue.js 489db43ad0b975beacc9d7d8a530e6d62a78efa9 L153–208 | error 제외/반복 refusal limit/compaction trigger. 기존 agent UX 유지/회귀 대상; managed path에서 자동 resume·재시도·학습/credential 획득·scope 확대 금지. 신규 artifact 2.5.1의 2.4.3 근거 재사용 금지. |
+
+## 2. 참고 구현 차이
+
+Studio 고정 ref `6062680394b43e487a175c55c877350929fad2b6`의 대표 실제 구간 재조회. 나머지 16 참조는 tree 일치 및 원 Child 분석 근거 사용. 정확 소스 pin과 실제 설치·종속성·corpus·provider 권리는 별개.
+
+| Studio 파일/고정 blob/줄 | 관측/선별 판단 |
+|---|---|
+| [bench.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/bench.py#L22-L130) 83355cdf6e69645d25543cddce19173bd4247f83 | stream wall clock/first content 및 usage override, chunk fallback과 concurrency sweep. ADAPT 개념(비교 보고서/동시성), actual measured scope와 exact tokens/timebase 구분. 기존 Alzeo bench 우선, 신규 외부 runner/benchy binary 실행 보류. |
+| [tooleval.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/tooleval.py#L111-L181) a3659ca27b7816bdcf6f256bb6c4460e00b92644 | malformed args를 빈 object로 normalize, 첫 call 위주의 평가. REJECT permissive parsing: strict full JSON/schema/all calls, no implicit retry/shrink, independent oracle. |
+| [taskbench.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/taskbench.py#L498-L589) f002ec17970aa94f7ecb464e624450507e043233; [agentlab.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/agentlab.py#L1320-L1400) 3bdcfc91e7b936cd2dd3f234abab5b7d79833e1c | loopback restriction/time bounds/score/network case declaration 및 prompt restrictions. ADAPT owned fixture/rubric/independent verifier concept, prompt/workdir/loopback ≠ sandbox. Actual provider/worker blocked until separate rights/approval/escape-egress proof. |
+| [server.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/server.py#L1634-L1790) 0c79b978202f13e216a42eb00d53d4166e4c2152; [agents.py](https://github.com/TheAwaken1/Spark-Studio/blob/6062680394b43e487a175c55c877350929fad2b6/agents.py#L676-L796) d73223a4f09c68549261da63eb4dbb8be3a8e75f | SSE GET autofix, mutable recipe/launch/force-stop after silence, permissive JSON extraction/fallback. ADAPT typed diagnosis and change proposal only; reject direct execution/stop, raw context, external login, partial ambiguous result. Silence ≠ hung/terminal. |
+| 동일 server.py L1778–2015 + recipe_guard.py 9c456d049c6d5433087a1841afff50ec49357f18 L121–203 | runs=2,max_tokens=256, automatic fastest recipe/relaunch, snapshots prune/restore overwrite. upstream values/defaults not requirements. ADAPT matched trials and recommendation-only, quality/resource/coverage/uncertainty; reject auto winner activation/rollback, overwrite/prune or new independent runner. |
+
+## 3. Child 구체 인계
+
+| Child / 판단 | 구현 범위·시험 계승 |
+|---|---|
+| [P6.1](../../P6-lab/P6.1-benchmark/implement_plan.md) KEEP/EXTEND | 기존 bench workload/출력·회귀/성능 용어 유지. BM RunSpec exact recipe/model/engine/artifact/Adapter/plan/generation/workload/env + P3 admission & P4 transport receipt. monotonically timed TTFT/ITL, exact usage vs approximate, cold/warm/cache/order/thermal/concurrency, failures/all attempts denominators, immutable append+resume guard. P1G-04/06 비텍스트·composite는 task-specific unit/probe 또는 unsupported, text tok/s 위조 금지. No load/stop/flush/direct executor. BM-01~22; bench_median/bench_lane/systemone/side-lane legacy regression. |
+| [P6.2](../../P6-lab/P6.2-tool-agent-eval/implement_plan.md) KEEP/EXTEND + ADAPT 개념 | 기존 bench-agent/eval drivers/agent exit/slope 활용, 추가 typed EvalSpec/rubric/schema 및 case/turn/call/attempt/lease scoped fake broker만 필요. all calls, strict JSON, fixture root/owned read verifier, budget/quota/terminal. infra error vs capability, malicious/unknown tool output as data, no real generated code/shell/egress/private data. Corpus rights/digest and actual worker sandbox separately verified. OpenCode 2.4.3 pin 유지, 2.5.1 및 arch 변경 게이트. EV-01~24; 기존 tool/eval 회귀·G1/G2/G6/G8/B08. |
+| [P6.3](../../P6-lab/P6.3-auto-fix/implement_plan.md) ADAPT 제안만 | 기존 typed observations/bench evidence/health-no-generation 및 bounded error handling 재사용. 읽기 전용 evidence + exact identity/freshness → typed diagnostic hypothesis/allowlisted diff → P1 independent validator/P5 Forge proposal port. provider OFF/default rules, no external CLI/log export/auto fix, no auto resume, unknown held via P3, no repeated attempts without new authorized scope. No actual catalog writer/CAS, restart or rollback. AF-01~22; original R07/I02/D03/B06/SA09. |
+| [P6.4](../../P6-lab/P6.4-optimizer/implement_plan.md) ADAPT 제안만 | BM/EV receipts와 같은 immutable workload/quality/resource ceiling, approved tuning axes only; baseline/candidate matched units/cache/order/thermal & adequate sample coverage, exact provenance, no upstream 10% thresholds. Fail/incomplete/incomparable preserved, recommendation and explicit trial intent only; P2 resource proposal + P3 separately approved dispatch + P5 immutable catalog, no auto select/restore/delete. OP-01~22 및 regression. |
+| [P6.5](../../P6-lab/P6.5-lab-acceptance/implement_plan.md) KEEP/EXTEND | BM22+EV24+AF22+OP22=90 원 그룹 + LA14=104, ID 연속·고유성 정적 확인; 기존 benchmark/eval test harness 및 shared manifest 우선. P1/P5 실제 isolated read/validator, deterministic fake P2/P3/P4 and tool broker, no real provider/worker/engine. Required nonempty/negative/tool escape/cancel/unknown-held/rights, strict actual vs synthetic; P9.1/2 전 variant, P9.3/4/5/6 actual scope 별도 승인. LA-01~14 및 P7 read-only handoff. |
+
+## 4. 경계·이관
+
+- P1/P5 immutable recipe/artifact identity(strict format P1G-02/03, unresolved BLOCKED), P2 scoped observation/pure proposal, P3 READY/admission/lease/owner/terminal, P4 bounded transport+route/usage/error receipts. P6는 evidence/typed proposal와 independently authorized experiment intent만, P3 terminal/reconcile 대신 직접 lease release 금지. P4 log/EOF/HTTP200은 실제 generation·complete proof 아님. Legacy side-lane closure/agent profile/auto-continue path를 신규 authority로 이어 붙이지 않음.
+- P6→P7 immutable scoped read-only report, metric provenance/units, actual vs synthetic vs upstream reported, coverage/errors/unknown held, candidate/base digest 및 no-effect proposal. UI/CLI는 승인 없는 시험·restart/register/activate/restore/agent 자동 실행 금지. P8 승인된 환경/작업자/설치/복구와 P9 측정·sandbox·부정·운영 증거 분리.
+- 기존 R04/R06/R07, D04/D05/I02/D03, F08/F09, SA08-F02, SA09-F08, R01-DELTA-03/04/P08-C04 조건 유지. R-01 신규 ds4 미채택(22/29 유지), R-03 404/G7/B02/R09 보존·차단. Studio 16/16 tree 일치 ≠ 해당 패키지/데이터/외부 코드 채택·실행 승인.
+
+## 5. 정확 CI 및 다음
+
+입력 head [50230822619](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50230822619) FAILURE, policy job 154920151407 step 3~9 SUCCESS(구조 8/8, Recipe 48/48), step 10 동일 mock setup FAIL(Engine 45/46), 11/12 skipped. 앞서 50230654622 문서 검사 표현 정정 완료, 시험 규칙 불변. 이번 P6 5/5 계획 검토만, 실제 제품/fixture/시험/실행 변경 없음. P7 4/4 별도 상세; 다음 5R-2B4 P8/P9, 5R-3 이후 5B-1 정정 및 exact CI 조건. 공식 P1.2 4/6, Merge 차단/NOT_CERTIFIED.

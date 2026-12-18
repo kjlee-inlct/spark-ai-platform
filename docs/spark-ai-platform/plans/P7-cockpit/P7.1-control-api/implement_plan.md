@@ -74,3 +74,6 @@ Acceptance: exact auth/role/scope/CSRF, typed snapshot/intent, legacy safe parit
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C04 / R01-DELTA-03: CT-03/04/06/11/21/22: exact agent artifact/version, origin/realm/session/revoke/egress scope와 rights를 결합. 기존 2.4.3 증거를 2.5.1에 재사용 금지, G1/G2/G6/G8/B08 및 실제 실행 별도 승인; unknown/unsupported actor는 차단. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B3 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md): 기존 Cockpit action allowlist/session/CSRF/relay 보호 KEEP, typed principal/session/revoke/scope/expiry/intent, P3 single writer 및 P5/P8 승인 포트. nonnegative/future time bound 및 bounded relay/redaction; no local alternate writer, preview/accept≠actual effect. CT24 및 원 회귀 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
