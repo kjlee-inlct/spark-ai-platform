@@ -20,3 +20,6 @@
 
 ## 합격 조건
 Core/기존 Engine 코드를 수정하지 않고 승인된 새 Engine을 등록할 수 있는 실제 합성 시험. 같은 family의 adapter version/schema 정확 선택, 중복/미등록/비호환 거부, 폐기 코드 없는 metadata 보존 및 새 실행 후보 차단. historical parser는 read-only 의미이며 실제 durable Registry/history/Runtime authority는 P3/P5 책임. 기존 92개 관련 method 및 추가 필수 시험 exact CI PASS, no-effect. 기존 권리 및 전체 P9 미실행 유지. 실제 운영 NOT_CERTIFIED.
+
+## 5R-2A 재평가 반영 (계획, 2026-12-18)
+[계약 gap 및 최소 보강](SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [계승 연결/수용](SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 5B-2 공통 hash/pin/path/cleanup과 format별 completeness/bounded metadata 책임 분리 및 모든 재parse 경로의 동일 trust policy; 기존 v1 결과·API/원 RC 유지. 5B-3 실제 service kind/resource의 의미를 보존, non-text/CPU/composite를 text token/GMU에 강제하지 않음. 5C 제3 자체 합성 SGLang text 후보(기존 CA01 실제 의미 근거) 및 독립 synthetic-only format, 원 5C 조건 그대로. 실제 schema/권한 변경은 별도 정정 필요성 검토. 5R-2B 및 5R-3 판정 전 구현 금지.

@@ -93,3 +93,6 @@ SA-07 REVIEWED (P0.6-2 Registry/Recipe identity 및 read-only 설정 관측의 �
 ## 2026-12-18 P1.1 체크 5 — 구현 범위 검토
 
 dashboard/recipes.py L351–445 고정 blob 직접 재조회 일치. GAP01/02의 strict schema/immutable digest/manifest 및 GAP04의 pure revision guard, GAP05의 exact receipt binding을 합성 시험으로 검증. 기존 legacy validate와 registry/activation/alias 조회 변경 없음. GAP03 actual presence/readiness, GAP01 alias·native profile 및 GAP04 durable registry, GAP05 actual evidence는 P1.2/1.3/1.4/P3/P5/P6에 남음. 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795, CI 50089669007 SUCCESS / 48 tests OK. [소스 검토·원본·계약 근거](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md), [P1.1 계획](../../plans/P1-core/P1.1-recipe-schema/implement_plan.md). 기존 정적 분석/권리/위험/실패 상태 유지, 운영 NOT_CERTIFIED. 상세 결과는 별도 근거에서 관리한다.
+
+## 2026-12-18 5R-2A 계약 검토
+[현재 source·gap 및 기존 데이터 경계](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md) 및 [legacy projection](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 원본 registry/recipes 조회 재사용, strict v1 별개. 중복 builtin/target 원장 금지, P1.3/P5 소비/정정 조건 명시. 기존 위험/실패/권리 유지.

@@ -62,3 +62,5 @@
 2026-12-18 SA-03 P1.2 확장성 중간 검토: [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md) 및 [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md). 5A exact CI 50177385991 SUCCESS, 5B-1 검증 대기. 기존 외부 원본 분석 및 권리 불변.
 
 2026-12-18 5R-1B 원본 기반 중간 재평가: [Engine/artifact](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B1-ENGINE-ARTIFACT.md), [service boundaries](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B2-SERVICE-BOUNDARIES.md), [caller boundaries](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B3-CALLER-BOUNDARIES.md). SA-03/04/05/06/07 기존 근거 보존, 22/29 정적 declaration 및 대표 실제 호출 대조. 실기·전수 variant/참고 비교 및 계획 판정 미완료, 기존 권리/실패 불변.
+
+2026-12-18 5R-2A SA-03/07/11 현재 계약 및 기존 소비 경계 대조: [P1 계약 및 최소 보강](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [Legacy 수용 및 회귀](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 고정 source의 실제 함수/제한, 새 gap ID와 owner/검증/보류, 기존 SA 증거 유지. 계획 검토만 완료, 제품/운영 인증 아님.

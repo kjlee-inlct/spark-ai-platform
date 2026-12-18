@@ -46,7 +46,7 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
     - [x] B3 [root install/switch/prepare/lifecycle/proxy 실제 caller와 29 target 정적 대조 및 기존 회귀 연결](SOURCE-FIRST-5R1B3-CALLER-BOUNDARIES.md). 구조 대조 범위 완료, 각 variant 상세/실기 및 실제 구현 연결 검증 잔여.
   - [x] 5R-1C [R-02 실제 구현 및 R-03 보존 근거·권리 비교](SOURCE-FIRST-5R1C-REFERENCE-ADOPTION.md). 계획용 비교 범위 완료; R-03 직접 조회 404/G7/B02, 신규 채택 차단 유지.
 - [ ] 5R-2 P1~P9 영향 및 관련 child 구체 계획·수용 정정, P1.2/1.3/1.4 최소 구현/대표 대상 및 원 회귀/P9 확정. P1.1 선행 정정 필요 시 기존 절차/별도 추적. 신규 Phase 착수 없음.
-  - [ ] 5R-2A P1.1/P1.2 계약 gap·기존 연결/중복·최소 변경, P1.3/1.4 구체 계획 및 대표 시험/회귀 확정.
+  - [x] 5R-2A [P1.1/P1.2 계약 gap·기존 연결/중복·최소 변경](SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4 구체 수용 및 대표 회귀](SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 계획 범위 완료, 구현 CHANGE_REQUIRED 및 5R-3 선행. 원 조건 보존.
   - [ ] 5R-2B P2~P9 영향 및 관련 child 계획·원본/참고 근거와 의존성 정정.
 - [ ] 5R-3 READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.
 
@@ -63,3 +63,5 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 2026-12-18 5R-1B3 입력 984d45a546c093120d325d23894927a1b4046bf9 / CI 50186372642 FAILURE, job 154772049265 step 3~9 SUCCESS, 10 동일 기존 mock failure, 11/12 skipped. CA01~08 구조/대표 호출 및 전체 target 집합 대조 범위 B 완료, 기존 기능을 대체하는 신규 시스템 필요성 낮음. 다음 5R-1C, 전체 5R-1 미완료. 실제 source/시험 변경 및 원본 채택 없음.
 
 2026-12-18 5R-1C 입력 3cdf002166c539183b2a96f62a205575340d018d / CI 50187592149 FAILURE, job 154776264750 step 3~9 SUCCESS, 10 기존 mock failure, 11/12 skipped. R-01/02 main 동일, R-03 main/pinned 404. 기존 CA01~08 및 신규 ds4 후보, R-02 실제 대표 소스, R-03 historical evidence/rights로 계획용 비교 범위 마감. R-03 재감사·권리/실제 채택 및 전수 실기 미완료. 다음 5R-2A. 기존 4/6, 제품·시험 변경 없음.
+
+2026-12-18 5R-2A 입력 801ec990d1506c541ea5af366c31650e798167ac / CI 50189094732 FAILURE, job 154781459574 step 3~9 SUCCESS, 10 기존 mock setup FAIL, 11/12 skipped. P1.1/1.2 실제 API/소스 및 legacy 소비 대조, P1G-01~06 및 최소 보강·P1.3/1.4 원 회귀·P9 연결, 실제 P1.1 정정 조건 기록. 5R-2A 계획 검토 완료(실제 보강/시험 미실행), 다음 5R-2B. 4/6 유지, Merge 차단.

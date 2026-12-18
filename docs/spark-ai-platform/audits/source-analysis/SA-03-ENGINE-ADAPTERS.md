@@ -83,3 +83,6 @@ SA-03 REVIEWED (P0.6-2의 엔진 공통 helper와 기존 준비 경계). 실제 
 
 ## 2026-12-18 P1.2 확장성 중간 검토
 입력 adc88b76710159f027b81375f4b932c0eb1e70aa / CI 50177385991 SUCCESS. [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md), [확장성 계획·소스 근거](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md). 공통 10연산과 family validator 분리는 양호, registry/validator 이중 등록 및 format 분기·고정 capability/resource는 보강 대상. 5B-1 구현/CI 대기, 5B-2/3 및 제3 합성 검증 잔여. 원 분석·위험/권리 불변, 운영 NOT_CERTIFIED.
+
+## 2026-12-18 5R-2A 원본 계승 계약 검토
+[실제 계약/format/Engine 및 연결 gap](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md)에 상세 보존. 기존 helper/launcher 및 권한 유지, text synthetic 계약 제한, mmproj/derived/비텍스트 및 composite 보강·보류 구분. 5R-2B/3 선행, 기존 5B-1 CI FAIL/권리·위험 보존.

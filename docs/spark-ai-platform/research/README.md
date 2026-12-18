@@ -121,3 +121,5 @@ P0.4 8/8 문서 수용 완료. 현재 통합 상태는 [CURRENT](../workflow/CUR
 2026-12-18 원본 계승·확장 및 참고 선별 반영: 기존 R/C/D 근거를 재활용하여 [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 실제 구현 판단에 연결한다. 기존 분석·권리·실패 보존.
 
 2026-12-18 5R-1C 참고 구현 비교: [상세](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1C-REFERENCE-ADOPTION.md). R-02 고정 실제 runner/recipe/registry/Forge/guard와 Alzeo 실행/등록 경계 대조. R-03 현재 접근 404 및 historical 근거/사용자 보고 MIT 허가/G7/B02 보존, 신규 채택 BLOCKED. 계획용 비교 범위 완료, 실제 구현/실행/권리 해제 아님. 다음 5R-2A.
+
+2026-12-18 5R-2A [P1 계약 및 최소 보강](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [실제 계승 수용 계획](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 원본·참고 비교를 P1 gap/대표 시험·후속 책임에 연결, 채택·실행 없음. 다음 5R-2B.

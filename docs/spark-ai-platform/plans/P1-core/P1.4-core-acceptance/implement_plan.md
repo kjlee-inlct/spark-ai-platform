@@ -61,3 +61,6 @@ SA01-F16→RC-07/LG-03/04, SA01-F25→RC-07/09/EA-03/05/11/12/LG-04, SA04-F10→
 
 ## 계승 기반 재평가 선행 (2026-12-18)
 [5R](../P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)와 P1.3 실제 연결을 반영해 22/29/CA01~08 기존 동작 및 서비스/실행 유형 대표 수용·명시 보류를 대조한다. 기존 두 fixture/29 그룹/원 variant는 하한으로 보존, 추가 수용은 실제 차이와 안정 ID/P9 연결. 합성 PASS를 운영 지원으로 승격 금지. P1.3 통합 및 READY 이후 착수.
+
+### 5R-2A 구체 인계 (계획, 기존 TODO 유지)
+[계승 연결 및 수용/P9](../P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md) 4절 적용. 원 29그룹/두 fixture/10연산/9모듈/22·29·8·9 하한, 원 manifest·이관 및 기존 회귀를 보존하면서 5C 제3 합성 format/Engine, plugin exact version, CA별 대표 typed projection/receipt mismatch 및 기존 권리·실패를 추가 연결. P1.3 통합 이후만 착수, 실제 검증 NOT_RUN.

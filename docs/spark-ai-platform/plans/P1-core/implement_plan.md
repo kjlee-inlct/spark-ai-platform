@@ -66,3 +66,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 ## 원본 계승 우선 실행 검토 (2026-12-18)
 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 lane_registry/recipes/engine helpers/systemd와 CA01~08 및 신규 계약/등록의 중복·연결; P1.1 통합 이력 보존, P1.2 5R 선행. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
+
+5R-2A 실제 P1 계약/계승 연결 검토: [gap/최소 보강](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4 수용](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 기존 P1.1 DONE 및 원 RC, EA, LG 29그룹/22·29·8 하한 보존. 실제 구현 CHANGE_REQUIRED; P1.2 5R-2B/3 및 순차 통합 선행.

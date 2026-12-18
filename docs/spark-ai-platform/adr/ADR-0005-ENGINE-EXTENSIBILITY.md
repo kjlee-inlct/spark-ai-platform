@@ -16,3 +16,6 @@ Engine의 등장·지원 종료 빈도가 높다. family별 분기가 상위 Run
 
 ## 2026-12-18 원본 계승 기반 재평가 (CHANGE_REQUIRED)
 확장성 목표는 유지하되 [ADR-0001](ADR-0001-ALZEO-BASE.md) 및 [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에서 실제 CA01~08/기존 registry·launcher·artifact·서비스 책임과의 연결/중복을 먼저 검토한다. 5B-2/3·5C 구체 구현/선정은 판정 전 보류. SGLang은 유력한 원본 후보이지 단독 검토 또는 즉시 구현 확정 아님. 5B-1 실제 CI 실패/기존 EA와 확장 수용 조건 보존. 기존 권리/운영 승인 불변.
+
+### 5R-2A 계획 보강 (2026-12-18)
+[실제 계약 대조](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md)의 P1G-01~06. 기존 strict v1 identity/common guards 유지, format handler는 trusted 등록·모든 reparse/verify policy 동일, service kind와 family 및 실제 실행 권한 분리, 기존 helper/registry/authority 재사용 우선. CA01 SGLang 자체 합성 후보 및 별도 synthetic-only format을 원 5C 목표에 연결. non-text/복합 실제 실행 및 schema 수정은 기존 승인/버전·정정 절차. 5R-3 전 보류, 설계 변경 실제 수용 아님.
