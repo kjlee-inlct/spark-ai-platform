@@ -1,6 +1,6 @@
 # P1.2 5B-2 — Trusted Format Handler 구현 근거
 
-상태 IN_PROGRESS / SOURCE_ONLY / 로컬 핵심 시험 PASS, exact platform-ci 대기 / 2026-12-18. [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md), [5R-3](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md), [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md), [RECIPE](../../contracts/RECIPE.md), [ENGINE](../../contracts/ENGINE.md). 공식 4/6, PR #11 Draft. 착수 head 6d904b6ec2ac2bd3d758234f5022979e37fe0907, tree 3e1bae6dc64719a95d08841b81bec12f2325330b, [CI 50235468684](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50235468684) SUCCESS, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c(27 ahead/0 behind).
+상태 DONE(5B-2 SOURCE_ONLY) / 로컬 및 exact platform-ci PASS / 2026-12-18. [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md), [5R-3](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md), [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md), [RECIPE](../../contracts/RECIPE.md), [ENGINE](../../contracts/ENGINE.md). 공식 4/6, PR #11 Draft. 착수 head 6d904b6ec2ac2bd3d758234f5022979e37fe0907, tree 3e1bae6dc64719a95d08841b81bec12f2325330b, [CI 50235468684](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50235468684) SUCCESS, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c(27 ahead/0 behind).
 
 ## 1. 실제 입력·원본 계승 대조
 | 고정 입력 경로 | blob | 결정 |
@@ -42,3 +42,8 @@ tests/unit/test_recipe_formats.py:
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -q`: 46/46 OK.
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_engine*.py' -q`: 6/6 OK.
 - 전체 110 methods PASS(고유 suite별 합산); 전체 저장소 회귀 아님. remote exact platform-ci 대기, 5B-2 체크 미체크. P1.1 DONE/원 RC·64 variants/EA-01~12 및 5D 원장 조건 유지, P9 actual NOT_RUN, 운영 NOT_CERTIFIED. 실제 engine, 네트워크, 모델/이미지, 서비스, 장비/삭제/배포 없음.
+
+## 4. 원격 exact 검증 및 수용
+구현 head e473dbdc19baac368f7901b6dce264c82db59e96, tree de3ab174dfb46ea276594a70c8f5dbd6a1859df6, [CI 50245164717](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50245164717) SUCCESS, policy job 154966934534 step 3~12 SUCCESS; Recipe 58/58(기존 48+신규 10), Engine 46/46, 교차 계약 6/6, 문법 PASS. history-evidence/p03-runner-probe skipped.
+- 18 files(신규 3/수정 15; 제품 4, 관련 시험 1, 영구 문서 13), 직접 기존 두 engine adapter/extension, 기존 시험/fixture·workflow 변경 0. 새 합성 format test의 의미는 독립 format registration 검증뿐이며 5C 제3 실제 합성 adapter의 전체 수용을 대체하지 않음.
+- 5B-2 DONE(P1G-02), 기존 5R/5B-1 및 P1.1 DONE 유지. 다음 5B-3 한정 READY(마감 문서 exact CI/최신 delta 확인 후). P1G-04 공통 9 capability/14 units 및 immutable identity 유지, 실제 동일 의미만 공통화하고 새 unit/공통 의미 필요 시 버전·ADR/회귀 검토. non-text/GMU/PLE/ATS를 동일 의미로 치환 금지. 5C/5D/6 원 조건, P9 actual NOT_RUN, 운영 NOT_CERTIFIED, Draft 및 Merge 보류, 공식 4/6.
