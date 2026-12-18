@@ -1,5 +1,9 @@
 """Explicit plugin registration, exact versions and safe retirement."""
+import builtins
+import importlib
 import json
+import socket
+import subprocess
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -142,10 +146,11 @@ class PluginCatalogTests(unittest.TestCase):
             self.assertNotIn("private detail", repr(result))
 
     def test_catalog_does_not_import_or_execute_plugin_by_name(self):
-        with patch("importlib.import_module", side_effect=AssertionError("dynamic import")) as imp, \
-             patch("subprocess.Popen", side_effect=AssertionError("process")) as proc, \
-             patch("socket.socket", side_effect=AssertionError("network")) as net, \
-             patch("builtins.open", side_effect=AssertionError("file access")) as io:
+        # Patch pre-imported objects: string targets use importlib during mock setup.
+        with patch.object(importlib, "import_module", side_effect=AssertionError("dynamic import")) as imp, \
+             patch.object(subprocess, "Popen", side_effect=AssertionError("process")) as proc, \
+             patch.object(socket, "socket", side_effect=AssertionError("network")) as net, \
+             patch.object(builtins, "open", side_effect=AssertionError("file access")) as io:
             self.assertEqual(self.catalog.resolve(self.desc["vllm"]).status, ResultStatus.OK)
             self.assertEqual(self.parse("llamacpp", self.catalog).status, ResultStatus.OK)
             self.assertEqual(self.catalog.resolve(replace(self.desc["vllm"], family="unregistered")).status,

@@ -1,6 +1,6 @@
 # P1.2 5R — 원본 계승 우선 개발 중간 재평가
 
-상태: IN_PROGRESS (규칙/재평가 준비, 상세 검토 미완료) / SOURCE_ONLY / 2026-12-18 사용자 지시. 입력 3bacda72be77a5db8ad34aa2de05abd63ad8b9af, tree e0a686801657d8196c26101fc0f92c1596f71dae; PR #11 Draft, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c; 4/6. [상위 계획](implement_plan.md), [확장성](ENGINE-EXTENSIBILITY.md), [ADR-0001](../../../adr/ADR-0001-ALZEO-BASE.md), [ADR-0005](../../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md), [자율 개발 3절](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
+상태: IN_PROGRESS (5R-3 종합 판정 및 5B-1 시험 정정, exact CI 대기) / SOURCE_ONLY / 2026-12-18 사용자 지시. 입력 3bacda72be77a5db8ad34aa2de05abd63ad8b9af, tree e0a686801657d8196c26101fc0f92c1596f71dae; PR #11 Draft, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c; 4/6. [상위 계획](implement_plan.md), [확장성](ENGINE-EXTENSIBILITY.md), [ADR-0001](../../../adr/ADR-0001-ALZEO-BASE.md), [ADR-0005](../../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md), [자율 개발 3절](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
 
 ## 목적·근거
 Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개발 출발점으로 삼고 참고 R-02/R-03 기능을 선별 반영한다. 기존 P0 분석/권리/안전/실패 및 P1.1 통합과 P1.2 체크 1~4/5A PASS를 보존한다. 전체 재작성/무조건 KEEP/모든 Engine 즉시 구현 금지. [D-03](../../../research/decisions/SOURCE-REUSE-CANDIDATES.md), [F01~F12](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [SA](../../../audits/source-analysis/README.md), [R/C/D](../../../research/README.md), [통합 매트릭스](../../../INTEGRATION-MATRIX.md). 현재 두 synthetic Adapter/PluginCatalog는 기존 Lane 기능 연결의 증거가 아니며 P1.3 선언 보존/P1.4 두 fixture 수용 범위와 실제 CA 요구 사이 차이를 검토한다.
@@ -34,7 +34,7 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 | P8 | installer/update/uninstall/diagnosis/backup 및 recovery |
 | P9 | 기존 시험 자산 및 신규/참고 커버리지, 실제 승인과 원 이관 조건 |
 
-상위 계획 비교에서 검토 범위 식별, 개별 child 전체 적합성/구체 변경은 TODO. 현재 Phase/Task ID/의존성/원 수용 조건 유지, 후속 조기 구현 금지.
+상위 계획 비교로 범위를 식별한 초기 기록. 이후 관련 37/37 child 계획 검토 완료(구현 TODO). 현재 Phase/Task ID/의존성/원 수용 조건 유지, 후속 조기 구현 금지.
 
 ## 내부 순서 (공식 6개 유지)
 - [x] 5R-0 Agent 규칙/정책/템플릿/ADR/상위 계획·상태 동기화, 문서 검토 및 실제 CI 결과 기록. 정책·활성 계획/Architecture·ADR·연구·P1~P9 상위 계획 반영. 문서/경로/구조 검사 PASS 관측(아래 정확 CI), 전체 CI FAIL; 5B-1 기존 실패는 별도 차단으로 보존. 최종 문서 번호 정정 head 8be8d2f9e15f5a400b28596a30b4a54f861aac22 / CI 50182285806 문서 step 3~5 SUCCESS, 전체 FAIL. 5R-0 문서 반영 범위 완료(제품 수용 아님). 상세 평가 전 제품 구현 보류.
@@ -52,7 +52,7 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
     - [x] 5R-2B2 [P4 Gateway](SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5 Registry](SOURCE-FIRST-5R2B2-P5-REGISTRY.md): 9/9 child 계획, project 24/24 + external 12/12 고정 참조 일치; 원 그룹/권한/수용 유지. 구현 TODO.
     - [x] 5R-2B3 [P6 Lab](SOURCE-FIRST-5R2B3-P6-LAB.md)/[P7 Cockpit](SOURCE-FIRST-5R2B3-P7-COCKPIT.md): 9/9 child 계획, project 39/39 + Studio 16/16 고정 참조 일치, 원 104/90 그룹/권리/수용 유지. 구현 TODO.
     - [x] 5R-2B4 [P8 Release](SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9 Validation](SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 10/10 child 계획, 68/72 참조 일치·4 변경 참조 대조, 원 572/134 그룹/권리/수용 유지. 구현 TODO.
-- [ ] 5R-3 READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.
+- [ ] 5R-3 [종합 판정](SOURCE-FIRST-5R3-DISPOSITION.md): CHANGE_REQUIRED, 시험 정정 exact CI 대기. READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.
 
 ## 실제 CI 제한
 [50178988604](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50178988604) FAILURE, policy job 154746591564 step 9 Recipe 48/48 OK, step 10 Engine Ran 46 failures=1, 45/46; step 11/12 skipped. test_catalog_does_not_import_or_execute_plugin_by_name: importlib.import_module mock이 이후 patch getter(pkgutil.resolve_name)를 차단해 AssertionError: dynamic import; 본문 제품 검증 미실행. 원 실패 보존, 소유 시험 구성 정정 및 exact rerun 필요. 문서 작업에서 코드/시험 정정하지 않음. Merge 차단, 실제 Engine/GB10/운영 NOT_RUN/NOT_CERTIFIED. 현재 4/6, 상세 검토 전 후속 구현 보류.
