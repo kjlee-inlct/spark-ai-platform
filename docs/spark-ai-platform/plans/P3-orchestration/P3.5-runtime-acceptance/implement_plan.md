@@ -44,3 +44,6 @@ OA groups augment, not replace 52 originals. Full P9.1/2 all variants; P9.3 sepa
 [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md), [자율 전환](../../../workflow/AUTONOMOUS-DEVELOPMENT.md), [권리](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [차단](../../../audits/P0.8-BLOCKER-DISPOSITION.md). All original F02/F03/F04/F06 and G1~G8 conditions retained, R09/G7, B01/B02/B03/B08 excluded, R-03 restore UNKNOWN. Existing risk REVIEW/NOT_RUN. P3 no second runtime authority, no multi-resident/actual privilege activation, optional integrations deferred. Record defect/effect/ownership and fix impacted source before actual acceptance; Git owned non-force revert only; actual DB migration/service/restore separate P8/P9 approval. Actual P3 TODO and P4 actual READY not granted by this plan. Next planning P0.8-5.4 P4.1 Native Gateway.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
+[원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). 원 52+10 및 P1/P2 이관 유지. legacy boundary, durable ambiguity/ownership/lease/abort/member/TTL, no bypass 대표 회귀 및 P4 consume 계약 READY 평가. 시험/권리/실패 보존. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.

@@ -85,3 +85,5 @@ P08-C01/R01-DELTA-05: EA-02/03/05/11 media capability/UNKNOWN/UNSUPPORTED, no ra
 [체크 1~2 진행 이력](PLAN-HISTORY-01.md), [체크 3~4 진행 이력](PLAN-HISTORY-02.md). 현재 체크 4 DONE, 5A PASS, 5B-1 CI FAIL, 5R 선행. [확장성 보강](ENGINE-EXTENSIBILITY.md). [5A 근거](../../../evidence/P1.2/2026-12-18-CROSS-FAMILY-CONTRACT.md).
 
 5R-2A 계획 검토 완료: [계약/최소 보강](SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4·P9 수용 계획](SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 다음 5R-2B, 이후 5R-3; 5B-1 FAIL/4/6 및 5B-2/3·5C 구현 보류 유지.
+
+5R-2B1 [P2](SOURCE-FIRST-5R2B1-P2-RESOURCES.md)/[P3](SOURCE-FIRST-5R2B1-P3-RUNTIME.md) 9/9 child 계획 검토 완료. 다음 5R-2B2 P4/P5, 전체 5R-2B/5R-2 미완료, 5R-3 및 5B-1 정정·후속 구현 보류.
