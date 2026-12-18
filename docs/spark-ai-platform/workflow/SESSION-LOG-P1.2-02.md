@@ -18,3 +18,7 @@
 ## 2026-12-18 5B-2 수용 및 다음 내부 단계
 - 구현 head e473dbdc19baac368f7901b6dce264c82db59e96, tree de3ab174dfb46ea276594a70c8f5dbd6a1859df6, [CI 50245164717](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50245164717) SUCCESS, policy job 154966934534 step 3~12 SUCCESS; Recipe 58/58(기존 48+신규 10), Engine 46/46, 교차 계약 6/6, 문법 PASS. history-evidence/p03-runner-probe skipped.
 - 5B-2 DONE / P1G-02, 공식 4/6. 다음 5B-3 한정 READY(마감 문서 exact CI 및 최신 delta 확인). P1G-04 9 core capability/14 resource units 및 identity 보존·일치 의미만 공유; 새 의미/비텍스트/GMU/PLE/ATS 강제 없음. 나머지 5C/5D/6 원 조건 및 R-03/G7/B02, ds4 DEFER, P9 actual NOT_RUN·운영 NOT_CERTIFIED, PR Draft 및 Merge 보류. 최종 문서 commit exact CI는 push 후 확인.
+
+## 2026-12-18 5B-3 공통/선택적 Capability/Resource 구현
+- 입력 7e4d5d8bc51400b16e42b29bc6c4d17ee584bdf5, tree 300210f143b7de4af7412bdd76a0d87f30b6a106, CI 50245419760 SUCCESS, develop 대비 29 ahead/0 behind. [구현 근거](../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md).
+- common 9/14 그대로, exact namespace/key 및 bounded typed optional profile, declaration identity와 state/provenance 검증; 두 기존 adapter의 동일 profile match만 공유. 4 source 수정, 신규 단위시험 파일/10 method, 기존 schema/flags/Fixture/원 시험/workflow 변경 없음. 로컬 58/56/6(120 methods) PASS; 신규 시험 fixture 필드 착오 2회 정정 기록. exact CI 대기, 5B-3 미체크 / 4/6, 5C/5D/6·Merge 보류.

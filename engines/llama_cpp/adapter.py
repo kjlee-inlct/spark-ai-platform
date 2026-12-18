@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from core.contracts.engine import (
     BackendKind, CapabilityMatrix, DiscoveryResult, EngineDescriptor, EngineValidatedRecipe,
-    EstimateState, ExpectedIdentity, GenerationEvidence, HealthEvidence, LaunchPlan,
+    ExpectedIdentity, GenerationEvidence, HealthEvidence, LaunchPlan,
     MetricSample, Observation, PlanScope, ResourceEstimate, SampleTime, StopPlan, StopReason,
     build_stop_plan, build_synthetic_launch_plan, descriptor_from_recipe, failure, require,
     validate_engine_recipe,
@@ -16,7 +16,10 @@ from core.contracts.engine_ports import (
 )
 from core.contracts.identity import ArtifactCheck, ValidatedRecipe
 from core.contracts.recipe import Result, ResultStatus, ValidationPolicy
-from engines.base import collect_metrics, discover_engine, generation_probe, health_probe, observe_engine
+from engines.base import (
+    collect_metrics, discover_engine, generation_probe, health_probe,
+    match_declared_resource_profile, observe_engine,
+)
 
 from .extension import EXTENSIONS, FAMILY, FLAGS, MATRIX, VERSION, launch_tokens, validate_extension
 
@@ -60,29 +63,9 @@ class LlamaCppAdapter:
                            profile: tuple[ResourceEstimate, ...]) -> Result[tuple[ResourceEstimate, ...]]:
         # Total context and slot count are separate declarations. Do not infer
         # per-slot capacity, GPU allocation or draft/KV memory from GGUF bytes.
-        if (type(validated) is not EngineValidatedRecipe
-                or validated.descriptor != self.descriptor):
-            return failure(ResultStatus.INVALID, "LLAMACPP_ESTIMATE_INPUT")
-        try:
-            declared = descriptor_from_recipe(validated.recipe)
-            if (declared.status is not ResultStatus.OK or declared.value != self.descriptor
-                    or not validate_extension(validated.recipe.body)
-                    or type(profile) is not tuple
-                    or not all(type(x) is ResourceEstimate for x in profile)):
-                return failure(ResultStatus.INVALID, "LLAMACPP_ESTIMATE_INPUT")
-            values = validated.recipe.body.fields["resources"]["estimates"]
-            if len(profile) != len(values) or {x.name for x in profile} != set(values):
-                return failure(ResultStatus.UNKNOWN, "LLAMACPP_PROFILE_INCOMPLETE")
-            for item in profile:
-                row = values[item.name]
-                state = (EstimateState.ESTIMATED if row["state"] == "estimated"
-                         else EstimateState.UNAVAILABLE)
-                if (item.value, item.unit, item.source_id, item.state) != (
-                        row["value"], row["unit"], row["source_id"], state):
-                    return failure(ResultStatus.INVALID, "LLAMACPP_PROFILE_MISMATCH")
-            return Result(ResultStatus.OK, tuple(sorted(profile, key=lambda x: x.name)))
-        except (AttributeError, KeyError, TypeError, ValueError):
-            return failure(ResultStatus.INVALID, "LLAMACPP_ESTIMATE_INPUT")
+        return match_declared_resource_profile(
+            validated, self.descriptor, profile, validate_extension, "LLAMACPP",
+        )
 
     def build_launch_plan(self, validated: EngineValidatedRecipe, artifact_check: Result[ArtifactCheck],
                           scope: PlanScope, policy: ValidationPolicy) -> Result[LaunchPlan]:

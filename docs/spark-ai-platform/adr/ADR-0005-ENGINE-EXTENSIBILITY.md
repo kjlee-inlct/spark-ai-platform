@@ -22,3 +22,6 @@ Engine의 등장·지원 종료 빈도가 높다. family별 분기가 상위 Run
 
 ### 5B-2 구체 구현 결정
 [실제 근거](../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md). 기존 형식 분기 제거를 위해 immutable exact scope/format handler registry를 trusted ValidationPolicy의 trailing optional 필드로 주입. v1 built-ins 동일, 동일 이름 교체 차단, 미등록/metadata bound fail closed. 공통 identity/stream/hash/close 유지. 명시 registry snapshot은 manifest 및 ArtifactCheck에 transient 참조로 연결하고 재parse/verify/revision/plan 동일 정책 검증; digest/schema 불변. 신규 format의 실제 제3 engine 및 기존 engine 수정 없는 추가/폐기 검증은 5C. 실제 R-01/02/03 추가 채택과 composite schema 변경 없음.
+
+### 5B-3 구체 구현 결정
+[근거](../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md). 기존 core 9 capability/14 unit 및 10 operations/Recipe v1 유지. 선택적 schema는 CapabilityMatrix의 trailing immutable extensions, exact descriptor/kind/version과 bounded typed fields(공통 이름 충돌 금지). optional declaration profile 별도 타입 및 exact identity; 불명/미등록/누락 fail closed, 측정·운영 권한 아님. 실제 동일한 두 adapter profile 비교만 engines/base.py에 공유(독립 validator·기존 오류 code 유지). 실제 제3 adapter/format 통합 5C, 비텍스트/복합/새 공통 의미 및 운영 근거 후속 계약/검증.

@@ -95,6 +95,9 @@ def descriptor_from_recipe(recipe: ValidatedRecipe) -> Result[EngineDescriptor]:
         return failure(ResultStatus.INVALID, "ENGINE_DESCRIPTOR_INVALID")
 
 
+MAX_OPTIONAL_ENTRIES = 64
+
+
 class Support(StrEnum):
     SUPPORTED = "SUPPORTED"
     UNSUPPORTED = "UNSUPPORTED"
@@ -106,6 +109,9 @@ class CapabilityMatrix:
     kind: str
     version: int
     entries: tuple[tuple[str, Support], ...]
+    # Optional, explicitly selected family/version-bound descriptions. They do
+    # not change the nine required common entries or the v1 Recipe body.
+    extensions: tuple[EngineCapabilityExtension, ...] = ()
 
     def __post_init__(self):
         require(is_id(self.kind) and is_uint(self.version) and self.version > 0,
@@ -116,6 +122,23 @@ class CapabilityMatrix:
         names = tuple(name for name, _ in self.entries)
         require(len(names) == len(CAPABILITIES) and set(names) == set(CAPABILITIES),
                 "CAPABILITY_COVERAGE")
+        require(type(self.extensions) is tuple
+                and len(self.extensions) <= MAX_OPTIONAL_ENTRIES
+                and all(type(item) is EngineCapabilityExtension for item in self.extensions),
+                "CAPABILITY_EXTENSION_TYPE")
+        keys = tuple(item.key for item in self.extensions)
+        require(len(set(keys)) == len(keys)
+                and len({key.descriptor for key in keys}) <= 1,
+                "CAPABILITY_EXTENSION_SCOPE")
+
+    def extension(self, key: EngineExtensionKey) -> Result[EngineCapabilityExtension]:
+        """Only an exact descriptor / namespace / schema version is selected."""
+        if type(key) is not EngineExtensionKey:
+            return failure(ResultStatus.INVALID, "EXTENSION_KEY")
+        value = next((item for item in self.extensions if item.key == key), None)
+        if value is None:
+            return failure(ResultStatus.UNKNOWN, "CAPABILITY_EXTENSION_UNKNOWN")
+        return Result(ResultStatus.OK, value)
 
     def demand(self, name: str) -> Result[Support]:
         state = next((v for k, v in self.entries if k == name), None)
@@ -211,6 +234,152 @@ class ResourceEstimate:
         else:
             require(is_uint(self.value, 10000 if self.name == "gmu" else INT_MAX),
                     "RESOURCE_VALUE")
+
+
+# The optional profile plane is deliberately independent of the v1 resource
+# estimate tuple. No family-specific name or unit is admitted into that tuple.
+
+
+@dataclass(frozen=True, slots=True)
+class EngineExtensionKey:
+    descriptor: EngineDescriptor
+    kind: str
+    version: int
+
+    def __post_init__(self):
+        require(type(self.descriptor) is EngineDescriptor and is_id(self.kind)
+                and is_uint(self.version) and self.version > 0, "EXTENSION_KEY")
+
+
+class ExtensionResourceUnit(StrEnum):
+    BYTES = "bytes"
+    BASIS_POINTS = "basis_points"
+    THREADS = "threads"
+
+
+@dataclass(frozen=True, slots=True)
+class ExtensionResourceSpec:
+    name: str
+    unit: ExtensionResourceUnit
+
+    def __post_init__(self):
+        require(is_id(self.name) and self.name not in RESOURCE_UNITS
+                and self.name not in CAPABILITIES
+                and type(self.unit) is ExtensionResourceUnit, "EXTENSION_RESOURCE_SPEC")
+
+
+@dataclass(frozen=True, slots=True)
+class EngineCapabilityExtension:
+    """Trusted adapter's namespaced optional capability and resource schema.
+
+    The key includes the exact descriptor (family, adapter version, platform,
+    backend identity), kind and extension schema version, not just a name.
+    A declaration of support is not observed compatibility or run authority.
+    """
+    key: EngineExtensionKey
+    capabilities: tuple[tuple[str, Support], ...] = ()
+    resources: tuple[ExtensionResourceSpec, ...] = ()
+
+    def __post_init__(self):
+        require(type(self.key) is EngineExtensionKey
+                and type(self.capabilities) is tuple and type(self.resources) is tuple
+                and 0 < len(self.capabilities) + len(self.resources) <= MAX_OPTIONAL_ENTRIES
+                and all(type(item) is tuple and len(item) == 2 and is_id(item[0])
+                        and item[0] not in CAPABILITIES and item[0] not in RESOURCE_UNITS
+                        and type(item[1]) is Support for item in self.capabilities)
+                and all(type(item) is ExtensionResourceSpec for item in self.resources),
+                "CAPABILITY_EXTENSION_SCHEMA")
+        names = tuple(name for name, _ in self.capabilities) + tuple(
+            item.name for item in self.resources)
+        require(len(set(names)) == len(names), "CAPABILITY_EXTENSION_DUPLICATE")
+
+    def demand(self, name: str) -> Result[Support]:
+        if not is_id(name):
+            return failure(ResultStatus.INVALID, "EXTENSION_CAPABILITY_NAME")
+        state = next((value for key, value in self.capabilities if key == name), None)
+        if state is Support.SUPPORTED:
+            return Result(ResultStatus.OK, state)
+        if state is Support.UNSUPPORTED:
+            return failure(ResultStatus.UNSUPPORTED, "CAPABILITY_UNSUPPORTED")
+        return failure(ResultStatus.UNKNOWN, "CAPABILITY_UNKNOWN")
+
+
+@dataclass(frozen=True, slots=True)
+class ExtensionResourceEstimate:
+    name: str
+    value: int | None
+    unit: ExtensionResourceUnit
+    source_id: str
+    state: EstimateState
+    sampled_at: SampleTime
+    assumption_id: str
+
+    def __post_init__(self):
+        require(is_id(self.name) and self.name not in RESOURCE_UNITS
+                and self.name not in CAPABILITIES and type(self.unit) is ExtensionResourceUnit,
+                "EXTENSION_RESOURCE_UNIT")
+        require(is_id(self.source_id) and is_id(self.assumption_id)
+                and type(self.sampled_at) is SampleTime and type(self.state) is EstimateState,
+                "RESOURCE_PROVENANCE")
+        if self.state is EstimateState.UNAVAILABLE:
+            require(self.value is None, "RESOURCE_UNKNOWN_VALUE")
+        else:
+            require(is_uint(self.value, 10000 if self.unit is ExtensionResourceUnit.BASIS_POINTS
+                            else INT_MAX), "RESOURCE_VALUE")
+
+
+@dataclass(frozen=True, slots=True)
+class ExtensionResourceProfile:
+    """Injected optional declaration profile, never a common resource tuple."""
+    key: EngineExtensionKey
+    identity: ExpectedIdentity
+    estimates: tuple[ExtensionResourceEstimate, ...]
+
+    def __post_init__(self):
+        require(type(self.key) is EngineExtensionKey
+                and type(self.identity) is ExpectedIdentity
+                and self.identity.engine_digest == self.key.descriptor.engine_digest
+                and self.identity.plan_digest is None
+                and type(self.estimates) is tuple
+                and len(self.estimates) <= MAX_OPTIONAL_ENTRIES
+                and all(type(item) is ExtensionResourceEstimate for item in self.estimates),
+                "EXTENSION_PROFILE_INPUT")
+        require(len({item.name for item in self.estimates}) == len(self.estimates),
+                "EXTENSION_PROFILE_DUPLICATE")
+
+
+def validate_extension_resources(
+    matrix: CapabilityMatrix, key: EngineExtensionKey, expected: ExpectedIdentity,
+    profile: ExtensionResourceProfile,
+) -> Result[tuple[ExtensionResourceEstimate, ...]]:
+    """Check exact optional schema and declaration identity, not resource sizing.
+
+    The caller supplies the already validated declaration identity; this does
+    not prove estimates, freshness, reservation or runtime compatibility.
+    Measured operational evidence belongs to a later observation contract.
+    """
+    if (type(matrix) is not CapabilityMatrix or type(key) is not EngineExtensionKey
+            or type(expected) is not ExpectedIdentity or expected.plan_digest is not None
+            or expected.engine_digest != key.descriptor.engine_digest
+            or type(profile) is not ExtensionResourceProfile):
+        return failure(ResultStatus.INVALID, "EXTENSION_PROFILE_INPUT")
+    if profile.key != key or profile.identity != expected:
+        return failure(ResultStatus.STALE, "EXTENSION_PROFILE_IDENTITY")
+    found = matrix.extension(key)
+    if found.status is not ResultStatus.OK:
+        return Result(found.status, issue=found.issue)
+    specs = {item.name: item.unit for item in found.value.resources}
+    if not specs:
+        return failure(ResultStatus.UNKNOWN, "EXTENSION_RESOURCES_UNKNOWN")
+    names = {item.name for item in profile.estimates}
+    if names - set(specs):
+        return failure(ResultStatus.UNSUPPORTED, "EXTENSION_RESOURCE_UNREGISTERED")
+    if names != set(specs):
+        return failure(ResultStatus.UNKNOWN, "EXTENSION_PROFILE_INCOMPLETE")
+    if any(item.unit is not specs[item.name] or item.state is EstimateState.MEASURED
+           for item in profile.estimates):
+        return failure(ResultStatus.INVALID, "EXTENSION_PROFILE_MISMATCH")
+    return Result(ResultStatus.OK, tuple(sorted(profile.estimates, key=lambda item: item.name)))
 
 
 class Presence(StrEnum):

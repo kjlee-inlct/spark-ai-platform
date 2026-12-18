@@ -5,15 +5,17 @@ from dataclasses import dataclass
 from typing import Callable, Generic, TypeVar
 
 from core.contracts.engine import (
-    DiscoveryResult, EngineDescriptor, ExpectedIdentity, GenerationEvidence, HealthEvidence,
-    MetricSample, Observation, Presence, SampleTime, failure, freshness, is_id, is_uint,
+    DiscoveryResult, EngineDescriptor, EngineValidatedRecipe, EstimateState, ExpectedIdentity,
+    GenerationEvidence, HealthEvidence,
+    MetricSample, Observation, Presence, ResourceEstimate, SampleTime, descriptor_from_recipe,
+    failure, freshness, is_id, is_uint,
     match_generation, require,
 )
 from core.contracts.engine_ports import (
     CancellationToken, Clock, Deadline, DiscoveryReader, InventoryReader, MetricReader,
     ProbeReply, ProbeRequest, ProbeTransport,
 )
-from core.contracts.recipe import Result, ResultStatus, parse_strict_json
+from core.contracts.recipe import RecipeBody, Result, ResultStatus, parse_strict_json
 
 T = TypeVar("T")
 
@@ -38,6 +40,41 @@ class AdapterRegistry(Generic[T]):
             if (f, v) == (family, version):
                 return Result(ResultStatus.OK, adapter)
         return failure(ResultStatus.UNSUPPORTED, "ADAPTER_UNREGISTERED")
+
+
+def match_declared_resource_profile(
+    validated: EngineValidatedRecipe, descriptor: EngineDescriptor,
+    profile: tuple[ResourceEstimate, ...], validator: Callable[[RecipeBody], bool],
+    error_prefix: str,
+) -> Result[tuple[ResourceEstimate, ...]]:
+    """Shared exact declaration/profile comparison; no cross-family inference.
+
+    Concrete adapters supply their existing independent validator and fixed
+    error prefix. Do not interpret context, slots, GMU or memory here.
+    """
+    if (type(validated) is not EngineValidatedRecipe
+            or validated.descriptor != descriptor):
+        return failure(ResultStatus.INVALID, error_prefix + "_ESTIMATE_INPUT")
+    try:
+        declared = descriptor_from_recipe(validated.recipe)
+        if (declared.status is not ResultStatus.OK or declared.value != descriptor
+                or not validator(validated.recipe.body)
+                or type(profile) is not tuple
+                or not all(type(item) is ResourceEstimate for item in profile)):
+            return failure(ResultStatus.INVALID, error_prefix + "_ESTIMATE_INPUT")
+        values = validated.recipe.body.fields["resources"]["estimates"]
+        if len(profile) != len(values) or {item.name for item in profile} != set(values):
+            return failure(ResultStatus.UNKNOWN, error_prefix + "_PROFILE_INCOMPLETE")
+        for item in profile:
+            row = values[item.name]
+            state = (EstimateState.ESTIMATED if row["state"] == "estimated"
+                     else EstimateState.UNAVAILABLE)
+            if (item.value, item.unit, item.source_id, item.state) != (
+                    row["value"], row["unit"], row["source_id"], state):
+                return failure(ResultStatus.INVALID, error_prefix + "_PROFILE_MISMATCH")
+        return Result(ResultStatus.OK, tuple(sorted(profile, key=lambda item: item.name)))
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return failure(ResultStatus.INVALID, error_prefix + "_ESTIMATE_INPUT")
 
 
 def _boundary(deadline: Deadline, clock: Clock, cancel: CancellationToken | None) -> Result[SampleTime]:
