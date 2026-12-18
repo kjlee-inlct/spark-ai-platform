@@ -26,3 +26,6 @@
 ## 2026-12-18 5B-3 수용 및 다음 내부 단계
 - 구현 head e020a87785ef35d1c184e556bd8aaf7c21e59a78, tree 5bf9ed186883ff51f83967f9c62cbb7f2adb072f, [CI 50246890205](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50246890205) SUCCESS, policy job 154972570508 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56(기존 46+신규 10), 교차 계약 6/6, 문법 PASS. history-evidence/p03-runner-probe skipped.
 - 5B-3 DONE / P1G-04, 공식 4/6. 다음 5C 한정 READY(마감 문서 exact CI/최신 delta 확인). CA01 자체 합성 SGLang text 및 독립 synthetic-only format, 기존 Core 및 두 Engine 소스/Fixture 변경 없이 추가, optional profile/identity·catalog version/retire·receipt 시험. 5D/6 원 조건 및 R-03/G7/B02, ds4 DEFER, P9 actual NOT_RUN·운영 NOT_CERTIFIED, Draft/Merge 보류. 마감 문서 자체 CI는 push 후 확인.
+
+## 2026-12-18 5C 제3 자체 합성 Engine/Format 구현
+- 입력 ef82939c99dd893e1334cd59aaaed32f9f9ddd81 / tree bd9d73769b364c7a87272c7dd3b6595e91503f26 / CI 50247086546 SUCCESS, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c. 신규 5 source/3 fixture/1 contract test (8 methods), 로컬 58/56/14 PASS; golden 4종 SHA-256 독립 재계산 일치. [근거](../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md). 기존 Core/Engine/Fixture/test/workflow 수정 없음. exact CI 대기, 5C 미체크, 4/6, 5D/6·Merge 및 운영 보류.

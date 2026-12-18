@@ -1,0 +1,21 @@
+{
+  "recipe_digest": "sha256:2fb5e9afd35c475ae02fccdbca603ca81a8e924729cd2837b8ce53c5973230bd",
+  "engine_digest": "sha256:08c0fa9567ca73a1e3d7a0c5caa3f8ecf8392197599b2a29720dde2f1bf99c13",
+  "model_manifest_digest": "sha256:62f0c1d47e09adca2f3c4cfcc8f17c6db897e465b595cb8904966cf3ad2ce501",
+  "plan_digest": "sha256:2251ee9e5ffac0203c33d9e091ad384dded9a9b7e662638bad7ca1c39fc27013",
+  "argv": [
+    "sglang-fixture",
+    "MODEL_REF",
+    "--fixture-context",
+    "1000000",
+    "--fixture-slots",
+    "64",
+    "--fixture-static-fraction",
+    "7250",
+    "--fixture-profile",
+    "1"
+  ],
+  "artifact_count": 2,
+  "artifact_size_bytes": 78,
+  "scope": "SYNTHETIC"
+}

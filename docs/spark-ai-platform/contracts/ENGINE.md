@@ -11,3 +11,6 @@ Existing Alzeo lanes are first compatibility adapters. vLLM, SGLang, llama.cpp, 
 
 ## 5B-3 선택적 Capability/Resource 경계
 [구현·검증 근거](../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md). CapabilityMatrix의 공통 9 entries/demand()는 유지. trailing optional extensions는 EngineExtensionKey(exact descriptor, kind, version)로만 선택; 미등록/다른 버전 UNKNOWN, 공통 이름/중복/혼합 descriptor 거부. optional schema는 typed capabilities/resource specs, exact declaration identity와 unit/state/provenance를 가진 별도 profile. 기존 estimate_resources common tuple/10 operation 및 family validators/builders 유지. 선택적 proof 검사는 실행 권한/실측 호환성 아님. 새로운 service probe·운영 검증은 후속 단계.
+
+## 5C 제3 합성 확장 예제
+[근거](../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): `sglang-synthetic` 및 `synthetic-sglang-v1`은 trusted 시험 composition에서만 명시 등록. 1 ACTIVE/2 EXPERIMENTAL, 같은 schema 및 정확 adapter version, no fallback; retire metadata/과거 parser 분리. 기존 Core/Engine/Fixture 및 common 10연산·9/14 불변. optional static fraction은 GMU가 아니며 CPU/DFLASH 미확인. 실제 SGLang/native 실행·format·capacity·권한 인증이 아님.

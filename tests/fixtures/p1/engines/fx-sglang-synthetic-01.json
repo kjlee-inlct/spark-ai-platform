@@ -1,0 +1,155 @@
+{
+  "body": {
+    "schema_version": 1,
+    "canonical_version": 1,
+    "recipe_id": "fx-sglang-synthetic-01",
+    "revision": "r1",
+    "trust_class": "synthetic",
+    "provenance": {
+      "source_id": "self-fixture",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "model": {
+      "source": {
+        "kind": "repo",
+        "repo_id": "synthetic/sglang-text-example"
+      },
+      "immutable_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "format": "synthetic-sglang-v1",
+      "quantization": "synthetic",
+      "artifacts": [
+        {
+          "role": "index",
+          "path": "fixture.index",
+          "size_bytes": 42,
+          "sha256": "5d68d79b82355bfdeed8f2b2f6436a5ec9cb48cc5a8d22ed79b84af3cadd2e2f",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "role": "weights",
+          "path": "weights.fixture",
+          "size_bytes": 36,
+          "sha256": "8d9eb18a566c0a7a4f5d92ea907037e6f2dc6216f85238b54b88b9b4a18ac45e",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "engine": {
+      "family": "sglang-synthetic",
+      "adapter_version": "1",
+      "platform": "linux-arm64",
+      "native_runtime_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "settings": {
+      "context_tokens": {
+        "mode": "numeric",
+        "value": 1000000
+      },
+      "concurrency": {
+        "mode": "numeric",
+        "value": 64
+      },
+      "served_alias": "synthetic-model",
+      "argv": [
+        {
+          "kind": "executable",
+          "value": "sglang-fixture"
+        },
+        {
+          "kind": "reference",
+          "value": "model"
+        },
+        {
+          "kind": "option",
+          "name": "--fixture-context",
+          "value": 1000000
+        },
+        {
+          "kind": "option",
+          "name": "--fixture-slots",
+          "value": 64
+        },
+        {
+          "kind": "option",
+          "name": "--fixture-static-fraction",
+          "value": 7250
+        },
+        {
+          "kind": "option",
+          "name": "--fixture-profile",
+          "value": 1
+        }
+      ],
+      "env": {},
+      "mounts": [
+        {
+          "root_id": "fixture-root",
+          "relative_path": "synthetic-sglang",
+          "target_id": "model-dir",
+          "read_only": true
+        }
+      ],
+      "port": 18003,
+      "bind_policy": "loopback",
+      "secret_refs": []
+    },
+    "resources": {
+      "policy": "fixed",
+      "estimates": {
+        "context": {
+          "state": "estimated",
+          "value": 1000000,
+          "unit": "tokens",
+          "source_id": "sglang-fixture"
+        },
+        "slots": {
+          "state": "estimated",
+          "value": 64,
+          "unit": "slots",
+          "source_id": "sglang-fixture"
+        },
+        "kv": {
+          "state": "unavailable",
+          "value": null,
+          "unit": "bytes",
+          "source_id": "sglang-fixture"
+        }
+      }
+    },
+    "capabilities": {
+      "kind": "text",
+      "version": 1,
+      "generation": "SUPPORTED",
+      "streaming": "SUPPORTED",
+      "tools": "UNKNOWN",
+      "embeddings": "UNSUPPORTED",
+      "vision": "UNSUPPORTED",
+      "speculative_decoding": "UNKNOWN",
+      "ple": "UNKNOWN",
+      "context": "SUPPORTED",
+      "logprobs": "UNKNOWN"
+    },
+    "orchestration": {
+      "policy_id": "fixture-exclusive",
+      "gpu_mode": "exclusive"
+    },
+    "verification_plan": {
+      "plan_id": "fixture-plan",
+      "test_version": "1",
+      "required_levels": [
+        0,
+        1
+      ]
+    },
+    "extensions": {
+      "family": "sglang-synthetic",
+      "schema_version": 1,
+      "data": {
+        "profile_revision": 1,
+        "context_tokens": 1000000,
+        "running_requests": 64,
+        "static_memory_fraction_bp": 7250
+      }
+    }
+  }
+}
