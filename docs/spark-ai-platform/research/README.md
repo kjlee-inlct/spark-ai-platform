@@ -89,3 +89,5 @@ P0.5에서 정확한 external SHA/라이선스/파일별 근거를 확보하고 
 
 ## 최신 연구/계승 진행
 2026-12-18 5R-2B4 [P8](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 68/72 일치·4 현재 delta 대조, 계획 범위 완료. 권리/차단 유지. 다음 5R-3.
+
+2026-12-18 [5R-3 종합 판정](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md) DONE: 37/37 후속 계획, 175/179 project·28/28 external 고정 참조 일치/4 delta 대조. 5B-1 exact CI 50235248135 SUCCESS. 실제 외부 채택 없음, R-03 차단/ds4 DEFER, 5B-2 한정 READY.

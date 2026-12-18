@@ -6,3 +6,7 @@
 - 입력 57735e7d200e7d2f41b76958054aa2d8fd838a80, tree 40b5e9c8bea0298407e1e8f3b443b83b2d551c0c, PR #11 Draft. CI 50234254558 FAILURE, job 154931324509, Recipe 48/48, Engine 45/46, step 11/12 skipped.
 - [종합 판정](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md): 37/37 child, 175/179 project·28/28 external 동일, 4 delta 대조, P1G-01~06 최소 보강. CHANGE_REQUIRED. 권리·572/134 원 그룹·P9·NOT_CERTIFIED 보존.
 - tests/unit/test_engine_plugins.py mock 이름 해석 충돌만 patch.object로 정정. 기존 assertions/side effects 유지, 제품·fixture·workflow 변경 없음. exact CI 대기, 5B-1/5R 미체크, 4/6 유지. 다음 exact CI 확인 후 5R-3 판정 갱신; 5B-2 구현 보류.
+
+## 2026-12-18 5R-3 마감 및 재개 판정
+- 시험 정정 head 89ee67cabb9c633437a5f643e05d109a02135582, tree 4f8500f609e5e92c139c80d14be9fa6ed937c32e, [CI 50235248135](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50235248135) SUCCESS, policy job 154934598527 step 3~12 SUCCESS. Recipe 48/48, Engine 46/46(기존 실패 method OK), 양 family 교차 계약 6/6, 변경 소스 문법 PASS. 전체 CPU SKIPPED_BY_POLICY, history-evidence/p03-runner-probe skipped, 운영 NOT_CERTIFIED.
+- 기존 실패 method 본문 실제 실행/통과. 5B-1 및 5R/5R-3 체크 완료. 공식 체크 4/6 유지, 다음 5B-2 최소 format handler(최종 문서 exact CI/최신 delta 확인 후); 5B-3/5C/5D/6 미완료. 현재 문서 마감 commit 자체 exact CI는 push 후 확인. 외부 채택/실제 운영/Merge 없음. [종합 근거](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md).
