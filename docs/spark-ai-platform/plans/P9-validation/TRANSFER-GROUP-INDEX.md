@@ -43,3 +43,5 @@
 원 572 그룹 총계/원문 불변. 실제 variant는 의미 단위 등록으로 test method 수와 다르며 P9에서 full collection/selector 검증 및 원 조건 대조 필요.
 
 - P1.1 체크 5 [보충 실행 원장](../../../../tests/manifest/p9/p1.1-rc-review-receipt.json): 기존 원장 11/64 및 역사적 43 method 유지, 수정 head 48 method PASS와 신규 5개 대표 시험 연결. 전체 P9 NOT_RUN, 최종 source acceptance는 체크 6.
+
+2026-12-18 [5R-2B4 계획 인계](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 입력 16eb1c289d3da40c2ae50e2a98ba1bc149716c8f, 두 원 그룹 상세에서 572/572 owner-qualified IDs 및 35 child 정적 대조. 기존 P1.1 11/64 원장 불변. P1.2 EA-01~12와 5B/5C 추가 variant는 5D에서 actual stable ID/selector/receipt/destination 등록 예정, 미등록/NOT_RUN이며 현재 4/6 및 5B-1 CI FAIL. 현재 중첩 11 test files(10 unit, 1 contract)는 기존 비재귀 수집 보완 필요. 원 572 및 별도 134 총계 불변.

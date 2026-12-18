@@ -52,3 +52,6 @@ RA is a planning group, not execution. RA owner+ID distinct from P2/P5 RA. Contr
 
 ### P0.8-6 원본 변경 후보 직접 추적 (계획)
 P08-C04 / R01-DELTA-03/04: RA-02/03/05/06/09/13: 2.4.3→2.5.1 source/binary/arm64·x64 digest/SBOM·rights와 실제 permission/egress/session/rollback 검증 분리, 미확인 후보 제외/차단. bounded wait와 실제 terminal/release assertion 구분, 기존 경량 CI·수동 전체 시험 정책 보존. exact evidence 없으면 release readiness 미수용. [원 차단 및 책임](../../../audits/P0.8-BLOCKER-DISPOSITION.md), [전역 추적](../../../audits/P0.8-GLOBAL-TRACE-REVIEW.md), [원본 갱신 등록부](../../../workflow/UPSTREAM-SYNC-REGISTER.md). 기존 원 그룹에 추가 부정/회귀 variant로 보존, 신규 그룹/권리 승인 아님. 실제 실행 NOT_RUN.
+
+## 5R-2B4 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md): 기존 CI/pin/notice/installed receipt와 현재 platform-ci/test_layout 변경 참조 보존·차이 대조. 후보 manifest/SBOM/rights/actual installed identity/backup/evidence, OpenCode 2.4.3 vs 2.5.1. RA18, 94 총 그룹, no main/tag/deploy or pin-watch dispatch; P9.6 separate approval. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

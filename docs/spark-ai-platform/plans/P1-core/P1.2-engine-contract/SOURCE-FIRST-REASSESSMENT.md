@@ -45,13 +45,13 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
     - [x] B2 [대표 비텍스트/CPU/복합 서비스 및 계약 차이](SOURCE-FIRST-5R1B2-SERVICE-BOUNDARIES.md).
     - [x] B3 [root install/switch/prepare/lifecycle/proxy 실제 caller와 29 target 정적 대조 및 기존 회귀 연결](SOURCE-FIRST-5R1B3-CALLER-BOUNDARIES.md). 구조 대조 범위 완료, 각 variant 상세/실기 및 실제 구현 연결 검증 잔여.
   - [x] 5R-1C [R-02 실제 구현 및 R-03 보존 근거·권리 비교](SOURCE-FIRST-5R1C-REFERENCE-ADOPTION.md). 계획용 비교 범위 완료; R-03 직접 조회 404/G7/B02, 신규 채택 차단 유지.
-- [ ] 5R-2 P1~P9 영향 및 관련 child 구체 계획·수용 정정, P1.2/1.3/1.4 최소 구현/대표 대상 및 원 회귀/P9 확정. P1.1 선행 정정 필요 시 기존 절차/별도 추적. 신규 Phase 착수 없음.
+- [x] 5R-2 P1~P9 영향 및 관련 child 구체 계획·수용 정정, P1.2/1.3/1.4 최소 구현/대표 대상 및 원 회귀/P9 확정(계획 범위; 5R-3 판정·실제 구현/검증 미완료). P1.1 선행 정정 필요 시 기존 절차/별도 추적. 신규 Phase 착수 없음.
   - [x] 5R-2A [P1.1/P1.2 계약 gap·기존 연결/중복·최소 변경](SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4 구체 수용 및 대표 회귀](SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 계획 범위 완료, 구현 CHANGE_REQUIRED 및 5R-3 선행. 원 조건 보존.
-  - [ ] 5R-2B P2~P9 영향 및 관련 child 계획·원본/참고 근거와 의존성 정정.
+  - [x] 5R-2B P2~P9 영향 및 관련 child 계획·원본/참고 근거와 의존성 정정(37/37 Child 계획 범위; 실제 구현 TODO).
     - [x] 5R-2B1 [P2 자원](SOURCE-FIRST-5R2B1-P2-RESOURCES.md) 및 [P3 Runtime](SOURCE-FIRST-5R2B1-P3-RUNTIME.md): 9/9 child 계획 검토, 44/44 source/test 참조 blob 일치, 기존 시험/권한·수용 조건 유지. 구현 TODO.
     - [x] 5R-2B2 [P4 Gateway](SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5 Registry](SOURCE-FIRST-5R2B2-P5-REGISTRY.md): 9/9 child 계획, project 24/24 + external 12/12 고정 참조 일치; 원 그룹/권한/수용 유지. 구현 TODO.
     - [x] 5R-2B3 [P6 Lab](SOURCE-FIRST-5R2B3-P6-LAB.md)/[P7 Cockpit](SOURCE-FIRST-5R2B3-P7-COCKPIT.md): 9/9 child 계획, project 39/39 + Studio 16/16 고정 참조 일치, 원 104/90 그룹/권리/수용 유지. 구현 TODO.
-    - [ ] 5R-2B4 P8 Release/P9 Validation child 계획과 실행/이관 게이트.
+    - [x] 5R-2B4 [P8 Release](SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9 Validation](SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 10/10 child 계획, 68/72 참조 일치·4 변경 참조 대조, 원 572/134 그룹/권리/수용 유지. 구현 TODO.
 - [ ] 5R-3 READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.
 
 ## 실제 CI 제한
@@ -75,3 +75,5 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 2026-12-18 5R-2B2 P4/P5 9/9 child 계획 검토 범위 완료. 입력 cbf7963e49427ea9fbd936b1b8d3afda6729a366, CI 50202031233 FAILURE, policy job 154825451945 step 3~9 SUCCESS, step 10 기존 mock setup FAIL(Recipe 48/48, Engine 45/46), 11/12 skipped. project source/test 24/24 SAME_BLOB(17 unique), external SparkRun/Studio 12/12 fixed tree SAME_BLOB; 대표 본문/시험 선언 직접 대조. P4 기존 native auth/transport/NDJSON·P3 단일 lease, P5 legacy reader/P1 canonical/불변 alias CAS 및 external proposal-only. 원 80/74 그룹 및 권리·R-03 차단 유지. 전체 5R-2B 미완료, 다음 5R-2B3 P6/P7, 4/6, 제품·시험 변경/실제 채택 없음, Merge 차단. [P4](SOURCE-FIRST-5R2B2-P4-GATEWAY.md), [P5](SOURCE-FIRST-5R2B2-P5-REGISTRY.md).
 
 2026-12-18 5R-2B3 P6/P7 9/9 child 계획 검토 범위 완료. 입력 b21ac4192b6b2a1b46b4ae5cf7ea9b7cdaec4071, CI 50230822619 FAILURE, policy job 154920151407 step 3~9 SUCCESS(구조 8/8, Recipe 48/48), step 10 기존 mock setup FAIL(Engine 45/46), 11/12 skipped. 직전 문서 오인 정정 후 구조 PASS. Project 39/39(38 unique), Studio 16/16(11 unique) fixed refs SAME_BLOB, 대표 source/test 선언 대조. 기존 BM/EV receipt, AF/OP proposal-only 및 Cockpit/relay/CLI 단일 control API, P3 권한 및 P8/P9 이관. 원 104/90 그룹·권리/차단 유지. 5R-2B 전체 미완료, 다음 5R-2B4 P8/P9, 4/6, 실제 채택/제품·시험 변경 없음, Merge 차단. [P6](SOURCE-FIRST-5R2B3-P6-LAB.md), [P7](SOURCE-FIRST-5R2B3-P7-COCKPIT.md).
+
+2026-12-18 5R-2B4 P8/P9 10/10 child 계획 검토 범위 완료. 입력 16eb1c289d3da40c2ae50e2a98ba1bc149716c8f, CI 50232137133 FAILURE, policy job 154924427684 step 3~9 SUCCESS(구조 8/8, Recipe 48/48), step 10 기존 mock setup FAIL(Engine 45/46), 11/12 skipped. Project 72 fixed refs(55 unique): 68 SAME_BLOB, 4 CHANGED_CURRENT(2 unique), old/current platform-ci 3 step 추가·layout ROOT_DIRS core/engines 대조. P8 existing helpers/approval/backup & restore proof, P9 existing runner/isolated scope, 원 572/35 child qualified groups 및 별도 134, 11 nested test files explicit collection/5D actual ledger 예정. P8 94 원 그룹 유지, 권리/차단 유지. B1~B4/5R-2 계획 대조 완료, 다음 5R-3, 공식 4/6, 제품·시험 변경/실제 채택 없음, Merge 차단. [P8](SOURCE-FIRST-5R2B4-P8-RELEASE.md), [P9](SOURCE-FIRST-5R2B4-P9-VALIDATION.md).

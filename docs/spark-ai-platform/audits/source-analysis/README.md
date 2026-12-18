@@ -70,3 +70,5 @@
 2026-12-18 5R-2B2 [P4](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md) 9개 child, SA-06/07/10 근거 및 project 24/24·external 12/12 참조 일치. 기존 권리/회귀 유지, 실제 적용/시험 없음; 다음 P6/P7.
 
 2026-12-18 5R-2B3 [P6](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P6-LAB.md)/[P7](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md) 9개 child, SA-08/09/06 및 project 39/39·Studio 16/16 참조 일치. 기존 권리/회귀 유지, 실제 채택/시험 없음; 다음 P8/P9.
+
+2026-12-18 5R-2B4 [P8](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md) 10개 child, SA-01/02/04/05/06/08/09/10, 68/72 참조 일치·4 현재 delta(2 paths) 대조. 원 그룹/권리/회귀·승인 유지; 계획만 완료, 다음 5R-3.

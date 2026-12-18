@@ -61,3 +61,6 @@ IV22 new validation infrastructure groups, separate from original 572 and VL16. 
 Every applicable original P9.2 variant and IV group has accepted exact result (or reviewed nonapplicability with proof); no unresolved required failure/missing coverage or unexpected effect. Existing L4 floors and historical failure preservation mandatory where applicable. Offline limitation/unsupported environment remains BLOCKED, not PASS. All 88 original risks and 24 rights candidates retained; no blanket closure, G1~8/R-03 restore UNKNOWN, no external adoption. Owned Git correction/revert only, runtime cleanup limited to test-owned sandbox. P9.2 actual TODO, P9.3 actual approval separate, next P9.3 plan. P0.8-5.9 unchecked.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B4 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): run_suite/run_single/declared/suite_reaper existing direct and grouped/one-process helpers 유지, 294/93/10 direct files + 11 nested actual tree inventory; explicit selector/count/witness and fixture isolation. Manual CPU/Fake GB10 approved safe runner, no prod ci-local/full dispatch/network; IV22 and original variants. 실제 TODO, 선행·원 체크박스·수용 조건 불변.

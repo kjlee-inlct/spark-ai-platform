@@ -105,3 +105,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-17 P0.8-7 B5: [상태 이력 A~B4](../IMPLEMENTATION-STATUS-HISTORY-P0.8-07-A-B4.md), 입력 e79a8b11e9eed3b08904400f265592a2d6650c60, 동일 폴더 연속 원문 60행~EOF 분할, 재결합 EXACT. [대표](../IMPLEMENTATION-STATUS.md) 최신 위치 유지.
 
 2026-12-17 B9: [CURRENT 이력 02](CURRENT-HISTORY-P0.8-02.md), [상태 B5~B8](../IMPLEMENTATION-STATUS-HISTORY-P0.8-07-B5-B8.md). 입력 29440604f58116f87f52d4e56fc3b4bf189cf334, 동일 폴더 연속 원문 분할/재결합 EXACT; 상세 blob/줄은 대표 문서 참조.
+
+2026-12-18 [연구 인덱스](../research/README.md) 16,296 bytes → [원문 이력 L54~EOF](../research/RESEARCH-INDEX-HISTORY-01.md), 동일 폴더 분할, 재결합 EXACT. 상세 입력/blob은 대표 참조.

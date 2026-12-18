@@ -45,3 +45,6 @@ VL16 are new validation infrastructure groups, not a change to original 572 grou
 Every applicable P9.1 variant executed and accepted on exact source with complete evidence, no unresolved mandatory defect or missing coverage; all remaining destinations and approvals explicitly routed. P9.1 source/verification scope distinct from actual runtime/operational certification; P9.2 plan evaluation READY/CHANGE_REQUIRED/BLOCKED after integrated CI. Preserve risks 88 (existing 87 REVIEW/NOT_RUN and historical closed SA08-F05), candidate rights 24 and G1~8; original condition and scope per owner, no blanket closure. R-03 G7/restore UNKNOWN, protected source archive and actual approval boundaries unchanged. Owned non-force Git correction/revert, no live recovery. Current actual TODO/NOT_RUN, next P9.2 plan; -5.9 unchecked.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B4 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 원 572/35 child qualified IDs, P1.1 RC11/64, P1.2 EA12+5D 추가 variant 계획은 actual ledger 별도. current layout delta(core/engines) 및 11 nested test files explicit selector/collection; existing mandatory CI and FAIL retain. VL16, unit/contract exact integrated SHA only. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
