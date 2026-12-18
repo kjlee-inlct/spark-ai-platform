@@ -22,3 +22,7 @@
 ## 2026-12-18 5B-3 공통/선택적 Capability/Resource 구현
 - 입력 7e4d5d8bc51400b16e42b29bc6c4d17ee584bdf5, tree 300210f143b7de4af7412bdd76a0d87f30b6a106, CI 50245419760 SUCCESS, develop 대비 29 ahead/0 behind. [구현 근거](../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md).
 - common 9/14 그대로, exact namespace/key 및 bounded typed optional profile, declaration identity와 state/provenance 검증; 두 기존 adapter의 동일 profile match만 공유. 4 source 수정, 신규 단위시험 파일/10 method, 기존 schema/flags/Fixture/원 시험/workflow 변경 없음. 로컬 58/56/6(120 methods) PASS; 신규 시험 fixture 필드 착오 2회 정정 기록. exact CI 대기, 5B-3 미체크 / 4/6, 5C/5D/6·Merge 보류.
+
+## 2026-12-18 5B-3 수용 및 다음 내부 단계
+- 구현 head e020a87785ef35d1c184e556bd8aaf7c21e59a78, tree 5bf9ed186883ff51f83967f9c62cbb7f2adb072f, [CI 50246890205](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50246890205) SUCCESS, policy job 154972570508 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56(기존 46+신규 10), 교차 계약 6/6, 문법 PASS. history-evidence/p03-runner-probe skipped.
+- 5B-3 DONE / P1G-04, 공식 4/6. 다음 5C 한정 READY(마감 문서 exact CI/최신 delta 확인). CA01 자체 합성 SGLang text 및 독립 synthetic-only format, 기존 Core 및 두 Engine 소스/Fixture 변경 없이 추가, optional profile/identity·catalog version/retire·receipt 시험. 5D/6 원 조건 및 R-03/G7/B02, ds4 DEFER, P9 actual NOT_RUN·운영 NOT_CERTIFIED, Draft/Merge 보류. 마감 문서 자체 CI는 push 후 확인.

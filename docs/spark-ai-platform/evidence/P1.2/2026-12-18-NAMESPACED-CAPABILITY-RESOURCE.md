@@ -1,6 +1,6 @@
 # P1.2 5B-3 — 공통 Capability/Resource 및 선택적 확장 구현 근거
 
-상태 IN_PROGRESS / SOURCE_ONLY / 로컬 핵심 시험 PASS, exact platform-ci 대기 / 2026-12-18. 공식 4/6, PR #11 Draft. 착수 head 7e4d5d8bc51400b16e42b29bc6c4d17ee584bdf5, tree 300210f143b7de4af7412bdd76a0d87f30b6a106, [CI 50245419760](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50245419760) SUCCESS, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c (29 ahead/0 behind). [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md), [5R-3](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md), [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md), [ENGINE](../../contracts/ENGINE.md), [RESOURCE](../../contracts/RESOURCE.md).
+상태 DONE(5B-3 SOURCE_ONLY) / 로컬 및 exact platform-ci PASS / 2026-12-18. 공식 4/6, PR #11 Draft. 착수 head 7e4d5d8bc51400b16e42b29bc6c4d17ee584bdf5, tree 300210f143b7de4af7412bdd76a0d87f30b6a106, [CI 50245419760](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50245419760) SUCCESS, develop 7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c (29 ahead/0 behind). [계획](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md), [5R-3](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md), [ADR-0005](../../adr/ADR-0005-ENGINE-EXTENSIBILITY.md), [ENGINE](../../contracts/ENGINE.md), [RESOURCE](../../contracts/RESOURCE.md).
 
 ## 1. 실제 입력·원본 의미와 소비 경계
 | 고정 입력 | blob | 결정 |
@@ -41,3 +41,8 @@
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -q`: 56/56 OK(기존 46+신규 10).
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_engine*.py' -q`: 6/6 OK.
 - 변경 5 파일 py_compile PASS. 120 methods 합산 PASS(전체 저장소 회귀 아님), exact CI 대기. 5B-3 미체크, 5C/5D/6 원 조건 유지. P1.1 DONE/원 RC-01~11/64 variants·EA-01~12 보존. 실제 운영 NOT_CERTIFIED, P9 actual NOT_RUN, 전체 CPU SKIPPED_BY_POLICY. 실제 engine/모델/이미지/장비/서비스/GPU/네트워크/삭제/배포 없음.
+
+## 4. 원격 exact 검증 및 수용
+구현 head e020a87785ef35d1c184e556bd8aaf7c21e59a78, tree 5bf9ed186883ff51f83967f9c62cbb7f2adb072f, [CI 50246890205](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50246890205) SUCCESS, policy job 154972570508 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56(기존 46+신규 10), 교차 계약 6/6, 문법 PASS. history-evidence/p03-runner-probe skipped.
+- 18 files(신규 2/수정 16; 제품 4, 관련 시험 1, 영구 문서 13), 기존 recipe.py/schema/independent extension validator·flags/Fixture/기존 테스트/workflow 변경 없음. 신규 10 method 모두 실제 CI 실행 PASS. 공통 resource estimate tuple과 이름/단위/identity 불변, optional 선언 profile의 안전 분리만 수용. 5B-3/P1G-04 DONE.
+- 다음 5C 한정 READY(마감 문서 exact CI/최신 delta 확인 조건): CA01 근거 기반 제3 자체 합성 SGLang text 후보 및 별도 synthetic-only format. 5B-1 plugin catalog, 5B-2 trusted format registry, 5B-3 optional schema/profile의 실제 조합 경계 시험. Core 및 기존 양 Engine 소스·기존 Fixture 변경 없는 독립 추가, 정확 family/version/identity/receipt, 비활성·폐기·다중 버전; 실제 vendor 코드/model/image/download/설치/실행 아님. 기존 원 EA/RC/P9, 권리·실기 조건 변경 없음. 체크 5 미완료, 공식 4/6, PR #11 Draft/Merge 보류.

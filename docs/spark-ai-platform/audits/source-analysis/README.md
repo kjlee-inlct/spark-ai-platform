@@ -77,4 +77,4 @@
 
 2026-12-18 5B-2 SA-03/07 [형식 검증 원본 계승 및 구현 근거](../../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md). 기존 실제 경로/고정 blob·함수/reader·guard 연결, 신규 trusted snapshot만 보강. 로컬 및 exact CI 50245164717 58/46/6 PASS; 5B-2 DONE, 외부 채택/운영 수용 없음.
 
-2026-12-18 5B-3 SA-03/07 [Capability/Resource 구현·원본 의미 및 소비 경계](../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md): 현재 고정 blob, 5R-1B2 CPU/thread/static fraction·GMU/nontext 차이, 기존 profile 동일 비교 재사용 및 typed optional namespace. 로컬 58/56/6 PASS, exact CI 대기. 외부 채택/운영 없음.
+2026-12-18 5B-3 SA-03/07 [Capability/Resource 구현·원본 의미 및 소비 경계](../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md): 현재 고정 blob, 5R-1B2 CPU/thread/static fraction·GMU/nontext 차이, 기존 profile 동일 비교 재사용 및 typed optional namespace. 로컬 및 exact CI 50246890205 58/56/6 PASS; 5B-3 DONE. 외부 채택/운영 없음.
