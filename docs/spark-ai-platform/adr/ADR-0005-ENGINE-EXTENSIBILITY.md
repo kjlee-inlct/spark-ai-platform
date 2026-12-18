@@ -19,3 +19,6 @@ Engine의 등장·지원 종료 빈도가 높다. family별 분기가 상위 Run
 
 ### 5R-2A 계획 보강 (2026-12-18)
 [실제 계약 대조](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md)의 P1G-01~06. 기존 strict v1 identity/common guards 유지, format handler는 trusted 등록·모든 reparse/verify policy 동일, service kind와 family 및 실제 실행 권한 분리, 기존 helper/registry/authority 재사용 우선. CA01 SGLang 자체 합성 후보 및 별도 synthetic-only format을 원 5C 목표에 연결. non-text/복합 실제 실행 및 schema 수정은 기존 승인/버전·정정 절차. 5R-3 전 보류, 설계 변경 실제 수용 아님.
+
+### 5B-2 구체 구현 결정
+[실제 근거](../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md). 기존 형식 분기 제거를 위해 immutable exact scope/format handler registry를 trusted ValidationPolicy의 trailing optional 필드로 주입. v1 built-ins 동일, 동일 이름 교체 차단, 미등록/metadata bound fail closed. 공통 identity/stream/hash/close 유지. 명시 registry snapshot은 manifest 및 ArtifactCheck에 transient 참조로 연결하고 재parse/verify/revision/plan 동일 정책 검증; digest/schema 불변. 신규 format의 실제 제3 engine 및 기존 engine 수정 없는 추가/폐기 검증은 5C. 실제 R-01/02/03 추가 채택과 composite schema 변경 없음.

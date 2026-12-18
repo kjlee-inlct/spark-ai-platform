@@ -74,3 +74,5 @@
 2026-12-18 5R-2B4 [P8](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md) 10개 child, SA-01/02/04/05/06/08/09/10, 68/72 참조 일치·4 현재 delta(2 paths) 대조. 원 그룹/권리/회귀·승인 유지; 계획만 완료, 다음 5R-3.
 
 2026-12-18 [5R-3 종합 판정](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md) DONE, P1G-01~06와 37/37 child 계획/원 그룹 보존. 5B-1 기존 mock 준비 실패만 정정, exact CI 50235248135 SUCCESS(46 Engine/48 Recipe/6 교차). 5B-2 한정 READY, 실제 제품/운영/권리 수용 아님.
+
+2026-12-18 5B-2 SA-03/07 [형식 검증 원본 계승 및 구현 근거](../../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md). 기존 실제 경로/고정 blob·함수/reader·guard 연결, 신규 trusted snapshot만 보강. 로컬 58/46/6 PASS, exact CI 대기; 외부 채택/운영 수용 없음.

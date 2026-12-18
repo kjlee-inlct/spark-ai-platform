@@ -5,10 +5,13 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from types import MappingProxyType
 from enum import StrEnum
-from typing import Generic, Mapping, Protocol, TypeVar
+from typing import TYPE_CHECKING, Generic, Mapping, Protocol, TypeVar
+
+if TYPE_CHECKING:
+    from .artifact_formats import ArtifactFormatRegistry
 
 MAX_BYTES = 1024 * 1024
 MAX_DEPTH = 32
@@ -216,6 +219,9 @@ class ValidationPolicy:
     bind_policies: frozenset[str] = frozenset({"loopback"})
     orchestration_policies: frozenset[str] = frozenset()
     gpu_modes: frozenset[str] = frozenset({"exclusive"})
+    # None selects the existing built-ins. An explicit snapshot is trusted,
+    # transient configuration, not part of a Recipe or canonical identity.
+    format_registry: ArtifactFormatRegistry | None = field(default=None, repr=False)
 
     def __post_init__(self):
         for name in ("trust_classes", "roots", "secret_refs", "platforms",

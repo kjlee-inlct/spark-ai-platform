@@ -10,3 +10,7 @@
 ## 2026-12-18 5R-3 마감 및 재개 판정
 - 시험 정정 head 89ee67cabb9c633437a5f643e05d109a02135582, tree 4f8500f609e5e92c139c80d14be9fa6ed937c32e, [CI 50235248135](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50235248135) SUCCESS, policy job 154934598527 step 3~12 SUCCESS. Recipe 48/48, Engine 46/46(기존 실패 method OK), 양 family 교차 계약 6/6, 변경 소스 문법 PASS. 전체 CPU SKIPPED_BY_POLICY, history-evidence/p03-runner-probe skipped, 운영 NOT_CERTIFIED.
 - 기존 실패 method 본문 실제 실행/통과. 5B-1 및 5R/5R-3 체크 완료. 공식 체크 4/6 유지, 다음 5B-2 최소 format handler(최종 문서 exact CI/최신 delta 확인 후); 5B-3/5C/5D/6 미완료. 현재 문서 마감 commit 자체 exact CI는 push 후 확인. 외부 채택/실제 운영/Merge 없음. [종합 근거](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md).
+
+## 2026-12-18 5B-2 Trusted Format Handler 구현
+- 입력 6d904b6ec2ac2bd3d758234f5022979e37fe0907, tree 3e1bae6dc64719a95d08841b81bec12f2325330b, [CI 50235468684](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50235468684) SUCCESS. develop 대비 27 ahead/0 behind. [근거](../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md).
+- 구현 4 source files(신규 1, 기존 3), 신규 관련 시험 1 file/10 methods. 기본 v1 증거 유지, 명시 policy snapshot과 공통 guards/stream/hash/close 보존, 기존 실제 adapter/fixture 변경 없음. 로컬 CPU 58 Recipe/46 Engine/6 cross OK(110 methods). 원 RC/EA/P9·권리 유지, exact CI 대기 및 체크 미체크, 다음 5B-2 검증 판정, 5B-3/통합/실기 보류.

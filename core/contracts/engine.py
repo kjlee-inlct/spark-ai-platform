@@ -404,7 +404,8 @@ def build_synthetic_launch_plan(
             return failure(ResultStatus.BLOCKED, "PLAN_ARTIFACT_UNVERIFIED")
         check = artifact_check.value
         descriptors = tuple(x for c in recipe.manifest.components for x in c.artifacts)
-        if (check.manifest_digest != recipe.manifest.digest
+        if (check.format_registry is not recipe.manifest.format_registry
+                or check.manifest_digest != recipe.manifest.digest
                 or not is_uint(check.artifact_count) or not is_uint(check.size_bytes)
                 or check.artifact_count != len(descriptors)
                 or check.size_bytes != sum(x.size_bytes for x in descriptors)):
