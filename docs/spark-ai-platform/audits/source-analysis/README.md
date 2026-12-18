@@ -81,4 +81,4 @@
 
 2026-12-18 5C SA-03/07 [CA01 자체 합성 확장 통합](../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): P1G-05의 native/text·static fraction/DFLASH 차이를 좁은 합성 계약으로 표현; 실제 vendor/pin/format/code 채택 없음. 기존 소스 불변, 로컬 및 exact CI 50249128524 58/56/14 PASS, 5C DONE.
 
-2026-12-19 5D SA-03/07/08 [EA/RC 확장성 검증 이관](../../evidence/P1.2/2026-12-19-EA-TRANSFER.md): 원 EA12, RC11/64 참조, P9.1 93/P9.2 17 stable variant, 59 현재 blob/128 method 및 8 주요 CI run(FAIL 2/정정) 연결. 기존 소스/권리/FAIL/전체 P9 NOT_RUN 보존. 이관 작성/정확 CI 대기.
+2026-12-19 5D SA-03/07/08 [EA/RC 확장성 검증 이관](../../evidence/P1.2/2026-12-19-EA-TRANSFER.md): 원 EA12, RC11/64 참조, P9.1 93/P9.2 17 stable variant, 59 현재 blob/128 method 및 8 주요 CI run(FAIL 2/정정) 연결. 기존 소스/권리/FAIL/전체 P9 NOT_RUN 보존. 이관 5D DONE / exact CI 50409344839 SUCCESS, 원장 7/7 및 기존 374/374 blob 일치.

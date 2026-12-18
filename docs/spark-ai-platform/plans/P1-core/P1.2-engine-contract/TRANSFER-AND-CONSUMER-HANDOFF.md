@@ -1,6 +1,6 @@
 # P1.2 — 5D 시험 이관 및 소비 계약
 
-2026-12-19 KST / SOURCE_ONLY / 이관 작성, exact CI 및 원격 검증 대기. [상위 계획](implement_plan.md), [확장성](ENGINE-EXTENSIBILITY.md), [원 EA 명세](ORIGINAL-EA-TEST-PLAN.md), [P9 등록부](../../P9-validation/TRANSFER-GROUP-INDEX.md), [검증 근거](../../../evidence/P1.2/2026-12-19-EA-TRANSFER.md). 입력 `57040a0bead6c2b6684682929ff469fe00e170f0` / tree `b3090f1dc7d138364b2a38793adbca6c3f947fd5` / [CI 50249323663](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50249323663) SUCCESS, PR #11 Draft. 공식 4/6, 최종 수용·Merge 보류.
+2026-12-19 KST / SOURCE_ONLY / 5D DONE / 원격 exact CI 및 blob 검증 PASS. [상위 계획](implement_plan.md), [확장성](ENGINE-EXTENSIBILITY.md), [원 EA 명세](ORIGINAL-EA-TEST-PLAN.md), [P9 등록부](../../P9-validation/TRANSFER-GROUP-INDEX.md), [검증 근거](../../../evidence/P1.2/2026-12-19-EA-TRANSFER.md). 입력 `57040a0bead6c2b6684682929ff469fe00e170f0` / tree `b3090f1dc7d138364b2a38793adbca6c3f947fd5` / [CI 50249323663](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50249323663) SUCCESS, PR #11 Draft. 5D 수용 후 공식 5/6, 체크 6 최종 수용·Merge 보류.
 
 ## 1. 실제 이관 구조 (계획 그룹과 실행 시험 수 분리)
 
@@ -52,4 +52,4 @@
 
 ## 3. 수용 및 잔여
 
-정적 원장 교차 검증은 PASS. 원 5D exact head CI 및 원격 blob/delta 검증 후 체크 5 완료 가능, 체크 6 독립 최종 평가·SA/실제 결과/권리·통합 조건 필요. P1.2 source acceptance PENDING. P9 full NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, actual GB10/actual Engine NOT_RUN, 운영 NOT_CERTIFIED. R-03 G7/B02 UNKNOWN 및 승인/원본 보존, ds4 DEFER, 기존 권리/위험/FAIL 유지. 
+정적 원장/원격 교차 검증 PASS. 이관 head 991f509600a89f4b90c1338590b88267a350a981, tree 78e319618c4d595ec247602f1d8dd0e434446ab6, [CI 50409344839](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409344839) SUCCESS, policy job 155531548290 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 문법 PASS. 실제 checkout 143d661ee1f23346d871c9f70bd6803d0ac056b4 tree 동일, exact 128 method ID 일치. 조건부 history-evidence/p03-runner-probe skipped. 신규 원장 7/7 blob/size와 기존 374/374 source/test/fixture/workflow 일치. 5D 및 공식 체크 5 DONE(5/6). 체크 6 독립 최종 평가·SA/실제 결과/권리·통합 조건 필요. 원장 생성 시점 pending state는 역사 기록으로 변경하지 않고 이 문서가 별도 수용 판정. P1.2 source acceptance PENDING. P9 full NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, actual GB10/actual Engine NOT_RUN, 운영 NOT_CERTIFIED. R-03 G7/B02 UNKNOWN 및 승인/원본 보존, ds4 DEFER, 기존 권리/위험/FAIL 유지. 
