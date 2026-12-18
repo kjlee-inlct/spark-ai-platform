@@ -48,3 +48,6 @@ Every applicable P9.1 variant executed and accepted on exact source with complet
 
 ## 5R-2B4 구체 인계 (2026-12-18, 계획)
 [원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 원 572/35 child qualified IDs, P1.1 RC11/64, P1.2 EA12+5D 추가 variant 계획은 actual ledger 별도. current layout delta(core/engines) 및 11 nested test files explicit selector/collection; existing mandatory CI and FAIL retain. VL16, unit/contract exact integrated SHA only. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
+
+## 2026-12-19 actual P1.2 이관 입력
+[인계](../../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md), [인덱스](../../../../../tests/manifest/p9/p1.2-ea-transfer.json): owner-qualified EA12/110 중 P9.1 93; P9.2 17 별도. index + 4 shards 결합 및 RC11/64 참조·dedup 검증, [CI history](../../../../../tests/manifest/p9/p1.2-ea-minimum-receipts.json) 증거 128 method 및 FAIL 2 보존. Static 14 nested files(12 unit, 2 contract), actual runtime collection/expanded variant selectors, watchdog/isolated evidence required. 원 VL16 및 원 그룹·P1.1 원장 불변, P9.1 TODO/NOT_RUN.

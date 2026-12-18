@@ -33,3 +33,5 @@ P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 
 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 Alzeo test/bench/설치·복구 및 신규·참고 시험 중복/누락, 전체 이관 원 명세와 실제 증거/승인. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
 
 5R-2B4 [상세 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 6/6 child, 47 고정 참조 중 45 일치/2 현재 delta. 원 572 qualified groups/35 child 및 P9 자체 134, 11 nested files manifest 필요. 기존 runners/CI 및 실제 승인 게이트 유지, 실제 TODO/NOT_RUN.
+
+2026-12-19 [P1.2 5D 이관](../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md): EA12/110(93 P9.1/17 P9.2), 기존 P1.1 RC11/64 참조·불변. P1 누적 23 groups/174 variant records, 기존 원 572/35 및 P9 자체 134 불변. 128 representative minimum method/역사적 FAIL 보존. 실제 full collection와 P9 실행 NOT_RUN, 선행·승인 유지.

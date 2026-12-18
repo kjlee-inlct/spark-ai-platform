@@ -64,3 +64,6 @@ Every applicable original P9.2 variant and IV group has accepted exact result (o
 
 ## 5R-2B4 구체 인계 (2026-12-18, 계획)
 [원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): run_suite/run_single/declared/suite_reaper existing direct and grouped/one-process helpers 유지, 294/93/10 direct files + 11 nested actual tree inventory; explicit selector/count/witness and fixture isolation. Manual CPU/Fake GB10 approved safe runner, no prod ci-local/full dispatch/network; IV22 and original variants. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
+
+## 2026-12-19 actual P1.2 이관 입력
+[인계](../../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md): EA12/110 중 P9.2 17 integration/regression variants, P9.1 93 별도. RC references do not replace P1.1 original routes. Exact P1.3/P2/P3/P4/P5/P6/P7/P8 consumer and trusted catalog/format/profile/receipt, no-effect scoped witness, SA08-F05+patch_kv prior minimum receipt recheck. 14 nested files static inventory, preserve direct/grouped/one-process and script selectors; actual collection and isolation/timeout/approval mandatory, P9.2 TODO/NOT_RUN.

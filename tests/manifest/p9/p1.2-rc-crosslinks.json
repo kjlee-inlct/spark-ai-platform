@@ -1,0 +1,1673 @@
+{
+  "schema_version": 1,
+  "record_kind": "P1_2_RC_REFERENCE_CROSSLINKS",
+  "source_commit": "57040a0bead6c2b6684682929ff469fe00e170f0",
+  "source_tree": "b3090f1dc7d138364b2a38793adbca6c3f947fd5",
+  "owner_task": "P1.2",
+  "referenced_owner": "P1.1",
+  "original_records": [
+    {
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "blob": "24d458fb04788b6e9f4a93a940805d4297b445b8"
+    },
+    {
+      "path": "tests/manifest/p9/p1.1-rc-review-receipt.json",
+      "blob": "c7b9fcf82c861af90894c6cb8ce6120a0c29847d"
+    }
+  ],
+  "original_group_count": 11,
+  "original_variant_count": 64,
+  "additional_rc_groups": 0,
+  "additional_rc_variants": 0,
+  "related_count": 55,
+  "owner_only_count": 9,
+  "minimum_receipts": "tests/manifest/p9/p1.2-ea-minimum-receipts.json",
+  "ea_transfer": "tests/manifest/p9/p1.2-ea-transfer.json",
+  "references": [
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-01",
+      "variant_id": "vllm-normal",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:vllm-safetensors-recipe"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_distinct_valid_fixtures_and_immutable_body",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_immutable_nested_snapshot",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-01",
+      "variant_id": "llamacpp-normal",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:llamacpp-gguf-recipe"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_distinct_valid_fixtures_and_immutable_body",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-01",
+      "variant_id": "native-default",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:strict-extension-selection",
+        "P1.2:EA-03:third-strict-family-fields"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_native_default_distinct_no_fallback",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-01",
+      "variant_id": "extension-cross-contract",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:consumer-recipe",
+        "P1.2:EA-03:plugin-family-adapter-schema",
+        "P1.2:EA-03:third-exact-v1-v2"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "variant_id": "order-whitespace",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:plan-immutability-identity",
+        "P1.2:EA-11:format-v1-golden-compat"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "variant_id": "primitive-golden",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "variant_id": "vllm-golden",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:vllm-golden-argv",
+        "P1.2:EA-11:format-v1-golden-compat"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "variant_id": "llamacpp-golden",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:llamacpp-golden-argv",
+        "P1.2:EA-11:format-v1-golden-compat"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_full_independent_golden_and_permutation",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "variant_id": "unicode-array",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "variant_id": "expanded-corpus",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "recipe-revision",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:plan-immutability-identity",
+        "P1.2:EA-11:same-alias-distinct-plans"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "engine-image-adapter",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:third-exact-v1-v2",
+        "P1.2:EA-11:same-alias-distinct-plans"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "model-revision-format",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:corrupt-artifact-and-pin",
+        "P1.2:EA-11:format-v1-golden-compat"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "model-hash-quant",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:corrupt-artifact-and-pin",
+        "P1.2:EA-05:plan-immutability-identity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "draft-tokenizer-ple-view",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:llamacpp-golden-argv",
+        "P1.2:EA-03:format-opaque-auxiliary"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "context-concurrency",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-04:context-slots-meaning",
+        "P1.2:EA-05:plan-immutability-identity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "argv-order",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:plan-immutability-identity",
+        "P1.2:EA-05:argv-flags-path-secret"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "orchestration-verification",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:plan-immutability-identity",
+        "P1.2:EA-03:pin-and-trust-boundary"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "variant_id": "binding-all",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:receipt-no-promotion",
+        "P1.2:EA-11:third-golden-receipt-identity",
+        "P1.2:EA-06:malformed-or-cross-identity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "variant_id": "same-active-revision",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:format-registry-revalidation"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.RevisionTests.test_unchanged_changed_and_new_revision",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_no_io_or_runtime",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "variant_id": "new-revision",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:format-registry-revalidation"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.RevisionTests.test_unchanged_changed_and_new_revision",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.RevisionTests.test_wrong_id_and_forged_identity_rejected",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "variant_id": "declared-digest",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:stub-and-forged-body"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_declared_digest_compare",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_declared_digest_is_not_verified_at_schema_boundary",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "variant_id": "receipt-outside-body",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:receipt-no-promotion"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "variant_id": "atomic-registry",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-05",
+      "variant_id": "unknown-root-nested",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:strict-extension-selection",
+        "P1.2:EA-03:optional-v1-strict-schema"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_missing_unknown_and_version",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-05",
+      "variant_id": "duplicate-key",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_duplicate_keys_and_redaction",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-05",
+      "variant_id": "unsupported-version-extension",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:plugin-family-adapter-schema",
+        "P1.2:EA-03:third-exact-v1-v2",
+        "P1.2:EA-03:wrong-family-extension-format"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_missing_unknown_and_version",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_extension_dispatch_and_redacted_failure",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-05",
+      "variant_id": "limits",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_limits",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_root_and_malformed",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_depth_ignores_escaped_quotes_and_brackets",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-05",
+      "variant_id": "expanded-fields",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:strict-extension-selection",
+        "P1.2:EA-03:third-strict-family-fields"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-06",
+      "variant_id": "numeric-type",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:strict-extension-selection",
+        "P1.2:EA-04:optional-resource-units-provenance"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_numeric_fields_not_coerced",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_numbers",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-06",
+      "variant_id": "range",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-04:zero-vs-unavailable",
+        "P1.2:EA-04:optional-resource-units-provenance"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_numeric_fields_not_coerced",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_numbers",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_resource_unknown_zero_and_units",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_extension_dispatch_and_redacted_failure",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-06",
+      "variant_id": "nonfinite",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_numbers",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-06",
+      "variant_id": "unicode",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_schema.StrictJsonTests.test_unicode",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_primitive_golden_and_unicode",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-06",
+      "variant_id": "all-numeric-fields",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:strict-extension-selection",
+        "P1.2:EA-03:third-strict-family-fields",
+        "P1.2:EA-04:optional-resource-units-provenance"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-07",
+      "variant_id": "mutable-pin",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:pin-and-trust-boundary",
+        "P1.2:EA-05:corrupt-artifact-and-pin"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_mutable_pin_digest_and_engine_union",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-07",
+      "variant_id": "local-pin",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:format-common-guards"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_local_manifest_pin_and_policy",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_local_root_and_manifest_binding",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-07",
+      "variant_id": "resolver-missing",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:consumer-recipe"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-07",
+      "variant_id": "explicit-revision-regression",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:explicit-revision-inherited-regression"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-07",
+      "variant_id": "no-fallback-policy",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:stub-and-forged-body",
+        "P1.2:EA-03:format-registry-revalidation"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.RevisionTests.test_current_policy_rechecked_no_fallback",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_no_io_during_validation",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "format-completeness",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:unverified-artifact",
+        "P1.2:EA-05:format-common-guards",
+        "P1.2:EA-05:third-toy-format-integrity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_manifest_completeness",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_forged_manifest_no_reader_calls",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "hash-size",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:corrupt-artifact-and-pin",
+        "P1.2:EA-05:format-hash-before-metadata"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_absent_shard_draft_and_same_size_corruption",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "missing-artifact",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:missing-gguf-part-draft",
+        "P1.2:EA-05:unverified-artifact"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_absent_shard_draft_and_same_size_corruption",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "index-membership",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:format-bounded-custom-handler",
+        "P1.2:EA-05:third-toy-format-integrity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_index_weight_map_exact_and_nonempty",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "observed-pin",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:corrupt-artifact-and-pin",
+        "P1.2:EA-05:format-hash-before-metadata"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_reader_scope_revision_and_unavailable",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "stream-failure",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:format-callback-cleanup"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_invalid_reader_chunk_and_generator_close",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_reader_cleanup_before_iteration",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_reader_distinct_resources_and_cleanup_error",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_reader_iter_failure_still_closes_source",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "auxiliary-corpus",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:format-opaque-auxiliary",
+        "P1.2:EA-11:missing-gguf-part-draft"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "variant_id": "provider-to-runtime",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:format-consumer-proof"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "variant_id": "path-scope",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:argv-flags-path-secret",
+        "P1.2:EA-05:format-common-guards"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_paths_and_mounts",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_local_manifest_pin_and_policy",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "variant_id": "argv-env-secret",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:argv-flags-path-secret",
+        "P1.2:EA-03:third-strict-family-fields"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_argv_and_env_and_secret_denied",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_paths_and_mounts",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "variant_id": "trust-policy",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:pin-and-trust-boundary",
+        "P1.2:EA-03:third-strict-family-fields"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_trust_platform_and_orchestration_policy",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "variant_id": "side-effect-spies",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-12:no-effect-validate-recipe",
+        "P1.2:EA-12:no-effect-build-launch-plan",
+        "P1.2:EA-12:plugin-no-dynamic-import",
+        "P1.2:EA-12:third-all-ten-no-effect"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_no_io_during_validation",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_scoped_streams_both_fixtures_no_io",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_no_io_or_runtime",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_contract_chain.ContractChainTests.test_invalid_envelope_never_enters_reader_or_receipt_stage",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "variant_id": "expanded-denial",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:argv-flags-path-secret",
+        "P1.2:EA-12:cross-phase-no-effects"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "variant_id": "provider-symlink",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:format-consumer-proof"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-10",
+      "variant_id": "alias-not-identity",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:same-alias-distinct-plans",
+        "P1.2:EA-11:third-golden-receipt-identity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_identity.IdentityTests.test_identity_changes",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-10",
+      "variant_id": "alias-ambiguous",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:consumer-cross-family"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-10",
+      "variant_id": "digest-lookup",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:consumer-recipe",
+        "P1.2:EA-11:consumer-cross-family"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-10",
+      "variant_id": "native-profile",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-03:third-strict-family-fields",
+        "P1.2:EA-04:context-slots-meaning",
+        "P1.2:EA-04:optional-consumer-semantics"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_body.RecipeSchemaTests.test_native_default_distinct_no_fallback",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "upstream-heuristic",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:receipt-no-promotion",
+        "P1.2:EA-11:third-golden-receipt-identity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_upstream_heuristic_and_cross_provenance_not_local_pass",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "nonexecuted-fail",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:receipt-no-promotion"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_nonexecuted_receipts_never_match_pass",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_exact_pass_and_fail_preserve_outcome_no_level_promotion",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "identity-stale",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:receipt-no-promotion",
+        "P1.2:EA-11:third-golden-receipt-identity"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_every_identity_dimension_mismatch_stale",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_contract_chain.ContractChainTests.test_verified_bytes_bound_to_candidate_and_revision",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "scope-required",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-05:plan-not-runtime-authority",
+        "P1.2:EA-11:receipt-no-promotion"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_explicit_scope_and_no_wildcards",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        },
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_malformed_and_redacted",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "receipt-independence",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:receipt-no-promotion"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [
+        {
+          "attempt_id": "P1.2-50249323663-step9",
+          "method": "test_recipe_evidence.EvidenceTests.test_recipe_change_stale_receipt_change_does_not_change_digest",
+          "scope": "REPRESENTATIVE_METHOD_PASS_NOT_FULL_VARIANT"
+        }
+      ],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "level-corpus",
+      "original_routes": [
+        "P9.1"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [],
+      "relationship": "RETAIN_ORIGINAL_OWNER_SCOPE_NO_NEW_P1.2_COVERAGE_CLAIM",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "variant_id": "consumer-binding",
+      "original_routes": [
+        "P9.2"
+      ],
+      "original_spec_revision": 1,
+      "related_ea_variant_keys": [
+        "P1.2:EA-11:consumer-cross-family",
+        "P1.2:EA-11:third-consumer-extension",
+        "P1.2:EA-06:consumer-observation"
+      ],
+      "relationship": "P1.2_ADDITIONAL_REPRESENTATIVE_OR_FUTURE_CONSUMER_LINK",
+      "latest_minimum_method_refs": [],
+      "prior_original_references_preserved": true,
+      "disposition": "TEST_DEFERRED",
+      "p9_result": "NOT_RUN",
+      "note": "Reference only: original RC owner, route, assertion, failure and variant ID stay in P1.1 transfer. P1.2 method/link does not satisfy full RC or downstream provider/registry/hardware conditions."
+    }
+  ],
+  "decision": "REFERENCE_ONLY; P1.1 DONE and prior receipts/manifest immutable; all RC P9 results NOT_RUN; actual consumer requirements retained"
+}

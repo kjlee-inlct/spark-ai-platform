@@ -38,10 +38,13 @@
 
 | Owner | 원 그룹 | 등록 variant | 근거 / 상태 |
 |---|---:|---:|---|
-| P1.1 | 11 | 64 | [이관/소비 계약](../P1-core/P1.1-recipe-schema/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 원장](../../../../tests/manifest/p9/p1.1-rc-transfer.json), TEST_DEFERRED / P9 NOT_RUN, child 최종 수용 전 |
+| P1.1 | 11 | 64 | [이관/소비 계약](../P1-core/P1.1-recipe-schema/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 원장](../../../../tests/manifest/p9/p1.1-rc-transfer.json), TEST_DEFERRED / P9 NOT_RUN, P1.1 source 수용·통합 완료(원장 작성 당시 상태 보존) |
+| P1.2 | 12 | 110 | [이관/소비 계약](../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 인덱스](../../../../tests/manifest/p9/p1.2-ea-transfer.json), 93 P9.1 / 17 P9.2; TEST_DEFERRED / P9 NOT_RUN, 5D exact CI 대기 |
 
 원 572 그룹 총계/원문 불변. 실제 variant는 의미 단위 등록으로 test method 수와 다르며 P9에서 full collection/selector 검증 및 원 조건 대조 필요.
 
 - P1.1 체크 5 [보충 실행 원장](../../../../tests/manifest/p9/p1.1-rc-review-receipt.json): 기존 원장 11/64 및 역사적 43 method 유지, 수정 head 48 method PASS와 신규 5개 대표 시험 연결. 전체 P9 NOT_RUN, 최종 source acceptance는 체크 6.
 
 2026-12-18 [5R-2B4 계획 인계](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 입력 16eb1c289d3da40c2ae50e2a98ba1bc149716c8f, 두 원 그룹 상세에서 572/572 owner-qualified IDs 및 35 child 정적 대조. 기존 P1.1 11/64 원장 불변. P1.2 EA-01~12와 5B/5C 추가 variant는 5D에서 actual stable ID/selector/receipt/destination 등록 예정, 미등록/NOT_RUN이며 현재 4/6 및 5B-1 CI FAIL. 현재 중첩 11 test files(10 unit, 1 contract)는 기존 비재귀 수집 보완 필요. 원 572 및 별도 134 총계 불변.
+
+2026-12-19 5D actual 이관 작성: P1.2 12 원 EA / 110 variants(70 원 조건+40 확장성, 93 P9.1/17 P9.2). index+4 group shards, [CI receipt](../../../../tests/manifest/p9/p1.2-ea-minimum-receipts.json), [RC crosslinks](../../../../tests/manifest/p9/p1.2-rc-crosslinks.json)에서 P1.1 RC 11/64 참조(55 연결/9 원 소유 범위)만, RC 레코드 중복 0. 등록 합계 P1 두 child 23 원 groups/174 variants(P9.1 147/P9.2 27), 572 원 그룹/35 child 및 P9 자체 134 불변. 128 minimum CI method는 실제 full variant count 아님. 최신 nested 14 파일(12 unit/2 contract) 정적 method 128/128 exact CI 일치. 기존 비재귀 runner 누락 방지/독립 collection 및 전체 variants execution P9 responsibility. 5D exact CI 대기, P9 NOT_RUN.

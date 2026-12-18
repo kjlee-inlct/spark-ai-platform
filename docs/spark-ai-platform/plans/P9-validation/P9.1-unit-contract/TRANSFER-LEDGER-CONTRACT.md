@@ -28,3 +28,6 @@ Strict schema, duplicate/collision, missing/extra ID, orphan variant, invalid de
 
 ## P0.8-7 C9-A 실행 경계 보강
 unittest discover 명령만으로 case timeout/격리/수집 완전성은 보장되지 않는다. 독립 기대 ID/수집 ID/실행 ID를 비교하고 실제 per-case 120s 계획 ceiling과 전체 stage wall deadline을 reviewed supervisor 또는 동등한 강제 가능한 runner에서 적용한다. timeout 시 owned child containment 및 witness cleanup 확인; 불가 시 BLOCKED/FAIL. 단순 rc=0/skip/empty suite 금지. 실제 runner/manifest/asset 확정 전 실행 불가. [검증](../../P0.8-phase-closure/EXECUTION-VERIFICATION-P9-A.md).
+
+## P1.2 실제 이관 입력 형태 (2026-12-19)
+[인계](../../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md): 신규 [EA index](../../../../../tests/manifest/p9/p1.2-ea-transfer.json)와 exact 4 group shards(01-03,04-05,06-10,11-12), CI receipt 및 RC reference-only crosslinks는 선행 실제 입력, 최종 strict schema/runner 구현 아님. P9에서 source/tree 및 index/shard group set·counts·digest, qualified key uniqueness/route, actual fixture/selector, historical attempt match, RC original rows/identity read-only 비교를 수행. 원 group 12·extension variant 동일 group 내 40, related RC key는 소유 P1.1 11/64 원장에 resolve하고 duplicate count 금지. PR merge checkout commit/tree와 head identity 및 historical run scope 분리; P9 exact integrated input 재실행. 128 minimum method와 110 semantic variant 수를 동일시하지 않는다. 모든 P9 결과 NOT_RUN.

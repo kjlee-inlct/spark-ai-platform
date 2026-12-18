@@ -17,3 +17,5 @@
 최신 5B-3 DONE(CI 50246890205 SUCCESS), 5C DONE(CI 50249128524 SUCCESS), 다음 5D 한정 READY. [활성 로그 02](SESSION-LOG-P1.2-02.md), [구현 근거](../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md), 공식 4/6.
 
 최신 5C DONE(CI 50249128524 SUCCESS), 다음 5D 한정 READY. [활성 로그 02](SESSION-LOG-P1.2-02.md), [근거](../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md), 4/6 유지.
+
+2026-12-19 최신 5D 이관 작성/CI 대기, [인계](../plans/P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md), [근거](../evidence/P1.2/2026-12-19-EA-TRANSFER.md), [활성 로그 02](SESSION-LOG-P1.2-02.md), 4/6.
