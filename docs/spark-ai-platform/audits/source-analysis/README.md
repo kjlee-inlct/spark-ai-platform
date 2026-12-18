@@ -79,4 +79,4 @@
 
 2026-12-18 5B-3 SA-03/07 [Capability/Resource 구현·원본 의미 및 소비 경계](../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md): 현재 고정 blob, 5R-1B2 CPU/thread/static fraction·GMU/nontext 차이, 기존 profile 동일 비교 재사용 및 typed optional namespace. 로컬 및 exact CI 50246890205 58/56/6 PASS; 5B-3 DONE. 외부 채택/운영 없음.
 
-2026-12-18 5C SA-03/07 [CA01 자체 합성 확장 통합](../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): P1G-05의 native/text·static fraction/DFLASH 차이를 좁은 합성 계약으로 표현; 실제 vendor/pin/format/code 채택 없음. 기존 소스 불변, 로컬 58/56/14 PASS, exact CI 대기.
+2026-12-18 5C SA-03/07 [CA01 자체 합성 확장 통합](../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): P1G-05의 native/text·static fraction/DFLASH 차이를 좁은 합성 계약으로 표현; 실제 vendor/pin/format/code 채택 없음. 기존 소스 불변, 로컬 및 exact CI 50249128524 58/56/14 PASS, 5C DONE.

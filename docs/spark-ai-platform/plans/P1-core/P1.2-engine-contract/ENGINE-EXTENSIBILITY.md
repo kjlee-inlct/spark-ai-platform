@@ -14,7 +14,7 @@
 - [x] 5R: [원본 계승 재평가](SOURCE-FIRST-REASSESSMENT.md) 선행. CA01~08, 기존 등록/검증/실행 경계 및 참고 후보를 대조하고 구현·계획 영향 확정. 재평가 판정 완료; 5B-2 한정 READY, 5B-3/5C는 순차 선행 검증 필요. 원 계획·수용 조건 보존.
 - [x] 5B-2: format-specific manifest/metadata 검사를 trusted format registry로 분리. 기존 safetensors/GGUF golden bytes/hash/error/reader cleanup/API 호환 및 unknown fail-closed 유지. parse/verify/revalidation/revision 경로 동일 등록 정책. P1.1 DONE 재개 아님, P1.2 내부 영향 검증. [구현 근거](../../../evidence/P1.2/2026-12-18-TRUSTED-FORMAT-HANDLERS.md): 5B-2 DONE(CI 50245164717 SUCCESS), 다음 5B-3 한정 READY.
 - [x] 5B-3: common capability/resource schema와 namespaced optional extension의 경계 검토·필요 최소 보강. core 필수 9 항목/단위와 identity 보존; 미확인 항목 UNKNOWN, raw arbitrary fields 금지. 공통 adapter 중복은 실제 의미가 동일한 부분만 공통화, 독립 validator/builder 유지. 새 공통 의미/백엔드가 필요할 때 버전 변경 및 영향 시험. [구현 근거](../../../evidence/P1.2/2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md): 5B-3 DONE(CI 50246890205 SUCCESS), 다음 5C 한정 READY.
-- [ ] 5C: 제3의 자체 합성 Engine + 새 합성 format으로 등록/추가/비활성/폐기, 동일 family 다중 version, 정확 selector/receipt/digest, 기존 두 engine 소스와 Core 수정 없이 추가되는 경계 검증. 실제 vendor/다운로드/자동 import/설치 금지. [구현 근거](../../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): 5C 로컬 58/56/14 PASS, exact CI 대기(미체크).
+- [x] 5C: 제3의 자체 합성 Engine + 새 합성 format으로 등록/추가/비활성/폐기, 동일 family 다중 version, 정확 selector/receipt/digest, 기존 두 engine 소스와 Core 수정 없이 추가되는 경계 검증. 실제 vendor/다운로드/자동 import/설치 금지. [구현 근거](../../../evidence/P1.2/2026-12-18-SGLANG-SYNTHETIC-EXTENSION.md): 5C DONE(CI 50249128524 SUCCESS, 58/56/14); 다음 5D 한정 READY.
 - [ ] 5D: 원 EA-01~12 및 관련 RC, 확장성 추가 variant를 stable ID로 P9.1/2 이관, exact source/receipt/명령/환경/결과/권리 및 소비 계약; 기존 P1.1 원장 불변. 최소 필수 시험 PASS 후 체크 5 완료.
 - [ ] 6: 최종 평가/검토/정확 CI/통합 및 develop CI.
 

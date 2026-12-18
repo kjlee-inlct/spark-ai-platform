@@ -1,6 +1,6 @@
 # P1.2 5C — 제3 자체 합성 Engine/Format 독립 통합
 
-- 2026-12-18, SOURCE_ONLY / 구현 및 로컬 계약 시험 PASS, **원격 exact CI 대기**.
+- 2026-12-18, SOURCE_ONLY / **5C DONE**, 로컬 및 원격 exact CI PASS.
 - 입력 head `ef82939c99dd893e1334cd59aaaed32f9f9ddd81`, tree `bd9d73769b364c7a87272c7dd3b6595e91503f26`, [CI 50247086546](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50247086546) SUCCESS; develop `7cc21a1d7d4ffdf5ca3c4e99b32b4928e1ca041c`, 31 ahead/0 behind. [PR #11](https://github.com/kjlee-inlct/spark-ai-platform/pull/11) Draft.
 - 기준: [5C 원 조건](../../plans/P1-core/P1.2-engine-contract/ENGINE-EXTENSIBILITY.md), [P1G-05](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [5R-1B1](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B1-ENGINE-ARTIFACT.md), [5R-1B2](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R1B2-SERVICE-BOUNDARIES.md), [5B-2](2026-12-18-TRUSTED-FORMAT-HANDLERS.md), [5B-3](2026-12-18-NAMESPACED-CAPABILITY-RESOURCE.md). 원 CA01의 native/text 및 1m/64·static fraction/DFLASH 차이는 설계 근거이며 vendor 정확성 증거가 아님.
 
@@ -50,4 +50,9 @@
 2 artifacts / 78 bytes / SYNTHETIC scope. v2 recipe/engine/plan digest 분리(동일 model manifest). 같은 runtime label로도 receipt STALE, local provenance UNKNOWN.
 
 ## 수용 경계
-원 5C 수용은 exact CI 및 원격 delta 확인 후에만 체크; 공식 P1.2 4/6 유지. 5D는 원 EA-01~12·RC 및 확장 variant stable ID와 source/receipt/환경/결과/권리 P9.1/2 이관; 기존 P1.1 원장 불변. 6 최종 평가/통합은 이관 및 exact CI 이후. P9 actual NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, R-03 G7/B02 UNKNOWN, ds4 DEFER, 운영 NOT_CERTIFIED. 
+원 5C 수용: exact CI 및 원격 delta 확인 후 DONE; 공식 P1.2 4/6 유지. 5D는 원 EA-01~12·RC 및 확장 variant stable ID와 source/receipt/환경/결과/권리 P9.1/2 이관; 기존 P1.1 원장 불변. 6 최종 평가/통합은 이관 및 exact CI 이후. P9 actual NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, R-03 G7/B02 UNKNOWN, ds4 DEFER, 운영 NOT_CERTIFIED.
+
+## 원격 exact CI 및 delta 판정
+- 구현 head 6ce003f7c1630af6e067068dd6494dd3b894f328, tree a6e4ff4293c2bd0bc0680aa43389cdcc40286ec2, [CI 50249128524](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50249128524) SUCCESS, policy job 154979921076 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14(기존 6+신규 8), 문법 PASS. history-evidence/p03-runner-probe skipped. job logs에서 신규 8개 method 이름과 각각 ok, 58/56/14 전체 OK 확인. exact PR event 기준. 전체 장비/운영 시험을 대체하지 않는다.
+- 부모 ef82939c99dd893e1334cd59aaaed32f9f9ddd81 → 구현 6ce003f7c1630af6e067068dd6494dd3b894f328 compare: ahead 1 / behind 0 / 21 files. 신규 package 5, fixture 3, 계약 test 1만 added; 기존 Core/Engine/Fixture/test/workflow modified 0, 영구 문서 11 modified 및 근거 1 added. 외부 신규 코드 채택 없음. 기존 공식 6개 checkpoint 및 원 시험 보존.
+- 수용 5C DONE, 5D 한정 READY. 최종 문서 commit exact CI는 별도 확인 필요; PR Draft/Merge 및 실제 실행 보류.
