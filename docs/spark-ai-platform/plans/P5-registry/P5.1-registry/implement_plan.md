@@ -64,3 +64,6 @@ IR18 planned groups. P9.1/2 full variants; P9.3 approved actual artifact/identit
 수용: P1 canonical parity, immutable/transaction/CAS/reader/rights boundary, no actual effects, mandatory minimum/CI/review/SA/P9 ledger. [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). Non-force owned revert; actual data migration/rollback separately approved P8, P5.3 staged activation and rollback. 다음 -5.5 부분 B P5.2 SparkRun import. P5 계획 1/4(18 그룹), P0.8 8/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md): legacy recipes/lane registry/cache inventory KEEP; P1 provider exact resolve/get_by_digest·guard_revision 직접 재사용, durable immutable revision/alias CAS/provenance만 최소 추가. 22/29+9 유지, cache presence≠strict identity/READY. 원 IR18 및 회귀 유지. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.

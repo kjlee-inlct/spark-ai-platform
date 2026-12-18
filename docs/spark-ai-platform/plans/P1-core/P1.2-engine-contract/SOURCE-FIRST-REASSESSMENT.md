@@ -49,7 +49,7 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
   - [x] 5R-2A [P1.1/P1.2 계약 gap·기존 연결/중복·최소 변경](SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4 구체 수용 및 대표 회귀](SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 계획 범위 완료, 구현 CHANGE_REQUIRED 및 5R-3 선행. 원 조건 보존.
   - [ ] 5R-2B P2~P9 영향 및 관련 child 계획·원본/참고 근거와 의존성 정정.
     - [x] 5R-2B1 [P2 자원](SOURCE-FIRST-5R2B1-P2-RESOURCES.md) 및 [P3 Runtime](SOURCE-FIRST-5R2B1-P3-RUNTIME.md): 9/9 child 계획 검토, 44/44 source/test 참조 blob 일치, 기존 시험/권한·수용 조건 유지. 구현 TODO.
-    - [ ] 5R-2B2 P4 Gateway/P5 Registry child 계획과 선행/후속 연결.
+    - [x] 5R-2B2 [P4 Gateway](SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5 Registry](SOURCE-FIRST-5R2B2-P5-REGISTRY.md): 9/9 child 계획, project 24/24 + external 12/12 고정 참조 일치; 원 그룹/권한/수용 유지. 구현 TODO.
     - [ ] 5R-2B3 P6 Lab/P7 Cockpit child 계획과 선행/후속 연결.
     - [ ] 5R-2B4 P8 Release/P9 Validation child 계획과 실행/이관 게이트.
 - [ ] 5R-3 READY/CHANGE_REQUIRED/BLOCKED, 실제 정정/보류·재개 위치. 5B-1 실패 정정 및 exact CI 확인. 5B-2/3·5C는 결과에 따라 최소 보강, 기존 5D/6 원 조건 유지.
@@ -71,3 +71,5 @@ Alzeo 기준선 d4d82c196e378133670f1c8825537845974c0ce5의 기존 구현을 개
 2026-12-18 5R-2A 입력 801ec990d1506c541ea5af366c31650e798167ac / CI 50189094732 FAILURE, job 154781459574 step 3~9 SUCCESS, 10 기존 mock setup FAIL, 11/12 skipped. P1.1/1.2 실제 API/소스 및 legacy 소비 대조, P1G-01~06 및 최소 보강·P1.3/1.4 원 회귀·P9 연결, 실제 P1.1 정정 조건 기록. 5R-2A 계획 검토 완료(실제 보강/시험 미실행), 다음 5R-2B. 4/6 유지, Merge 차단.
 
 2026-12-18 5R-2B1 P2/P3 9/9 child 계획 검토 범위 완료. 입력 0ac956aec731d6722e224fba402c6e05af9abdca, CI 50199438109 FAILURE, policy job 154816748057 step 3~9 SUCCESS, step 10 기존 mock setup FAIL(Recipe 48/48, Engine 45/46), 11/12 skipped. 기존 source/test 참조 44/44 SAME_BLOB(25 unique), 대표 본문/회귀 직접 대조; P2 strict observation/UMA/PLE/storage/pure reservation 및 P3 단일 writer/lease·기존 실행 진입점/queue/TTL/회귀 보강. 기존 31+8 및 52+10 그룹/권리/P1 조건 유지. 5R-2B 전체 미완료, 다음 5R-2B2 P4/P5, 4/6, 제품·시험 변경 없음, Merge 차단. [P2](SOURCE-FIRST-5R2B1-P2-RESOURCES.md), [P3](SOURCE-FIRST-5R2B1-P3-RUNTIME.md).
+
+2026-12-18 5R-2B2 P4/P5 9/9 child 계획 검토 범위 완료. 입력 cbf7963e49427ea9fbd936b1b8d3afda6729a366, CI 50202031233 FAILURE, policy job 154825451945 step 3~9 SUCCESS, step 10 기존 mock setup FAIL(Recipe 48/48, Engine 45/46), 11/12 skipped. project source/test 24/24 SAME_BLOB(17 unique), external SparkRun/Studio 12/12 fixed tree SAME_BLOB; 대표 본문/시험 선언 직접 대조. P4 기존 native auth/transport/NDJSON·P3 단일 lease, P5 legacy reader/P1 canonical/불변 alias CAS 및 external proposal-only. 원 80/74 그룹 및 권리·R-03 차단 유지. 전체 5R-2B 미완료, 다음 5R-2B3 P6/P7, 4/6, 제품·시험 변경/실제 채택 없음, Merge 차단. [P4](SOURCE-FIRST-5R2B2-P4-GATEWAY.md), [P5](SOURCE-FIRST-5R2B2-P5-REGISTRY.md).

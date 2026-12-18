@@ -49,3 +49,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 ## 원본 계승 우선 실행 검토 (2026-12-18)
 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 keepalive-proxy auth/SSE/route/client와 추가 protocol 차이; 중복 Gateway 및 제2 관리자 방지. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
+
+5R-2B2 [상세 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md): 5/5 child 계획, 18/18 source/test SAME_BLOB. 기존 native proxy·auth/route/SSE/NDJSON/guard/abort 중심 최소 보강, P3 단일 admission/lease 및 P5 immutable read port. 원 80 그룹/의존/권리 유지, 실제 TODO/NOT_RUN.

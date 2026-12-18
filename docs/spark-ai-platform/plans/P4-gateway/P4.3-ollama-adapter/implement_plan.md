@@ -59,3 +59,6 @@ OL-01~18 신규 계획 그룹, NG16/PA18 유지. P9.1/2 full synthetic/contract,
 수용: version+endpoint/capability/roles, read-only state vs lifecycle, finite retention, NDJSON/JSON/error/cancel/lease and no-bypass, affected regression, exact mandatory CI/review/SA/P9 trace. [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). Git owned non-force revert; P8 actual listener/credential/service migration and rollback, P9 pinned client/engine evidence. 다음 P0.8-5.4 부분 D P4.4 선택적 LiteLLM, P4 계획 3/5(52 그룹), P0.8 7/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md): 기존 chat/generate NDJSON pass-through 및 tags/show route 근거 유지. version/ps/embed 등 실제 지원 미검증; exact client/backend pin 이후 부족한 facade만 보강, bounded typed terminal/error, keep_alive는 P3.4 opt-in proposal, 자동 unload/daemon/pull 금지. OL18 유지. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.

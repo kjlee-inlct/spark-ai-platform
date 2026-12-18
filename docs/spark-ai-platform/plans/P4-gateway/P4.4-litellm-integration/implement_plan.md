@@ -65,3 +65,6 @@ LGW-01~16 신규 계획 그룹, NG16/PA18/OL18 유지. P9.1/2 전체 synthetic/c
 수용: optional 선택/미채택 및 권리 판정, 독립 native parity, exact auth/route/lease/stream/deny, no hidden retry/egress/lifecycle, mandatory CI/관련 시험·리뷰·SA/P9 ledger; 미확인 채택은 OFF/BLOCKED, P4.5 native 수용 가능. Git owned non-force revert; 실제 P8 migration/recovery and separately approved P9 verification. [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md). 다음 -5.4 부분 E P4.5 및 P4 전체 계획 수용, P4 계획 4/5(68 그룹), P0.8 7/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md): Native default, optional LiteLLM OFF/DEFER. exact version/권리/CVE/차별 가치 검증 전 채택 안 함; R-03 404/G7/B02/R09, no second admission/lease/runner/retry/egress. LGW16 및 native 회귀 필수. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.

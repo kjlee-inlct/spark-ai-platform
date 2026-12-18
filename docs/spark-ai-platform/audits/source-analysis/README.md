@@ -66,3 +66,5 @@
 2026-12-18 5R-2A SA-03/07/11 현재 계약 및 기존 소비 경계 대조: [P1 계약 및 최소 보강](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [Legacy 수용 및 회귀](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 고정 source의 실제 함수/제한, 새 gap ID와 owner/검증/보류, 기존 SA 증거 유지. 계획 검토만 완료, 제품/운영 인증 아님.
 
 2026-12-18 5R-2B1 [P2 자원](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md)/[P3 Runtime](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md) 9개 child 계획 대조, SA-02/04/05/06 및 C-04/05 기존 근거·44/44 참조 blob 일치, R-02 ADAPT 후보/R-03 접근·권리 차단 유지. 실제 채택/시험 없음; 다음 P4/P5.
+
+2026-12-18 5R-2B2 [P4](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P4-GATEWAY.md)/[P5](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md) 9개 child, SA-06/07/10 근거 및 project 24/24·external 12/12 참조 일치. 기존 권리/회귀 유지, 실제 적용/시험 없음; 다음 P6/P7.

@@ -66,3 +66,6 @@ FA22 groups; IR18/SI20 retained. P9.1/2 full variants, P9.3 separately approved 
 [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [Git](../../../workflow/GIT-WORKFLOW.md), [migration](../../P0.6-lane-mapping/MIGRATION-ROLLBACK.md). Acceptance: immutable proposal and exact approval, stage/pointer/receipt failure safety, no second authority or automatic execution, prior evidence/rights/CI/P9 transfer. Owned non-force Git revert distinct from runtime/data recovery. P5.4 next, P5 plan 3/4(60 groups), P0.8 8/16, NOT_CERTIFIED.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
+
+## 5R-2B2 구체 인계 (2026-12-18, 계획)
+[원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md): Spark Studio exact/registry/similar/heuristic 후보·snapshot ADAPT(6/6 외부 참조 일치), no raw command/env/live overwrite/auto prune. deterministic provenance/diff→P1→P2 proposal→P3 fenced prepare receipt→P5 alias CAS, runtime READY 별도. FA22 및 partial/crash/rollback 회귀 유지. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.
