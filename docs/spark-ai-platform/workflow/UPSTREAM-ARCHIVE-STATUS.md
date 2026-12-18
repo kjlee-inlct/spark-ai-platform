@@ -37,3 +37,5 @@ P0.8-1에서 세 저장소의 원본/보존 ref 및 현 상태를 재사용하�
 보호 ref 변경/삭제 금지(정책). 기존 승인된 별도 private mirror에만 non-force push, 원본/제품 repo에 mirror push 금지. upstream ref 이동/삭제의 경우 보호 ref와 이전 Bundle을 보존하며 충돌/비조상 자동 강제 반영 금지. 추가 Bundle 재검증은 새 원본 확보 시 필요한 범위에서 수행한다. 당시 결과는 원본 보존의 선행 근거이며 P0.8-1 전체 완료가 아니었다(당시 0/15). 현재 P0.8-3 [차단 분류](../audits/P0.8-BLOCKER-DISPOSITION.md) 및 [CURRENT](CURRENT.md) 참조; 기존 35개 child 유지. 제품/실기/운영 시험 NOT_RUN/NOT_CERTIFIED.
 
 2026-12-18 5R-1A: R-01 신규 관측 9255180436e10c7d47d8da339d9e6f0e18f6e9c7 (직전 보호/관측 403c88ea909ef70b83cfe1df20039c2a40acfd0b 이후 8 commits). 신규 SHA의 private mirror/보호 ref/Bundle/독립 복원은 UNKNOWN/NOT_RUN. 기존 기준선/보호 ref와 사용자 보고 복원 이력은 유지. [신규 delta](../plans/P1-core/P1.2-engine-contract/UPSTREAM-DELTA-2026-12-18.md). 자동 미러·포팅·삭제 없음.
+
+2026-12-19 P1.3 착수: R-01 추가 관측 29a2c976035821a37375cc1d2d5e3a07f80fcca8 (직전 9255180436e10c7d47d8da339d9e6f0e18f6e9c7 이후 README-only 1 commit), 신규 mirror/보호 ref/Bundle/독립 복원 UNKNOWN/NOT_RUN, 이전 보존 기록 불변. [관측](UPSTREAM-SYNC-REGISTER.md). 신규 포팅/자동 mirror/삭제 없음.

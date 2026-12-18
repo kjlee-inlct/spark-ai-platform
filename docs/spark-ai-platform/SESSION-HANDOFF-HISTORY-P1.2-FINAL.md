@@ -1,0 +1,7 @@
+# Next session handoff
+
+**최신 재개 위치:** P1.2 DONE 6/6 (SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전). 평가 head aadf354b31692871df96110546c6aca8d1f1c557, tree b9f21c01d8a13f82ef96dd51568cbc24e39f86c1, [CI 50409669486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409669486) SUCCESS, policy job 155532619287 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 128 methods. EA 12/110 (P9.1 93/P9.2 17), RC 11/64 참조·불변; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 최종 문서 exact head CI·검토·권한·충돌 확인 및 실제 merge/develop push CI 확인 후에만 P1.3 착수.
+
+[CURRENT](workflow/CURRENT.md), [Task](../../task.md), [활성 로그](workflow/SESSION-LOG-P1.2-02.md), [P1.2 최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md), [소스 검토](evidence/P1.2/2026-12-19-SOURCE-REVIEW.md), [이관](plans/P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md). PR #11 최종 CI·merge SHA/tree·develop push CI 실제 확인, 이미 통합되었다면 중복 merge 금지. 다음 [P1.3 계획](plans/P1-core/P1.3-lane-adapters/implement_plan.md) / [5R 구체 인계](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md), 조건부 READY, 실제 통합 후 최신 원본·권리·SA/delta 확인부터. 기존 실행 경로·22/29/8/9 보존, 실제 지원 승격 금지. AGENTS/agent/rules 및 Git/CI/시험 정책 적용. R-03 UNKNOWN/G7/B02, ds4 DEFER, 87 REVIEW/NOT_RUN, 원 FAIL 보존. SOURCE_ONLY.
+
+[직전 인계 원문 이력](SESSION-HANDOFF-HISTORY-P1.2-CLOSURE.md) — 입력 aadf354b31692871df96110546c6aca8d1f1c557, blob 54cef97121150549bff39b04bb8fee0e278d37cb, 전체 원문 EXACT(동일 디렉터리).

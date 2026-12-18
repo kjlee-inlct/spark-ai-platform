@@ -1,6 +1,6 @@
 # P1.3 — Legacy Lane Adapter 및 호환성
 
-상태 TODO / P0.8-5.1 부분 C 계획, 실제 구현 NOT_RUN. Parent P1; P1.2 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, platform-ci 49658244071 SUCCESS. 예약 branch refactor/p1.3-lane-adapters, PR 제목 [P1.3] refactor: 기존 Lane Adapter, base develop; 실제 선행 P1.2 PR 번호/통합 SHA는 착수 시 확인. 신규 구현 branch/PR 미생성.
+상태 IN_PROGRESS 1/6 / 체크 1 입력 READY / SOURCE_ONLY. P1.2 PR #11 MERGED, develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / CI 50411576964 SUCCESS. [착수 근거](START-READINESS.md), [소스 pin](START-READINESS-SOURCE-PINS.md). 예약/생성 branch refactor/p1.3-lane-adapters, base develop, Draft PR 생성 예정. 계획 원본 P0.8-5.1 부분 C, 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 실제 신규 제품/시험 NOT_RUN.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — LG-01 exact frozen 22/29/8 정적 대조, LG-03/04 native/profile/pin 대표, LG-05 fallback/note/ownership 실패, RC-07/10·EA-05/12 관련 핵심 경계 및 변경 관련 필수 회귀. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -55,7 +55,7 @@ repo-relative 예정 경로(신규 파일 미생성).
 | 기존 확인 | lanes / lane_registry.py, lanes / boxmem.py, switch-model.sh, install.sh, dashboard / recipes.py, cockpit.py, lifecycle.py — 변경 없는 호환 baseline |
 | 기존 회귀 | tests / test_lane_registry.py, test_boxmem.py, test_patch_yarn.py, test_patch_kv.py, test_layout.py; 검사 변경은 실제 필요 근거가 있을 때만, P1.1/1.2 root package 허용 상태 재확인 |
 | 문서 | SA-03/07/11 상세·Lane/CA/CD 지도 변경 근거, task/plan/CURRENT/status/log/라우팅/인계 |
-- [ ] 선행 P1.2 실제 통합/CI 및 P1.1/1.2 타입·권리/SA/F01/F03, 최신 source pins/delta 확인. 기존 22/29/8 기준에서 변경이 있으면 원인·영향 기록, 기준을 silent overwrite하지 않음.
+- [x] 선행 P1.2 실제 통합/CI 및 P1.1/1.2 타입·권리/SA/F01/F03, 최신 source pins/delta 확인. 기존 22/29/8 기준에서 변경이 있으면 원인·영향 기록, 기준을 silent overwrite하지 않음. [실제 착수](START-READINESS.md).
 - [ ] immutable declaration reader/CA map/target index, source provenance 및 독립 golden inventory 작성.
 - [ ] profile/alias/target resolver, P1.1/1.2 strict synthetic provider 및 typed unsupported/unknown 경계 구현.
 - [ ] read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 구현.
@@ -76,7 +76,7 @@ repo-relative 예정 경로(신규 파일 미생성).
 ## 7. 위험·수용·재개
 SA01-F16/F25 → LG-03/04 및 RC-07/10, EA-05/12, SA04-F10/F14 → manifest/identity 및 LG-04/05; SA02-F01/F03/F05, SA05, SA09 관련 권한/관측은 원래 책임 유지. SA08-F05 기존 CLOSED/PASS_SOURCE_ONLY 보존, 나머지 위험 REVIEW/NOT_RUN 유지. [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [위험 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [차단 판정](../../../audits/P0.8-BLOCKER-DISPOSITION.md) 및 R01/R05/I01/I02/D02/D05/B01/B03/B08/R09/B02 G7 유지. [보존 상태](../../../workflow/UPSTREAM-ARCHIVE-STATUS.md), [갱신 경계](../../P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md). R01 기존 MIT/NOTICE 보존; 신규 upstream source 포팅 미승인. 실제 model/image 권리/복원/운영 승인 별도.
 Child 소스 수용: LG-01~05 및 관련 RC/EA 핵심 필수 검사 PASS/상세 이관, exact head platform-ci, no unexpected legacy diff/side effect, 권한/충돌/검토 조건 충족. P08-C02/C03 actual dispatch/prepare resolution은 후속 담당; 현재 설계로 위험 해결 승격 금지. 실패 시 fail-closed, 기존 service/installer/client/identity 유지, owned source 변경만 non-force revert. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
-계획 증거: 입력 고정 SHA 원문 정적 대조 22/29/9/9 및 기존 8 CA 지도. JS 정적 검사 범위이지 제품 시험 PASS 아님. 실제 구현/fixture/시험 NOT_RUN. P0.8-5.1 부분 C, 다음 P1.4 상세 계획 및 P1 상위 29 그룹/10연산/9 모듈/4 child 정합성 수용. P1.3 실제 체크박스 전체 미체크.
+계획 당시 기록: 입력 고정 SHA 원문 정적 대조 22/29/9/9 및 기존 8 CA 지도. JS 정적 검사 범위이지 제품 시험 PASS 아님. 실제 구현/fixture/시험 NOT_RUN. P0.8-5.1 부분 C, 다음 P1.4 상세 계획 및 P1 상위 29 그룹/10연산/9 모듈/4 child 정합성 수용. P1.3 실제 체크박스 전체 미체크.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
 

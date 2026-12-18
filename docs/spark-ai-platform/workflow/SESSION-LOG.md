@@ -2,7 +2,7 @@
 
 상태 ACTIVE. [CURRENT](CURRENT.md), [문서 규약](DOCUMENTATION-STANDARD.md). 기존 기록은 변경하지 않고 Task별 상세 로그에 누적한다.
 
-활성 로그: [P1.2-02](SESSION-LOG-P1.2-02.md). 이전 로그: [P1.2-01](SESSION-LOG-P1.2-01.md), [P1.1-01](SESSION-LOG-P1.1-01.md), [P0.8-05](SESSION-LOG-P0.8-05.md), [P0.8-04](SESSION-LOG-P0.8-04.md), [P0.8-03](SESSION-LOG-P0.8-03.md), [P0.8-02](SESSION-LOG-P0.8-02.md), [P0.8-01](SESSION-LOG-P0.8-01.md), [P0.7-01](SESSION-LOG-P0.7-01.md).
+활성 로그: [P1.3-01](SESSION-LOG-P1.3-01.md). 이전 로그: [P1.2-02](SESSION-LOG-P1.2-02.md), [P1.2-01](SESSION-LOG-P1.2-01.md), [P1.1-01](SESSION-LOG-P1.1-01.md), [P0.8-05](SESSION-LOG-P0.8-05.md), [P0.8-04](SESSION-LOG-P0.8-04.md), [P0.8-03](SESSION-LOG-P0.8-03.md), [P0.8-02](SESSION-LOG-P0.8-02.md), [P0.8-01](SESSION-LOG-P0.8-01.md), [P0.7-01](SESSION-LOG-P0.7-01.md).
  
 이전 평가 기록: P1.1 DONE 6/6 (산출물 수용 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 통합 전). 평가 head cfa1da8ad9e7cc6901a2e0557e5c342741a87d58, tree dee1e78a0edbd50baf2e629913053ea59f564bf4, platform-ci 50094903398 SUCCESS, policy job 154450732736 step 9 / 48 tests in 0.189s OK, RV01/02 정정 및 SA08-F05 회귀 성공. 원 RC-01~11 / 64 variants(P9.1 54, P9.2 10) 전체 P9 NOT_RUN, 이전 43/48 시험 증거 보존. 이 종료 문서 commit의 exact head 필수 CI/review·충돌 확인 후 merge commit 방식 통합, 실제 develop SHA/tree/push CI 확인 전 P1.2 착수 금지. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
 
@@ -21,3 +21,5 @@
 2026-12-19 최신 5D DONE(CI 50409344839 SUCCESS), 다음 체크 6, [인계](../plans/P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md), [근거](../evidence/P1.2/2026-12-19-EA-TRANSFER.md), [활성 로그 02](SESSION-LOG-P1.2-02.md), 5/6.
 
 **2026-12-19 최신 체크 6:** P1.2 DONE 6/6 (SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전). 평가 head aadf354b31692871df96110546c6aca8d1f1c557, tree b9f21c01d8a13f82ef96dd51568cbc24e39f86c1, [CI 50409669486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409669486) SUCCESS, policy job 155532619287 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 128 methods. EA 12/110 (P9.1 93/P9.2 17), RC 11/64 참조·불변; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 최종 문서 exact head CI·검토·권한·충돌 확인 및 실제 merge/develop push CI 확인 후에만 P1.3 착수. [최종 평가](../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md), [상세 로그](SESSION-LOG-P1.2-02.md).
+
+**2026-12-19 최신:** P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods). P1.3 IN_PROGRESS 1/6, refactor/p1.3-lane-adapters, 체크 1 착수 입력 READY(정적 대조), Draft PR 생성 예정. 다음 체크 2 immutable declaration reader/CA map/target index 및 독립 golden inventory. 제품 변경/관련 P1.3 시험 NOT_RUN. [착수](../plans/P1-core/P1.3-lane-adapters/START-READINESS.md), [로그](SESSION-LOG-P1.3-01.md).

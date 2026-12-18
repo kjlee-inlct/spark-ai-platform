@@ -44,3 +44,6 @@ R-01/R-02는 이번 읽기 결과에서 직전 관측과 같은 ref다. R-03의 
 
 ## 2026-12-18 5R-1A 신규 관측
 R-01 main 9255180436e10c7d47d8da339d9e6f0e18f6e9c7 (직전 관측 403c88ea909ef70b83cfe1df20039c2a40acfd0b, ahead 8/behind 0, 131 paths). 실제 latest lane_registry 23/30 및 ds4 신규. [신규 delta 인벤토리·부분 영향](../plans/P1-core/P1.2-engine-contract/UPSTREAM-DELTA-2026-12-18.md). 관측 SHA만 갱신; 기존 전체 검토/채택·계승 기준선 및 과거 5 후보는 유지. 새 변경 전체 상세 분류·권리/보존/복원 검증 TODO, 신규 채택 DEFER/NONE, 실제 포팅 NOT_RUN. R-02 6062680394b43e487a175c55c877350929fad2b6 동일, R-03 404 UNKNOWN/B02/G7. 기존 archive 상태는 이전 관측 기준, 새 SHA 보존 미확인.
+
+## 2026-12-19 P1.3 착수 관측
+R-01 main 29a2c976035821a37375cc1d2d5e3a07f80fcca8, 직전 9255180436e10c7d47d8da339d9e6f0e18f6e9c7 대비 ahead 1/behind 0, README.md +10/-0, blob 73bc2ec6ca23d02233aff442901984c0d57cc62b L83~91 (차기 모델 계획만), [비교](https://github.com/hasso5703/alzeo/compare/9255180436e10c7d47d8da339d9e6f0e18f6e9c7...29a2c976035821a37375cc1d2d5e3a07f80fcca8). 현재 계승 22/29, latest upstream 23/30 (ds4 별도 DEFER), 기존 22 declaration values exact. F01/F03 실기·기능 확장 미확인/채택 NONE; 해당 모델 구현·source·권리·보존 근거 있을 때 이후 재검토. 기존 포팅·검토 경계 및 계승 pin 불변. R-02 6062680394b43e487a175c55c877350929fad2b6 동일, R-03 main 404 UNKNOWN/G7/B02. [P1.3 착수](../plans/P1-core/P1.3-lane-adapters/START-READINESS.md).

@@ -90,3 +90,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 ## 2026-12-19 P1.2 종료 문서 정리
 
 [CURRENT 원문](CURRENT-HISTORY-P1.2-CLOSURE.md) 및 [인계 원문](../SESSION-HANDOFF-HISTORY-P1.2-CLOSURE.md) 입력 전체 EXACT 보존. [라우팅 이력 05](TASK-BRANCH-PR-MAP-HISTORY-05.md)에 기존 map `cdb338712e552d981eaec5455f11407bd7e2a14e`(18,208 bytes) L91~137 이동, 원문 유지. [계획 이력 03](../plans/P1-core/P1.2-engine-contract/PLAN-HISTORY-03.md)에 기존 16,261 bytes 문서 상태행 보존, 새 [최종 평가](../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md)/[별도 소스 검토](../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md)로 상세 분리. 기존 Task/ID/권리/FAIL 보존.
+
+2026-12-19 P1.3 착수 문서: [직전 P1.2 최종 CURRENT](CURRENT-HISTORY-P1.2-FINAL.md) blob 7564d03ff3525c48efe14485cff242540c88c53f 및 [최종 인계](../SESSION-HANDOFF-HISTORY-P1.2-FINAL.md) blob b9cb1b0a4947a09a2c2792ee1251dfc5e0847154 입력 103a56670a436a339d0247bfe6af5f758fbdd4b0 원문 EXACT 보존, active pointer 갱신. [착수 판단](../plans/P1-core/P1.3-lane-adapters/START-READINESS.md)/[별도 pin 목록](../plans/P1-core/P1.3-lane-adapters/START-READINESS-SOURCE-PINS.md) 분리, 상위 계획/Task 행 간결 유지.

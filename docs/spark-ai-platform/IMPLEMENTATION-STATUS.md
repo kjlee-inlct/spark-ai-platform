@@ -6,10 +6,11 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 |---|---|---|
 | P0.1~P0.7 및 GOV | DONE, 기존 제한·실패 보존 | [선행 수용](audits/P0.8-BASELINE-ACCEPTANCE.md) |
 | P0.8 | DONE 16/16 / PR #9 MERGED / develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, push CI 50051010946 SUCCESS | [최종 평가](plans/P0.8-phase-closure/P0.8-FINAL-EVALUATION.md) |
-| P1 | IN_PROGRESS (2/4 child 산출물 DONE; P1.2 통합 전) | [상위](plans/P1-core/implement_plan.md) |
+| P1 | IN_PROGRESS (2/4 child DONE·통합 완료; P1.3 착수) | [상위](plans/P1-core/implement_plan.md) |
 | P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 MERGED | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
-| P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전 | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
-| P1.3~P9.6 | TODO | [계획 인덱스](plans/README.md) |
+| P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
+| P1.3 | IN_PROGRESS 1/6; 체크 1 READY, Draft PR 생성 예정 | [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md) |
+| P1.4~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
 이전 평가 기록: P1.1 DONE 6/6 (산출물 수용 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 통합 전). 평가 head cfa1da8ad9e7cc6901a2e0557e5c342741a87d58, tree dee1e78a0edbd50baf2e629913053ea59f564bf4, platform-ci 50094903398 SUCCESS, policy job 154450732736 step 9 / 48 tests in 0.189s OK, RV01/02 정정 및 SA08-F05 회귀 성공. 원 RC-01~11 / 64 variants(P9.1 54, P9.2 10) 전체 P9 NOT_RUN, 이전 43/48 시험 증거 보존. 이 종료 문서 commit의 exact head 필수 CI/review·충돌 확인 후 merge commit 방식 통합, 실제 develop SHA/tree/push CI 확인 전 P1.2 착수 금지. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
@@ -28,4 +29,6 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 
 5D 이관: [인계](plans/P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md), [근거](evidence/P1.2/2026-12-19-EA-TRANSFER.md). EA 원 12 groups/110 variants(70+40), P9.1 93/P9.2 17, RC 11/64 참조만·기존 원장 불변. 128 exact CI method/FAIL 2 보존, 정적 원장 검증 PASS. 이관 head 991f509600a89f4b90c1338590b88267a350a981, tree 78e319618c4d595ec247602f1d8dd0e434446ab6, [CI 50409344839](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409344839) SUCCESS, policy job 155531548290 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 문법 PASS. 실제 checkout 143d661ee1f23346d871c9f70bd6803d0ac056b4 tree 동일, exact 128 method ID 일치. 조건부 history-evidence/p03-runner-probe skipped. 원격 7/7 blob/size, 기존 374/374 불변. 5D 및 체크 5 DONE. P1.2 5/6 / 다음 6 최종 수용 평가.
 
-**2026-12-19 최신:** P1.2 DONE 6/6 (SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전). 평가 head aadf354b31692871df96110546c6aca8d1f1c557, tree b9f21c01d8a13f82ef96dd51568cbc24e39f86c1, [CI 50409669486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409669486) SUCCESS, policy job 155532619287 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 128 methods. EA 12/110 (P9.1 93/P9.2 17), RC 11/64 참조·불변; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 최종 문서 exact head CI·검토·권한·충돌 확인 및 실제 merge/develop push CI 확인 후에만 P1.3 착수. [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md).
+**2026-12-19 P1.2 종료 전 평가 이력:** P1.2 DONE 6/6 (SOURCE_VERIFIED + TEST_DEFERRED, PR #11 통합 전). 평가 head aadf354b31692871df96110546c6aca8d1f1c557, tree b9f21c01d8a13f82ef96dd51568cbc24e39f86c1, [CI 50409669486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50409669486) SUCCESS, policy job 155532619287 step 3~12 SUCCESS; Recipe 58/58, Engine 56/56, 교차 계약 14/14, 128 methods. EA 12/110 (P9.1 93/P9.2 17), RC 11/64 참조·불변; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 최종 문서 exact head CI·검토·권한·충돌 확인 및 실제 merge/develop push CI 확인 후에만 P1.3 착수. [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md).
+
+**최신:** P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods). P1.3 IN_PROGRESS 1/6, refactor/p1.3-lane-adapters, 체크 1 착수 입력 READY(정적 대조), Draft PR 생성 예정. 다음 체크 2 immutable declaration reader/CA map/target index 및 독립 golden inventory. 제품 변경/관련 P1.3 시험 NOT_RUN. [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md).
