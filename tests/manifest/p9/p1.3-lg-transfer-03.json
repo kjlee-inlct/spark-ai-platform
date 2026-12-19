@@ -1,0 +1,333 @@
+{
+  "schema_version": "p1.3-lg-transfer-v1",
+  "record_kind": "transfer_group_shard",
+  "index": "tests/manifest/p9/p1.3-lg-transfer.json",
+  "source_commit": "11d9018b2ee7d209a862bd0b21e16bced969ec7e",
+  "source_tree": "425244730696488bba53599702caa9e09b238237",
+  "groups": [
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-03",
+      "source_phase": "P1",
+      "source_spec": {
+        "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+        "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+        "line": 103,
+        "original_row": "| LG-03 | 27b/flash 기존 2 Lane/1 engine/9 builtin profile 및 native/1m/64, root installer 9 target 대 전체 29 | 기존 선언·예약 ID·pin/variant/alias/default 의미 보존; 22개 모두 기존 Recipe 지원이라고 승격 금지 |"
+      },
+      "child_spec": {
+        "path": "docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md",
+        "blob": "5244179a4008233b83f45875739c4c9578c687f8",
+        "line": 71,
+        "original_row": "| LG-03 | root 9/builtin 9 vs total 29, native 생략/default stock(install only)/bare switch no target/1m/64/forced class/FP8 heavy exclusion/iq3 default 및 explicit Q4 구분; malformed/unknown profile 거부 |"
+      },
+      "source_refs": [
+        {
+          "path": "core/compatibility/legacy_profiles.py",
+          "blob": "c584f1058d23a383c7b4bff3a4e8a9e7e6ca5251"
+        },
+        {
+          "path": "core/compatibility/legacy_provider.py",
+          "blob": "ff951d1872ca77e14ec204f26084515095b1963b"
+        }
+      ],
+      "fixture_refs": [
+        {
+          "path": "tests/fixtures/p1/legacy/profile-pins.json",
+          "blob": "77cbd5acf91c0d2e29a7d9ee729af0903730f930"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fixture-bindings.json",
+          "blob": "319c14cf9c0c3785354b42c851641e9499bc6c51"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/lane-inventory.json",
+          "blob": "45ceaa28330c4ed354bb9facca369195d2887d4b"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-stock.json",
+          "blob": "ddbd5b71b3daf3b03e5f211a6c9dae6b76e1d296"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-flash.json",
+          "blob": "e7ea2ff578b636a76bc58a3f6d6e06d7cd7b3312"
+        }
+      ],
+      "minimum_receipt_refs": [
+        "legacy-unit",
+        "legacy-contract",
+        "registry",
+        "boxmem",
+        "recipe"
+      ],
+      "related_group_refs": [
+        "P1.1:RC-07",
+        "P1.1:RC-10"
+      ],
+      "variants": [
+        {
+          "variant_id": "root-vs-builtin",
+          "level": "L2",
+          "expected_assertion": "root installer 9와 builtin 9를 전체 29와 구분",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "two-lanes-one-engine",
+          "level": "L2",
+          "expected_assertion": "27b/flash 기존 2 Lane/1 engine, 9 builtin profile/예약 ID 전수",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "native-omitted",
+          "level": "L2",
+          "expected_assertion": "native 생략 및 native execution 선언의 차이 유지",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "stock-installer-only",
+          "level": "L2",
+          "expected_assertion": "stock default는 installer 한정, bare switch는 target 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "context-1m-64",
+          "level": "L2",
+          "expected_assertion": "1m context 및 64 class/forced class 선언 분리",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "fp8-heavy-exclusion",
+          "level": "L2",
+          "expected_assertion": "FP8/64GB 정책의 heavy exclusion exact",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "iq3-q4-explicit",
+          "level": "L2",
+          "expected_assertion": "IQ3 default와 explicit Q4 distinct 해석",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "alias-pin-provenance",
+          "level": "L2",
+          "expected_assertion": "alias/default/variant/pin provenance 검증 및 명시적 매칭",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "regression",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "malformed-profile",
+          "level": "L2",
+          "expected_assertion": "malformed/unknown profile/target 및 alias ambiguity 거부",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "unsupported-22",
+          "level": "L3",
+          "expected_assertion": "22 Lane 전체를 기존 Recipe 지원으로 승격하지 않음; 제한된 합성 경로 외 typed unsupported",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem",
+            "recipe"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        }
+      ],
+      "expected_variant_coverage": 10,
+      "requirement_refs": [
+        "P0.7 P1-FIXTURE-ACCEPTANCE 원 행",
+        "P1.3 implement_plan 원 행"
+      ],
+      "risk_refs": [
+        "common.risk_rights"
+      ],
+      "rights_refs": [
+        "common.risk_rights"
+      ],
+      "source_acceptance": "체크 5 minimum receipt only, 최종 체크 6 별도"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **최신 재개 위치:** P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods).
 
-P1.3 IN_PROGRESS 4/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [CURRENT](workflow/CURRENT.md), [task.md](../../task.md), [계획](plans/P1-core/P1.3-lane-adapters/implement_plan.md).
+P1.3 IN_PROGRESS 5/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 5 DONE(필수 회귀/이관 범위), CI 50450965294 SUCCESS(주요 234 methods), LG-01~05 47 variants(P9.1 33/P9.2 14) 등록, P9 NOT_RUN. 다음 체크 6 최종 SA/수용 검토 한정 READY(마감 head exact CI 확인 후). [CURRENT](workflow/CURRENT.md), [task.md](../../task.md), [계획](plans/P1-core/P1.3-lane-adapters/implement_plan.md).
 
 최신 refs/PR/CI 먼저 재확인. 원본 계승 선언/순서·22/29/8/9 및 existing test; 새 중복 registry/실행·auto fallback 금지. R-01 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG 새 관측/ds4 DEFER, R-02 동일, R-03 UNKNOWN/G7/B02. P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 실제 GPU/다운로드/운영/삭제/외부 포팅 금지.
 
@@ -21,3 +21,5 @@ P1.3 IN_PROGRESS 4/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 5 교차
 2026-12-19 체크 4 구현 제출: 체크 4 read-only observation projection 및 LG-05 대표 13개 로컬 PASS / exact PR CI PENDING (3/6 유지). 다음 exact CI 및 체크 4 마감; 체크 5 보류. 선행 마감 head 7a04df7c1692da034ac82b6902df22501adda7ed, [CI 50426289555](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50426289555) SUCCESS, 183 methods, tree exact. 기존 실행 경로·권리·FAIL/운영 미검증 유지. [근거](evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
 
 2026-12-19 체크 4 DONE(합성 관측 범위), P1.3 4/6, PR #12 Draft; CI 50449081535 SUCCESS, 196 methods. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [근거](evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
+
+2026-12-19 체크 5 DONE(필수 회귀/이관 범위), CI 50450965294 SUCCESS(주요 234 methods), LG-01~05 47 variants(P9.1 33/P9.2 14) 등록, P9 NOT_RUN. 다음 체크 6 최종 SA/수용 검토 한정 READY(마감 head exact CI 확인 후). [P9/소비 인계](plans/P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md), [검증](evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md). 마감 head exact CI와 최신 원격/권리/pin/delta 확인, P1.3 체크 6 → 조건 충족 후 통합 → develop CI → P1.4. P9 NOT_RUN/운영 NOT_CERTIFIED.

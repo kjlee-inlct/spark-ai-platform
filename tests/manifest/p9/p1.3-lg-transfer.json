@@ -1,0 +1,494 @@
+{
+  "schema_version": "p1.3-lg-transfer-v1",
+  "owner_task": "P1.3",
+  "source_repo": "kjlee-inlct/spark-ai-platform",
+  "source_commit": "11d9018b2ee7d209a862bd0b21e16bced969ec7e",
+  "source_tree": "425244730696488bba53599702caa9e09b238237",
+  "source_acceptance": "체크 5 관련 source 검증; 체크 6 최종 수용 별도",
+  "counts": {
+    "groups": 5,
+    "variants": 47,
+    "P9.1": 33,
+    "P9.2": 14
+  },
+  "common": {
+    "spec_revision": "11d9018b2ee7d209a862bd0b21e16bced969ec7e",
+    "approval_scope": "SOURCE_ONLY",
+    "working_dir": ".",
+    "environment_allowlist": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OC_MAJOR": "1 (registry only)"
+    },
+    "planned_runner": "isolated CPU Python 3.12 stdlib; fake/tempdir/spy, no network GPU service privilege actual model/image or external write",
+    "timeout_seconds": 120,
+    "timeout_rule": "per-case plus bounded suite/stage supervisor at P9, not established by current CI",
+    "prerequisites": "exact integrated source/fixture digests, reviewed allowlist, independent collector and per-variant selector/expected count; no empty/skip/timeout PASS",
+    "transfer_reason": "필수 최소 회귀 통과와 전체 의미 variant 실행을 분리; P9.1/2 detailed validation",
+    "risk_rights": "SA01-F16/F25, SA04-F10/F14, SA02-F01/F03/F05, SA05/SA09 original owners; SA08-F05 historical CLOSED/PASS_SOURCE_ONLY; P08-C02/C03 actual unresolved, R01/R05/I01/I02/D02/D05/B01/B03/B08/R09/B02 G7 unchanged, R03 UNKNOWN; no operating approval",
+    "receipt_scope": "historical suite receipt only, not per-variant PASS; groups inherit common fields/testsets/fixtures, P9 resolve exact selector and fixture pairing; semantic counts not tests",
+    "level_note": "P9.1 L2 pure unit/contract (including L4 negative assertions); P9.2 L3 synthetic integration, no actual runtime",
+    "variant_fixture_rule": "group.fixture_refs는 variant 후보 fixture pin 집합; 각 expected assertion의 관련 fixture 및 독립 negative/permutation expanded case inventory를 P9에서 명시 연결, 없는 fixture는 합성 신규 작성/검증; 누락·skip 금지",
+    "planned_command_rule": "historical suite representative_command_argv are candidates, not actual variant command/selector; exact reviewed argv/selector in P9"
+  },
+  "fixed_sources": [
+    {
+      "path": "docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/START-READINESS-SOURCE-PINS.md",
+      "blob": "4746a05d0ca60a58dcf4844629e14bc15b9489df"
+    },
+    {
+      "path": "docs/spark-ai-platform/plans/P1-core/P1-PLAN-ACCEPTANCE.md",
+      "blob": "84ca46f96c856c7e0de72d39e867e8ea91df9eb3"
+    },
+    {
+      "path": ".github/workflows/platform-ci.yml",
+      "blob": "53164094b01da12eff91465642b4ed567cda004a"
+    }
+  ],
+  "minimum_receipt": {
+    "run_id": 50450965294,
+    "job_id": 155668773702,
+    "checkout_commit": "47244e99c2a6b2c85ee60264443f0be0ce8d1ac9",
+    "checkout_tree": "425244730696488bba53599702caa9e09b238237",
+    "parents": [
+      "103a56670a436a339d0247bfe6af5f758fbdd4b0",
+      "11d9018b2ee7d209a862bd0b21e16bced969ec7e"
+    ],
+    "status": "SUCCESS",
+    "suites": [
+      {
+        "id": "legacy-unit",
+        "tests": [
+          {
+            "path": "tests/unit/test_legacy_catalog.py",
+            "blob": "284c17a6fc33d924a7d9426ce353fb74172cd5ff"
+          },
+          {
+            "path": "tests/unit/test_legacy_observation.py",
+            "blob": "bdf5619b09ad914f98c7f88abd23bb8f1312347e"
+          },
+          {
+            "path": "tests/unit/test_legacy_profiles.py",
+            "blob": "9b00da9dece58b4408bd56d7401f07eea2a066d3"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/unit",
+          "-p",
+          "test_legacy*.py",
+          "-v"
+        ],
+        "step": 12,
+        "executed_methods": 44,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "legacy-contract",
+        "tests": [
+          {
+            "path": "tests/contract/test_legacy_compatibility.py",
+            "blob": "39df4f66deb6154469be31c8691b7d4f7d524295"
+          },
+          {
+            "path": "tests/contract/test_legacy_provider_contract.py",
+            "blob": "f5a817ec1a06cfff5cb9d3f6feba2063b1ae3492"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/contract",
+          "-p",
+          "test_legacy*.py",
+          "-v"
+        ],
+        "step": 13,
+        "executed_methods": 12,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "registry",
+        "tests": [
+          {
+            "path": "tests/test_lane_registry.py",
+            "blob": "875251e11333786589b94d1f236deafc9a4a88c6"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "tests/test_lane_registry.py"
+        ],
+        "step": 14,
+        "executed_methods": 35,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "boxmem",
+        "tests": [
+          {
+            "path": "tests/test_boxmem.py",
+            "blob": "30e983112362a83ecba16fbd06410c4d9ffa145c"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "tests/test_boxmem.py"
+        ],
+        "step": 15,
+        "executed_methods": 15,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "recipe",
+        "tests": [
+          {
+            "path": "tests/unit/test_recipe_body.py",
+            "blob": "71fbdb89ed512149cdf7d4ac65bbe67036138a3c"
+          },
+          {
+            "path": "tests/unit/test_recipe_contract_chain.py",
+            "blob": "7bd7947fff9b84e5e30b0222ff9ed99833c1d79e"
+          },
+          {
+            "path": "tests/unit/test_recipe_evidence.py",
+            "blob": "a779e3212e7886c530cd2e8a53a76901ad108296"
+          },
+          {
+            "path": "tests/unit/test_recipe_formats.py",
+            "blob": "21c67517be3a20b4ad747d5ca5d6ae786b3436a5"
+          },
+          {
+            "path": "tests/unit/test_recipe_identity.py",
+            "blob": "89e0c74eb3ce99e11d4519968d0d7f1116a43a2f"
+          },
+          {
+            "path": "tests/unit/test_recipe_schema.py",
+            "blob": "54d1a04f422523971d599642d36815b8595b617e"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/unit",
+          "-p",
+          "test_recipe*.py",
+          "-v"
+        ],
+        "step": 9,
+        "executed_methods": 58,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "engine",
+        "tests": [
+          {
+            "path": "tests/unit/test_engine_contract.py",
+            "blob": "f3ffb51c29cf47fca2b9cead98770e8e67384b2d"
+          },
+          {
+            "path": "tests/unit/test_engine_extensions.py",
+            "blob": "7cd700eeac52767b4eda11f032897ab5cb0e11ca"
+          },
+          {
+            "path": "tests/unit/test_engine_llama_cpp.py",
+            "blob": "873bea1b01709c5ffbed2d0c0d28665de78d875b"
+          },
+          {
+            "path": "tests/unit/test_engine_plans_ports.py",
+            "blob": "4f904442d5828a78986cb075c80086d081bc1a5b"
+          },
+          {
+            "path": "tests/unit/test_engine_plugins.py",
+            "blob": "253a2a26bbed92e6de285ae4b8c4d7aa3df9b2e2"
+          },
+          {
+            "path": "tests/unit/test_engine_vllm.py",
+            "blob": "3197e5ef7146bf4cc9603293bb61bac6fefbfe5b"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/unit",
+          "-p",
+          "test_engine*.py",
+          "-v"
+        ],
+        "step": 10,
+        "executed_methods": 56,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "engine-contract",
+        "tests": [
+          {
+            "path": "tests/contract/test_engine_fixture_contract.py",
+            "blob": "38241944d78632b1143ccbe1a0a0e752534b9ec1"
+          },
+          {
+            "path": "tests/contract/test_engine_sglang_synthetic_contract.py",
+            "blob": "184a5a281ae94b9c306024490596f4048c952bf0"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/contract",
+          "-p",
+          "test_engine*.py",
+          "-v"
+        ],
+        "step": 11,
+        "executed_methods": 14,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "revision",
+        "tests": [
+          {
+            "path": "tests/test_patch_yarn.py",
+            "blob": "746a507bf7d39e11fb73110a0ce5144a23a845b1"
+          },
+          {
+            "path": "tests/test_patch_kv.py",
+            "blob": "e380b58e29ec22dfcdc5303c6e2dbff569836d14"
+          }
+        ],
+        "representative_command_argv": [
+          [
+            "python3",
+            "tests/test_patch_yarn.py"
+          ],
+          [
+            "python3",
+            "tests/test_patch_kv.py"
+          ]
+        ],
+        "step": 8,
+        "executed_methods": 15,
+        "status": "PASS",
+        "note": "test_patch_kv 15 unittest methods; test_patch_yarn SA08-F05 15 refusal cases and valid/omitted checks separately, not method count."
+      },
+      {
+        "id": "layout",
+        "tests": [
+          {
+            "path": "tests/test_layout.py",
+            "blob": "e4321dba6700a331eaa44cc0f079d1c669e613da"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "tests/test_layout.py"
+        ],
+        "step": 5,
+        "executed_methods": 8,
+        "status": "PASS",
+        "note": null
+      },
+      {
+        "id": "policy",
+        "tests": [
+          {
+            "path": "tests/test_platform_ci.py",
+            "blob": "365c0fbe91c0a57d949a531ea37d475f731a5af8"
+          },
+          {
+            "path": "tools/platform_ci.py",
+            "blob": "a74bd42c07d7979cc1b7d9d1ffc0a096ee514002"
+          }
+        ],
+        "representative_command_argv": [
+          "python3",
+          "tests/test_platform_ci.py"
+        ],
+        "step": 4,
+        "executed_methods": 6,
+        "status": "PASS",
+        "note": "6 unittest methods; standalone path check step 3 separate"
+      }
+    ],
+    "major_methods": 234,
+    "all_P9": "NOT_RUN",
+    "additional_steps": [
+      {
+        "step": 3,
+        "status": "PASS",
+        "command_argv": [
+          "python3",
+          "tools/platform_ci.py"
+        ]
+      },
+      {
+        "step": 6,
+        "status": "PASS",
+        "command_argv": [
+          "python3",
+          "tests/test_source_inventory.py"
+        ],
+        "executed_methods": 5
+      },
+      {
+        "step": 7,
+        "status": "PASS",
+        "description": "고정 소스 인벤토리 검증"
+      },
+      {
+        "step": 16,
+        "status": "PASS",
+        "description": "변경 소스 문법 검사"
+      }
+    ],
+    "policy_other_methods": 34,
+    "conditional_skipped": [
+      "p03-runner-probe",
+      "history-evidence"
+    ],
+    "total_unittest_methods": 268
+  },
+  "related_owner_references": {
+    "RC": {
+      "ledger": {
+        "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+        "blob": "24d458fb04788b6e9f4a93a940805d4297b445b8"
+      },
+      "groups": {
+        "RC-07": [
+          "mutable-pin",
+          "local-pin",
+          "resolver-missing",
+          "explicit-revision-regression",
+          "no-fallback-policy"
+        ],
+        "RC-10": [
+          "alias-not-identity",
+          "alias-ambiguous",
+          "digest-lookup",
+          "native-profile"
+        ]
+      }
+    },
+    "EA": {
+      "index": {
+        "path": "tests/manifest/p9/p1.2-ea-transfer.json",
+        "blob": "e3f194134974c56b31942978c94774d397b5a523"
+      },
+      "shards": [
+        {
+          "path": "tests/manifest/p9/p1.2-ea-transfer-04-05.json",
+          "blob": "d842de5c7c167bbc33b9db1772bd06b8b55ba3d1"
+        },
+        {
+          "path": "tests/manifest/p9/p1.2-ea-transfer-11-12.json",
+          "blob": "e9abe2c42b7589b5ce5d8402f2e51b152669c6da"
+        }
+      ],
+      "groups": {
+        "EA-05": [
+          "vllm-golden-argv",
+          "llamacpp-golden-argv",
+          "argv-flags-path-secret",
+          "unverified-artifact",
+          "corrupt-artifact-and-pin",
+          "plan-immutability-identity",
+          "plan-not-runtime-authority",
+          "format-common-guards",
+          "format-hash-before-metadata",
+          "format-callback-cleanup",
+          "format-plan-registry-mismatch",
+          "third-toy-format-integrity",
+          "format-consumer-proof",
+          "explicit-revision-inherited-regression"
+        ],
+        "EA-12": [
+          "no-effect-discover",
+          "no-effect-capabilities",
+          "no-effect-validate-recipe",
+          "no-effect-estimate-resources",
+          "no-effect-build-launch-plan",
+          "no-effect-observe",
+          "no-effect-health",
+          "no-effect-generation-probe",
+          "no-effect-stop-plan",
+          "no-effect-collect-metrics",
+          "cross-phase-no-effects",
+          "plugin-no-dynamic-import",
+          "optional-no-effect",
+          "third-all-ten-no-effect"
+        ]
+      }
+    }
+  },
+  "excluded": {
+    "owner_task": "P1.4",
+    "original_group_id": "LG-06",
+    "reason": "원 소유 및 전체 29 groups/harness 책임 유지; 등록/소유 중복 금지"
+  },
+  "record_kind": "transfer_index",
+  "state": "TEST_DEFERRED",
+  "shards": [
+    {
+      "path": "tests/manifest/p9/p1.3-lg-transfer-01.json",
+      "groups": [
+        "LG-01"
+      ],
+      "variants": 10,
+      "blob": "ffbe1b01eb955fbcba4fc24e276ef169177da786"
+    },
+    {
+      "path": "tests/manifest/p9/p1.3-lg-transfer-02.json",
+      "groups": [
+        "LG-02"
+      ],
+      "variants": 6,
+      "blob": "ca34c943984f4137a3a20a26f7c63eeba5cc809c"
+    },
+    {
+      "path": "tests/manifest/p9/p1.3-lg-transfer-03.json",
+      "groups": [
+        "LG-03"
+      ],
+      "variants": 10,
+      "blob": "559905c16b644280a02d09b4a0d2cb0015a19bf7"
+    },
+    {
+      "path": "tests/manifest/p9/p1.3-lg-transfer-04.json",
+      "groups": [
+        "LG-04"
+      ],
+      "variants": 9,
+      "blob": "39a2f4f3b4af1f85a1ddaec41769e74a7d0782bd"
+    },
+    {
+      "path": "tests/manifest/p9/p1.3-lg-transfer-05.json",
+      "groups": [
+        "LG-05"
+      ],
+      "variants": 12,
+      "blob": "f999ebec26e447275e27af2e57f4b0061eea19da"
+    }
+  ]
+}

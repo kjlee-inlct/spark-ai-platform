@@ -40,6 +40,7 @@
 |---|---:|---:|---|
 | P1.1 | 11 | 64 | [이관/소비 계약](../P1-core/P1.1-recipe-schema/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 원장](../../../../tests/manifest/p9/p1.1-rc-transfer.json), TEST_DEFERRED / P9 NOT_RUN, P1.1 source 수용·통합 완료(원장 작성 당시 상태 보존) |
 | P1.2 | 12 | 110 | [이관/소비 계약](../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 인덱스](../../../../tests/manifest/p9/p1.2-ea-transfer.json), 93 P9.1 / 17 P9.2; TEST_DEFERRED / P9 NOT_RUN, 5D DONE(CI 50409344839 SUCCESS), child 최종 수용 전 |
+| P1.3 | 5 | 47 | [이관/소비 계약](../P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md), [JSON 인덱스](../../../../tests/manifest/p9/p1.3-lg-transfer.json), 33 P9.1 / 14 P9.2; TEST_DEFERRED / P9 NOT_RUN, 체크 5 DONE, 체크 6 별도 |
 
 원 572 그룹 총계/원문 불변. 실제 variant는 의미 단위 등록으로 test method 수와 다르며 P9에서 full collection/selector 검증 및 원 조건 대조 필요.
 
@@ -50,3 +51,5 @@
 2026-12-19 5D actual 이관 작성: P1.2 12 원 EA / 110 variants(70 원 조건+40 확장성, 93 P9.1/17 P9.2). index+4 group shards, [CI receipt](../../../../tests/manifest/p9/p1.2-ea-minimum-receipts.json), [RC crosslinks](../../../../tests/manifest/p9/p1.2-rc-crosslinks.json)에서 P1.1 RC 11/64 참조(55 연결/9 원 소유 범위)만, RC 레코드 중복 0. 등록 합계 P1 두 child 23 원 groups/174 variants(P9.1 147/P9.2 27), 572 원 그룹/35 child 및 P9 자체 134 불변. 128 minimum CI method는 실제 full variant count 아님. 최신 nested 14 파일(12 unit/2 contract) 정적 method 128/128 exact CI 일치. 기존 비재귀 runner 누락 방지/독립 collection 및 전체 variants execution P9 responsibility. 5D DONE(CI 50409344839 SUCCESS; 원격 7/7 blob, 기존 P1.1 원장 불변), P9 NOT_RUN.
 
 2026-12-19 P1.2 [최종 평가](../P1-core/P1.2-engine-contract/FINAL-EVALUATION.md): 소스 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, EA 12/110(P9.1 93/P9.2 17) 및 RC 11/64 참조 원장 불변. 128 최소 CI historical method와 FAIL 보존. 전체 P9 NOT_RUN, 통합 게이트 별도.
+
+2026-12-19 P1.3 이관: 원 LG 5 groups/47 variants(33 P9.1/14 P9.2), index+5 shards, 37 RC/EA ID 참조만(원장 불변), LG-06은 P1.4. actual 누적 28 groups/221 variants(180/41); 원 572/35 child 및 P9 자체 134 불변. CI 50450965294 SUCCESS(주요 234 methods)와 의미 variant count 분리, P9 NOT_RUN. 체크 5 DONE, 최종 소스 수용 및 exact 마감 head CI 별도. [인계](../P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md).

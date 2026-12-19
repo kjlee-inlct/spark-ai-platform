@@ -2,7 +2,7 @@
 
 - 통합 develop `103a56670a436a339d0247bfe6af5f758fbdd4b0`, tree `e9ce55994223473c392eca356cfe4b6a83967ad2`, [push CI 50411576964](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50411576964) SUCCESS.
 - 직전 완료: P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods). [최종 평가](../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md).
-- 활성: P1.3 IN_PROGRESS 4/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md).
+- 활성: P1.3 IN_PROGRESS 5/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 5 DONE(필수 회귀/이관 범위), CI 50450965294 SUCCESS(주요 234 methods), LG-01~05 47 variants(P9.1 33/P9.2 14) 등록, P9 NOT_RUN. 다음 체크 6 최종 SA/수용 검토 한정 READY(마감 head exact CI 확인 후). [계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md).
 - 원본 계획 9/9, 착수 표 51/51 행(중복 포함), profile 7/7 pins EXACT. R-01 최신 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG/DEFER, R-02 동일, R-03 404 UNKNOWN/G7/B02. 기존 ds4 DEFER 및 계승 22/29/8 유지. [갱신 관측](UPSTREAM-SYNC-REGISTER.md), 신규 포팅·보존·복원 미실행.
 - SOURCE_ONLY. P9 NOT_RUN/전체 CPU SKIPPED_BY_POLICY/운영 NOT_CERTIFIED, 기존 87 REVIEW/NOT_RUN, SA08-F05 한정 PASS. 원 권리/실패 유지.
 - [직전 P1.2 최종 CURSOR 원문](CURRENT-HISTORY-P1.2-FINAL.md) 및 [P1.2 상세 로그](SESSION-LOG-P1.2-02.md), 실제 통합은 위 PR/Actions 참조.
@@ -22,3 +22,5 @@
 2026-12-19 체크 4 DONE(합성 관측 범위), P1.3 4/6, PR #12 Draft; CI 50449081535 SUCCESS, 196 methods. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [체크 4 검증](../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
 
 2026-12-19 체크 5 제출. 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [근거](../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md).
+
+2026-12-19 **최신:** 체크 5 DONE(필수 회귀/이관 범위), CI 50450965294 SUCCESS(주요 234 methods), LG-01~05 47 variants(P9.1 33/P9.2 14) 등록, P9 NOT_RUN. 다음 체크 6 최종 SA/수용 검토 한정 READY(마감 head exact CI 확인 후). P1.3 5/6, PR #12 Draft. 구현 head `11d9018b2ee7d209a862bd0b21e16bced969ec7e`, tree `425244730696488bba53599702caa9e09b238237`, [CI 50450965294](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50450965294) SUCCESS; policy job 155668773702 step 3~16 SUCCESS. 실제 checkout `47244e99c2a6b2c85ee60264443f0be0ce8d1ac9`, tree 및 develop/head 부모 exact. [근거](../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md), [이관](../plans/P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md). 현재 마감 head CI 재확인 후 체크 6, P9 NOT_RUN/운영 NOT_CERTIFIED.

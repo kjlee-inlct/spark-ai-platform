@@ -18,3 +18,19 @@ Windows Python 3.13.15, GitHub connector exact ref에서 받아 고정된 83 fil
 | python -m unittest discover -s tests/unit -p 'test_legacy*.py' -q | 44/44, exit 0 |
 | python -m unittest discover -s tests/contract -p 'test_legacy*.py' -q | 12/12(기존 9+신규 3), exit 0 |
 합계 184 methods, 신규 test local blob `39df4f66deb6154469be31c8691b7d4f7d524295`. 원격 CI의 신규 Lane registry 및 기존 회귀 결과는 아직 PENDING. P9 semantic variants/원장/실행별 count는 다르며 LG-06은 P1.4 책임. 실제 P08-C02/C03, 실제 엔진/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+
+## 원격 관련 회귀 결과 및 체크 5 판정 (2026-12-19)
+구현 head `11d9018b2ee7d209a862bd0b21e16bced969ec7e`, tree `425244730696488bba53599702caa9e09b238237`, [CI 50450965294](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50450965294) SUCCESS; policy job 155668773702 step 3~16 SUCCESS. 실제 checkout `47244e99c2a6b2c85ee60264443f0be0ce8d1ac9`, tree 및 develop/head 부모 exact.
+
+| suite | 실제 method PASS |
+|---|---:|
+| Recipe / Engine / Engine 교차 계약 | 58 / 56 / 14 |
+| Legacy unit / contract | 44 / 12 |
+| Lane Registry / boxmem | 35 / 15 |
+| 주요 합계 | 234 |
+| 정책 / layout / 인벤토리 / KV 기존 회귀(별도) | 6 / 8 / 5 / 15 |
+총 unittest 268 methods OK, SA08-F05 15 refusal cases 및 valid/omitted revision 별도 PASS, 문법/문서/고정 인벤토리 성공. 조건부 history-evidence/p03-runner-probe SKIPPED. 실제 CI checkout tree/부모와 구현 head 일치. develop 대비 ahead 9/behind 0, 44 paths, 기존 파일 수정은 문서 및 CI만; 신규 5 core, 5 test, 8 fixture, 삭제 0. 실제 기존 runtime/installer/client/unit 변경 0. 로컬 184와 CI 234 중복 합산 금지.
+
+[이관](../../plans/P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md): LG-01~05 5/47(33+14), original P0.7 5행/child 5행 exact, 47 unique qualified keys, 37 related RC/EA variant IDs exact reference-only(9+28), 기존 11/64 및 12/110 원장 불변, 원 fixture/source/시험 pin exact. JSON index + 5 shards, all NOT_RUN, selector/argv 미확정, 실제 실행 P9. 정적 검증 PASS(구조/ID/route/source & fixture/test refs/receipt), 이후 P9 schema/runner/독립 수집 및 per-case timeout 검증 별도. LG-06 P1.4.
+
+체크 5 DONE(최소 회귀+이관), P1.3 5/6. 마감 문서/원장 CI 재확인 및 체크 6 최종 SA/수용·통합 판단 남음. 전체 CPU SKIPPED_BY_POLICY, 실제 GB10/운영 NOT_CERTIFIED, P08-C02/C03 actual 미해결, R03 UNKNOWN.
