@@ -1,6 +1,6 @@
 # P1.3 — Legacy Lane Adapter 및 호환성
 
-상태 IN_PROGRESS 1/6 / 체크 1 입력 READY / SOURCE_ONLY. P1.2 PR #11 MERGED, develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / CI 50411576964 SUCCESS. [착수 근거](START-READINESS.md), [소스 pin](START-READINESS-SOURCE-PINS.md). 예약/생성 branch refactor/p1.3-lane-adapters, base develop, PR #12 Draft, 착수 CI 50413333895 SUCCESS, 체크 2 구현·로컬 시험 PASS, exact PR CI PENDING. 계획 원본 P0.8-5.1 부분 C, 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 착수 당시 신규 제품/시험 NOT_RUN; 최신 [체크 2 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md).
+상태 IN_PROGRESS 2/6 / 체크 1 입력 READY / SOURCE_ONLY. P1.2 PR #11 MERGED, develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / CI 50411576964 SUCCESS. [착수 근거](START-READINESS.md), [소스 pin](START-READINESS-SOURCE-PINS.md). 예약/생성 branch refactor/p1.3-lane-adapters, base develop, PR #12 Draft, 착수 CI 50413333895 SUCCESS, 체크 2 DONE(정확 CI SUCCESS); 체크 3 다음. 계획 원본 P0.8-5.1 부분 C, 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 착수 당시 신규 제품/시험 NOT_RUN; 최신 [체크 2 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — LG-01 exact frozen 22/29/8 정적 대조, LG-03/04 native/profile/pin 대표, LG-05 fallback/note/ownership 실패, RC-07/10·EA-05/12 관련 핵심 경계 및 변경 관련 필수 회귀. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -56,7 +56,7 @@ repo-relative 예정 경로(착수 당시 계획; 실제 체크 2 구현은 근�
 | 기존 회귀 | tests / test_lane_registry.py, test_boxmem.py, test_patch_yarn.py, test_patch_kv.py, test_layout.py; 검사 변경은 실제 필요 근거가 있을 때만, P1.1/1.2 root package 허용 상태 재확인 |
 | 문서 | SA-03/07/11 상세·Lane/CA/CD 지도 변경 근거, task/plan/CURRENT/status/log/라우팅/인계 |
 - [x] 선행 P1.2 실제 통합/CI 및 P1.1/1.2 타입·권리/SA/F01/F03, 최신 source pins/delta 확인. 기존 22/29/8 기준에서 변경이 있으면 원인·영향 기록, 기준을 silent overwrite하지 않음. [실제 착수](START-READINESS.md).
-- [ ] immutable declaration reader/CA map/target index, source provenance 및 독립 golden inventory 작성.
+- [x] immutable declaration reader/CA map/target index, source provenance 및 독립 golden inventory 작성.
 - [ ] profile/alias/target resolver, P1.1/1.2 strict synthetic provider 및 typed unsupported/unknown 경계 구현.
 - [ ] read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 구현.
 - [ ] LG-01~05 전체 명세 및 핵심 variant, RC-07/10 및 EA-05/12 관련 필수 회귀·기존 registry/boxmem/layout/명시 revision 검사, diff/no-side-effect 검토, 상세 실행 P9.1/2 이관.
@@ -88,4 +88,4 @@ Child 소스 수용: LG-01~05 및 관련 RC/EA 핵심 필수 검사 PASS/상세 
 
 2026-12-19 체크 1 실제 착수·검증 완료: [착수 근거](START-READINESS.md), PR #12 Draft, 1/6, exact CI 50413333895 SUCCESS. 다음 체크 2 한정 READY(마감 문서 exact CI/최신 delta 확인 후).
 
-2026-12-19 체크 2 Catalog/독립 golden 구현·로컬 22+15 PASS, exact PR CI PENDING(1/6 유지). [구현·검증 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md); 정확 CI 통과 전 체크박스 유지.
+2026-12-19 체크 2 DONE / 2/6, CI 50418856195 SUCCESS, 165 methods. [구현·검증 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md). 다음 체크 3 profile/alias/target resolver 및 strict synthetic provider 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후).

@@ -14,3 +14,7 @@
 
 ## 2026-12-19 체크 2 구현
 - 선행 head 234fc8908e1d687f64bb3bb981532b73f8d41a66 / CI 50413491830 SUCCESS, 9/9 pin exact. 체크 2 Catalog/독립 golden 구현·로컬 22+15 PASS, exact PR CI PENDING(1/6 유지). [구현·검증 근거](../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md). 신규 Catalog/golden/단위시험 및 CI 2 step, 기존 레거시 경로 변경 없음. 깊이 fixture 1 FAIL 정정 및 22/22 PASS, 기존 boxmem 15/15 PASS. 다음 exact CI 확인, 체크 3 미착수.
+
+## 2026-12-19 체크 2 마감
+- 구현 head b4b9ee29c277af94352826a2532db2474186b46a, tree 000492513bb8a531e2a756e1633b05cd369504d9, [CI 50418856195](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50418856195) SUCCESS, policy job 155563780325 step 3~14 SUCCESS. 실제 checkout 1687c0bd04fe5844a5d56f568ea2813054ad4e04 tree 일치, base/head 부모 exact. Recipe 58, Engine 56, 교차 14, Legacy 22, boxmem 15 = 165 methods OK, revision SA08-F05 guard PASS. 변경 17 paths(12 Markdown, 신규 제품 2, 신규 시험 1/golden 1, workflow 1), 기존 레거시 blob 변경 0/삭제 0.
+- P1.3 2/6, PR #12 Draft, 체크 2 source-only 핵심 범위 DONE. 다음 체크 3 profile/alias/target resolver 및 strict synthetic provider 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). LG-03/04/05 미완료, 전체 P9 및 운영 미검증, 원본/권리/실패 보존.
