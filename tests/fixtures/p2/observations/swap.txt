@@ -1,0 +1,3 @@
+page_size=4096
+pswpin=2
+pswpout=0

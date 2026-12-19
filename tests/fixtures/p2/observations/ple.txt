@@ -1,0 +1,6 @@
+path_ref=ple-root
+file_id=ple-file
+expected_manifest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+logical_bytes=8192
+allocated_bytes=4096
+resident_bytes=N/A

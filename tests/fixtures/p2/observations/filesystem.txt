@@ -1,0 +1,7 @@
+root_scope=fs-root
+fs_id=fs-one
+mount_id=mount-one
+f_frsize=4096
+f_blocks=100
+f_bavail=25
+f_favail=0

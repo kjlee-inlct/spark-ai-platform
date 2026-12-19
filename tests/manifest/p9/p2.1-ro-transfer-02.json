@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.1_RO_TRANSFER_SHARD",
+  "source_commit": "5e4f134a4c9c4150f58b1756e323415f47803398",
+  "source_tree": "e915d91a5e0a4736b1cc2ca48db8db54f2e2236d",
+  "index_ref": "tests/manifest/p9/p2.1-ro-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.1",
+      "original_group_id": "RO-02",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md",
+          "commit": "5e4f134a4c9c4150f58b1756e323415f47803398",
+          "blob": "14261a5522727640ec9f79525bacb14b7a3bdc47",
+          "line": 46
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/OBSERVATION-CONTRACT.md"
+        },
+        {
+          "path": "docs/spark-ai-platform/contracts/RESOURCE.md"
+        }
+      ],
+      "requirement_refs": [
+        "RO-02",
+        "RESOURCE",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F02",
+        "SA04-F09"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02 G7",
+        "P08-C02 unresolved; existing rights unchanged"
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "tests/unit/test_resource_gpu_observation.py",
+          "git_blob_sha": "7bfae3698a07b07767211040734229261d5b01f0",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/contract/test_resource_observation_contract.py",
+          "git_blob_sha": "2f15363e888636d4c676360a3d92301c5dc724e0",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "smi-complete-empty",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "expected_assertion": "complete successful scoped empty, not idle",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-complete-nonempty",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "expected_assertion": "exact device/PID rows and memory units",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-na",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "N/A unknown/unsupported never zero",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-partial",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "truncated/partial coverage not complete",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-timeout",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "timeout unknown, no success inventory",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-denied",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "denied unknown, no success inventory",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-unsupported",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "unsupported distinct from empty success",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-invalid-pid",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "invalid pid INVALID",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "smi-duplicate",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "duplicate PID INVALID",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "raw-util-no-heuristic",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "regression",
+          "expected_assertion": "raw utilization retained, no artificial activity/idle from power",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/fixtures/p2/observations/device.csv",
+            "tests/fixtures/p2/observations/gpu-processes.csv",
+            "tests/unit/test_resource_gpu_observation.py"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        }
+      ]
+    }
+  ]
+}

@@ -20,3 +20,6 @@ Python 3.12 stdlib, frozen dataclass/tuple; P1.1 Result/ValidationIssue 및 P1.2
 
 ## P1 실제 시간·identity 계약과 연결
 [재평가](../P1-TO-P2-READINESS.md). P1 Clock/SampleTime/Deadline/CancellationToken을 재사용하고 동일 domain·총 budget 및 최대 5s를 보장한다. deadline_ns만으로 독립 시간권한 부여 금지. P1 freshness UNKNOWN/STALE vs malformed INVALID; timeout/cancel/partial은 domain 사유. generation 및 freshness는 실제 owner/boot/host/source 검증과 구분한다.
+
+## 체크 4 실제 소비자 연결 (2026-12-20)
+[구현 및 제한](CHECK-4-CONSUMER-CONTRACT.md). `select_current_sources(snapshot, required: CollectionRequest, context, policy)`는 consumer-required exact scope와 원 timestamp의 current_complete를 확인해 original SourceObservation tuple만 반환한다. Source completeness와 요구 field availability/ownership/platform/capacity는 다르다. `HostMemory.pressure_hint`는 현재 UNKNOWN, SMI를 통한 GB10/실제 CUDA headroom 증거 없음. P2.2/P2.3은 별도의 명시적 요구와 evidence를 검증하고 미확정/필수 누락이면 BLOCKED; 실제 정책/산술/삽입 경로는 해당 child에서 구현. P2.1 합성 port 성공은 admission/운영 권한 아님.

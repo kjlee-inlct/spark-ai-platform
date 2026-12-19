@@ -1,6 +1,6 @@
 # P2 — GB10 resource manager
 
-Status: TODO. Dependencies: P1. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (P2.1 DONE 5/5; 1/4 child DONE, PR #14 통합 확인 대기). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY unless separate approval.
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RO 및 정책/예약 핵심 단위·계약, P2.4 fake harness 자체 구현 및 최소 검증·이관. 전체 Fake GB10 및 통합 P9.1/2, 실제 P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -26,7 +26,7 @@ contracts/RESOURCE.md; memory/ATS and storage audits.
 - [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## 예약 child 상세 계획 (P0.8-5.2 부분 A/B/C/D)
-- [ ] [P2.1 Resource observation](P2.1-resource-observation/implement_plan.md) — 계획 작성, 구현 TODO; P1 소스 수용·통합/READY 선행.
+- [x] [P2.1 Resource observation](P2.1-resource-observation/implement_plan.md) — DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED; PR #14 통합 확인 대기.
 - [ ] [P2.2 Memory policy](P2.2-memory-policy/implement_plan.md) — 계획 작성, 구현 TODO; P2.1 선행. [상세 계약](P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md).
 - [ ] [P2.3 PLE/ATS/storage](P2.3-ple-storage/implement_plan.md) — 계획 작성, 구현 TODO; P2.2 선행. [PLE/저장소](P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md).
 - [ ] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P2.3 선행. [P2 계획 수용·추적](P2-PLAN-ACCEPTANCE.md).
@@ -54,3 +54,15 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 ## 2026-12-19 P1 실제 구현 기반 계획 재평가
 [재평가](P1-TO-P2-READINESS.md): 4 child/39 그룹 및 22/22 source pin 유지. 시간 포트, 선언 profile, artifact identity와 독립 원장 계약 연결 보완. P2.1 조건부 READY(실제 PR #13 통합 및 develop push CI SUCCESS 이후), P2/child TODO/NOT_RUN 유지.
+
+2026-12-19 실제 통합 검증: P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 head `3dabd44f1915f3802c4427c09845b5f2086f40b9` / [PR CI 50480457305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480457305) SUCCESS; develop `63c20c902e263d1190c127bb3590768b971745fa`, tree `cd740e817e6c65edf1fd340e0e1644928c4f2f43`, [push CI 50480555464](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480555464) SUCCESS, policy job 155761491853. 실제 checkout/tree/base exact; 필수 검사·31 integration methods·HARNESS CLI 2/2 (4 assertions, 12 spy/0 attempts) SUCCESS. P2.1 READY/IN_PROGRESS 0/5, 신규 구현·관측·시험 NOT_RUN; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. [착수 입력](P2.1-resource-observation/START-READINESS.md).
+
+2026-12-19 최신: P2.1 체크 1 DONE(정적 입력 검토), 1/5, PR #14 Draft. 입력 head `c44dac25e78e890cfeb86a728b7f71da36aad8eb`, CI 50480912118 SUCCESS; 체크 2 typed fields/bounded parser/synthetic reader 한정 READY(이번 문서 head exact CI 확인 후). 신규 P2 코드/시험 NOT_RUN, P9 NOT_RUN, 운영 NOT_CERTIFIED. [체크 1](P2.1-resource-observation/CHECK-1-INPUT-REVIEW.md).
+
+2026-12-19 최신: P2.1 체크 2 DONE(typed source fields/units·bounded parser/scope·scripted synthetic reader 범위), 2/5, PR #14 Draft. 구현 head `2c75dd1d3ac2c77ae7498f812126220821ce61e1`, tree `a350297a81b469c9bc8c9492220719435c95e04c`, [CI 50497628429](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50497628429) SUCCESS; policy job 155813693835 실제 checkout a7fa5b15(merge 2c75dd1d3ac2c77ae7498f812126220821ce61e1 into develop), 필수 steps 3~19 SUCCESS, resource 29 methods PASS, 선택 2 SKIPPED. 로컬 29/29 PASS, 최초 fixture ERROR 및 정정 이력 보존. 다음 체크 3 freshness/collection/swap delta 및 exact identity join·protected external 한정 READY(마감 head exact CI 이후). P2.1 전체 수용 아님, P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. [체크 2](P2.1-resource-observation/CHECK-2-HOST-METADATA.md).
+
+2026-12-20 최신: P2.1 체크 3 DONE(합성 freshness/collection·swap delta·GPU exact identity join 및 external/unknown 보호), 3/5, PR #14 Draft. 구현 head `acf538611ec46e25ade0dad9eafa0c891b76ef9f`, tree `d78a32945b90af203f7be7aa092752bc6a8e0edd`, [CI 50504456830](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50504456830) SUCCESS; policy job 155834770935 실제 checkout 543bdc84(merge acf538611ec46e25ade0dad9eafa0c891b76ef9f into develop 63c20c902e263d1190c127bb3590768b971745fa), 필수 steps 3~19 SUCCESS, Resource 49 methods PASS, 선택 2 SKIPPED. 로컬 49/49 PASS, 최초 시험 입력 ERROR 정정 이력 보존. 다음 체크 4 estimate/observation 분리·P2.2/2.3 consumer contract·side-effect spies 및 변경 관련 회귀(마감 head exact CI 확인 후). P2.1 전체 수용 아님, P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, GB10 NOT_RUN, 운영 NOT_CERTIFIED. [근거](P2.1-resource-observation/CHECK-3-OWNERSHIP.md).
+
+2026-12-20 최신: P2.1 체크 4 DONE, 4/5. 구현 head `5e4f134a4c9c4150f58b1756e323415f47803398`, tree `e915d91a5e0a4736b1cc2ca48db8db54f2e2236d`, [CI 50505266877](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505266877) SUCCESS, policy job 155837289238, 실제 checkout 53549117/tree exact. Resource 49 unit + 7 narrow contract PASS, 23 API spies 0 calls, 기존 관련 회귀 및 필수 steps 3~20 SUCCESS. RO-01~08 8 group/80 의미 변형(64/16) TEST_DEFERRED, P9 NOT_RUN. 다음 체크 5 최종 SOURCE_VERIFIED/TEST_DEFERRED·SA/PR review 및 통합 조건; 4/5 Draft, 마감 head CI 확인 후 재개. 전체 CPU SKIPPED_BY_POLICY, 실제 GB10 NOT_RUN, 운영 NOT_CERTIFIED. [이관 근거](P2.1-resource-observation/TRANSFER-AND-CONSUMER-HANDOFF.md).
+
+2026-12-20 최신: P2.1 5/5 DONE (SOURCE_VERIFIED + TEST_DEFERRED; PR #14 통합 확인 대기). 입력 `cdf24cd0d6a8466b87b42c7a87b015487e1e41ea`, [CI 50505591647](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505591647) SUCCESS, policy job 155838294277 실제 checkout f4272842/tree exact, 49 unit+7 contract PASS, 필수 steps 3~20 성공. 원본 blob/SA/권리/80 variant 이관 검토 완료. 최종 head exact CI 및 Git 통합 조건 충족 후 한국어 merge, develop CI 확인 후 P2.2 조건부 READY. P9 NOT_RUN/GB10 NOT_RUN/운영 NOT_CERTIFIED. [평가](P2.1-resource-observation/FINAL-EVALUATION.md).

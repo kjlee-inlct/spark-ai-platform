@@ -1,0 +1,16 @@
+# P2.1 체크 2 부분 B1 — GPU/ATS/compute process 및 scripted reader
+
+2026-12-19 KST / SOURCE_ONLY / [체크 2 부분 A](CHECK-2-OBSERVATION-FOUNDATION.md), [관측 계약](OBSERVATION-CONTRACT.md).
+입력 `7d0b1b8b38e3031c2535ec172d349bf64f7cdee5`, tree `a53434742a1074149f12c66ce31cf13f50292b71`; [CI 50484861245](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50484861245) SUCCESS, policy job 155774576620 필수 steps 3~19 성공, 선택 2 SKIPPED. PR #14 Draft, 1/5. 기존 preflight, ATS, cockpit 및 P1 계약 blob은 입력에 유지.
+
+## 구현/원본 대조
+- lanes/engine-preflight.sh L156 compute-apps PID/name/memory, cockpit.py L792/821/871 GPU telemetry 및 process list, flash-ats-check.sh L23/29 addressing mode. 기존 raw fields/units/ATS 의미 참조, legacy 코드 변경·실제 실행 없음. 이름/port/cgroup prefix 및 power-only idle heuristic 미채택. 권리 F02/F11/SA04-F02/F03/F09, SA05-F03/F04 기존 제한 유지.
+- `gpu_observation.py` typed immutable DeviceObservation, ScalarValue, GpuProcess/Inventory; `gpu_parsers.py` fixed synthetic noheader/nounits CSV, strict ASCII, bounded rows 1024/raw port 65536 B, single GPU scope UUID (정규화된 lowercase hex), exact ID 및 PID unique; driver/version, ATS/HMM/None/N/A, MiB→bytes, utilization basis points, W→mW, C→mC, MHz 정수. Fixed-point 정확 변환, float/NaN/overflow/음수 memory/비일치 total·used 거부. 실패 조회는 공통 non-OK 상태 + None; N/A/missing/invalid는 개별 필드 상태, partial 유지. 
+- Device CSV 순서 UUID,driver,ATS,total MiB,used MiB,util %,power W,temp C,clock MHz. GPU process CSV UUID,pid,used MiB. 문자열 quoting·기타 schema 거부. scope와 일치하는 단일 device/목록만 허용, 실제 여러 GPU는 각각 독립 요청. Device COMPLETE는 제공된 SMI fields의 완전성일 뿐 platform/actual CUDA headroom은 UNKNOWN, 실제 GB10 확인·admission 아님. GPU process COMPLETE empty는 해당 compute-process query 범위만 비었음, graphics/외부 workload 부재/idle 아님. N/A process memory는 목록이 nonempty인 PARTIAL; malformed/duplicate PID/다른 GPU row는 결과 없음. P1 ExpectedIdentity 및 실제 proc start/namespace/container/service/cgroup exact join 체크 3 책임, 현재 PID는 identity fragment.
+- `fake_reader.py`: P1 Clock/Deadline/CancellationToken 및 RawObservationBatch/ObservationRequest 계약 재사용. Tuple script ≤1024, request/stamp exact binding, 전후 control check, interval/sample domain+budget, cancel/out-of-time/mismatch는 소비하지 않음, 실패 query fixture는 소비하되 non-OK 반환, exhaustion UNKNOWN. 강제 runtime timeout/actual IO/provider 아님. Mutable cursor는 fixture instance만, global cache 없음.
+- `tests/fixtures/p2/observations/device.csv`, `gpu-processes.csv`: 합성 UUID 및 수치(실기 데이터 아님).
+- `tests/unit/test_resource_gpu_observation.py`: 11 신규 unit methods. 기존 `test_resource*.py` CI selector를 사용, workflow 변경 없음.
+
+## 실행 및 미완료
+격리 Windows Python 3.13.15, 이전에 원격 고정 P1 contract 파일과 P2 부분 A를 배치한 work tree에서 신규 6 파일을 추가. `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests/unit -p 'test_resource*.py' -v`: **20/20 PASS**, exit 0, 0.023s. 신규 11 + 기존 9; RO-02/06/07 대표 정상/부정, wrong GPU/scope/duplicate, N/A/partial/empty/failure, exact units/ranges, scripted timeout/cancel/interval/exhaustion. Linux exact CI는 새 head에서 확인. 실제 device/engine/service 접근 없음; 전체 side-effect spy/RO-08 미완료.
+체크 2 부분 B1만 구현, 공식 1/5 유지. B2 swap/cgroup/filesystem/PLE/cache metadata 등 남은 입력 및 경계, 이후 체크 3 collection freshness and ownership, 체크 4 RO-08 및 교차 계약/회귀. 원 시험 및 P9 이관 조건 유지. P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
