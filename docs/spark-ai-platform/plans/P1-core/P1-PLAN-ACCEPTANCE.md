@@ -77,3 +77,5 @@ core/engines root 추가는 P1.1/1.2 해당 역할만 layout 검사에 반영. c
 2026-12-19 [P1.2 최종 평가](P1.2-engine-contract/FINAL-EVALUATION.md), [EA 이관](P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md). 29 원 그룹/9 모듈 유지; 제3 자체 합성 plugin/format과 110 EA 이관 및 RC 64 참조. P1.3 착수는 실제 통합·CI 후, P1.4 전체 수용 및 P9 미실행.
 
 2026-12-19 실제 P1.4 체크 4 제출: [29/242 의미 추적 및 LG-06 이관](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md), 10연산·3 합성 family·9 모듈/legacy 22/29/8/9 정적 검증 추가, 이전 원장 보존, P9 NOT_RUN. exact CI 이후 공식 체크 4 마감.
+
+2026-12-19 체크 4 DONE: 실제 CI 50474776421 SUCCESS, 29/242 정적 등록 및 31 integration methods 포함 기존 필수 검증 PASS; P1.4 4/6, 전체 P9 NOT_RUN. [근거](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).

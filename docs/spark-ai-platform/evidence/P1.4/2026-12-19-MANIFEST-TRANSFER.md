@@ -17,3 +17,7 @@ SOURCE_ONLY / 2026-12-19. [계획](../../plans/P1-core/P1.4-core-acceptance/impl
 
 ## 검증 상태
 로컬 pinned checkout NOT_RUN, 기존 policy CI integration discovery에 포함된 신규 시험은 exact PR CI PENDING. 공식 3/6, 체크 4 미체크. 전체 CPU SKIPPED_BY_POLICY, P9 NOT_RUN, 운영 NOT_CERTIFIED. 관련 실패 시 수정·재검증 후 체크 4 마감.
+
+## 실제 CI 및 체크 4 마감
+- 구현 head `2258ad4576c308f940f5701d7b9cb6a85ab7365b`, tree `815c7acb8ddadea2f7c19176f0cb17f3a9756d3a`, [CI 50474776421](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474776421) completed SUCCESS, policy job 155743609818. 실제 checkout `88ac05b1b031e2e03b58ebba6925abb2d7d7b4d2`, tree exact, base `e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5`. Python 3.12.3 Ubuntu/Linux. policy 3~18 SUCCESS. 기존 234+34 unittest methods 포함, integration discovery `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/integration -p 'test_p1*.py' -v` exit 0, Ran 31 tests in 0.972s / OK (6 신규 TransferTraceTests 모두 ok). CLI 독립 2/2, 4 assertions/12 spy observations/0 attempts, run 0dbf59a5afaa4d37b6e4bae1d903d1b1. 실제 전체 242 full variant 실행은 아니다. 로컬 pinned checkout NOT_RUN, 전체 P9 NOT_RUN. 16/16 변경 파일 원격 내용 exact; 기존 12 ledger blobs/production/workflow 변경 없음. 코드 검토: 그룹 및 route exact, no arbitrary command execution, historical results preserved, static manifest와 runner count 별도. 권리/위험/운영 미인증 유지.
+- 체크 4 DONE(4/6), 체크 5 SA/실패·권리 영향/P1 실제 closure 준비, final doc CI 확인 후. PR #13 Draft. 전체 P9 및 actual NOT_RUN.

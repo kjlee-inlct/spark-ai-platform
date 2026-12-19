@@ -59,3 +59,5 @@
 2026-12-19 P1.3 PR #12 MERGED, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5 / push CI 50451962177 SUCCESS. 28 actual groups/221 variants(180/41) 유지; P1.4 PR #13 착수 준비, LG-06/29 전체 정합·추가 실제 등록 책임. P9 NOT_RUN.
 
 2026-12-19 P1.4 [LG-06 등록 및 전체 추적](../P1-core/P1.4-core-acceptance/implement_plan.md): [원장](../../../../tests/manifest/p9/p1.4-lg06-transfer.json), [정적 추적](../../../../tests/fixtures/p1/transfer_trace.json), 1/21(17/4) 신규, P1 누적 29/242(197/45), 기존 원장 불변. 검증 CI 대기, P9 NOT_RUN. 572/35 child 및 P9 자체 134 불변.
+
+2026-12-19 P1.4 체크 4 DONE: 29/242(197/45), 신규 6 static reconciliation methods 및 기존 필수 CI 50474776421 SUCCESS. [근거](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md). 원 572/35/P9 자체 134 및 원 12 blob 불변, P9 NOT_RUN.
