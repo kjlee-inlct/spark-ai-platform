@@ -12,3 +12,5 @@
 ## 로컬 검증
 격리 Windows Python 3.13.15. `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests/contract -p 'test_resource*.py' -v`: 7/7 PASS(0.006s). `python -m unittest discover -s tests/unit -p 'test_resource*.py' -q`: 49/49 PASS(0.011s). 두 명령 exit 0. 기존 exact Linux CI와 이번 head의 새 selector/관련 회귀는 별도 확인. 전체 CPU SKIPPED_BY_POLICY, P9 NOT_RUN, 실제 GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 체크 4 부분 A 제출; 공식 3/5. 다음 부분 B: exact CI/회귀/코드 검토, 원 RO-01~08 variant를 P9.1/2 등록부로 이관(실제 소비자 및 실기 범위 별도), 체크 4 수용. 체크 5 최종 PR 검토/SA/통합 별도.
+
+2026-12-20 최신: P2.1 체크 4 DONE, 4/5. 구현 head `5e4f134a4c9c4150f58b1756e323415f47803398`, tree `e915d91a5e0a4736b1cc2ca48db8db54f2e2236d`, [CI 50505266877](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505266877) SUCCESS, policy job 155837289238, 실제 checkout 53549117/tree exact. Resource 49 unit + 7 narrow contract PASS, 23 API spies 0 calls, 기존 관련 회귀 및 필수 steps 3~20 SUCCESS. RO-01~08 8 group/80 의미 변형(64/16) TEST_DEFERRED, P9 NOT_RUN. 다음 체크 5 최종 SOURCE_VERIFIED/TEST_DEFERRED·SA/PR review 및 통합 조건; 4/5 Draft, 마감 head CI 확인 후 재개. 전체 CPU SKIPPED_BY_POLICY, 실제 GB10 NOT_RUN, 운영 NOT_CERTIFIED. [이관 근거](TRANSFER-AND-CONSUMER-HANDOFF.md).

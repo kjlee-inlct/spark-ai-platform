@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.1_RO_TRANSFER_SHARD",
+  "source_commit": "5e4f134a4c9c4150f58b1756e323415f47803398",
+  "source_tree": "e915d91a5e0a4736b1cc2ca48db8db54f2e2236d",
+  "index_ref": "tests/manifest/p9/p2.1-ro-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.1",
+      "original_group_id": "RO-01",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md",
+          "commit": "5e4f134a4c9c4150f58b1756e323415f47803398",
+          "blob": "14261a5522727640ec9f79525bacb14b7a3bdc47",
+          "line": 45
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/OBSERVATION-CONTRACT.md"
+        },
+        {
+          "path": "docs/spark-ai-platform/contracts/RESOURCE.md"
+        }
+      ],
+      "requirement_refs": [
+        "RO-01",
+        "RESOURCE",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F01",
+        "SA04-F06"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02 G7",
+        "P08-C02 unresolved; existing rights unchanged"
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "tests/unit/test_resource_observation.py",
+          "git_blob_sha": "31a62c2b6f165bf8d0c2f429f8944543fa702a99",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/unit/test_resource_freshness.py",
+          "git_blob_sha": "9c8bf0fe7ef7b4cbc50f7e5775178e82cac3d047",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/test_boxmem.py",
+          "git_blob_sha": "30e983112362a83ecba16fbd06410c4d9ffa145c",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "meminfo-normal",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "expected_assertion": "exact kB to bytes; MemAvailable kernel estimate",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "meminfo-zero",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "expected_assertion": "reported zero remains 0; no fallback",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "meminfo-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "missing required field UNKNOWN and incomplete",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "meminfo-duplicate",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "duplicate key INVALID",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "meminfo-malformed",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "malformed field INVALID",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "meminfo-overflow",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "overflow INVALID",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "meminfo-wrong-unit",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "wrong unit INVALID",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "swap-counter-reset",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "reset/rollover or changed epoch UNKNOWN, no delta",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        },
+        {
+          "variant_id": "forced-class-not-availability",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "regression",
+          "expected_assertion": "64/128 class/forced hint never proves actual availability",
+          "expected_outcome": "Explicit assertions hold, no forbidden effect, not actual readiness/certification.",
+          "required_fixtures": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/fixtures/p2/observations/swap.txt"
+          ],
+          "fixture_identity_ref": "Group-relevant existing inline/file examples, pinned by index; independent exact fixture set per expanded selector to resolve at P9.",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU, no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Full semantic variant and independently expanded fixture/selector to execute on exact P9 integrated input; historical methods are representative only."
+        }
+      ]
+    }
+  ]
+}

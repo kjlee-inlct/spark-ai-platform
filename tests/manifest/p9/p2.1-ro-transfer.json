@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.1_RO_TRANSFER_INVENTORY_INDEX",
+  "state": "TEST_DEFERRED_SOURCE_CHECKPOINT_4_ACCEPTED_FINAL_REVIEW_PENDING",
+  "source_repo": "kjlee-inlct/spark-ai-platform",
+  "source_commit": "5e4f134a4c9c4150f58b1756e323415f47803398",
+  "source_tree": "e915d91a5e0a4736b1cc2ca48db8db54f2e2236d",
+  "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/CHECK-4-CONSUMER-CONTRACT.md",
+  "original_group_count": 8,
+  "transfer_variant_records": 80,
+  "counts": {
+    "p91": 64,
+    "p92": 16
+  },
+  "counts_note": "Semantic variant records, not methods or test PASS. Original RO-01..08 preserved; independent full variants and P9 runner to resolve, actual GB10 P9.3 separate.",
+  "source_assets_and_golden_digests": {
+    "git_blob_sha": {
+      ".github/workflows/platform-ci.yml": "743dcaf661d4e676c89faef33bc84a784172baca",
+      "core/contracts/engine.py": "4c1ebd2c09766c35509cada2519e3687eb940986",
+      "core/contracts/engine_ports.py": "354dc50b92df5e41e8ce68c296f0ae0852aeb31e",
+      "core/contracts/recipe.py": "a0de8c3830f0fee984a8b154c1ff9b84dbaca785",
+      "core/resources/__init__.py": "6a0d6e7cda23168a2b77d91e6b41e00c5b89f041",
+      "core/resources/collection.py": "6c45bd1db65a0104d78816aa864387537d0eed54",
+      "core/resources/fake_reader.py": "d720f5e58b95e525564aa7531e18b5ea36ec8108",
+      "core/resources/freshness.py": "9d1694b575d123bcbb02eda5deeacc11c1946031",
+      "core/resources/gpu_observation.py": "74bbc3451cad8bf927440de5be814e97edbce46a",
+      "core/resources/gpu_parsers.py": "44cd92db92e3b2deaee34cca4f6e6d4ffeb4a510",
+      "core/resources/host_observation.py": "7a4d4f95e13a92b0c69a0cfa292992ebd4c833c7",
+      "core/resources/host_parsers.py": "cc8646b74e3df90ec9e6e209ed983eab77fec508",
+      "core/resources/observation.py": "4ba9eca47f353cb5f8632c5e4765286c19ecf3cf",
+      "core/resources/observation_ports.py": "d75f2a44a421afb93de6a47547b1ebe9c58226cb",
+      "core/resources/ownership.py": "772b8f2fa699d20f8ff64f3930959c982593c224",
+      "core/resources/parsers.py": "b0180eb3b892373aa3aeb8535dfbf66c9cea293e",
+      "dashboard/cockpit.py": "5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4",
+      "lanes/boxmem.py": "510af274be3da0048c212d9b0c6d81d41d958f26",
+      "lanes/engine-preflight.sh": "e0087ccea2029c0754867fb1420b5a9ae82f1f67",
+      "lanes/flash-ats-check.sh": "d9f5e43919383884d2c241ee1a70908f204ae828",
+      "systemd/qwen38-flash-launch.sh.template": "38440b0eabdeab14eb31db0ea190176063650d1f",
+      "tests/contract/test_resource_observation_contract.py": "2f15363e888636d4c676360a3d92301c5dc724e0",
+      "tests/fixtures/p2/observations/cgroup.txt": "9f6c0faec838759897dad555e024dc27a234d428",
+      "tests/fixtures/p2/observations/device.csv": "074fa71d499ffa3421300bcd42448fdeecb7757c",
+      "tests/fixtures/p2/observations/filesystem.txt": "caa598b3d3cf7fbcffc28dbf368e1fbc1ea1f992",
+      "tests/fixtures/p2/observations/gpu-processes.csv": "dfa379f26cb1de50ba8f1802c7be7a4789c0a6d9",
+      "tests/fixtures/p2/observations/ple.txt": "52d649aae17133a7e1d9e8292365107201a8c39e",
+      "tests/fixtures/p2/observations/swap.txt": "be2355088ca39af06e1f99d36e02b11d4006acff",
+      "tests/test_boxmem.py": "30e983112362a83ecba16fbd06410c4d9ffa145c",
+      "tests/test_layout.py": "e4321dba6700a331eaa44cc0f079d1c669e613da",
+      "tests/test_platform_ci.py": "365c0fbe91c0a57d949a531ea37d475f731a5af8",
+      "tests/unit/test_resource_freshness.py": "9c8bf0fe7ef7b4cbc50f7e5775178e82cac3d047",
+      "tests/unit/test_resource_gpu_observation.py": "7bfae3698a07b07767211040734229261d5b01f0",
+      "tests/unit/test_resource_host_observation.py": "a80a8f4a2389eaca4163f77b0209ed9aa16aabc8",
+      "tests/unit/test_resource_observation.py": "31a62c2b6f165bf8d0c2f429f8944543fa702a99",
+      "tests/unit/test_resource_ownership.py": "4b3c9923378e9cfe06c620f1f27ad8a32352b2bd"
+    }
+  },
+  "historical_execution": {
+    "run_id": 50505266877,
+    "job_id": 155837289238,
+    "checkout_sha": "53549117fce00c673a0a06a6f14d72c593c5e403",
+    "scope": "REPRESENTATIVE_METHOD_ONLY",
+    "resource_unit_methods": 49,
+    "resource_contract_methods": 7,
+    "ci_result": "SUCCESS",
+    "p9_result": "NOT_RUN",
+    "checkout_tree": "e915d91a5e0a4736b1cc2ca48db8db54f2e2236d"
+  },
+  "shards": [
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-01.json",
+      "group_ids": [
+        "RO-01"
+      ],
+      "variant_count": 9
+    },
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-02.json",
+      "group_ids": [
+        "RO-02"
+      ],
+      "variant_count": 10
+    },
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-03.json",
+      "group_ids": [
+        "RO-03"
+      ],
+      "variant_count": 8
+    },
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-04.json",
+      "group_ids": [
+        "RO-04"
+      ],
+      "variant_count": 13
+    },
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-05.json",
+      "group_ids": [
+        "RO-05"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-06.json",
+      "group_ids": [
+        "RO-06"
+      ],
+      "variant_count": 12
+    },
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-07.json",
+      "group_ids": [
+        "RO-07"
+      ],
+      "variant_count": 11
+    },
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer-08.json",
+      "group_ids": [
+        "RO-08"
+      ],
+      "variant_count": 10
+    }
+  ]
+}
