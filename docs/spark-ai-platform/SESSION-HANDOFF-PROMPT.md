@@ -2,7 +2,7 @@
 
 **최신 재개 위치:** P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods).
 
-P1.3 IN_PROGRESS 4/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 1~4 DONE(합성 범위), 196 methods CI SUCCESS. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [CURRENT](workflow/CURRENT.md), [task.md](../../task.md), [계획](plans/P1-core/P1.3-lane-adapters/implement_plan.md), [로그](workflow/SESSION-LOG-P1.3-01.md).
+P1.3 IN_PROGRESS 4/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [CURRENT](workflow/CURRENT.md), [task.md](../../task.md), [계획](plans/P1-core/P1.3-lane-adapters/implement_plan.md).
 
 최신 refs/PR/CI 먼저 재확인. 원본 계승 선언/순서·22/29/8/9 및 existing test; 새 중복 registry/실행·auto fallback 금지. R-01 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG 새 관측/ds4 DEFER, R-02 동일, R-03 UNKNOWN/G7/B02. P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 실제 GPU/다운로드/운영/삭제/외부 포팅 금지.
 

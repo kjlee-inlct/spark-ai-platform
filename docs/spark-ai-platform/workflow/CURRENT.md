@@ -2,7 +2,7 @@
 
 - 통합 develop `103a56670a436a339d0247bfe6af5f758fbdd4b0`, tree `e9ce55994223473c392eca356cfe4b6a83967ad2`, [push CI 50411576964](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50411576964) SUCCESS.
 - 직전 완료: P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods). [최종 평가](../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md).
-- 활성: P1.3 IN_PROGRESS 4/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 1~4 DONE(합성 범위), 196 methods CI SUCCESS. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md), [로그](SESSION-LOG-P1.3-01.md).
+- 활성: P1.3 IN_PROGRESS 4/6, refactor/p1.3-lane-adapters, PR #12 Draft. 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [계획](../plans/P1-core/P1.3-lane-adapters/implement_plan.md).
 - 원본 계획 9/9, 착수 표 51/51 행(중복 포함), profile 7/7 pins EXACT. R-01 최신 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG/DEFER, R-02 동일, R-03 404 UNKNOWN/G7/B02. 기존 ds4 DEFER 및 계승 22/29/8 유지. [갱신 관측](UPSTREAM-SYNC-REGISTER.md), 신규 포팅·보존·복원 미실행.
 - SOURCE_ONLY. P9 NOT_RUN/전체 CPU SKIPPED_BY_POLICY/운영 NOT_CERTIFIED, 기존 87 REVIEW/NOT_RUN, SA08-F05 한정 PASS. 원 권리/실패 유지.
 - [직전 P1.2 최종 CURSOR 원문](CURRENT-HISTORY-P1.2-FINAL.md) 및 [P1.2 상세 로그](SESSION-LOG-P1.2-02.md), 실제 통합은 위 PR/Actions 참조.
@@ -20,3 +20,5 @@
 2026-12-19 체크 4 구현 제출: 체크 4 read-only observation projection 및 LG-05 대표 13개 로컬 PASS / exact PR CI PENDING (3/6 유지). 다음 exact CI 및 체크 4 마감; 체크 5 보류. 선행 마감 head 7a04df7c1692da034ac82b6902df22501adda7ed, [CI 50426289555](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50426289555) SUCCESS, 183 methods, tree exact. 기존 실행 경로·권리·FAIL/운영 미검증 유지. [근거](../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
 
 2026-12-19 체크 4 DONE(합성 관측 범위), P1.3 4/6, PR #12 Draft; CI 50449081535 SUCCESS, 196 methods. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [체크 4 검증](../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
+
+2026-12-19 체크 5 제출. 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [근거](../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md).

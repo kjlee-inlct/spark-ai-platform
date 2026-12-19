@@ -1,6 +1,6 @@
 # P1.3 — Legacy Lane Adapter 및 호환성
 
-상태 IN_PROGRESS 4/6 / 체크 1 입력 READY / SOURCE_ONLY. P1.2 PR #11 MERGED, develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / CI 50411576964 SUCCESS. [착수 근거](START-READINESS.md), [소스 pin](START-READINESS-SOURCE-PINS.md). 예약/생성 branch refactor/p1.3-lane-adapters, base develop, PR #12 Draft, 착수 CI 50413333895 SUCCESS, 체크 3 DONE, 마감 CI 50426289555 SUCCESS, 체크 4 DONE, CI 50449081535 SUCCESS. 계획 원본 P0.8-5.1 부분 C, 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 착수 당시 신규 제품/시험 NOT_RUN; [체크 2 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md), [체크 3 근거](../../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md).
+상태 IN_PROGRESS 4/6 / 체크 1 입력 READY / SOURCE_ONLY. P1.2 PR #11 MERGED, develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / CI 50411576964 SUCCESS. [착수 근거](START-READINESS.md), [소스 pin](START-READINESS-SOURCE-PINS.md). 예약/생성 branch refactor/p1.3-lane-adapters, base develop, PR #12 Draft, 착수 CI 50413333895 SUCCESS, 체크 3 DONE, 마감 CI 50426289555 SUCCESS, 체크 4 DONE, CI 50449192095 SUCCESS, 체크 5 관련 시험 제출 CI PENDING. 계획 원본 P0.8-5.1 부분 C, 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 착수 당시 신규 제품/시험 NOT_RUN; [체크 2 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md), [체크 3 근거](../../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — LG-01 exact frozen 22/29/8 정적 대조, LG-03/04 native/profile/pin 대표, LG-05 fallback/note/ownership 실패, RC-07/10·EA-05/12 관련 핵심 경계 및 변경 관련 필수 회귀. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -95,3 +95,5 @@ Child 소스 수용: LG-01~05 및 관련 RC/EA 핵심 필수 검사 PASS/상세 
 2026-12-19 체크 4 구현 제출: 체크 4 read-only observation projection 및 LG-05 대표 13개 로컬 PASS / exact PR CI PENDING (3/6 유지). 다음 exact CI 및 체크 4 마감; 체크 5 보류. 선행 마감 head 7a04df7c1692da034ac82b6902df22501adda7ed, [CI 50426289555](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50426289555) SUCCESS, 183 methods, tree exact. 기존 실행 경로·권리·FAIL/운영 미검증 유지. [체크 4 근거](../../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
 
 2026-12-19 체크 4 DONE(합성 관측 범위), P1.3 4/6, PR #12 Draft; CI 50449081535 SUCCESS, 196 methods. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [근거](../../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
+
+2026-12-19 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [근거](../../../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md).
