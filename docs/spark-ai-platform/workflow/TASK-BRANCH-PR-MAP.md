@@ -46,7 +46,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P1.3 | `refactor/p1.3-lane-adapters` | [P1.3] refactor: 기존 Lane Adapter | P1.2 |
 | P1.4 | `test/p1.4-core-acceptance` | [P1.4] test: Core 수용 시험 | P1.3; DONE 6/6 source, #13 MERGED |
 | P2.1 | `feat/p2.1-resource-observation` | [P2.1] feat: 자원 상태 관측 | Previous phase acceptance; READY (#13 통합 CI SUCCESS), DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED; PR #14 MERGED·통합 CI SUCCESS |
-| P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 MERGED·CI SUCCESS; 0/5, PR 생성 확인 대기 |
+| P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 MERGED·CI SUCCESS; 0/5, PR #15 Draft |
 | P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.2 |
 | P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.3 |
 | P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | Previous phase acceptance |
@@ -92,4 +92,4 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 - P2.1 실제 branch `feat/p2.1-resource-observation` 생성, develop 기준. PR #14 Draft(실제 번호 확인).
 - [이전 P1 종료 시 전체 매핑 및 PR 이력 원문](TASK-BRANCH-PR-MAP-HISTORY-P1-FINAL.md) (입력 63c20c902e263d1190c127bb3590768b971745fa, 동일 디렉터리 exact 보존). 위 canonical reservation/rules 유지.
 
-2026-12-20 실제 통합 및 다음 착수: P2.1 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED, PR #14 MERGED, 최종 head `11103fbde4cdd0d4679eb43e19de8749244b03e1` / [PR CI 50505882244](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505882244) SUCCESS; develop `3037677434886a569dd64232cde22311cc80db23`, tree `f7ed02b42fe7fb5a11c5f05f3293d5254015d620`, [push CI 50505974144](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505974144) SUCCESS, policy job 155839490539 checkout exact, 필수 steps 3~20 및 Resource 49+7 methods PASS. Merge 부모 63c20c902e263d1190c127bb3590768b971745fa 및 11103fbde4cdd0d4679eb43e19de8749244b03e1. P9 NOT_RUN, 운영 NOT_CERTIFIED. P2.2 0/5 착수 준비, PR 번호 실생성 후 반영, 첫 체크 1 미착수.
+2026-12-20 실제 통합 및 다음 착수: P2.1 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED, PR #14 MERGED, 최종 head `11103fbde4cdd0d4679eb43e19de8749244b03e1` / [PR CI 50505882244](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505882244) SUCCESS; develop `3037677434886a569dd64232cde22311cc80db23`, tree `f7ed02b42fe7fb5a11c5f05f3293d5254015d620`, [push CI 50505974144](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505974144) SUCCESS, policy job 155839490539 checkout exact, 필수 steps 3~20 및 Resource 49+7 methods PASS. Merge 부모 63c20c902e263d1190c127bb3590768b971745fa 및 11103fbde4cdd0d4679eb43e19de8749244b03e1. P9 NOT_RUN, 운영 NOT_CERTIFIED. P2.2 0/5 착수 준비, PR #15 Draft 확인, 첫 체크 1 미착수.
