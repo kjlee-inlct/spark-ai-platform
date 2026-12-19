@@ -96,3 +96,5 @@ SA-11 REVIEWED (필요 제품 문서 12개, 계약 6종, ADR 입력 4종의 선�
 RECIPE/ENGINE/ADR-0003 고정 3/3 blob 일치. GAP05 evidence identity 및 provenance 분리와 GAP03 plan/effect 경계의 P1.1 입력 부분만 구현. 기존 Lane/target/API/비텍스트 범위는 미축소, 실제 호환성 및 운영은 후속 책임. 원 11 그룹/64 semantic variant TEST_DEFERRED, 48 method PASS는 해당 head의 좁은 증거만. 입력 8ea0fea6eb925451bcfa0beafa83a7d53384e795, CI 50089669007 SUCCESS / 48 tests OK. [소스 검토·원본·계약 근거](../../evidence/P1.1/2026-12-18-SOURCE-REVIEW.md), [P1.1 계획](../../plans/P1-core/P1.1-recipe-schema/implement_plan.md). 기존 정적 분석/권리/위험/실패 상태 유지, 운영 NOT_CERTIFIED. 상세 결과는 별도 근거에서 관리한다.
 
 2026-12-19 P1.2 [최종 소스 검토](../../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md): SOURCE_VERIFIED/TEST_DEFERRED, 기존 원본/위험·권리 유지.
+
+2026-12-19 P1.3 [최종 소스 검토](../../evidence/P1.3/2026-12-19-SOURCE-REVIEW.md): strict Recipe/Engine/observation identity, display/declaration과 실제 endpoint 및 plan/authority 분리; LG 5/47 TEST_DEFERRED, LG-06/P1.4와 P9 실제 검증 책임 유지. SOURCE_VERIFIED + TEST_DEFERRED, CI 50451501706 SUCCESS(234 주요 methods). 원 위험/권리/FAIL 및 실제 운영 NOT_CERTIFIED 유지.

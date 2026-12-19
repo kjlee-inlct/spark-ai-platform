@@ -98,3 +98,5 @@ dashboard/recipes.py L351–445 고정 blob 직접 재조회 일치. GAP01/02의
 [현재 source·gap 및 기존 데이터 경계](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md) 및 [legacy projection](../../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 원본 registry/recipes 조회 재사용, strict v1 별개. 중복 builtin/target 원장 금지, P1.3/P5 소비/정정 조건 명시. 기존 위험/실패/권리 유지.
 
 2026-12-19 P1.2 [최종 소스 검토](../../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md): SOURCE_VERIFIED/TEST_DEFERRED, 기존 원본/위험·권리 유지.
+
+2026-12-19 P1.3 [최종 소스 검토](../../evidence/P1.3/2026-12-19-SOURCE-REVIEW.md): 고정 원본 lane_registry/프로필 provenance read-only projection, 22/29/8/9 보존, 5 synthetic Recipe만 명시 조회, alias/target/digest/default 및 actual pin 구분. 등록/활성화/쓰기 없음. SOURCE_VERIFIED + TEST_DEFERRED, CI 50451501706 SUCCESS(234 주요 methods). 원 위험/권리/FAIL 및 실제 운영 NOT_CERTIFIED 유지.

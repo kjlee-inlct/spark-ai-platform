@@ -117,3 +117,5 @@ P0.6-4 DONE (정적 호환 Adapter·중복 제어 경로 식별): 입력 c99998e
 
 ## P0.6-6 연계
 [Migration/rollback 설계](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md): 22 Lane/29 target, CA/CD 및 기존 동작을 단계별 이관·복귀 조건으로 연결. 실제 전환 NOT_RUN; 기존 지도/권리/위험 판정 유지.
+
+2026-12-19 P1.3 [최종 소스 검토](../evidence/P1.3/2026-12-19-SOURCE-REVIEW.md): 22 Lane/29 targets/8 CA, 18 GPU switch/1 OCR/3 CPU side, root/builtin 9/9 exact. 기존 CD01~12 및 권한 경로 변경 없음. CA01/02/03 제한된 합성 Recipe→typed Plan/관측만, CA03 audio 및 CA04~08 read-only/typed UNKNOWN/UNSUPPORTED. 실제 rendered unit/port/prepare/dispatch 및 운영 자원·권리 미검증. CI 50451501706 SUCCESS, SOURCE_VERIFIED/TEST_DEFERRED.

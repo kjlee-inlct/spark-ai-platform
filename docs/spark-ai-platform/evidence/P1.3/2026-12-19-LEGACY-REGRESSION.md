@@ -34,3 +34,8 @@ Windows Python 3.13.15, GitHub connector exact ref에서 받아 고정된 83 fil
 [이관](../../plans/P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md): LG-01~05 5/47(33+14), original P0.7 5행/child 5행 exact, 47 unique qualified keys, 37 related RC/EA variant IDs exact reference-only(9+28), 기존 11/64 및 12/110 원장 불변, 원 fixture/source/시험 pin exact. JSON index + 5 shards, all NOT_RUN, selector/argv 미확정, 실제 실행 P9. 정적 검증 PASS(구조/ID/route/source & fixture/test refs/receipt), 이후 P9 schema/runner/독립 수집 및 per-case timeout 검증 별도. LG-06 P1.4.
 
 체크 5 DONE(최소 회귀+이관), P1.3 5/6. 마감 문서/원장 CI 재확인 및 체크 6 최종 SA/수용·통합 판단 남음. 전체 CPU SKIPPED_BY_POLICY, 실제 GB10/운영 NOT_CERTIFIED, P08-C02/C03 actual 미해결, R03 UNKNOWN.
+
+## 체크 5 마감 exact CI 확인
+평가 head `534dd2da7598d59a32da618740e7f34a10f5d6e8`, tree `8d29863993103a685657c0fa35075d35faff695c`, [CI 50451501706](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451501706) SUCCESS, policy job 155670466709, 실제 checkout `0f4439ee56db2c3eea4397fc56706a89915336e0`, tree 및 develop/head 부모 exact. step 3~16 SUCCESS, 주요 234 + 별도 34 methods OK, SA08-F05 guard PASS. 원장/문서 20개 blob exact, 기존 RC/EA 9 blobs 및 나머지 source/test 불변. [최종 평가](../../plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md)에서 체크 6 판정. P9 NOT_RUN.
+
+수량 정정(최종 tree 직접 대조): 체크 5 제출 당시 신규 fixture는 9개(5 Recipe, IQ3 bytes, fixture-bindings, inventory, profile-pins)이며 위 8 표기는 산술 오기. 실제 검증 내용/총 시험 수/44 paths/삭제 0 불변.

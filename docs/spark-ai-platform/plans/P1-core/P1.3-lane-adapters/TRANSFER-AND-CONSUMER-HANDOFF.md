@@ -22,3 +22,5 @@
 - P2: declared kind/port/64 class는 resource evidence/승인 아님; OCR 동시 자원 수용 미검증.
 - P3/P7/P8: 기존 launcher/unit/installer/client 및 legacy default 변경 없음; P08-C02/C03 실제 dispatch/prepare 해소 및 운영 경로 관측은 원 소유 후속. 선언/display port ≠ observed endpoint, synthetic binding ≠ 운영 권한.
 - 권리/위험 원문 및 SA08-F05 역사 PASS_SOURCE_ONLY 보존; R03 UNKNOWN/G7/B02, 실제 GB10/모델/엔진 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 본 인계 신규 upstream port/실제 권한 없음.
+
+2026-12-19 P1.3 산출물 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #12 최종 gate 대기. 체크 5 마감 head 534dd2da7598d59a32da618740e7f34a10f5d6e8 / CI 50451501706 SUCCESS(주요 234 methods). [최종 평가](FINAL-EVALUATION.md). 원장 등록 당시 상태 보존; 이관 내용/원/권리/실제 결과 불변. P1.4는 실제 통합 CI 확인 후 착수, 전체 P9 NOT_RUN.
