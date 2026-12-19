@@ -2,7 +2,7 @@
 
 **최신 재개 위치:** P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact.
 
-P1.4 IN_PROGRESS 4/6, PR #13 Draft. 2026-12-19 **최신:** 체크 4 DONE(정적 29그룹/242 의미 Variant 이관, 197 P9.1/45 P9.2, 10연산/3 합성 family/9모듈/legacy 22/29/8/9), P1.4 4/6. [CI 50474776421](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474776421) SUCCESS, 31 integration methods(신규 6), 기존 234+34 및 독립 HARNESS CLI 2/2 PASS. 체크 5 실패·SA·권리·P1 종료 보고서 검토 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+P1.4 IN_PROGRESS 5/6, PR #13 Draft. 2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [종료 평가](audits/P1-CLOSURE.md).
 
 최신 refs/PR/CI 먼저 재확인. 원본 계승 선언/순서·22/29/8/9 및 existing test; 새 중복 registry/실행·auto fallback 금지. R-01 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG 새 관측/ds4 DEFER, R-02 동일, R-03 UNKNOWN/G7/B02. P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 실제 GPU/다운로드/운영/삭제/외부 포팅 금지.
 
@@ -44,3 +44,5 @@ P1.4 IN_PROGRESS 4/6, PR #13 Draft. 2026-12-19 **최신:** 체크 4 DONE(정적 
 2026-12-19 **최신:** 체크 4 구현 제출: 29 원 그룹/242 의미 Variant(기존 221 + LG-06 21, P9.1 197/P9.2 45), 기존 원장 12 blob 고정, 신규 정적 대조 및 부정 시험 6 methods. exact PR CI 확인 전 공식 3/6 유지; P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
 
 2026-12-19 **최신:** 체크 4 DONE(정적 29그룹/242 의미 Variant 이관, 197 P9.1/45 P9.2, 10연산/3 합성 family/9모듈/legacy 22/29/8/9), P1.4 4/6. [CI 50474776421](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474776421) SUCCESS, 31 integration methods(신규 6), 기존 234+34 및 독립 HARNESS CLI 2/2 PASS. 체크 5 실패·SA·권리·P1 종료 보고서 검토 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+
+2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [종료 평가](audits/P1-CLOSURE.md).

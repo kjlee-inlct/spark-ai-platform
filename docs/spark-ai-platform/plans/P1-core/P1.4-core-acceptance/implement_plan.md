@@ -1,6 +1,6 @@
 # P1.4 — Core Acceptance 및 Phase 전환
 
-상태 IN_PROGRESS 4/6 / 체크 1~4 DONE, 운영 수용 NOT_RUN. [착수 근거](START-READINESS.md). Parent P1; P1.3 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, platform-ci 49660125768 SUCCESS. 예약 branch test/p1.4-core-acceptance, PR 제목 [P1.4] test: Core 수용 시험, base develop, 선행 P1.1~1.3 PR/SHA/CI 착수 시 확인. 실제 branch 생성, PR #13 Draft; 선행 P1.3 MERGED·통합 CI SUCCESS.
+상태 IN_PROGRESS 5/6 / 체크 1~5 DONE, 운영 수용 NOT_RUN. [착수 근거](START-READINESS.md). Parent P1; P1.3 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, platform-ci 49660125768 SUCCESS. 예약 branch test/p1.4-core-acceptance, PR 제목 [P1.4] test: Core 수용 시험, base develop, 선행 P1.1~1.3 PR/SHA/CI 착수 시 확인. 실제 branch 생성, PR #13 Draft; 선행 P1.3 MERGED·통합 CI SUCCESS.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — harness empty/missing/duplicate/failed/skip 및 LG-06 identity mismatch의 핵심 검사, 양 family 최소 계약 smoke 및 no-side-effect, 29 그룹 ID/variant manifest 정적 완전성. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -34,7 +34,7 @@ repo-relative 예정 경로. P1.4 신규 production package 없음.
 - [x] 독립 manifest/ledger/runner 및 누락/빈 suite/중복/불일치/실패 집계 부정 시험 작성. [실제 검증](../../../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
 - [x] 두 fixture E2E, read-only legacy provider, LG-06 scope/evidence mismatch, 과거 FAIL/NOT_RUN/SKIP 보존, real side effects 0. [실제 검증](../../../evidence/P1.4/2026-12-19-CORE-E2E.md).
 - [x] RC11/EA12/LG6 모든 variant manifest, 10연산 × 2 fixture, 9모듈, 22/29/8/9 정적 대조, 핵심 필수 검사 실행 및 실제 count/명령/exit/identity/환경 기록. 전체 실행 P9.1/2 이관. [실제 검증](../../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
-- [ ] 실패 시 관련 child/계약/권리 영향, 정정·재검증 또는 BLOCKED. SA 마감 및 P1 실제 종료 보고서.
+- [x] 실패 시 관련 child/계약/권리 영향, 정정·재검증 또는 BLOCKED. SA 마감 및 P1 실제 종료 보고서. [P1 종료 평가](../../../audits/P1-CLOSURE.md).
 - [ ] P2 계획 평가, P1/P1.4 DONE 근거 및 영구 종료 문서 동일 PR 반영, final head CI/검토 후 non-force merge. 실제 develop SHA/CI/READY 확인 뒤 eligible P2.1, 사용자 보류 우선.
 
 ## 4. 시험 명세 및 실행 (NOT_RUN)
@@ -88,3 +88,5 @@ SA01-F16→RC-07/LG-03/04, SA01-F25→RC-07/09/EA-03/05/11/12/LG-04, SA04-F10→
 2026-12-19 **최신:** 체크 4 구현 제출: 29 원 그룹/242 의미 Variant(기존 221 + LG-06 21, P9.1 197/P9.2 45), 기존 원장 12 blob 고정, 신규 정적 대조 및 부정 시험 6 methods. exact PR CI 확인 전 공식 3/6 유지; P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
 
 2026-12-19 **최신:** 체크 4 DONE(정적 29그룹/242 의미 Variant 이관, 197 P9.1/45 P9.2, 10연산/3 합성 family/9모듈/legacy 22/29/8/9), P1.4 4/6. [CI 50474776421](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474776421) SUCCESS, 31 integration methods(신규 6), 기존 234+34 및 독립 HARNESS CLI 2/2 PASS. 체크 5 실패·SA·권리·P1 종료 보고서 검토 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+
+2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [종료 평가](../../../audits/P1-CLOSURE.md).

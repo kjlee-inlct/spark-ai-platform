@@ -2,7 +2,7 @@
 
 계획 수용 당시 기록: 실제 P1 TODO, 제품 시험 NOT_RUN. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, CI 49660125768 SUCCESS, PR #9 Draft. [상위](implement_plan.md), [공통 규칙](../P0.8-phase-closure/PLANNING-RULES.md), [완료 기준](../P0.8-phase-closure/CHECKPOINT-ACCEPTANCE.md), [템플릿](../TEMPLATE.md), [P0.7 시험 원문](../P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md), [모듈 원문](../P0.7-p1-scope/P1-MODULE-BOUNDARIES.md). 계획 추적표이며 실제 case manifest/제품 시험 결과 아님.
 
-## 1. 계획 4/4 및 의존
+## 1. 계획 4/4 및 의존 (아래 초기 상태는 역사적 기록)
 | Child / 선행 | 상세 계획 / 책임 | 실제 상태 |
 |---|---|---|
 | P1.1 / P0.8 | [Recipe](P1.1-recipe-schema/implement_plan.md) schema/digest/trust/evidence/provider | DONE, PR #10 MERGED |
@@ -79,3 +79,5 @@ core/engines root 추가는 P1.1/1.2 해당 역할만 layout 검사에 반영. c
 2026-12-19 실제 P1.4 체크 4 제출: [29/242 의미 추적 및 LG-06 이관](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md), 10연산·3 합성 family·9 모듈/legacy 22/29/8/9 정적 검증 추가, 이전 원장 보존, P9 NOT_RUN. exact CI 이후 공식 체크 4 마감.
 
 2026-12-19 체크 4 DONE: 실제 CI 50474776421 SUCCESS, 29/242 정적 등록 및 31 integration methods 포함 기존 필수 검증 PASS; P1.4 4/6, 전체 P9 NOT_RUN. [근거](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+
+2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [P1 종료 평가](../../audits/P1-CLOSURE.md). P1.1~1.3 실제 MERGED, P1.4 5/6, 기존 계획 원문 및 전체 시험 조건 보존.
