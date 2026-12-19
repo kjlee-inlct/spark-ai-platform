@@ -31,3 +31,6 @@ P1.3 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](
 기존 계획 tools/platform_ci.py exact, layout 및 platform-ci는 선행에 의한 정당한 delta(engines root, Recipe/Engine/Legacy 최소 회귀 및 Lane Registry). 체크 1에서 실제 API/검증/원본 변경 영향 추가 확인. RC11/64 + EA12/110 + LG5/47 = 28/221(180/41), RC/EA 참조 중복 소유 금지, LG-06 P1.4 책임. 독립 manifest/ledger/runner/harness 및 negative tests, 29 그룹/10연산/9모듈/22·29·8·9 경계; 전체 P9 실행/selector/timeout 별도. 권리/FAIL/실제 P08-C02/C03 미해결 유지, R03 UNKNOWN/G7/B02. 실제 P2 계획 평가 및 Phase 수용은 P1.4 후반. 새 제품 코드, 모델/실제 엔진/service/DGX/배포/삭제 금지.
 
 현재 공식 0/6, 준비 문서 exact head CI 확인 후 체크 1 상세 검토. PR #13 Draft 유지.
+
+
+2026-12-19 **최신:** P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 1 DONE(정적 입력 검토), 체크 2 독립 manifest/ledger/runner 및 부정 시험 한정 READY(새 문서 head exact CI SUCCESS 이후). 신규 P1.4 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED. 평가 입력 `85151f70104752e0a953164e7d35a4969cc55f3f`, [CI 50452210680](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50452210680) SUCCESS. 13/13 pins, RC11/64+EA12/110+LG5/47=28/221 unique, LG-06 책임 및 위험·권리 보존. [체크 1 근거](CHECK-1-INPUT-REVIEW.md).

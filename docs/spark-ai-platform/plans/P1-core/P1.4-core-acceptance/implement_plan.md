@@ -1,6 +1,6 @@
 # P1.4 — Core Acceptance 및 Phase 전환
 
-상태 IN_PROGRESS 0/6 / 착수 입력 준비, 실제 구현·수용 NOT_RUN. [착수 근거](START-READINESS.md). Parent P1; P1.3 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, platform-ci 49660125768 SUCCESS. 예약 branch test/p1.4-core-acceptance, PR 제목 [P1.4] test: Core 수용 시험, base develop, 선행 P1.1~1.3 PR/SHA/CI 착수 시 확인. 실제 branch 생성, PR #13 Draft; 선행 P1.3 MERGED·통합 CI SUCCESS.
+상태 IN_PROGRESS 1/6 / 체크 1 정적 입력 검토 DONE, 실제 구현·수용 NOT_RUN. [착수 근거](START-READINESS.md). Parent P1; P1.3 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, platform-ci 49660125768 SUCCESS. 예약 branch test/p1.4-core-acceptance, PR 제목 [P1.4] test: Core 수용 시험, base develop, 선행 P1.1~1.3 PR/SHA/CI 착수 시 확인. 실제 branch 생성, PR #13 Draft; 선행 P1.3 MERGED·통합 CI SUCCESS.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — harness empty/missing/duplicate/failed/skip 및 LG-06 identity mismatch의 핵심 검사, 양 family 최소 계약 smoke 및 no-side-effect, 29 그룹 ID/variant manifest 정적 완전성. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -30,7 +30,7 @@ repo-relative 예정 경로. P1.4 신규 production package 없음.
 | 기존 검증 | tests / test_layout.py, test_platform_ci.py, test_source_inventory.py, test_lane_registry.py, test_boxmem.py, test_patch_yarn.py, test_patch_kv.py; tools / platform_ci.py, source_inventory.py |
 | 신규 문서 예정 | docs / spark-ai-platform / audits / P1-CLOSURE.md — 실제 수용/제한/P2 평가 |
 | 문서 | SA-03/07/11 상세·인덱스, task/child/parent/상태/CURRENT/log/라우팅/인계 |
-- [ ] 선행 P1.1~1.3 실제 수용/통합/CI, 기준 SHA 및 변경된 API, SA/F/위험/권리 확인.
+- [x] 선행 P1.1~1.3 실제 수용/통합/CI, 기준 SHA 및 변경된 API, SA/F/위험/권리 확인. [실제 근거](CHECK-1-INPUT-REVIEW.md).
 - [ ] 독립 manifest/ledger/runner 및 누락/빈 suite/중복/불일치/실패 집계 부정 시험 작성.
 - [ ] 두 fixture E2E, read-only legacy provider, LG-06 scope/evidence mismatch, 과거 FAIL/NOT_RUN/SKIP 보존, real side effects 0.
 - [ ] RC11/EA12/LG6 모든 variant manifest, 10연산 × 2 fixture, 9모듈, 22/29/8/9 정적 대조, 핵심 필수 검사 실행 및 실제 count/명령/exit/identity/환경 기록. 전체 실행 P9.1/2 이관.
@@ -66,3 +66,6 @@ SA01-F16→RC-07/LG-03/04, SA01-F25→RC-07/09/EA-03/05/11/12/LG-04, SA04-F10→
 [계승 연결 및 수용/P9](../P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md) 4절 적용. 원 29그룹/두 fixture/10연산/9모듈/22·29·8·9 하한, 원 manifest·이관 및 기존 회귀를 보존하면서 5C 제3 합성 format/Engine, plugin exact version, CA별 대표 typed projection/receipt mismatch 및 기존 권리·실패를 추가 연결. P1.3 통합 이후만 착수, 실제 검증 NOT_RUN.
 
 2026-12-19 P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact. P1.4 IN_PROGRESS 0/6, `test/p1.4-core-acceptance`, PR #13 Draft. 착수 준비만 완료, 체크 1 변경 API/SA/F/위험/권리 상세 확인부터. 신규 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED. [착수 입력](START-READINESS.md). 기존 계획 path/pin의 actual delta 및 API/SA/F/위험·권리 검토를 체크 1에서 닫기 전 신규 harness/fixture/시험 착수 금지.
+
+
+2026-12-19 **최신:** P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 1 DONE(정적 입력 검토), 체크 2 독립 manifest/ledger/runner 및 부정 시험 한정 READY(새 문서 head exact CI SUCCESS 이후). 신규 P1.4 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED. 평가 입력 `85151f70104752e0a953164e7d35a4969cc55f3f`, [CI 50452210680](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50452210680) SUCCESS. 13/13 pins, RC11/64+EA12/110+LG5/47=28/221 unique, LG-06 책임 및 위험·권리 보존. [체크 1 근거](CHECK-1-INPUT-REVIEW.md).
