@@ -1,0 +1,7 @@
+# P2.2 세션 로그 01
+
+[CURRENT](CURRENT.md), [계획](../plans/P2-resources/P2.2-memory-policy/implement_plan.md), [이전 P2.1](SESSION-LOG-P2.1-01.md).
+
+2026-12-20: P2.1 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED, PR #14 MERGED, 최종 head `11103fbde4cdd0d4679eb43e19de8749244b03e1` / [PR CI 50505882244](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505882244) SUCCESS; develop `3037677434886a569dd64232cde22311cc80db23`, tree `f7ed02b42fe7fb5a11c5f05f3293d5254015d620`, [push CI 50505974144](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505974144) SUCCESS, policy job 155839490539 checkout exact, 필수 steps 3~20 및 Resource 49+7 methods PASS. Merge 부모 63c20c902e263d1190c127bb3590768b971745fa 및 11103fbde4cdd0d4679eb43e19de8749244b03e1. P9 NOT_RUN, 운영 NOT_CERTIFIED.
+
+P2.2 0/5 SOURCE_ONLY 착수 준비, branch feat/p2.2-memory-policy 생성. [착수 입력](../plans/P2-resources/P2.2-memory-policy/START-READINESS.md). 실제 PR 번호/준비 CI 확인 예정. 다음 체크 1 최신 소스/참조/권리/계약 대조. 제품/시험 미변경.
