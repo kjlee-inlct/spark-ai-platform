@@ -1,6 +1,6 @@
 # Spark AI Platform — 독립 프로젝트 개발 문서
 
-상태: P0 DONE / P1.1~1.3 DONE·PR #10~12 MERGED / P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED/TEST_DEFERRED·PR #13 최종 통합 대기 / P2 조건부 READY / P9 NOT_RUN·운영 NOT_CERTIFIED (2026-12-19). [P1 종료 평가](audits/P1-CLOSURE.md), [CURRENT](workflow/CURRENT.md) 및 실제 원격 PR 기준. 이전 P1.2 5R/5B-1 FAIL 및 수정 이력은 [P1.2 최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md)에 보존.
+상태: P0 DONE / P1.1~1.3 DONE·PR #10~12 MERGED / P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED/TEST_DEFERRED·PR #13 MERGED·통합 CI SUCCESS / P2.1 IN_PROGRESS 1/5 / P9 NOT_RUN·운영 NOT_CERTIFIED (2026-12-19). [P1 종료 평가](audits/P1-CLOSURE.md), [CURRENT](workflow/CURRENT.md) 및 실제 원격 PR 기준. 이전 P1.2 5R/5B-1 FAIL 및 수정 이력은 [P1.2 최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md)에 보존.
 
 이 디렉터리는 Alzeo 기반 확장 프로젝트의 규범 문서다. Alzeo 기존 코드 및 기능이 개발 출발점이며 Spark Studio/Orchestration Stack은 선택적 참고·통합 대상이다. 루트 README와 기존 docs의 계승 자료, 기존 동작 및 저작권 고지를 보존한다. [원본 계승 우선 절차](workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)를 따른다. 원본 기능 설명은 신규 플랫폼 검증 완료를 뜻하지 않는다.
 

@@ -1,6 +1,6 @@
 # P2.1 — GB10 자원 관측 및 소유권 증거
 
-상태 TODO / P0.8-5.2 부분 A 계획, 구현/실제 관측 NOT_RUN. Parent P2; P1 전체 소스 수용(SOURCE_VERIFIED 및 이관 기록)·실제 통합/CI 및 P2 READY 선행; P9 전체 시험 선행 요구 아님. SOURCE_ONLY. 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, platform-ci 49662582930 SUCCESS. 예약 branch feat/p2.1-resource-observation, PR 제목 [P2.1] feat: 자원 상태 관측, base develop, 선행 P1.4 PR/SHA/CI 실제 착수 시 확인. 구현 branch/PR 미생성.
+상태 IN_PROGRESS 1/5 / 체크 1 정적 검토 완료, 구현/실제 관측 NOT_RUN. Parent P2; P1 전체 소스 수용(SOURCE_VERIFIED 및 이관 기록)·실제 통합/CI 및 P2 READY 선행; P9 전체 시험 선행 요구 아님. SOURCE_ONLY. 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, platform-ci 49662582930 SUCCESS. 예약 branch feat/p2.1-resource-observation, PR 제목 [P2.1] feat: 자원 상태 관측, base develop, 선행 P1.4 PR/SHA/CI 실제 착수 시 확인. 최초 계획 당시 branch/PR 미생성; 실제 branch는 선행 통합 확인 후 생성. [착수 입력](START-READINESS.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — RO-01 정상 bytes/unknown, RO-02 partial/N/A, RO-03 stale/reboot, RO-04 wrong owner/PID reuse, RO-07 partial/timeout, RO-08 side-effect 대표 case 및 변경 관련 필수 안전 검사. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -32,7 +32,7 @@
 | 신규 | tests / contract / test_resource_observation_contract.py — P1 port/synthetic scope & no side effect |
 | 기존 확인 | lanes / boxmem.py, lanes / engine-preflight.sh, lanes / flash-ats-check.sh; dashboard / cockpit.py; systemd / qwen38-flash-launch.sh.template; tests / test_boxmem.py, tests / test_layout.py |
 | 문서 | SA-04/05 기존 근거/인덱스, 계획/상태/Task/log/라우팅/인계 |
-- [ ] P1 실제 수용/통합 및 P2 READY, 최신 source/권리/F02/F11/SA-04/05 및 P1 타입·error/identity 계약 대조.
+- [x] P1 실제 수용/통합 및 P2 READY, 최신 source/권리/F02/F11/SA-04/05 및 P1 타입·error/identity 계약 대조.
 - [ ] typed fields/source units, bounded parser·scope 및 scripted fake input 구현.
 - [ ] freshness/collection consistency/partial semantics, exact process/container/service/cgroup identity join 및 external protection 구현.
 - [ ] P1.2 estimates와 다른 observation port, P2.2/2.3 consumer contract; 합성-only side effect spies 및 RO 핵심 필수 검사, 기존 관련 회귀; 전체 RO variant P9.1/2 이관.
@@ -63,3 +63,13 @@ Child 소스 수용: RO 8그룹 명세·핵심 필수 variant/관련 P1·legacy 
 
 ## P1 실제 소스 연계 보완 (2026-12-19)
 [재평가 및 최소 검사 후보](../P1-TO-P2-READINESS.md). P1 Clock/SampleTime/Deadline/CancellationToken을 재사용하고 동일 domain·총 budget 및 최대 5s를 보장한다. deadline_ns만으로 독립 시간권한 부여 금지. P1 freshness UNKNOWN/STALE vs malformed INVALID; timeout/cancel/partial은 domain 사유. generation 및 freshness는 실제 owner/boot/host/source 검증과 구분한다. 원 체크리스트/시험/권리 유지. 구현·시험 NOT_RUN.
+
+2026-12-19 착수 준비: P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 head `3dabd44f1915f3802c4427c09845b5f2086f40b9` / [PR CI 50480457305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480457305) SUCCESS; develop `63c20c902e263d1190c127bb3590768b971745fa`, tree `cd740e817e6c65edf1fd340e0e1644928c4f2f43`, [push CI 50480555464](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480555464) SUCCESS, policy job 155761491853. 실제 checkout/tree/base exact; 필수 검사·31 integration methods·HARNESS CLI 2/2 (4 assertions, 12 spy/0 attempts) SUCCESS. P2.1 READY/IN_PROGRESS 0/5, 신규 구현·관측·시험 NOT_RUN; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. [착수 입력](START-READINESS.md). 다음 첫 체크(source/F/SA/권리 및 P1 계약) 미완료.
+
+2026-12-19 PR #14 Draft 실제 생성, 최초 착수 head `8a671cc29f699e11e4637ae30b0aacc9cd346465`, tree `1009956dc085fe975c1ed579eacb3a876d8799ec`, 17/17 Markdown 원격 내용 exact, 선행 원문 5/5 blob exact, ahead 1/behind 0. [최초 착수 CI 50480838151](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480838151) SUCCESS, policy job 155762342250, 실제 checkout/tree exact 및 필수 steps, HARNESS CLI 2/2 PASS. 0/5 준비 상태 유지; 최신 head의 필수 CI 확인 후 체크 1 착수.
+
+2026-12-19 최신: P2.1 체크 1 DONE(정적 입력 검토), 1/5, PR #14 Draft. 입력 head `c44dac25e78e890cfeb86a728b7f71da36aad8eb`, CI 50480912118 SUCCESS; 체크 2 typed fields/bounded parser/synthetic reader 한정 READY(이번 문서 head exact CI 확인 후). 신규 P2 코드/시험 NOT_RUN, P9 NOT_RUN, 운영 NOT_CERTIFIED. [체크 1 근거](CHECK-1-INPUT-REVIEW.md).
+
+2026-12-19 최신: 체크 2 부분 A 구현 제출(typed byte fields/meminfo/raw port), 로컬 9/9 PASS; exact PR CI 대기. 공식 1/5 유지. 다음 부분 B SMI/device/ATS/cgroup/storage/PLE 및 scripted fake reader. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](CHECK-2-OBSERVATION-FOUNDATION.md).
+
+2026-12-19 체크 2 부분 A 검토 보완: 구현 head `478dffbf8df84c79e570dc74d2e37dd865d66696` [CI 50484756265](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50484756265) SUCCESS. 계약 대조 중 실패 조회가 diagnostic OK로 표시되는 경계를 발견하여 NOT_SUPPORTED→UNSUPPORTED, MALFORMED→INVALID, FAILED→FAILED, timeout/denied/cancelled→UNKNOWN 및 value=None으로 정정. 합성 9/9 로컬 재시험 PASS, 정정 head CI 별도 확인. 공식 1/5, 부분 B 미완료.
