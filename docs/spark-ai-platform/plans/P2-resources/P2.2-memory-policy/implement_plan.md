@@ -1,6 +1,6 @@
 # P2.2 — GB10 메모리 정책 및 자원 회계
 
-상태 IN_PROGRESS 0/5 / SOURCE_ONLY 착수 준비; [착수 입력](START-READINESS.md). 실제 제품/fixture/실기 NOT_RUN. 선행 P2.1 SOURCE_VERIFIED/이관 register/통합 CI 및 P1 전체 소스 수용. 입력 89b684f81067336096bc28d0e1bd8ff926f57580 / platform-ci 49676815393 SUCCESS. 예약 branch feat/p2.2-memory-policy, PR [P2.2] feat: 메모리 정책, base develop, 실제 P2.1 PR/HEAD 확인 후 시작. 이번 구현 branch 최신 develop에서 생성, PR #15 Draft 생성 확인.
+상태 IN_PROGRESS 1/5 / SOURCE_ONLY 체크 1 완료; [착수 입력](START-READINESS.md). 실제 제품/fixture/실기 NOT_RUN. 선행 P2.1 SOURCE_VERIFIED/이관 register/통합 CI 및 P1 전체 소스 수용. 입력 89b684f81067336096bc28d0e1bd8ff926f57580 / platform-ci 49676815393 SUCCESS. 예약 branch feat/p2.2-memory-policy, PR [P2.2] feat: 메모리 정책, base develop, 실제 P2.1 PR/HEAD 확인 후 시작. 이번 구현 branch 최신 develop에서 생성, PR #15 Draft 생성 확인.
 
 ## 1. 목적 및 범위
 [상위 P2](../implement_plan.md), [P2.1 관측 계약](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P1.2 엔진 계약](../../P1-core/P1.2-engine-contract/implement_plan.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [F01/F02](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [R-01](../../../research/repositories/ALZEO-ANALYSIS.md), [R-02](../../../research/repositories/SPARK-STUDIO-ANALYSIS.md), [R-03](../../../research/repositories/ORCHESTRATION-STACK-ANALYSIS.md).
@@ -34,7 +34,7 @@
 | 신규 | tests/unit/test_memory_estimate.py, test_memory_accounting.py, test_memory_policy.py; tests/contract/test_memory_policy_contract.py |
 | 신규 | tests/fixtures/p2/memory/ — synthetic profile/config/observation/reservation view 및 edge cases |
 | 문서 | SA-04/05 및 F01/F02, P2.3/3.1~3.3 소비 계약, 시험 이관 register, 상태/로그 |
-- [ ] 최신 P2.1/P1 실제 소스 수용/통합, source/rights/F01/F02/SA-04/05, profile/estimate/identity 단위 대조. 기존 ledger/authority 변경 금지.
+- [x] 최신 P2.1/P1 실제 소스 수용/통합, source/rights/F01/F02/SA-04/05, profile/estimate/identity 단위 대조. 기존 ledger/authority 변경 금지. [검토 근거](CHECK-1-INPUT-REVIEW.md).
 - [ ] typed policy/demand/profile key, finite checked arithmetic/rounding 및 component lifetime/overlap 처리.
 - [ ] Fixed/Adaptive/Profiled 계산 및 unsupported/unknown, typed engine knobs와 no silent fallback 구현.
 - [ ] single pool budget/pressure/ownership/pending liability, 순수 admission proposal 및 deadline/identity binding 구현. P2.3 storage/ledger/release, P3 durable authority 포트 대조.
@@ -73,3 +73,5 @@ Child 소스 수용: typed deterministic calculation, exact per-family/scope/uni
 2026-12-20 실제 통합 및 다음 착수: P2.1 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED, PR #14 MERGED, 최종 head `11103fbde4cdd0d4679eb43e19de8749244b03e1` / [PR CI 50505882244](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505882244) SUCCESS; develop `3037677434886a569dd64232cde22311cc80db23`, tree `f7ed02b42fe7fb5a11c5f05f3293d5254015d620`, [push CI 50505974144](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505974144) SUCCESS, policy job 155839490539 checkout exact, 필수 steps 3~20 및 Resource 49+7 methods PASS. Merge 부모 63c20c902e263d1190c127bb3590768b971745fa 및 11103fbde4cdd0d4679eb43e19de8749244b03e1. P9 NOT_RUN, 운영 NOT_CERTIFIED. P2.2 0/5 착수 준비, PR #15 Draft 확인, 첫 체크 1 미착수.
 
 2026-12-20 실제 PR #15 Draft 생성, 최초 head `eda0d20110ef35d5bccc1eace47196c9d0aff16a`, tree `93fc082ae8a24d1b91f1cd7eb3867aad60105c09`, 11/11 원격 exact. [최초 CI 50506167659](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50506167659) 진행 중. 이번 번호 정합화 head exact CI 확인 후 체크 1, 공식 0/5, 신규 제품/시험 NOT_RUN.
+
+2026-12-20 체크 1 DONE(정적 입력·계승·권리·계약 대조), 1/5, PR #15 Draft. 입력 head `013acf94ea75217e4cc47fa4a7a6e773bf6f45ab`, [CI 50506212284](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50506212284) SUCCESS. 신규 코드/시험 NOT_RUN; 다음 체크 2 typed policy/profile/demand 및 checked arithmetic/lifetime/overlap 구현(본 문서 head exact CI 확인 후). P9 NOT_RUN, 운영 NOT_CERTIFIED.

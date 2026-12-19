@@ -7,3 +7,5 @@
 P2.2 0/5 SOURCE_ONLY 착수 준비, branch feat/p2.2-memory-policy 생성. [착수 입력](../plans/P2-resources/P2.2-memory-policy/START-READINESS.md). 실제 PR #15 Draft 생성, 준비 CI 확인 예정. 다음 체크 1 최신 소스/참조/권리/계약 대조. 제품/시험 미변경.
 
 2026-12-20 실제 PR #15 Draft 생성, 최초 head `eda0d20110ef35d5bccc1eace47196c9d0aff16a`, tree `93fc082ae8a24d1b91f1cd7eb3867aad60105c09`, 11/11 원격 exact. [최초 CI 50506167659](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50506167659) 진행 중. 이번 번호 정합화 head exact CI 확인 후 체크 1, 공식 0/5, 신규 제품/시험 NOT_RUN.
+
+2026-12-20 체크 1 DONE(정적 입력·계승·권리·계약 대조), 1/5, PR #15 Draft. 입력 head `013acf94ea75217e4cc47fa4a7a6e773bf6f45ab`, [CI 50506212284](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50506212284) SUCCESS. 신규 코드/시험 NOT_RUN; 다음 체크 2 typed policy/profile/demand 및 checked arithmetic/lifetime/overlap 구현(본 문서 head exact CI 확인 후). P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../plans/P2-resources/P2.2-memory-policy/CHECK-1-INPUT-REVIEW.md).
