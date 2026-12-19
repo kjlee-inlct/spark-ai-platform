@@ -12,7 +12,7 @@
 P1.3 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, policy 155671611570, checkout d785ff7a882105a406dcacaf0ceda6631840cf0e. 실제 Merge tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, 부모 103a56670a436a339d0247bfe6af5f758fbdd4b0 및 최종 head exact. 통합 push policy 155671894106, checkout e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, step 3~16 SUCCESS, 234 주요 + 34 별도 unittest methods 및 명시 revision guard PASS. 조건부 jobs skipped, 전체 CPU SKIPPED_BY_POLICY, P9 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## 신규 작업 위치 및 고정 입력
-예약 branch `test/p1.4-core-acceptance` 검색 ref 404/해당 head open+closed PR 0 확인 후 최신 develop Merge SHA에서 새 branch 생성. Draft PR 준비(실제 번호 생성 후 기록). 원 생산 파일/실행/fixture 변경 없음. 현재 원 pin/변경 입력:
+예약 branch `test/p1.4-core-acceptance` 검색 ref 404/해당 head open+closed PR 0 확인 후 최신 develop Merge SHA에서 새 branch 생성. Draft PR #13 생성, 최초 head `74dbf7d5430b61e3cd9b54bffb4eae4a3d5524e2`, tree `d17314bbc9b9cf1a24efee5bebf01a4d467aee33`. 원 생산 파일/실행/fixture 변경 없음. 현재 원 pin/변경 입력:
 | path | 실제 develop blob |
 |---|---|
 | `tools/platform_ci.py` | `a74bd42c07d7979cc1b7d9d1ffc0a096ee514002` |
@@ -29,3 +29,5 @@ P1.3 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](
 | `tests/manifest/p9/p1.2-ea-transfer.json` | `e3f194134974c56b31942978c94774d397b5a523` |
 | `tests/manifest/p9/p1.3-lg-transfer.json` | `bdab61ec405b1be07ad4696620cf1594b1d28439` |
 기존 계획 tools/platform_ci.py exact, layout 및 platform-ci는 선행에 의한 정당한 delta(engines root, Recipe/Engine/Legacy 최소 회귀 및 Lane Registry). 체크 1에서 실제 API/검증/원본 변경 영향 추가 확인. RC11/64 + EA12/110 + LG5/47 = 28/221(180/41), RC/EA 참조 중복 소유 금지, LG-06 P1.4 책임. 독립 manifest/ledger/runner/harness 및 negative tests, 29 그룹/10연산/9모듈/22·29·8·9 경계; 전체 P9 실행/selector/timeout 별도. 권리/FAIL/실제 P08-C02/C03 미해결 유지, R03 UNKNOWN/G7/B02. 실제 P2 계획 평가 및 Phase 수용은 P1.4 후반. 새 제품 코드, 모델/실제 엔진/service/DGX/배포/삭제 금지.
+
+현재 공식 0/6, 준비 문서 exact head CI 확인 후 체크 1 상세 검토. PR #13 Draft 유지.

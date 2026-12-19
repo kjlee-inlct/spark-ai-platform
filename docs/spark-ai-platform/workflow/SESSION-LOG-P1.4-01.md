@@ -1,0 +1,5 @@
+# P1.4 세션 로그 01
+
+2026-12-19 P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact.
+
+P1.4 IN_PROGRESS 0/6, `test/p1.4-core-acceptance`, PR #13 Draft. 착수 준비만 완료, 체크 1 변경 API/SA/F/위험/권리 상세 확인부터. 신규 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED. branch는 develop exact에서 생성, PR #13 head 최초 74dbf7d5430b61e3cd9b54bffb4eae4a3d5524e2, tree d17314bbc9b9cf1a24efee5bebf01a4d467aee33; [착수 입력](../plans/P1-core/P1.4-core-acceptance/START-READINESS.md). 원 28/221 및 LG-06 책임, 29 그룹/10연산/9모듈. 체크 1 상세 착수 및 원장 대조 다음. 현재 이 상태 문서 head CI 후 진행. 실제 신규 구현 미실행, 기존 권리/FAIL/미검증 보존.

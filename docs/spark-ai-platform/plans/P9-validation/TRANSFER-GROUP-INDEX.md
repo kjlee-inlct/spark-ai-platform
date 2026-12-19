@@ -55,3 +55,5 @@
 2026-12-19 P1.3 이관: 원 LG 5 groups/47 variants(33 P9.1/14 P9.2), index+5 shards, 37 RC/EA ID 참조만(원장 불변), LG-06은 P1.4. actual 누적 28 groups/221 variants(180/41); 원 572/35 child 및 P9 자체 134 불변. CI 50450965294 SUCCESS(주요 234 methods)와 의미 variant count 분리, P9 NOT_RUN. 체크 5 DONE, 최종 소스 수용 및 exact 마감 head CI 별도. [인계](../P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md).
 
 2026-12-19 P1.3 [최종 평가](../P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md): 산출물 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; 5/47(33/14) 및 37 reference-only IDs, 기존 원장 및 원 572/35/P9 134 불변. 체크 5 마감 CI 50451501706 SUCCESS, 전체 P9 NOT_RUN. LG-06/P1.4 및 P9 최종 execution 별도.
+
+2026-12-19 P1.3 PR #12 MERGED, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5 / push CI 50451962177 SUCCESS. 28 actual groups/221 variants(180/41) 유지; P1.4 PR #13 착수 준비, LG-06/29 전체 정합·추가 실제 등록 책임. P9 NOT_RUN.

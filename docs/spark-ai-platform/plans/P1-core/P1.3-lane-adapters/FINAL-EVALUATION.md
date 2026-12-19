@@ -19,3 +19,6 @@
 
 ## 최종 Merge 게이트
 본 문서를 포함한 최종 exact head platform-ci SUCCESS, tree/parents/PR head/base 정합성, review/권리/충돌/서버 조건 충족 시 Draft→Ready 및 merge commit(non-force, 한국어). 현재 최종 head/merge/develop CI는 생성 전, 예측 기록 금지. GitHub PR 본문 및 원격 commit과 Actions에서 실제 근거 확인, 이후 P1.4 준비. 사용자 추가 승인 필요한 GPU/모델/배포/release/delete/외부 포팅 미실행. 실패는 기록·수정 또는 차단, 기존 증거 보존.
+
+## 2026-12-19 실제 원격 통합 근거
+P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact. merge commit 부모 103a56670a436a339d0247bfe6af5f758fbdd4b0 및 fec034cf05ad341af7fe6a6a51fa7b45b8273e34; 검증 tree 동일. PR #13 후속 브랜치 준비, 체크 1 상세 확인 대기. P9/운영 상태 불변.
