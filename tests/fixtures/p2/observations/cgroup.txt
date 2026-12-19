@@ -1,0 +1,6 @@
+cgroup_id=cg-fixture
+version=2
+memory.current=8192
+memory.max=max
+io.read_bytes=0
+io.write_bytes=4096
