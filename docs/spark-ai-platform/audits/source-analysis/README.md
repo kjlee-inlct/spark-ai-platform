@@ -84,3 +84,23 @@
 2026-12-19 5D SA-03/07/08 [EA/RC 확장성 검증 이관](../../evidence/P1.2/2026-12-19-EA-TRANSFER.md): 원 EA12, RC11/64 참조, P9.1 93/P9.2 17 stable variant, 59 현재 blob/128 method 및 8 주요 CI run(FAIL 2/정정) 연결. 기존 소스/권리/FAIL/전체 P9 NOT_RUN 보존. 이관 5D DONE / exact CI 50409344839 SUCCESS, 원장 7/7 및 기존 374/374 blob 일치.
 
 2026-12-19 체크 6 SA-03/07/11 및 관련 SA-04/08 [소스 검토](../../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md), [P1.2 최종 평가](../../plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md): 173 paths, 기존 비문서 4만 수정/삭제 0, 59 pins 및 P1.3 계획 9 pins 일치, exact CI 50409669486 SUCCESS(128 methods). 제한 SOURCE_VERIFIED + TEST_DEFERRED; 실제 운영·권리·전수 P9 수용 아님.
+
+2026-12-19 P1.3 체크 1 SA-03/07/11 및 F01/F03 [착수 원본 계승 판단](../../plans/P1-core/P1.3-lane-adapters/START-READINESS.md), [고정 pin](../../plans/P1-core/P1.3-lane-adapters/START-READINESS-SOURCE-PINS.md). 현재 9/9 SAME_BLOB, 22/29/8/9/9, 원본 caller/권리/SA 보존, P1.2 통합 CI 50411576964 SUCCESS. P1.3 구현/시험 NOT_RUN, R-01 README-only 추가 관측 및 기존 ds4 DEFER.
+
+2026-12-19 P1.3 PR #12 Draft: 체크 2 Catalog/독립 golden 구현·로컬 22+15 PASS, exact PR CI PENDING(1/6 유지). [SA-03/07/11 구현 및 검증 근거](../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md). 기존 source/권리 및 P9 NOT_RUN 보존.
+
+2026-12-19 체크 2 마감: P1.3 2/6 / PR #12 Draft, head b4b9ee29c277af94352826a2532db2474186b46a, CI 50418856195 SUCCESS; 165 methods(58/56/14/22/15), tree exact. 다음 체크 3 profile/alias/target resolver 및 strict synthetic provider 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [근거](../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md).
+
+2026-12-19 P1.3 체크 3 profile/target/alias 및 합성 provider 구현·로컬 183 PASS, exact PR CI PENDING(2/6 유지). [SA-03/07/11 근거](../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md). 기존 권리/FAIL/운영 미검증 유지.
+
+2026-12-19 체크 3 마감: P1.3 3/6 / PR #12 Draft. 구현 head aad1aaf96be4c6a674ad125d166a96941780e2b9, tree abd647f26017d2a1e212f1cae4778913665bfc46, [CI 50421809311](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50421809311) SUCCESS; policy job 155573708425 step 3~15 SUCCESS. 실제 checkout a6363d112f24dd9d058976d7d06194c08e096a7f tree 및 두 부모 exact; Recipe 58/Engine 56/교차 14/Legacy unit 31/Legacy contract 9/boxmem 15 = 183 methods OK, SA08-F05 guard PASS. 다음 체크 4 read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). P9 NOT_RUN / 운영 NOT_CERTIFIED. [SA-03/07/11 근거](../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md).
+
+2026-12-19 체크 4 구현 제출: 체크 4 read-only observation projection 및 LG-05 대표 13개 로컬 PASS / exact PR CI PENDING (3/6 유지). 다음 exact CI 및 체크 4 마감; 체크 5 보류. 선행 마감 head 7a04df7c1692da034ac82b6902df22501adda7ed, [CI 50426289555](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50426289555) SUCCESS, 183 methods, tree exact. 기존 실행 경로·권리·FAIL/운영 미검증 유지. [SA-02/03/05/07/09/11 근거](../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
+
+2026-12-19 체크 4 DONE(합성 관측 범위), P1.3 4/6, PR #12 Draft; CI 50449081535 SUCCESS, 196 methods. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [SA-02/03/05/07/09/11 근거](../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
+
+2026-12-19 SA-03/07/11 및 SA-02/05/09 관련 계승 교차 계약. 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [근거](../../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md).
+
+2026-12-19 체크 5 DONE(필수 회귀/이관 범위), CI 50450965294 SUCCESS(주요 234 methods), LG-01~05 47 variants(P9.1 33/P9.2 14) 등록, P9 NOT_RUN. 다음 체크 6 최종 SA/수용 검토 한정 READY(마감 head exact CI 확인 후). P1.3 5/6, PR #12 Draft. 구현 head `11d9018b2ee7d209a862bd0b21e16bced969ec7e`, tree `425244730696488bba53599702caa9e09b238237`, [CI 50450965294](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50450965294) SUCCESS; policy job 155668773702 step 3~16 SUCCESS. 실제 checkout `47244e99c2a6b2c85ee60264443f0be0ce8d1ac9`, tree 및 develop/head 부모 exact. [근거](../../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md). 마감 head CI 재확인, 최종 SA/수용 전 Merge 보류. P9 NOT_RUN, 권리/FAIL/운영 상태 불변.
+
+2026-12-19 P1.3 산출물 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #12 최종 gate 대기. 체크 5 마감 head 534dd2da7598d59a32da618740e7f34a10f5d6e8 / CI 50451501706 SUCCESS(주요 234 methods). 평가 head `534dd2da7598d59a32da618740e7f34a10f5d6e8`, tree `8d29863993103a685657c0fa35075d35faff695c`, [CI 50451501706](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451501706) SUCCESS, policy job 155670466709, 실제 checkout `0f4439ee56db2c3eea4397fc56706a89915336e0`, tree 및 develop/head 부모 exact. [최종 평가](../../plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md). 실제 Merge/통합 CI는 원격에서 별도 확인. P1.4 조건부 READY(통합 CI 이후만 착수), P9 NOT_RUN/운영 NOT_CERTIFIED.

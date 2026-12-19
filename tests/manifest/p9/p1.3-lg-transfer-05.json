@@ -1,0 +1,387 @@
+{
+  "schema_version": "p1.3-lg-transfer-v1",
+  "record_kind": "transfer_group_shard",
+  "index": "tests/manifest/p9/p1.3-lg-transfer.json",
+  "source_commit": "11d9018b2ee7d209a862bd0b21e16bced969ec7e",
+  "source_tree": "425244730696488bba53599702caa9e09b238237",
+  "groups": [
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-05",
+      "source_phase": "P1",
+      "source_spec": {
+        "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+        "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+        "line": 105,
+        "original_row": "| LG-05 | 기존 boot/installed/pending/serving/health 분리, legacy wrapper disabled default | 기존 unit/installer/client 및 운영 경로의 기본 동작 유지; 신규 authority 및 real mutation 0 |"
+      },
+      "child_spec": {
+        "path": "docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md",
+        "blob": "5244179a4008233b83f45875739c4c9578c687f8",
+        "line": 73,
+        "original_row": "| LG-05 | boot/installed/prepared/pending/desired/process/health/generation 각각 조합; missing/empty/damaged note, unit unavailable/malformed/empty port/comment/drop-in/multiple/invalid/stale, declared/display fallback ≠ observed endpoint, old generation not ready; real execution/write/network/secret spy 0, legacy default unchanged |"
+      },
+      "source_refs": [
+        {
+          "path": "core/compatibility/legacy_observation.py",
+          "blob": "744f1020d6f9fd305647961f2684f3daec6d7e83"
+        },
+        {
+          "path": "tests/contract/test_legacy_compatibility.py",
+          "blob": "39df4f66deb6154469be31c8691b7d4f7d524295"
+        }
+      ],
+      "fixture_refs": [
+        {
+          "path": "tests/fixtures/p1/legacy/fixture-bindings.json",
+          "blob": "319c14cf9c0c3785354b42c851641e9499bc6c51"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-stock.json",
+          "blob": "ddbd5b71b3daf3b03e5f211a6c9dae6b76e1d296"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-flash.json",
+          "blob": "e7ea2ff578b636a76bc58a3f6d6e06d7cd7b3312"
+        }
+      ],
+      "minimum_receipt_refs": [
+        "legacy-unit",
+        "legacy-contract",
+        "engine-contract",
+        "registry",
+        "layout",
+        "policy"
+      ],
+      "related_group_refs": [
+        "P1.2:EA-12"
+      ],
+      "variants": [
+        {
+          "variant_id": "state-separation",
+          "level": "L2",
+          "expected_assertion": "boot/installed/prepared/pending/desired/process/health/generation 독립 조합",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "note-missing",
+          "level": "L2",
+          "expected_assertion": "missing note와 empty note 구분, identity/ready 추정 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "note-damaged",
+          "level": "L2",
+          "expected_assertion": "damaged/invalid/unsupported note fail closed",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "unit-unavailable",
+          "level": "L2",
+          "expected_assertion": "unit unavailable/malformed 및 empty port 관측 UNKNOWN",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "comment-dropin",
+          "level": "L2",
+          "expected_assertion": "comment/drop-in/effective unit 모호성에서 실행 port 추정 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "multiple-invalid-port",
+          "level": "L2",
+          "expected_assertion": "multiple/invalid ports 명시 실패",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "stale-observation",
+          "level": "L2",
+          "expected_assertion": "stale observation/old generation 및 잘못된 owner ready 아님",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "display-not-observed",
+          "level": "L3",
+          "expected_assertion": "declared/display fallback ≠ observed endpoint; launcher와 실제 process 구분",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "unbound-plan",
+          "level": "L3",
+          "expected_assertion": "합성 plan binding/identity 불일치 시 상태 승격 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "disabled-wrapper",
+          "level": "L3",
+          "expected_assertion": "legacy unit/installer/client/default wrapper disabled, 기존 실행 경로 diff 0",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "regression",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "effect-zero",
+          "level": "L3",
+          "expected_assertion": "execution/write/network/systemd/docker/secret spies 0, 신규 authority 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "actual-risk-handoff",
+          "level": "L3",
+          "expected_assertion": "P08-C02/C03 실제 dispatch/prepare와 합성 관측 분리; 실제 해소/운영 인증 주장 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "engine-contract",
+            "registry",
+            "layout",
+            "policy"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        }
+      ],
+      "expected_variant_coverage": 12,
+      "requirement_refs": [
+        "P0.7 P1-FIXTURE-ACCEPTANCE 원 행",
+        "P1.3 implement_plan 원 행"
+      ],
+      "risk_refs": [
+        "common.risk_rights"
+      ],
+      "rights_refs": [
+        "common.risk_rights"
+      ],
+      "source_acceptance": "체크 5 minimum receipt only, 최종 체크 6 별도"
+    }
+  ]
+}

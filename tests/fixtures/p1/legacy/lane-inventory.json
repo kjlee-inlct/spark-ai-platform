@@ -1,0 +1,33 @@
+{
+  "source_sha": "103a56670a436a339d0247bfe6af5f758fbdd4b0",
+  "source_blob": "2359d5456e19f589bab3fd5ccf46c2060ee0772a",
+  "text_port": 30000,
+  "fields": ["lane_id","unit","installer","flags","kind","engine_family","b12x","targets","heavy_64","served","provider","declared_ports","fits_64","title","adapter_group","execution_group"],
+  "lanes": [
+    ["27b","qwen38-sglang.service","install.sh",true,"text","sglang",false,["stock","uncensored","fp8","uncensored-fp8","arete","daisyrose"],["fp8","uncensored-fp8"],"qwen3.8-27b","qwen38",[30000],true,"Qwen3.8 27B","CA01","GPU_SWITCH"],
+    ["flash","qwen38-flash.service","install.sh",true,"text","sglang",false,["flash","flash-nvda","flash-uncensored"],[],"qwen3.8-flash-next","flashnext",[30000],false,"Qwen3.8 Flash-Next","CA01","GPU_SWITCH"],
+    ["image","qwen38-image.service","install-image.sh",true,"image","diffusion",false,["image","image-turbo"],[],null,null,[30020],false,"Qwen-Image 2.1","CA05","GPU_SWITCH"],
+    ["video","qwen38-video.service","install-video.sh",true,"video","diffusion",false,["video"],[],null,null,[30022],false,"MiniMax-H3","CA05","GPU_SWITCH"],
+    ["kolibri","qwen38-kolibri.service","install-kolibri.sh",true,"text","vllm",false,["kolibri","kolibri-nvfp4"],[],"kolibri-1","kolibri",[30000],false,"Kolibri-1","CA02","GPU_SWITCH"],
+    ["nemotron","qwen38-nemotron.service","install-nemotron.sh",true,"text","vllm",true,["nemotron"],[],"nemotron-3.5-bolt","nemotron",[30000],true,"Nemotron 3.5 Bolt","CA02","GPU_SWITCH"],
+    ["nemotron-super","qwen38-nemotron-super.service","install-nemotron-super.sh",true,"text","vllm",true,["nemotron-super"],[],"nemotron-3.5-super-vl","nemotron-super",[30000],false,"Nemotron 3.5 Super VL","CA02","GPU_SWITCH"],
+    ["flash-local","qwen38-flash-local.service","install-flash-local.sh",true,"text","vllm",true,["flash-local"],[],"qwen3.8-flash-next-fp4","flash-local",[30000],false,"Qwen3.8 Flash-Next FP4-Local","CA02","GPU_SWITCH"],
+    ["ornith-122b","qwen38-ornith-122b.service","install-ornith-122b.sh",true,"text","vllm",true,["ornith-122b"],[],"ornith-1.5-122b","ornith-122b",[30000],false,"Ornith 1.5 122B","CA02","GPU_SWITCH"],
+    ["flash-unsloth","qwen38-flash-unsloth.service","install-flash-unsloth.sh",true,"text","llamacpp",false,["flash-unsloth","flash-unsloth-iq3"],[],"qwen3.8-flash-next-unsloth","flash-unsloth",[30000],false,"Qwen3.8 Flash-Next Unsloth GGUF","CA03","GPU_SWITCH"],
+    ["image-h3","qwen38-image-h3.service","install-image-h3.sh",true,"image","diffusion",false,["image-h3"],[],null,null,[30026],false,"MiniMax-H3-Image","CA05","GPU_SWITCH"],
+    ["transcribe","qwen38-transcribe.service","install-transcribe.sh",true,"transcribe","llamacpp",false,["transcribe"],[],null,null,[30036],false,"NVIDIA Nemotron Transcribe","CA03","GPU_SWITCH"],
+    ["lfm25","qwen38-lfm25.service","install-lfm25.sh",true,"text","sglang",false,["lfm25"],[],"lfm2.5-24b-a2b","lfm25",[30000],false,"Liquid AI LFM2.5 24B-A2B","CA01","GPU_SWITCH"],
+    ["lfm3","qwen38-lfm3.service","install-lfm3.sh",true,"text","vllm",false,["lfm3"],[],"lfm3-1.7b","lfm3",[30000],false,"Liquid AI LFM3","CA02","GPU_SWITCH"],
+    ["inkling","qwen38-inkling.service","install-inkling.sh",true,"text","sglang",false,["inkling"],[],"inkling-2-mini","inkling",[30000],false,"Inkling 2 Mini","CA01","GPU_SWITCH"],
+    ["qwen4-35b","qwen38-qwen4-35b.service","install-qwen4-35b.sh",true,"text","sglang",false,["qwen4-35b","qwen4-35b-uncensored"],[],"qwen4-35b-a3b","qwen4-35b",[30000],false,"Qwen4 35B-A3B","CA01","GPU_SWITCH"],
+    ["qwen4-35b-fp8","qwen38-qwen4-35b-fp8.service","install-qwen4-35b-fp8.sh",true,"text","tensorfold",false,["qwen4-35b-fp8"],[],"qwen4-35b-a3b-fp8","qwen4-35b-fp8",[30000],false,"Qwen4 35B-A3B FP8","CA04","GPU_SWITCH"],
+    ["cyber-frost-35b","qwen38-cyber-frost-35b.service","install-cyber-frost-35b.sh",true,"text","tensorfold",false,["cyber-frost-35b"],[],"cyber-frost-35b-fp8","cyber-frost-35b",[30000],false,"Cyber-Frost 35B FP8","CA04","GPU_SWITCH"],
+    ["embeddings","qwen38-embed.service","install-embeddings.sh",true,"embed","torch",false,[],[],null,null,[30028],false,"pplx-embed v1 0.6B","CA06","CPU_SIDE"],
+    ["clipstral","qwen38-clipstral.service","install-clipstral.sh",true,"embed","torch",false,[],[],null,null,[30030],false,"Mistral Multimodal Embed 1B","CA06","CPU_SIDE"],
+    ["ocr","qwen38-ocr.service","install-ocr.sh",true,"ocr","sglang",false,[],[],null,null,[30032,30034],false,"OvisOCR3","CA07","GPU_SIDE"],
+    ["speech","qwen38-speech.service","install-speech.sh",false,"speech","own",false,[],[],null,null,[30024,30025],true,null,"CA08","CPU_SIDE"]
+  ],
+  "ca_counts": {"CA01":5,"CA02":6,"CA03":2,"CA04":2,"CA05":3,"CA06":2,"CA07":1,"CA08":1},
+  "execution_counts": {"GPU_SWITCH":18,"GPU_SIDE":1,"CPU_SIDE":3},
+  "root_builtin_targets": ["stock","uncensored","fp8","uncensored-fp8","arete","daisyrose","flash","flash-nvda","flash-uncensored"]
+}

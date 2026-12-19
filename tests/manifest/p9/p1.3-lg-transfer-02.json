@@ -1,0 +1,211 @@
+{
+  "schema_version": "p1.3-lg-transfer-v1",
+  "record_kind": "transfer_group_shard",
+  "index": "tests/manifest/p9/p1.3-lg-transfer.json",
+  "source_commit": "11d9018b2ee7d209a862bd0b21e16bced969ec7e",
+  "source_tree": "425244730696488bba53599702caa9e09b238237",
+  "groups": [
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-02",
+      "source_phase": "P1",
+      "source_spec": {
+        "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+        "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+        "line": 102,
+        "original_row": "| LG-02 | GPU switch 18, GPU OCR side 1, CPU side 3 및 비텍스트 분류 | CPU/native/비텍스트를 text Docker adapter로 강제하지 않음; OCR 병행 승인 또는 자원 수용 주장 금지 |"
+      },
+      "child_spec": {
+        "path": "docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md",
+        "blob": "5244179a4008233b83f45875739c4c9578c687f8",
+        "line": 70,
+        "original_row": "| LG-02 | 18 GPU switch/1 GPU OCR/3 CPU side, non-text kind 및 별도 ports, side-service target 없음; 실제 GPU 병행/자원 승인 없음 |"
+      },
+      "source_refs": [
+        {
+          "path": "core/compatibility/legacy_catalog.py",
+          "blob": "09497142ea698ca875b5bcb3757e5c20bf42d66c"
+        },
+        {
+          "path": "core/compatibility/legacy_provider.py",
+          "blob": "ff951d1872ca77e14ec204f26084515095b1963b"
+        }
+      ],
+      "fixture_refs": [
+        {
+          "path": "tests/fixtures/p1/legacy/lane-inventory.json",
+          "blob": "45ceaa28330c4ed354bb9facca369195d2887d4b"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fixture-bindings.json",
+          "blob": "319c14cf9c0c3785354b42c851641e9499bc6c51"
+        }
+      ],
+      "minimum_receipt_refs": [
+        "legacy-unit",
+        "legacy-contract",
+        "registry",
+        "boxmem"
+      ],
+      "related_group_refs": [],
+      "variants": [
+        {
+          "variant_id": "gpu-switch-18",
+          "level": "L2",
+          "expected_assertion": "18 GPU switch Lane 및 kind/engine/targets 전수 대조",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "gpu-ocr-one",
+          "level": "L2",
+          "expected_assertion": "OCR GPU side 1개; switch target 없음, 텍스트 Docker 강제 금지",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "cpu-side-three",
+          "level": "L2",
+          "expected_assertion": "CPU side 3개; switch target 없음, GPU/text 강제 금지",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "native-nontext",
+          "level": "L2",
+          "expected_assertion": "native 및 비텍스트 분류 보존; unsupported typed 결과",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "side-port-separation",
+          "level": "L2",
+          "expected_assertion": "side 별도 declared ports, endpoint/identity 권한 아님",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "side-target-no-authority",
+          "level": "L3",
+          "expected_assertion": "4 side lane 합성 provider/plan 거부, GPU 병행 승인/자원 승인 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "legacy-contract",
+            "registry",
+            "boxmem"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        }
+      ],
+      "expected_variant_coverage": 6,
+      "requirement_refs": [
+        "P0.7 P1-FIXTURE-ACCEPTANCE 원 행",
+        "P1.3 implement_plan 원 행"
+      ],
+      "risk_refs": [
+        "common.risk_rights"
+      ],
+      "rights_refs": [
+        "common.risk_rights"
+      ],
+      "source_acceptance": "체크 5 minimum receipt only, 최종 체크 6 별도"
+    }
+  ]
+}

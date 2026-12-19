@@ -13,3 +13,15 @@ Python 3.12 stdlib, frozen dataclass/tuple, P1.1 Result/ValidatedRecipe/RecipePr
 - LegacySnapshot(installed, prepared, desired, boot_enabled, pending, process_presence, health, generation, observed_endpoints, identity, source, time) 각 상태 별도 typed PRESENT/ABSENT/UNKNOWN 또는 명시 domain state; no note/empty/damaged/partial prepare 및 mismatched generation 구분. active process/TCP/health/old log/declared port만으로 READY/owner 판정 금지; serving generation은 P3 authority만. raw note/path/secret 원문 저장 금지.
 - compatibility facade는 read-only query/translation만. 기존 CD01~12(install/switch/prepare/foreground/proof/systemd 등)의 부작용 호출을 wrapping하여 observe로 이름만 바꾸지 않는다. no execute/mutate method, 관리 경로 default disabled; 실제 migration MG02~08 및 승인 별도. P08-C02/C03은 P3/P7/P8에서 추가 검증 전 해소 선언 금지.
 
+## 체크 2 실제 구현 경계 (2026-12-19)
+[구현 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md): `load_catalog(reader, expected: SourceProvenance)`로 명시 신뢰 pin을 요구한다. `source_sha`/`source_blob`은 descriptor의 immutable provenance 속성, `target_index` 및 `ca_map`은 생성 후 read-only. 현재 lookup은 선언만, resolver/provider/observation은 다음 체크. 로컬 PASS 및 exact CI 50418856195 SUCCESS, 체크 2 DONE.
+
+## 체크 3 실제 구현 경계 (2026-12-19)
+[근거](../../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md): 7개 pin/source bytes로 ProfileRules, exact target/alias 및 explicit profile, fresh installer default 별도. P1.1 RecipeProvider resolve/get_by_digest + synthetic select(profile,digest,synthetic=True); 실제 alias/미확인 manifest는 차단. CA02/03 및 5C CA01 합성 5개 native/128만. llama.cpp per-request와 총 slot pool 구분. 실제 1m/64/engine/identity는 미검증. 로컬 183 PASS, exact CI PENDING.
+
+체크 3 마감: [CI 50421809311](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50421809311) SUCCESS, 183 methods OK. 합성 scope DONE, actual identity/1m/64/실행 미검증. 다음 체크 4 read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후).
+
+## 체크 4 실제 구현 경계 (2026-12-19)
+[근거](../../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md): `read_snapshot(lane, expected, reader, now, deadline, max_age_ns)`, 주입 합성 reader만. `LegacySnapshot`에는 별도 state/note/base match/health/generation/declared source/display/observed 엔드포인트, 실제 ready/route/stop 권한 없음. 기존 ExpectedIdentity/Observation/current_owned/freshness 재사용. strict 단일 literal unit, drop-in unknown/present 및 2-port composite effective member identity 미확인시 UNKNOWN/UNSUPPORTED. Flash pending base는 in-place launcher만. 불완전 note/기한/owner/새 generation 실패, 원문/secret 미보관. 13 로컬 PASS, exact CI PENDING.
+
+체크 4 exact CI 50449081535 SUCCESS, 196 methods, 합성 관측 범위 DONE. 실제 effective config/member socket/P08-C02/C03 해소 미검증. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후).

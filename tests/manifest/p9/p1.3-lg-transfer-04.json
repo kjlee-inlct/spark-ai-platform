@@ -1,0 +1,328 @@
+{
+  "schema_version": "p1.3-lg-transfer-v1",
+  "record_kind": "transfer_group_shard",
+  "index": "tests/manifest/p9/p1.3-lg-transfer.json",
+  "source_commit": "11d9018b2ee7d209a862bd0b21e16bced969ec7e",
+  "source_tree": "425244730696488bba53599702caa9e09b238237",
+  "groups": [
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-04",
+      "source_phase": "P1",
+      "source_spec": {
+        "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+        "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+        "line": 104,
+        "original_row": "| LG-04 | FX 참조 Lane의 immutable pin/typed argv/variant 및 explicit revision fallback 부정 회귀 | flash-local과 flash-unsloth(-iq3) distinct mapping 및 existing explicit revision guard 유지; unknown/unsupported 명시 |"
+      },
+      "child_spec": {
+        "path": "docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md",
+        "blob": "5244179a4008233b83f45875739c4c9578c687f8",
+        "line": 72,
+        "original_row": "| LG-04 | flash-local 및 flash-unsloth/-iq3 distinct synthetic recipe/digest/typed argv/quant/draft/manifest, explicit revision missing/dangling/alias ambiguity/wrong digest 및 cross-family mismatch; no fallback/write/actual launch |"
+      },
+      "source_refs": [
+        {
+          "path": "core/compatibility/legacy_profiles.py",
+          "blob": "c584f1058d23a383c7b4bff3a4e8a9e7e6ca5251"
+        },
+        {
+          "path": "core/compatibility/legacy_provider.py",
+          "blob": "ff951d1872ca77e14ec204f26084515095b1963b"
+        },
+        {
+          "path": "tests/contract/test_legacy_compatibility.py",
+          "blob": "39df4f66deb6154469be31c8691b7d4f7d524295"
+        }
+      ],
+      "fixture_refs": [
+        {
+          "path": "tests/fixtures/p1/legacy/fixture-bindings.json",
+          "blob": "319c14cf9c0c3785354b42c851641e9499bc6c51"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/profile-pins.json",
+          "blob": "77cbd5acf91c0d2e29a7d9ee729af0903730f930"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-flash-local.json",
+          "blob": "d3a5917848d18f04fe74dd7e439dc6ee16fb20d4"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-flash-unsloth.json",
+          "blob": "86317d49827e549aafc84ecee3b9a86de4fdd88f"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-flash-unsloth-iq3.json",
+          "blob": "5c29d592c18c9c786f4d91b22a3e470dbefd268c"
+        },
+        {
+          "path": "tests/fixtures/p1/legacy/fx-legacy-iq3-bytes.json",
+          "blob": "34714fb863718957f5dee334dfd7059cccb14bdf"
+        }
+      ],
+      "minimum_receipt_refs": [
+        "legacy-contract",
+        "recipe",
+        "engine",
+        "engine-contract",
+        "revision",
+        "registry"
+      ],
+      "related_group_refs": [
+        "P1.1:RC-07",
+        "P1.1:RC-10",
+        "P1.2:EA-05",
+        "P1.2:EA-12"
+      ],
+      "variants": [
+        {
+          "variant_id": "flash-local",
+          "level": "L3",
+          "expected_assertion": "flash-local immutable pin, typed argv, variant, digest, quant/draft/manifest exact",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "flash-unsloth-q4",
+          "level": "L3",
+          "expected_assertion": "flash-unsloth explicit Q4 독립 pin, typed argv 및 manifest exact",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "flash-unsloth-iq3",
+          "level": "L3",
+          "expected_assertion": "flash-unsloth-iq3 distinct pin, typed argv 및 quant/draft/manifest exact",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "same-port-not-identity",
+          "level": "L3",
+          "expected_assertion": "같은 port의 Q4/IQ3 및 Stock/Flash recipe/plan/observation 교차 연결 거부",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "revision-missing",
+          "level": "L2",
+          "expected_assertion": "explicit revision missing/dangling 안전 거부, fallback 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "alias-ambiguous",
+          "level": "L2",
+          "expected_assertion": "모호하거나 unknown alias 및 unsupported mapping 명시 거부",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "wrong-digest",
+          "level": "L2",
+          "expected_assertion": "artifact/fixture manifest 또는 wrong digest/variant/pin 거부",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "cross-family",
+          "level": "L3",
+          "expected_assertion": "Recipe artifact 및 Engine family 불일치/plan binding 거부",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "no-fallback-launch",
+          "level": "L3",
+          "expected_assertion": "실패 시 fallback/write/network/actual launch/secret spy 0",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-contract",
+            "recipe",
+            "engine",
+            "engine-contract",
+            "revision",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        }
+      ],
+      "expected_variant_coverage": 9,
+      "requirement_refs": [
+        "P0.7 P1-FIXTURE-ACCEPTANCE 원 행",
+        "P1.3 implement_plan 원 행"
+      ],
+      "risk_refs": [
+        "common.risk_rights"
+      ],
+      "rights_refs": [
+        "common.risk_rights"
+      ],
+      "source_acceptance": "체크 5 minimum receipt only, 최종 체크 6 별도"
+    }
+  ]
+}

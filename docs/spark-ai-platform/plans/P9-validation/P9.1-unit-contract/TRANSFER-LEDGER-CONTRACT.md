@@ -31,3 +31,6 @@ unittest discover 명령만으로 case timeout/격리/수집 완전성은 보장
 
 ## P1.2 실제 이관 입력 형태 (2026-12-19)
 [인계](../../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md): 신규 [EA index](../../../../../tests/manifest/p9/p1.2-ea-transfer.json)와 exact 4 group shards(01-03,04-05,06-10,11-12), CI receipt 및 RC reference-only crosslinks는 선행 실제 입력, 최종 strict schema/runner 구현 아님. P9에서 source/tree 및 index/shard group set·counts·digest, qualified key uniqueness/route, actual fixture/selector, historical attempt match, RC original rows/identity read-only 비교를 수행. 원 group 12·extension variant 동일 group 내 40, related RC key는 소유 P1.1 11/64 원장에 resolve하고 duplicate count 금지. PR merge checkout commit/tree와 head identity 및 historical run scope 분리; P9 exact integrated input 재실행. 128 minimum method와 110 semantic variant 수를 동일시하지 않는다. 모든 P9 결과 NOT_RUN.
+
+## P1.3 실제 이관 입력 (2026-12-19)
+[인계](../../P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md), [LG index](../../../../../tests/manifest/p9/p1.3-lg-transfer.json) 및 5 group shards. 원 5/47(33 P9.1/14 P9.2), index 공통 필드 및 group refs 상속, 원 행/source/blob/route/historical run/fixture digest/관련 RC/EA IDs exact 검증 후 독립 variant expanded inventory 및 selector/actual argv를 확정한다. 지정 null은 미확정이지 PASS가 아님; per-case 120s 및 stage deadline 별도 구현. 234 minimum methods와 의미 47 variants 구분, LG-06/P1.4 원 소유 유지, RC/EA 원장 불변. P9 NOT_RUN.

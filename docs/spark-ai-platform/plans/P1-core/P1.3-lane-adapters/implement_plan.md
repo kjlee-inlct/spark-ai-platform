@@ -1,6 +1,6 @@
 # P1.3 — Legacy Lane Adapter 및 호환성
 
-상태 TODO / P0.8-5.1 부분 C 계획, 실제 구현 NOT_RUN. Parent P1; P1.2 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, platform-ci 49658244071 SUCCESS. 예약 branch refactor/p1.3-lane-adapters, PR 제목 [P1.3] refactor: 기존 Lane Adapter, base develop; 실제 선행 P1.2 PR 번호/통합 SHA는 착수 시 확인. 신규 구현 branch/PR 미생성.
+상태 DONE 6/6 (산출물 SOURCE_VERIFIED + TEST_DEFERRED; 최종 PR/통합 gate 별도) / SOURCE_ONLY. P1.2 PR #11 MERGED, develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / CI 50411576964 SUCCESS. [착수 근거](START-READINESS.md), [소스 pin](START-READINESS-SOURCE-PINS.md). 예약/생성 branch refactor/p1.3-lane-adapters, base develop, PR #12 Draft, 착수 CI 50413333895 SUCCESS, 체크 3 DONE, 마감 CI 50426289555 SUCCESS, 체크 4 DONE, CI 50449192095 SUCCESS, 체크 5 DONE, 마감 CI 50451501706 SUCCESS, 체크 6 산출물 DONE(최종 PR gate 별도). 계획 원본 P0.8-5.1 부분 C, 입력 d8d390adbb4f73793e50f34d04d9cb13e14b03a3, PR #9 Draft, CI 49658244071 SUCCESS. 착수 당시 신규 제품/시험 NOT_RUN; [체크 2 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md), [체크 3 근거](../../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — LG-01 exact frozen 22/29/8 정적 대조, LG-03/04 native/profile/pin 대표, LG-05 fallback/note/ownership 실패, RC-07/10·EA-05/12 관련 핵심 경계 및 변경 관련 필수 회귀. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -42,7 +42,7 @@ P08-C02 직접 관련: 현재 cockpit embed_port가 unit 읽기 실패/flag 미�
 [상세 계약 및 자료형](LEGACY-INTERFACES.md)으로 분할했다. 분할 전 [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/68dd8026f7cae8bf5d0d7134e7cba8aa6f3aec59/docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md), blob fab6ef2cc0410d2e97ff674712b920ff3b60482b, L39~49. 동일 디렉터리 원문 이동, 재결합 EXACT. 실제 구현/시험 NOT_RUN.
 
 ## 5. 예정 파일 및 구현 순서
-repo-relative 예정 경로(신규 파일 미생성).
+repo-relative 예정 경로(착수 당시 계획; 실제 체크 2 구현은 근거 참조).
 | 구분 | 경로 / 책임 |
 |---|---|
 | 신규 | core / compatibility / __init__.py, legacy_catalog.py — declaration reader, immutable projection 및 CA map |
@@ -55,14 +55,14 @@ repo-relative 예정 경로(신규 파일 미생성).
 | 기존 확인 | lanes / lane_registry.py, lanes / boxmem.py, switch-model.sh, install.sh, dashboard / recipes.py, cockpit.py, lifecycle.py — 변경 없는 호환 baseline |
 | 기존 회귀 | tests / test_lane_registry.py, test_boxmem.py, test_patch_yarn.py, test_patch_kv.py, test_layout.py; 검사 변경은 실제 필요 근거가 있을 때만, P1.1/1.2 root package 허용 상태 재확인 |
 | 문서 | SA-03/07/11 상세·Lane/CA/CD 지도 변경 근거, task/plan/CURRENT/status/log/라우팅/인계 |
-- [ ] 선행 P1.2 실제 통합/CI 및 P1.1/1.2 타입·권리/SA/F01/F03, 최신 source pins/delta 확인. 기존 22/29/8 기준에서 변경이 있으면 원인·영향 기록, 기준을 silent overwrite하지 않음.
-- [ ] immutable declaration reader/CA map/target index, source provenance 및 독립 golden inventory 작성.
-- [ ] profile/alias/target resolver, P1.1/1.2 strict synthetic provider 및 typed unsupported/unknown 경계 구현.
-- [ ] read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 구현.
-- [ ] LG-01~05 전체 명세 및 핵심 variant, RC-07/10 및 EA-05/12 관련 필수 회귀·기존 registry/boxmem/layout/명시 revision 검사, diff/no-side-effect 검토, 상세 실행 P9.1/2 이관.
-- [ ] SA 마감 및 실제 증거/실패/미완료 기록, 동일 PR 최종 head에서 task/plan/status/CURRENT/log/라우팅/인계 갱신. 필수 CI/검토/충돌 충족 시 non-force merge, develop SHA/CI 확인 후 P1.4.
+- [x] 선행 P1.2 실제 통합/CI 및 P1.1/1.2 타입·권리/SA/F01/F03, 최신 source pins/delta 확인. 기존 22/29/8 기준에서 변경이 있으면 원인·영향 기록, 기준을 silent overwrite하지 않음. [실제 착수](START-READINESS.md).
+- [x] immutable declaration reader/CA map/target index, source provenance 및 독립 golden inventory 작성.
+- [x] profile/alias/target resolver, P1.1/1.2 strict synthetic provider 및 typed unsupported/unknown 경계 구현.
+- [x] read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 구현.
+- [x] LG-01~05 전체 명세 및 핵심 variant, RC-07/10 및 EA-05/12 관련 필수 회귀·기존 registry/boxmem/layout/명시 revision 검사, diff/no-side-effect 검토, 상세 실행 P9.1/2 이관.
+- [x] SA 마감 및 실제 증거/실패/미완료 기록, 동일 PR 최종 head에서 task/plan/status/CURRENT/log/라우팅/인계 갱신. 필수 CI/검토/충돌 충족 시 non-force merge, develop SHA/CI 확인 후 P1.4.
 
-## 6. 시험 계획 (전부 NOT_RUN)
+## 6. 원 시험 계획 (착수 당시 전부 NOT_RUN)
 기존 [LG 명세](../../P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md)의 그룹 및 variant 유지.
 | ID | 입력/기대 결과 |
 |---|---|
@@ -76,7 +76,7 @@ repo-relative 예정 경로(신규 파일 미생성).
 ## 7. 위험·수용·재개
 SA01-F16/F25 → LG-03/04 및 RC-07/10, EA-05/12, SA04-F10/F14 → manifest/identity 및 LG-04/05; SA02-F01/F03/F05, SA05, SA09 관련 권한/관측은 원래 책임 유지. SA08-F05 기존 CLOSED/PASS_SOURCE_ONLY 보존, 나머지 위험 REVIEW/NOT_RUN 유지. [권리 게이트](../../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [위험 이관](../../../audits/P0.8-RISK-RIGHTS-HANDOFF.md), [차단 판정](../../../audits/P0.8-BLOCKER-DISPOSITION.md) 및 R01/R05/I01/I02/D02/D05/B01/B03/B08/R09/B02 G7 유지. [보존 상태](../../../workflow/UPSTREAM-ARCHIVE-STATUS.md), [갱신 경계](../../P0.8-phase-closure/SOURCE-SYNC-BOUNDARIES.md). R01 기존 MIT/NOTICE 보존; 신규 upstream source 포팅 미승인. 실제 model/image 권리/복원/운영 승인 별도.
 Child 소스 수용: LG-01~05 및 관련 RC/EA 핵심 필수 검사 PASS/상세 이관, exact head platform-ci, no unexpected legacy diff/side effect, 권한/충돌/검토 조건 충족. P08-C02/C03 actual dispatch/prepare resolution은 후속 담당; 현재 설계로 위험 해결 승격 금지. 실패 시 fail-closed, 기존 service/installer/client/identity 유지, owned source 변경만 non-force revert. [Git](../../../workflow/GIT-WORKFLOW.md), [시험](../../../workflow/TESTING-STANDARD.md), [검증](../../../workflow/VERIFICATION-GATES.md), [자율 판단](../../../workflow/AUTONOMOUS-DEVELOPMENT.md).
-계획 증거: 입력 고정 SHA 원문 정적 대조 22/29/9/9 및 기존 8 CA 지도. JS 정적 검사 범위이지 제품 시험 PASS 아님. 실제 구현/fixture/시험 NOT_RUN. P0.8-5.1 부분 C, 다음 P1.4 상세 계획 및 P1 상위 29 그룹/10연산/9 모듈/4 child 정합성 수용. P1.3 실제 체크박스 전체 미체크.
+계획 당시 기록: 입력 고정 SHA 원문 정적 대조 22/29/9/9 및 기존 8 CA 지도. JS 정적 검사 범위이지 제품 시험 PASS 아님. 실제 구현/fixture/시험 NOT_RUN. P0.8-5.1 부분 C, 다음 P1.4 상세 계획 및 P1 상위 29 그룹/10연산/9 모듈/4 child 정합성 수용. P1.3 실제 체크박스 전체 미체크.
 
 [원본 코드·분석 근거](SOURCE-REFERENCES.md)
 
@@ -85,3 +85,19 @@ Child 소스 수용: LG-01~05 및 관련 RC/EA 핵심 필수 검사 PASS/상세 
 
 ### 5R-2A 구체 인계 (계획, 기존 TODO 유지)
 [계승 연결 및 대표 CA별 수용/회귀](../P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md) 3절을 착수 시 적용. 실제 기존 lane_registry/recipes/profile/registry pure helper를 우선 재사용하고 중복 builtin/target 원장 금지. 기존 두 fixture 및 22/29/8/9 유지, 조건부 CA01 합성 mapping, CA03 audio·CA04~08 read-only/typed unsupported 및 기존 회귀. P1.2 exact 통합/판정 후 실제 착수; 원 LG/RC/EA·권리 및 관리 경로 기본 비활성 불변.
+
+2026-12-19 체크 1 실제 착수·검증 완료: [착수 근거](START-READINESS.md), PR #12 Draft, 1/6, exact CI 50413333895 SUCCESS. 다음 체크 2 한정 READY(마감 문서 exact CI/최신 delta 확인 후).
+
+2026-12-19 체크 2 DONE / 2/6, CI 50418856195 SUCCESS, 165 methods. [구현·검증 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md). 다음 체크 3 profile/alias/target resolver 및 strict synthetic provider 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후).
+
+2026-12-19 체크 3 마감: P1.3 3/6 / PR #12 Draft. 구현 head aad1aaf96be4c6a674ad125d166a96941780e2b9, tree abd647f26017d2a1e212f1cae4778913665bfc46, [CI 50421809311](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50421809311) SUCCESS; policy job 155573708425 step 3~15 SUCCESS. 실제 checkout a6363d112f24dd9d058976d7d06194c08e096a7f tree 및 두 부모 exact; Recipe 58/Engine 56/교차 14/Legacy unit 31/Legacy contract 9/boxmem 15 = 183 methods OK, SA08-F05 guard PASS. 다음 체크 4 read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). P9 NOT_RUN / 운영 NOT_CERTIFIED. [체크 3 근거](../../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md).
+
+2026-12-19 체크 4 구현 제출: 체크 4 read-only observation projection 및 LG-05 대표 13개 로컬 PASS / exact PR CI PENDING (3/6 유지). 다음 exact CI 및 체크 4 마감; 체크 5 보류. 선행 마감 head 7a04df7c1692da034ac82b6902df22501adda7ed, [CI 50426289555](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50426289555) SUCCESS, 183 methods, tree exact. 기존 실행 경로·권리·FAIL/운영 미검증 유지. [체크 4 근거](../../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
+
+2026-12-19 체크 4 DONE(합성 관측 범위), P1.3 4/6, PR #12 Draft; CI 50449081535 SUCCESS, 196 methods. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [근거](../../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md).
+
+2026-12-19 체크 5 교차 계약 3개 추가·로컬 관련 184 methods PASS, 기존 35 Lane Registry method 경량 CI 추가, exact PR CI PENDING(4/6 유지). 다음 CI/기존 회귀 판정 및 P9 이관 등록. [근거](../../../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md).
+
+2026-12-19 **체크 5 DONE(필수 회귀/이관 범위), CI 50450965294 SUCCESS(주요 234 methods), LG-01~05 47 variants(P9.1 33/P9.2 14) 등록, P9 NOT_RUN. 다음 체크 6 최종 SA/수용 검토 한정 READY(마감 head exact CI 확인 후). P1.3 5/6**, PR #12 Draft. 구현 head `11d9018b2ee7d209a862bd0b21e16bced969ec7e`, tree `425244730696488bba53599702caa9e09b238237`, [CI 50450965294](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50450965294) SUCCESS; policy job 155668773702 step 3~16 SUCCESS. 실제 checkout `47244e99c2a6b2c85ee60264443f0be0ce8d1ac9`, tree 및 develop/head 부모 exact. [회귀 근거](../../../evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md), [P9/소비 인계](TRANSFER-AND-CONSUMER-HANDOFF.md). 체크 6 전 source acceptance/Merge 금지. 마감 문서/원장 head exact CI 대기.
+
+2026-12-19 **P1.3 산출물 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #12 최종 gate 대기. 체크 5 마감 head 534dd2da7598d59a32da618740e7f34a10f5d6e8 / CI 50451501706 SUCCESS(주요 234 methods).** 평가 head `534dd2da7598d59a32da618740e7f34a10f5d6e8`, tree `8d29863993103a685657c0fa35075d35faff695c`, [CI 50451501706](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451501706) SUCCESS, policy job 155670466709, 실제 checkout `0f4439ee56db2c3eea4397fc56706a89915336e0`, tree 및 develop/head 부모 exact. [최종 평가](FINAL-EVALUATION.md), [SA 소스 검토](../../../evidence/P1.3/2026-12-19-SOURCE-REVIEW.md). 체크 6 산출물 완료; 이 최종 문서 포함 exact head CI/검토/충돌 조건 충족 후 non-force merge 및 develop SHA/CI 확인. P1.4 조건부 READY, 아직 branch/PR 생성·구현 없음.

@@ -51,3 +51,5 @@ P0.6-3 DONE (정적 실행/자원 매핑 범위): 입력 45690edb075f013e617948f
 
 ## 계약 수용 및 다음
 정적 Lane ID/target/실행 자원 특성 지도 22/22, target 교차 대조 29/29. 실제 rendered unit, 동적 profile/host memory, 각 모델 권리, 엔진 성능·protocol 기능 수용은 NOT_RUN/UNKNOWN 및 P0.5 G1~G8 유지. 실제 부작용 있는 install/fetch/prepare/proof/stop은 미실행. P0.6-3 DONE (정적 매핑 범위); 다음 P0.6-4에서 Adapter 경계와 중복 제어 경로를 기존 SA-01/02/03/05/06/07/11에 연결한다. 단계 5~7 미완료, P0.8 TODO. 제품·fixture·운영 변경 없음.
+
+2026-12-19 P1.3 [최종 소스 검토](../evidence/P1.3/2026-12-19-SOURCE-REVIEW.md): 22 Lane/29 targets/8 CA, 18 GPU switch/1 OCR/3 CPU side, root/builtin 9/9 exact. 기존 CD01~12 및 권한 경로 변경 없음. CA01/02/03 제한된 합성 Recipe→typed Plan/관측만, CA03 audio 및 CA04~08 read-only/typed UNKNOWN/UNSUPPORTED. 실제 rendered unit/port/prepare/dispatch 및 운영 자원·권리 미검증. CI 50451501706 SUCCESS, SOURCE_VERIFIED/TEST_DEFERRED.

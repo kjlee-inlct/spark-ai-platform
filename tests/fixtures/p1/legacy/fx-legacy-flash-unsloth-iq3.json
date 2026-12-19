@@ -1,0 +1,219 @@
+{
+  "body": {
+    "schema_version": 1,
+    "canonical_version": 1,
+    "recipe_id": "legacy-fixture-flash-unsloth-iq3-native-128",
+    "revision": "r1",
+    "trust_class": "synthetic",
+    "provenance": {
+      "source_id": "self-fixture",
+      "source_revision": "4444444444444444444444444444444444444444"
+    },
+    "model": {
+      "source": {
+        "kind": "repo",
+        "repo_id": "synthetic/llamacpp-iq3-model"
+      },
+      "immutable_revision": "7777777777777777777777777777777777777777",
+      "format": "gguf",
+      "quantization": "iq3",
+      "artifacts": [
+        {
+          "role": "part",
+          "path": "model-00001-of-00004.gguf",
+          "size_bytes": 55,
+          "sha256": "8ae4ea8a4659e716548b53502db0a4ef48afbbdda9fe70ef727950bb324eb3d7",
+          "revision": "7777777777777777777777777777777777777777"
+        },
+        {
+          "role": "part",
+          "path": "model-00002-of-00004.gguf",
+          "size_bytes": 55,
+          "sha256": "312c23085c749e43cc53a09aaf2ebf4bdf705e4cd1c6d3b76ebbe06f3ad64e5c",
+          "revision": "7777777777777777777777777777777777777777"
+        },
+        {
+          "role": "part",
+          "path": "model-00003-of-00004.gguf",
+          "size_bytes": 55,
+          "sha256": "a6964cec1b26581e59bd3de897e6f4fe8e7718dee969abce0792bba6cf08e5a1",
+          "revision": "7777777777777777777777777777777777777777"
+        },
+        {
+          "role": "part",
+          "path": "model-00004-of-00004.gguf",
+          "size_bytes": 55,
+          "sha256": "4cae0726115166b8a94efb4bc6f876ea569db4c627c48c4e2bfa415b2ec57561",
+          "revision": "7777777777777777777777777777777777777777"
+        }
+      ],
+      "draft": {
+        "source": {
+          "kind": "repo",
+          "repo_id": "synthetic/draft"
+        },
+        "immutable_revision": "3333333333333333333333333333333333333333",
+        "format": "gguf",
+        "artifacts": [
+          {
+            "role": "draft",
+            "path": "draft.gguf",
+            "size_bytes": 36,
+            "sha256": "c2f1856a0a1d486563004847f5862761be1c03a73079ef7127a918fc3ac77c77",
+            "revision": "3333333333333333333333333333333333333333"
+          }
+        ]
+      }
+    },
+    "engine": {
+      "family": "llamacpp",
+      "adapter_version": "1",
+      "platform": "linux-arm64",
+      "image_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    "settings": {
+      "context_tokens": {
+        "mode": "numeric",
+        "value": 1048576
+      },
+      "concurrency": {
+        "mode": "numeric",
+        "value": 4
+      },
+      "served_alias": "legacy-fixture-flash-unsloth-iq3-native-128",
+      "argv": [
+        {
+          "kind": "executable",
+          "value": "llama-server"
+        },
+        {
+          "kind": "option",
+          "name": "-m",
+          "value": "first_part"
+        },
+        {
+          "kind": "option",
+          "name": "--alias",
+          "value": "served_alias"
+        },
+        {
+          "kind": "option",
+          "name": "-c",
+          "value": 1048576
+        },
+        {
+          "kind": "option",
+          "name": "--parallel",
+          "value": 4
+        },
+        {
+          "kind": "option",
+          "name": "--cache-type-k",
+          "value": "q8"
+        },
+        {
+          "kind": "option",
+          "name": "--cache-type-v",
+          "value": "q8"
+        },
+        {
+          "kind": "option",
+          "name": "--mmap",
+          "value": true
+        },
+        {
+          "kind": "option",
+          "name": "-md",
+          "value": "draft"
+        }
+      ],
+      "env": {},
+      "mounts": [
+        {
+          "root_id": "fixture-root",
+          "relative_path": "models",
+          "target_id": "model-dir",
+          "read_only": true
+        }
+      ],
+      "port": 18002,
+      "bind_policy": "loopback",
+      "secret_refs": [
+        "backend-auth"
+      ]
+    },
+    "resources": {
+      "policy": "fixed",
+      "estimates": {
+        "weights": {
+          "state": "estimated",
+          "value": 1,
+          "unit": "bytes",
+          "source_id": "fixture"
+        },
+        "kv": {
+          "state": "unavailable",
+          "value": null,
+          "unit": "bytes",
+          "source_id": "fixture"
+        },
+        "context": {
+          "state": "estimated",
+          "value": 1048576,
+          "unit": "tokens",
+          "source_id": "fixture"
+        },
+        "slots": {
+          "state": "estimated",
+          "value": 4,
+          "unit": "slots",
+          "source_id": "fixture"
+        },
+        "draft": {
+          "state": "unavailable",
+          "value": null,
+          "unit": "bytes",
+          "source_id": "fixture"
+        }
+      }
+    },
+    "capabilities": {
+      "kind": "text",
+      "version": 1,
+      "generation": "SUPPORTED",
+      "streaming": "SUPPORTED",
+      "tools": "UNSUPPORTED",
+      "embeddings": "UNSUPPORTED",
+      "vision": "UNSUPPORTED",
+      "speculative_decoding": "SUPPORTED",
+      "ple": "UNSUPPORTED",
+      "context": "SUPPORTED",
+      "logprobs": "UNKNOWN"
+    },
+    "orchestration": {
+      "policy_id": "fixture-exclusive",
+      "gpu_mode": "exclusive"
+    },
+    "verification_plan": {
+      "plan_id": "fixture-plan",
+      "test_version": "1",
+      "required_levels": [
+        0,
+        1
+      ]
+    },
+    "extensions": {
+      "family": "llamacpp",
+      "schema_version": 1,
+      "data": {
+        "context_tokens": 1048576,
+        "slots": 4,
+        "kv_type_k": "q8",
+        "kv_type_v": "q8",
+        "load_mode": "lazy",
+        "spec_type": "draft"
+      }
+    }
+  },
+  "declared_digest": "sha256:b38764980fad9269273e4ed4fa0007bda5ca32ee31c47ce2f428249fbab27809"
+}

@@ -6,8 +6,8 @@
 | Child / 선행 | 상세 계획 / 책임 | 실제 상태 |
 |---|---|---|
 | P1.1 / P0.8 | [Recipe](P1.1-recipe-schema/implement_plan.md) schema/digest/trust/evidence/provider | DONE, PR #10 MERGED |
-| P1.2 / P1.1 | [Engine](P1.2-engine-contract/implement_plan.md) distinct fixtures/typed plans | DONE 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #11 통합 전 |
-| P1.3 / P1.2 | [Legacy](P1.3-lane-adapters/implement_plan.md), [interface](P1.3-lane-adapters/LEGACY-INTERFACES.md) read-only 22/29/8 | TODO |
+| P1.2 / P1.1 | [Engine](P1.2-engine-contract/implement_plan.md) distinct fixtures/typed plans | DONE 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #11 MERGED |
+| P1.3 / P1.2 | [Legacy](P1.3-lane-adapters/implement_plan.md), [interface](P1.3-lane-adapters/LEGACY-INTERFACES.md) read-only 22/29/8 | IN_PROGRESS 1/6 |
 | P1.4 / P1.3 | [Acceptance](P1.4-core-acceptance/implement_plan.md) 29 그룹/다음 Phase 평가 | TODO |
 P1 umbrella는 집계, 별도 구현 PR 없음. P1 DONE은 4 child 실제 수용·통합 및 종료 근거 이후. P0.8→P1.1→P1.2→P1.3→P1.4, P1→P2, 기존 예약 branch/PR 유지. 계획 당시 실제 branch 미생성. 현재 실제 상태는 상위 계획/PR 기록 참조.
 

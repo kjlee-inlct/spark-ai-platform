@@ -41,6 +41,14 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_engine*.py' -v
       - name: Engine 양 family 교차 계약 핵심 시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_engine*.py' -v
+      - name: Legacy Lane 선언 호환 핵심 단위시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_legacy*.py' -v
+      - name: Legacy RecipeProvider 교차 계약 핵심 시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_legacy*.py' -v
+      - name: 기존 Lane Registry 계승 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 OC_MAJOR=1 timeout 120s python3 tests/test_lane_registry.py
+      - name: 기존 64GB Lane 정책 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_boxmem.py
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

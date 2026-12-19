@@ -1,0 +1,277 @@
+{
+  "schema_version": "p1.3-lg-transfer-v1",
+  "record_kind": "transfer_group_shard",
+  "index": "tests/manifest/p9/p1.3-lg-transfer.json",
+  "source_commit": "11d9018b2ee7d209a862bd0b21e16bced969ec7e",
+  "source_tree": "425244730696488bba53599702caa9e09b238237",
+  "groups": [
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-01",
+      "source_phase": "P1",
+      "source_spec": {
+        "path": "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+        "blob": "de08f4e2bdf43014537dcff981d8a67be5bb9809",
+        "line": 101,
+        "original_row": "| LG-01 | registry 22 Lane/29 switch target/CA01~08의 frozen baseline 비교 | ID/kind/engine/port/alias/provider/target/64GB 선언 보존; 중복/누락/묵시적 rename 금지 |"
+      },
+      "child_spec": {
+        "path": "docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md",
+        "blob": "5244179a4008233b83f45875739c4c9578c687f8",
+        "line": 69,
+        "original_row": "| LG-01 | 22/29/8 exact ordered map 및 각 field, source/blob·독립 golden 비교; duplicate/missing/rename/unknown field/malformed AST/reader error 명시 실패; 64 flags 및 alias/provider None 보존 |"
+      },
+      "source_refs": [
+        {
+          "path": "core/compatibility/legacy_catalog.py",
+          "blob": "09497142ea698ca875b5bcb3757e5c20bf42d66c"
+        }
+      ],
+      "fixture_refs": [
+        {
+          "path": "tests/fixtures/p1/legacy/lane-inventory.json",
+          "blob": "45ceaa28330c4ed354bb9facca369195d2887d4b"
+        }
+      ],
+      "minimum_receipt_refs": [
+        "legacy-unit",
+        "registry"
+      ],
+      "related_group_refs": [],
+      "variants": [
+        {
+          "variant_id": "ordered-lanes",
+          "level": "L2",
+          "expected_assertion": "22 Lane 순서 및 ID/kind/engine/port/alias/provider 필드 exact golden 대조",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "ordered-targets",
+          "level": "L2",
+          "expected_assertion": "29 switch target 이름/순서/대상 mapping 전수 일치",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "ca-reservation",
+          "level": "L2",
+          "expected_assertion": "CA01~08 예약 ID 및 family mapping 보존, 지원 여부 승격 없음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "normal",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "golden-pin",
+          "level": "L2",
+          "expected_assertion": "독립 golden과 원본 source/blob 동시 대조, 변경·누락 감지",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "regression",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "duplicate-id",
+          "level": "L2",
+          "expected_assertion": "중복 Lane/target/alias ID 명시 거부",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "missing-rename",
+          "level": "L2",
+          "expected_assertion": "누락·묵시 rename 또는 추가 ID exact 대조 실패",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "unknown-field",
+          "level": "L2",
+          "expected_assertion": "미지 필드 및 잘못된 type 거부",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "ast-malformed",
+          "level": "L2",
+          "expected_assertion": "동적/손상 AST 및 reader error fail closed",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "negative",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "boxmem-null",
+          "level": "L2",
+          "expected_assertion": "64GB flags와 alias/provider None을 기본값으로 덮지 않음",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "boundary",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        },
+        {
+          "variant_id": "legacy-registry-parity",
+          "level": "L3",
+          "expected_assertion": "기존 registry, provider, layout, 64GB 선언과 read-only projection 전체 비교",
+          "expected_outcome": "PASS only on explicit assertion and no forbidden effects",
+          "selector": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "spec_revision": 1,
+          "category": "regression",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "fixture_identity_ref": "group.fixture_refs",
+          "minimum_evidence_refs": [
+            "legacy-unit",
+            "registry"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null
+        }
+      ],
+      "expected_variant_coverage": 10,
+      "requirement_refs": [
+        "P0.7 P1-FIXTURE-ACCEPTANCE 원 행",
+        "P1.3 implement_plan 원 행"
+      ],
+      "risk_refs": [
+        "common.risk_rights"
+      ],
+      "rights_refs": [
+        "common.risk_rights"
+      ],
+      "source_acceptance": "체크 5 minimum receipt only, 최종 체크 6 별도"
+    }
+  ]
+}
