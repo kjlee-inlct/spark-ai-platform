@@ -24,7 +24,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.6 | `docs/p0.6-lane-mapping` | [P0.6] docs: Lane 매핑 및 설계 결정 | P0.3,P0.4,P0.5 | DONE 7/7 / PR #7 MERGED |
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
 | P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 MERGED / DONE 16/16 |
-| P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | IN_PROGRESS umbrella |
+| P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | DONE 4/4 source; #13 통합 gate |
 | P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | PLANNED umbrella |
 | P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
 | P4 | `feat/p4-gateway` | [P4] feat: Gateway 및 프로토콜 | P3 | PLANNED umbrella |
@@ -44,8 +44,8 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P1.1 | `feat/p1.1-recipe-schema` | [P1.1] feat: Recipe 스키마 및 Digest | P0.8 acceptance/integration |
 | P1.2 | `feat/p1.2-engine-contract` | [P1.2] feat: 엔진 계약 및 Fixture | P1.1 |
 | P1.3 | `refactor/p1.3-lane-adapters` | [P1.3] refactor: 기존 Lane Adapter | P1.2 |
-| P1.4 | `test/p1.4-core-acceptance` | [P1.4] test: Core 수용 시험 | P1.3 |
-| P2.1 | `feat/p2.1-resource-observation` | [P2.1] feat: 자원 상태 관측 | Previous phase acceptance |
+| P1.4 | `test/p1.4-core-acceptance` | [P1.4] test: Core 수용 시험 | P1.3; DONE 6/6 source, #13 최종 gate |
+| P2.1 | `feat/p2.1-resource-observation` | [P2.1] feat: 자원 상태 관측 | Previous phase acceptance; 조건부 READY (#13 통합 CI 후) |
 | P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 |
 | P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.2 |
 | P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.3 |
@@ -142,3 +142,5 @@ For active leaf task record task ID, actual branch, integration target, creation
 2026-12-19 **최신:** 체크 4 DONE(정적 29그룹/242 의미 Variant 이관, 197 P9.1/45 P9.2, 10연산/3 합성 family/9모듈/legacy 22/29/8/9), P1.4 4/6. [CI 50474776421](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474776421) SUCCESS, 31 integration methods(신규 6), 기존 234+34 및 독립 HARNESS CLI 2/2 PASS. 체크 5 실패·SA·권리·P1 종료 보고서 검토 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
 
 2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [종료 평가](../audits/P1-CLOSURE.md).
+
+2026-12-19 체크 6: P2 계획 재평가 PASS(필요 보완 반영); P1/P1.4 산출물 DONE(4/4 child, 6/6, SOURCE_VERIFIED + TEST_DEFERRED). 평가 head `5fd77a54f5d93a8d65b44bc0d3ea7bd9bb224436`, CI [50477061027](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50477061027) SUCCESS, 31 integration + 기존 234+34 methods, HARNESS CLI 2/2; P1.4 최종 문서 head CI/검토·PR #13 merge 및 실제 develop push CI는 별도 gate. P2.1 조건부 READY, P9 NOT_RUN, CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. [재평가](../plans/P2-resources/P1-TO-P2-READINESS.md).

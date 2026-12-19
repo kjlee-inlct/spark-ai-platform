@@ -81,3 +81,6 @@ core/engines root 추가는 P1.1/1.2 해당 역할만 layout 검사에 반영. c
 2026-12-19 체크 4 DONE: 실제 CI 50474776421 SUCCESS, 29/242 정적 등록 및 31 integration methods 포함 기존 필수 검증 PASS; P1.4 4/6, 전체 P9 NOT_RUN. [근거](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
 
 2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [P1 종료 평가](../../audits/P1-CLOSURE.md). P1.1~1.3 실제 MERGED, P1.4 5/6, 기존 계획 원문 및 전체 시험 조건 보존.
+
+2026-12-19 체크 6: P2 계획 재평가 PASS(필요 보완 반영); P1/P1.4 산출물 DONE(4/4 child, 6/6, SOURCE_VERIFIED + TEST_DEFERRED). 평가 head `5fd77a54f5d93a8d65b44bc0d3ea7bd9bb224436`, CI [50477061027](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50477061027) SUCCESS, 31 integration + 기존 234+34 methods, HARNESS CLI 2/2; P1.4 최종 문서 head CI/검토·PR #13 merge 및 실제 develop push CI는 별도 gate. P2.1 조건부 READY, P9 NOT_RUN, CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+[최종 평가](../../audits/P1-CLOSURE.md), [P2 재평가](../P2-resources/P1-TO-P2-READINESS.md).

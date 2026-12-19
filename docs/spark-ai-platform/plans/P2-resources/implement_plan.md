@@ -51,3 +51,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 ### 5R-2B1 계획 재평가 (2026-12-18)
 [P2 자원 관측·회계·예약 계승 및 Child 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md): 4/4 child 계획 검토, 22/22 원 근거 blob 동일. 실제 P1 결과/READY 선행, 원 31+8 그룹·권리 및 기존 동작 유지. 실제 구현 TODO.
+
+## 2026-12-19 P1 실제 구현 기반 계획 재평가
+[재평가](P1-TO-P2-READINESS.md): 4 child/39 그룹 및 22/22 source pin 유지. 시간 포트, 선언 profile, artifact identity와 독립 원장 계약 연결 보완. P2.1 조건부 READY(실제 PR #13 통합 및 develop push CI SUCCESS 이후), P2/child TODO/NOT_RUN 유지.

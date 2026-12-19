@@ -67,3 +67,6 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 
 ### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
 [원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). PLE/table·ATS·fetch·registry 참조 및 회계 기능 우선 재사용. P1G-02/03 strict manifest 정책 단일 소비, logical/allocated/resident 및 FS/inode/reader 구분. PS/RL 원 조건, pure CAS/settlement만, 실제 writer P3/P5/P8. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
+
+## P1 실제 소스 연계 보완 (2026-12-19)
+[재평가 및 최소 검사 후보](../P1-TO-P2-READINESS.md). 공통 parse_recipe/verify_artifacts 및 ArtifactFormatRegistry/canonical_json_bytes/digest 재사용. 합성 artifact verification을 실측 FS/owner evidence로 취급하지 않으며 proposal/conditional accounting은 P3 durable 권한과 별도. 원 체크리스트/시험/권리 유지. 구현·시험 NOT_RUN.

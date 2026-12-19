@@ -57,3 +57,7 @@ P9 [전체 추적](../../../tests/fixtures/p1/transfer_trace.json), [원 그룹 
 [SA-03](source-analysis/SA-03-ENGINE-ADAPTERS.md), [SA-07](source-analysis/SA-07-REGISTRY-RECIPES.md), [SA-11](source-analysis/SA-11-DOCUMENTATION-CONTRACTS.md) 및 [인덱스](source-analysis/README.md) P1 실제 수용 범위 업데이트. 기존 SA 범위와 원본/FAIL/권리 근거 지속 보존. P1 상위 8개 구현/분석 체크 항목은 소스 범위 증거에 연결하며 P1.4 child 및 P1 umbrella DONE은 아직 처리하지 않는다. 문서-실제 불일치(프로젝트 README의 오래된 P1.2 진행 표시, 추적표의 P1.3/4 역사적 상태)를 최신 포인터/명시된 역사로 구분.
 
 **체크 5 평가 산출물 완료**, P1.4 5/6. 이 문서 포함 exact head CI 별도 확인. 체크 6에서 P2/P2.1~2.4 계획을 실제 estimate/identity/freshness/UNKNOWN/legacy 및 위험·권리와 항목별 재평가하고 차이 보강; 최종 수용·Merge 조건을 동일 PR에 반영한다. 실제 P1 통합 전 P2 구현 금지. 현재 P2 READY 미판정, P9 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 체크 6 최종 소스 수용
+2026-12-19 체크 6: P2 계획 재평가 PASS(필요 보완 반영); P1/P1.4 산출물 DONE(4/4 child, 6/6, SOURCE_VERIFIED + TEST_DEFERRED). 평가 head `5fd77a54f5d93a8d65b44bc0d3ea7bd9bb224436`, CI [50477061027](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50477061027) SUCCESS, 31 integration + 기존 234+34 methods, HARNESS CLI 2/2; P1.4 최종 문서 head CI/검토·PR #13 merge 및 실제 develop push CI는 별도 gate. P2.1 조건부 READY, P9 NOT_RUN, CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
+[7 기준 및 P2 실제 계획 보완](../plans/P2-resources/P1-TO-P2-READINESS.md). 최종 리뷰에서는 평가 입력 이후 본 문서 변경만 허용하고 기존 제품/시험/원장·Alzeo 계승·권리/이전 FAIL 유지 여부를 점검한다. 통합 전 본 기록은 source 판정이며 실제 MERGED/CI SUCCESS를 예측하지 않는다.
