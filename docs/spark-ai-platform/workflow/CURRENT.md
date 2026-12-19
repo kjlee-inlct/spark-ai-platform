@@ -7,3 +7,5 @@
 - [P1 종료 시 CURRENT 전체 원문](CURRENT-HISTORY-P1-FINAL.md), [P1.4 상세 로그](SESSION-LOG-P1.4-01.md), [P2.1 상세 로그](SESSION-LOG-P2.1-01.md). 원문은 동일 디렉터리에 exact 보존. 입력 63c20c902e263d1190c127bb3590768b971745fa.
 
 2026-12-19 최신: P2.1 체크 1 DONE(정적 입력 검토), 1/5, PR #14 Draft. 입력 head `c44dac25e78e890cfeb86a728b7f71da36aad8eb`, CI 50480912118 SUCCESS; 체크 2 typed fields/bounded parser/synthetic reader 한정 READY(이번 문서 head exact CI 확인 후). 신규 P2 코드/시험 NOT_RUN, P9 NOT_RUN, 운영 NOT_CERTIFIED. [체크 1](../plans/P2-resources/P2.1-resource-observation/CHECK-1-INPUT-REVIEW.md).
+
+2026-12-19 최신: 체크 2 부분 A 구현 제출(typed byte fields/meminfo/raw port), 로컬 9/9 PASS; exact PR CI 대기. 공식 1/5 유지. 다음 부분 B SMI/device/ATS/cgroup/storage/PLE 및 scripted fake reader. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../plans/P2-resources/P2.1-resource-observation/CHECK-2-OBSERVATION-FOUNDATION.md).
