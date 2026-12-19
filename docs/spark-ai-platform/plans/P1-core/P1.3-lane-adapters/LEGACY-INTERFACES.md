@@ -23,3 +23,5 @@ Python 3.12 stdlib, frozen dataclass/tuple, P1.1 Result/ValidatedRecipe/RecipePr
 
 ## 체크 4 실제 구현 경계 (2026-12-19)
 [근거](../../../evidence/P1.3/2026-12-19-LEGACY-OBSERVATION.md): `read_snapshot(lane, expected, reader, now, deadline, max_age_ns)`, 주입 합성 reader만. `LegacySnapshot`에는 별도 state/note/base match/health/generation/declared source/display/observed 엔드포인트, 실제 ready/route/stop 권한 없음. 기존 ExpectedIdentity/Observation/current_owned/freshness 재사용. strict 단일 literal unit, drop-in unknown/present 및 2-port composite effective member identity 미확인시 UNKNOWN/UNSUPPORTED. Flash pending base는 in-place launcher만. 불완전 note/기한/owner/새 generation 실패, 원문/secret 미보관. 13 로컬 PASS, exact CI PENDING.
+
+체크 4 exact CI 50449081535 SUCCESS, 196 methods, 합성 관측 범위 DONE. 실제 effective config/member socket/P08-C02/C03 해소 미검증. 다음 체크 5 LG-01~05 및 관련 RC/EA 필수 기존 회귀·diff/no-effect·P9 원 명세 이관 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후).
