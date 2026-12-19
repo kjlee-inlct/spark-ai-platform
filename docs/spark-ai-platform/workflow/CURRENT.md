@@ -2,7 +2,7 @@
 
 - 통합 develop `e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5`, tree `43a34cc7fd20f1d6b3cd0e0856f92295c6521e04`, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS.
 - 직전 완료: P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact. [최종 평가](../plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md).
-- 활성: P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 1 DONE(정적 입력 검토), 체크 2 독립 manifest/ledger/runner 및 부정 시험 한정 READY(새 문서 head exact CI SUCCESS 이후). 신규 P1.4 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED. [계획](../plans/P1-core/P1.4-core-acceptance/implement_plan.md), [체크 1](../plans/P1-core/P1.4-core-acceptance/CHECK-1-INPUT-REVIEW.md).
+- 활성: P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md). 다음 체크 2 부분 B 이전 CI 확인.
 - 원본 계획 9/9, 착수 표 51/51 행(중복 포함), profile 7/7 pins EXACT. R-01 최신 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG/DEFER, R-02 동일, R-03 404 UNKNOWN/G7/B02. 기존 ds4 DEFER 및 계승 22/29/8 유지. [갱신 관측](UPSTREAM-SYNC-REGISTER.md), 신규 포팅·보존·복원 미실행.
 - SOURCE_ONLY. P9 NOT_RUN/전체 CPU SKIPPED_BY_POLICY/운영 NOT_CERTIFIED, 기존 87 REVIEW/NOT_RUN, SA08-F05 한정 PASS. 원 권리/실패 유지.
 - [직전 P1.2 최종 CURSOR 원문](CURRENT-HISTORY-P1.2-FINAL.md) 및 [P1.2 상세 로그](SESSION-LOG-P1.2-02.md), 실제 통합은 위 PR/Actions 참조.
@@ -31,3 +31,6 @@
 
 
 2026-12-19 **최신:** P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 1 DONE(정적 입력 검토), 체크 2 독립 manifest/ledger/runner 및 부정 시험 한정 READY(새 문서 head exact CI SUCCESS 이후). 신규 P1.4 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED. 평가 입력 `85151f70104752e0a953164e7d35a4969cc55f3f`, [CI 50452210680](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50452210680) SUCCESS. 13/13 pins, RC11/64+EA12/110+LG5/47=28/221 unique, LG-06 책임 및 위험·권리 보존. [체크 1](../plans/P1-core/P1.4-core-acceptance/CHECK-1-INPUT-REVIEW.md).
+
+
+2026-12-19 **최신:** 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md).

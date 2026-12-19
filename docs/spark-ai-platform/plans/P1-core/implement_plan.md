@@ -68,3 +68,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 lane_registry/recipes/engine helpers/systemd와 CA01~08 및 신규 계약/등록의 중복·연결; P1.1 통합 이력 보존, P1.2 5R 선행. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
 
 5R-2A 실제 P1 계약/계승 연결 검토: [gap/최소 보강](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4 수용](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 기존 P1.1 DONE 및 원 RC, EA, LG 29그룹/22·29·8 하한 보존. 실제 구현 CHANGE_REQUIRED; P1.2 5R-2B/3 및 순차 통합 선행.
+
+
+2026-12-19 **최신:** 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md).
