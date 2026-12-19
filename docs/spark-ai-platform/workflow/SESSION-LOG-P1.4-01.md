@@ -15,3 +15,6 @@ P1.4 IN_PROGRESS 0/6, `test/p1.4-core-acceptance`, PR #13 Draft. 착수 준비�
 
 
 2026-12-19 **최신:** 체크 2 DONE(독립 manifest/ledger/runner 및 부정 검증), P1.4 2/6. 실제 CI 50458484123 SUCCESS: 21 methods PASS, 별도 CLI 2/2 case·4 assertions·12 spy·0 attempts, Python 3.12.3. 체크 3 두/제3 합성 family E2E 및 LG-06 scope/legacy 한정 READY(마감 exact CI 이후). P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
+
+
+2026-12-19 **최신:** 체크 3 구현 제출: 기존 3 synthetic family의 10연산 E2E/실제 plan-bound evidence, LG-06 identity·scope·history 및 5 legacy read-only chain 검증 4 methods 추가. exact PR CI 확인 전 공식 2/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-CORE-E2E.md).
