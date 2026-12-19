@@ -2,7 +2,7 @@
 
 **최신 재개 위치:** P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact.
 
-P1.4 IN_PROGRESS 2/6, PR #13 Draft. 체크 3 구현 제출: 기존 3 synthetic family의 10연산 E2E/실제 plan-bound evidence, LG-06 identity·scope·history 및 5 legacy read-only chain 검증 4 methods 추가. exact PR CI 확인 전 공식 2/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-CORE-E2E.md).
+P1.4 IN_PROGRESS 3/6, PR #13 Draft. 체크 3 DONE(3 family synthetic E2E/10연산, LG-06 scope·identity/history, 5 legacy read-only chain), P1.4 3/6. CI 50473270518 SUCCESS: 25 integration methods(신규 4), 기존 234+34 및 별도 HARNESS CLI 2/2 PASS. 체크 4 전체 29그룹 manifest/원장 이관·최소 필수 검증 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-CORE-E2E.md).
 
 최신 refs/PR/CI 먼저 재확인. 원본 계승 선언/순서·22/29/8/9 및 existing test; 새 중복 registry/실행·auto fallback 금지. R-01 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG 새 관측/ds4 DEFER, R-02 동일, R-03 UNKNOWN/G7/B02. P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 실제 GPU/다운로드/운영/삭제/외부 포팅 금지.
 
@@ -37,3 +37,6 @@ P1.4 IN_PROGRESS 2/6, PR #13 Draft. 체크 3 구현 제출: 기존 3 synthetic f
 
 
 2026-12-19 **최신:** 체크 3 구현 제출: 기존 3 synthetic family의 10연산 E2E/실제 plan-bound evidence, LG-06 identity·scope·history 및 5 legacy read-only chain 검증 4 methods 추가. exact PR CI 확인 전 공식 2/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-CORE-E2E.md).
+
+
+2026-12-19 **최신:** 체크 3 DONE(3 family synthetic E2E/10연산, LG-06 scope·identity/history, 5 legacy read-only chain), P1.4 3/6. CI 50473270518 SUCCESS: 25 integration methods(신규 4), 기존 234+34 및 별도 HARNESS CLI 2/2 PASS. 체크 4 전체 29그룹 manifest/원장 이관·최소 필수 검증 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-CORE-E2E.md).
