@@ -10,7 +10,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 MERGED | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
-| P1.4 | IN_PROGRESS 3/6; PR #13 Draft, 체크 1~3 DONE | [체크 3 근거](evidence/P1.4/2026-12-19-CORE-E2E.md) |
+| P1.4 | IN_PROGRESS 3/6; PR #13 Draft, 체크 4 구현 제출·CI 대기 | [근거](evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md) |
 | P2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
@@ -73,3 +73,5 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 
 
 2026-12-19 **최신:** 체크 3 DONE(3 family synthetic E2E/10연산, LG-06 scope·identity/history, 5 legacy read-only chain), P1.4 3/6. CI 50473270518 SUCCESS: 25 integration methods(신규 4), 기존 234+34 및 별도 HARNESS CLI 2/2 PASS. 체크 4 전체 29그룹 manifest/원장 이관·최소 필수 검증 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-CORE-E2E.md).
+
+2026-12-19 **최신:** 체크 4 구현 제출: 29 원 그룹/242 의미 Variant(기존 221 + LG-06 21, P9.1 197/P9.2 45), 기존 원장 12 blob 고정, 신규 정적 대조 및 부정 시험 6 methods. exact PR CI 확인 전 공식 3/6 유지; P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).

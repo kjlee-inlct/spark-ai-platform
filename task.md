@@ -33,7 +33,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P1.1 | Recipe schema and digest | DONE | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md) | `feat/p1.1-recipe-schema` | 6/6 DONE; PR #10 MERGED; 48 tests PASS; SOURCE_VERIFIED/TEST_DEFERRED |
 | [x] | P1.2 | Engine contract and fixtures | DONE | P1.1 | [plan](docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/implement_plan.md) | `feat/p1.2-engine-contract` | 6/6; PR #11 MERGED; SOURCE_VERIFIED/TEST_DEFERRED |
 | [x] | P1.3 | Legacy Lane adapters | DONE | P1.2 | [plan](docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md) | `refactor/p1.3-lane-adapters` | 6/6; SOURCE_VERIFIED/TEST_DEFERRED; PR #12 MERGED |
-| [ ] | P1.4 | Core acceptance | IN_PROGRESS | P1.3 | [plan](docs/spark-ai-platform/plans/P1-core/P1.4-core-acceptance/implement_plan.md) | `test/p1.4-core-acceptance` | 3/6; PR #13 Draft; 체크 3 DONE |
+| [ ] | P1.4 | Core acceptance | IN_PROGRESS | P1.3 | [plan](docs/spark-ai-platform/plans/P1-core/P1.4-core-acceptance/implement_plan.md) | `test/p1.4-core-acceptance` | 3/6; PR #13 Draft; 체크 4 구현 제출·CI 대기 |
 
 ## P2 예약 child (계획 4/4 작성, 실제 착수 금지)
 
