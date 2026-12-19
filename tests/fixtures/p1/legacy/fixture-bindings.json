@@ -1,0 +1,67 @@
+[
+  {
+    "target": "flash-local",
+    "mode": "native",
+    "memory_class": "128",
+    "recipe": "fx-legacy-flash-local.json",
+    "bytes": "../recipe/fx-vllm-01-bytes.json",
+    "digest": "sha256:fdaf9151e195b0a51f519889ae28e606db79ba7fe4ffb6aa44d76a948b198df3",
+    "alias": "legacy-fixture-flash-local-native-128",
+    "context": 262144,
+    "slots": 16,
+    "quantization": "nvfp4",
+    "family": "vllm"
+  },
+  {
+    "target": "flash-unsloth",
+    "mode": "native",
+    "memory_class": "128",
+    "recipe": "fx-legacy-flash-unsloth.json",
+    "bytes": "../recipe/fx-llamacpp-01-bytes.json",
+    "digest": "sha256:c5ba5c6750dc364ba44bcd7b11475d2757ccad875c5fd8d19f5ea37f8cf2af99",
+    "alias": "legacy-fixture-flash-unsloth-native-128",
+    "context": 524288,
+    "slots": 2,
+    "quantization": "q4",
+    "family": "llamacpp"
+  },
+  {
+    "target": "flash-unsloth-iq3",
+    "mode": "native",
+    "memory_class": "128",
+    "recipe": "fx-legacy-flash-unsloth-iq3.json",
+    "bytes": "fx-legacy-iq3-bytes.json",
+    "digest": "sha256:b38764980fad9269273e4ed4fa0007bda5ca32ee31c47ce2f428249fbab27809",
+    "alias": "legacy-fixture-flash-unsloth-iq3-native-128",
+    "context": 1048576,
+    "slots": 4,
+    "quantization": "iq3",
+    "family": "llamacpp"
+  },
+  {
+    "target": "stock",
+    "mode": "native",
+    "memory_class": "128",
+    "recipe": "fx-legacy-stock.json",
+    "bytes": "../engines/fx-sglang-synthetic-01-bytes.json",
+    "digest": "sha256:04123d12e156f6f638ea7ff6b4e84802a7c0c3e76bd7048a23d1251ab8533340",
+    "alias": "legacy-fixture-stock-native-128",
+    "context": 4096,
+    "slots": 8,
+    "quantization": "synthetic",
+    "family": "sglang-synthetic"
+  },
+  {
+    "target": "flash",
+    "mode": "native",
+    "memory_class": "128",
+    "recipe": "fx-legacy-flash.json",
+    "bytes": "../engines/fx-sglang-synthetic-01-bytes.json",
+    "digest": "sha256:01439f85d96157c689f4d97c7768315182a0e812e0fe9d2019774e17fe4f305d",
+    "alias": "legacy-fixture-flash-native-128",
+    "context": 262144,
+    "slots": 64,
+    "quantization": "synthetic",
+    "family": "sglang-synthetic"
+  }
+]

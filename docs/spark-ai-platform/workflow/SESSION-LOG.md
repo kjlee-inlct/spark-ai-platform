@@ -29,3 +29,5 @@
 2026-12-19 P1.3 PR #12 Draft: 체크 2 Catalog/독립 golden 구현·로컬 22+15 PASS, exact PR CI PENDING(1/6 유지). [SA-03/07/11 구현 및 검증 근거](../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md). 기존 source/권리 및 P9 NOT_RUN 보존.
 
 2026-12-19 체크 2 마감: P1.3 2/6 / PR #12 Draft, head b4b9ee29c277af94352826a2532db2474186b46a, CI 50418856195 SUCCESS; 165 methods(58/56/14/22/15), tree exact. 다음 체크 3 profile/alias/target resolver 및 strict synthetic provider 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [근거](../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md).
+
+2026-12-19 P1.3 체크 3 profile/target/alias 및 합성 provider 구현·로컬 183 PASS, exact PR CI PENDING(2/6 유지). [SA-03/07/11 근거](../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md). 기존 권리/FAIL/운영 미검증 유지.

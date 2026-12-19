@@ -2,7 +2,7 @@
 
 **최신 재개 위치:** P1.2 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED; 최종 head accc5bd10cc4100ffc3a0593aa4fee57a2cc028a / PR CI 50411422802 SUCCESS; develop 103a56670a436a339d0247bfe6af5f758fbdd4b0 / push CI 50411576964 SUCCESS (58 Recipe + 56 Engine + 14 교차 계약 = 128 methods).
 
-P1.3 IN_PROGRESS 2/6, refactor/p1.3-lane-adapters, 체크 1 착수 입력 READY(정적 대조), PR #12 Draft. 체크 2 DONE(22 Legacy+15 boxmem+기존 128). 다음 체크 3 profile/alias/target resolver 및 strict synthetic provider 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후). [CURRENT](workflow/CURRENT.md), [task.md](../../task.md), [계획](plans/P1-core/P1.3-lane-adapters/implement_plan.md), [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md), [로그](workflow/SESSION-LOG-P1.3-01.md), [5R 구체 인계](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md).
+P1.3 IN_PROGRESS 2/6, refactor/p1.3-lane-adapters, 체크 1 착수 입력 READY(정적 대조), PR #12 Draft. 체크 2 DONE(22 Legacy+15 boxmem+기존 128). 체크 3 profile/target/alias 및 합성 provider 구현·로컬 183 PASS, exact PR CI PENDING(2/6 유지). 다음 체크 3 exact CI 및 마감; 체크 4 보류. [CURRENT](workflow/CURRENT.md), [task.md](../../task.md), [계획](plans/P1-core/P1.3-lane-adapters/implement_plan.md), [착수](plans/P1-core/P1.3-lane-adapters/START-READINESS.md), [로그](workflow/SESSION-LOG-P1.3-01.md), [5R 구체 인계](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md).
 
 최신 refs/PR/CI 먼저 재확인. 원본 계승 선언/순서·22/29/8/9 및 existing test; 새 중복 registry/실행·auto fallback 금지. R-01 README-only 새 관측/ds4 DEFER, R-02 동일, R-03 UNKNOWN/G7/B02. P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 실제 GPU/다운로드/운영/삭제/외부 포팅 금지.
 
@@ -13,3 +13,5 @@ P1.3 IN_PROGRESS 2/6, refactor/p1.3-lane-adapters, 체크 1 착수 입력 READY(
 - 체크 2 DONE(2/6). [구현·검증 근거](evidence/P1.3/2026-12-19-LEGACY-CATALOG.md). 선행 exact CI 50413491830 SUCCESS; 9/9 pins 및 upstream 관측 그대로. 기존 실행 경로 미변경, P9/운영 NOT_RUN/NOT_CERTIFIED.
 
 - 체크 2 마감: 구현 head b4b9ee29c277af94352826a2532db2474186b46a, tree 000492513bb8a531e2a756e1633b05cd369504d9, [CI 50418856195](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50418856195) SUCCESS, policy job 155563780325 step 3~14 SUCCESS. 실제 checkout 1687c0bd04fe5844a5d56f568ea2813054ad4e04 tree 일치, base/head 부모 exact. Recipe 58, Engine 56, 교차 14, Legacy 22, boxmem 15 = 165 methods OK, revision SA08-F05 guard PASS. 변경 17 paths(12 Markdown, 신규 제품 2, 신규 시험 1/golden 1, workflow 1), 기존 레거시 blob 변경 0/삭제 0. 다음 체크 3 profile/alias/target resolver 및 strict synthetic provider 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후).
+
+- 체크 3 제출: 체크 3 profile/target/alias 및 합성 provider 구현·로컬 183 PASS, exact PR CI PENDING(2/6 유지). [근거](evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md). 선행 exact CI 50419043652 SUCCESS, 9/9·7/7 pins, 기존 source/권리 유지.

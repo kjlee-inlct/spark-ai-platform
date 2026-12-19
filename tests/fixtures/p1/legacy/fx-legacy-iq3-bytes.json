@@ -1,0 +1,7 @@
+{
+  "model/model-00001-of-00004.gguf": "synthetic-llamacpp-model-model-00001-of-00004.gguf\n IQ3",
+  "model/model-00002-of-00004.gguf": "synthetic-llamacpp-model-model-00002-of-00004.gguf\n IQ3",
+  "model/model-00003-of-00004.gguf": "synthetic-llamacpp-model-model-00003-of-00004.gguf\n IQ3",
+  "model/model-00004-of-00004.gguf": "synthetic-llamacpp-model-model-00004-of-00004.gguf\n IQ3",
+  "draft/draft.gguf": "synthetic-llamacpp-draft-draft.gguf\n"
+}

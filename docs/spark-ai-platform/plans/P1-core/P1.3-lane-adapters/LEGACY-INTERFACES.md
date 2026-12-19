@@ -15,3 +15,6 @@ Python 3.12 stdlib, frozen dataclass/tuple, P1.1 Result/ValidatedRecipe/RecipePr
 
 ## 체크 2 실제 구현 경계 (2026-12-19)
 [구현 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md): `load_catalog(reader, expected: SourceProvenance)`로 명시 신뢰 pin을 요구한다. `source_sha`/`source_blob`은 descriptor의 immutable provenance 속성, `target_index` 및 `ca_map`은 생성 후 read-only. 현재 lookup은 선언만, resolver/provider/observation은 다음 체크. 로컬 PASS 및 exact CI 50418856195 SUCCESS, 체크 2 DONE.
+
+## 체크 3 실제 구현 경계 (2026-12-19)
+[근거](../../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md): 7개 pin/source bytes로 ProfileRules, exact target/alias 및 explicit profile, fresh installer default 별도. P1.1 RecipeProvider resolve/get_by_digest + synthetic select(profile,digest,synthetic=True); 실제 alias/미확인 manifest는 차단. CA02/03 및 5C CA01 합성 5개 native/128만. llama.cpp per-request와 총 slot pool 구분. 실제 1m/64/engine/identity는 미검증. 로컬 183 PASS, exact CI PENDING.
