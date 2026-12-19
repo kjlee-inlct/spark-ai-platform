@@ -39,3 +39,5 @@ P0.8-1에서 세 저장소의 원본/보존 ref 및 현 상태를 재사용하�
 2026-12-18 5R-1A: R-01 신규 관측 9255180436e10c7d47d8da339d9e6f0e18f6e9c7 (직전 보호/관측 403c88ea909ef70b83cfe1df20039c2a40acfd0b 이후 8 commits). 신규 SHA의 private mirror/보호 ref/Bundle/독립 복원은 UNKNOWN/NOT_RUN. 기존 기준선/보호 ref와 사용자 보고 복원 이력은 유지. [신규 delta](../plans/P1-core/P1.2-engine-contract/UPSTREAM-DELTA-2026-12-18.md). 자동 미러·포팅·삭제 없음.
 
 2026-12-19 P1.3 착수: R-01 추가 관측 29a2c976035821a37375cc1d2d5e3a07f80fcca8 (직전 9255180436e10c7d47d8da339d9e6f0e18f6e9c7 이후 README-only 1 commit), 신규 mirror/보호 ref/Bundle/독립 복원 UNKNOWN/NOT_RUN, 이전 보존 기록 불변. [관측](UPSTREAM-SYNC-REGISTER.md). 신규 포팅/자동 mirror/삭제 없음.
+
+2026-12-19 P1.3 체크 3 마감: R-01 `618a673d9d60d4e78f249e460c22c5ac70603c4a` 추가 README-only 1 commit 관측. 신규 mirror/보호 ref/Bundle/독립 복원 UNKNOWN/NOT_RUN. 기존 보존 이력/검토·채택 경계 보존, 신규 포팅/자동 mirror/삭제 없음. [갱신 기록](UPSTREAM-SYNC-REGISTER.md).

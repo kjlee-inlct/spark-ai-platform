@@ -18,3 +18,5 @@ Python 3.12 stdlib, frozen dataclass/tuple, P1.1 Result/ValidatedRecipe/RecipePr
 
 ## 체크 3 실제 구현 경계 (2026-12-19)
 [근거](../../../evidence/P1.3/2026-12-19-LEGACY-PROFILE-PROVIDER.md): 7개 pin/source bytes로 ProfileRules, exact target/alias 및 explicit profile, fresh installer default 별도. P1.1 RecipeProvider resolve/get_by_digest + synthetic select(profile,digest,synthetic=True); 실제 alias/미확인 manifest는 차단. CA02/03 및 5C CA01 합성 5개 native/128만. llama.cpp per-request와 총 slot pool 구분. 실제 1m/64/engine/identity는 미검증. 로컬 183 PASS, exact CI PENDING.
+
+체크 3 마감: [CI 50421809311](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50421809311) SUCCESS, 183 methods OK. 합성 scope DONE, actual identity/1m/64/실행 미검증. 다음 체크 4 read-only observation projection 및 P08-C02/C03 fallback/note/identity 부정 시험 한정 READY(마감 문서 exact CI 및 최신 pin/delta 확인 후).
