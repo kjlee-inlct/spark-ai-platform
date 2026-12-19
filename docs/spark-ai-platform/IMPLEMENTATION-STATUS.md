@@ -25,3 +25,5 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 2026-12-19 최신: P2.1 체크 1 DONE(정적 입력 검토), 1/5, PR #14 Draft. 입력 head `c44dac25e78e890cfeb86a728b7f71da36aad8eb`, CI 50480912118 SUCCESS; 체크 2 typed fields/bounded parser/synthetic reader 한정 READY(이번 문서 head exact CI 확인 후). 신규 P2 코드/시험 NOT_RUN, P9 NOT_RUN, 운영 NOT_CERTIFIED. [체크 1](plans/P2-resources/P2.1-resource-observation/CHECK-1-INPUT-REVIEW.md).
 
 2026-12-19 최신: 체크 2 부분 A 구현 제출(typed byte fields/meminfo/raw port), 로컬 9/9 PASS; exact PR CI 대기. 공식 1/5 유지. 다음 부분 B SMI/device/ATS/cgroup/storage/PLE 및 scripted fake reader. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](plans/P2-resources/P2.1-resource-observation/CHECK-2-OBSERVATION-FOUNDATION.md).
+
+2026-12-19 체크 2 부분 A 검토 보완: 구현 head `478dffbf8df84c79e570dc74d2e37dd865d66696` [CI 50484756265](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50484756265) SUCCESS. 계약 대조 중 실패 조회가 diagnostic OK로 표시되는 경계를 발견하여 NOT_SUPPORTED→UNSUPPORTED, MALFORMED→INVALID, FAILED→FAILED, timeout/denied/cancelled→UNKNOWN 및 value=None으로 정정. 합성 9/9 로컬 재시험 PASS, 정정 head CI 별도 확인. 공식 1/5, 부분 B 미완료.

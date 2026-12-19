@@ -14,3 +14,5 @@
 
 ## 미완료 및 다음
 체크 2 **부분 A** (공식 1/5 유지). 부분 B: SMI/device/ATS/GPU process/cgroup/filesystem/PLE 및 swap counter/고정 단위 parser, 사전상태 scripted fake provider, fixture/부정 입력; 실제 collection/freshness 및 exact OS identity join 체크 3, 합성 side-effect spies 및 P1/P2 consumer 계약/기존 회귀 체크 4. 전체 RO-01~08 원 variant/P9 추적 및 권리/위험/이전 FAIL 보존. P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 체크 2 완료 선언 금지.
+
+2026-12-19 체크 2 부분 A 검토 보완: 구현 head `478dffbf8df84c79e570dc74d2e37dd865d66696` [CI 50484756265](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50484756265) SUCCESS. 계약 대조 중 실패 조회가 diagnostic OK로 표시되는 경계를 발견하여 NOT_SUPPORTED→UNSUPPORTED, MALFORMED→INVALID, FAILED→FAILED, timeout/denied/cancelled→UNKNOWN 및 value=None으로 정정. 합성 9/9 로컬 재시험 PASS, 정정 head CI 별도 확인. 공식 1/5, 부분 B 미완료.

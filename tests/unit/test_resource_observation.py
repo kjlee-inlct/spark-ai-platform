@@ -62,9 +62,13 @@ class MemoryObservationTest(unittest.TestCase):
         for status in (QueryStatus.TIMEOUT, QueryStatus.DENIED, QueryStatus.CANCELLED,
                        QueryStatus.NOT_SUPPORTED, QueryStatus.MALFORMED, QueryStatus.FAILED):
             with self.subTest(status=status):
-                value = parse_meminfo(RawObservationBatch(self.stamp(), status, Coverage.UNAVAILABLE)).value
-                self.assertIs(value.coverage, Coverage.UNAVAILABLE)
-                self.assertIsNone(value.mem_total.value)
+                result = parse_meminfo(RawObservationBatch(self.stamp(), status, Coverage.UNAVAILABLE))
+                expected = {QueryStatus.NOT_SUPPORTED: ResultStatus.UNSUPPORTED,
+                            QueryStatus.MALFORMED: ResultStatus.INVALID,
+                            QueryStatus.FAILED: ResultStatus.FAILED}.get(status, ResultStatus.UNKNOWN)
+                self.assertIs(result.status, expected)
+                self.assertIsNone(result.value)
+                self.assertEqual(result.issue.code, status.value)
 
     def test_bad_encoding_source_and_size(self):
         for raw in (b"\xff", b"\x00"):

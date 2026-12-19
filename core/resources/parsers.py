@@ -23,11 +23,13 @@ def parse_meminfo(batch: RawObservationBatch) -> Result[HostMemory]:
         return ByteValue(None, EstimateState.UNAVAILABLE, availability, stamp, reason)
 
     if batch.query_status is not QueryStatus.OK:
-        state = (Availability.UNSUPPORTED if batch.query_status is QueryStatus.NOT_SUPPORTED
-                 else Availability.INVALID if batch.query_status is QueryStatus.MALFORMED
-                 else Availability.UNKNOWN)
-        values = tuple(unavailable(batch.query_status.value, state) for _ in MEMINFO_KEYS)
-        return Result(ResultStatus.OK, HostMemory(*values, Coverage.UNAVAILABLE, stamp))
+        status = {
+            QueryStatus.NOT_SUPPORTED: ResultStatus.UNSUPPORTED,
+            QueryStatus.MALFORMED: ResultStatus.INVALID,
+            QueryStatus.FAILED: ResultStatus.FAILED,
+        }.get(batch.query_status, ResultStatus.UNKNOWN)
+        # 실패한 조회를 성공적인 관측으로 승격하지 않는다.
+        return _reject(status, batch.query_status.value)
 
     # Batch validator caps bytes; strict ASCII and control character boundary.
     try:
