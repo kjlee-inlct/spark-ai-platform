@@ -74,13 +74,14 @@ class CaseOutcome:
     status: Status
     assertion_count: int
     duration_ns: int
-    identity: str
+    identity: str | None
     error_code: str | None = None
 
     def valid(self):
         return (type(self.key) is CaseKey and self.key.valid()
                 and type(self.status) is Status and _uint(self.assertion_count)
-                and _uint(self.duration_ns) and _digest(self.identity)
+                and _uint(self.duration_ns)
+                and (_digest(self.identity) or (self.identity is None and self.status is not Status.PASS))
                 and (self.error_code is None or _token(self.error_code))
                 and (self.status is not Status.PASS or self.error_code is None))
 
@@ -239,3 +240,8 @@ def evaluate_acceptance(run: AcceptanceRun, required_cases: tuple[CaseSpec, ...]
         reasons.add("DUPLICATE_CASE")
     return Assessment(Status.FAIL if reasons else Status.PASS,
                       tuple(sorted(reasons)), len(expected), len(run.cases))
+
+
+if __name__ == "__main__":
+    from p1_acceptance_runner import main
+    raise SystemExit(main())

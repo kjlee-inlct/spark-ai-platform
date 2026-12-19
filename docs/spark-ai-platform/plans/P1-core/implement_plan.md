@@ -71,3 +71,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 
 2026-12-19 **최신:** 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md).
+
+
+2026-12-19 **최신:** 체크 2 부분 B 구현 제출: 고정 등록 worker 독립 실행·실측 Assertion/identity/시간·timeout/exit/spy·exclusive JSON report, 로컬 21/21 unittest 및 격리 fixture Git checkout CLI 2/2 PASS. exact PR CI 확인 전 1/6 유지; P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).

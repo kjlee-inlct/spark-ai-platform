@@ -2,7 +2,7 @@
 
 - 통합 develop `e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5`, tree `43a34cc7fd20f1d6b3cd0e0856f92295c6521e04`, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS.
 - 직전 완료: P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact. [최종 평가](../plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md).
-- 활성: P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md). 다음 체크 2 부분 B 이전 CI 확인.
+- 활성: P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 2 부분 B 구현 제출: 고정 등록 worker 독립 실행·실측 Assertion/identity/시간·timeout/exit/spy·exclusive JSON report, 로컬 21/21 unittest 및 격리 fixture Git checkout CLI 2/2 PASS. exact PR CI 확인 전 1/6 유지; P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md). 다음 exact CI 확인 및 체크 2 마감.
 - 원본 계획 9/9, 착수 표 51/51 행(중복 포함), profile 7/7 pins EXACT. R-01 최신 37081f5b4265170dd3fa0aa1a47d9a1c8ec49090 README+SVG/DEFER, R-02 동일, R-03 404 UNKNOWN/G7/B02. 기존 ds4 DEFER 및 계승 22/29/8 유지. [갱신 관측](UPSTREAM-SYNC-REGISTER.md), 신규 포팅·보존·복원 미실행.
 - SOURCE_ONLY. P9 NOT_RUN/전체 CPU SKIPPED_BY_POLICY/운영 NOT_CERTIFIED, 기존 87 REVIEW/NOT_RUN, SA08-F05 한정 PASS. 원 권리/실패 유지.
 - [직전 P1.2 최종 CURSOR 원문](CURRENT-HISTORY-P1.2-FINAL.md) 및 [P1.2 상세 로그](SESSION-LOG-P1.2-02.md), 실제 통합은 위 PR/Actions 참조.
@@ -34,3 +34,6 @@
 
 
 2026-12-19 **최신:** 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md).
+
+
+2026-12-19 **최신:** 체크 2 부분 B 구현 제출: 고정 등록 worker 독립 실행·실측 Assertion/identity/시간·timeout/exit/spy·exclusive JSON report, 로컬 21/21 unittest 및 격리 fixture Git checkout CLI 2/2 PASS. exact PR CI 확인 전 1/6 유지; P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
