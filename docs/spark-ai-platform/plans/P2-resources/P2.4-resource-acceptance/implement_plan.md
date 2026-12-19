@@ -52,3 +52,6 @@ OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,
 
 ### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
 [원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). 원 31+8 그룹·P1 29 및 확장성 receipt, legacy class/rc0/PLE-size vs hash/FOREIGN·nontext·release domain 대표 회귀. P3 실제 소비 및 READY 재평가, P9 이관 유지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
+
+## P1 실제 소스 연계 보완 (2026-12-19)
+[재평가 및 최소 검사 후보](../P1-TO-P2-READINESS.md). P1 test-only CaseKey/CaseSpec/collect_outcomes/evaluate_acceptance 순수 helper 재사용 검토; HARNESS 2 cases 고정 runner에 임의 manifest 실행 금지. P2 별도 expected/discovered/executed와 39 owner-qualified groups, 의미 variant와 실측 case 분리. P1 원장/CI 보존. 원 체크리스트/시험/권리 유지. 구현·시험 NOT_RUN.

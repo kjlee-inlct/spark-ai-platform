@@ -6,11 +6,12 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 |---|---|---|
 | P0.1~P0.7 및 GOV | DONE, 기존 제한·실패 보존 | [선행 수용](audits/P0.8-BASELINE-ACCEPTANCE.md) |
 | P0.8 | DONE 16/16 / PR #9 MERGED / develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, push CI 50051010946 SUCCESS | [최종 평가](plans/P0.8-phase-closure/P0.8-FINAL-EVALUATION.md) |
-| P1 | IN_PROGRESS (2/4 child DONE·통합 완료; P1.3 착수) | [상위](plans/P1-core/implement_plan.md) |
+| P1 | DONE 4/4 SOURCE_VERIFIED + TEST_DEFERRED; 최종 통합 gate 별도 | [상위](plans/P1-core/implement_plan.md) |
 | P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 MERGED | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
-| P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 최종 통합 gate 대기 | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
-| P1.4~P9.6 | TODO | [계획 인덱스](plans/README.md) |
+| P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
+| P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 통합 gate 별도 | [P1 종료 평가](audits/P1-CLOSURE.md) |
+| P2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
 이전 평가 기록: P1.1 DONE 6/6 (산출물 수용 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 통합 전). 평가 head cfa1da8ad9e7cc6901a2e0557e5c342741a87d58, tree dee1e78a0edbd50baf2e629913053ea59f564bf4, platform-ci 50094903398 SUCCESS, policy job 154450732736 step 9 / 48 tests in 0.189s OK, RV01/02 정정 및 SA08-F05 회귀 성공. 원 RC-01~11 / 64 variants(P9.1 54, P9.2 10) 전체 P9 NOT_RUN, 이전 43/48 시험 증거 보존. 이 종료 문서 commit의 exact head 필수 CI/review·충돌 확인 후 merge commit 방식 통합, 실제 develop SHA/tree/push CI 확인 전 P1.2 착수 금지. 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED, R-03 UNKNOWN/G7 유지.
@@ -52,3 +53,31 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 **최신:** 2026-12-19 체크 5 DONE(필수 회귀/이관 범위), CI 50450965294 SUCCESS(주요 234 methods), LG-01~05 47 variants(P9.1 33/P9.2 14) 등록, P9 NOT_RUN. 다음 체크 6 최종 SA/수용 검토 한정 READY(마감 head exact CI 확인 후). P1.3 5/6. 구현 head `11d9018b2ee7d209a862bd0b21e16bced969ec7e`, tree `425244730696488bba53599702caa9e09b238237`, [CI 50450965294](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50450965294) SUCCESS; policy job 155668773702 step 3~16 SUCCESS. 실제 checkout `47244e99c2a6b2c85ee60264443f0be0ce8d1ac9`, tree 및 develop/head 부모 exact. [회귀 근거](evidence/P1.3/2026-12-19-LEGACY-REGRESSION.md), [이관](plans/P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md). 원 RC/EA 원장 및 권리/FAIL 유지. P9 NOT_RUN, 운영 NOT_CERTIFIED.
 
 2026-12-19 P1.3 산출물 DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED, PR #12 최종 gate 대기. 체크 5 마감 head 534dd2da7598d59a32da618740e7f34a10f5d6e8 / CI 50451501706 SUCCESS(주요 234 methods). 평가 head `534dd2da7598d59a32da618740e7f34a10f5d6e8`, tree `8d29863993103a685657c0fa35075d35faff695c`, [CI 50451501706](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451501706) SUCCESS, policy job 155670466709, 실제 checkout `0f4439ee56db2c3eea4397fc56706a89915336e0`, tree 및 develop/head 부모 exact. [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md). 실제 Merge/통합 CI는 원격에서 별도 확인. P1.4 조건부 READY(통합 CI 이후만 착수), P9 NOT_RUN/운영 NOT_CERTIFIED.
+
+**최신:** P1.3 DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #12 MERGED, 최종 head fec034cf05ad341af7fe6a6a51fa7b45b8273e34 / [PR CI 50451866306](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451866306) SUCCESS, develop e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5, tree 43a34cc7fd20f1d6b3cd0e0856f92295c6521e04, [push CI 50451962177](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50451962177) SUCCESS(주요 234 + 별도 34 unittest methods, SA08-F05 guard PASS). 실제 checkout/부모 exact. P1.4 IN_PROGRESS 0/6, `test/p1.4-core-acceptance`, PR #13 Draft. 착수 준비만 완료, 체크 1 변경 API/SA/F/위험/권리 상세 확인부터. 신규 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED.
+
+
+2026-12-19 **최신:** P1.4 IN_PROGRESS 1/6, PR #13 Draft. 체크 1 DONE(정적 입력 검토), 체크 2 독립 manifest/ledger/runner 및 부정 시험 한정 READY(새 문서 head exact CI SUCCESS 이후). 신규 P1.4 harness/fixture/시험 NOT_RUN; P9 NOT_RUN, 운영 NOT_CERTIFIED. 평가 입력 `85151f70104752e0a953164e7d35a4969cc55f3f`, [CI 50452210680](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50452210680) SUCCESS. 13/13 pins, RC11/64+EA12/110+LG5/47=28/221 unique, LG-06 책임 및 위험·권리 보존. [체크 1](plans/P1-core/P1.4-core-acceptance/CHECK-1-INPUT-REVIEW.md).
+
+
+2026-12-19 **최신:** 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md).
+
+
+2026-12-19 **최신:** 체크 2 부분 B 구현 제출: 고정 등록 worker 독립 실행·실측 Assertion/identity/시간·timeout/exit/spy·exclusive JSON report, 로컬 21/21 unittest 및 격리 fixture Git checkout CLI 2/2 PASS. exact PR CI 확인 전 1/6 유지; P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
+
+
+2026-12-19 **최신:** 체크 2 DONE(독립 manifest/ledger/runner 및 부정 검증), P1.4 2/6. 실제 CI 50458484123 SUCCESS: 21 methods PASS, 별도 CLI 2/2 case·4 assertions·12 spy·0 attempts, Python 3.12.3. 체크 3 두/제3 합성 family E2E 및 LG-06 scope/legacy 한정 READY(마감 exact CI 이후). P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
+
+
+2026-12-19 **최신:** 체크 3 구현 제출: 기존 3 synthetic family의 10연산 E2E/실제 plan-bound evidence, LG-06 identity·scope·history 및 5 legacy read-only chain 검증 4 methods 추가. exact PR CI 확인 전 공식 2/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-CORE-E2E.md).
+
+
+2026-12-19 **최신:** 체크 3 DONE(3 family synthetic E2E/10연산, LG-06 scope·identity/history, 5 legacy read-only chain), P1.4 3/6. CI 50473270518 SUCCESS: 25 integration methods(신규 4), 기존 234+34 및 별도 HARNESS CLI 2/2 PASS. 체크 4 전체 29그룹 manifest/원장 이관·최소 필수 검증 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-CORE-E2E.md).
+
+2026-12-19 **최신:** 체크 4 구현 제출: 29 원 그룹/242 의미 Variant(기존 221 + LG-06 21, P9.1 197/P9.2 45), 기존 원장 12 blob 고정, 신규 정적 대조 및 부정 시험 6 methods. exact PR CI 확인 전 공식 3/6 유지; P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+
+2026-12-19 **최신:** 체크 4 DONE(정적 29그룹/242 의미 Variant 이관, 197 P9.1/45 P9.2, 10연산/3 합성 family/9모듈/legacy 22/29/8/9), P1.4 4/6. [CI 50474776421](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474776421) SUCCESS, 31 integration methods(신규 6), 기존 234+34 및 독립 HARNESS CLI 2/2 PASS. 체크 5 실패·SA·권리·P1 종료 보고서 검토 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+
+2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [종료 평가](audits/P1-CLOSURE.md).
+
+2026-12-19 체크 6: P2 계획 재평가 PASS(필요 보완 반영); P1/P1.4 산출물 DONE(4/4 child, 6/6, SOURCE_VERIFIED + TEST_DEFERRED). 평가 head `5fd77a54f5d93a8d65b44bc0d3ea7bd9bb224436`, CI [50477061027](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50477061027) SUCCESS, 31 integration + 기존 234+34 methods, HARNESS CLI 2/2; P1.4 최종 문서 head CI/검토·PR #13 merge 및 실제 develop push CI는 별도 gate. P2.1 조건부 READY, P9 NOT_RUN, CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. [P2 재평가](plans/P2-resources/P1-TO-P2-READINESS.md).

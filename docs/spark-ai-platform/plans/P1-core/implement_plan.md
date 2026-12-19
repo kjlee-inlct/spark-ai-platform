@@ -1,6 +1,6 @@
 # P1 — Recipe and engine adapters
 
-Status: IN_PROGRESS (3/4 child 산출물 DONE, 2/4 실제 통합 완료; P1.3 PR #12 최종 gate 대기). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
+Status: DONE (4/4 child SOURCE_VERIFIED + TEST_DEFERRED; PR #13 최종 통합 gate 별도). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RC/EA/LG 핵심 검사, 29그룹 상세 P9.1/2. P1.4 harness/manifest 및 최소 검증·이관, P2 READY 평가 유지. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -15,21 +15,21 @@ Introduce versioned recipe schema and engine adapter without breaking lanes.
 contracts/RECIPE.md, ENGINE.md; P0 lane map.
 
 ## Implementation checklist
-- [ ] P0.7-1 기능 추적 재검토 (F01/F03/F07): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P1.1 schema·digest(F01/F07), P1.2 두 엔진 Fixture(F01/F03/F07), P1.3 기존 Lane 호환·제어권(F01/F03), P1.4 Core 수용(세 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
-- [ ] [엔진 비교](../../research/comparisons/ENGINE-COMPARISON.md) 및 [Recipe 비교](../../research/comparisons/RECIPE-REGISTRY-COMPARISON.md)의 최신 검증 근거를 계약/fixture에 연결한다.
-- [ ] 소스 분석 체크포인트 (SA-03, SA-07): 각 Recipe/Adapter child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진과 설정 경계.
-- [ ] Define canonical recipe digest, validation and schema fixtures.
-- [ ] Implement adapter interface and two distinct engine fixtures.
-- [ ] Wrap existing lane behavior without second runtime controller.
-- [ ] Test invalid inputs, unsupported capabilities and inherited regression.
+- [x] P0.7-1 기능 추적 재검토 (F01/F03/F07): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P1.1 schema·digest(F01/F07), P1.2 두 엔진 Fixture(F01/F03/F07), P1.3 기존 Lane 호환·제어권(F01/F03), P1.4 Core 수용(세 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정. [소스 수용 근거](../../audits/P1-CLOSURE.md).
+- [x] [엔진 비교](../../research/comparisons/ENGINE-COMPARISON.md) 및 [Recipe 비교](../../research/comparisons/RECIPE-REGISTRY-COMPARISON.md)의 최신 검증 근거를 계약/fixture에 연결한다. [소스 수용 근거](../../audits/P1-CLOSURE.md).
+- [x] 소스 분석 체크포인트 (SA-03, SA-07): 각 Recipe/Adapter child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: 엔진과 설정 경계. [소스 수용 근거](../../audits/P1-CLOSURE.md).
+- [x] Define canonical recipe digest, validation and schema fixtures. [소스 수용 근거](../../audits/P1-CLOSURE.md).
+- [x] Implement adapter interface and two distinct engine fixtures. [소스 수용 근거](../../audits/P1-CLOSURE.md).
+- [x] Wrap existing lane behavior without second runtime controller. [소스 수용 근거](../../audits/P1-CLOSURE.md).
+- [x] Test invalid inputs, unsupported capabilities and inherited regression. [소스 수용 근거](../../audits/P1-CLOSURE.md).
 
-- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+- [x] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다. [소스 수용 근거](../../audits/P1-CLOSURE.md).
 
 ## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
 - [x] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — DONE 6/6 산출물 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 MERGED, develop push CI 50158413670 SUCCESS. [최종 평가](P1.1-recipe-schema/FINAL-EVALUATION.md).
 - [x] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED, develop CI 50411576964 SUCCESS. [최종 평가](P1.2-engine-contract/FINAL-EVALUATION.md).
-- [x] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; [최종 평가](P1.3-lane-adapters/FINAL-EVALUATION.md). PR #12 실제 통합 gate 별도.
-- [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 최종 통합 CI 이후 조건부 READY. LG-06 및 전체 29 groups/harness 책임 유지.
+- [x] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; [최종 평가](P1.3-lane-adapters/FINAL-EVALUATION.md). PR #12 MERGED, push CI 50451962177 SUCCESS.
+- [x] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; [종료 평가](../../audits/P1-CLOSURE.md), [P2 재평가](../P2-resources/P1-TO-P2-READINESS.md). PR #13 최종 통합 gate 별도.
 실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. [P1 계획 수용·추적](P1-PLAN-ACCEPTANCE.md) 4/4 child, 29 그룹/10 연산/9 모듈 계획 대조. 다음 -5.2, 후속 -6/-7/-8 재검토 유지. P1 umbrella DONE은 4 child 실제 수용·통합 및 종료 근거 이후, P2 평가 및 READY는 P1.4 책임.
 
 ## Deliverables
@@ -68,3 +68,24 @@ Start at first unchecked item after dependency verification. Update [master chec
 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 lane_registry/recipes/engine helpers/systemd와 CA01~08 및 신규 계약/등록의 중복·연결; P1.1 통합 이력 보존, P1.2 5R 선행. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
 
 5R-2A 실제 P1 계약/계승 연결 검토: [gap/최소 보강](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-CONTRACT-AND-LEGACY.md), [P1.3/1.4 수용](P1.2-engine-contract/SOURCE-FIRST-5R2A-P1-LEGACY-ACCEPTANCE.md). 기존 P1.1 DONE 및 원 RC, EA, LG 29그룹/22·29·8 하한 보존. 실제 구현 CHANGE_REQUIRED; P1.2 5R-2B/3 및 순차 통합 선행.
+
+
+2026-12-19 **최신:** 체크 2 부분 A: test-only CaseKey/CaseSpec/CaseOutcome/RunContext/AcceptanceRun, manifest decoder 및 fail-closed collector/evaluator 구현. 독립 합성 manifest seed 2 cases(HARNESS self-test; 원 29 그룹 아님), 관련 부정 unittest 10개 로컬 Windows Python 3.13.15 PASS(exit 0). exact PR CI 및 실제 runner 수집/CLI/timeout/실제 assertions 계측은 미완료; 공식 1/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-LEDGER-FOUNDATION.md).
+
+
+2026-12-19 **최신:** 체크 2 부분 B 구현 제출: 고정 등록 worker 독립 실행·실측 Assertion/identity/시간·timeout/exit/spy·exclusive JSON report, 로컬 21/21 unittest 및 격리 fixture Git checkout CLI 2/2 PASS. exact PR CI 확인 전 1/6 유지; P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
+
+
+2026-12-19 **최신:** 체크 2 DONE(독립 manifest/ledger/runner 및 부정 검증), P1.4 2/6. 실제 CI 50458484123 SUCCESS: 21 methods PASS, 별도 CLI 2/2 case·4 assertions·12 spy·0 attempts, Python 3.12.3. 체크 3 두/제3 합성 family E2E 및 LG-06 scope/legacy 한정 READY(마감 exact CI 이후). P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
+
+
+2026-12-19 **최신:** 체크 3 구현 제출: 기존 3 synthetic family의 10연산 E2E/실제 plan-bound evidence, LG-06 identity·scope·history 및 5 legacy read-only chain 검증 4 methods 추가. exact PR CI 확인 전 공식 2/6 유지. P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-CORE-E2E.md).
+
+
+2026-12-19 **최신:** 체크 3 DONE(3 family synthetic E2E/10연산, LG-06 scope·identity/history, 5 legacy read-only chain), P1.4 3/6. CI 50473270518 SUCCESS: 25 integration methods(신규 4), 기존 234+34 및 별도 HARNESS CLI 2/2 PASS. 체크 4 전체 29그룹 manifest/원장 이관·최소 필수 검증 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-CORE-E2E.md).
+
+2026-12-19 **최신:** 체크 4 구현 제출: 29 원 그룹/242 의미 Variant(기존 221 + LG-06 21, P9.1 197/P9.2 45), 기존 원장 12 blob 고정, 신규 정적 대조 및 부정 시험 6 methods. exact PR CI 확인 전 공식 3/6 유지; P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+
+2026-12-19 **최신:** 체크 4 DONE(정적 29그룹/242 의미 Variant 이관, 197 P9.1/45 P9.2, 10연산/3 합성 family/9모듈/legacy 22/29/8/9), P1.4 4/6. [CI 50474776421](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474776421) SUCCESS, 31 integration methods(신규 6), 기존 234+34 및 독립 HARNESS CLI 2/2 PASS. 체크 5 실패·SA·권리·P1 종료 보고서 검토 한정 READY(마감 exact CI 이후), P9 NOT_RUN/운영 NOT_CERTIFIED. [근거](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md).
+
+2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. [종료 평가](../../audits/P1-CLOSURE.md).

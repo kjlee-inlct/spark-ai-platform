@@ -1,0 +1,1267 @@
+{
+  "schema_version": 1,
+  "record_kind": "P1_STATIC_TRANSFER_TRACE_NOT_EXECUTION",
+  "p9_result": "NOT_RUN",
+  "prior_blob_pins": {
+    "tests/manifest/p9/p1.1-rc-transfer.json": "24d458fb04788b6e9f4a93a940805d4297b445b8",
+    "tests/manifest/p9/p1.2-ea-transfer-01-03.json": "f4b65d46611fb3009ed3c97b12ac71db718e41d8",
+    "tests/manifest/p9/p1.2-ea-transfer-04-05.json": "d842de5c7c167bbc33b9db1772bd06b8b55ba3d1",
+    "tests/manifest/p9/p1.2-ea-transfer-06-10.json": "a37d373d8ec506d629f1dfd889de369377f963fc",
+    "tests/manifest/p9/p1.2-ea-transfer-11-12.json": "e9abe2c42b7589b5ce5d8402f2e51b152669c6da",
+    "tests/manifest/p9/p1.3-lg-transfer-01.json": "ffbe1b01eb955fbcba4fc24e276ef169177da786",
+    "tests/manifest/p9/p1.3-lg-transfer-02.json": "ca34c943984f4137a3a20a26f7c63eeba5cc809c",
+    "tests/manifest/p9/p1.3-lg-transfer-03.json": "559905c16b644280a02d09b4a0d2cb0015a19bf7",
+    "tests/manifest/p9/p1.3-lg-transfer-04.json": "39a2f4f3b4af1f85a1ddaec41769e74a7d0782bd",
+    "tests/manifest/p9/p1.3-lg-transfer-05.json": "f999ebec26e447275e27af2e57f4b0061eea19da",
+    "tests/manifest/p9/p1.2-ea-transfer.json": "e3f194134974c56b31942978c94774d397b5a523",
+    "tests/manifest/p9/p1.3-lg-transfer.json": "bdab61ec405b1be07ad4696620cf1594b1d28439"
+  },
+  "groups": [
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-01",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "vllm-normal",
+          "P9.1"
+        ],
+        [
+          "llamacpp-normal",
+          "P9.1"
+        ],
+        [
+          "native-default",
+          "P9.1"
+        ],
+        [
+          "extension-cross-contract",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-02",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "order-whitespace",
+          "P9.1"
+        ],
+        [
+          "primitive-golden",
+          "P9.1"
+        ],
+        [
+          "vllm-golden",
+          "P9.1"
+        ],
+        [
+          "llamacpp-golden",
+          "P9.1"
+        ],
+        [
+          "unicode-array",
+          "P9.1"
+        ],
+        [
+          "expanded-corpus",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-03",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "recipe-revision",
+          "P9.1"
+        ],
+        [
+          "engine-image-adapter",
+          "P9.1"
+        ],
+        [
+          "model-revision-format",
+          "P9.1"
+        ],
+        [
+          "model-hash-quant",
+          "P9.1"
+        ],
+        [
+          "draft-tokenizer-ple-view",
+          "P9.1"
+        ],
+        [
+          "context-concurrency",
+          "P9.1"
+        ],
+        [
+          "argv-order",
+          "P9.1"
+        ],
+        [
+          "orchestration-verification",
+          "P9.1"
+        ],
+        [
+          "binding-all",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-04",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "same-active-revision",
+          "P9.1"
+        ],
+        [
+          "new-revision",
+          "P9.1"
+        ],
+        [
+          "declared-digest",
+          "P9.1"
+        ],
+        [
+          "receipt-outside-body",
+          "P9.1"
+        ],
+        [
+          "atomic-registry",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-05",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "unknown-root-nested",
+          "P9.1"
+        ],
+        [
+          "duplicate-key",
+          "P9.1"
+        ],
+        [
+          "unsupported-version-extension",
+          "P9.1"
+        ],
+        [
+          "limits",
+          "P9.1"
+        ],
+        [
+          "expanded-fields",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-06",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "numeric-type",
+          "P9.1"
+        ],
+        [
+          "range",
+          "P9.1"
+        ],
+        [
+          "nonfinite",
+          "P9.1"
+        ],
+        [
+          "unicode",
+          "P9.1"
+        ],
+        [
+          "all-numeric-fields",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-07",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "mutable-pin",
+          "P9.1"
+        ],
+        [
+          "local-pin",
+          "P9.1"
+        ],
+        [
+          "resolver-missing",
+          "P9.2"
+        ],
+        [
+          "explicit-revision-regression",
+          "P9.2"
+        ],
+        [
+          "no-fallback-policy",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-08",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "format-completeness",
+          "P9.1"
+        ],
+        [
+          "hash-size",
+          "P9.1"
+        ],
+        [
+          "missing-artifact",
+          "P9.1"
+        ],
+        [
+          "index-membership",
+          "P9.1"
+        ],
+        [
+          "observed-pin",
+          "P9.1"
+        ],
+        [
+          "stream-failure",
+          "P9.1"
+        ],
+        [
+          "auxiliary-corpus",
+          "P9.1"
+        ],
+        [
+          "provider-to-runtime",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-09",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "path-scope",
+          "P9.1"
+        ],
+        [
+          "argv-env-secret",
+          "P9.1"
+        ],
+        [
+          "trust-policy",
+          "P9.1"
+        ],
+        [
+          "side-effect-spies",
+          "P9.1"
+        ],
+        [
+          "expanded-denial",
+          "P9.1"
+        ],
+        [
+          "provider-symlink",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-10",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "alias-not-identity",
+          "P9.1"
+        ],
+        [
+          "alias-ambiguous",
+          "P9.2"
+        ],
+        [
+          "digest-lookup",
+          "P9.2"
+        ],
+        [
+          "native-profile",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.1",
+      "original_group_id": "RC-11",
+      "path": "tests/manifest/p9/p1.1-rc-transfer.json",
+      "variants": [
+        [
+          "upstream-heuristic",
+          "P9.1"
+        ],
+        [
+          "nonexecuted-fail",
+          "P9.1"
+        ],
+        [
+          "identity-stale",
+          "P9.1"
+        ],
+        [
+          "scope-required",
+          "P9.1"
+        ],
+        [
+          "receipt-independence",
+          "P9.1"
+        ],
+        [
+          "level-corpus",
+          "P9.1"
+        ],
+        [
+          "consumer-binding",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-01",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-01-03.json",
+      "variants": [
+        [
+          "present-exact-descriptor",
+          "P9.1"
+        ],
+        [
+          "unknown-family-version",
+          "P9.1"
+        ],
+        [
+          "missing-image-absent",
+          "P9.1"
+        ],
+        [
+          "lookup-unknown-error",
+          "P9.1"
+        ],
+        [
+          "deadline-malformed-discovery",
+          "P9.1"
+        ],
+        [
+          "consumer-discovery",
+          "P9.2"
+        ],
+        [
+          "plugin-exact-registration",
+          "P9.1"
+        ],
+        [
+          "plugin-duplicate-metadata",
+          "P9.1"
+        ],
+        [
+          "plugin-experimental-contract",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-02",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-01-03.json",
+      "variants": [
+        [
+          "distinct-capability-matrices",
+          "P9.1"
+        ],
+        [
+          "unsupported-capability",
+          "P9.1"
+        ],
+        [
+          "unknown-capability",
+          "P9.1"
+        ],
+        [
+          "malformed-capability",
+          "P9.1"
+        ],
+        [
+          "consumer-capability",
+          "P9.2"
+        ],
+        [
+          "optional-common-invariants",
+          "P9.1"
+        ],
+        [
+          "optional-namespace-exact",
+          "P9.1"
+        ],
+        [
+          "optional-schema-malformed",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-03",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-01-03.json",
+      "variants": [
+        [
+          "vllm-safetensors-recipe",
+          "P9.1"
+        ],
+        [
+          "llamacpp-gguf-recipe",
+          "P9.1"
+        ],
+        [
+          "wrong-family-extension-format",
+          "P9.1"
+        ],
+        [
+          "strict-extension-selection",
+          "P9.1"
+        ],
+        [
+          "stub-and-forged-body",
+          "P9.1"
+        ],
+        [
+          "pin-and-trust-boundary",
+          "P9.1"
+        ],
+        [
+          "consumer-recipe",
+          "P9.2"
+        ],
+        [
+          "plugin-family-adapter-schema",
+          "P9.1"
+        ],
+        [
+          "plugin-factory-validator-invalid",
+          "P9.1"
+        ],
+        [
+          "format-exact-registration",
+          "P9.1"
+        ],
+        [
+          "format-unknown-scope-reserved",
+          "P9.1"
+        ],
+        [
+          "format-bounded-custom-handler",
+          "P9.1"
+        ],
+        [
+          "format-opaque-auxiliary",
+          "P9.1"
+        ],
+        [
+          "format-registry-revalidation",
+          "P9.1"
+        ],
+        [
+          "optional-v1-strict-schema",
+          "P9.1"
+        ],
+        [
+          "third-exact-v1-v2",
+          "P9.1"
+        ],
+        [
+          "third-strict-family-fields",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-04",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-04-05.json",
+      "variants": [
+        [
+          "context-slots-meaning",
+          "P9.1"
+        ],
+        [
+          "kv-draft-ple-host-profile",
+          "P9.1"
+        ],
+        [
+          "zero-vs-unavailable",
+          "P9.1"
+        ],
+        [
+          "profile-mismatch-incomplete",
+          "P9.1"
+        ],
+        [
+          "cgroup-cap-not-reservation",
+          "P9.2"
+        ],
+        [
+          "optional-resource-units-provenance",
+          "P9.1"
+        ],
+        [
+          "optional-resource-profile-success",
+          "P9.1"
+        ],
+        [
+          "optional-profile-identity",
+          "P9.1"
+        ],
+        [
+          "optional-profile-completeness",
+          "P9.1"
+        ],
+        [
+          "optional-shared-profile-regression",
+          "P9.1"
+        ],
+        [
+          "third-optional-profile-consumption",
+          "P9.1"
+        ],
+        [
+          "optional-consumer-semantics",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-05",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-04-05.json",
+      "variants": [
+        [
+          "vllm-golden-argv",
+          "P9.1"
+        ],
+        [
+          "llamacpp-golden-argv",
+          "P9.1"
+        ],
+        [
+          "argv-flags-path-secret",
+          "P9.1"
+        ],
+        [
+          "unverified-artifact",
+          "P9.1"
+        ],
+        [
+          "corrupt-artifact-and-pin",
+          "P9.1"
+        ],
+        [
+          "plan-immutability-identity",
+          "P9.1"
+        ],
+        [
+          "plan-not-runtime-authority",
+          "P9.2"
+        ],
+        [
+          "format-common-guards",
+          "P9.1"
+        ],
+        [
+          "format-hash-before-metadata",
+          "P9.1"
+        ],
+        [
+          "format-callback-cleanup",
+          "P9.1"
+        ],
+        [
+          "format-plan-registry-mismatch",
+          "P9.1"
+        ],
+        [
+          "third-toy-format-integrity",
+          "P9.1"
+        ],
+        [
+          "format-consumer-proof",
+          "P9.2"
+        ],
+        [
+          "explicit-revision-inherited-regression",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-06",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-06-10.json",
+      "variants": [
+        [
+          "fresh-matching-observation",
+          "P9.1"
+        ],
+        [
+          "unknown-and-missing-identity",
+          "P9.1"
+        ],
+        [
+          "malformed-or-cross-identity",
+          "P9.1"
+        ],
+        [
+          "stale-clock-boundary",
+          "P9.1"
+        ],
+        [
+          "consumer-observation",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-07",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-06-10.json",
+      "variants": [
+        [
+          "healthy-unhealthy-result",
+          "P9.1"
+        ],
+        [
+          "malformed-response-and-error",
+          "P9.1"
+        ],
+        [
+          "timeout-and-cancel",
+          "P9.1"
+        ],
+        [
+          "identity-mismatch-health-only",
+          "P9.1"
+        ],
+        [
+          "consumer-health",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-08",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-06-10.json",
+      "variants": [
+        [
+          "bounded-correct-generation",
+          "P9.1"
+        ],
+        [
+          "malformed-limit-output",
+          "P9.1"
+        ],
+        [
+          "mismatch-stale-target",
+          "P9.1"
+        ],
+        [
+          "timeout-cancel-pre-post",
+          "P9.1"
+        ],
+        [
+          "scripted-post-launch-error-health-only",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-09",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-06-10.json",
+      "variants": [
+        [
+          "current-owner-stop-candidate",
+          "P9.1"
+        ],
+        [
+          "wrong-or-missing-owner",
+          "P9.1"
+        ],
+        [
+          "stale-unknown-observation",
+          "P9.1"
+        ],
+        [
+          "authority-consumer-stop",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-10",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-06-10.json",
+      "variants": [
+        [
+          "valid-zero-metrics",
+          "P9.1"
+        ],
+        [
+          "missing-malformed-wrong-unit",
+          "P9.1"
+        ],
+        [
+          "stale-timeout-cross-identity",
+          "P9.1"
+        ],
+        [
+          "metrics-consumer-no-performance-claim",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-11",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-11-12.json",
+      "variants": [
+        [
+          "same-alias-distinct-plans",
+          "P9.1"
+        ],
+        [
+          "cross-family-rejection-both-directions",
+          "P9.1"
+        ],
+        [
+          "missing-gguf-part-draft",
+          "P9.1"
+        ],
+        [
+          "receipt-no-promotion",
+          "P9.1"
+        ],
+        [
+          "consumer-cross-family",
+          "P9.2"
+        ],
+        [
+          "plugin-lifecycle-history",
+          "P9.1"
+        ],
+        [
+          "plugin-tombstone",
+          "P9.1"
+        ],
+        [
+          "format-v1-golden-compat",
+          "P9.1"
+        ],
+        [
+          "third-explicit-composition",
+          "P9.1"
+        ],
+        [
+          "third-lifecycle-history",
+          "P9.1"
+        ],
+        [
+          "third-golden-receipt-identity",
+          "P9.1"
+        ],
+        [
+          "plugin-consumer-lifecycle",
+          "P9.2"
+        ],
+        [
+          "third-consumer-extension",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.2",
+      "original_group_id": "EA-12",
+      "path": "tests/manifest/p9/p1.2-ea-transfer-11-12.json",
+      "variants": [
+        [
+          "no-effect-discover",
+          "P9.1"
+        ],
+        [
+          "no-effect-capabilities",
+          "P9.1"
+        ],
+        [
+          "no-effect-validate-recipe",
+          "P9.1"
+        ],
+        [
+          "no-effect-estimate-resources",
+          "P9.1"
+        ],
+        [
+          "no-effect-build-launch-plan",
+          "P9.1"
+        ],
+        [
+          "no-effect-observe",
+          "P9.1"
+        ],
+        [
+          "no-effect-health",
+          "P9.1"
+        ],
+        [
+          "no-effect-generation-probe",
+          "P9.1"
+        ],
+        [
+          "no-effect-stop-plan",
+          "P9.1"
+        ],
+        [
+          "no-effect-collect-metrics",
+          "P9.1"
+        ],
+        [
+          "cross-phase-no-effects",
+          "P9.2"
+        ],
+        [
+          "plugin-no-dynamic-import",
+          "P9.1"
+        ],
+        [
+          "optional-no-effect",
+          "P9.1"
+        ],
+        [
+          "third-all-ten-no-effect",
+          "P9.1"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-01",
+      "path": "tests/manifest/p9/p1.3-lg-transfer-01.json",
+      "variants": [
+        [
+          "ordered-lanes",
+          "P9.1"
+        ],
+        [
+          "ordered-targets",
+          "P9.1"
+        ],
+        [
+          "ca-reservation",
+          "P9.1"
+        ],
+        [
+          "golden-pin",
+          "P9.1"
+        ],
+        [
+          "duplicate-id",
+          "P9.1"
+        ],
+        [
+          "missing-rename",
+          "P9.1"
+        ],
+        [
+          "unknown-field",
+          "P9.1"
+        ],
+        [
+          "ast-malformed",
+          "P9.1"
+        ],
+        [
+          "boxmem-null",
+          "P9.1"
+        ],
+        [
+          "legacy-registry-parity",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-02",
+      "path": "tests/manifest/p9/p1.3-lg-transfer-02.json",
+      "variants": [
+        [
+          "gpu-switch-18",
+          "P9.1"
+        ],
+        [
+          "gpu-ocr-one",
+          "P9.1"
+        ],
+        [
+          "cpu-side-three",
+          "P9.1"
+        ],
+        [
+          "native-nontext",
+          "P9.1"
+        ],
+        [
+          "side-port-separation",
+          "P9.1"
+        ],
+        [
+          "side-target-no-authority",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-03",
+      "path": "tests/manifest/p9/p1.3-lg-transfer-03.json",
+      "variants": [
+        [
+          "root-vs-builtin",
+          "P9.1"
+        ],
+        [
+          "two-lanes-one-engine",
+          "P9.1"
+        ],
+        [
+          "native-omitted",
+          "P9.1"
+        ],
+        [
+          "stock-installer-only",
+          "P9.1"
+        ],
+        [
+          "context-1m-64",
+          "P9.1"
+        ],
+        [
+          "fp8-heavy-exclusion",
+          "P9.1"
+        ],
+        [
+          "iq3-q4-explicit",
+          "P9.1"
+        ],
+        [
+          "alias-pin-provenance",
+          "P9.1"
+        ],
+        [
+          "malformed-profile",
+          "P9.1"
+        ],
+        [
+          "unsupported-22",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-04",
+      "path": "tests/manifest/p9/p1.3-lg-transfer-04.json",
+      "variants": [
+        [
+          "flash-local",
+          "P9.2"
+        ],
+        [
+          "flash-unsloth-q4",
+          "P9.2"
+        ],
+        [
+          "flash-unsloth-iq3",
+          "P9.2"
+        ],
+        [
+          "same-port-not-identity",
+          "P9.2"
+        ],
+        [
+          "revision-missing",
+          "P9.1"
+        ],
+        [
+          "alias-ambiguous",
+          "P9.1"
+        ],
+        [
+          "wrong-digest",
+          "P9.1"
+        ],
+        [
+          "cross-family",
+          "P9.2"
+        ],
+        [
+          "no-fallback-launch",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.3",
+      "original_group_id": "LG-05",
+      "path": "tests/manifest/p9/p1.3-lg-transfer-05.json",
+      "variants": [
+        [
+          "state-separation",
+          "P9.1"
+        ],
+        [
+          "note-missing",
+          "P9.1"
+        ],
+        [
+          "note-damaged",
+          "P9.1"
+        ],
+        [
+          "unit-unavailable",
+          "P9.1"
+        ],
+        [
+          "comment-dropin",
+          "P9.1"
+        ],
+        [
+          "multiple-invalid-port",
+          "P9.1"
+        ],
+        [
+          "stale-observation",
+          "P9.1"
+        ],
+        [
+          "display-not-observed",
+          "P9.2"
+        ],
+        [
+          "unbound-plan",
+          "P9.2"
+        ],
+        [
+          "disabled-wrapper",
+          "P9.2"
+        ],
+        [
+          "effect-zero",
+          "P9.2"
+        ],
+        [
+          "actual-risk-handoff",
+          "P9.2"
+        ]
+      ]
+    },
+    {
+      "owner_task": "P1.4",
+      "original_group_id": "LG-06",
+      "path": "tests/manifest/p9/p1.4-lg06-transfer.json",
+      "variants": [
+        [
+          "recipe-digest-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "engine-digest-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "model-manifest-digest-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "plan-digest-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "hardware-id-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "test-version-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "environment-id-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "workload-id-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "owner-id-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "generation-id-mismatch-missing",
+          "P9.1"
+        ],
+        [
+          "scope-mismatch",
+          "P9.1"
+        ],
+        [
+          "explicit-not-applicable",
+          "P9.1"
+        ],
+        [
+          "history-fail",
+          "P9.1"
+        ],
+        [
+          "history-not-run",
+          "P9.1"
+        ],
+        [
+          "history-skipped-by-policy",
+          "P9.1"
+        ],
+        [
+          "history-blocked",
+          "P9.1"
+        ],
+        [
+          "history-upstream-reported",
+          "P9.1"
+        ],
+        [
+          "cross-family-receipt",
+          "P9.2"
+        ],
+        [
+          "synthetic-no-promotion",
+          "P9.2"
+        ],
+        [
+          "legacy-endpoint-binding",
+          "P9.2"
+        ],
+        [
+          "immutable-retry-history",
+          "P9.2"
+        ]
+      ]
+    }
+  ],
+  "counts": {
+    "groups": 29,
+    "variants": 242,
+    "P9.1": 197,
+    "P9.2": 45
+  },
+  "operations": [
+    "discover",
+    "capabilities",
+    "validate_recipe",
+    "estimate_resources",
+    "build_launch_plan",
+    "observe",
+    "health",
+    "generation_probe",
+    "stop_plan",
+    "collect_metrics"
+  ],
+  "families": [
+    "vllm",
+    "llamacpp",
+    "sglang-synthetic"
+  ],
+  "modules": {
+    "recipe-parser": [
+      "core/contracts/recipe.py"
+    ],
+    "identity": [
+      "core/contracts/identity.py"
+    ],
+    "artifact-trust": [
+      "core/contracts/identity.py",
+      "core/contracts/artifact_formats.py"
+    ],
+    "evidence-binding": [
+      "core/verification/evidence.py"
+    ],
+    "adapter-dispatch": [
+      "core/contracts/engine_ports.py",
+      "engines/base.py",
+      "engines/registry.py"
+    ],
+    "typed-plans": [
+      "engines/vllm/adapter.py",
+      "engines/llama_cpp/adapter.py",
+      "engines/sglang_synthetic/adapter.py"
+    ],
+    "observation-probe-estimate": [
+      "core/contracts/engine_ports.py",
+      "core/contracts/engine.py"
+    ],
+    "legacy-facade": [
+      "core/compatibility/legacy_catalog.py",
+      "core/compatibility/legacy_profiles.py",
+      "core/compatibility/legacy_provider.py",
+      "core/compatibility/legacy_observation.py"
+    ],
+    "acceptance-harness": [
+      "tests/p1_acceptance.py",
+      "tests/p1_acceptance_runner.py",
+      "tests/integration/test_p1_core_acceptance.py"
+    ]
+  },
+  "legacy_counts": {
+    "lanes": 22,
+    "targets": 29,
+    "ca": 8,
+    "root_builtin": 9
+  },
+  "minimum_evidence": {
+    "core": "tests/integration/test_p1_core_acceptance.py",
+    "legacy": "tests/unit/test_legacy_catalog.py",
+    "runner_manifest": "tests/fixtures/p1/acceptance_manifest.json",
+    "historical_run": 50473388166
+  }
+}

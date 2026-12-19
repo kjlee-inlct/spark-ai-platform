@@ -53,3 +53,6 @@ R-01 main `618a673d9d60d4e78f249e460c22c5ac70603c4a` (직전 `29a2c976035821a373
 
 ## 2026-12-19 P1.3 체크 4 제출 직전 관측
 새 R-01 main `37081f5b4265170dd3fa0aa1a47d9a1c8ec49090` (직전 `618a673d9d60d4e78f249e460c22c5ac70603c4a`, ahead 3/behind 0, README.md +19/-7, docs/img/nano-engine{-still}.svg·nano-kernels{-still}.svg 신규 4개; 제품 코드 변경 0), [비교](https://github.com/hasso5703/alzeo/compare/618a673d9d60d4e78f249e460c22c5ac70603c4a...37081f5b4265170dd3fa0aa1a47d9a1c8ec49090). README blob 82af21b1234a0e8e9ceb267793debc784c222607 L82~107에 Mistral 5 Nano GB10 전용 엔진 작업 중/아직 lane 아님, 원본 정밀도 유지 및 reference 한 stream MTP depth 2에서 greedy 44.1 vs 29.4 tokens/s, temperature 1 sampling 41.8 vs 27.9라는 주장(UPSTREAM_REPORTED, project 실제 검증 아님), Nemotron-Labs Cascade 3 lane 계획 추가. 별도 F01/F03/엔진·format 확장 및 P6 관련 향후 재평가 DEFER, 실제 채택/권리/보존/포팅 NONE/UNKNOWN/NOT_RUN. R-02 동일, R-03 404 UNKNOWN/G7/B02. 현재 P1.3 소스 구현 기준 및 22/29/8 불변.
+
+## 2026-12-19 P1.4 체크 6 / P2 재평가 읽기 전용 관측
+R-01 main 비교 기준 `37081f5b4265170dd3fa0aa1a47d9a1c8ec49090` identical, R-02 main `6062680394b43e487a175c55c877350929fad2b6` identical, R-03 compare 404 UNKNOWN/G7/B02(삭제 또는 갱신 없음으로 해석 금지). 신규 변경/채택 없음; 기존 ds4/nano DEFER, rights/G1~8 유지. Mirror/복원/포팅 실행 없음. [근거](../plans/P2-resources/P1-TO-P2-READINESS.md).

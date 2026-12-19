@@ -34,3 +34,6 @@ unittest discover 명령만으로 case timeout/격리/수집 완전성은 보장
 
 ## P1.3 실제 이관 입력 (2026-12-19)
 [인계](../../P1-core/P1.3-lane-adapters/TRANSFER-AND-CONSUMER-HANDOFF.md), [LG index](../../../../../tests/manifest/p9/p1.3-lg-transfer.json) 및 5 group shards. 원 5/47(33 P9.1/14 P9.2), index 공통 필드 및 group refs 상속, 원 행/source/blob/route/historical run/fixture digest/관련 RC/EA IDs exact 검증 후 독립 variant expanded inventory 및 selector/actual argv를 확정한다. 지정 null은 미확정이지 PASS가 아님; per-case 120s 및 stage deadline 별도 구현. 234 minimum methods와 의미 47 variants 구분, LG-06/P1.4 원 소유 유지, RC/EA 원장 불변. P9 NOT_RUN.
+
+## P1.4 실제 이관 입력 (2026-12-19)
+[LG-06 원장](../../../../../tests/manifest/p9/p1.4-lg06-transfer.json) 21 semantic variants(17/4), [전체 P1 정적 추적](../../../../../tests/fixtures/p1/transfer_trace.json) 29/242(197/45). 기존 12 blob 및 original group+variant IDs/route를 고정; P9는 정확한 integrated revision, full expanded fixtures/selector and argv, per-case deadline 및 stage supervisor를 검증한다. 별도 HARNESS manifest의 2 case와 242 variant는 다른 단위, historical method PASS는 variant PASS가 아님. 전체 P9 NOT_RUN.

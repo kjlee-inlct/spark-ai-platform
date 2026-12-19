@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "record_kind": "P1.4_OWNED_TRANSFER",
+  "source_commit": "3d2a407727bc1d328b298f3816ba5b4dc8d69a72",
+  "source_tree": "264f118da0653b69d444b9e1c5211f7adc19b0a5",
+  "source_acceptance": "docs/spark-ai-platform/evidence/P1.4/2026-12-19-CORE-E2E.md",
+  "historical_execution": {
+    "run_id": 50473388166,
+    "job_id": 155739322374,
+    "scope": "REPRESENTATIVE_METHOD_ONLY",
+    "source_blob": "0b8dd2ac0015b540a3bfb4693c3a1b79c01da09c"
+  },
+  "groups": [
+    {
+      "owner_task": "P1.4",
+      "original_group_id": "LG-06",
+      "source_phase": "P1",
+      "spec_refs": [
+        "docs/spark-ai-platform/plans/P1-core/P1.4-core-acceptance/implement_plan.md",
+        "docs/spark-ai-platform/plans/P0.7-p1-scope/P1-FIXTURE-ACCEPTANCE.md",
+        "docs/spark-ai-platform/plans/P1-core/P1-PLAN-ACCEPTANCE.md"
+      ],
+      "requirement_refs": [
+        "LG-06",
+        "RC-04",
+        "RC-11",
+        "EA-12"
+      ],
+      "risk_refs": [
+        "SA04-F10",
+        "SA04-F14"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02 G7",
+        "P08-C02/C03 unresolved"
+      ],
+      "variants": [
+        {
+          "variant_id": "recipe-digest-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "recipe_digest 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "engine-digest-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "engine_digest 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "model-manifest-digest-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "model_manifest_digest 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "plan-digest-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "plan_digest 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "hardware-id-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "hardware_id 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "test-version-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "test_version 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "environment-id-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "environment_id 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "workload-id-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "workload_id 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "owner-id-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "owner_id 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "generation-id-mismatch-missing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "generation_id 단독 mismatch=STALE, 필수 missing=UNKNOWN; outcome 없음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "scope-mismatch",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "recipe/plan/generation scope 교차는 STALE; wildcard 금지",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "explicit-not-applicable",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "expected_assertion": "scope별 N/A 사유 누락/잘못된 사유 INVALID; missing wildcard 금지",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_actual_plan_identity_dimensions_and_incomplete_scope",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "history-fail",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "regression",
+          "expected_assertion": "fail 역사 결과 불변; FAIL은 MATCHED+FAIL, 나머지 UNKNOWN; 재시도 별도 record",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_cross_family_and_history_outcomes_not_promoted",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "history-not-run",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "regression",
+          "expected_assertion": "not-run 역사 결과 불변; FAIL은 MATCHED+FAIL, 나머지 UNKNOWN; 재시도 별도 record",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_cross_family_and_history_outcomes_not_promoted",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "history-skipped-by-policy",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "regression",
+          "expected_assertion": "skipped-by-policy 역사 결과 불변; FAIL은 MATCHED+FAIL, 나머지 UNKNOWN; 재시도 별도 record",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_cross_family_and_history_outcomes_not_promoted",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "history-blocked",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "regression",
+          "expected_assertion": "blocked 역사 결과 불변; FAIL은 MATCHED+FAIL, 나머지 UNKNOWN; 재시도 별도 record",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_cross_family_and_history_outcomes_not_promoted",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "history-upstream-reported",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "regression",
+          "expected_assertion": "upstream-reported 역사 결과 불변; FAIL은 MATCHED+FAIL, 나머지 UNKNOWN; 재시도 별도 record",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_cross_family_and_history_outcomes_not_promoted",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "cross-family-receipt",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "expected_assertion": "두 원 family 및 제3 합성 family 사이 receipt STALE",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_cross_family_and_history_outcomes_not_promoted",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "synthetic-no-promotion",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "expected_assertion": "각 family의 scope-bound receipt exact, synthetic evidence로 actual/V3~V8/READY 승격 금지",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_three_family_ten_operations_and_scope_bound_receipts",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "legacy-endpoint-binding",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "expected_assertion": "5 legacy binding exact, stale generation 및 동일 port 다른 target receipt 거부",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_read_only_legacy_provider_plan_receipt_and_endpoint_mismatch",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        },
+        {
+          "variant_id": "immutable-retry-history",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "regression",
+          "expected_assertion": "새 PASS/재시도가 이전 immutable FAIL/NOT_RUN/SKIP/UPSTREAM 기록을 수정하지 않음",
+          "expected_outcome": "Explicit assertions hold and no forbidden effect; no actual readiness/certification.",
+          "required_fixtures": [
+            "FX-VLLM-01",
+            "FX-LLAMACPP-01",
+            "sglang-synthetic (additional)"
+          ],
+          "fixture_identity_ref": "historical source tree and existing golden fixtures; exact expanded fixture per selector to resolve",
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "minimum_evidence_refs": [
+            {
+              "test_path": "tests/integration/test_p1_core_acceptance.py",
+              "method": "test_lg06_cross_family_and_history_outcomes_not_promoted",
+              "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+            }
+          ],
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "P9 exact integrated input, independent expanded cases, per-case deadline and complete assertions required; historical method is not full variant PASS."
+        }
+      ]
+    }
+  ]
+}

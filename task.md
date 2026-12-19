@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED, PR #10 MERGED·통합 CI SUCCESS; SOURCE_ONLY). P1.2 DONE 6/6 (PR #11 MERGED·CI SUCCESS). P1.3 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED; PR #12 최종 gate/통합 확인 별도). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED, PR #10 MERGED·통합 CI SUCCESS; SOURCE_ONLY). P1.2 DONE 6/6 (PR #11 MERGED·CI SUCCESS). P1.3 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED; PR #12 MERGED·통합 CI SUCCESS). P1/P1.4 DONE(4/4, 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #13 통합 gate 별도), P2 조건부 READY. [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -16,7 +16,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.6 | Lane mapping and ADRs | DONE | P0.3,P0.4,P0.5 | [plan](docs/spark-ai-platform/plans/P0.6-lane-mapping/implement_plan.md) | `docs/p0.6-lane-mapping` | #7 MERGED |
 | [x] | P0.7 | P1 technical scope and acceptance | DONE | P0.6 | [plan](docs/spark-ai-platform/plans/P0.7-p1-scope/implement_plan.md) | `docs/p0.7-p1-scope` | #8 MERGED; 7/7 |
 | [x] | P0.8 | Phase 0 closure and P1–P9 execution planning | DONE | P0.7 | [plan](docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md) | `docs/p0.8-phase-closure` | PR #9 MERGED; DONE 16/16 |
-| [ ] | P1 | Recipe and engine adapters | IN_PROGRESS | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/implement_plan.md) | `feat/p1-core` | Umbrella; child PRs planned |
+| [x] | P1 | Recipe and engine adapters | DONE | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/implement_plan.md) | `feat/p1-core` | 4/4 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 통합 gate 별도 |
 | [ ] | P2 | GB10 resource manager | TODO | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/implement_plan.md) | `feat/p2-resources` | Umbrella; child PRs planned |
 | [ ] | P3 | Runtime and orchestration | TODO | P2 | [plan](docs/spark-ai-platform/plans/P3-orchestration/implement_plan.md) | `feat/p3-orchestration` | Umbrella; child PRs planned |
 | [ ] | P4 | Gateway and protocols | TODO | P3 | [plan](docs/spark-ai-platform/plans/P4-gateway/implement_plan.md) | `feat/p4-gateway` | Umbrella; child PRs planned |
@@ -32,8 +32,8 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 |---|---|---|---|---|---|---|---|
 | [x] | P1.1 | Recipe schema and digest | DONE | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/P1.1-recipe-schema/implement_plan.md) | `feat/p1.1-recipe-schema` | 6/6 DONE; PR #10 MERGED; 48 tests PASS; SOURCE_VERIFIED/TEST_DEFERRED |
 | [x] | P1.2 | Engine contract and fixtures | DONE | P1.1 | [plan](docs/spark-ai-platform/plans/P1-core/P1.2-engine-contract/implement_plan.md) | `feat/p1.2-engine-contract` | 6/6; PR #11 MERGED; SOURCE_VERIFIED/TEST_DEFERRED |
-| [x] | P1.3 | Legacy Lane adapters | DONE | P1.2 | [plan](docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md) | `refactor/p1.3-lane-adapters` | 6/6; SOURCE_VERIFIED/TEST_DEFERRED; PR #12 통합 gate 대기 |
-| [ ] | P1.4 | Core acceptance | TODO | P1.3 | [plan](docs/spark-ai-platform/plans/P1-core/P1.4-core-acceptance/implement_plan.md) | `test/p1.4-core-acceptance` | Reserved |
+| [x] | P1.3 | Legacy Lane adapters | DONE | P1.2 | [plan](docs/spark-ai-platform/plans/P1-core/P1.3-lane-adapters/implement_plan.md) | `refactor/p1.3-lane-adapters` | 6/6; SOURCE_VERIFIED/TEST_DEFERRED; PR #12 MERGED |
+| [x] | P1.4 | Core acceptance | DONE | P1.3 | [plan](docs/spark-ai-platform/plans/P1-core/P1.4-core-acceptance/implement_plan.md) | `test/p1.4-core-acceptance` | 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 최종 통합 대기 |
 
 ## P2 예약 child (계획 4/4 작성, 실제 착수 금지)
 

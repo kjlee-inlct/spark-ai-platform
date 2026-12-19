@@ -60,3 +60,6 @@ Child 소스 수용: RO 8그룹 명세·핵심 필수 variant/관련 P1·legacy 
 
 ### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
 [원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). 기존 boxmem/class, preflight/cockpit 관측·ATS 및 source 단위를 재사용. 64/128 class, rc0, partial/N/A 및 UI fallback을 실제 availability/owner 증거로 승격 금지. P1 typed estimate/observation/identity 및 비텍스트/member 구분, RO-01~08/관련 기존 회귀 유지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
+
+## P1 실제 소스 연계 보완 (2026-12-19)
+[재평가 및 최소 검사 후보](../P1-TO-P2-READINESS.md). P1 Clock/SampleTime/Deadline/CancellationToken을 재사용하고 동일 domain·총 budget 및 최대 5s를 보장한다. deadline_ns만으로 독립 시간권한 부여 금지. P1 freshness UNKNOWN/STALE vs malformed INVALID; timeout/cancel/partial은 domain 사유. generation 및 freshness는 실제 owner/boot/host/source 검증과 구분한다. 원 체크리스트/시험/권리 유지. 구현·시험 NOT_RUN.

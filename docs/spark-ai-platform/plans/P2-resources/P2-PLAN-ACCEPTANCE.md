@@ -81,3 +81,6 @@ F01/F02/F11 [기능 추적](../../research/decisions/FEATURE-ADOPTION-MATRIX.md)
 
 ## 5. 계획 수용 결론
 4/4 child 및 상위 계획, 예약 ID/경로/순서, 31 원+8 횡단 그룹, source/contract/예정 파일/명령/환경/합격·실패/rollback·재개·권리·위험 및 P9 이관 경계 대조. -5.2 DONE(계획), P0.8 6/16; 다음 -5.3 P3.1~3.5 상세 계획, -5.9/-6/-7/-8 교차 검토. 제품/fixture/GB10 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. 새 head CI/문서 검토 실패 시 정정.
+
+## P1 종료 이후 계획 재평가(2026-12-19)
+[실제 입력 및 7 기준](P1-TO-P2-READINESS.md): 계획 PASS(보완 반영), 4/4 child·39 groups·22/22 legacy source pins, 원 위험/ID/기존 실패 보존. 실행 매니페스트 및 P2 시험 NOT_RUN; 실제 선행 통합 gate 이후만 착수.

@@ -98,3 +98,6 @@ RECIPE/ENGINE/ADR-0003 고정 3/3 blob 일치. GAP05 evidence identity 및 prove
 2026-12-19 P1.2 [최종 소스 검토](../../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md): SOURCE_VERIFIED/TEST_DEFERRED, 기존 원본/위험·권리 유지.
 
 2026-12-19 P1.3 [최종 소스 검토](../../evidence/P1.3/2026-12-19-SOURCE-REVIEW.md): strict Recipe/Engine/observation identity, display/declaration과 실제 endpoint 및 plan/authority 분리; LG 5/47 TEST_DEFERRED, LG-06/P1.4와 P9 실제 검증 책임 유지. SOURCE_VERIFIED + TEST_DEFERRED, CI 50451501706 SUCCESS(234 주요 methods). 원 위험/권리/FAIL 및 실제 운영 NOT_CERTIFIED 유지.
+
+## 2026-12-19 P1.4 체크 5 — Phase 1 소스 종료 범위
+고정 head `6a70f8fc60e196709b7c468fb45c1ca6e2b18c4a`, [CI 50474900028](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474900028) SUCCESS, 체크 1 source 19/19 pin exact. GAP01 정적 22/29/8/9 및 18+1+3, GAP02 resource/side-service 선언 분리(P2/P3 actual), GAP03 plan/read-only observe≠execution authority(P3/P8), GAP04 alias/port/kind 보존(P4/P7), GAP05 evidence identity L104/L186(d026de4c9efb85220bded97f4582d20aed1736aa) 및 prior FAIL/NOT_RUN/SKIP 불변. 9 모듈/29그룹/242 의미 Variant 정적 대조, 별도 실제 시험 및 운영·권리 상태 유지. [종료 평가](../P1-CLOSURE.md), [Core E2E 및 LG-06](../../evidence/P1.4/2026-12-19-CORE-E2E.md), [정적 추적](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md). REVIEWED(명시 범위), SOURCE_VERIFIED + TEST_DEFERRED 후보; 원 위험/권리/FAIL 및 P9 NOT_RUN, 운영 NOT_CERTIFIED. 최종 P1.4 통합 게이트 별도.

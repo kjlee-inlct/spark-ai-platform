@@ -90,3 +90,6 @@ SA-03 REVIEWED (P0.6-2의 엔진 공통 helper와 기존 준비 경계). 실제 
 2026-12-19 P1.2 [최종 소스 검토](../../evidence/P1.2/2026-12-19-SOURCE-REVIEW.md): SOURCE_VERIFIED/TEST_DEFERRED, 기존 원본/위험·권리 유지.
 
 2026-12-19 P1.3 [최종 소스 검토](../../evidence/P1.3/2026-12-19-SOURCE-REVIEW.md): CA01 조건부 SGLang synthetic/CA02 vLLM synthetic/CA03 llama.cpp synthetic 만; CA03 audio 및 CA04~08 실제 adapter/런타임 미지원, 18/1/3 선언 보존. SOURCE_VERIFIED + TEST_DEFERRED, CI 50451501706 SUCCESS(234 주요 methods). 원 위험/권리/FAIL 및 실제 운영 NOT_CERTIFIED 유지.
+
+## 2026-12-19 P1.4 체크 5 — Phase 1 소스 종료 범위
+고정 head `6a70f8fc60e196709b7c468fb45c1ca6e2b18c4a`, [CI 50474900028](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50474900028) SUCCESS, 체크 1 source 19/19 pin exact. EngineAdapter L101(354dc50b92df5e41e8ce68c296f0ae0852aeb31e) 10 ops, PluginCatalog L59(b35f19841400042618d5f7e06995da8ad43adc45), 기존 vLLM/llama.cpp 및 제3 synthetic adapter/format, 3 family distinct E2E/identity/plan receipt 및 injected no-effect. 기존 actual service/engine dispatch/pin·prepare 경계 변경 없음. P2 estimate와 actual P3/P4/P8 책임 유지. [종료 평가](../P1-CLOSURE.md), [Core E2E 및 LG-06](../../evidence/P1.4/2026-12-19-CORE-E2E.md), [정적 추적](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md). REVIEWED(명시 범위), SOURCE_VERIFIED + TEST_DEFERRED 후보; 원 위험/권리/FAIL 및 P9 NOT_RUN, 운영 NOT_CERTIFIED. 최종 P1.4 통합 게이트 별도.

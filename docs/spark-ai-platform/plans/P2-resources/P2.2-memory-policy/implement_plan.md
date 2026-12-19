@@ -64,3 +64,6 @@ Child 소스 수용: typed deterministic calculation, exact per-family/scope/uni
 
 ### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
 [원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P2-RESOURCES.md). 기존 engine-specific knob/native/1m/64 및 pool history 유지. P1G-04 단위/assumption/provenance 소비, UMA single-pool 및 기존 fixed/adaptive/profiled pure proposal; 미지원 hybrid/derived/nontext/PLE는 UNKNOWN. MP-01~10 및 기존 회귀 보존, R-03 수치 직접 채택 금지. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
+
+## P1 실제 소스 연계 보완 (2026-12-19)
+[재평가 및 최소 검사 후보](../P1-TO-P2-READINESS.md). ResourceEstimate 14 공통 field/단위/strict uint/UNAVAILABLE None, 선언 ExtensionResourceProfile plan_digest=None 및 exact descriptor/kind/version, validate_extension_resources/match_declared_resource_profile을 재사용. 선언을 측정 또는 plan-bound evidence로 승격 금지, UMA 단일 pool와 cgroup 상한; 중복 합산·추정 금지. 원 체크리스트/시험/권리 유지. 구현·시험 NOT_RUN.
