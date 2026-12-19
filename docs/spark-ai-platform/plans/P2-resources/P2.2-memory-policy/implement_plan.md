@@ -67,3 +67,5 @@ Child 소스 수용: typed deterministic calculation, exact per-family/scope/uni
 
 ## P1 실제 소스 연계 보완 (2026-12-19)
 [재평가 및 최소 검사 후보](../P1-TO-P2-READINESS.md). ResourceEstimate 14 공통 field/단위/strict uint/UNAVAILABLE None, 선언 ExtensionResourceProfile plan_digest=None 및 exact descriptor/kind/version, validate_extension_resources/match_declared_resource_profile을 재사용. 선언을 측정 또는 plan-bound evidence로 승격 금지, UMA 단일 pool와 cgroup 상한; 중복 합산·추정 금지. 원 체크리스트/시험/권리 유지. 구현·시험 NOT_RUN.
+
+2026-12-20 P2.1 실제 소비자 경계 인계(아직 이 child TODO): [구현 근거](../P2.1-resource-observation/CHECK-4-CONSUMER-CONTRACT.md). 독립 required CollectionRequest 및 select_current_sources로 exact source/scope와 freshness 검증, original SourceObservation 보존. pressure_hint UNKNOWN, platform UNKNOWN, CUDA headroom UNKNOWN, raw GPU compute 목록과 exact ownership 결과를 별도 검증. MemAvailable 및 SMI/cgroup/PLE 값을 중복 합산하지 않는다. 압력·GB10·필수 identity/capability 및 reservation view가 부족하면 BLOCKED. 실제 pressure evidence/threshold는 정책·승인별로 확정하며 legacy class/rc0으로 대체하지 않음. 기존 Task ID/범위/검증 게이트 유지, 실제 구현 및 시험은 이 child 착수 후.

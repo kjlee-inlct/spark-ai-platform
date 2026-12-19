@@ -58,6 +58,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_boxmem.py
       - name: Resource 관측 입력 경계 핵심 단위시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_resource*.py' -v
+      - name: Resource 소비자 계약 및 합성 부작용 방지 시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_resource*.py' -v
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

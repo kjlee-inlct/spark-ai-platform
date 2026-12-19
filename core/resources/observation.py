@@ -91,6 +91,10 @@ class ByteValue:
                     and is_id(self.reason), "BYTE_UNAVAILABLE")
 
 
+class PressureHint(StrEnum):
+    UNKNOWN = "UNKNOWN"  # meminfo reports capacity, not an observed pressure state.
+
+
 MEMINFO_KEYS = ("MemTotal", "MemAvailable", "SwapTotal", "SwapFree", "Cached", "Dirty")
 
 
@@ -104,6 +108,11 @@ class HostMemory:
     dirty: ByteValue
     coverage: Coverage
     stamp: ObservationStamp
+
+    @property
+    def pressure_hint(self) -> PressureHint:
+        """No direct pressure observation in the meminfo source; never infer idle."""
+        return PressureHint.UNKNOWN
 
     def __post_init__(self):
         fields = (self.mem_total, self.mem_available, self.swap_total,

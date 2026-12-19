@@ -289,6 +289,27 @@ def current_complete(snapshot: ResourceSnapshot, context: ClockContext,
     return Result(ResultStatus.OK, snapshot)
 
 
+def select_current_sources(snapshot: ResourceSnapshot, required: CollectionRequest,
+                           context: ClockContext, policy: FreshnessPolicy) -> Result[tuple[SourceObservation, ...]]:
+    """Recheck consumer-supplied required scope, not merely the collected scope.
+
+    The consumer independently binds the expected snapshot and requested sources.
+    Return original evidence in required order; no field, platform, capacity,
+    admission, release or ownership inference is made here.
+    """
+    if type(required) is not CollectionRequest or type(snapshot) is not ResourceSnapshot:
+        return _error(ResultStatus.INVALID, "CONSUMER_INPUT")
+    if required.snapshot_id != snapshot.snapshot_id:
+        return _error(ResultStatus.BLOCKED, "CONSUMER_SNAPSHOT")
+    current = current_complete(snapshot, context, policy)
+    if current.status is not ResultStatus.OK:
+        return Result(current.status, issue=current.issue)
+    by_request = {source.request: source for source in snapshot.sources}
+    if any(request not in by_request for request in required.requests):
+        return _error(ResultStatus.BLOCKED, "CONSUMER_SCOPE_MISSING")
+    return Result(ResultStatus.OK, tuple(by_request[request] for request in required.requests))
+
+
 def classify_snapshot_ownership(snapshot: ResourceSnapshot, device_id: str,
                                 authority: AuthoritySnapshot | None,
                                 authority_request: ObservationRequest,
