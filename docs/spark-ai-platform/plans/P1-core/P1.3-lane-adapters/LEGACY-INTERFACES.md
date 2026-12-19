@@ -13,3 +13,5 @@ Python 3.12 stdlib, frozen dataclass/tuple, P1.1 Result/ValidatedRecipe/RecipePr
 - LegacySnapshot(installed, prepared, desired, boot_enabled, pending, process_presence, health, generation, observed_endpoints, identity, source, time) 각 상태 별도 typed PRESENT/ABSENT/UNKNOWN 또는 명시 domain state; no note/empty/damaged/partial prepare 및 mismatched generation 구분. active process/TCP/health/old log/declared port만으로 READY/owner 판정 금지; serving generation은 P3 authority만. raw note/path/secret 원문 저장 금지.
 - compatibility facade는 read-only query/translation만. 기존 CD01~12(install/switch/prepare/foreground/proof/systemd 등)의 부작용 호출을 wrapping하여 observe로 이름만 바꾸지 않는다. no execute/mutate method, 관리 경로 default disabled; 실제 migration MG02~08 및 승인 별도. P08-C02/C03은 P3/P7/P8에서 추가 검증 전 해소 선언 금지.
 
+## 체크 2 실제 구현 경계 (2026-12-19)
+[구현 근거](../../../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md): `load_catalog(reader, expected: SourceProvenance)`로 명시 신뢰 pin을 요구한다. `source_sha`/`source_blob`은 descriptor의 immutable provenance 속성, `target_index` 및 `ca_map`은 생성 후 read-only. 현재 lookup은 선언만, resolver/provider/observation은 다음 체크. 로컬 PASS, exact CI PENDING.

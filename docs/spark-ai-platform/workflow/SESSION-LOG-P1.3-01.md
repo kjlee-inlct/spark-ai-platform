@@ -11,3 +11,6 @@
 ## 2026-12-19 체크 1 마감
 - PR #12 Draft, 착수 head 294b3d21a09cf2b4d5f4c6b004cde291fd401f7f, tree a7af806df42fd206522c433cdf74ca035c8cf591, [CI 50413333895](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50413333895) SUCCESS, policy job 155545016222 step 3~12 SUCCESS; 실제 checkout a0d6b82860d42af4b54f852fa8d454257ee2d518 tree 일치, 128 methods(58/56/14), SA08-F05 guard PASS. 19 Markdown 변경, 삭제 0, 이력 원문 2/2 blob exact. 다음 체크 2 한정 READY(마감 문서 exact CI 및 최신 delta 확인 후).
 - 실제 제품/Fixture/시험 신규 변경 없음. P1.3 체크 1 DONE 1/6, Draft 유지. 체크 2는 마감 문서 exact CI/원격 delta 확인 후 재개.
+
+## 2026-12-19 체크 2 구현
+- 선행 head 234fc8908e1d687f64bb3bb981532b73f8d41a66 / CI 50413491830 SUCCESS, 9/9 pin exact. 체크 2 Catalog/독립 golden 구현·로컬 22+15 PASS, exact PR CI PENDING(1/6 유지). [구현·검증 근거](../evidence/P1.3/2026-12-19-LEGACY-CATALOG.md). 신규 Catalog/golden/단위시험 및 CI 2 step, 기존 레거시 경로 변경 없음. 깊이 fixture 1 FAIL 정정 및 22/22 PASS, 기존 boxmem 15/15 PASS. 다음 exact CI 확인, 체크 3 미착수.

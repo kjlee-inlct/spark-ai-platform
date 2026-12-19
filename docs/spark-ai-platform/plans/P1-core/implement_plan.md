@@ -28,7 +28,7 @@ contracts/RECIPE.md, ENGINE.md; P0 lane map.
 ## 예약 child 상세 계획 (P0.8-5.1 DONE, 계획 범위)
 - [x] [P1.1 Recipe schema/digest](P1.1-recipe-schema/implement_plan.md) — DONE 6/6 산출물 SOURCE_VERIFIED + TEST_DEFERRED, PR #10 MERGED, develop push CI 50158413670 SUCCESS. [최종 평가](P1.1-recipe-schema/FINAL-EVALUATION.md).
 - [x] [P1.2 Engine contract/fixtures](P1.2-engine-contract/implement_plan.md) — DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED, develop CI 50411576964 SUCCESS. [최종 평가](P1.2-engine-contract/FINAL-EVALUATION.md).
-- [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — IN_PROGRESS 1/6, [착수 근거](P1.3-lane-adapters/START-READINESS.md); 다음 체크 2.
+- [ ] [P1.3 Lane compatibility](P1.3-lane-adapters/implement_plan.md) — IN_PROGRESS 1/6, [착수 근거](P1.3-lane-adapters/START-READINESS.md); 체크 2 구현/로컬 PASS, exact CI PENDING.
 - [ ] [P1.4 Core acceptance](P1.4-core-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P1.3 선행.
 실제 child 수용 체크박스이며 계획 완료로 체크하지 않는다. [P1 계획 수용·추적](P1-PLAN-ACCEPTANCE.md) 4/4 child, 29 그룹/10 연산/9 모듈 계획 대조. 다음 -5.2, 후속 -6/-7/-8 재검토 유지. P1 umbrella DONE은 4 child 실제 수용·통합 및 종료 근거 이후, P2 평가 및 READY는 P1.4 책임.
 
