@@ -1,6 +1,6 @@
 # P2.1 — GB10 자원 관측 및 소유권 증거
 
-상태 IN_PROGRESS 2/5 / 체크 2 typed parser 및 합성 reader 완료, 실제 관측 NOT_RUN. Parent P2; P1 전체 소스 수용(SOURCE_VERIFIED 및 이관 기록)·실제 통합/CI 및 P2 READY 선행; P9 전체 시험 선행 요구 아님. SOURCE_ONLY. 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, platform-ci 49662582930 SUCCESS. 예약 branch feat/p2.1-resource-observation, PR 제목 [P2.1] feat: 자원 상태 관측, base develop, 선행 P1.4 PR/SHA/CI 실제 착수 시 확인. 최초 계획 당시 branch/PR 미생성; 실제 branch는 선행 통합 확인 후 생성. [착수 입력](START-READINESS.md).
+상태 IN_PROGRESS 3/5 / 체크 3 freshness/collection 및 exact ownership 완료, 실제 관측 NOT_RUN. Parent P2; P1 전체 소스 수용(SOURCE_VERIFIED 및 이관 기록)·실제 통합/CI 및 P2 READY 선행; P9 전체 시험 선행 요구 아님. SOURCE_ONLY. 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, platform-ci 49662582930 SUCCESS. 예약 branch feat/p2.1-resource-observation, PR 제목 [P2.1] feat: 자원 상태 관측, base develop, 선행 P1.4 PR/SHA/CI 실제 착수 시 확인. 최초 계획 당시 branch/PR 미생성; 실제 branch는 선행 통합 확인 후 생성. [착수 입력](START-READINESS.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — RO-01 정상 bytes/unknown, RO-02 partial/N/A, RO-03 stale/reboot, RO-04 wrong owner/PID reuse, RO-07 partial/timeout, RO-08 side-effect 대표 case 및 변경 관련 필수 안전 검사. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -34,7 +34,7 @@
 | 문서 | SA-04/05 기존 근거/인덱스, 계획/상태/Task/log/라우팅/인계 |
 - [x] P1 실제 수용/통합 및 P2 READY, 최신 source/권리/F02/F11/SA-04/05 및 P1 타입·error/identity 계약 대조.
 - [x] typed fields/source units, bounded parser·scope 및 scripted fake input 구현.
-- [ ] freshness/collection consistency/partial semantics, exact process/container/service/cgroup identity join 및 external protection 구현.
+- [x] freshness/collection consistency/partial semantics, exact process/container/service/cgroup identity join 및 external protection 구현.
 - [ ] P1.2 estimates와 다른 observation port, P2.2/2.3 consumer contract; 합성-only side effect spies 및 RO 핵심 필수 검사, 기존 관련 회귀; 전체 RO variant P9.1/2 이관.
 - [ ] 실제 명령/환경/결과/제한 기록, SA 마감 및 영구 문서 동일 PR에 반영. exact head CI/diff/검토 조건 충족 시 non-force merge, develop CI 확인 후 P2.2.
 
@@ -83,3 +83,5 @@ Child 소스 수용: RO 8그룹 명세·핵심 필수 variant/관련 P1·legacy 
 2026-12-20 최신: 체크 3 부분 A monotonic freshness/수집 일관성·bounded collection 및 swap delta 구현 제출. 입력 head `d9a4944fd6c11d818acfa2077a9cd19c01358749`, [CI 50497767336](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50497767336) SUCCESS; 로컬 40/40 PASS(신규 11 + 기존 29). 공식 2/5 유지, exact PR CI 대기. 다음 부분 B PROC_IDENTITY/expected authority exact join·GPU workload ownership 및 external 보호. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](CHECK-3-FRESHNESS-COLLECTION.md).
 
 2026-12-20 최신: 체크 3 부분 B PROC_IDENTITY 및 GPU 전후 exact OS/P1 generation authority join 구현 제출. 입력 head `2d87ae550b4e833db80c118fb18a4c8d6387cee0`, [CI 50503851346](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50503851346) SUCCESS. 로컬 49/49 PASS(신규 9 + 기존 40), 최초 1 시험 fixture ERROR 정정 후 재실행. external/unknown 보호, 원 stamp/complete scope 및 실제 authority 미검증 경계 유지. 공식 2/5, exact CI 및 코드 검토 후 체크 3 수용; 체크 4 consumer/contract/no-side-effect 후속. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](CHECK-3-OWNERSHIP.md).
+
+2026-12-20 최신: P2.1 체크 3 DONE(합성 freshness/collection·swap delta·GPU exact identity join 및 external/unknown 보호), 3/5, PR #14 Draft. 구현 head `acf538611ec46e25ade0dad9eafa0c891b76ef9f`, tree `d78a32945b90af203f7be7aa092752bc6a8e0edd`, [CI 50504456830](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50504456830) SUCCESS; policy job 155834770935 실제 checkout 543bdc84(merge acf538611ec46e25ade0dad9eafa0c891b76ef9f into develop 63c20c902e263d1190c127bb3590768b971745fa), 필수 steps 3~19 SUCCESS, Resource 49 methods PASS, 선택 2 SKIPPED. 로컬 49/49 PASS, 최초 시험 입력 ERROR 정정 이력 보존. 다음 체크 4 estimate/observation 분리·P2.2/2.3 consumer contract·side-effect spies 및 변경 관련 회귀(마감 head exact CI 확인 후). P2.1 전체 수용 아님, P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, GB10 NOT_RUN, 운영 NOT_CERTIFIED. [근거](CHECK-3-OWNERSHIP.md).

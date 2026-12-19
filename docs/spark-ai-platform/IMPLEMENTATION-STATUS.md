@@ -12,7 +12,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
 | P2 | IN_PROGRESS 0/4 child DONE | [상위](plans/P2-resources/implement_plan.md) |
-| P2.1 | IN_PROGRESS 2/5, 체크 2 typed parser/합성 Reader 완료 | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
+| P2.1 | IN_PROGRESS 3/5, 체크 3 freshness/collection/exact ownership 완료 | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
 | P2.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
@@ -37,3 +37,5 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 2026-12-20 최신: 체크 3 부분 A monotonic freshness/수집 일관성·bounded collection 및 swap delta 구현 제출. 입력 head `d9a4944fd6c11d818acfa2077a9cd19c01358749`, [CI 50497767336](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50497767336) SUCCESS; 로컬 40/40 PASS(신규 11 + 기존 29). 공식 2/5 유지, exact PR CI 대기. 다음 부분 B PROC_IDENTITY/expected authority exact join·GPU workload ownership 및 external 보호. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](plans/P2-resources/P2.1-resource-observation/CHECK-3-FRESHNESS-COLLECTION.md).
 
 2026-12-20 최신: 체크 3 부분 B PROC_IDENTITY 및 GPU 전후 exact OS/P1 generation authority join 구현 제출. 입력 head `2d87ae550b4e833db80c118fb18a4c8d6387cee0`, [CI 50503851346](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50503851346) SUCCESS. 로컬 49/49 PASS(신규 9 + 기존 40), 최초 1 시험 fixture ERROR 정정 후 재실행. external/unknown 보호, 원 stamp/complete scope 및 실제 authority 미검증 경계 유지. 공식 2/5, exact CI 및 코드 검토 후 체크 3 수용; 체크 4 consumer/contract/no-side-effect 후속. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](plans/P2-resources/P2.1-resource-observation/CHECK-3-OWNERSHIP.md).
+
+2026-12-20 최신: P2.1 체크 3 DONE(합성 freshness/collection·swap delta·GPU exact identity join 및 external/unknown 보호), 3/5, PR #14 Draft. 구현 head `acf538611ec46e25ade0dad9eafa0c891b76ef9f`, tree `d78a32945b90af203f7be7aa092752bc6a8e0edd`, [CI 50504456830](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50504456830) SUCCESS; policy job 155834770935 실제 checkout 543bdc84(merge acf538611ec46e25ade0dad9eafa0c891b76ef9f into develop 63c20c902e263d1190c127bb3590768b971745fa), 필수 steps 3~19 SUCCESS, Resource 49 methods PASS, 선택 2 SKIPPED. 로컬 49/49 PASS, 최초 시험 입력 ERROR 정정 이력 보존. 다음 체크 4 estimate/observation 분리·P2.2/2.3 consumer contract·side-effect spies 및 변경 관련 회귀(마감 head exact CI 확인 후). P2.1 전체 수용 아님, P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, GB10 NOT_RUN, 운영 NOT_CERTIFIED. [근거](plans/P2-resources/P2.1-resource-observation/CHECK-3-OWNERSHIP.md).
