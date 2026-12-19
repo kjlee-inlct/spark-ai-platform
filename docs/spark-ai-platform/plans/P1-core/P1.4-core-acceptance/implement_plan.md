@@ -1,6 +1,6 @@
 # P1.4 — Core Acceptance 및 Phase 전환
 
-상태 IN_PROGRESS 1/6 / 체크 1 정적 입력 검토 DONE, 실제 구현·수용 NOT_RUN. [착수 근거](START-READINESS.md). Parent P1; P1.3 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, platform-ci 49660125768 SUCCESS. 예약 branch test/p1.4-core-acceptance, PR 제목 [P1.4] test: Core 수용 시험, base develop, 선행 P1.1~1.3 PR/SHA/CI 착수 시 확인. 실제 branch 생성, PR #13 Draft; 선행 P1.3 MERGED·통합 CI SUCCESS.
+상태 IN_PROGRESS 2/6 / 체크 1~2 DONE, 제품 수용 NOT_RUN. [착수 근거](START-READINESS.md). Parent P1; P1.3 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, platform-ci 49660125768 SUCCESS. 예약 branch test/p1.4-core-acceptance, PR 제목 [P1.4] test: Core 수용 시험, base develop, 선행 P1.1~1.3 PR/SHA/CI 착수 시 확인. 실제 branch 생성, PR #13 Draft; 선행 P1.3 MERGED·통합 CI SUCCESS.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — harness empty/missing/duplicate/failed/skip 및 LG-06 identity mismatch의 핵심 검사, 양 family 최소 계약 smoke 및 no-side-effect, 29 그룹 ID/variant manifest 정적 완전성. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
 
@@ -31,7 +31,7 @@ repo-relative 예정 경로. P1.4 신규 production package 없음.
 | 신규 문서 예정 | docs / spark-ai-platform / audits / P1-CLOSURE.md — 실제 수용/제한/P2 평가 |
 | 문서 | SA-03/07/11 상세·인덱스, task/child/parent/상태/CURRENT/log/라우팅/인계 |
 - [x] 선행 P1.1~1.3 실제 수용/통합/CI, 기준 SHA 및 변경된 API, SA/F/위험/권리 확인. [실제 근거](CHECK-1-INPUT-REVIEW.md).
-- [ ] 독립 manifest/ledger/runner 및 누락/빈 suite/중복/불일치/실패 집계 부정 시험 작성.
+- [x] 독립 manifest/ledger/runner 및 누락/빈 suite/중복/불일치/실패 집계 부정 시험 작성. [실제 검증](../../../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
 - [ ] 두 fixture E2E, read-only legacy provider, LG-06 scope/evidence mismatch, 과거 FAIL/NOT_RUN/SKIP 보존, real side effects 0.
 - [ ] RC11/EA12/LG6 모든 variant manifest, 10연산 × 2 fixture, 9모듈, 22/29/8/9 정적 대조, 핵심 필수 검사 실행 및 실제 count/명령/exit/identity/환경 기록. 전체 실행 P9.1/2 이관.
 - [ ] 실패 시 관련 child/계약/권리 영향, 정정·재검증 또는 BLOCKED. SA 마감 및 P1 실제 종료 보고서.
@@ -75,3 +75,6 @@ SA01-F16→RC-07/LG-03/04, SA01-F25→RC-07/09/EA-03/05/11/12/LG-04, SA04-F10→
 
 
 2026-12-19 **최신:** 체크 2 부분 B 구현 제출: 고정 등록 worker 독립 실행·실측 Assertion/identity/시간·timeout/exit/spy·exclusive JSON report, 로컬 21/21 unittest 및 격리 fixture Git checkout CLI 2/2 PASS. exact PR CI 확인 전 1/6 유지; P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../../../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
+
+
+2026-12-19 **최신:** 체크 2 DONE(독립 manifest/ledger/runner 및 부정 검증), P1.4 2/6. 실제 CI 50458484123 SUCCESS: 21 methods PASS, 별도 CLI 2/2 case·4 assertions·12 spy·0 attempts, Python 3.12.3. 체크 3 두/제3 합성 family E2E 및 LG-06 scope/legacy 한정 READY(마감 exact CI 이후). P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../../../evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).

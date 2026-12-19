@@ -10,7 +10,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 MERGED | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
-| P1.4 | IN_PROGRESS 1/6; PR #13 Draft, 체크 1 DONE | [체크 1 근거](plans/P1-core/P1.4-core-acceptance/CHECK-1-INPUT-REVIEW.md) |
+| P1.4 | IN_PROGRESS 2/6; PR #13 Draft, 체크 1~2 DONE | [체크 2 근거](evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md) |
 | P2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
@@ -64,3 +64,6 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 
 
 2026-12-19 **최신:** 체크 2 부분 B 구현 제출: 고정 등록 worker 독립 실행·실측 Assertion/identity/시간·timeout/exit/spy·exclusive JSON report, 로컬 21/21 unittest 및 격리 fixture Git checkout CLI 2/2 PASS. exact PR CI 확인 전 1/6 유지; P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).
+
+
+2026-12-19 **최신:** 체크 2 DONE(독립 manifest/ledger/runner 및 부정 검증), P1.4 2/6. 실제 CI 50458484123 SUCCESS: 21 methods PASS, 별도 CLI 2/2 case·4 assertions·12 spy·0 attempts, Python 3.12.3. 체크 3 두/제3 합성 family E2E 및 LG-06 scope/legacy 한정 READY(마감 exact CI 이후). P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](evidence/P1.4/2026-12-19-ACCEPTANCE-RUNNER.md).

@@ -17,3 +17,8 @@ Windows Python 3.13.15, 격리 5파일 복사, `PYTHONDONTWRITEBYTECODE=1 python
 
 ## 상태
 체크 2 부분 B 구현 제출, 아직 exact 새 head CI 및 검토 전 공식 1/6. CI 충족 후 체크 2 DONE 및 체크 3 착수. P9 NOT_RUN / 전체 CPU SKIPPED_BY_POLICY / 운영 NOT_CERTIFIED. 실제 제품 E2E·LG-06 및 29그룹 전체 manifest는 체크 3/4 책임, 외부 권리·위험 및 기존 FAIL 변경 없음.
+
+## 원격 실제 검증 및 체크 2 마감
+- 정확 구현 head `ac2af7f4ef39e78bf8b6d608ab5ee36fadc54864`, tree `ddc503b31361ca4349dc85ac576f436914c6b74f`, [platform-ci 50458484123](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50458484123) completed SUCCESS, policy job 155692349887 step 3~18 SUCCESS. 실제 PR checkout `07a8b366b9d0820b81e920f1ccfd5d0621160dbb`, tree `ddc503b31361ca4349dc85ac576f436914c6b74f`, base e026fa869a3dad9a4bd9fc50b6a67772f03c9bc5: CLI가 직접 Git 조회 및 clean 재확인, exact implementation tree. Ubuntu/Python 3.12.3, step 14 Ran 21 tests in 0.548s / OK; step 15 SOURCE_ONLY status=PASS cases=2/2, run 1daf35ac414d4457a9743436352e29b2, assertions=4, spy_observations=12, spy_attempts=0, exit 0. 기존 Recipe 58/Engine 56/교차 14/Legacy unit 44/contract 12/registry 35/boxmem 15 = 234 methods, 별도 34 methods, 기존 revision 검사 SUCCESS. 선택적 jobs skipped. 로컬 합성 fixture와 PR checkout 결과 구분.
+- 변경 13/13 파일 원격 내용 exact, 신규 test-only runner/test, ledger 수정 및 기존 CI 추가 step만 비문서 변경, production/legacy/source ledger 수정 0. 리뷰: fixed registrations, independent expected digest, 실제 attempt count와 미관측 구분, child timeout/reap, report exclusive, no arbitrary manifest imports/commands. Audit hook은 OS sandbox가 아니며 전체 제품 경로에 대한 무부작용 증거가 아님. 실제 제품의 금지 효과 spy는 체크 3 별도. P9 원 29 그룹 및 221+LG-06 variant 실행 미발생, 합성 HARNESS 2개를 제품 PASS로 승격 금지.
+- **체크 2 DONE**, P1.4 2/6, 다음 체크 3. 본 마감 문서 head CI는 별도 확인, PR Draft 유지. 운영/실기/권리·위험 및 이전 FAIL 불변.
