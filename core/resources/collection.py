@@ -16,6 +16,9 @@ from .host_parsers import (parse_cache, parse_cgroup, parse_filesystem, parse_pl
 from .observation import Coverage, HostMemory, SourceKind
 from .observation_ports import ObservationReader, ObservationRequest, RawObservationBatch
 from .parsers import parse_meminfo
+from .ownership import (AuthoritySnapshot, ProcIdentityInventory, ProcPhase, WorkloadInventory,
+                        classify_ownership, parse_proc_identity, proc_scope)
+from .gpu_observation import is_gpu_id
 
 _MAX_REQUESTS = 32
 # Immutable registry and explicit typed output boundary.
@@ -24,13 +27,15 @@ _PARSERS = (
     (SourceKind.SWAP_COUNTERS, parse_swap_counters, SwapCounters),
     (SourceKind.DEVICE, parse_device, DeviceObservation),
     (SourceKind.GPU_PROCESSES, parse_gpu_processes, GpuProcessInventory),
+    (SourceKind.PROC_IDENTITY, parse_proc_identity, ProcIdentityInventory),
     (SourceKind.CGROUP, parse_cgroup, CgroupObservation),
     (SourceKind.FILESYSTEM, parse_filesystem, StorageObservation),
     (SourceKind.PLE_META, parse_ple, PleObservation),
     (SourceKind.CACHE_META, parse_cache, CacheObservation),
 )
 ObservationValue = (HostMemory | SwapCounters | DeviceObservation | GpuProcessInventory |
-                    CgroupObservation | StorageObservation | PleObservation | CacheObservation)
+                    CgroupObservation | StorageObservation | PleObservation | CacheObservation |
+                    ProcIdentityInventory)
 
 
 def _parser(source):
@@ -282,3 +287,24 @@ def current_complete(snapshot: ResourceSnapshot, context: ClockContext,
             return _error(ResultStatus.STALE if verdict.state is FreshnessState.STALE
                           else ResultStatus.UNKNOWN, verdict.reason)
     return Result(ResultStatus.OK, snapshot)
+
+
+def classify_snapshot_ownership(snapshot: ResourceSnapshot, device_id: str,
+                                authority: AuthoritySnapshot | None,
+                                authority_request: ObservationRequest,
+                                context: ClockContext, policy: FreshnessPolicy) -> Result[WorkloadInventory]:
+    """Join only source-bound observations from the requested snapshot; no live authority."""
+    if type(snapshot) is not ResourceSnapshot or not is_gpu_id(device_id):
+        return _error(ResultStatus.INVALID, "OWNERSHIP_SNAPSHOT")
+    current = current_complete(snapshot, context, policy)
+    if current.status is not ResultStatus.OK:
+        return Result(current.status, issue=current.issue)
+    keyed = {(item.request.source, item.request.scope_id): item for item in snapshot.sources}
+    gpu = keyed.get((SourceKind.GPU_PROCESSES, device_id))
+    before = keyed.get((SourceKind.PROC_IDENTITY, proc_scope(device_id, ProcPhase.BEFORE)))
+    after = keyed.get((SourceKind.PROC_IDENTITY, proc_scope(device_id, ProcPhase.AFTER)))
+    if gpu is None or before is None or after is None:
+        return _error(ResultStatus.UNKNOWN, "OWNERSHIP_SCOPE_MISSING")
+    return classify_ownership(gpu.value, before.value, after.value, authority, authority_request,
+                              context, policy, gpu_request=gpu.request,
+                              before_request=before.request, after_request=after.request)
