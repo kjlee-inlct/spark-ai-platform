@@ -89,5 +89,5 @@ These are initial names and sequential dependencies within each phase; prior pha
 
 P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 head `3dabd44f1915f3802c4427c09845b5f2086f40b9` / [PR CI 50480457305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480457305) SUCCESS; develop `63c20c902e263d1190c127bb3590768b971745fa`, tree `cd740e817e6c65edf1fd340e0e1644928c4f2f43`, [push CI 50480555464](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480555464) SUCCESS, policy job 155761491853. 실제 checkout/tree/base exact; 필수 검사·31 integration methods·HARNESS CLI 2/2 (4 assertions, 12 spy/0 attempts) SUCCESS. P2.1 READY/IN_PROGRESS 0/5, 신규 구현·관측·시험 NOT_RUN; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 
-- P2.1 실제 branch `feat/p2.1-resource-observation` 생성, develop 기준. Draft PR 생성 예정; 실제 번호 확인 후 기재.
+- P2.1 실제 branch `feat/p2.1-resource-observation` 생성, develop 기준. PR #14 Draft(실제 번호 확인).
 - [이전 P1 종료 시 전체 매핑 및 PR 이력 원문](TASK-BRANCH-PR-MAP-HISTORY-P1-FINAL.md) (입력 63c20c902e263d1190c127bb3590768b971745fa, 동일 디렉터리 exact 보존). 위 canonical reservation/rules 유지.

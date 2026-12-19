@@ -39,7 +39,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
-| [ ] | P2.1 | Resource observation | IN_PROGRESS | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md) | `feat/p2.1-resource-observation` | 0/5; 착수 준비, Draft PR 생성 예정 |
+| [ ] | P2.1 | Resource observation | IN_PROGRESS | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md) | `feat/p2.1-resource-observation` | 0/5; 착수 준비, PR #14 Draft |
 | [ ] | P2.2 | Memory policy and unified accounting | TODO | P2.1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md) | `feat/p2.2-memory-policy` | Reserved |
 | [ ] | P2.3 | PLE, ATS, storage and reservation/release | TODO | P2.2 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md) | `feat/p2.3-ple-storage` | Reserved |
 | [ ] | P2.4 | Fake GB10 resource acceptance | TODO | P2.3 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md) | `test/p2.4-resource-acceptance` | Reserved |
