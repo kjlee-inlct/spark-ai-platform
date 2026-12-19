@@ -17,7 +17,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.7 | P1 technical scope and acceptance | DONE | P0.6 | [plan](docs/spark-ai-platform/plans/P0.7-p1-scope/implement_plan.md) | `docs/p0.7-p1-scope` | #8 MERGED; 7/7 |
 | [x] | P0.8 | Phase 0 closure and P1–P9 execution planning | DONE | P0.7 | [plan](docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md) | `docs/p0.8-phase-closure` | PR #9 MERGED; DONE 16/16 |
 | [x] | P1 | Recipe and engine adapters | DONE | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/implement_plan.md) | `feat/p1-core` | 4/4 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED·push CI SUCCESS |
-| [ ] | P2 | GB10 resource manager | IN_PROGRESS | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/implement_plan.md) | `feat/p2-resources` | P2.1 착수 준비, 0/4 child DONE |
+| [ ] | P2 | GB10 resource manager | IN_PROGRESS | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/implement_plan.md) | `feat/p2-resources` | P2.1 체크 3 완료(3/5), 0/4 child DONE |
 | [ ] | P3 | Runtime and orchestration | TODO | P2 | [plan](docs/spark-ai-platform/plans/P3-orchestration/implement_plan.md) | `feat/p3-orchestration` | Umbrella; child PRs planned |
 | [ ] | P4 | Gateway and protocols | TODO | P3 | [plan](docs/spark-ai-platform/plans/P4-gateway/implement_plan.md) | `feat/p4-gateway` | Umbrella; child PRs planned |
 | [ ] | P5 | Registry and Forge | TODO | P4 | [plan](docs/spark-ai-platform/plans/P5-registry/implement_plan.md) | `feat/p5-registry` | Umbrella; child PRs planned |
