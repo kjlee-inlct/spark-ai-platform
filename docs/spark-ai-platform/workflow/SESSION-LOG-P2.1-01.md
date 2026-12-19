@@ -9,3 +9,5 @@
 2026-12-19 최신: 체크 2 부분 A 구현 제출(typed byte fields/meminfo/raw port), 로컬 9/9 PASS; exact PR CI 대기. 공식 1/5 유지. 다음 부분 B SMI/device/ATS/cgroup/storage/PLE 및 scripted fake reader. P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](../plans/P2-resources/P2.1-resource-observation/CHECK-2-OBSERVATION-FOUNDATION.md).
 
 2026-12-19 체크 2 부분 A 검토 보완: 구현 head `478dffbf8df84c79e570dc74d2e37dd865d66696` [CI 50484756265](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50484756265) SUCCESS. 계약 대조 중 실패 조회가 diagnostic OK로 표시되는 경계를 발견하여 NOT_SUPPORTED→UNSUPPORTED, MALFORMED→INVALID, FAILED→FAILED, timeout/denied/cancelled→UNKNOWN 및 value=None으로 정정. 합성 9/9 로컬 재시험 PASS, 정정 head CI 별도 확인. 공식 1/5, 부분 B 미완료.
+
+2026-12-19 최신: 체크 2 부분 B1 GPU/SMI·ATS/compute-process 관측 및 scripted reader 구현 제출. 입력 head `7d0b1b8b38e3031c2535ec172d349bf64f7cdee5`, CI 50484861245 SUCCESS; 격리 로컬 합성 20/20 PASS(신규 11, 기존 9). 공식 1/5 유지, exact PR CI 대기. 다음 B2 swap/cgroup/filesystem/PLE 및 나머지 typed 입력, 체크 3 freshness/identity 후속. 실제 GB10/운영 NOT_CERTIFIED, P9 NOT_RUN. [근거](../plans/P2-resources/P2.1-resource-observation/CHECK-2-GPU-AND-READER.md).
