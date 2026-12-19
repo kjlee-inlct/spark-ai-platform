@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "record_kind": "P2.1_RO_TRANSFER_INVENTORY_INDEX",
-  "state": "TEST_DEFERRED_SOURCE_CHECKPOINT_4_ACCEPTED_FINAL_REVIEW_PENDING",
+  "state": "TEST_DEFERRED_SOURCE_VERIFIED_PENDING_PR_INTEGRATION",
   "source_repo": "kjlee-inlct/spark-ai-platform",
   "source_commit": "5e4f134a4c9c4150f58b1756e323415f47803398",
   "source_tree": "e915d91a5e0a4736b1cc2ca48db8db54f2e2236d",
-  "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/CHECK-4-CONSUMER-CONTRACT.md",
+  "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/FINAL-EVALUATION.md",
   "original_group_count": 8,
   "transfer_variant_records": 80,
   "counts": {

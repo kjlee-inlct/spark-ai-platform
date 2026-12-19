@@ -35,3 +35,5 @@ Studio의 기존 MIT 고지 및 파일별/전이 의존성 G1/G2/G6 확인 필�
 LINKED_WITH_LIMITATIONS. 실제 upstream 포팅/실기/동시 예약·삭제 없음. 신규 parser, estimator, ledger proposal 및 harness는 INDEPENDENT/N/A 원본 동일 구현; 위 소스/분석은 요구/회귀 참조. -7에서 범위·의미·권리·시험 전수 검증, 구현 전 최신 delta 확인. P2 actual SOURCE_VERIFIED/READY 미판정.
 
 2026-12-17 P0.8-7 B2: [원본·분석 재검증 및 보충 줄](../../P0.8-phase-closure/SOURCE-VERIFICATION-P2.md). 접근 가능한 정확 blob/줄 확인. R-03 404 UNKNOWN 및 실제 권리/시험 제한 유지. VERIFIED_WITH_LIMITATIONS, 실제 NOT_RUN.
+
+2026-12-20 P2.1 소스 수용 증거 [최종 평가](FINAL-EVALUATION.md), 5/5 SOURCE_VERIFIED/TEST_DEFERRED; 5 기존 Alzeo blob 정확 유지, 실제 신규 권리 포팅 없음. P2.2/P2.3 후속 실제 구현 검토 및 기존 권리/위험/승인 조건 불변, P9 및 실제 GB10 NOT_RUN. PR #14 통합 확인 별도.

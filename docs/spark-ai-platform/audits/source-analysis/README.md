@@ -110,3 +110,5 @@
 2026-12-19 체크 5 DONE(Phase 1 소스 종료 평가, SA-03/07/11, 원본/실패·위험·권리·29/242 이관 대조), P1.4 5/6. 입력 CI 50474900028 SUCCESS(31 integration methods 및 기존 필수 검사); 평가 문서 exact CI 후 체크 6 P2 계획 평가/최종 통합. P9 NOT_RUN, 운영 NOT_CERTIFIED. SA-03/07/11 상세 및 [P1 종료 평가](../P1-CLOSURE.md). 기존 분석/원본 경계 보존, 실제 운영 수용 아님.
 
 2026-12-19 P2.1 체크 1: [현재 head 소스·호출자·계승 판단](../../plans/P2-resources/P2.1-resource-observation/CHECK-1-INPUT-REVIEW.md), 입력 c44dac25e78e890cfeb86a728b7f71da36aad8eb. SA04-F01/02/03/06/09/11/15, SA05-F03/F04 기존 근거/위험 유지. 신규 typed observation 독립 합성 계층, 기존 실행/표시 기능 KEEP, 실제 권한/실기/시험 NOT_RUN.
+
+2026-12-20 P2.1 소스 수용: [최종 평가](../../plans/P2-resources/P2.1-resource-observation/FINAL-EVALUATION.md), 입력 `cdf24cd0d6a8466b87b42c7a87b015487e1e41ea`, CI 50505591647 SUCCESS. SA04-F01/02/03/06/09/11/15·SA05-F03/F04 연결, 기존 caller KEEP 및 신규 read-only 합성 typed observer/소유권 증거 확인. RO-01~08 80 variant TEST_DEFERRED, 기존 위험/권리/운영 미확인 원문 유지. P2.1 SOURCE_VERIFIED, 실제 P2.1 통합/GB10/운영 검증과 구분.

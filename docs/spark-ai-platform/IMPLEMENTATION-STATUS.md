@@ -11,8 +11,8 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
-| P2 | IN_PROGRESS 0/4 child DONE | [상위](plans/P2-resources/implement_plan.md) |
-| P2.1 | IN_PROGRESS 4/5, 체크 4 소비자 계약·합성 부작용 방지/P9 이관 완료 | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
+| P2 | IN_PROGRESS 1/4 child DONE (P2.1 통합 확인 대기) | [상위](plans/P2-resources/implement_plan.md) |
+| P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 통합 확인 대기 | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
 | P2.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
@@ -43,3 +43,5 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 2026-12-20 최신: 체크 4 부분 A 소비자가 독립적으로 지정한 exact scope 관측 재검증, P1 estimate 구분, pressure_hint UNKNOWN 및 23 spy 부작용 방지 시험·좁은 CI selector 추가. 입력 head `83420d5704530e74da1e65d172172955cf2940a0`, CI 50504714398 SUCCESS. 로컬 49/49 unit + 7/7 contract PASS; 이번 head의 Linux CI 및 관련 회귀 확인 후 RO-01~08 정식 P9.1/2 이관/체크 4 수용. 공식 3/5, Draft 유지, 실제 GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](plans/P2-resources/P2.1-resource-observation/CHECK-4-CONSUMER-CONTRACT.md).
 
 2026-12-20 최신: P2.1 체크 4 DONE, 4/5. 구현 head `5e4f134a4c9c4150f58b1756e323415f47803398`, tree `e915d91a5e0a4736b1cc2ca48db8db54f2e2236d`, [CI 50505266877](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505266877) SUCCESS, policy job 155837289238, 실제 checkout 53549117/tree exact. Resource 49 unit + 7 narrow contract PASS, 23 API spies 0 calls, 기존 관련 회귀 및 필수 steps 3~20 SUCCESS. RO-01~08 8 group/80 의미 변형(64/16) TEST_DEFERRED, P9 NOT_RUN. 다음 체크 5 최종 SOURCE_VERIFIED/TEST_DEFERRED·SA/PR review 및 통합 조건; 4/5 Draft, 마감 head CI 확인 후 재개. 전체 CPU SKIPPED_BY_POLICY, 실제 GB10 NOT_RUN, 운영 NOT_CERTIFIED. [이관 근거](plans/P2-resources/P2.1-resource-observation/TRANSFER-AND-CONSUMER-HANDOFF.md).
+
+2026-12-20 최신: P2.1 5/5 DONE (SOURCE_VERIFIED + TEST_DEFERRED; PR #14 통합 확인 대기). 입력 `cdf24cd0d6a8466b87b42c7a87b015487e1e41ea`, [CI 50505591647](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505591647) SUCCESS, policy job 155838294277 실제 checkout f4272842/tree exact, 49 unit+7 contract PASS, 필수 steps 3~20 성공. 원본 blob/SA/권리/80 variant 이관 검토 완료. 최종 head exact CI 및 Git 통합 조건 충족 후 한국어 merge, develop CI 확인 후 P2.2 조건부 READY. P9 NOT_RUN/GB10 NOT_RUN/운영 NOT_CERTIFIED. [평가](plans/P2-resources/P2.1-resource-observation/FINAL-EVALUATION.md).

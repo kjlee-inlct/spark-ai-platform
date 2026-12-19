@@ -1,6 +1,6 @@
 # Master task checklist
 
-P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED, PR #10 MERGED·통합 CI SUCCESS; SOURCE_ONLY). P1.2 DONE 6/6 (PR #11 MERGED·CI SUCCESS). P1.3 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED; PR #12 MERGED·통합 CI SUCCESS). P1/P1.4 DONE(4/4, 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #13 MERGED·통합 CI SUCCESS), P2.1 IN_PROGRESS 4/5. [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
+P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED, PR #10 MERGED·통합 CI SUCCESS; SOURCE_ONLY). P1.2 DONE 6/6 (PR #11 MERGED·CI SUCCESS). P1.3 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED; PR #12 MERGED·통합 CI SUCCESS). P1/P1.4 DONE(4/4, 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #13 MERGED·통합 CI SUCCESS), P2.1 DONE 5/5 (SOURCE_VERIFIED/TEST_DEFERRED, PR #14 통합 확인 대기). [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.
 
@@ -17,7 +17,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.7 | P1 technical scope and acceptance | DONE | P0.6 | [plan](docs/spark-ai-platform/plans/P0.7-p1-scope/implement_plan.md) | `docs/p0.7-p1-scope` | #8 MERGED; 7/7 |
 | [x] | P0.8 | Phase 0 closure and P1–P9 execution planning | DONE | P0.7 | [plan](docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md) | `docs/p0.8-phase-closure` | PR #9 MERGED; DONE 16/16 |
 | [x] | P1 | Recipe and engine adapters | DONE | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/implement_plan.md) | `feat/p1-core` | 4/4 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED·push CI SUCCESS |
-| [ ] | P2 | GB10 resource manager | IN_PROGRESS | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/implement_plan.md) | `feat/p2-resources` | P2.1 체크 4 완료(4/5), 0/4 child DONE |
+| [ ] | P2 | GB10 resource manager | IN_PROGRESS | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/implement_plan.md) | `feat/p2-resources` | P2.1 DONE 5/5, 1/4 child DONE (통합 확인 대기) |
 | [ ] | P3 | Runtime and orchestration | TODO | P2 | [plan](docs/spark-ai-platform/plans/P3-orchestration/implement_plan.md) | `feat/p3-orchestration` | Umbrella; child PRs planned |
 | [ ] | P4 | Gateway and protocols | TODO | P3 | [plan](docs/spark-ai-platform/plans/P4-gateway/implement_plan.md) | `feat/p4-gateway` | Umbrella; child PRs planned |
 | [ ] | P5 | Registry and Forge | TODO | P4 | [plan](docs/spark-ai-platform/plans/P5-registry/implement_plan.md) | `feat/p5-registry` | Umbrella; child PRs planned |
@@ -39,7 +39,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
-| [ ] | P2.1 | Resource observation | IN_PROGRESS | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md) | `feat/p2.1-resource-observation` | 4/5; 체크 4 소비자 계약·합성 부작용 방지/P9 이관 완료, PR #14 Draft |
+| [x] | P2.1 | Resource observation | DONE | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md) | `feat/p2.1-resource-observation` | 5/5; SOURCE_VERIFIED/TEST_DEFERRED, PR #14 통합 확인 대기 |
 | [ ] | P2.2 | Memory policy and unified accounting | TODO | P2.1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md) | `feat/p2.2-memory-policy` | Reserved |
 | [ ] | P2.3 | PLE, ATS, storage and reservation/release | TODO | P2.2 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md) | `feat/p2.3-ple-storage` | Reserved |
 | [ ] | P2.4 | Fake GB10 resource acceptance | TODO | P2.3 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md) | `test/p2.4-resource-acceptance` | Reserved |

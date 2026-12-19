@@ -18,3 +18,5 @@
 - RO-07: [11개](../../../../../tests/manifest/p9/p2.1-ro-transfer-07.json)
 - RO-08: [10개](../../../../../tests/manifest/p9/p2.1-ro-transfer-08.json)
 정적 등록 점검: 8/8 원 ID, 80/80 qualified keys 중복 없음, 참조 fixture/test 모두 index pin 존재, 64+16=80, 모든 P9 결과 NOT_RUN 및 selector/argv 미확정(P9_TO_RESOLVE). P9 독립 expanded selector/fixture별 ID·합격 조건, 120s per-case 및 전체 stage deadline/실제 환경 검증은 원장 계약에 따라 별도 구현·실행. P9.3 실제 hardware 승인/시험은 별도. 기존 권리/FAIL/NOT_RUN 보존. 이관 상태 TEST_DEFERRED; P2.1 전체 SOURCE_VERIFIED 판정은 체크 5.
+
+2026-12-20 최신: P2.1 5/5 DONE (SOURCE_VERIFIED + TEST_DEFERRED; PR #14 통합 확인 대기). 입력 `cdf24cd0d6a8466b87b42c7a87b015487e1e41ea`, [CI 50505591647](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505591647) SUCCESS, policy job 155838294277 실제 checkout f4272842/tree exact, 49 unit+7 contract PASS, 필수 steps 3~20 성공. 원본 blob/SA/권리/80 variant 이관 검토 완료. 최종 head exact CI 및 Git 통합 조건 충족 후 한국어 merge, develop CI 확인 후 P2.2 조건부 READY. P9 NOT_RUN/GB10 NOT_RUN/운영 NOT_CERTIFIED. [평가](FINAL-EVALUATION.md).
