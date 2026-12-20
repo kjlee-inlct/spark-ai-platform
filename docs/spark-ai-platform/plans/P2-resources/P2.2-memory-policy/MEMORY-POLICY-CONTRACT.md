@@ -2,6 +2,8 @@
 
 [대표 계획](implement_plan.md) / [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md) / [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md). 2026-12-16 설계 제안(당시 구현/시험 NOT_RUN). 현재 합성 자료형 및 계산 구현 근거: [부분 A](CHECK-2-ARITHMETIC-IDENTITY.md), [부분 B](CHECK-2-COMPONENT-ACCOUNTING.md). 세 정책/실제 소비 계약은 후속 구현. 외부 보고 숫자와 합성 예는 운영 설정 아님. 기존 [RESOURCE](../../../contracts/RESOURCE.md) v0 의미를 구체화하되 기존 계약 원문 변경 없음. 최종 signature/실제 경로는 선행 구현 및 P2.3/P3 교차 검토로 확정.
 
+**2026-12-20 사용자 정정:** 본 상세 계약은 합성 설계 후보이며 전체 독립 구성 구현을 자동 승인하지 않는다. [기존 메모리 관리 구조 재평가 및 HOLD](SOURCE-FIRST-ARCHITECTURE-HOLD.md) 선행. 원본 실제 caller/남는 차이/참고 재사용을 검증 후 필요한 부분만 채택한다. 이전 검증 범위·실패/권리/운영 게이트는 보존.
+
 ## 1. 자료형 및 경계
 Python 3.12 stdlib, immutable dataclass/tuple, P1 Result/ValidationIssue, ResourceEstimate, ExpectedIdentity, P2.1 ResourceValue/ResourceSnapshot/FreshnessVerdict. bytes/tokens/slots/basis_points/ns를 혼합하지 않음. bytes 0..2^63-1, bool/float/coercion 거부, checked add/mul/ceil_div/align, overflow INVALID; 0은 검증된 값, unknown은 None+reason. GPU fraction은 basis_points 0..10000 일반 표현, 실제 엔진별 유효 범위 별도; vLLM positive 등 P1 규칙 유지. MB/GB vs MiB/GiB 명시, Decimal/fractional bits는 유리수 또는 정수 분자/분모로 처리하고 상한 올림. 사용자의 context/native/slots/max_num_seqs를 암묵 변환하지 않는다.
 - MemoryPolicy(mode FIXED/ADAPTIVE/PROFILED, policy_digest, version, required_fields, supported_arch, os_reserve_bytes, pressure_floor_bytes, margin_bytes, margin_bp, max_age_policy, exclusive, scope, approval_ref). 모든 required bound 명시, synthetic scope vs actual 분리, 실제 정책 임계값 미확정. reserve/margin의 목적과 중복 관계 기록.

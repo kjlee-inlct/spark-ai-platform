@@ -69,3 +69,5 @@ P1.3 Flash profile.concurrency=None/partial 그대로, builtin serve의 default 
 
 ## SR-03 D — 전체 Lane 계승 범위 정정 (2026-12-20)
 [SA-04 전수 원본/현 구현 대조](../../../audits/source-analysis/SA-04-P2.2-ALL-LANE-MEMORY.md). 7 engine family/22 Lane/29 Target, A~C 4 Lane/12 Target 선언만 연결, 17 Target/4 side 미연결. 원본 22/22 installer/unit 행 blob 동일, 엔진 자체 미지원 아님. D1~D5 범위와 R-01/R-02/R-03 선택/제외를 등록하고 전수 boundary 시험 및 기존 lifecycle 선별 60 PASS, CI 50583928261 SUCCESS. 공식 2/5 유지. 다음 D1부터 기존 구현의 필요한 부분만 EXTEND, P9/GB10 NOT_RUN.
+
+2026-12-20 사용자 정정(위 D1 자동 재개보다 우선): [원본 메모리 구조 재평가 및 HOLD](SOURCE-FIRST-ARCHITECTURE-HOLD.md). Alzeo의 실제 preflight/pool/fit/floor 기존 호출 경로 보존; 신규 P2.2 선언/합성 함수 실제 제품 caller 미확인. 신규 투영률을 수용 기준에서 제거, D1~D5 자동 구현 보류 및 기존 정책 CI 보호. 다음 원본의 실제 차이 및 필요한 개선 선정.

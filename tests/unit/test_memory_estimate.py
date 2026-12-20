@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from core.compatibility.legacy_catalog import DeclarationSource, SourceProvenance, load_catalog
-from core.compatibility.legacy_profiles import ProfileSource, ProfileSourcePin
+from core.compatibility.legacy_profiles import ProfileSource, ProfileSourcePin, resolve_target
 from core.contracts.engine import PlanScope, digest
 from core.contracts.recipe import INT_MAX, ResultStatus
 from core.resources.freshness import FreshnessPolicy
@@ -41,11 +41,11 @@ class OriginalRecipeMemoryTests(unittest.TestCase):
         return resolve_legacy_memory_input(self.catalog, self.sources if sources is None else sources,
                                            self.pins, target, mode, memory_class)
 
-    def test_whole_original_catalog_memory_projection_boundary(self):
-        """SR-03 A~C의 제한을 전체 원본 catalog에서 드러낸다.
+    def test_original_target_support_is_independent_of_memory_projection(self):
+        """원본 29 Target 보존과 격리된 P2 선언 투영을 별개로 확인한다.
 
-        UNSUPPORTED는 신규 P2 입력 경계의 잔여 작업이며 원본 Lane 미지원이 아니다.
-        후속 연결 시 해당 범위를 명시적으로 확대하고 이 회귀를 갱신한다.
+        투영되지 않은 원본 Target은 제품 결함이나 자동 확장 요구가 아니다.
+        기존 실제 caller의 차이·필요성이 검증될 때만 투영 범위를 바꾼다.
         """
         connected_lanes = {"27b", "flash", "flash-local", "flash-unsloth"}
         connected, pending, side = 0, 0, 0
@@ -58,6 +58,9 @@ class OriginalRecipeMemoryTests(unittest.TestCase):
                     side += 1
             for target in lane.targets:
                 with self.subTest(target=target, engine=lane.engine_family):
+                    original = resolve_target(target, self.catalog)
+                    self.assertEqual(original.status, ResultStatus.OK, original.issue)
+                    self.assertEqual(original.value.descriptor.lane_id, lane.lane_id)
                     result = self.resolve(target)
                     if lane.lane_id in connected_lanes:
                         self.assertEqual(result.status, ResultStatus.OK, result.issue)

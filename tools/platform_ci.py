@@ -1,6 +1,7 @@
 """Spark AI Platform의 경량 검증. 외부 서비스나 운영 자원을 사용하지 않는다."""
 import argparse
 import ast
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,32 @@ ENTRY = ("AGENTS.md", "agent.md", "rules.md", "task.md", "CLAUDE.md", "GEMINI.md
 LINK = re.compile(r"\]\((?!https?:|mailto:|#|/)([^)#\s]+)(?:#[^)\s]*)?\)")
 ROW = re.compile(r"^\| \[[ x]\] \|")
 TASK = re.compile(r"^(?:P\d+(?:\.\d+)*|GOV-\d+)$")
+
+# P2.2 원본/신규 구조 중복 재평가가 승인될 때까지 D1~D5 확장을 보류한다.
+# 기준: 2e0553282be7af4613a9c34b9b353afe4d9b9e94.
+# 해제는 실제 기존 caller/차이/재사용/회귀 근거의 검토 후 이 정책 자체를 명시적으로 변경한다.
+P22_HELD_BLOBS = {
+    "core/compatibility/legacy_profiles.py": "c584f1058d23a383c7b4bff3a4e8a9e7e6ca5251",
+    "core/resources/memory_estimate.py": "3059c9ad2c9148fca0e801b4886b760367b628ac",
+    "core/resources/memory_types.py": "5f417b497580dd6dd1db92a1efa123048f3529f4",
+    "tests/fixtures/p1/legacy/profile-pins.json": "77cbd5acf91c0d2e29a7d9ee729af0903730f930",
+}
+P22_RESOURCE_PATHS = frozenset((
+    "core/resources/__init__.py",
+    "core/resources/collection.py",
+    "core/resources/fake_reader.py",
+    "core/resources/freshness.py",
+    "core/resources/gpu_observation.py",
+    "core/resources/gpu_parsers.py",
+    "core/resources/host_observation.py",
+    "core/resources/host_parsers.py",
+    "core/resources/memory_estimate.py",
+    "core/resources/memory_types.py",
+    "core/resources/observation.py",
+    "core/resources/observation_ports.py",
+    "core/resources/ownership.py",
+    "core/resources/parsers.py",
+))
 
 
 def git(root, *args):
@@ -101,6 +128,34 @@ def validate(root, names):
     return sorted(set(errors))
 
 
+def validate_source_review_hold(root, names, held=P22_HELD_BLOBS,
+                                resource_paths=P22_RESOURCE_PATHS):
+    """SOURCE_ONLY 보류 경계: 기존 파일 변경/삭제 및 신규 자원 모듈 추가 차단.
+
+    Git blob identity는 기준 소스의 정확한 일치 확인용이다. 이 검사는
+    설계 적합성이나 권한을 자동 인증하지 않으며 CI 자체의 변경은 검토 대상이다.
+    다른 기존 자원 관측 파일의 독립적인 수정은 차단하지 않는다.
+    """
+    errors = []
+    known = set(names)
+    for name, expected in held.items():
+        if name not in known:
+            errors.append(f"P2.2 원본 계승 재평가 보류: 보호 경로 누락 {name}")
+            continue
+        try:
+            raw = (root / name).read_bytes()
+        except OSError:
+            errors.append(f"P2.2 원본 계승 재평가 보류: 읽기 실패 {name}")
+            continue
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+        if blob != expected:
+            errors.append(f"P2.2 원본 계승 재평가 보류: 보호 경로 변경 {name}")
+    for name in sorted(known):
+        if name.startswith("core/resources/") and name not in resource_paths:
+            errors.append(f"P2.2 원본 계승 재평가 보류: 신규 자원 경로 {name}")
+    return errors
+
+
 def syntax(root, names, base):
     if base and re.fullmatch(r"[0-9a-f]{40}", base) and base != "0" * 40:
         changed = set(git(root, "diff", "--name-only", "-z", base, "HEAD").split("\0"))
@@ -125,7 +180,7 @@ def main():
     if args.syntax:
         syntax(ROOT, names, args.base)
         return 0
-    errors = validate(ROOT, names)
+    errors = validate(ROOT, names) + validate_source_review_hold(ROOT, names)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

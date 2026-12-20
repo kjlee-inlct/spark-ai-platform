@@ -36,3 +36,5 @@ R-01 = hasso5703/alzeo (계승 기반); R-02 = TheAwaken1/Spark-Studio (확장 �
 원본·참조 프로젝트가 가진 현장 피드백/실기 경험과 기존 소스/시험을 활용해 불필요한 자체 설계와 시험 위험을 줄인다. 그러나 UPSTREAM_REPORTED(원본 주장), SOURCE_REVIEWED(정적 검토), SYNTHETIC_ONLY, SOURCE_BACKED_TEST, PRODUCT_CALLER_CONNECTED, 실제 현 플랫폼 시험 결과를 분리한다. 원본 테스트의 존재만으로 실행 PASS로 기록하지 않으며, 참조 구현의 현장 경험은 현재 GB10/엔진 버전/모델/이미지 조합의 인증을 대체하지 못한다. 코드 재사용의 위험 저감 효과와 통합 검증을 함께 확보한다. 일반 Task는 기존 경량 CI·변경 관련 필수 회귀·안전/권리/Git gate 유지, 전체 CPU/GB10/운영 인증은 기존 P9 및 승인 정책대로 이관한다.
 
 현재 적용: [P1~P2.2 재평가](../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md). 과거 완료/실패/판정 및 체크박스는 보존하고 실제 결함만 좁은 정정 PR로 회수한다. 현재 Task에서 순차적으로 필요한 연결부터 진행한다.
+
+2026-12-20 사용자 정정: 실제 기존 caller와 권한을 먼저 특정하고 원본 또는 참고 구현으로 충족되지 않는 차이가 확인된 경우에만 EXTEND/ADAPT/NEW를 진행한다. 별도 추상화의 모든 Target 투영, 합성 모드·추가 시험 수는 원본 계승 진척률이 아니다. 중복 또는 실제 소비자 부재 시 [보류 및 해소 절차](AUTONOMOUS-DEVELOPMENT.md) 적용. R-01/02/03 선택·권리·검증 및 실제 caller 연결 기준 유지.
