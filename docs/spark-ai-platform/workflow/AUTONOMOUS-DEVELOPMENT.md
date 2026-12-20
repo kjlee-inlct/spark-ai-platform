@@ -71,5 +71,7 @@ P0.8에서 상세 계획을 완성하더라도 실제 구현 결과, 의존성, 
 #### 3.1.2 수용 및 Phase 전환
 실제 diff와 위 판단을 대조하여 기존 기능 누락·중복 책임·단순 선언과 실제 연결 미검증을 분리한다. 관련 기존 회귀 및 필수 안전 시험을 유지하고 기존 완료/실패/수용 조건·권리·P9 실행 정책을 보존한다. Phase 전환 2절의 기능/호환/보안 평가에 포함. 명시적 호환 변경은 ADR·migration·승인 근거가 필요하다. [P1.2 5R 중간 재평가](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)는 최초 적용으로, 후속 모든 child에 적용한다.
 
+2026-12-20 보완: 원본 동일 blob/기능 보존, SYNTHETIC_ONLY(합성 입력), SOURCE_BACKED_TEST(실제 고정 원본 input을 소비하는 격리 시험), PRODUCT_CALLER_CONNECTED(실제 기존 caller 연결) 및 연결 DEFERRED를 구분하여 기록한다. 위 구분은 증거 수준 설명이며 기존 DONE/SOURCE_VERIFIED/TEST_DEFERRED 상태를 덮어쓰지 않는다. 원본 데이터/함수 재사용은 실제 호출·입력/출력과 회귀 근거로 증명하며, 신규 contract-only 기능은 기존 호출점이 없는 이유 및 연결 책임·해소 조건을 명시한다. 실제 운영 변경은 별도 승인 전 금지. 기존 코드의 일괄 폐기·신규 모듈 무조건 유지 모두 기본안이 아니다. [P1~P2.2 실제 재평가](../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md).
+
 ## 4. 2026-12-16 구현 우선 전환의 구체화
 [구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)이 P1~P8 수용 시험의 실행 시점을 조정한다. 현재 Phase SOURCE_VERIFIED 및 이관 기록, 실제 통합 CI, 다음 계획/권리/승인 충족 시 READY(개발 착수) 가능. 이전 전체 수용 시험 요구는 P9로 연결, 필수 최소 검사/관련 결함/권리 차단은 유지. P8→P9 전환에서 원 시험 목록/상태/승인·복구·환경 및 이관 완전성을 대조한다. 실제 실기/운영/Release 준비도는 별도. P9 이후 실제 인증 범위만 VERIFIED/CERTIFIED.

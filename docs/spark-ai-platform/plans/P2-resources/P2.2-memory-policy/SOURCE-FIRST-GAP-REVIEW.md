@@ -15,6 +15,9 @@
 | lanes/engine-preflight.sh, systemd/qwen38-flash-launch.sh.template | 외부 사용/잔여 감지와 기존 start floor | KEEP/EXTEND. 기존 호출/실제 서비스 변경 금지. 분리된 managed admission 소비 경계에서 P2.1 exact 관측 및 P2.2 차단 사유 검토; rc0/대기 종료 자체는 안전 증거 아님. |
 | core/resources/memory_types.py / memory_estimate.py | 신규 typed bound, phase/overlap/margin 계산 | NEW의 최소 필요 부분은 유지 가능: 원본에 동일한 single-pool phase upper bound 조합 없음. 그러나 현재 caller는 합성 시험 중심이며 실제 기존 recipe/profile를 공급받는 경로가 없음. 원본 계승 연결 검증 전 확장 범위 동결. |
 
+## P1~P2.2 누적 구현 후속 재평가
+P1.1~P2.2 전체 실제 변경 파일 및 대표 원본/시험 blob 비교와 재사용·중복 후보·독립 기능 분류는 [종합 평가 및 SR 추적](../../../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md)으로 확장했다. 아래 체크 3 재개 조건을 유지하며 SR-03 source-backed recipe/profile 연결부터 순차 수행한다. P1/P2.1 기존 합격 이력 유지, 영향 받은 결함은 기존 Git 정책으로 추적 수정한다.
+
 ## 체크 3 재개 조건 (CHANGE_REQUIRED → READY)
 1. 실제 원본 recipe/템플릿/target에서 기존 parser 및 P1.3 profile 경로를 통한 읽기 전용 입력 흐름을 trace. 원본이 가진 native 생략, 64/1m, quantization, SGLang pool page/ceiling 의미를 보존. 최소 변경 위치와 함수/caller를 확정하고, 필요 근거 없는 신규 module/manager/engine registry 금지.
 2. 원본 대표 target의 실제 선언을 테스트 fixture로 소비하는 hermetic source-level 연결 시험(원본/고정 SHA 및 provenance 확인, 실행·다운로드 없음). 기존 class/recipe/target 설정 결과와 기대값 일치 및 변경된 값/unknown 차단을 함께 입증. 기존 provider가 합성에 한정될 때 이를 운영 Recipe로 표시하지 않음.

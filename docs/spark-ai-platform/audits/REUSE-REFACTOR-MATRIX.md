@@ -44,3 +44,6 @@
 
 ## 2026-12-18 실제 구현과 연결
 기존 PATH_ONLY 및 P0.4 후보 이력 보존. [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md)의 기능별 actual source/호환/재사용 결정 및 [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에 연결. 안전·권리 미충족은 KEEP으로 승격하지 않는다.
+
+## 2026-12-20 실제 누적 구현 재평가
+[P1~P2.2 실제 코드/원본/호출·시험 대조 및 재사용 분류](P1-P2.2-SOURCE-REUSE-REASSESSMENT.md): 기존 합성 수용 보존, 중복 후보/TEST_ONLY/원본 연결 보완 SR-01~06을 기존 Task에서 추적. 본 초기 후보 표의 안전·권리 조건 유지.
