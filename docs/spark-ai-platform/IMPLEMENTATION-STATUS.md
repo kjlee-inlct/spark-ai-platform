@@ -13,7 +13,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
 | P2 | IN_PROGRESS 1/4 child DONE (P2.2 2/5) | [상위](plans/P2-resources/implement_plan.md) |
 | P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
-| P2.2 | IN_PROGRESS 2/5, 체크 3 원본 연결 CHANGE_REQUIRED; SR-03 부분 A 원본 27B 연결 구현/로컬 검증, CI 및 잔여 소비 경로 대기 | [재평가](audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md) |
+| P2.2 | IN_PROGRESS 2/5, 체크 3 원본 연결 CHANGE_REQUIRED; SR-03 부분 A CI SUCCESS; 참고 ADAPT 후보 재평가, 잔여 소비 경로 대기 | [재평가](audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md) |
 | P2.3~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 

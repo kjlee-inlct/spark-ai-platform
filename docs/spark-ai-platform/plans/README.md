@@ -1,6 +1,6 @@
 # Implementation plans
 
-Each task has a stable folder and implement_plan.md. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. P0.7 defines P1 technical scope; expand each later phase plan separately in P0.8-5.1~5.9 (16 total P0.8 checkpoints) before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
+Each task has a stable folder and implement_plan.md. 모든 신규/기존 Task 확장에는 [참고 코드 재사용·ADAPT 규약](../workflow/REFERENCE-REUSE-STANDARD.md)을 적용한다. [Master checklist](../../../task.md) is authoritative for task status; plans contain work steps, outputs and acceptance evidence. P0.7 defines P1 technical scope; expand each later phase plan separately in P0.8-5.1~5.9 (16 total P0.8 checkpoints) before P1 starts, preserving IDs and dependencies; refine affected plans against current evidence before each child implementation.
 
 - [P0.1 — Foundation and Git baseline](P0.1-foundation/implement_plan.md)
 - [P0.2 — Source inventory and history parity](P0.2-inventory/implement_plan.md)

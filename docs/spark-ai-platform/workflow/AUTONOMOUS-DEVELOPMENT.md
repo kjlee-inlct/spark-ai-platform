@@ -62,6 +62,8 @@ P0.8에서 상세 계획을 완성하더라도 실제 구현 결과, 의존성, 
 2026-12-18 사용자 지시: Alzeo 기존 소스 및 제품 기능이 개발 출발점이며 Spark Studio/Orchestration Stack은 선택적 참고·채택 대상이다. [ADR-0001](../adr/ADR-0001-ALZEO-BASE.md), [UPSTREAM-POLICY](../UPSTREAM-POLICY.md), [D-03](../research/decisions/SOURCE-REUSE-CANDIDATES.md), [재사용 매트릭스](../audits/REUSE-REFACTOR-MATRIX.md)의 기존 결정을 실행한다. 신규 시스템을 만든 뒤 원본을 이식하는 방식, 동등 기능 중복 구축, 무조건적인 복사는 기본안이 아니다.
 
 #### 3.1.1 Task 착수 전
+[원본·참고 코드 재사용 및 ADAPT 규약](REFERENCE-REUSE-STANDARD.md) 필수(2026-12-20). 확장도 실제 참고 코드를 우선 사용하고 ADAPT 원본/target/수정·제외/권리·시험을 특정한다.
+
 1. 실제 현재 head/통합/계승 기준선과 R-01~03 고정 비교 근거를 확인한다. 해당 기능의 기존 파일/함수/실제 caller, 데이터/상태/실행 권한, 공개 ID/설정 및 기존 시험을 먼저 확인한다. 기존 SA/R/C/D/F 및 위험/권리 근거 재사용; 필요한 차이만 분석.
 2. 참고 저장소의 동일/유사 기능과 차이를 비교한다. 기존 충족/결함/누락/추가 요구를 분리하고 미확인은 UNKNOWN. 파일명/계획만으로 기존 구현 부재 또는 지원 완료를 판단하지 않는다.
 3. 기능 단위 KEEP(유지), REUSE(기존 구현 활용), REFACTOR(호환 구조 개선), EXTEND(기능 확장), ADAPT/ADOPT(권리 확인 선별 반영), NEW(기존으로 충족 불가), DEFER/REJECT/BLOCKED/UNKNOWN를 선택하고 이유를 기록한다. 원본 commit delta 분류 정책과 별개이며 기존 기록을 덮어쓰지 않는다.

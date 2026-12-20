@@ -42,3 +42,5 @@ R-03 전체 원본 접근/신규 권리 확인·원문 감사 및 실제 재사�
 
 ## 5. 검증 상태
 입력 CI [50187592149](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50187592149), policy job 154776264750: steps 3–9 SUCCESS, Recipe 48 tests OK; step 10 Engine 46 중 동일 mock setup 1 FAIL(AssertionError: dynamic import), 11/12 skipped. 새 문서 head의 CI는 별도 확인. 실제 Engine/운영 NOT_RUN/NOT_CERTIFIED.
+
+2026-12-20 후속 [P1~P2.2 참고 코드 ADAPT 재평가](../../../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md): 당시 공개 R-03 404는 유지되는 관측이지만 운영자 보존 pin의 선별 원문 읽기는 성공하였다. 최신 기술 비교의 정확 함수/blob/시험·적용 상태는 P1/P2 상세와 [보존 상태](../../../workflow/UPSTREAM-ARCHIVE-STATUS.md) 참조. 기존 5R의 권리 제한 및 실패/검증 이력은 보존.

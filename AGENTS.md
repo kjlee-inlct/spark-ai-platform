@@ -35,3 +35,5 @@ Task 종료 상태 문서를 반드시 해당 Task PR의 최종 head에서 갱�
 
 ## 원본 계승·개선·확장 우선 (2026-12-18)
 Spark AI Platform은 Alzeo의 기존 구현을 기술적 기반으로 하는 독립 관리 프로젝트이며 greenfield 재개발이 아니다. 기존 소스를 우선 유지·재사용·개선·확장하고 Spark Studio와 Orchestration Stack의 장점을 권리/안전 확인 후 선별 반영한다. 모든 구현 Task는 [원본 계승 우선 절차](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)의 착수·수용 판단을 거친다. 실제 파일/함수/caller/기존 시험 및 P0 SA/R/C/D/F 근거를 먼저 확인하고 기능별 재사용·차이·NEW 필요성을 기록한다. 별도 중복 관리자/실행 경로/registry/기능을 기본안으로 삼지 않는다. 기존 기능과 승인/권리/안전·단일 Runtime·회귀 조건 유지. CURRENT의 재평가 보류 우선.
+
+2026-12-20 사용자 보강: [원본·참고 코드 재사용 및 ADAPT 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 필수. 모든 확장은 Alzeo와 두 참고 저장소의 실제 검증 가능한 코드·시험을 우선 탐색하여 KEEP/REUSE/ADAPT/EXTEND/NEW 순으로 판단한다. ADAPT 원본 repo@SHA/path/blob/함수, target/caller, 수정·제외 로직, 권리·시험 근거/상태를 명시한다. 적합한 코드가 없거나 정당한 차이가 있을 때만 NEW; 원본 시험의 존재 또는 보고값을 현 플랫폼 PASS로 승격하지 않는다.
