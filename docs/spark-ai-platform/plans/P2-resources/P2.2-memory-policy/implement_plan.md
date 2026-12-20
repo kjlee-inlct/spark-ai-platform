@@ -1,6 +1,6 @@
 # P2.2 — GB10 메모리 정책 및 자원 회계
 
-상태 IN_PROGRESS 2/5 / SOURCE_ONLY 체크 2 완료; [착수 입력](START-READINESS.md). 합성 기반 소스/시험 부분 구현; 실제 실기 NOT_RUN. 선행 P2.1 SOURCE_VERIFIED/이관 register/통합 CI 및 P1 전체 소스 수용. 입력 89b684f81067336096bc28d0e1bd8ff926f57580 / platform-ci 49676815393 SUCCESS. 예약 branch feat/p2.2-memory-policy, PR [P2.2] feat: 메모리 정책, base develop, 실제 P2.1 PR/HEAD 확인 후 시작. 이번 구현 branch 최신 develop에서 생성, PR #15 Draft 생성 확인.
+상태 IN_PROGRESS 2/5 / SOURCE_ONLY 체크 2 합성 계산 완료; 체크 3 CHANGE_REQUIRED(원본 연결 재점검); [보완 근거](SOURCE-FIRST-GAP-REVIEW.md); [착수 입력](START-READINESS.md). 합성 기반 소스/시험 부분 구현; 실제 실기 NOT_RUN. 선행 P2.1 SOURCE_VERIFIED/이관 register/통합 CI 및 P1 전체 소스 수용. 입력 89b684f81067336096bc28d0e1bd8ff926f57580 / platform-ci 49676815393 SUCCESS. 예약 branch feat/p2.2-memory-policy, PR [P2.2] feat: 메모리 정책, base develop, 실제 P2.1 PR/HEAD 확인 후 시작. 이번 구현 branch 최신 develop에서 생성, PR #15 Draft 생성 확인.
 
 ## 1. 목적 및 범위
 [상위 P2](../implement_plan.md), [P2.1 관측 계약](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P1.2 엔진 계약](../../P1-core/P1.2-engine-contract/implement_plan.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [F01/F02](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [R-01](../../../research/repositories/ALZEO-ANALYSIS.md), [R-02](../../../research/repositories/SPARK-STUDIO-ANALYSIS.md), [R-03](../../../research/repositories/ORCHESTRATION-STACK-ANALYSIS.md).
@@ -27,16 +27,16 @@
 |---|---|
 | 신규 | core/resources/memory_types.py — immutable policy/profile/demand/budget/result |
 | 신규 | core/resources/memory_estimate.py — checked component arithmetic, fixed/adaptive/profiled dispatch |
-| 신규 | core/resources/memory_accounting.py — single-pool budget, pending liability, pressure/ownership constraints |
-| 신규 | core/resources/memory_policy.py — pure evaluate, proposal, reasons/identity; no mutable ledger |
-| 신규 | core/resources/admission_ports.py — read-only reservation view + proposal types; P2.3/P3에서 갱신·최종 수용 계약 대조 |
+| 후보(원본 연결 검토 후 확정) | core/resources/memory_accounting.py — single-pool budget, pending liability, pressure/ownership constraints |
+| 후보(원본 연결 검토 후 확정) | core/resources/memory_policy.py — pure evaluate, proposal, reasons/identity; no mutable ledger |
+| 후보(원본 연결 검토 후 확정) | core/resources/admission_ports.py — read-only reservation view + proposal types; P2.3/P3에서 갱신·최종 수용 계약 대조 |
 | 기존 확인 | core/contracts/engine.py 및 P2.1 관측 타입/포트(실제 선행 구현 후 경로 확인), 기존 lanes/registry/dashboard/launcher 유지 |
 | 신규 | tests/unit/test_memory_estimate.py, test_memory_accounting.py, test_memory_policy.py; tests/contract/test_memory_policy_contract.py |
 | 신규 | tests/fixtures/p2/memory/ — synthetic profile/config/observation/reservation view 및 edge cases |
 | 문서 | SA-04/05 및 F01/F02, P2.3/3.1~3.3 소비 계약, 시험 이관 register, 상태/로그 |
 - [x] 최신 P2.1/P1 실제 소스 수용/통합, source/rights/F01/F02/SA-04/05, profile/estimate/identity 단위 대조. 기존 ledger/authority 변경 금지. [검토 근거](CHECK-1-INPUT-REVIEW.md).
 - [x] typed policy/demand/profile key, finite checked arithmetic/rounding 및 component lifetime/overlap 처리. [부분 A](CHECK-2-ARITHMETIC-IDENTITY.md) / [부분 B](CHECK-2-COMPONENT-ACCOUNTING.md) 구현 및 exact CI 수용 완료.
-- [ ] Fixed/Adaptive/Profiled 계산 및 unsupported/unknown, typed engine knobs와 no silent fallback 구현.
+- [ ] Fixed/Adaptive/Profiled 계산 및 unsupported/unknown, typed engine knobs와 no silent fallback 구현. [원본 계승 보완 게이트](SOURCE-FIRST-GAP-REVIEW.md): 기존 recipe/legacy profile/boxmem/lifecycle 소비 및 관련 회귀를 우선 검증한 뒤 최소 확장. 신규 독립 mode 계층 선행 금지.
 - [ ] single pool budget/pressure/ownership/pending liability, 순수 admission proposal 및 deadline/identity binding 구현. P2.3 storage/ledger/release, P3 durable authority 포트 대조.
 - [ ] 핵심 필수 검증, 시험 자산/명세와 P9 이관 register; 실제 명령/환경/rc/ID/근거, SA 마감, 소스 수용, 동일 PR 상태 갱신. exact CI/검토/권리/충돌 충족 후 non-force merge/develop CI, P2.3 착수.
 

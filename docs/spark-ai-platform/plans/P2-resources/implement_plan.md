@@ -27,7 +27,7 @@ contracts/RESOURCE.md; memory/ATS and storage audits.
 
 ## 예약 child 상세 계획 (P0.8-5.2 부분 A/B/C/D)
 - [x] [P2.1 Resource observation](P2.1-resource-observation/implement_plan.md) — DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED; PR #14 MERGED/CI SUCCESS.
-- [ ] [P2.2 Memory policy](P2.2-memory-policy/implement_plan.md) — 체크 2 완료 IN_PROGRESS 2/5; P2.1 실제 통합/CI 확인. [상세 계약](P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md).
+- [ ] [P2.2 Memory policy](P2.2-memory-policy/implement_plan.md) — 체크 2 합성 완료 IN_PROGRESS 2/5; 체크 3 CHANGE_REQUIRED [원본 연결 보완](P2.2-memory-policy/SOURCE-FIRST-GAP-REVIEW.md); P2.1 실제 통합/CI 확인. [상세 계약](P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md).
 - [ ] [P2.3 PLE/ATS/storage](P2.3-ple-storage/implement_plan.md) — 계획 작성, 구현 TODO; P2.2 선행. [PLE/저장소](P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md).
 - [ ] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P2.3 선행. [P2 계획 수용·추적](P2-PLAN-ACCEPTANCE.md).
 실제 수용 체크박스이며 계획 완료로 체크하지 않는다. P2.1 typed observation/ownership/freshness 및 RO-01~08 후보, P2.2 estimate/accounting, P2.3 storage/reservation/release, P2.4 전체 수용 및 P3 계획 평가. P1 ResourceEstimate와 actual/fake ResourceSnapshot 분리. P3 단일 mutation authority. P2.2 fixed/adaptive/profiled, single UMA pool, read-only reservation view 및 memory-only proposal. MP 10그룹 후보, 핵심 필수 검사 유지/전체 P9 이관. P2.3 artifact/FS/ATS 및 pure reservation/release, PS8/RL5 후보, P3 durable single authority, 최소 필수 검사/전체 P9 이관. P2.4 RA8, 31 원+8=39 그룹, fake harness 및 최소 검사/이관, P3 계획 평가. -5.2 DONE(계획 범위); 실제 P2/child TODO. 후속 -5.3/-5.9/-6/-7/-8 교차 검토 유지.
