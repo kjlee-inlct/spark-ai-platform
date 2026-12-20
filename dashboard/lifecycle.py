@@ -848,15 +848,35 @@ def pool_key(unit: str, target: str | None) -> str:
     return f"{unit}:pool:{target or 'unknown'}"
 
 
-def record_pool(history: dict, unit: str, target: str | None, pool: int,
+def pool_tokens(value: object) -> int | None:
+    """A reported positive integer token count, not a bool or a rounded float."""
+    if isinstance(value, str):
+        value = value.strip()
+        if not value.isascii() or not value.isdecimal():
+            return None
+        try:
+            value = int(value)
+        except ValueError:
+            return None
+    return value if type(value) is int and value > 0 else None
+
+
+def _pool_samples(history: dict, key: str) -> list[int]:
+    """Ignore invalid persisted samples without changing the history on read."""
+    values = history.get(key)
+    if not isinstance(values, list):
+        return []
+    return [n for value in values if (n := pool_tokens(value)) is not None]
+
+
+def record_pool(history: dict, unit: str, target: str | None, pool: object,
                 keep: int = 12) -> dict:
-    """Append one boot's KV pool, ignoring the zero an engine reports before ready."""
-    if not pool or pool <= 0:
+    """Append one boot's KV pool, ignoring missing or invalid counts."""
+    n = pool_tokens(pool)
+    if n is None:
         return history
     key = pool_key(unit, target)
-    lst = list(history.get(key, []))
-    lst.append(int(pool))
-    history[key] = lst[-keep:]
+    history[key] = (_pool_samples(history, key) + [n])[-keep:]
     return history
 
 
@@ -868,7 +888,8 @@ def pool_shortfall(pinned: int | None, served: int | None) -> str | None:
     life. That is the one thing a pin cannot fix on its own, so it is said out loud."""
     # SGLang aligns the pin down to its page (64 tokens, or 128 with the c128 layout):
     # 190,000 serves as 189,952, and that is the pin honoured, not a shortfall.
-    if not pinned or not served or served >= pinned - 128:
+    pinned, served = pool_tokens(pinned), pool_tokens(served)
+    if pinned is None or served is None or served >= pinned - 128:
         return None
     return (f"KV pool {served:,} is short of the {pinned:,} pinned in the launcher: something "
             f"held memory when the engine profiled. A restart on a quiet box restores it.")
@@ -876,12 +897,12 @@ def pool_shortfall(pinned: int | None, served: int | None) -> str | None:
 
 def pool_spread(history: dict, unit: str, target: str | None) -> dict | None:
     """min/max/last/n for a target's recorded pools, or None below two boots."""
-    lst = [int(x) for x in history.get(pool_key(unit, target), []) if x]
+    lst = _pool_samples(history, pool_key(unit, target))
     if len(lst) < 2:
         return {"n": len(lst), "last": lst[-1]} if lst else None
     lo, hi = min(lst), max(lst)
     return {"n": len(lst), "last": lst[-1], "min": lo, "max": hi,
-            "spread_pct": round((hi - lo) * 100.0 / hi, 1)}
+            "spread_pct": round((hi - lo) * 100 / hi, 1)}
 
 
 # ── Wedge detection: health says yes, generation says no ────────────────────

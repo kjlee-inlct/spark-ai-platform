@@ -4696,10 +4696,10 @@ def collect_lifecycle():
                 # from the engine_info collector: at this instant that cache holds either
                 # the boot's connection errors (so nothing was recorded, 4 boots in 5 on
                 # 2026-09-03) or the previous engine's facts (so the wrong pool would be).
-                served_pool = 0
+                served_pool = None
                 try:
-                    served_pool = int((engine_server_info(timeout=8)
-                                       or {}).get("max_total_num_tokens") or 0)
+                    served_pool = lc.pool_tokens((engine_server_info(timeout=8)
+                                                  or {}).get("max_total_num_tokens"))
                 except Exception:  # noqa: BLE001 (a slow first answer is not worth a crash here)
                     pass
                 history = lc.record_pool(history, unit, booted, served_pool)

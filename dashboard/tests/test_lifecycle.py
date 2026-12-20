@@ -2285,6 +2285,38 @@ class PoolHistory(unittest.TestCase):
         for bad in (0, -1, None):
             self.assertEqual(lc.record_pool(h, "u", "fp8", bad), {})
 
+    def test_pool_history_ignores_invalid_samples_without_modifying_read(self):
+        key = lc.pool_key("u", "fp8")
+        history = {key: [400000, None, "bad", True, 0, -1, 2.5, "420000", {}]}
+        original = list(history[key])
+        self.assertEqual(lc.pool_spread(history, "u", "fp8"),
+                         {"n": 2, "last": 420000, "min": 400000,
+                          "max": 420000, "spread_pct": 4.8})
+        self.assertEqual(history[key], original)
+
+    def test_invalid_series_cannot_crash_or_pollute_another_target(self):
+        key = lc.pool_key("u", "fp8")
+        other = lc.pool_key("u", "stock")
+        for bad in (None, 123, "123", {"x": 5}):
+            with self.subTest(value=bad):
+                h = {key: bad, other: [777]}
+                self.assertIsNone(lc.pool_spread(h, "u", "fp8"))
+                self.assertEqual(lc.record_pool(h, "u", "fp8", 500),
+                                 {key: [500], other: [777]})
+
+    def test_record_uses_only_exact_positive_integer_tokens(self):
+        key = lc.pool_key("u", "fp8")
+        h = {key: [400, "bad", True, -2, "420"]}
+        for bad in (True, False, 1.5, 2.0, "1.5", "bad", {}, [], None, -1):
+            with self.subTest(value=bad):
+                self.assertEqual(lc.record_pool({}, "u", "fp8", bad), {})
+        self.assertEqual(lc.record_pool(h, "u", "fp8", "500", keep=2),
+                         {key: [420, 500]})
+
+    def test_zero_or_negative_only_has_no_spread(self):
+        h = {lc.pool_key("u", "fp8"): [0, -1, "0", "-2"]}
+        self.assertIsNone(lc.pool_spread(h, "u", "fp8"))
+
     def test_record_and_spread(self):
         h = {}
         for p in (863398, 893479, 913334):
@@ -2324,6 +2356,11 @@ class PoolShortfall(unittest.TestCase):
         self.assertIsNone(lc.pool_shortfall(190000, 190000))
         self.assertIsNone(lc.pool_shortfall(190000, 189952))  # page alignment is not a shortfall
         self.assertIsNone(lc.pool_shortfall(189952, 249408))
+
+    def test_invalid_pool_does_not_report_a_false_shortfall(self):
+        for bad in (True, -1, 1.5, "invalid"):
+            with self.subTest(value=bad):
+                self.assertIsNone(lc.pool_shortfall(190000, bad))
 
     def test_below_the_pin_names_both_numbers(self):
         msg = lc.pool_shortfall(190000, 150016)

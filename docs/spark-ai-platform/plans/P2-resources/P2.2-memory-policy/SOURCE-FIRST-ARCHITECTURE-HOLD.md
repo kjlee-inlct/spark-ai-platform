@@ -66,3 +66,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 첫 실제 차이 부분 해소: [원본 preflight 회계 결함](CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md). 원본 `orphan_gib`의 미측정→0 오판 재현, 기존 대기/거부 경로에 한정한 R-01 EXTEND(새 모듈 없음). R-02 직접 재조회 및 R-03 기존 고정 근거 비교, 외부 복사 없음. 위 해소 체크리스트 전체 미완료; D1~D5 HOLD/공식 2/5 유지. 다음 남은 기존 guard/fit/pool 실제 차이 및 합성 구조별 유지·축소·이관 판단.
 
 2026-12-20 기존 guard 후속 보완: [GPU remnant 사용량 UNKNOWN 구분](CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md#후속-gpu-remnant-사용량-unknown-구분-2026-12-20). 실제 기존 remnant 판정 재사용, 알려진 외부/GPU side Lane 비차단 유지, 독립 구조 추가 없음. 다음 기존 pool/fit/floor 및 합성 산출물 유지·축소·이관 판단. 구조 보류 및 전체 체크리스트 미완료.
+
+2026-12-20 원본 Pool 이력 재평가 부분 완료: [실제 caller/결함/검증](CHECK-3-ORIGINAL-POOL-HISTORY.md). 기존 Lane/Target별 KV token 이력·편차·pin 진단 KEEP/REUSE, 입력 검증만 EXTEND. prelaunch byte bound 아님; Profiled upper bound UNKNOWN. 신규 이력 관리자 불필요. 다음 fit/floor 및 합성 산출물 유지·축소·이관 판단, D1~D5 HOLD/2/5 유지.
