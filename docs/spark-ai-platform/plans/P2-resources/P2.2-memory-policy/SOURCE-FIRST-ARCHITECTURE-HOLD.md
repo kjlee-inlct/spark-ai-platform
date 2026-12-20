@@ -72,3 +72,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 [원본 Fit/Floor 재평가](CHECK-3-ORIGINAL-FIT-FLOOR.md): 기존 Fit/Floor 실제 경로 보강: invalid pool 및 lane 불일치 자동 조정 차단, MemAvailable 단위·값 검증. 로컬 Lifecycle+Cockpit 328/328 PASS, 원본 fit script OK; exact CI 대기. 다음 합성 구조별 유지·축소·이관 판단. D1~D5 HOLD/2/5 유지.
 
 2026-12-20 [합성 산출물 개별 분류](CHECK-3-SYNTHETIC-DISPOSITION.md): 동결 유지, 기존 CLI Pool 입력 검증 보강, 다음 실제 proxy/fit 잔여 경계 및 계약 정합화. 공식 2/5·D1~D5 HOLD.
+
+2026-12-20 사용자 재강조: [확장 선행 및 중간 운용 호환성 불변조건](../../../workflow/REFERENCE-REUSE-STANDARD.md) 적용. 기존 Alzeo의 완성된 기본 운용 경로는 P2.2 및 후속 Task의 진행 중에도 유지해야 한다. 신규 합성 타입·정책으로 기존 엔진의 기본 실행을 차단하지 않으며, proxy/fit 등 다음 확장도 3개 참조 코드 원문/시험 비교 선행. D1~D5 HOLD/체크 3 CHANGE_REQUIRED/2/5 유지.

@@ -48,3 +48,6 @@ Alzeo 계승 기준선 d4d82c196e378133670f1c8825537845974c0ce5 및 기존 이�
 
 ## 2026-12-18 계승 우선 결정 실행 보강
 기존 ACCEPTED_DESIGN 유지. 독립 프로젝트는 별도 저장소·거버넌스이며 greenfield 구현이 아니다. 기존 Lane/Installer/Runtime/Proxy/Registry/Cockpit/시험 및 실제 caller를 개발 시작점으로 삼고 원본 안전 결함은 정정한다. R-02/R-03 선별 채택/독립 확장과 권리 게이트 유지. [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md), [5R](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md). 기존 완료/권리/운영 제한 불변.
+
+## 2026-12-20 중간 운용 호환성 및 확장 참조 우선
+기존 ACCEPTED_DESIGN 유지. Alzeo는 완성된 운용 기반이며 각 공개 Commit 체크포인트·Task PR·통합 상태에서 기존 지원 범위, 설치/전환/실행/복구, Proxy/client/UI, 설정·데이터 호환 및 단일 권한을 보존한다. 미완성 신규 기능은 기존 경로의 필수 의존성으로 만들지 않는다. 모든 확장도 R-01/R-02/R-03 실제 참고 원문/시험을 설계 전에 비교해 최소 REUSE/ADAPT/EXTEND를 선택한다. [구현 및 검증 불변조건](../workflow/REFERENCE-REUSE-STANDARD.md). 실제 운영 인증·전환·배포는 별도 승인 및 검증이며 본 결정은 운영 승인 아님.

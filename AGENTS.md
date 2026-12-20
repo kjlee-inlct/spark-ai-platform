@@ -39,3 +39,5 @@ Spark AI Platform은 Alzeo의 기존 구현을 기술적 기반으로 하는 독
 2026-12-20 사용자 보강: [원본·참고 코드 재사용 및 ADAPT 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 필수. 모든 확장은 Alzeo와 두 참고 저장소의 실제 검증 가능한 코드·시험을 우선 탐색하여 KEEP/REUSE/ADAPT/EXTEND/NEW 순으로 판단한다. ADAPT 원본 repo@SHA/path/blob/함수, target/caller, 수정·제외 로직, 권리·시험 근거/상태를 명시한다. 적합한 코드가 없거나 정당한 차이가 있을 때만 NEW; 원본 시험의 존재 또는 보고값을 현 플랫폼 PASS로 승격하지 않는다.
 
 2026-12-20 사용자 정정: 실제 기존 제품 caller/권한 및 남는 기능 차이의 검토 없이 신규 독립 계층·모든 Target 투영부터 구현하지 않는다. [구현 착수 보류 및 해소 절차](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md) 필수. P2.2 D1~D5 보류가 앞선 재개 지시보다 우선한다. [현재 설계 재평가](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/SOURCE-FIRST-ARCHITECTURE-HOLD.md).
+
+2026-12-20 사용자 재강조: 확장 기능도 **설계·작성 전에** R-01/R-02/R-03 실제 원문/시험 비교와 재사용·ADAPT 선택을 기록한다. Alzeo는 완성된 운용 기반이므로 각 공개 Commit 체크포인트·Task PR·통합 상태에서 기존 실행 경로와 설정·API·데이터 호환·단일 권한을 유지하고 미완성 확장 때문에 기존 운용을 차단하지 않는다. [확장 선행 및 중간 운용 호환성 불변조건](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 필수. 실제 GB10/운영 인증 및 배포는 별도 승인/검증.

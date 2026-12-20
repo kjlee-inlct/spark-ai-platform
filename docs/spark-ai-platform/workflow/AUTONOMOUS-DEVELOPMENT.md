@@ -71,6 +71,7 @@ P0.8에서 상세 계획을 완성하더라도 실제 구현 결과, 의존성, 
 5. 해당 child의 계획/기존 근거에 기능/Task/F/CA/SA ID, 입력 SHA, 원본·현재 경로/함수/blob/줄/caller, 참고 후보·권리, 기존 동작/차이, 판단/대안, 기존 수정·신규 파일/연결점/소비자, 권한/호환/rollback, 기존 시험과 추가 최소 검사/P9 이관, 미확인·차단 및 다음 작업을 기록한다. READY/CHANGE_REQUIRED/BLOCKED 판정 후 영향 구현 착수. 검증된 근거는 링크로 연결, 별도 Task ID 강제 없음.
 
 #### 3.1.2 수용 및 Phase 전환
+[확장 선행 및 중간 운용 호환성 불변조건](REFERENCE-REUSE-STANDARD.md) 필수: 모든 증분의 설계 전 실제 3개 저장소 코드/시험 비교와 ADAPT/재사용 근거, 공개 Commit 체크포인트·PR head·통합 상태의 기존 제품 진입점/API/config/data 호환, 미완성 기능 격리, 관련 기존 회귀·복귀 검토를 확인한다. 기존 운용 경로를 다음 Task 또는 P9까지 미뤄서는 안 된다. 수정된 기능 자체의 실기·운영 인증과 개발 중 소스 호환성은 별도이다.
 실제 diff와 위 판단을 대조하여 기존 기능 누락·중복 책임·단순 선언과 실제 연결 미검증을 분리한다. 관련 기존 회귀 및 필수 안전 시험을 유지하고 기존 완료/실패/수용 조건·권리·P9 실행 정책을 보존한다. Phase 전환 2절의 기능/호환/보안 평가에 포함. 명시적 호환 변경은 ADR·migration·승인 근거가 필요하다. [P1.2 5R 중간 재평가](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)는 최초 적용으로, 후속 모든 child에 적용한다.
 
 2026-12-20 보완: 원본 동일 blob/기능 보존, SYNTHETIC_ONLY(합성 입력), SOURCE_BACKED_TEST(실제 고정 원본 input을 소비하는 격리 시험), PRODUCT_CALLER_CONNECTED(실제 기존 caller 연결) 및 연결 DEFERRED를 구분하여 기록한다. 위 구분은 증거 수준 설명이며 기존 DONE/SOURCE_VERIFIED/TEST_DEFERRED 상태를 덮어쓰지 않는다. 원본 데이터/함수 재사용은 실제 호출·입력/출력과 회귀 근거로 증명하며, 신규 contract-only 기능은 기존 호출점이 없는 이유 및 연결 책임·해소 조건을 명시한다. 실제 운영 변경은 별도 승인 전 금지. 기존 코드의 일괄 폐기·신규 모듈 무조건 유지 모두 기본안이 아니다. [P1~P2.2 실제 재평가](../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md).

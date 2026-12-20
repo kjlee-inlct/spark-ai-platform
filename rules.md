@@ -42,3 +42,5 @@ CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위
 2026-12-20 사용자 보강: [원본·참고 코드 재사용 및 ADAPT 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 필수. 모든 확장은 Alzeo와 두 참고 저장소의 실제 검증 가능한 코드·시험을 우선 탐색하여 KEEP/REUSE/ADAPT/EXTEND/NEW 순으로 판단한다. ADAPT 원본 repo@SHA/path/blob/함수, target/caller, 수정·제외 로직, 권리·시험 근거/상태를 명시한다. 적합한 코드가 없거나 정당한 차이가 있을 때만 NEW; 원본 시험의 존재 또는 보고값을 현 플랫폼 PASS로 승격하지 않는다.
 
 2026-12-20: 원본 계승은 동일 blob 보존이나 합성/선언 커버리지로 수용하지 않는다. 실제 caller와 남는 차이를 먼저 확인하고 기존 기능을 우선 개선한다. [구현 보류 게이트](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)를 우회하지 않으며 권리/CI/운영 승인 불변.
+
+2026-12-20 사용자 재강조: 모든 확장은 구현 전 R-01/R-02/R-03 실제 코드/시험 비교 및 ADAPT 선정이 선행한다. 모든 공개 개발 체크포인트에서 기존 Alzeo 운용 경로를 호환 보존하고 미완성 신규 기능과 분리한다. [중간 운용 호환성 및 검증 규칙](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 적용. SOURCE_ONLY/권리/실기 승인 불변.
