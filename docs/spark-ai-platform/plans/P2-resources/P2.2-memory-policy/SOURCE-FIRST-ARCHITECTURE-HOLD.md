@@ -59,4 +59,6 @@ R-02 `runners.py::Runner._preflight_memory` 및 `_reclaim_after_teardown` (blob 
 
 ## 4. 검증
 Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/독립 수정, 변경/삭제/신규 경로 차단, 읽기 실패); 실제 4개 pin 동일 확인. 기존 memory 26/26(전체 catalog 원본 Target 인식과 신규 합성 투영을 별도로 검증하도록 기존 시험 보강), Legacy 44/44, boxmem 15/15 PASS. 원본 `tests/test_engine_preflight.py -k WhatBlocksAStart` fake SMI/proc/docker 17/17 PASS. 원본 `python tests/test_oc_fit_limits.py` PASS; 최초 부분 checkout의 sudoers template, oc-merge-limits/oc-permissions, localports 및 원본 실행 mode 누락에 따른 ERROR를 동일 원본 파일/mode 보충 후 해소. 실제 엔진·운영 설정 접근 없음. 두 기존 원본 시험을 경량 CI에 편입한다.
-원격 변경 CI는 확인 전 미확인. 공식 2/5, 기존 A~C 합격 보존, 새로운 제품/엔진 구현이나 실제 서비스/GB10/P9 실행 없음. 다음은 3절의 최초 실제 개선 선정이지 D1이 아니다.
+보류 구현 CI 50586472985 SUCCESS (아래 근거). 공식 2/5, 기존 A~C 합격 보존, 새로운 제품/엔진 구현이나 실제 서비스/GB10/P9 실행 없음. 다음은 3절의 최초 실제 개선 선정이지 D1이 아니다.
+
+2026-12-20 원격 검증: 보류 구현 head `4e3281cd6a35cca2f278cbc6ad53ce7347ce66a5`, tree `dde958eb2bb33e207e4d696a06c52bb117cf6dbf`, [CI 50586472985](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50586472985) SUCCESS, policy job 156090723445 전체 필수 검사 성공(정책 회귀 및 원본 기동 전 GPU 회수/클라이언트 Context 자동 조정 시험 포함), 선택 job 2 SKIPPED. 원격 변경 21/21 exact. D1~D5 HOLD 및 체크 3 CHANGE_REQUIRED 유지. 원본 운영 경로 변경 없음. 기록 커밋 자체 CI는 별도 확인.
