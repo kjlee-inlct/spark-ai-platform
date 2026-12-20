@@ -26,3 +26,19 @@ P1.1~P2.2 전체 실제 변경 파일 및 대표 원본/시험 blob 비교와 �
 5. 이 연결의 영향에 따라 기존 핵심 계산은 재사용하거나 중복이면 축소/refactor한다. 기존 체크 2의 시험 합격 기록은 보존하되 원본 계승 연결을 통과하지 않은 신규 제품 완료라는 해석 금지. 실제 운영 전환/서비스 mutation은 별도 승인 정책 불변.
 
 판정: P2.2 전체 IN_PROGRESS 2/5, 체크 3 착수 계획 정정(CHANGE_REQUIRED). 바로 신규 mode/knob 계층을 만들지 말고 위 1–2부터 처리. 원본 기반 연결 검증이 P2.2-3/5 수용 필수. 새 Task ID/별도 PR 없이 현재 계획에 등록. 이번 문서 검토에서는 새 제품 코드 또는 시험 실행 없음.
+
+## SR-03 부분 A — 원본 27B recipe 입력 연결 (2026-12-20)
+입력 head `691a43c3a46333746212c3bd5abc23bba09aca35`, [CI 50561226714](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50561226714) SUCCESS. P1.3의 기존 `load_profile_rules → resolve_target → resolve_profile`에서 catalog/7개 원문 pin을 대조한 뒤 기존 `dashboard.recipes.parse_assignments → builtin → validate`를 직접 호출한다. 기존 `check_recipe_context` 및 concurrency 일치 검사를 적용하고, P2.2 기존 `core/resources/memory_estimate.py::resolve_legacy_memory_input`에서 `memory_types.LegacyMemoryInput`으로 읽기 전용 전달한다. 신규 module/registry/schema/parser 없음; 원본 dashboard, shell, template, P1.3 코드 수정 없음. 기존 source pin은 Alzeo `103a56670a436a339d0247bfe6af5f758fbdd4b0` 기준.
+
+| stock 선언 | native/128 | 1m/128 | 64/64 |
+|---|---:|---:|---:|
+| context_length | 생략 | 1010000 | 생략 |
+| max_running_requests | 8 | 8 | 4 |
+| mem_fraction (bp) | 5000 | 7600 | 6500 |
+| max_mamba_cache_size | 96 | 96 | 12 |
+
+FP8 target의 `kv_cache_dtype=fp8_e4m3`는 원본 builtin의 치환 결과를 그대로 사용한다. 미선언 page_size/max_total_tokens/KV dtype에는 값을 채우지 않는다. SGLang fraction의 bp 변환은 단위 표현일 뿐 capacity/GMU/byte upper bound가 아니다. 명시 target/class, provenance, 변경/누락 원문, context/요청수 불일치, 과도한 fraction 정밀도 및 비27B 경로를 차단. 반환 serve/switches는 immutable mapping; alias/운영 상태/실측/manifest 및 exact profile key로 승격 금지.
+
+로컬 부분 checkout(Windows, Python 3.13, 원문 pin bytes): 메모리 19/19(기존 14 + 연결 5), Legacy 31/31(최초 4 ERROR는 partial checkout boxmem.py/switch-model.sh 누락으로 보충 후 재실행), 원본 Recipe 선별 ParseAssignments/Builtins/KvCacheDtype/ContextModeRecipes/Validate 25/25 PASS. 원본 boxmem 15 ERROR(Windows rm cleanup 부재), Linux platform-ci에서 재검증. 기존 recipe 선별 5 class를 경량 CI에 연결. 이번 head의 CI는 원격 확인 전 PASS로 기록하지 않는다.
+
+공식 2/5 유지, 체크 3 CHANGE_REQUIRED. SR-03 부분 A만 구현; 다음은 실제 flash lane의 tier/page/PLE 및 기타 lane의 지원 범위/기존 입력 검토, SR-01/02 필요한 provenance/exact identity 보강, SR-05의 기존 계산 소비 경로 및 UNKNOWN 차단. 실제 model manifests/engine identity/byte 근거 없이는 summarize_demand의 합성 결과를 실제에 사용할 수 없다. lifecycle/pool 이력 및 SR-04/06 후속, 전체 CPU/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED. 실제 실행/설정/배포/삭제 없음.

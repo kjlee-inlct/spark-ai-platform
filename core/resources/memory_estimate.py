@@ -1,13 +1,66 @@
 """메모리 상한에 쓰이는 순수 정수 연산. IO/실제 할당 없음."""
 from __future__ import annotations
 
+from decimal import Decimal
+
+from core.compatibility.legacy_catalog import LegacyCatalog
+from core.compatibility.legacy_profiles import (
+    ROOT, ProfileSource, ProfileSourcePin, check_recipe_context, load_profile_rules,
+    resolve_profile, resolve_target,
+)
 from core.contracts.engine import is_digest, is_id, is_uint, require
 from core.contracts.recipe import INT_MAX, Result, ResultStatus, ValidationIssue
+from dashboard import recipes
 from .memory_types import (
-    STANDARD_PHASES, ComponentKind, ComponentSemantics, DemandEstimate,
+    STANDARD_PHASES, ComponentKind, ComponentSemantics, DemandEstimate, LegacyMemoryInput,
     MemoryComponent, MemoryPolicy, MemoryProfileKey, OverlapKind, OverlapProof,
     overlap_member_digest,
 )
+
+
+def resolve_legacy_memory_input(catalog: LegacyCatalog, sources: tuple[ProfileSource, ...],
+                                expected: tuple[ProfileSourcePin, ...], target: str,
+                                mode: str, memory_class: str) -> Result[LegacyMemoryInput]:
+    """P1.3 pin/selection과 원본 dashboard recipe를 재사용하는 읽기 전용 입력 경계.
+
+    27B 템플릿만 수용한다. 선언 class/fraction을 물리 용량, GMU, byte
+    상한 또는 MemoryProfileKey로 해석하지 않는다. 생략된 flag는 생략 상태 유지.
+    """
+    rules = load_profile_rules(catalog, sources, expected)
+    if rules.status is not ResultStatus.OK:
+        return Result(rules.status, issue=rules.issue)
+    selected = resolve_target(target, catalog)
+    if selected.status is not ResultStatus.OK:
+        return Result(selected.status, issue=selected.issue)
+    profile = resolve_profile(selected.value, mode, memory_class, catalog, rules.value)
+    if profile.status is not ResultStatus.OK:
+        return Result(profile.status, issue=profile.issue)
+    if selected.value.descriptor.lane_id != "27b":
+        return Result(ResultStatus.UNSUPPORTED, issue=ValidationIssue(
+            "MEMORY_RECIPE_LANE_UNSUPPORTED", "$.memory", "27B declaration only"))
+    # 위 load_profile_rules에서 raw bytes와 모든 pin을 이미 대조했다.
+    by_path = {part.pin.path: part.raw.decode("utf-8") for part in sources}
+    try:
+        recipe = recipes.builtin(target, recipes.parse_assignments(by_path[ROOT]),
+                                 {profile.value.source.path.rsplit("/", 1)[-1]:
+                                  by_path[profile.value.source.path]}, context_mode=mode)
+        if recipes.validate(recipe):
+            raise ValueError("recipe validation")
+        serve = recipe["serve"]
+        context = check_recipe_context(profile.value, serve)
+        if context.status is not ResultStatus.OK:
+            return Result(context.status, issue=context.issue)
+        if serve.get("max_running_requests") != profile.value.concurrency:
+            raise ValueError("concurrency mismatch")
+        # 원본 validator가 범위를 검증한 SGLang fraction만 정확한 bp로 변환한다.
+        fraction = Decimal(str(serve["mem_fraction"])) * 10_000
+        if not fraction.is_finite() or fraction != fraction.to_integral_value():
+            raise ValueError("fraction precision")
+        return Result(ResultStatus.OK, LegacyMemoryInput(
+            profile.value, rules.value.root_pin, serve, recipe["switches"], int(fraction)))
+    except (KeyError, TypeError, ValueError, ArithmeticError):
+        return Result(ResultStatus.INVALID, issue=ValidationIssue(
+            "MEMORY_RECIPE_DECLARATION", "$.memory", "Legacy recipe input rejected"))
 
 
 def _uint(value: int) -> int:

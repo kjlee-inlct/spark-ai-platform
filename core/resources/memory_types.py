@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, fields
 from enum import StrEnum
+from types import MappingProxyType
+from typing import Mapping
 
+from core.compatibility.legacy_profiles import LegacyProfile, ProfileSourcePin
 from core.contracts.engine import EstimateState, PlanScope, digest, is_digest, is_id, is_uint, require
 from .freshness import FreshnessPolicy
 from .observation import SourceKind
@@ -13,6 +16,21 @@ class MemoryMode(StrEnum):
     FIXED = "FIXED"
     ADAPTIVE = "ADAPTIVE"
     PROFILED = "PROFILED"
+
+
+@dataclass(frozen=True, slots=True)
+class LegacyMemoryInput:
+    """기존 27B recipe의 선언 입력. byte bound, 실측 또는 exact key가 아니다."""
+
+    profile: LegacyProfile
+    installer_source: ProfileSourcePin
+    serve: Mapping[str, int | float | str]
+    switches: Mapping[str, bool]
+    mem_fraction_bp: int
+
+    def __post_init__(self):
+        object.__setattr__(self, "serve", MappingProxyType(dict(self.serve)))
+        object.__setattr__(self, "switches", MappingProxyType(dict(self.switches)))
 
 
 @dataclass(frozen=True, slots=True)
