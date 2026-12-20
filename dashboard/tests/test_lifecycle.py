@@ -2077,6 +2077,21 @@ class WedgePlan(unittest.TestCase):
             self.assertFalse(lc.wedge_plan(**base)["restart"], kw)
 
 class MemFloor(unittest.TestCase):
+    def test_meminfo_requires_one_nonnegative_kb_measurement(self):
+        self.assertEqual(lc.parse_mem_available_gib("MemTotal: 2097152 kB\nMemAvailable: 1048576 kB"), 1.0)
+        self.assertEqual(lc.parse_mem_available_gib("MemAvailable: 0 kB"), 0.0)
+        for raw in ("", "MemAvailable:", "MemAvailable: -1 kB", "MemAvailable: 1 MB",
+                    "MemAvailable: 1", "MemAvailable: 1 kB extra",
+                    "MemAvailable: 1 kB\nMemAvailable: 2 kB", "MemAvailable: 1.5 kB"):
+            with self.subTest(raw=raw):
+                self.assertIsNone(lc.parse_mem_available_gib(raw))
+
+    def test_bad_measurements_never_abort(self):
+        for avail in (-1, float("nan"), float("inf"), True, "1"):
+            with self.subTest(avail=avail):
+                self.assertEqual(self.d(avail_gib=avail), (False, "no reading"))
+        self.assertTrue(self.d(avail_gib=0)[0])
+
     def d(self, **kw):
         base = dict(avail_gib=1.9, floor_gib=3.0, num_reqs=1, last_abort_ts=None, now=1000.0)
         base.update(kw)

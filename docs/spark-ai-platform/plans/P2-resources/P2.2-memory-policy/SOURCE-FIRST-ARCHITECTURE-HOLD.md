@@ -68,3 +68,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 기존 guard 후속 보완: [GPU remnant 사용량 UNKNOWN 구분](CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md#후속-gpu-remnant-사용량-unknown-구분-2026-12-20). 실제 기존 remnant 판정 재사용, 알려진 외부/GPU side Lane 비차단 유지, 독립 구조 추가 없음. 다음 기존 pool/fit/floor 및 합성 산출물 유지·축소·이관 판단. 구조 보류 및 전체 체크리스트 미완료.
 
 2026-12-20 원본 Pool 이력 재평가 부분 완료: [실제 caller/결함/검증](CHECK-3-ORIGINAL-POOL-HISTORY.md). 기존 Lane/Target별 KV token 이력·편차·pin 진단 KEEP/REUSE, 입력 검증만 EXTEND. prelaunch byte bound 아님; Profiled upper bound UNKNOWN. 신규 이력 관리자 불필요. 다음 fit/floor 및 합성 산출물 유지·축소·이관 판단, D1~D5 HOLD/2/5 유지.
+
+2026-12-20 [원본 Fit/Floor 재평가](CHECK-3-ORIGINAL-FIT-FLOOR.md): 기존 Fit/Floor 실제 경로 보강: invalid pool 및 lane 불일치 자동 조정 차단, MemAvailable 단위·값 검증. 로컬 Lifecycle+Cockpit 328/328 PASS, 원본 fit script OK; exact CI 대기. 다음 합성 구조별 유지·축소·이관 판단. D1~D5 HOLD/2/5 유지.

@@ -120,3 +120,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-20 SA04-F02/F09 추가 하위 결함: [GPU remnant 사용량 UNKNOWN](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md#후속-gpu-remnant-사용량-unknown-구분-2026-12-20). 기존 remnant 분류에 한정하여 N/A/invalid를 기존 bounded wait/refuse로 연결. broader partial/ownership/lease/관측 위험 REVIEW 및 실제 P9/GB10 NOT_RUN 유지.
 
 2026-12-20 SA04-F02/F09 관련 관측 하위 결함: [원본 Pool 이력 표본 검증](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-POOL-HISTORY.md). malformed 이력/실제 응답의 정수 coercion에 따른 예외 및 오염을 기존 경로에서 보완. 실제 identity/freshness/admission/GB10 P9와 기존 위험 수용 REVIEW 유지.
+
+2026-12-20 SA04-F02/F09 하위 관측 결함 [Fit/Floor](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-FIT-FLOOR.md): invalid floor 관측 및 invalid/cross-lane pool 자동 조정 경계 보강. 같은 Lane freshness/generation·job race/manual fit 기타 입력 검토 잔여, 전체 위험 REVIEW 및 P9/GB10 NOT_RUN 유지.

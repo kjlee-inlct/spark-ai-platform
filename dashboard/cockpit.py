@@ -942,12 +942,9 @@ MEM_FLOOR_COOLDOWN_S = 60.0
 
 def mem_available_gib() -> float | None:
     try:
-        for line in Path("/proc/meminfo").read_text().splitlines():
-            if line.startswith("MemAvailable:"):
-                return int(line.split()[1]) / 1048576
+        return lc.parse_mem_available_gib(Path("/proc/meminfo").read_text())
     except (OSError, ValueError):
-        pass
-    return None
+        return None
 
 
 # ── The Kolibri lane: vLLM on the text port ─────────────────────────────────────
@@ -3019,8 +3016,8 @@ def maybe_autofit(fit: dict | None, states: dict, ceiling: int) -> str:
     has to act on."""
     if not AUTOFIT or not fit or fit.get("ok"):
         return "not needed"
-    unit = next((u for u in lc.TEXT_UNITS if states.get(u) == "ready"), None)
-    if not unit:
+    ready = [u for u in lc.TEXT_UNITS if states.get(u) == "ready"]
+    if not ready:
         # the engine reports its pool while it warms up, before its health check answers, and
         # the fit waits for ready: the page warned for those seconds anyway, up to the 30 s of
         # this collector's tier (second GX10, 2026-10-22). Only for the pool of the 27B or the
@@ -3033,6 +3030,17 @@ def maybe_autofit(fit: dict | None, states: dict, ceiling: int) -> str:
                 and isinstance(autofit_pair(fit, ceiling), tuple):
             return "waiting for the engine"
         return "no text engine is ready"
+    if len(ready) != 1:
+        return "no unique text engine is ready"
+    unit = ready[0]
+    # The collector can still hold the previous lane's engine_info during a switch.
+    # Use the writing tool's own supported models, not a new fit policy.
+    try:
+        provider = _oc_fit().LANE_MODEL.get(fit.get("served"))
+    except Exception:
+        return "the fit formula could not be loaded"
+    if not provider or provider != lc.LANE_PROVIDER.get(unit):
+        return "served model does not match the ready lane"
     with LIFE_LOCK:
         enter = (LIFE.get("enter") or {}).get(unit)
     if not enter or enter == "0":
@@ -3133,7 +3141,7 @@ def collect_opencode():
     # proxy refuses a prompt mid-session.
     with STATE_LOCK:
         info = ((STATE.get("engine_info") or {}).get("data") or {}).get("info") or {}
-    pool = int(info.get("max_total_num_tokens") or 0)
+    pool = lc.pool_tokens(info.get("max_total_num_tokens"))
     served = info.get("served_model_name") or ""
     out["fit"] = None
     if pool and served:

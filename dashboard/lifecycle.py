@@ -1280,6 +1280,20 @@ def boot_todo(*, held: dict | None, driver: str | None, kernel: str | None, last
     return out
 
 
+def parse_mem_available_gib(raw: str) -> float | None:
+    """Read the kernel's single MemAvailable kB value; unknown is not zero."""
+    records = [line.split() for line in raw.splitlines() if line.startswith("MemAvailable:")]
+    if len(records) != 1 or len(records[0]) != 3:
+        return None
+    _, value, unit = records[0]
+    if unit != "kB" or not value.isascii() or not value.isdecimal():
+        return None
+    try:
+        return int(value) / 1048576
+    except (ValueError, OverflowError):
+        return None
+
+
 def decide_mem_floor(*, avail_gib: float | None, floor_gib: float, num_reqs: int,
                      last_abort_ts: float | None, now: float,
                      cooldown_s: float = 60.0) -> tuple[bool, str]:
@@ -1288,7 +1302,12 @@ def decide_mem_floor(*, avail_gib: float | None, floor_gib: float, num_reqs: int
     activations can take the box to the livelock edge, measured 29/08 at 0.8 GiB
     after a 177k prompt). Pure decision: (abort?, reason). Never aborts twice
     within the cooldown, never when nothing runs, never on a missing reading."""
-    if avail_gib is None:
+    if type(avail_gib) not in (int, float) or avail_gib < 0:
+        return False, "no reading"
+    try:
+        if not math.isfinite(avail_gib):
+            return False, "no reading"
+    except OverflowError:
         return False, "no reading"
     if avail_gib >= floor_gib:
         return False, "above floor"

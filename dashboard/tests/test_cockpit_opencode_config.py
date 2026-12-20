@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 DASH = HERE.parents[1]
@@ -48,6 +49,42 @@ class TheConfigAsOpencodeReadsIt(unittest.TestCase):
         self.real.write_text(text)
         out = self.cp.collect_opencode()
         return out.get("data", out)["real"]
+
+    def test_fit_ignores_invalid_pool_readings(self):
+        cp = self.cp
+        self.real.write_text(COMMENTED)
+        for pool in (True, 1.5, -1, "bad", 0, 900000, "900000"):
+            with self.subTest(pool=pool), patch.dict(cp.STATE, {"engine_info": {"data": {
+                    "info": {"max_total_num_tokens": pool, "served_model_name": "qwen3.8-27b",
+                             "context_length": 1048576}}}}), patch.object(cp, "maybe_autofit") as auto:
+                fit = cp.collect_opencode()["fit"]
+                if pool in (900000, "900000"):
+                    self.assertEqual(fit["pool"], 900000)
+                    auto.assert_called_once()
+                else:
+                    self.assertIsNone(fit)
+                    auto.assert_not_called()
+
+    def test_autofit_requires_matching_unique_ready_lane(self):
+        cp = self.cp
+        q, f = "qwen38-sglang.service", "qwen38-flash.service"
+        fit = {"served": "qwen3.8-27b", "ok": False}
+        for states, starts in (({f: "ready"}, False), ({q: "ready", f: "ready"}, False),
+                               ({q: "ready"}, True)):
+            with self.subTest(states=states), patch.object(cp, "AUTOFIT", True), \
+                    patch.object(cp, "LIFE", {"enter": {q: "1", f: "2"}}), \
+                    patch.object(cp, "AUTOFIT_DONE", {}), \
+                    patch.object(cp, "autofit_pair", return_value=(100, 20)), \
+                    patch.object(cp, "start_action", return_value=(202, "")) as action, \
+                    patch.object(cp, "add_event"), patch.object(cp, "autofit_said"):
+                outcome = cp.maybe_autofit(fit, states, 0)
+                if starts:
+                    self.assertEqual(outcome, "started")
+                    action.assert_called_once_with("fit_opencode", {}, origin="autofit")
+                    self.assertEqual(cp.AUTOFIT_DONE, {q: "1"})
+                else:
+                    action.assert_not_called()
+                    self.assertEqual(cp.AUTOFIT_DONE, {})
 
     def test_the_launcher_is_read_as_the_opencode_it_starts(self):
         # OpenCode 2's launcher, the default since v1.56.0, lifts no cap: the page read "output cap ?" (found 2026-11-30)
