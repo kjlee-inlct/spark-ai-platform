@@ -82,20 +82,22 @@ def where(args, blobs_dir: pathlib.Path) -> pathlib.Path | None:
         return None
     if args.dir:
         folder = pathlib.Path(args.dir)
-        if not PLAIN.fullmatch(args.dir):
-            raise SystemExit(f"FLASH_LOCAL_PLE_DIR={args.dir}: the lane's unit cannot carry that path. Use an absolute"
-                             " path of letters, digits and . _ / + @ - only, as for HF_CACHE.")
-        # inside the cache, the copies would be the cache's own files (its blobs folder), or files the
-        # Hub's tools take for the cache's
-        cache = pathlib.Path(args.hf_cache).resolve()
-        if folder.resolve() == cache or cache in folder.resolve().parents:
-            raise SystemExit(f"FLASH_LOCAL_PLE_DIR={args.dir} is inside the Hugging Face cache ({args.hf_cache}):"
-                             " the copies go in a folder outside it, or FLASH_LOCAL_PLE_DIR=none reads the table"
-                             " where the cache is")
-        return folder
-    if os.stat(blobs_dir).st_dev == os.stat(args.home).st_dev:
-        return None
-    return pathlib.Path(args.home) / "flash-local-ple"
+    else:
+        if os.stat(blobs_dir).st_dev == os.stat(args.home).st_dev:
+            return None
+        folder = pathlib.Path(args.home) / "flash-local-ple"
+    # The default folder is also a folder used for copies, and may be a symlink.
+    # Apply the same unit-path and cache boundary checks to both choices.
+    if not PLAIN.fullmatch(args.dir or str(folder)):
+        raise SystemExit(f"FLASH_LOCAL_PLE_DIR={folder}: the lane's unit cannot carry that path. Use an absolute"
+                         " path of letters, digits and . _ / + @ - only, as for HF_CACHE.")
+    cache = pathlib.Path(args.hf_cache).resolve()
+    resolved = folder.resolve()
+    if resolved == cache or cache in resolved.parents:
+        raise SystemExit(f"FLASH_LOCAL_PLE_DIR={folder} is inside the Hugging Face cache ({args.hf_cache}):"
+                         " the copies go in a folder outside it, or FLASH_LOCAL_PLE_DIR=none reads the table"
+                         " where the cache is")
+    return folder
 
 
 def kept(folder: pathlib.Path) -> set[str]:
@@ -188,6 +190,8 @@ def replacement(args):
     # the blob resolves past it, so the folder it must be in is resolved too (proof of v1.61.0, 2026-12-03)
     if not blob.is_file() or not BLOB.fullmatch(blob.name) or (rdir / "blobs").resolve() not in blob.parents:
         raise SystemExit(f"{link} does not resolve to a blob of {rrepo}'s cache: fetch it again")
+    if args.replace_sha256 and blob.name != args.replace_sha256:
+        raise SystemExit(f"{link} does not match the pinned sha256 {args.replace_sha256}: fetch it again")
     return rblob, rdir, blob
 
 
@@ -225,7 +229,7 @@ def main() -> None:
     ap.add_argument("--replace", nargs=4, metavar=("BLOB", "REPO", "REV", "FILE"), default=None,
                     help="serve another repository's FILE over the checkpoint's blob BLOB")
     ap.add_argument("--replace-sha256", default=None, metavar="SHA256",
-                    help="with --replace, FILE's pinned sha256: before it is fetched, mounts and named name where it goes")
+                    help="with --replace, FILE's pinned sha256: check its blob name; before fetch, mounts and named name where it goes")
     ap.add_argument("--need-gb", type=int, default=0)
     ap.add_argument("action", choices=("plan", "copy", "mounts", "named", "check", "room"))
     args = ap.parse_args()

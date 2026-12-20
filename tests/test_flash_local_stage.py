@@ -912,6 +912,25 @@ class TheHeadNotFetchedYetWaitsForTheLoad(unittest.TestCase):
         self.units_only("none")
         self.assertEqual(re.findall(r"-v \S+:/root/\.cache/huggingface/hub/\S+:ro", self.box.out.read_text()), [])
 
+    def test_an_existing_replacement_must_match_the_supplied_pin(self):
+        shutil.move(self.kept, self.mtp)
+        command = [sys.executable, "-I", str(REPO / "lanes/ple-table.py"), str(self.box.hf),
+                   PINS["FLASH_LOCAL_REPO"], PINS["FLASH_LOCAL_REV"], "--home", str(self.box.home),
+                   "--dir", "none", "--replace", MTP_BLOB, PINS["FLASH_LOCAL_MTP_REPO"],
+                   PINS["FLASH_LOCAL_MTP_REV"], PINS["FLASH_LOCAL_MTP_FILE"]]
+        for action in ("plan", "mounts", "named"):
+            with self.subTest(action=action):
+                bad = subprocess.run(command + ["--replace-sha256", "0" * 64, action],
+                                     capture_output=True, text=True, timeout=60)
+                self.assertNotEqual(bad.returncode, 0)
+                self.assertIn("does not match the pinned sha256", bad.stderr)
+                self.assertEqual(bad.stdout, "")
+                good = subprocess.run(command + ["--replace-sha256", MTP_SHA, action],
+                                      capture_output=True, text=True, timeout=60)
+                self.assertEqual(good.returncode, 0, good.stderr)
+                legacy = subprocess.run(command + [action], capture_output=True, text=True, timeout=60)
+                self.assertEqual((legacy.returncode, legacy.stdout), (0, good.stdout), legacy.stderr)
+
     def test_a_copy_is_never_made_of_a_file_not_fetched(self):
         r = subprocess.run([sys.executable, "-I", str(REPO / "lanes/ple-table.py"), str(self.box.hf), PINS["FLASH_LOCAL_REPO"],
                             PINS["FLASH_LOCAL_REV"], "--home", str(self.box.home), "--dir", str(self.box.t / "copies"),

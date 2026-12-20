@@ -5,3 +5,5 @@
 2026-12-21 PR #16 Draft 확인. 초기 준비 head f5a6de7f42b28271e677d5acef71728bc4108b21, tree 6078ffacba224961a8d5c9fd7e59bc4a8c0be0d3, 12/12 blob·fetch tree exact. CI 50688681244 진행 중. 0/5, 번호 반영 후 최신 CI 확인.
 
 2026-12-21 체크 1 완료 1/5. 준비 head a37e04be592a88fb2d67d356ddbc133e41f3ed9f / CI 50688764203 SUCCESS. [원문·권리·delta 및 발견 D-P23-01~05](../plans/P2-resources/P2.3-ple-storage/CHECK-1-INPUT-REVIEW.md). R01 7 same/2 누적 patch, R02/R03 원문 비교, 실제 외부 채택 없음. 다음 체크 2 원본 ple-table 최소 경계·pin 보강, 제품 시험 및 실기 NOT_RUN. 최신 CI 확인 후 계속.
+
+2026-12-21 체크 2-A [원본 PLE 경로·명시 pin 보강](../plans/P2-resources/P2.3-ple-storage/CHECK-2-ORIGINAL-PLE-PATCH.md). RED 2 test 재현, GREEN 46/46 관련 시험 PASS. 신규 fixture 없음. 기존 platform-ci에 26건 격리 회귀 step 추가, 원격 CI PENDING. 전체 체크 2 미완료 1/5, 다음 D-P23-03.

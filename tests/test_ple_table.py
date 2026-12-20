@@ -96,11 +96,33 @@ class TableFiles(unittest.TestCase):
             if pathlib.Path(p) == self.cache.blobs:
                 return types.SimpleNamespace(st_dev=st.st_dev + 1)
             return st
-        args = types.SimpleNamespace(dir="", home=str(self.home))
+        args = types.SimpleNamespace(dir="", home=str(self.home), hf_cache=str(self.cache.root))
         with mock.patch.object(mod.os, "stat", fake_stat):
             self.assertEqual(mod.where(args, self.cache.blobs), self.home / "flash-local-ple")
         self.assertIsNone(mod.where(args, self.cache.blobs))
         self.assertIsNone(mod.where(types.SimpleNamespace(dir="none", home=str(self.home)), self.cache.blobs))
+
+    def test_default_copy_folder_inside_the_cache_is_refused(self):
+        mod = load()
+        alias = self.home / "flash-local-ple"
+        alias.symlink_to(self.cache.blobs, target_is_directory=True)
+        before = sorted(self.cache.blobs.iterdir())
+        real = os.stat
+
+        def fake_stat(p, *a, **k):
+            st = real(p, *a, **k)
+            if pathlib.Path(p) == self.cache.blobs:
+                return types.SimpleNamespace(st_dev=st.st_dev + 1)
+            return st
+
+        args = types.SimpleNamespace(dir="", home=str(self.home), hf_cache=str(self.cache.root))
+        with mock.patch.object(mod.os, "stat", fake_stat):
+            with self.assertRaisesRegex(SystemExit, "inside the Hugging Face cache"):
+                mod.where(args, self.cache.blobs)
+        self.assertEqual(sorted(self.cache.blobs.iterdir()), before)
+        self.assertTrue(alias.is_symlink())
+        # No copies are needed on the same disk. The unused default folder is irrelevant.
+        self.assertIsNone(mod.where(args, self.cache.blobs))
 
     def test_copies_are_checked_then_mounted_over_the_caches_blobs(self):
         folder = self.d / "copies"

@@ -15,3 +15,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 - 2026-12-20 [중간 운용 호환성](REFERENCE-REUSE-STANDARD.md): 기존 경로 보존 및 참조 코드 선행 확인은 변경 관련 최소 회귀/코드 검토 및 PR 체크리스트에서 확인한다. 전체 CPU/GB10 필수화 또는 자동 운영 배포를 의미하지 않는다. 알려진 변경 관련 기존 기능 회귀는 차단한다.
 
 2026-12-20 체크 3 한정 처분: 기존 4개 합성 자산 보호, 신규 core/resources 경로 차단 및 관련 시험은 변경·완화하지 않는다. 원본/기존 관측 경로의 최소 패치만 다음 체크에서 진행 가능. [최종 처분](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md).
+
+2026-12-21 P2.3 체크 2-A: 기존 PLE copy/path 및 명시 artifact pin 회귀 보존을 위해 policy에 기존 격리 `tests/test_ple_table.py`와 `tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad` (26건) 한 단계 추가. [관련 시험 근거](../plans/P2-resources/P2.3-ple-storage/CHECK-2-ORIGINAL-PLE-PATCH.md). 전체 CPU/실기 인증 요구를 추가하지 않으며 기존 필수 검사 유지.
