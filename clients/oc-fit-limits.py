@@ -461,11 +461,19 @@ def main(argv: list[str]) -> int:
             print(f"no engine to read at {base} ({type(e).__name__}): start one first, "
                   f"the pool is only known once it has booted")
         return 1
-    pool = int(info.get("max_total_num_tokens") or 0)
-    served = info.get("served_model_name") or ""
-    provider = LANE_MODEL.get(served)
-    if not pool or not provider:
-        print(f"cannot fit: pool={pool}, served model={served!r} is not one of {sorted(LANE_MODEL)}")
+    if not isinstance(info, dict):
+        print("cannot fit: engine info is not an object; nothing written")
+        return 1
+    # The cockpit already trusts only positive integer pool readings. Use its
+    # pure lifecycle validator here too; direct CLI execution has no repo on sys.path.
+    spec = importlib.util.spec_from_file_location("oc_fit_lifecycle", REPO_DIR / "dashboard/lifecycle.py")
+    lifecycle = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lifecycle)
+    pool = lifecycle.pool_tokens(info.get("max_total_num_tokens"))
+    served = info.get("served_model_name")
+    provider = LANE_MODEL.get(served) if isinstance(served, str) else None
+    if pool is None or not provider:
+        print(f"cannot fit: invalid pool or unsupported served model; expected one of {sorted(LANE_MODEL)}; nothing written")
         return 1
     window = int(info.get("context_length") or 0) or models_window(base, served)
     ceiling = ceiling_from_env(env, served, window)

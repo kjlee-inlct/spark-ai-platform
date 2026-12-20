@@ -79,3 +79,5 @@ P1.3 Flash profile.concurrency=None/partial 그대로, builtin serve의 default 
 2026-12-20 [원본 Pool 이력 재평가](CHECK-3-ORIGINAL-POOL-HISTORY.md): 기존 caller 확인·오염 표본 처리 최소 수정, 신규 이력 구조 불필요. D1~D5 HOLD/2/5, 다음 Fit/Floor.
 
 2026-12-20 [원본 Fit/Floor 재평가](CHECK-3-ORIGINAL-FIT-FLOOR.md): 기존 Fit/Floor 실제 경로 보강: invalid pool 및 lane 불일치 자동 조정 차단, MemAvailable 단위·값 검증. 로컬 Lifecycle+Cockpit 328/328 PASS, 원본 fit script OK; exact CI 대기. 다음 합성 구조별 유지·축소·이관 판단. D1~D5 HOLD/2/5 유지.
+
+2026-12-20 [합성 산출물 개별 분류/CLI 보강](CHECK-3-SYNTHETIC-DISPOSITION.md): D1~D5 HOLD, 기존 합성 통과 이력 유지, P2.3/P3.3 소비 전제 정합화; 다음 실제 proxy/fit 경계 검토.

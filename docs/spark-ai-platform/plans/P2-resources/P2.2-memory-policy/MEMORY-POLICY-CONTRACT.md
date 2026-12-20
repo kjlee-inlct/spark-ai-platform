@@ -2,6 +2,8 @@
 
 [대표 계획](implement_plan.md) / [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md) / [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md). 2026-12-16 설계 제안(당시 구현/시험 NOT_RUN). 현재 합성 자료형 및 계산 구현 근거: [부분 A](CHECK-2-ARITHMETIC-IDENTITY.md), [부분 B](CHECK-2-COMPONENT-ACCOUNTING.md). 세 정책/실제 소비 계약은 후속 구현. 외부 보고 숫자와 합성 예는 운영 설정 아님. 기존 [RESOURCE](../../../contracts/RESOURCE.md) v0 의미를 구체화하되 기존 계약 원문 변경 없음. 최종 signature/실제 경로는 선행 구현 및 P2.3/P3 교차 검토로 확정.
 
+**2026-12-20 개별 판정:** [합성 산출물별 재평가](CHECK-3-SYNTHETIC-DISPOSITION.md) — mode/estimate는 SYNTHETIC_ONLY, 실제 제품/예약 입력으로 소비 금지. P1 identity 및 원본 native sizing/fit 경로 우선. checked utility/overlap/profile key는 필요가 입증될 때만 최소 재사용·이관 후보. 아래 제안은 수용/구현 의무 아님.
+
 **2026-12-20 사용자 정정:** 본 상세 계약은 합성 설계 후보이며 전체 독립 구성 구현을 자동 승인하지 않는다. [기존 메모리 관리 구조 재평가 및 HOLD](SOURCE-FIRST-ARCHITECTURE-HOLD.md) 선행. 원본 실제 caller/남는 차이/참고 재사용을 검증 후 필요한 부분만 채택한다. 이전 검증 범위·실패/권리/운영 게이트는 보존.
 
 ## 1. 자료형 및 경계

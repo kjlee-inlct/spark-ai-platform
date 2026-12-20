@@ -1,5 +1,7 @@
 # P2.3 — 예약·반환 및 Runtime 연계 계약
 
+2026-12-20 선행 정합화: [P2.2 합성 산출물 분류](../P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md). 아래 ReservationView/assess_resources 등은 아직 제안이며 기존 synthetic DemandEstimate를 실제 예약/반환에 소비하지 않는다. 실제 원본 caller, 단일 authority 및 P1/P2.1 입력 재사용을 확인한 뒤 필요한 최소 계약만 확정한다. P2.2 보류 해소 전 의존 구현 금지.
+
 [대표 계획](implement_plan.md) / [저장소 계약](PLE-STORAGE-CONTRACT.md) / [P2.2 회계](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md) / [RUNTIME](../../../contracts/RUNTIME.md). 설계 제안, 구현/시험 NOT_RUN. 모든 실제 상태 전이는 P3 single authority/durable journal, P2.3은 pure transition validation/assessment와 immutable evidence. 이 문서의 proposed interface는 P3.1~3.3 상세 계획에서 대조하며 기존 계약/ID·실행 권한을 변경하지 않는다.
 
 ## 1. 합성 proposal 및 예약 데이터

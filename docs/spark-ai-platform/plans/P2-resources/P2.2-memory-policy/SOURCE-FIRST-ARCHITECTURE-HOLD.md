@@ -54,7 +54,7 @@ R-02 `runners.py::Runner._preflight_memory` 및 `_reclaim_after_teardown` (blob 
 - [ ] R-01 실제 기존 기능/호출/권한/원본 시험에 요구별 **충족/실제 차이/미확인**을 매핑하고 필요한 개선 하나를 선정한다. 전수 target projection이나 신규 mode가 목표가 아님.
 - [ ] R-02/R-03 해당 개선의 실제 코드·원문 시험·권리 조건과 기존 R-01 대안을 대조하고 KEEP/REUSE/ADAPT/EXTEND/NEW/DEFER를 선택한다. 기존 제품 함수 및 명확한 caller가 없으면 별도 신규 구조는 보류.
 - [ ] 기존 구현을 먼저 변경하는 최소 diff, 변경하지 않을 권한/동작, 사용 조건, 원본 regression 및 추가 equivalence/negative test, P9 이관을 확정한다. 신규 모듈은 기존 대안 불충분을 실제 근거로 정당화.
-- [ ] 기존 합성 산출물 개별 유지/축소/이관/폐기 여부와 영향 계약/ADR·호환성을 재검토하고 계획의 실제 차이 및 수용 범위를 갱신한다. 이전 합격 기록은 보존.
+- [x] 기존 합성 산출물 개별 유지/축소/이관/폐기 여부와 영향 계약/호환성을 재검토하고 계획의 실제 차이 및 수용 범위를 갱신한다. [분류 결과](CHECK-3-SYNTHETIC-DISPOSITION.md) (합성 자산 보존·제품 채택 보류, 실제 이관/삭제/보류 해제 아님). 이전 합격 기록 보존.
 - [ ] 위 근거 및 실제 검토로 재평가를 READY로 판정한 다음, 별도 명시 diff로 보류를 해제하고 관련 CI 확인. CI 녹색/Target count/Baseline 동일만으로 해제·Merge 하지 않는다. 남은 운영 및 권리 게이트 유지.
 
 ## 4. 검증
@@ -70,3 +70,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 원본 Pool 이력 재평가 부분 완료: [실제 caller/결함/검증](CHECK-3-ORIGINAL-POOL-HISTORY.md). 기존 Lane/Target별 KV token 이력·편차·pin 진단 KEEP/REUSE, 입력 검증만 EXTEND. prelaunch byte bound 아님; Profiled upper bound UNKNOWN. 신규 이력 관리자 불필요. 다음 fit/floor 및 합성 산출물 유지·축소·이관 판단, D1~D5 HOLD/2/5 유지.
 
 2026-12-20 [원본 Fit/Floor 재평가](CHECK-3-ORIGINAL-FIT-FLOOR.md): 기존 Fit/Floor 실제 경로 보강: invalid pool 및 lane 불일치 자동 조정 차단, MemAvailable 단위·값 검증. 로컬 Lifecycle+Cockpit 328/328 PASS, 원본 fit script OK; exact CI 대기. 다음 합성 구조별 유지·축소·이관 판단. D1~D5 HOLD/2/5 유지.
+
+2026-12-20 [합성 산출물 개별 분류](CHECK-3-SYNTHETIC-DISPOSITION.md): 동결 유지, 기존 CLI Pool 입력 검증 보강, 다음 실제 proxy/fit 잔여 경계 및 계약 정합화. 공식 2/5·D1~D5 HOLD.

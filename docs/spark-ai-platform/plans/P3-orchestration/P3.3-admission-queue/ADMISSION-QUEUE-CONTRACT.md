@@ -1,5 +1,7 @@
 # P3.3 — Admission / Queue / Coalescing 계약
 
+2026-12-20 선행 정합화: [P2.2 합성 산출물 분류](../../P2-resources/P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md). 아래 assess_resources/demand는 제안이다. 합성 DemandEstimate의 OK는 실제 queue eligibility/reservation/READY가 아니며 소비 금지. P2.2/P2.3 및 P3 authority 실제 원본 caller/계약 검증 이후에만 최소 인터페이스 채택.
+
 [대표 계획](implement_plan.md), [P3.1](../P3.1-runtime-journal/JOURNAL-AUTHORITY-CONTRACT.md), [P3.2](../P3.2-lifecycle-manager/LIFECYCLE-TRANSITION-CONTRACT.md), [P2.3](../../P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [ORCHESTRATION](../../../contracts/ORCHESTRATION.md), [GATEWAY](../../../contracts/GATEWAY.md). 설계 제안/NOT_RUN. 실제 limits/modes/DB schema/API 확정 또는 운영 승인 아님.
 
 ## 1. Request, identity, mode
