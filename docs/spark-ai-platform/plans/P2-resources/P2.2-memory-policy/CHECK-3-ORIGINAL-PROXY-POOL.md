@@ -22,9 +22,13 @@
 - 입력 4 제품/관련 모듈 및 8 기존 시험 exact blob 확인. 원본 ceiling 11/11, vLLM 29/29 PASS baseline.
 - 새 시험 4 methods 추가(여러 subcase). RED: 관련 선택 20 methods, 19 subcase FAIL; GREEN: 20/20 PASS. 신규 시험에서 실제 pool_tokens, vllm_pool_facts, served_window 호출, fake 응답만 사용.
 - `PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python -m unittest test_proxy_guard.PoolCacheInvalidation test_proxy_guard.HardeningV615.test_monster_with_unknown_pool_is_503_not_relayed test_proxy_guard.HardeningV615.test_small_body_with_unknown_pool_is_relayed test_proxy_guard.WedgePossibleUnits test_proxy_vllm_lane test_proxy_llamacpp_guard test_proxy_tensorfold test_proxy_follows_engine_restarts test_proxy_clock test_proxy_ceiling_follows_the_lane -q`: 98/98 PASS (55.399s), isolated CPU/fake local HTTP/systemctl/temp HOME. 기존 네 계열·시각변경·전환·guard 회귀 포함. 
-- 신규 경량 CI selector와 동일한 `PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python -m unittest test_proxy_guard.PoolCacheInvalidation test_proxy_guard.WedgePossibleUnits test_proxy_vllm_lane.PureParts test_proxy_tensorfold.ThePureParts test_proxy_ceiling_follows_the_lane.TheProxyReadsTheServedLane -q` 39/39 PASS, py_compile 4 files PASS. 원본 전체 CPU/coverage/fuzz/GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. exact 신규 CI 대기.
+- 신규 경량 CI selector와 동일한 `PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python -m unittest test_proxy_guard.PoolCacheInvalidation test_proxy_guard.WedgePossibleUnits test_proxy_vllm_lane.PureParts test_proxy_tensorfold.ThePureParts test_proxy_ceiling_follows_the_lane.TheProxyReadsTheServedLane -q` 39/39 PASS, py_compile 4 files PASS. 원본 전체 CPU/coverage/fuzz/GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. 구현 exact CI SUCCESS (아래 원격 근거).
 
 ## 4. 잔여
 
 - 같은 Lane 재시작/전환 중 in-flight 조회가 나중에 cache를 덮는 race와 AutoFit job 사이의 stale generation, TensorFold metric 형식 및 malformed 기타 ceiling/window 입력은 추가 검토. 기존 TTL·systemd invocation 감지 및 기본 guard를 성급히 교체하지 않음. 실제 GB10/권리 상태 및 SA04-F02/F09 REVIEW 유지.
 - 다음 실제 source/caller 및 참조 비교 선행 후 stale generation/race 및 window/ceiling을 최소 보강, P2.3/P3 계약 정합화. D1~D5 HOLD 및 2/5 유지. 합성 freeze 불변.
+
+## 5. 원격 검증
+
+2026-12-20 원격 검증: 구현 head `33206ad8925b9da2ef27c1f3dbb614aa6e40a8c3`, tree `ec397b96cefdac86c0f609df917dd3d665f006f6`, [CI 50597774621](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50597774621) SUCCESS, policy job 156125618905 전체 필수 검사 성공(신규 Proxy Pool/Window selector 포함), 선택 2 SKIPPED. 입력 대비 ahead 1/behind 0, 변경 15/15 원격 blob exact, PR #15 head exact/Draft. 기록 Commit 자체 CI 별도 확인. 2/5, D1~D5 HOLD, 다음 stale generation/fit 및 계약 정합화. P9/GB10 NOT_RUN.
