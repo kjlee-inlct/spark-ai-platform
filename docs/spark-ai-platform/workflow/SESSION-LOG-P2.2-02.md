@@ -35,3 +35,5 @@
 2026-12-20 P1 감사 문서 head d7ef8ac851f1d24c157dc1242e0c3f5c04bd0157, 9/9 원격 blob exact, ahead 1/behind 0. [CI 50638572551](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50638572551) FAIL: P2.2 계획의 신규 상대 링크 깊이 오류 1건, 후속 필수 step SKIPPED. 링크 수정 제출, 제품·시험 코드 변경 없음; 신규 exact CI 확인 필요.
 
 2026-12-21 P1 fix head f0d5c887a0cc7f850f788d0a96c680e4cc0d14b0, CI 50638638001 SUCCESS(policy 156253512648 필수 전체 성공, 선택 2 SKIPPED). [P2.1 다시 점검](../audits/P2.1-PATCH-REASSESSMENT.md): 12/12 신규 모듈 unchanged, 기존 실행 소스 0 변경, 원본 포함 133/133 PASS(부분 checkout 164/164 exact). 실제 원본 SR-04-A/B 재현, 후속 후보 OPEN. R-01/02/03 pin 비교, 제품/시험 코드 미변경. P1/P2.1 과거 DONE 및 P2.2 3/5 Draft/D1~D5 HOLD, 다음 P2.2 원본 재점검 및 최소 패치. 신규 CI 대기, GB10/P9/운영 NOT_RUN.
+
+2026-12-21 입력 9d4a6f5232b6a1b1f45219641da0e8ea28da00a1 CI 50642122579 SUCCESS. [P2.2 원본 재점검·SR-04-A/B](../plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md): R-01/02/03 pin 대조, 원본 Cockpit 한 파일 minimum patch, 두 기존 시험 및 CI selector. RED 8 failures, GREEN 44/44 및 경량 40/40, py_compile PASS. 원본 날짜 UTC 환경 보정 이력. 3/5 Draft/D1~D5 HOLD, 신규 CI 대기. 다음 체크 4 실제 남는 차이, P9/GB10/운영 NOT_RUN.

@@ -668,6 +668,7 @@ class TheClockIsReadWithThePowerAndTheTemperature(Base):
         with self.cp.STATE_LOCK:
             st = self.cp.STATE["gpu"]["data"]["clock"]
         self.assertEqual((st["kept"], st["set"]), ("2000", "2000"), "the page reads it before the job is seen to end")
+        self.assertEqual(self.cp.gpu_now().get("clock"), st, "the manual read is bound to the same freshness clock")
 
     def test_the_page_is_handed_each_cap_s_command(self):
         self.assertEqual(self.cp.STATE["config"]["data"]["gpu_clock_argv"], self.cp.GPU_CLOCK_ARGV)

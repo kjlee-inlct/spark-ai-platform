@@ -4192,28 +4192,61 @@ def checkpoint_bytes(unit: str) -> int | None:
         return None
 
 
-def gpu_now(max_age: float = 15.0) -> dict:
-    """The GPU panel's last read, {} when it is older than that."""
+def publish_gpu_sample(data: dict, started: float) -> None:
+    """Publish the existing GPU panel with a process-local age bound, not a second collector."""
+    global GPU_SAMPLE
     with STATE_LOCK:
-        wrap = STATE.get("gpu") or {}
-    return (wrap.get("data") or {}) if time.time() - wrap.get("ts", 0.0) <= max_age else {}
+        wrap = {"data": data, "ts": time.time()}
+        STATE["gpu"] = wrap
+        GPU_SAMPLE = (wrap, started)
 
 
-def proc_mib(p: dict) -> int:
-    m = re.match(r"(\d+) MiB", str(p.get("mem", "")))
-    return int(m.group(1)) if m else 0
+def gpu_now(max_age: float = 15.0) -> dict:
+    """The GPU panel's last bound read; wall time is for display, never freshness."""
+    with STATE_LOCK:
+        wrap, sample = STATE.get("gpu"), GPU_SAMPLE
+        if sample is None or wrap is not sample[0]:
+            return {}
+        return (wrap.get("data") or {}) if 0 <= mono() - sample[1] <= max_age else {}
+
+
+def proc_mib(p: dict) -> int | None:
+    """A known non-negative integer MiB amount, None for unsupported or malformed values."""
+    m = re.fullmatch(r"([0-9]{1,19}) MiB", str(p.get("mem", ""))) if isinstance(p, dict) else None
+    if not m:
+        return None
+    mib = int(m.group(1))
+    return mib if mib <= (2**63 - 1) // 2**20 else None
+
+
+def gpu_process_bytes(procs: list | None) -> int | None:
+    """Empty is known zero; one unknown amount makes the total unknown."""
+    if not isinstance(procs, list):
+        return None
+    total = 0
+    for p in procs:
+        mib = proc_mib(p)
+        if mib is None:
+            return None
+        total += mib * 2**20
+        if total > 2**63 - 1:
+            return None
+    return total
 
 
 def foreign_procs(unit: str, cg: Path | None, procs: list) -> list[dict]:
     """The processes that hold 1 GiB of GPU memory or more and are not this lane's, told by their cgroup."""
     out = []
     for p in procs if cg is not None else []:
+        mib = proc_mib(p)
+        if mib is None or mib < 1024:
+            continue
         try:
             path = Path(f"/proc/{p['pid']}/cgroup").read_text()
         except OSError:
             continue
-        if proc_mib(p) >= 1024 and cg.name not in path:
-            out.append({"name": p.get("name"), "pid": p["pid"], "bytes": proc_mib(p) * 2 ** 20})
+        if cg.name not in path:
+            out.append({"name": p.get("name"), "pid": p["pid"], "bytes": mib * 2 ** 20})
     return out
 
 
@@ -4235,7 +4268,7 @@ def follow_start(unit: str, state: str, life: str, elapsed: float, usual: dict, 
         line = None                                  # another start's
     procs = gpu.get("procs")
     sample = {"t": now, "avail": avail, "line": line[0] if line else None, "use": gpu.get("use_pct"),
-              "watts": gpu.get("power_w"), "gpu_mem": None if procs is None else sum(map(proc_mib, procs)) * 2 ** 20, **reads}
+              "watts": gpu.get("power_w"), "gpu_mem": gpu_process_bytes(procs), **reads}
     clock = gpu.get("held") if (gpu.get("held") or {}).get("unit") == unit else None
     xids = [x for t, x in KERNEL_SEEN["xid"] if t >= w["at"]]
     out = lc.boot_watch(w["watch"], sample, state=state, elapsed=elapsed, usual=usual, fault=bool(clock or xids), held=held)
@@ -4795,6 +4828,7 @@ def collect_lifecycle():
 # ── Snapshot store + background sampling ────────────────────────────────────
 STATE: dict[str, dict] = {}
 STATE_LOCK = threading.Lock()
+GPU_SAMPLE: tuple[dict, float] | None = None  # identity-bound wrapper and monotonic start; private, under STATE_LOCK
 # Share of the KV pool one prompt may use: the same knob and default as the keepalive
 # proxy's oversize guard (OVERSIZE_MARGIN_FRAC), so the reservoir tick and the proxy's
 # refusals tell one story.
@@ -5548,12 +5582,16 @@ def sampler(period: float, collectors: dict):
     while True:
         t0 = time.time()
         for name, fn in collectors.items():
+            started = mono() if name == "gpu" else None
             try:
                 snap = fn()
             except Exception as e:  # noqa: BLE001 (isolation by design, as in guard)
                 snap = {"error": f"{type(e).__name__}: {e}"}
-            with STATE_LOCK:
-                STATE[name] = {"data": snap, "ts": time.time()}
+            if started is not None:
+                publish_gpu_sample(snap, started)
+            else:
+                with STATE_LOCK:
+                    STATE[name] = {"data": snap, "ts": time.time()}
         with EVENT:
             EVENT.notify_all()
         time.sleep(max(0.2, period - (time.time() - t0)))
@@ -9093,9 +9131,9 @@ def job_gpu_clock(job: Job):
         if ok or error == "keep":
             GPU_CLOCK.update({"set": cap, "at": now, "origin": job.origin})
     audit({"kind": "gpu_clock", "cap": cap, "argv": job.argv, "origin": job.origin, "ok": ok, "error": error})
+    started = mono()
     snap = collect_gpu()
-    with STATE_LOCK:
-        STATE["gpu"] = {"data": snap, "ts": time.time()}
+    publish_gpu_sample(snap, started)
     if error == "keep" and rc == 0:
         # the call ended 0 and the job failed after it, on its file: the job ends 1, and the call's 0 stays in its log.
         # Ended 0, the dock and the Logs view said "failed (exit code 0)" (the final review of v1.47.0, 2026-11-12)

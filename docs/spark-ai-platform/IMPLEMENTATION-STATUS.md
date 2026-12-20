@@ -2,7 +2,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 [P1](audits/P1-PATCH-REASSESSMENT.md) 4/4(404/404) 및 [P2.1](audits/P2.1-PATCH-REASSESSMENT.md) 4/4(133/133) 재점검 완료. SR-04-A/B 원본 관측 결함 재현·후속. DONE/TEST_DEFERRED 유지, 다음 P2.2 원본 재평가 및 최소 패치. 3/5/D1~D5 HOLD, 운영 NOT_CERTIFIED.
+최신 P1 4/4 및 P2.1 4/4 재점검 완료, [P2.2 원본 재점검 및 관측 패치](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) SR-04-A/B 로컬 44/44 PASS, CI 대기. 기존 DONE/TEST_DEFERRED 유지, 체크 4 나머지 실제 차이 평가. 3/5/D1~D5 HOLD, 운영 NOT_CERTIFIED.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
