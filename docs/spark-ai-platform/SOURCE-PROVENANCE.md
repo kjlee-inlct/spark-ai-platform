@@ -72,3 +72,5 @@ MIT 원문은 고정 ref의 LICENSE 직접 조회 결과이며 파일별 예외�
 [단계 4 수용](audits/EXTERNAL-SOURCE-AUDIT-P0.5-4-ACCEPTANCE.md) 및 [단계 5 재사용 경로 분류](audits/EXTERNAL-SOURCE-AUDIT-P0.5-5.md): 최신 정적 분류 기준. 미확인 권리와 실제 채택 전 검증 조건은 유지하며 본 분류를 배포 승인으로 해석하지 않는다.
 
 [단계 6 분기 출처 감사](audits/EXTERNAL-SOURCE-AUDIT-P0.5-6.md): 원본 upstream과 동일한 두 역사적 분기 head 및 MIT root 확인. 전체 merge 금지, 현재 기준의 파일별 채택 전 검증 유지.
+
+2026-12-20 R-03 운영자 보존 pin의 선별 원문 기술 조회 성공([보존 상태](workflow/UPSTREAM-ARCHIVE-STATUS.md)). 사용자 보고 MIT 개별 허가·G7 원문/권리자/범위 및 B02 차단 판단 유지, 소스 직접 복사/채택 없음. 모든 실제 ADAPT/ADOPT/EXTEND는 [재사용 규약](workflow/REFERENCE-REUSE-STANDARD.md)의 원본·대상·수정·실제 검증 근거를 기록한다.

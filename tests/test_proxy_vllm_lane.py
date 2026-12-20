@@ -192,6 +192,14 @@ class PureParts(unittest.TestCase):
         text = METRICS.replace('kv_cache_size_tokens="2014877",', "")
         self.assertEqual(self.mod.vllm_pool_facts(text, [])[0], 134815 * 16)
 
+    def test_invalid_pool_labels_do_not_invent_a_positive_pool(self):
+        for primary in ("0", "-1", "bad", "1.5"):
+            with self.subTest(primary=primary):
+                text = METRICS.replace('kv_cache_size_tokens="2014877"', f'kv_cache_size_tokens="{primary}"')
+                self.assertEqual(self.mod.vllm_pool_facts(text, [])[0], 0)
+        text = 'vllm:cache_config_info{num_gpu_blocks="-2",block_size="-16"} 1'
+        self.assertEqual(self.mod.vllm_pool_facts(text, [])[0], 0)
+
     def test_an_engine_with_neither_stays_unmeasured(self):
         self.assertEqual(self.mod.vllm_pool_facts("sglang:num_running_reqs 0\n", None), (0, 0))
 

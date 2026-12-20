@@ -60,3 +60,5 @@ PT-01~12 신규 계획 그룹; 기존 RJ12/LM14/AQ14 유지. 전체 variant P9.1
 
 ### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
 [원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). boot 선택/legacy idle 표시와 scoped runtime pin/priority/verified terminal TTL 분리. proposal only, CAS/close gate 및 기존 authority; priority/expiry/pressure 외부/unknown 보호 우회 금지. PT12/기존 회귀 보존. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
+
+2026-12-20 인계(아직 TODO): [P2.2 누적 패치 계약 정합화](../../P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 사용자의 Alzeo 누적 패치 목표에 따라 실제 caller/기존 기능·시험과 검증된 참고 코드 비교를 우선하고 이 계획의 기존 추상 타입/파일 후보를 독립 재개발 지시로 해석하지 않는다. 실제 차이만 기존 경로에 보강; 기존 ID/시험·안전·권리/의존성 유지. 실제 구현/브랜치 착수 금지.

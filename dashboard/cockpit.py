@@ -942,12 +942,9 @@ MEM_FLOOR_COOLDOWN_S = 60.0
 
 def mem_available_gib() -> float | None:
     try:
-        for line in Path("/proc/meminfo").read_text().splitlines():
-            if line.startswith("MemAvailable:"):
-                return int(line.split()[1]) / 1048576
+        return lc.parse_mem_available_gib(Path("/proc/meminfo").read_text())
     except (OSError, ValueError):
-        pass
-    return None
+        return None
 
 
 # ── The Kolibri lane: vLLM on the text port ─────────────────────────────────────
@@ -1557,7 +1554,7 @@ TENSORFOLD_LANES = {QWEN4_35B_FP8_UNIT: ("qwen38-qwen4-35b-fp8", "qwen4-35b-fp8"
                     CYBER_FROST_35B_UNIT: ("qwen38-cyber-frost-35b", "cyber-frost-35b", "cyber-frost-35b-fp8")}
 TENSORFOLD_LANE_NAME = {QWEN4_35B_FP8_UNIT: "the Qwen4 35B-A3B FP8 lane", CYBER_FROST_35B_UNIT: "the Cyber-Frost 35B FP8 lane"}
 TENSORFOLD_READY_ENTER: dict = {}
-_TENSORFOLD_SAMPLE = re.compile(r"^(tensorfold:[a-z_]+)(\{[^}]*\})?\s+(\S+)\s*$", re.M)
+_TENSORFOLD_SAMPLE = re.compile(r"^(tensorfold:[a-z_]+)(\{[^}\r\n]*\})?(?:[ \t]+([^\r\n]*))?\r?$", re.M)
 # What a TensorFold lane has no route for here, refused as the page refuses it (base.js, QWEN4_35B_FP8_CANNOT and
 # CYBER_FROST_35B_CANNOT): its own flush waits for every request in flight to end (up to 10 min, its cache_flush.zig),
 # which no cockpit action holds, and its prompt cache keeps to its 16 GiB by itself; its window decides its opencode
@@ -1600,8 +1597,8 @@ def tensorfold_window(text: str) -> int | None:
     """The window one request of a TensorFold unit gets: the --context of its engine, read in the unit's lines, its
     comments left out; None with none."""
     cmd = " ".join(ln for ln in (text or "").splitlines() if not ln.lstrip().startswith("#"))
-    m = re.search(r"\s--context\s+(\d+)", cmd)
-    return int(m.group(1)) if m else None
+    m = re.search(r"\s--context\s+(\S+)", cmd)
+    return lc.pool_tokens(m.group(1)) if m else None
 
 
 def tensorfold_metrics_text(timeout: float) -> str:
@@ -1618,7 +1615,15 @@ def tensorfold_metrics_facts(text: str) -> dict:
     those its prompt cache gave back, its lanes and its page pool's tokens (its load_metrics.zig and metrics.zig)."""
     out = {"running": 0, "waiting": 0, "spec_accepted": 0.0, "spec_drafts": 0.0, "gen": None, "prompt": None,
            "cached": None, "lanes": None, "pool": None}
+    counts = {"lanes": [], "pool": []}
     for name, labels, value in _TENSORFOLD_SAMPLE.findall(text or ""):
+        # These two native gauges are counts, not approximate float telemetry.
+        if name == "tensorfold:lanes" and not labels:
+            counts["lanes"].append(lc.pool_tokens(value))
+            continue
+        if name == "tensorfold:kv_pool_capacity_tokens" and labels == '{pool="main"}':
+            counts["pool"].append(lc.pool_tokens(value))
+            continue
         try:
             v = float(value)
         except ValueError:
@@ -1639,10 +1644,10 @@ def tensorfold_metrics_facts(text: str) -> dict:
             out["prompt"] = v
         elif name == "tensorfold:prompt_tokens_cached_total":
             out["cached"] = v
-        elif name == "tensorfold:lanes":
-            out["lanes"] = int(v)
-        elif name == "tensorfold:kv_pool_capacity_tokens" and 'pool="main"' in (labels or ""):
-            out["pool"] = int(v)
+    for key, values in counts.items():
+        if len(values) == 1 and values[0] is not None:
+            if key != "lanes" or values[0] <= 4096:
+                out[key] = values[0]
     return out
 
 
@@ -1695,7 +1700,9 @@ def tensorfold_engine_info(models: list | None = None):
         models = http_json(ENGINE_BASE + "/v1/models", timeout=10).get("data") or [{}]
     served = str(models[0].get("id") or "")
     unit = next((u for u, lane in TENSORFOLD_LANES.items() if lane[2] == served), None)
-    window = models[0].get("max_model_len") if isinstance(models[0].get("max_model_len"), int) else None
+    raw_window = models[0].get("max_model_len")
+    window = lc.pool_tokens(raw_window) if type(raw_window) is int else None
+    live_window = window
     try:
         facts = tensorfold_metrics_facts(tensorfold_metrics_text(6))
     except Exception:  # noqa: BLE001 (a panel without the pool rather than none)
@@ -1711,18 +1718,25 @@ def tensorfold_engine_info(models: list | None = None):
                              if not ln.lstrip().startswith("#"))
         except OSError:
             text = ""
-    kv, slots = re.search(r"--kv-cache\s+(\S+)", text), re.search(r"--parallel\s+(\d+)", text)
+    kv, slots = re.search(r"--kv-cache\s+(\S+)", text), re.search(r"--parallel\s+(\S+)", text)
+    # Only absence (or the old zero sentinel) permits the configured window
+    # fallback. A malformed explicit live window is not a configured fact.
+    if raw_window is None or (type(raw_window) is int and raw_window == 0):
+        window = tensorfold_window(text) if text else None
+    configured_lanes = lc.pool_tokens(slots.group(1)) if slots else None
+    if configured_lanes is not None and configured_lanes > 4096:
+        configured_lanes = None
     slim = {"model_path": unit_target(unit).get("model") if unit else None,
             "served_model_name": served or None,
-            "context_length": window or (tensorfold_window(text) if text else None),
+            "context_length": window,
             "max_total_num_tokens": facts.get("pool"),
-            "max_running_requests": facts.get("lanes") or (int(slots.group(1)) if slots else None),
+            "max_running_requests": facts.get("lanes") or configured_lanes,
             "kv_cache_dtype": kv.group(1) if kv else None,
             "quantization": "fp8" if unit else None,
             "speculative_algorithm": "DFlash2" if "--drafter" in text else None,
             "version": version}
     return {"node_id": "local", "info": slim,
-            "prompt_ceiling_tokens": proxy_prompt_ceiling(served or None, int(window or 0)),
+            "prompt_ceiling_tokens": proxy_prompt_ceiling(served or None, live_window or 0),
             "served_target": TENSORFOLD_LANES[unit][1] if unit else None}
 
 
@@ -2290,8 +2304,31 @@ def collect_kernel():
             "xid_last": xids[-1][1] if xids else None}
 
 
+def autofit_activation():
+    """The unique ready text unit and its existing lifecycle activation, or unknown."""
+    with LIFE_LOCK:
+        states = LIFE.get("states", {})
+        ready = [u for u in lc.TEXT_UNITS if states.get(u) == "ready"]
+        if len(ready) != 1:
+            return None
+        unit = ready[0]
+        enter = (LIFE.get("enter") or {}).get(unit)
+        if not isinstance(enter, str) or not enter.isascii() or not enter.isdecimal() or int(enter) <= 0:
+            return None
+        return unit, enter
+
+
 @guard
 def collect_engine_info():
+    activation = autofit_activation()
+    result = _collect_engine_info()
+    # Only a sample taken throughout one observed ready activation is eligible
+    # for automatic mutation. Still show all the existing panel's facts.
+    result["_autofit_activation"] = activation if activation == autofit_activation() else None
+    return result
+
+
+def _collect_engine_info():
     if kolibri_serving():
         return kolibri_engine_info()
     if nemotron_serving():
@@ -2934,7 +2971,7 @@ def fit_worst(verdict: dict, ctx: int, outp: int) -> int:
 # Fit opencode's limits once the serving engine has booted, when the ones declared do not
 # fit its pool (maybe_autofit). COCKPIT_AUTOFIT=0 leaves it to the Settings tab's button.
 AUTOFIT = os.environ.get("COCKPIT_AUTOFIT", "1") == "1"
-AUTOFIT_DONE: dict = {}          # text unit -> the activation its limits were fitted in
+AUTOFIT_DONE: dict = {}          # text unit -> activation, or (activation, scheduled job id)
 _OC_FIT: dict = {}               # oc-fit-limits.py, loaded once for its fit() formula
 
 
@@ -2995,8 +3032,8 @@ def autofit_said(fit: dict, ctx: int, outp: int) -> str:
     except Exception:                               # noqa: BLE001 (the words only)
         v2 = False
     got = f"limit.context {ctx:,}, prompt and answer together" if v2 else f"{ctx:,} + {outp:,}"
-    return (f"opencode limits fitted to the {int(fit['pool']):,}-token pool this boot got: {got}, where they asked "
-            f"for {int(fit['worst']):,}; the Agent view's server restarts to read them")
+    return (f"opencode limits proposed for the {int(fit['pool']):,}-token pool this boot got: {got}, where they asked "
+            f"for {int(fit['worst']):,}; the Agent view's server restarts if the fit writes them")
 
 
 def maybe_autofit(fit: dict | None, states: dict, ceiling: int) -> str:
@@ -3019,8 +3056,8 @@ def maybe_autofit(fit: dict | None, states: dict, ceiling: int) -> str:
     has to act on."""
     if not AUTOFIT or not fit or fit.get("ok"):
         return "not needed"
-    unit = next((u for u in lc.TEXT_UNITS if states.get(u) == "ready"), None)
-    if not unit:
+    ready = [u for u in lc.TEXT_UNITS if states.get(u) == "ready"]
+    if not ready:
         # the engine reports its pool while it warms up, before its health check answers, and
         # the fit waits for ready: the page warned for those seconds anyway, up to the 30 s of
         # this collector's tier (second GX10, 2026-10-22). Only for the pool of the 27B or the
@@ -3033,30 +3070,45 @@ def maybe_autofit(fit: dict | None, states: dict, ceiling: int) -> str:
                 and isinstance(autofit_pair(fit, ceiling), tuple):
             return "waiting for the engine"
         return "no text engine is ready"
-    with LIFE_LOCK:
-        enter = (LIFE.get("enter") or {}).get(unit)
-    if not enter or enter == "0":
-        return "already handled in this activation"
-    if AUTOFIT_DONE.get(unit) == enter:
-        # the job is still lowering the numbers: for those seconds the page warned that a
-        # session would break and named the button, after every Load of the 27B (second
-        # GX10, 2026-10-22)
+    if len(ready) != 1:
+        return "no unique text engine is ready"
+    unit = ready[0]
+    # The collector can still hold the previous lane's engine_info during a switch.
+    # Use the writing tool's own supported models, not a new fit policy.
+    try:
+        provider = _oc_fit().LANE_MODEL.get(fit.get("served"))
+    except Exception:
+        return "the fit formula could not be loaded"
+    if not provider or provider != lc.LANE_PROVIDER.get(unit):
+        return "served model does not match the ready lane"
+    activation = autofit_activation()
+    if activation is None or activation[0] != unit or fit.get("_activation") != activation:
+        return "waiting for a pool read in this activation"
+    _, enter = activation
+    previous = AUTOFIT_DONE.get(unit)
+    if previous == enter or (isinstance(previous, tuple) and previous[0] == enter):
         with JOBS_MUTEX:
-            jobs = list(JOBS.values())
-        if any(j.action == "fit_opencode" and j.status == "running" for j in jobs):
+            job = JOBS.get(previous[1]) if isinstance(previous, tuple) else None
+        if job and job.status == "running":
             return "fitting"
-        return "already handled in this activation"
+        # A skipped stale observation is not a completed fit. A later sample
+        # of the same activation may retry; other failures keep the old policy.
+        if not (job and job.status == "failed" and job.rc == 75):
+            return "already handled in this activation"
     pair = autofit_pair(fit, ceiling)
+    if activation != autofit_activation():
+        return "waiting for a pool read in this activation"
     if pair == AUTOFIT_RAISES:
         AUTOFIT_DONE[unit] = enter
     if isinstance(pair, str):
         return pair
     ctx, outp = pair
-    code, _ = start_action("fit_opencode", {}, origin="autofit")
+    observation = (unit, enter, fit["served"], str(fit["pool"]), str(fit["window"]), str(ceiling or 0))
+    code, result = start_action("fit_opencode", {}, origin="autofit", autofit_observation=observation)
     if code != 202:
         return f"not started yet ({code}): another job runs, the next tick tries again"
-    AUTOFIT_DONE[unit] = enter
-    add_event("guard", autofit_said(fit, ctx, outp))
+    AUTOFIT_DONE[unit] = (enter, result["job"])
+    add_event("guard", "automatic fit requested: " + autofit_said(fit, ctx, outp))
     return "started"
 
 
@@ -3132,8 +3184,9 @@ def collect_opencode():
     # larger than the pool does not fail early: the conversation grows until the
     # proxy refuses a prompt mid-session.
     with STATE_LOCK:
-        info = ((STATE.get("engine_info") or {}).get("data") or {}).get("info") or {}
-    pool = int(info.get("max_total_num_tokens") or 0)
+        engine_data = (STATE.get("engine_info") or {}).get("data") or {}
+        info = engine_data.get("info") or {}
+    pool = lc.pool_tokens(info.get("max_total_num_tokens"))
     served = info.get("served_model_name") or ""
     out["fit"] = None
     if pool and served:
@@ -3151,7 +3204,7 @@ def collect_opencode():
             # two independent constraints: the prompt alone must pass the proxy (which
             # also applies the lane's absolute ceiling), and prompt plus answer must fit
             # the pool. The flash lane fails only the first, the FP8 lane only the second.
-            ceiling = ((STATE.get("engine_info") or {}).get("data") or {}).get("prompt_ceiling_tokens") or 0
+            ceiling = engine_data.get("prompt_ceiling_tokens") or 0
             prompt_cap = min(usable, ceiling) if ceiling else usable
             window = int(info.get("context_length") or 0)
             verdict = fit_verdict(ctx, outp, usable, prompt_cap, window, inp, opencode_major_choice())
@@ -3159,7 +3212,7 @@ def collect_opencode():
                           "usable": usable, "served": served, "input": inp,
                           "prompt_cap": prompt_cap, "window": window, "context": ctx, "output": outp,
                           **verdict}
-            out["fit"]["autofit"] = maybe_autofit(out["fit"], states, ceiling)
+            out["fit"]["autofit"] = maybe_autofit({**out["fit"], "_activation": engine_data.get("_autofit_activation")}, states, ceiling)
     return out
 
 
@@ -4139,28 +4192,66 @@ def checkpoint_bytes(unit: str) -> int | None:
         return None
 
 
-def gpu_now(max_age: float = 15.0) -> dict:
-    """The GPU panel's last read, {} when it is older than that."""
+def publish_gpu_sample(data: dict, started: float) -> None:
+    """Publish the existing GPU panel with a process-local age bound, not a second collector."""
+    global GPU_SAMPLE
     with STATE_LOCK:
-        wrap = STATE.get("gpu") or {}
-    return (wrap.get("data") or {}) if time.time() - wrap.get("ts", 0.0) <= max_age else {}
+        wrap = {"data": data, "ts": time.time()}
+        STATE["gpu"] = wrap
+        GPU_SAMPLE = (wrap, started)
 
 
-def proc_mib(p: dict) -> int:
-    m = re.match(r"(\d+) MiB", str(p.get("mem", "")))
-    return int(m.group(1)) if m else 0
+def gpu_now(max_age: float = 15.0) -> dict:
+    """The GPU panel's last bound read; wall time is for display, never freshness."""
+    with STATE_LOCK:
+        wrap, sample = STATE.get("gpu"), GPU_SAMPLE
+        if sample is None or wrap is not sample[0]:
+            return {}
+        return (wrap.get("data") or {}) if 0 <= mono() - sample[1] <= max_age else {}
+
+
+def proc_mib(p: dict) -> int | None:
+    """A known non-negative integer MiB amount, None for unsupported or malformed values."""
+    m = re.fullmatch(r"([0-9]{1,19}) MiB", str(p.get("mem", ""))) if isinstance(p, dict) else None
+    if not m:
+        return None
+    mib = int(m.group(1))
+    return mib if mib <= (2**63 - 1) // 2**20 else None
+
+
+def gpu_process_bytes(procs: list | None) -> int | None:
+    """Empty is known zero; unknown amounts or ambiguous PIDs make the total unknown."""
+    if not isinstance(procs, list):
+        return None
+    total = 0
+    seen = set()
+    for p in procs:
+        mib = proc_mib(p)
+        pid = p.get("pid") if isinstance(p, dict) else None
+        # On the single GB10 pool, repeating a PID is not additional memory
+        # evidence (the P2.1 parser and preflight reject the same ambiguity).
+        if mib is None or type(pid) is not int or pid <= 0 or pid in seen:
+            return None
+        seen.add(pid)
+        total += mib * 2**20
+        if total > 2**63 - 1:
+            return None
+    return total
 
 
 def foreign_procs(unit: str, cg: Path | None, procs: list) -> list[dict]:
     """The processes that hold 1 GiB of GPU memory or more and are not this lane's, told by their cgroup."""
     out = []
     for p in procs if cg is not None else []:
+        mib = proc_mib(p)
+        if mib is None or mib < 1024:
+            continue
         try:
             path = Path(f"/proc/{p['pid']}/cgroup").read_text()
         except OSError:
             continue
-        if proc_mib(p) >= 1024 and cg.name not in path:
-            out.append({"name": p.get("name"), "pid": p["pid"], "bytes": proc_mib(p) * 2 ** 20})
+        if cg.name not in path:
+            out.append({"name": p.get("name"), "pid": p["pid"], "bytes": mib * 2 ** 20})
     return out
 
 
@@ -4182,7 +4273,7 @@ def follow_start(unit: str, state: str, life: str, elapsed: float, usual: dict, 
         line = None                                  # another start's
     procs = gpu.get("procs")
     sample = {"t": now, "avail": avail, "line": line[0] if line else None, "use": gpu.get("use_pct"),
-              "watts": gpu.get("power_w"), "gpu_mem": None if procs is None else sum(map(proc_mib, procs)) * 2 ** 20, **reads}
+              "watts": gpu.get("power_w"), "gpu_mem": gpu_process_bytes(procs), **reads}
     clock = gpu.get("held") if (gpu.get("held") or {}).get("unit") == unit else None
     xids = [x for t, x in KERNEL_SEEN["xid"] if t >= w["at"]]
     out = lc.boot_watch(w["watch"], sample, state=state, elapsed=elapsed, usual=usual, fault=bool(clock or xids), held=held)
@@ -4696,10 +4787,10 @@ def collect_lifecycle():
                 # from the engine_info collector: at this instant that cache holds either
                 # the boot's connection errors (so nothing was recorded, 4 boots in 5 on
                 # 2026-09-03) or the previous engine's facts (so the wrong pool would be).
-                served_pool = 0
+                served_pool = None
                 try:
-                    served_pool = int((engine_server_info(timeout=8)
-                                       or {}).get("max_total_num_tokens") or 0)
+                    served_pool = lc.pool_tokens((engine_server_info(timeout=8)
+                                                  or {}).get("max_total_num_tokens"))
                 except Exception:  # noqa: BLE001 (a slow first answer is not worth a crash here)
                     pass
                 history = lc.record_pool(history, unit, booted, served_pool)
@@ -4742,6 +4833,7 @@ def collect_lifecycle():
 # ── Snapshot store + background sampling ────────────────────────────────────
 STATE: dict[str, dict] = {}
 STATE_LOCK = threading.Lock()
+GPU_SAMPLE: tuple[dict, float] | None = None  # identity-bound wrapper and monotonic start; private, under STATE_LOCK
 # Share of the KV pool one prompt may use: the same knob and default as the keepalive
 # proxy's oversize guard (OVERSIZE_MARGIN_FRAC), so the reservoir tick and the proxy's
 # refusals tell one story.
@@ -5495,12 +5587,16 @@ def sampler(period: float, collectors: dict):
     while True:
         t0 = time.time()
         for name, fn in collectors.items():
+            started = mono() if name == "gpu" else None
             try:
                 snap = fn()
             except Exception as e:  # noqa: BLE001 (isolation by design, as in guard)
                 snap = {"error": f"{type(e).__name__}: {e}"}
-            with STATE_LOCK:
-                STATE[name] = {"data": snap, "ts": time.time()}
+            if started is not None:
+                publish_gpu_sample(snap, started)
+            else:
+                with STATE_LOCK:
+                    STATE[name] = {"data": snap, "ts": time.time()}
         with EVENT:
             EVENT.notify_all()
         time.sleep(max(0.2, period - (time.time() - t0)))
@@ -9040,9 +9136,9 @@ def job_gpu_clock(job: Job):
         if ok or error == "keep":
             GPU_CLOCK.update({"set": cap, "at": now, "origin": job.origin})
     audit({"kind": "gpu_clock", "cap": cap, "argv": job.argv, "origin": job.origin, "ok": ok, "error": error})
+    started = mono()
     snap = collect_gpu()
-    with STATE_LOCK:
-        STATE["gpu"] = {"data": snap, "ts": time.time()}
+    publish_gpu_sample(snap, started)
     if error == "keep" and rc == 0:
         # the call ended 0 and the job failed after it, on its file: the job ends 1, and the call's 0 stays in its log.
         # Ended 0, the dock and the Logs view said "failed (exit code 0)" (the final review of v1.47.0, 2026-11-12)
@@ -9085,7 +9181,7 @@ JOB_FUNCS = {"flush_cache": job_flush_cache, "abort_all": job_abort_all,
 
 
 
-def start_action(name: str, params: dict, origin: str = "ui") -> tuple[int, dict]:
+def start_action(name: str, params: dict, origin: str = "ui", *, autofit_observation=None) -> tuple[int, dict]:
     spec = ACTIONS.get(name)
     if not spec:
         return 404, {"error": "unknown action"}
@@ -9136,6 +9232,13 @@ def start_action(name: str, params: dict, origin: str = "ui") -> tuple[int, dict
                                 + (f": {cur.action}" if cur else "") + "; wait for it to finish"}
     try:
         argv = spec["argv"](clean) if spec["argv"] else None
+        if origin == "autofit":
+            if (name != "fit_opencode" or not autofit_observation
+                    or tuple(autofit_observation[:2]) != autofit_activation()):
+                JOB_LOCK.release()
+                return 409, {"error": "automatic fit observation is no longer current"}
+            # Internal-only arguments, never taken from the HTTP params.
+            argv += ["--autofit-observation", *autofit_observation]
         job = Job(name, argv, spec["timeout"], params=clean, fn=JOB_FUNCS.get(name), origin=origin, idle=spec.get("idle"))
         with JOBS_MUTEX:
             JOBS[job.id] = job

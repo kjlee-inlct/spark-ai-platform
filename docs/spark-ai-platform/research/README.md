@@ -91,3 +91,5 @@ P0.5에서 정확한 external SHA/라이선스/파일별 근거를 확보하고 
 2026-12-18 5R-2B4 [P8](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md)/[P9](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 68/72 일치·4 현재 delta 대조, 계획 범위 완료. 권리/차단 유지. 다음 5R-3.
 
 2026-12-18 [5R-3 종합 판정](../plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-5R3-DISPOSITION.md) DONE: 37/37 후속 계획, 175/179 project·28/28 external 고정 참조 일치/4 delta 대조. 5B-1 exact CI 50235248135 SUCCESS. 실제 외부 채택 없음, R-03 차단/ds4 DEFER, 5B-2 한정 READY.
+
+2026-12-20 [P1~P2.2 참고 코드 재평가](../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md): R-02 기존 pin 실제 원문 및 R-03 보존 pin 선별 소스·시험 재확인. ADAPT 후보별 원본/target/차이·검증/권리를 P1/P2 상세에 보강. R-03 G7/R09/B02 차단 유지, 실제 코드 채택·시험 NOT_RUN.

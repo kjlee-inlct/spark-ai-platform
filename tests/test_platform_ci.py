@@ -1,5 +1,6 @@
 """경량 검사기가 잘못된 경로, 상태, 의존성을 거부하는지 확인한다."""
 import importlib.util
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -47,6 +48,43 @@ class PolicyTests(unittest.TestCase):
     def test_duplicate_branch(self):
         self.assertTrue(any("중복" in x for x in self.check(
             "| [ ] | P0.2 | 작업 | TODO | P0.1 | [plan](plan.md) | docs/p0.1-base | NONE |")))
+
+
+class SourceReviewHoldTests(unittest.TestCase):
+    def test_exact_pin_and_independent_observation_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = "core/resources/memory_estimate.py"
+            independent = "core/resources/collection.py"
+            raw = b"existing source\n"
+            (root / path).parent.mkdir(parents=True)
+            (root / path).write_bytes(raw)
+            (root / independent).write_text("independent fix\n")
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            self.assertEqual(CI.validate_source_review_hold(
+                root, (path, independent), {path: blob}, {path, independent}), [])
+
+    def test_modified_removed_and_new_resource_module_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = "core/resources/memory_estimate.py"
+            missing = "core/compatibility/legacy_profiles.py"
+            new = "core/resources/new_policy.py"
+            (root / path).parent.mkdir(parents=True)
+            (root / path).write_text("unreviewed expansion\n")
+            errors = CI.validate_source_review_hold(
+                root, (path, new), {path: "0" * 40, missing: "0" * 40}, {path})
+            self.assertEqual(len(errors), 3)
+            self.assertTrue(any("보호 경로 변경" in e and path in e for e in errors))
+            self.assertTrue(any("보호 경로 누락" in e and missing in e for e in errors))
+            self.assertTrue(any("신규 자원 경로" in e and new in e for e in errors))
+
+    def test_tracked_path_read_failure_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            errors = CI.validate_source_review_hold(
+                Path(directory), ("held.py",), {"held.py": "0" * 40}, set())
+            self.assertEqual(len(errors), 1)
+            self.assertIn("읽기 실패", errors[0])
 
 
 if __name__ == "__main__":

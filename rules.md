@@ -38,3 +38,11 @@ CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위
 
 ## 계승 우선 개발
 [원본 계승 우선 절차](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)에 따른 실제 소스·재사용·호환 근거 없이 신규 구현에 착수하지 않는다. 원본의 안전 결함은 정정하며 단순 재사용을 이유로 권리/안전/단일 실행 권한을 우회하지 않는다. NEW 및 추상화는 필요한 차이와 소비자/기존 기능 연결로 정당화한다.
+
+2026-12-20 사용자 보강: [원본·참고 코드 재사용 및 ADAPT 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 필수. 모든 확장은 Alzeo와 두 참고 저장소의 실제 검증 가능한 코드·시험을 우선 탐색하여 KEEP/REUSE/ADAPT/EXTEND/NEW 순으로 판단한다. ADAPT 원본 repo@SHA/path/blob/함수, target/caller, 수정·제외 로직, 권리·시험 근거/상태를 명시한다. 적합한 코드가 없거나 정당한 차이가 있을 때만 NEW; 원본 시험의 존재 또는 보고값을 현 플랫폼 PASS로 승격하지 않는다.
+
+2026-12-20: 원본 계승은 동일 blob 보존이나 합성/선언 커버리지로 수용하지 않는다. 실제 caller와 남는 차이를 먼저 확인하고 기존 기능을 우선 개선한다. [구현 보류 게이트](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)를 우회하지 않으며 권리/CI/운영 승인 불변.
+
+2026-12-20 사용자 재강조: 모든 확장은 구현 전 R-01/R-02/R-03 실제 코드/시험 비교 및 ADAPT 선정이 선행한다. 모든 공개 개발 체크포인트에서 기존 Alzeo 운용 경로를 호환 보존하고 미완성 신규 기능과 분리한다. [중간 운용 호환성 및 검증 규칙](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 적용. SOURCE_ONLY/권리/실기 승인 불변.
+
+2026-12-20 사용자 명시: 목표는 **Alzeo에 적용하는 누적 패치**와 같은 증분 확장이다. 새 제품/관리자/실행기/Queue/Registry를 처음부터 재개발하는 것을 기본안으로 삼지 않는다. 독립 저장소·기존 Git 이력은 보존하며 실제 배포용 patch 파일/패키징을 새로 요구하는 것은 아니다. [패치 우선 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md#alzeo-누적-패치-우선-원칙-2026-12-20) 적용.

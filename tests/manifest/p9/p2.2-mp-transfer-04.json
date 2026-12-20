@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.2_MP_TRANSFER_SHARD",
+  "source_commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+  "source_tree": "cad6064a3da194434e84f90b1dc58960f5c432ce",
+  "index_ref": "tests/manifest/p9/p2.2-mp-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.2",
+      "original_group_id": "MP-04",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md",
+          "commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+          "blob": "7e59eef549f47293a164c15d7b27ffa6f71f220e",
+          "line": 52,
+          "repo": "kjlee-inlct/spark-ai-platform"
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md",
+          "commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+          "blob": "459e54bdc568b7479df23d2820825fc0dd98e2ef",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        }
+      ],
+      "requirement_refs": [
+        "MP-04",
+        "MEMORY-POLICY-CONTRACT",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F03",
+        "SA04-F05",
+        "SA04-F10",
+        "SA04-F14",
+        "SA04-F15"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02/B03 G7 BLOCKED",
+        "No new external adoption"
+      ],
+      "minimum_evidence_refs": [],
+      "variants": [
+        {
+          "variant_id": "mp-04-profiled-baseline",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Baseline and complete synchronized sampling with exact provenance required.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-04-censored-peak",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Censored/incomplete samples never establish peak.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-04-failed-observation",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Failed sampling cannot certify profile.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-04-identity-mismatch",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Wrong model/engine/driver/config identity rejects profile.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-04-coverage-provenance",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Missing coverage or provenance blocks certification.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-04-no-false-certification",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "regression",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Synthetic or incomplete peak cannot certify actual physical limit.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        }
+      ],
+      "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md",
+      "expected_variant_coverage": "Original group conditions retained in planned semantic decomposition; final exact fixtures and independent expanded inventory required at P9."
+    }
+  ]
+}

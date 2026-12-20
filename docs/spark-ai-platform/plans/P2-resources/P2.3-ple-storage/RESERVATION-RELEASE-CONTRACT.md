@@ -1,6 +1,10 @@
 # P2.3 — 예약·반환 및 Runtime 연계 계약
 
+2026-12-20 선행 정합화: [P2.2 합성 산출물 분류](../P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md). 아래 ReservationView/assess_resources 등은 아직 제안이며 기존 synthetic DemandEstimate를 실제 예약/반환에 소비하지 않는다. 실제 원본 caller, 단일 authority 및 P1/P2.1 입력 재사용을 확인한 뒤 필요한 최소 계약만 확정한다. P2.2 보류 해소 전 의존 구현 금지.
+
 [대표 계획](implement_plan.md) / [저장소 계약](PLE-STORAGE-CONTRACT.md) / [P2.2 회계](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md) / [RUNTIME](../../../contracts/RUNTIME.md). 설계 제안, 구현/시험 NOT_RUN. 모든 실제 상태 전이는 P3 single authority/durable journal, P2.3은 pure transition validation/assessment와 immutable evidence. 이 문서의 proposed interface는 P3.1~3.3 상세 계획에서 대조하며 기존 계약/ID·실행 권한을 변경하지 않는다.
+
+2026-12-20 [P2.2 누적 패치 계약 정합화](../P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md): 기존 preflight/관측/회수 경로 및 P2.1 typed source를 먼저 재사용한다. 추가 ledger/release는 실제 P3 단일 권한과 연결된 신규 기능에서만 채택; 기존 수동 실행을 합성 예약 view에 의존시키지 않는다. stable wait reference는 R-03 lib-wait-mem-stable의 연속 sample/기한 개념(권리 차단, timeout proceed 제외). 실제 proof/coverage 및 UNKNOWN 보호 유지. 아래 파일/포트 후보는 필요 확인 전 구현 의무 아님.
 
 ## 1. 합성 proposal 및 예약 데이터
 P2.2 ReservationView/ReservationEntry를 재사용하고 memory+storage resource vector로 확장: ResourceVector(uma_bytes, gpu_constraint_bound, storage_items{capacity_key, bytes, inodes, quota_scope}, provenance), 서로 다른 domain/units 합산 금지. ReservationKey(reservation_id, job_id, workload_id, owner_id, generation_id, plan_digest, host_id, boot_id, policy_digest, scope). generation/owner는 P3만 발급; no implicit identity reuse. ReservationRecord(key, state, committed_vector, accounted_lower_vector, accounted_snapshot_ids, ledger_revision, proposal_digest, transition_seq, created_stamp, deadline_ns, actual_side_effect_state, release_evidence_refs). accounted lower는 동일 capacity/snapshot/evidence에서 이미 availability에 반영됨이 입증된 lower bound, ≤ commitment; unknown은 credit 0(관측 자체 UNKNOWN). Persistent artifact allocations와 예약 liability 분리. Pending/releasing/blocked에서도 unreflected liabilities 유지. released entry 제외는 exact durable transition과 검증된 scope만.

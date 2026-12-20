@@ -8,3 +8,5 @@ L0 문서: platform-ci 문서·Task·링크·대소문자 경로 검사. L1 정�
 
 ## 기존 시험 자산 우선 (2026-12-18)
 [원본 계승 판단](AUTONOMOUS-DEVELOPMENT.md)에 따라 Alzeo 기존 관련 test/fixture/benchmark와 실패·회귀 조건을 확인해 안전한 재사용·확장 또는 최소 신규 시험을 선택한다. 기존 동작·신규 차이·실제 연결·격리/timeout/no-effect 구분. 기존 시험 삭제·완화 및 합성 PASS로 원본 기능 인증 금지. 필수 검사/P9 실행 정책 불변.
+
+2026-12-20: [중간 운용 호환성 불변조건](REFERENCE-REUSE-STANDARD.md)에 따라 변경 영향 기존 installer/Lane/전환·실행·Proxy/client/Cockpit/config/data 경로의 관련 회귀를 기존 시험 우선으로 선정한다. 미완성 확장 제외 상태에서도 기존 경로가 동작하도록 변경 관련 negative/equivalence·호환 검토를 포함한다. 문서 전용은 소스 비변경 확인 및 문서 CI; 실제 GB10/전체 회귀/P9 이관 정책 불변.

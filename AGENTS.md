@@ -35,3 +35,11 @@ Task 종료 상태 문서를 반드시 해당 Task PR의 최종 head에서 갱�
 
 ## 원본 계승·개선·확장 우선 (2026-12-18)
 Spark AI Platform은 Alzeo의 기존 구현을 기술적 기반으로 하는 독립 관리 프로젝트이며 greenfield 재개발이 아니다. 기존 소스를 우선 유지·재사용·개선·확장하고 Spark Studio와 Orchestration Stack의 장점을 권리/안전 확인 후 선별 반영한다. 모든 구현 Task는 [원본 계승 우선 절차](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)의 착수·수용 판단을 거친다. 실제 파일/함수/caller/기존 시험 및 P0 SA/R/C/D/F 근거를 먼저 확인하고 기능별 재사용·차이·NEW 필요성을 기록한다. 별도 중복 관리자/실행 경로/registry/기능을 기본안으로 삼지 않는다. 기존 기능과 승인/권리/안전·단일 Runtime·회귀 조건 유지. CURRENT의 재평가 보류 우선.
+
+2026-12-20 사용자 보강: [원본·참고 코드 재사용 및 ADAPT 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 필수. 모든 확장은 Alzeo와 두 참고 저장소의 실제 검증 가능한 코드·시험을 우선 탐색하여 KEEP/REUSE/ADAPT/EXTEND/NEW 순으로 판단한다. ADAPT 원본 repo@SHA/path/blob/함수, target/caller, 수정·제외 로직, 권리·시험 근거/상태를 명시한다. 적합한 코드가 없거나 정당한 차이가 있을 때만 NEW; 원본 시험의 존재 또는 보고값을 현 플랫폼 PASS로 승격하지 않는다.
+
+2026-12-20 사용자 정정: 실제 기존 제품 caller/권한 및 남는 기능 차이의 검토 없이 신규 독립 계층·모든 Target 투영부터 구현하지 않는다. [구현 착수 보류 및 해소 절차](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md) 필수. P2.2 D1~D5 보류가 앞선 재개 지시보다 우선한다. [현재 설계 재평가](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/SOURCE-FIRST-ARCHITECTURE-HOLD.md).
+
+2026-12-20 사용자 재강조: 확장 기능도 **설계·작성 전에** R-01/R-02/R-03 실제 원문/시험 비교와 재사용·ADAPT 선택을 기록한다. Alzeo는 완성된 운용 기반이므로 각 공개 Commit 체크포인트·Task PR·통합 상태에서 기존 실행 경로와 설정·API·데이터 호환·단일 권한을 유지하고 미완성 확장 때문에 기존 운용을 차단하지 않는다. [확장 선행 및 중간 운용 호환성 불변조건](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 필수. 실제 GB10/운영 인증 및 배포는 별도 승인/검증.
+
+2026-12-20 사용자 명시: 목표는 **Alzeo에 적용하는 누적 패치**와 같은 증분 확장이다. 새 제품/관리자/실행기/Queue/Registry를 처음부터 재개발하는 것을 기본안으로 삼지 않는다. 독립 저장소·기존 Git 이력은 보존하며 실제 배포용 patch 파일/패키징을 새로 요구하는 것은 아니다. [패치 우선 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md#alzeo-누적-패치-우선-원칙-2026-12-20) 적용.

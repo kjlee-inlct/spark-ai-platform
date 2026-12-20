@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.2_MP_TRANSFER_INVENTORY_INDEX",
+  "state": "SOURCE_VERIFIED_PATCH_SCOPE_PENDING_PR_INTEGRATION",
+  "source_repo": "kjlee-inlct/spark-ai-platform",
+  "source_commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+  "source_tree": "cad6064a3da194434e84f90b1dc58960f5c432ce",
+  "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md",
+  "original_group_count": 10,
+  "transfer_variant_records": 63,
+  "counts": {
+    "p91": 48,
+    "p92": 15
+  },
+  "scope_counts": {
+    "original_patch_or_read_only": 17,
+    "held_synthetic_only": 13,
+    "blocked_new_feature_or_proof": 33
+  },
+  "counts_note": "Semantic specification records, not executed methods or complete variant coverage; blocked items are not mere test deferral. Actual physical proof P9.3/4 separately approved.",
+  "source_assets_and_golden_digests": {
+    "git_blob_sha": {
+      ".github/workflows/platform-ci.yml": "ba657f50e32d60ab4822c9a7811a69fad2d3e4ca",
+      "clients/oc-fit-limits.py": "d1e52e4dcf898527db65e6827dcdce6759f4664d",
+      "core/resources/collection.py": "6c45bd1db65a0104d78816aa864387537d0eed54",
+      "core/resources/gpu_parsers.py": "44cd92db92e3b2deaee34cca4f6e6d4ffeb4a510",
+      "core/resources/memory_estimate.py": "3059c9ad2c9148fca0e801b4886b760367b628ac",
+      "core/resources/memory_types.py": "5f417b497580dd6dd1db92a1efa123048f3529f4",
+      "core/resources/ownership.py": "772b8f2fa699d20f8ff64f3930959c982593c224",
+      "core/resources/parsers.py": "b0180eb3b892373aa3aeb8535dfbf66c9cea293e",
+      "dashboard/cockpit.py": "04c76d476ebc0584598a1c479736f2af5698c6d5",
+      "dashboard/lifecycle.py": "2961937f14f705d81efedcb80027a41c24d34a10",
+      "dashboard/tests/test_cockpit_boot_watch.py": "61550c307510c0f7236fec11edbb44f458a72f84",
+      "dashboard/tests/test_lifecycle.py": "5a9585d5bf684c343125b32a8496fe88946cc538",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-1-INPUT-REVIEW.md": "241f8ca129dad3264d780f9f5b8904047387a49a",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-2-ARITHMETIC-IDENTITY.md": "5f85cbb78da52a5a5d72396c10b8af122afb111d",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-2-COMPONENT-ACCOUNTING.md": "f72536fca97cd4c737f4901e4676223769d68a6a",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-FIT-FLOOR.md": "f708c5d432e43e9a38376d3eccb0214942dc0efe",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-POOL-HISTORY.md": "d6168209761aa69ef24d04d42af646fd52faa1ff",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md": "fbd3136f4f7bb0ab656dc888dee6b05ed7535838",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md": "a4b89a91673886dd697967ac97f01c2cda7df547",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md": "1bff25e50f33175ccb4178042d01809d263112fa",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-3-SR03-C-ENGINE-DECLARATIONS.md": "36a02b7f6166aab3b6557944c40b14cc5f6e4f1b",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md": "8d7648cd0d320cada675446599940b8735cb3aa7",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md": "a1cc4451214c71c3dcb143a6d8564bc668c6adb8",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-PRESSURE-BOUNDARY.md": "2d0047b2d775a7a0d6b7abcbde3aecabfceec0ec",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md": "459e54bdc568b7479df23d2820825fc0dd98e2ef",
+      "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md": "7e59eef549f47293a164c15d7b27ffa6f71f220e",
+      "lanes/engine-preflight.sh": "0c094bf43729ae76a727399c3b5fa450aec2233d",
+      "servers/keepalive-proxy.py": "947017ea615e3cf13562db653a24f92a35040e63",
+      "tests/contract/test_resource_observation_contract.py": "2f15363e888636d4c676360a3d92301c5dc724e0",
+      "tests/test_engine_preflight.py": "1254fbaab0b05cd3034989e4481d7a7c75f08f9f",
+      "tests/test_layout.py": "e4321dba6700a331eaa44cc0f079d1c669e613da",
+      "tests/test_oc_fit_limits.py": "afa92e7430089b11716ffcd0d6fe5f494f3c73b7",
+      "tests/test_platform_ci.py": "41a68bbacdf956a71a4505468e78cfbb302108bc",
+      "tests/test_proxy_ceiling_follows_the_lane.py": "44df9dc614b366e66c8a516f40e9f58267536394",
+      "tests/test_proxy_floor_stop.py": "d9e7b0ab8e73dd936222b7667742c91a983a7985",
+      "tests/test_proxy_guard.py": "e0f6d4906a5e483998d555a66a934a2df5a662a1",
+      "tests/test_proxy_tensorfold.py": "78fe730c66fe68eb6744bc72c415563d1ce460e9",
+      "tests/unit/test_memory_components.py": "b21c92d108930301b759c615ee2d42e4b3c6b295",
+      "tests/unit/test_memory_estimate.py": "fff72efa5e7e7f9035abb71f3ae24f5c51960693",
+      "tests/unit/test_resource_freshness.py": "9c8bf0fe7ef7b4cbc50f7e5775178e82cac3d047",
+      "tests/unit/test_resource_observation.py": "31a62c2b6f165bf8d0c2f429f8944543fa702a99",
+      "tests/unit/test_resource_ownership.py": "4b3c9923378e9cfe06c620f1f27ad8a32352b2bd",
+      "tools/platform_ci.py": "c495085972b0c2234f39ca92b022a6e6cba263df"
+    }
+  },
+  "historical_execution": {
+    "implementation_checkout_sha": "88a0c2ed25a0e1708cd6bcaef7a3a618890b320c",
+    "implementation_checkout_tree": "6829ac9ad23dc1536fb84d99688b8f54de7a20ee",
+    "run_id": 50680729275,
+    "job_id": 156385474754,
+    "scope": "REPRESENTATIVE_METHOD_ONLY",
+    "proxy_floor_methods": 6,
+    "lifecycle_cockpit_methods": 361,
+    "ci_result": "SUCCESS",
+    "p9_result": "NOT_RUN",
+    "inventory_input_ci_run_id": 50681115563
+  },
+  "shards": [
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-01.json",
+      "group_ids": [
+        "MP-01"
+      ],
+      "variant_count": 6
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-02.json",
+      "group_ids": [
+        "MP-02"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-03.json",
+      "group_ids": [
+        "MP-03"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-04.json",
+      "group_ids": [
+        "MP-04"
+      ],
+      "variant_count": 6
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-05.json",
+      "group_ids": [
+        "MP-05"
+      ],
+      "variant_count": 9
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-06.json",
+      "group_ids": [
+        "MP-06"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-07.json",
+      "group_ids": [
+        "MP-07"
+      ],
+      "variant_count": 5
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-08.json",
+      "group_ids": [
+        "MP-08"
+      ],
+      "variant_count": 6
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-09.json",
+      "group_ids": [
+        "MP-09"
+      ],
+      "variant_count": 5
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer-10.json",
+      "group_ids": [
+        "MP-10"
+      ],
+      "variant_count": 5
+    }
+  ],
+  "inventory_receipt": {
+    "commit": "5b7944f7838968a5f429c692f50c8eb68f6b7427",
+    "tree": "a2e1b2905148344b8279c69ef82870a1425b2232",
+    "run_id": 50687673051,
+    "job_id": 156407409203,
+    "checkout_sha": "44974ae76c278b9b02ac01c3f98364581099b2d1",
+    "ci_result": "SUCCESS",
+    "p9_result": "NOT_RUN"
+  }
+}

@@ -848,15 +848,35 @@ def pool_key(unit: str, target: str | None) -> str:
     return f"{unit}:pool:{target or 'unknown'}"
 
 
-def record_pool(history: dict, unit: str, target: str | None, pool: int,
+def pool_tokens(value: object) -> int | None:
+    """A reported positive integer token count, not a bool or a rounded float."""
+    if isinstance(value, str):
+        value = value.strip()
+        if not value.isascii() or not value.isdecimal():
+            return None
+        try:
+            value = int(value)
+        except ValueError:
+            return None
+    return value if type(value) is int and value > 0 else None
+
+
+def _pool_samples(history: dict, key: str) -> list[int]:
+    """Ignore invalid persisted samples without changing the history on read."""
+    values = history.get(key)
+    if not isinstance(values, list):
+        return []
+    return [n for value in values if (n := pool_tokens(value)) is not None]
+
+
+def record_pool(history: dict, unit: str, target: str | None, pool: object,
                 keep: int = 12) -> dict:
-    """Append one boot's KV pool, ignoring the zero an engine reports before ready."""
-    if not pool or pool <= 0:
+    """Append one boot's KV pool, ignoring missing or invalid counts."""
+    n = pool_tokens(pool)
+    if n is None:
         return history
     key = pool_key(unit, target)
-    lst = list(history.get(key, []))
-    lst.append(int(pool))
-    history[key] = lst[-keep:]
+    history[key] = (_pool_samples(history, key) + [n])[-keep:]
     return history
 
 
@@ -868,7 +888,8 @@ def pool_shortfall(pinned: int | None, served: int | None) -> str | None:
     life. That is the one thing a pin cannot fix on its own, so it is said out loud."""
     # SGLang aligns the pin down to its page (64 tokens, or 128 with the c128 layout):
     # 190,000 serves as 189,952, and that is the pin honoured, not a shortfall.
-    if not pinned or not served or served >= pinned - 128:
+    pinned, served = pool_tokens(pinned), pool_tokens(served)
+    if pinned is None or served is None or served >= pinned - 128:
         return None
     return (f"KV pool {served:,} is short of the {pinned:,} pinned in the launcher: something "
             f"held memory when the engine profiled. A restart on a quiet box restores it.")
@@ -876,12 +897,12 @@ def pool_shortfall(pinned: int | None, served: int | None) -> str | None:
 
 def pool_spread(history: dict, unit: str, target: str | None) -> dict | None:
     """min/max/last/n for a target's recorded pools, or None below two boots."""
-    lst = [int(x) for x in history.get(pool_key(unit, target), []) if x]
+    lst = _pool_samples(history, pool_key(unit, target))
     if len(lst) < 2:
         return {"n": len(lst), "last": lst[-1]} if lst else None
     lo, hi = min(lst), max(lst)
     return {"n": len(lst), "last": lst[-1], "min": lo, "max": hi,
-            "spread_pct": round((hi - lo) * 100.0 / hi, 1)}
+            "spread_pct": round((hi - lo) * 100 / hi, 1)}
 
 
 # ── Wedge detection: health says yes, generation says no ────────────────────
@@ -1259,6 +1280,31 @@ def boot_todo(*, held: dict | None, driver: str | None, kernel: str | None, last
     return out
 
 
+def parse_mem_available_gib(raw: str) -> float | None:
+    """Read the kernel's single MemAvailable kB value; unknown is not zero."""
+    # Keep the standalone proxy's floor reader in step with this one.
+    # If MemTotal was reported, it must also be valid; the legacy diagnostic
+    # reader still accepts MemAvailable alone, not as proof of admission.
+    values = {}
+    for line in raw.splitlines():
+        key, sep, rest = line.partition(":")
+        if key not in ("MemAvailable", "MemTotal"):
+            continue
+        fields = rest.split()
+        if (not sep or key in values or len(fields) != 2 or fields[1] != "kB"
+                or not fields[0].isascii() or not fields[0].isdecimal()
+                or len(fields[0]) > 19):
+            return None
+        kib = int(fields[0])
+        if kib > (2**63 - 1) // 1024:
+            return None
+        values[key] = kib
+    avail, total = values.get("MemAvailable"), values.get("MemTotal")
+    if avail is None or (total is not None and (total <= 0 or avail > total)):
+        return None
+    return avail / 1048576
+
+
 def decide_mem_floor(*, avail_gib: float | None, floor_gib: float, num_reqs: int,
                      last_abort_ts: float | None, now: float,
                      cooldown_s: float = 60.0) -> tuple[bool, str]:
@@ -1267,7 +1313,12 @@ def decide_mem_floor(*, avail_gib: float | None, floor_gib: float, num_reqs: int
     activations can take the box to the livelock edge, measured 29/08 at 0.8 GiB
     after a 177k prompt). Pure decision: (abort?, reason). Never aborts twice
     within the cooldown, never when nothing runs, never on a missing reading."""
-    if avail_gib is None:
+    if type(avail_gib) not in (int, float) or avail_gib < 0:
+        return False, "no reading"
+    try:
+        if not math.isfinite(avail_gib):
+            return False, "no reading"
+    except OverflowError:
         return False, "no reading"
     if avail_gib >= floor_gib:
         return False, "above floor"

@@ -172,6 +172,20 @@ class ThePureParts(unittest.TestCase):
         self.assertEqual(self.mod.tensorfold_pool_facts('tensorfold:kv_pool_capacity_tokens{pool="draft"} 9\n'
                                                         'tensorfold:lanes 999999\n', self.rows()), (WINDOW, WINDOW))
 
+    def test_invalid_explicit_pool_does_not_inflate_from_lanes(self):
+        for value in ("0", "-1", "3485952.5", "NaN", "inf", "bad", "", "9" * 5000):
+            with self.subTest(value=value[:40]):
+                page = f'tensorfold:kv_pool_capacity_tokens{{pool="main"}} {value}\ntensorfold:lanes 16\n'
+                self.assertEqual(self.mod.tensorfold_pool_facts(page, self.rows()), (WINDOW, WINDOW))
+        page = 'tensorfold:kv_pool_capacity_tokens{pool="main"} 3485952\ntensorfold:kv_pool_capacity_tokens{pool="main"} 9999999\n'
+        self.assertEqual(self.mod.tensorfold_pool_facts(page, self.rows()), (WINDOW, WINDOW))
+
+    def test_invalid_or_duplicate_lanes_do_not_multiply_window(self):
+        for value in ("0", "-1", "16.5", "bad", "9" * 5000):
+            with self.subTest(value=value[:40]):
+                self.assertEqual(self.mod.tensorfold_pool_facts(f"tensorfold:lanes {value}\n", self.rows()), (WINDOW, WINDOW))
+        self.assertEqual(self.mod.tensorfold_pool_facts("tensorfold:lanes 16\ntensorfold:lanes 2\n", self.rows()), (WINDOW, WINDOW))
+
     def test_closing_is_its_abort(self):
         self.assertIn("tensorfold", self.mod.CLOSE_ABORTS)
 

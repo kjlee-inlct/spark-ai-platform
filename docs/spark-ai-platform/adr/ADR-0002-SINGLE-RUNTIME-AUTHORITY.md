@@ -47,3 +47,5 @@ CD01~12별 목표 권한은 [제어권 지도](../audits/LANE-CONTRACT-MAP-P0.6-
 
 ## P0.6-6 migration 연결
 [Migration/rollback 설계](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md): MG00~08 개발·검증 순서, RC00~06 운영 전환 후보 게이트 및 복귀 조건. 이 ADR의 ACCEPTED_DESIGN 및 기존 승인/제약을 변경하지 않는다. 실제 전환 NOT_RUN.
+
+2026-12-20 누적 패치 적용: 단일 authority는 새 독립 executor/daemon을 추가하는 의미가 아니다. 기존 Cockpit Job/lock, systemd unit, launcher, proxy의 권한 경계를 먼저 매핑하고 정확 identity/공통 fence/terminal proof 등 실제 부족한 부분만 보강한다. 기존 직접 CLI는 운영 호환을 보존하고 신규 자동 orchestration 기능은 해당 권한 경계를 검증한 뒤에만 선택적으로 활성화한다. [정합화 근거](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 기존 안전 목표·별도 승인 유지.

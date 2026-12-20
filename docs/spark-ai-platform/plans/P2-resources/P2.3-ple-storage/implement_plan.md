@@ -72,3 +72,7 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 [재평가 및 최소 검사 후보](../P1-TO-P2-READINESS.md). 공통 parse_recipe/verify_artifacts 및 ArtifactFormatRegistry/canonical_json_bytes/digest 재사용. 합성 artifact verification을 실측 FS/owner evidence로 취급하지 않으며 proposal/conditional accounting은 P3 durable 권한과 별도. 원 체크리스트/시험/권리 유지. 구현·시험 NOT_RUN.
 
 2026-12-20 P2.1 실제 소비자 경계 인계(아직 이 child TODO): [구현 근거](../P2.1-resource-observation/CHECK-4-CONSUMER-CONTRACT.md). 독립 required CollectionRequest 및 select_current_sources로 exact source/scope와 freshness 검증, original SourceObservation 보존. FS/root/mount/PLE/ATS 원 provenance 및 field availability를 구분. FS domain/namespace/quota 및 manifest/content/actual residency는 추가 검증, GB10/platform·필수 capability가 불명확하면 BLOCKED. 실제 파일/장치/운영 접근 및 release는 별도 승인·P3 authority; 단순 source complete/empty는 실행 또는 반환 승인 아님. 기존 Task ID/범위/검증 게이트 유지, 실제 구현 및 시험은 이 child 착수 후.
+
+2026-12-20 인계(아직 TODO): [P2.2 누적 패치 계약 정합화](../P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 사용자의 Alzeo 누적 패치 목표에 따라 실제 caller/기존 기능·시험과 검증된 참고 코드 비교를 우선하고 이 계획의 기존 추상 타입/파일 후보를 독립 재개발 지시로 해석하지 않는다. 실제 차이만 기존 경로에 보강; 기존 ID/시험·안전·권리/의존성 유지. 실제 구현/브랜치 착수 금지.
+
+2026-12-21 P2.2 [최종 소스 수용](../P2.2-memory-policy/FINAL-EVALUATION.md) 및 [실제 caller 인계](../P2.2-memory-policy/CHECK-5-MP-TRANSFER.md#3-p23-후속-조건부-착수-입력-재검토): P2.3 TODO, 실제 merge/develop CI 이후 착수. D1~D5 HOLD와 33 MP BLOCKED를 제품 API/ledger 준비 완료로 취급 금지. 기존 ATS/PLE/storage/registry 경로·시험 및 외부 참고 실제 원문·권리 우선 재검토. 독립 관리자를 선행 설계하지 않으며 원 PS/RL 및 승인 범위 유지.

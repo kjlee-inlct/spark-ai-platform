@@ -22,7 +22,46 @@ def load():
     return m
 
 
+def test_reported_pool_and_model_boundary():
+    """The real CLI must reject malformed observations before computing or writing limits."""
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+
+    m = load()
+    bad = [None, True, 900000.5, "bad", -1, 0, "0", "900000.0"]
+    samples = [{"max_total_num_tokens": pool, "served_model_name": "qwen3.8-27b"}
+               for pool in bad]
+    samples += [[], {"max_total_num_tokens": 900000, "served_model_name": []},
+                {"max_total_num_tokens": 900000, "served_model_name": {"name": "qwen3.8-27b"}}]
+    failures = []
+    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"HOME": d}):
+        m.CONFIG_DIR = Path(d)
+        for info in samples:
+            with patch.object(m, "engine_info", return_value=info), \
+                    patch.object(m.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, stdout="")) as run, \
+                    patch.object(m, "fit", wraps=m.fit) as fit, \
+                    patch.object(m, "models_window", return_value=1048576):
+                try:
+                    assert m.main(["--restart-agent"]) == 1
+                    fit.assert_not_called()
+                    assert run.call_count == 1  # only the original read-only systemctl show
+                except (AssertionError, TypeError, ValueError, AttributeError) as exc:
+                    failures.append((info, type(exc).__name__))
+        assert not failures, failures
+        for pool in (900000, "900000"):
+            with patch.object(m, "engine_info", return_value={"max_total_num_tokens": pool,
+                              "served_model_name": "qwen3.8-27b", "context_length": 1048576}), \
+                    patch.object(m.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, stdout="")) as run, \
+                    patch.object(m, "fit", wraps=m.fit) as fit:
+                assert m.main(["--dry-run"]) == 0
+                assert fit.call_args.args[0] == 900000
+                assert run.call_count == 1
+
+
 def main() -> None:
+    test_reported_pool_and_model_boundary()
     m = load()
 
     # 1. The worst case always fits the share the proxy will relay, across the

@@ -3068,6 +3068,10 @@ def tokenize_count(body, path):
 
 
 _POOL = {"tokens": None, "window": None, "ts": 0.0}
+# Cache publication and invalidation must agree even when an upstream read is
+# still in flight. Never hold this lock across upstream I/O or systemctl.
+_CACHE_LOCK = threading.RLock()
+_CACHE_EPOCH = 0
 
 
 def fresh(ts, ttl):
@@ -3088,9 +3092,12 @@ def invalidate_pool():
     exists to prevent. Anything proving the engine is not the one we measured
     drops the cache.
     """
-    _POOL.update(tokens=None, window=None, ts=0.0)
-    _SERVED.update(names=(), engine="", window=0, ts=0.0)  # v6.19: the served model names are the same kind of fact
-    _INFO_ROUTE["path"] = "/server_info"  # v6.23: a new engine gets the current route first
+    global _CACHE_EPOCH
+    with _CACHE_LOCK:
+        _CACHE_EPOCH += 1
+        _POOL.update(tokens=None, window=None, ts=0.0)
+        _SERVED.update(names=(), engine="", window=0, ts=0.0)  # v6.19: the served model names are the same kind of fact
+        _INFO_ROUTE["path"] = "/server_info"  # v6.23: a new engine gets the current route first
 
 
 # v6.35: what proves the engine is not the one measured, when no request failed on the way.
@@ -3150,7 +3157,9 @@ _INFO_ROUTE = {"path": "/server_info"}
 
 
 def _server_info(key, timeout):
-    path = _INFO_ROUTE["path"] or "/server_info"
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
+        path = _INFO_ROUTE["path"] or "/server_info"
     for attempt in (path, "/get_server_info"):
         req = urllib.request.Request(UPSTREAM + attempt, headers={"Authorization": f"Bearer {key}"})
         try:
@@ -3159,9 +3168,13 @@ def _server_info(key, timeout):
             if e.code == 404 and attempt != "/get_server_info":
                 continue
             if e.code == 404:
-                _INFO_ROUTE["path"] = None    # v6.39: neither route, as on vLLM: not asked again
+                with _CACHE_LOCK:
+                    if epoch == _CACHE_EPOCH:
+                        _INFO_ROUTE["path"] = None    # v6.39: neither route, as on vLLM: not asked again
             raise
-        _INFO_ROUTE["path"] = attempt
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH:
+                _INFO_ROUTE["path"] = attempt
         return info
     raise RuntimeError("unreachable")
 
@@ -3182,6 +3195,23 @@ POOL_READ_TIMEOUT_S = float(os.environ.get("POOL_READ_TIMEOUT_S", "20"))
 _VLLM_POOL_RE = re.compile(r'^vllm:cache_config_info\{([^}]*)\}', re.M)
 
 
+def reported_tokens(value):
+    """Positive integral measurement, not request coercion (_engine_int).
+
+    Same input contract as dashboard/lifecycle.py::pool_tokens; the proxy is
+    installed as a standalone file, without the dashboard or repository.
+    """
+    if isinstance(value, str):
+        value = value.strip()
+        if not value.isascii() or not value.isdecimal():
+            return None
+        try:
+            value = int(value)
+        except ValueError:
+            return None
+    return value if type(value) is int and value > 0 else None
+
+
 def vllm_pool_facts(metrics_text, models):
     """(pool tokens, window) of a vLLM engine, from its /metrics text and its /v1/models
     list; 0 for what is not there."""
@@ -3189,22 +3219,20 @@ def vllm_pool_facts(metrics_text, models):
     m = _VLLM_POOL_RE.search(metrics_text or "")
     if m:
         labels = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
-        try:
-            pool = int(labels.get("kv_cache_size_tokens") or 0)
-        except ValueError:
-            pool = 0
-        if pool <= 0:
-            try:
-                pool = int(labels.get("num_gpu_blocks") or 0) * int(labels.get("block_size") or 0)
-            except ValueError:
-                pool = 0
+        if "kv_cache_size_tokens" in labels:
+            pool = reported_tokens(labels["kv_cache_size_tokens"]) or 0
+        else:
+            blocks = reported_tokens(labels.get("num_gpu_blocks"))
+            size = reported_tokens(labels.get("block_size"))
+            if blocks is not None and size is not None:
+                pool = blocks * size
     return pool, served_window(models)
 
 
 # v6.71: TensorFold's pool and lanes on its /metrics (load_metrics.zig): the tokens its page pool holds, with the label of
 # its one pool, and the requests it serves at once.
-_TF_POOL_RE = re.compile(r'^tensorfold:kv_pool_capacity_tokens\{pool="main"\}\s+(\d+)\s*$', re.M)
-_TF_LANES_RE = re.compile(r'^tensorfold:lanes\s+(\d+)\s*$', re.M)
+_TF_POOL_RE = re.compile(r'^tensorfold:kv_pool_capacity_tokens\{pool="main"\}(?:[ \t]+([^\r\n]*))?\r?$', re.M)
+_TF_LANES_RE = re.compile(r'^tensorfold:lanes(?:[ \t]+([^\r\n]*))?\r?$', re.M)
 
 
 def tensorfold_pool_facts(metrics_text, rows):
@@ -3215,17 +3243,23 @@ def tensorfold_pool_facts(metrics_text, rows):
     pages, its start line says), or, with no pool published, a window for each of its lanes, as llama.cpp's slots: read as
     less, a prompt the engine serves would be refused here."""
     w = served_window(rows)
-    m = _TF_POOL_RE.search(metrics_text or "")
-    if m and int(m.group(1)) > 0:
-        return max(int(m.group(1)), w), w
-    n = _TF_LANES_RE.search(metrics_text or "")
-    lanes = int(n.group(1)) if n and 0 < int(n.group(1)) <= 4096 else 1
-    return w * lanes, w
+    pools = _TF_POOL_RE.findall(metrics_text or "")
+    if pools:
+        pool = reported_tokens(pools[0]) if len(pools) == 1 else None
+        # An explicit but unusable observation is not an absent metric: never
+        # multiply the window by the lane count in its place. One window is the
+        # existing conservative fallback when no usable capacity is known.
+        return max(pool or 0, w), w
+    samples = _TF_LANES_RE.findall(metrics_text or "")
+    lanes = reported_tokens(samples[0]) if len(samples) == 1 else None
+    return w * (lanes if lanes is not None and lanes <= 4096 else 1), w
 
 
 def _vllm_facts(key, timeout):
     """The pool and the window of an engine without SGLang's info routes, and, read on the
     way, its names and what it says it is (served_models' facts, kept as it keeps them)."""
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
     req = urllib.request.Request(UPSTREAM + "/metrics", headers={"Authorization": f"Bearer {key}"})
     text = urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
     req = urllib.request.Request(UPSTREAM + "/v1/models", headers={"Authorization": f"Bearer {key}"})
@@ -3235,8 +3269,10 @@ def _vllm_facts(key, timeout):
         owner = rows[0].get("owned_by")
         owner = owner if isinstance(owner, str) else ""
         names = tuple(m["id"] for m in rows)
-        note_engine(names, owner)
-        _SERVED.update(names=names, engine=owner, window=served_window(rows), ts=time.time())
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH:
+                note_engine(names, owner)
+                _SERVED.update(names=names, engine=owner, window=served_window(rows), ts=time.time())
     if rows and owner == "llamacpp":
         # v6.55: llama.cpp publishes no KV cache gauge. Its window is one request's, the context of a slot, which
         # /v1/models says (meta.n_ctx) and past which the engine refuses a prompt itself ("exceeds the available
@@ -3262,8 +3298,10 @@ def _vllm_facts(key, timeout):
 
 def pool_tokens():
     follow_engine_restarts()
-    if _POOL["tokens"] and fresh(_POOL["ts"], 600):
-        return _POOL["tokens"]
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
+        if _POOL["tokens"] and fresh(_POOL["ts"], 600):
+            return _POOL["tokens"]
     try:
         try:
             if _INFO_ROUTE["path"] is None and _SERVED["engine"] in CLOSE_ABORTS:
@@ -3275,24 +3313,43 @@ def pool_tokens():
                 raise
             # v6.37: no SGLang info route at all, as on vLLM (the Kolibri lane), which says
             # both on /metrics and /v1/models; an engine with neither stays unmeasured.
+            with _CACHE_LOCK:
+                if epoch != _CACHE_EPOCH:
+                    return _POOL["tokens"]
             n, w = _vllm_facts(_api_key(), POOL_READ_TIMEOUT_S)
-            if _SERVED["engine"] not in CLOSE_ABORTS:
-                # not the vLLM engine the route was noted on: one that took the port with no unit
-                # start seen (a proxy that names none) kept the pool unread, then this read gave
-                # the vLLM engine's pool for it. Its facts are dropped and its routes asked again
-                # (found in review, 2026-10-14).
-                invalidate_pool()
+            with _CACHE_LOCK:
+                if epoch != _CACHE_EPOCH:
+                    return _POOL["tokens"]
+                if _SERVED["engine"] not in CLOSE_ABORTS:
+                    # not the vLLM engine the route was noted on: one that took the port with no unit
+                    # start seen (a proxy that names none) kept the pool unread, then this read gave
+                    # the vLLM engine's pool for it. Its facts are dropped and its routes asked again
+                    # (found in review, 2026-10-14).
+                    invalidate_pool()
+                    epoch = _CACHE_EPOCH
         else:
-            n = int(info.get("max_total_num_tokens") or 0)
+            n = reported_tokens(info.get("max_total_num_tokens"))
             # The longest prompt the engine itself accepts, read with the pool (v6.34).
-            w = int(info.get("max_req_input_len") or info.get("context_length") or 0)
-        if n > 0:
-            _POOL.update(tokens=n, window=w if w > 0 else None, ts=time.time())
+            raw_window = info.get("max_req_input_len")
+            if raw_window is None or (type(raw_window) is int and raw_window == 0) or raw_window == "":
+                raw_window = info.get("context_length")
+            w = reported_tokens(raw_window)
+        with _CACHE_LOCK:
+            if epoch != _CACHE_EPOCH:
+                return _POOL["tokens"]
+            if n is not None and n > 0:
+                _POOL.update(tokens=n, window=w if w is not None and w > 0 else None, ts=time.time())
+            else:
+                # A successful response can still have no measurement. Never return
+                # an expired pool, but preserve the freshly read engine names/routes.
+                _POOL.update(tokens=None, window=None, ts=0.0)
+            return _POOL["tokens"]
     except Exception:
-        # A read that fails is itself evidence the engine moved: never keep
-        # serving a limit measured on an engine that no longer answers.
-        invalidate_pool()
-    return _POOL["tokens"]
+        # A failure from an old generation cannot invalidate a newer measurement.
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH:
+                invalidate_pool()
+            return _POOL["tokens"]
 
 
 # The vocabulary, which decides whether a token id a client sent is an index or a crash.
@@ -4191,30 +4248,34 @@ def served_models():
     The whole list, because a lane that advertises an alias next to its path should
     answer to both, and the first one is the name the answers carry."""
     follow_engine_restarts()
-    if _SERVED["names"] and fresh(_SERVED["ts"], 600):
-        return _SERVED["names"]
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
+        if _SERVED["names"] and fresh(_SERVED["ts"], 600):
+            return _SERVED["names"]
     try:
         key = _api_key()
         req = urllib.request.Request(UPSTREAM + "/v1/models", headers={"Authorization": f"Bearer {key}"})
         data = json.loads(urllib.request.urlopen(req, timeout=4).read().decode())
         rows = [m for m in (data.get("data") or []) if isinstance(m, dict) and m.get("id")]
         ids = [m["id"] for m in rows]
-        if ids:
-            # v6.37: which engine serves, as it says itself: "owned_by" is "vllm" on vLLM
-            # (the Kolibri lane) and "sglang" on SGLang (the Qwen lanes).
-            owner = rows[0].get("owned_by")
-            owner = owner if isinstance(owner, str) else ""
-            note_engine(tuple(ids), owner)
-            _SERVED.update(names=tuple(ids), engine=owner, window=served_window(rows), ts=time.time())
-    except urllib.error.HTTPError:
-        _SERVED.update(names=(), engine="", window=0, ts=0.0)   # it answered, just not with a list of names
-    except (urllib.error.URLError, OSError) as e:
-        # Nothing on the other end: that is the relay path's 503, not "the lane is shy".
-        _SERVED.update(names=(), engine="", window=0, ts=0.0)
-        raise EngineUnreachable(str(getattr(e, "reason", None) or e)) from e
-    except Exception:
-        _SERVED.update(names=(), engine="", window=0, ts=0.0)
-    return _SERVED["names"]
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH and ids:
+                # v6.37: which engine serves, as it says itself: "owned_by" is "vllm" on vLLM
+                # (the Kolibri lane) and "sglang" on SGLang (the Qwen lanes).
+                owner = rows[0].get("owned_by")
+                owner = owner if isinstance(owner, str) else ""
+                note_engine(tuple(ids), owner)
+                _SERVED.update(names=tuple(ids), engine=owner, window=served_window(rows), ts=time.time())
+            return _SERVED["names"]
+    except Exception as e:
+        with _CACHE_LOCK:
+            if epoch != _CACHE_EPOCH:
+                return _SERVED["names"]
+            _SERVED.update(names=(), engine="", window=0, ts=0.0)
+        if isinstance(e, (urllib.error.URLError, OSError)) and not isinstance(e, urllib.error.HTTPError):
+            # Nothing on the other end: that is the relay path's 503, not "the lane is shy".
+            raise EngineUnreachable(str(getattr(e, "reason", None) or e)) from e
+        return ()
 
 
 def served_window(rows) -> int:
@@ -4223,11 +4284,11 @@ def served_window(rows) -> int:
     decides on the list it was read with (v6.54), and the one reader of it here (vllm_pool_facts reads the window
     through it too)."""
     for row in rows or []:
-        if isinstance(row, dict) and isinstance(row.get("max_model_len"), int):
-            return max(0, row["max_model_len"])
+        if isinstance(row, dict) and type(row.get("max_model_len")) is int and row["max_model_len"] > 0:
+            return row["max_model_len"]
         meta = row.get("meta") if isinstance(row, dict) and row.get("owned_by") == "llamacpp" else None
-        if isinstance(meta, dict) and isinstance(meta.get("n_ctx"), int):
-            return max(0, meta["n_ctx"])
+        if isinstance(meta, dict) and type(meta.get("n_ctx")) is int and meta["n_ctx"] > 0:
+            return meta["n_ctx"]
     return 0
 
 
@@ -5785,15 +5846,33 @@ _GEN_LOCK = threading.Lock()
 
 
 def mem_available_gib(path="/proc/meminfo"):
-    """MemAvailable in GiB, or None when it cannot be read."""
+    """MemAvailable in GiB, or None when it cannot be read or is invalid."""
     try:
         with open(path, encoding="ascii") as f:
-            for line in f:
-                if line.startswith("MemAvailable:"):
-                    return int(line.split()[1]) / 1048576
-    except (OSError, ValueError, IndexError):
-        pass
-    return None
+            raw = f.read()
+    except (OSError, ValueError):
+        return None
+    # Adapt the cockpit's lifecycle.parse_mem_available_gib without importing
+    # it: the proxy is installed independently. An unknown reading must not
+    # end an already active floor episode, nor claim a known recovery.
+    values = {}
+    for line in raw.splitlines():
+        key, sep, rest = line.partition(":")
+        if key not in ("MemAvailable", "MemTotal"):
+            continue
+        fields = rest.split()
+        if (not sep or key in values or len(fields) != 2 or fields[1] != "kB"
+                or not fields[0].isascii() or not fields[0].isdecimal()
+                or len(fields[0]) > 19):
+            return None
+        kib = int(fields[0])
+        if kib > (2**63 - 1) // 1024:
+            return None
+        values[key] = kib
+    avail, total = values.get("MemAvailable"), values.get("MemTotal")
+    if avail is None or (total is not None and (total <= 0 or avail > total)):
+        return None
+    return avail / 1048576
 
 
 def floor_refusal(now=None, avail=None):

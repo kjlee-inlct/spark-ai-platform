@@ -114,3 +114,15 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 
 ## 2026-12-13 P0.4 통합 전 종료 기록
 2026-12-13 통합 전 종료 체크포인트: P0.4 8/8 DONE / SOURCE_ONLY 문서 범위. 수용 head d806c0a18ffffb0145dfcfcc479a2def142dc43b, platform-ci 48999301335 SUCCESS; 기준 develop 114e9f52b80e5e0fd44a6e5b5370b23c9cd21380. 위험 88개(87 REVIEW/NOT_RUN, SA08-F05만 CLOSED/PASS_SOURCE_ONLY), 연구 18개 문서, 기존 미확인 경계/FAIL 보존. 사용자 조건부 Merge 승인에 따라 이 종료 기록을 PR #5에 포함하고 해당 최종 head의 필수 CI 및 차단 검토/충돌 여부를 확인한 뒤 merge commit 방식으로 통합한다. 실제 Merge SHA와 결과는 아직 미발생이며 GitHub PR 기록 및 통합 커밋을 권위 있는 근거로 사용한다. 이 기록은 완료 처리의 책임을 다음 Task로 넘기지 않는다. 통합 후 P0.4 재개 금지, 활성 Task/브랜치 없음; P0.5는 TODO / 착수 금지(사용자 별도 지시 대기). 이번 변경은 문서만, 신규 시험/제품/운영 변경 없음.
+
+2026-12-20 SA04-F02/SA04-F09 연계 실제 하위 결함: [원본 preflight host 회계 UNKNOWN 오판](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md). 없는/빈/잘못된 meminfo를 회수 완료로 처리함을 fake source에서 재현, 기존 원본 guard에서 bounded wait/refuse로 수정. broader GPU 관측/lease/launcher/floor 리스크 REVIEW 유지; 실제 GB10 및 P9 NOT_RUN. 기존 88개 위험의 수용 상태는 변경하지 않음.
+
+2026-12-20 SA04-F02/F09 추가 하위 결함: [GPU remnant 사용량 UNKNOWN](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md#후속-gpu-remnant-사용량-unknown-구분-2026-12-20). 기존 remnant 분류에 한정하여 N/A/invalid를 기존 bounded wait/refuse로 연결. broader partial/ownership/lease/관측 위험 REVIEW 및 실제 P9/GB10 NOT_RUN 유지.
+
+2026-12-20 SA04-F02/F09 관련 관측 하위 결함: [원본 Pool 이력 표본 검증](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-POOL-HISTORY.md). malformed 이력/실제 응답의 정수 coercion에 따른 예외 및 오염을 기존 경로에서 보완. 실제 identity/freshness/admission/GB10 P9와 기존 위험 수용 REVIEW 유지.
+
+2026-12-20 SA04-F02/F09 하위 관측 결함 [Fit/Floor](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-FIT-FLOOR.md): invalid floor 관측 및 invalid/cross-lane pool 자동 조정 경계 보강. [AutoFit 세대 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-FIT-FLOOR.md#후속-autofit-동일-lane-활성화-경계) 부분 보강; 외부 변경 원자성/manual fit 기타 입력 잔여, 전체 위험 REVIEW 및 P9/GB10 NOT_RUN 유지.
+
+2026-12-20 SA04-F02/F09 연계 [합성 구조 분류/수동 Fit](../plans/P2-resources/P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md): 수동 CLI malformed Pool/model 경계 보강. 실제 profile bound 및 generation/freshness/ceiling 위험 REVIEW 유지; GB10/P9 NOT_RUN.
+
+2026-12-20 SA04-F02/F09 [Proxy 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md): malformed/expired pool/window 보강, [감지된 무효화 후 generation race](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#6-후속-in-flight-세대-경계) 보강, [TensorFold 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계) 보강, 기타 generation/GB10·P2.3/P3 반환 미검증, REVIEW 유지.

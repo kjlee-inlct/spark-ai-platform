@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -162,7 +163,7 @@ class FollowedStart(Base):
         ck.engine_server_info = lambda timeout: {"max_total_num_tokens": 0}
         self.unit = {"ActiveState": "active", "SubState": "running", "Result": "success"}
         self.run_id, self.log, self.healthy = "run-1", self.STILL, False
-        self.gpu = {"power_w": 5.0, "use_pct": 1, "procs": [{"pid": -1, "mem": "19900 MiB", "name": "sglang"}],
+        self.gpu = {"power_w": 5.0, "use_pct": 1, "procs": [{"pid": 2147483647, "mem": "19900 MiB", "name": "sglang"}],
                     "driver": "615.71.09", "smi": None, "held": None}
         self.disk, self.own = 0, 2 * 10**9
         ck.run = self.answer
@@ -191,7 +192,7 @@ class FollowedStart(Base):
         (self.scope / "memory.current").write_text(f"{self.own}\n")
         with ck.STATE_LOCK:
             ck.STATE["engine_fast"] = {"data": {"healthy": self.healthy, "load": [{"num_reqs": 0}]}, "ts": ck.time.time()}
-            ck.STATE["gpu"] = {"data": dict(self.gpu), "ts": ck.time.time()}
+        ck.publish_gpu_sample(dict(self.gpu), ck.mono())
         out = ck.collect_lifecycle()
         self.assertNotIn("error", out)
         return out["engines"][INKLING]
@@ -207,6 +208,62 @@ class FollowedStart(Base):
         while self.t < seconds:
             e = self.tick()
         return e
+
+
+class GpuSampleFreshness(Base):
+    """The existing sampler publishes wall time for the UI, but age is monotonic."""
+
+    def sample(self, data, started=100.0, wall=200.0):
+        ck = self.ck
+        with mock.patch.object(ck, "mono", return_value=started), \
+                mock.patch.object(ck.time, "time", return_value=wall), \
+                mock.patch.object(ck.time, "sleep", side_effect=StopIteration):
+            with self.assertRaises(StopIteration):
+                ck.sampler(3.0, {"gpu": lambda: data})
+
+    def test_wall_clock_rollback_does_not_renew_expired_gpu_sample(self):
+        ck = self.ck
+        data = {"procs": [], "power_w": 5.0}
+        self.sample(data)
+        with mock.patch.object(ck, "mono", return_value=120.0), \
+                mock.patch.object(ck.time, "time", return_value=100.0):
+            self.assertEqual(ck.gpu_now(), {})
+
+    def test_wall_clock_jump_does_not_expire_fresh_gpu_sample(self):
+        ck = self.ck
+        data = {"procs": [], "power_w": 5.0}
+        self.sample(data)
+        with mock.patch.object(ck, "mono", return_value=115.0), \
+                mock.patch.object(ck.time, "time", return_value=10000.0):
+            self.assertEqual(ck.gpu_now(), data)
+        self.assertEqual(ck.STATE["gpu"], {"data": data, "ts": 200.0})
+
+    def test_slow_gpu_read_is_aged_from_its_start(self):
+        ck = self.ck
+        stamp = [100.0]
+
+        def collect():
+            stamp[0] = 120.0
+            return {"procs": []}
+
+        with mock.patch.object(ck, "mono", side_effect=lambda: stamp[0]), \
+                mock.patch.object(ck.time, "sleep", side_effect=StopIteration):
+            with self.assertRaises(StopIteration):
+                ck.sampler(3.0, {"gpu": collect})
+            self.assertEqual(ck.gpu_now(), {})
+            self.assertEqual(ck.gpu_now(25.0), {"procs": []})
+
+    def test_future_or_unbound_gpu_sample_is_unknown(self):
+        ck = self.ck
+        self.sample({"procs": []})
+        with mock.patch.object(ck, "mono", return_value=99.0), \
+                mock.patch.object(ck.time, "time", return_value=200.0):
+            self.assertEqual(ck.gpu_now(), {})
+        with ck.STATE_LOCK:
+            ck.STATE["gpu"] = {"data": {"procs": []}, "ts": 200.0}
+        with mock.patch.object(ck, "mono", return_value=101.0), \
+                mock.patch.object(ck.time, "time", return_value=200.0):
+            self.assertEqual(ck.gpu_now(), {})
 
 
 class AStartThatBarelyMoves(FollowedStart):
@@ -265,6 +322,47 @@ class AStartThatBarelyMoves(FollowedStart):
         e = self.past(500)
         self.assertEqual(e["watch"]["level"], "long")
         self.assertIn("nvidia-smi does not answer: Failed to initialize NVML: Driver/library version mismatch.", e["watch"]["causes"])
+
+    def test_unknown_gpu_memory_is_not_zero_or_still(self):
+        self.gpu["procs"] = [{"pid": 2147483647, "mem": "[N/A]", "name": "sglang"}]
+        self.held()
+        e = self.past(80)
+        sample = self.ck.BOOT_WATCH[INKLING]["watch"]["samples"][-1]
+        self.assertIsNone(sample["gpu_mem"])
+        self.assertNotEqual(e["watch"]["level"], "still")
+
+    def test_gpu_memory_known_empty_zero_mixed_and_malformed(self):
+        for procs, want in (
+            (None, None),
+            ([], 0),
+            ([{"pid": 2147483647, "mem": "0 MiB"}], 0),
+            ([{"pid": 2147483647, "mem": "12 MiB"}], 12 * 2**20),
+            ([{"pid": 2147483647, "mem": "12 MiB"}, {"pid": 2147483646, "mem": "[N/A]"}], None),
+            ([{"pid": 2147483647, "mem": "12 MiB invalid"}], None),
+            ([{"pid": 2147483647, "mem": "-2 MiB"}], None),
+            ([{"pid": 2147483647, "mem": "9" * 5000 + " MiB"}], None),
+            ([{"pid": 2147483647, "mem": "8796093022208 MiB"}], None),
+            ([{"pid": 2147483647, "mem": "8796093022207 MiB"}, {"pid": 2147483646, "mem": "1 MiB"}], None),
+        ):
+            with self.subTest(want=want, procs=[str(p)[:60] for p in (procs or [])]):
+                self.gpu["procs"] = procs
+                self.tick()
+                sample = self.ck.BOOT_WATCH[INKLING]["watch"]["samples"][-1]
+                self.assertEqual(sample["gpu_mem"], want)
+
+    def test_duplicate_gpu_processes_are_not_a_complete_pool_reading(self):
+        # Fictional distinct/duplicate PIDs: the existing boot watch must not
+        # count the same shared pool's reported process twice.
+        for procs, want in (
+            ([{"pid": 2147483646, "mem": "12 MiB"}, {"pid": 2147483647, "mem": "8 MiB"}], 20 * 2**20),
+            ([{"pid": 2147483647, "mem": "12 MiB"}, {"pid": 2147483647, "mem": "8 MiB"}], None),
+            ([{"pid": 0, "mem": "12 MiB"}], None),
+            ([{"pid": -1, "mem": "12 MiB"}], None),
+        ):
+            with self.subTest(procs=procs):
+                self.gpu["procs"] = procs
+                self.tick()
+                self.assertEqual(self.ck.BOOT_WATCH[INKLING]["watch"]["samples"][-1]["gpu_mem"], want)
 
     def test_another_programs_gpu_memory_is_named(self):
         self.gpu["procs"].append({"pid": os.getpid(), "mem": "24000 MiB", "name": "python3"})

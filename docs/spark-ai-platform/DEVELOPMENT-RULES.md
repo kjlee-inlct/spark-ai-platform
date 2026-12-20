@@ -21,3 +21,5 @@
 
 ## 원본 계승·최소 변경 (2026-12-18)
 Alzeo 기존 구현을 개발 출발점으로 삼고 [자율 개발 3절](workflow/AUTONOMOUS-DEVELOPMENT.md)의 실제 원본/참고 비교, 재사용 판단, 최소 변경과 연결/호환 회귀를 착수·수용에 적용한다. 신규 구현은 부족한 기능/안전 차이만 대상으로 한다. 권리와 기존 안전 조건 유지.
+
+확장에서도 [원본·참고 코드 재사용 및 ADAPT 규약](workflow/REFERENCE-REUSE-STANDARD.md)을 적용한다. 선택 원본의 정확 pin/path/blob/함수 및 수정 범위·대상 caller·검증/권리 상태 필수.

@@ -14,6 +14,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import localports  # noqa: E402
@@ -734,6 +735,127 @@ class PoolCacheInvalidation(unittest.TestCase):
         self.m._POOL.update(tokens=913334, ts=0.0)      # cached, but expired
         self.assertIsNone(self.m.pool_tokens(),
                           "a failed refresh must not fall back on the previous engine's pool")
+
+    def test_expired_pool_is_not_reused_after_invalid_successful_read(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        for n in (None, 0, -1, True, 900000.5, "0", "bad", "900000.0"):
+            with self.subTest(n=n):
+                m._POOL.update(tokens=913334, window=913334, ts=0.0)
+                m._server_info = lambda key, timeout: {"max_total_num_tokens": n}
+                self.assertIsNone(m.pool_tokens())
+                self.assertEqual(m._POOL, {"tokens": None, "window": None, "ts": 0.0})
+        for n in (184384, "184384"):
+            m._server_info = lambda key, timeout: {"max_total_num_tokens": n, "context_length": 262144}
+            m._POOL.update(tokens=913334, ts=0.0)
+            self.assertEqual(m.pool_tokens(), 184384)
+            self.assertEqual(m._POOL["window"], 262144)
+
+    def test_invalid_reported_window_cannot_become_a_numeric_limit(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        for w in (True, 262144.5, -1, "bad", "262144.0"):
+            with self.subTest(w=w):
+                m.invalidate_pool()
+                m._server_info = lambda key, timeout: {"max_total_num_tokens": 900000,
+                                                        "max_req_input_len": w, "context_length": 1048576}
+                self.assertEqual(m.pool_tokens(), 900000)
+                self.assertIsNone(m._POOL["window"])
+        m.invalidate_pool()
+        m._server_info = lambda key, timeout: {"max_total_num_tokens": 900000, "context_length": 1048576}
+        self.assertEqual(m.pool_tokens(), 900000)
+        self.assertEqual(m._POOL["window"], 1048576)
+
+    def test_late_pool_response_cannot_restore_invalidated_cache(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        def old_response(key, timeout):
+            m.invalidate_pool()
+            return {"max_total_num_tokens": 913334, "max_req_input_len": 913334}
+        m._server_info = old_response
+        self.assertIsNone(m.pool_tokens())
+        self.assertIsNone(m._POOL["window"])
+
+    def test_late_failure_cannot_clear_new_generation(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        def old_failure(key, timeout):
+            m.invalidate_pool()
+            m._POOL.update(tokens=184384, window=262144, ts=m.time.time())
+            raise OSError("old connection closed")
+        m._server_info = old_failure
+        self.assertEqual(m.pool_tokens(), 184384)
+        self.assertEqual(m._POOL["window"], 262144)
+
+    def test_late_legacy_route_response_cannot_replace_reset_route(self):
+        m = self.m
+        m._INFO_ROUTE["path"] = "/get_server_info"
+        def response(*args, **kwargs):
+            m.invalidate_pool()
+            return type("Response", (), {"read": lambda self: b"{}"})()
+        self.enterContext(patch.object(m.urllib.request, "urlopen", response))
+        m._server_info("k", 1)
+        self.assertEqual(m._INFO_ROUTE["path"], "/server_info")
+
+    def test_late_model_response_cannot_restore_invalidated_names(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        def response(*args, **kwargs):
+            m.invalidate_pool()
+            return type("Response", (), {"read": lambda self: b'{"data":[{"id":"old","owned_by":"vllm","max_model_len":913334}]}'})()
+        self.enterContext(patch.object(m.urllib.request, "urlopen", response))
+        self.assertEqual(m.served_models(), ())
+        self.assertEqual(m._SERVED["window"], 0)
+
+    def test_late_vllm_metrics_cannot_publish_old_served_names(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        m._server_info = lambda *a: (_ for _ in ()).throw(
+            urllib.error.HTTPError(m.UPSTREAM, 404, "not found", None, None))
+        def response(req, **kwargs):
+            if req.full_url.endswith("/metrics"):
+                m.invalidate_pool()
+                data = b'vllm:cache_config_info{kv_cache_size_tokens="913334"} 1'
+            else:
+                data = b'{"data":[{"id":"new","owned_by":"vllm","max_model_len":262144}]}'
+            return type("Response", (), {"read": lambda self: data})()
+        self.enterContext(patch.object(m.urllib.request, "urlopen", response))
+        self.assertIsNone(m.pool_tokens())
+        self.assertEqual(m._SERVED["names"], ())
+
+    def test_invalidation_and_fresh_read_can_finish_while_old_read_waits(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        entered, release = threading.Event(), threading.Event()
+        result = []
+        def info(key, timeout):
+            if threading.current_thread() is reader:
+                entered.set()
+                if not release.wait(3):
+                    raise TimeoutError("test did not release old read")
+                return {"max_total_num_tokens": 913334}
+            return {"max_total_num_tokens": 184384}
+        m._server_info = info
+        reader = threading.Thread(target=lambda: result.append(m.pool_tokens()), daemon=True)
+        reader.start()
+        try:
+            self.assertTrue(entered.wait(2))
+            m.invalidate_pool()
+            self.assertEqual(m.pool_tokens(), 184384)
+            self.assertTrue(reader.is_alive(), "old read must still be pending")
+        finally:
+            release.set()
+            reader.join(4)
+        self.assertFalse(reader.is_alive())
+        self.assertEqual(result, [184384])
+        self.assertEqual(m._POOL["tokens"], 184384)
 
     def test_a_smaller_pool_is_picked_up_after_invalidation(self):
         # 27B pool cached, then the box switches to the flash lane. Whatever the

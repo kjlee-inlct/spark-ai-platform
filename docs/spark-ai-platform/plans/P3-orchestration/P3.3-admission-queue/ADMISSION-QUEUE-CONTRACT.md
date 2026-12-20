@@ -1,6 +1,10 @@
 # P3.3 — Admission / Queue / Coalescing 계약
 
+2026-12-20 선행 정합화: [P2.2 합성 산출물 분류](../../P2-resources/P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md). 아래 assess_resources/demand는 제안이다. 합성 DemandEstimate의 OK는 실제 queue eligibility/reservation/READY가 아니며 소비 금지. P2.2/P2.3 및 P3 authority 실제 원본 caller/계약 검증 이후에만 최소 인터페이스 채택.
+
 [대표 계획](implement_plan.md), [P3.1](../P3.1-runtime-journal/JOURNAL-AUTHORITY-CONTRACT.md), [P3.2](../P3.2-lifecycle-manager/LIFECYCLE-TRANSITION-CONTRACT.md), [P2.3](../../P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [ORCHESTRATION](../../../contracts/ORCHESTRATION.md), [GATEWAY](../../../contracts/GATEWAY.md). 설계 제안/NOT_RUN. 실제 limits/modes/DB schema/API 확정 또는 운영 승인 아님.
+
+2026-12-20 [P2.2 누적 패치 계약 정합화](../../P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md): 기존 Proxy hold/relay/ceiling/abort 및 재검증을 먼저 KEEP/EXTEND. 새로운 queue, ticket/lease는 실제 opt-in 요구와 단일 authority를 입증한 경우만 기존 경로와 연결한다. R-03 GPUAdmission의 queue cap/deadline/ID/renewal 시험은 후보(권리 차단, Redis/expiry 자동 release 제외). 신규 queue 서비스나 합성 DemandEstimate 소비를 의무화하지 않는다.
 
 ## 1. Request, identity, mode
 AdmissionRequest(actor_scope, auth_context_ref, request_id, canonical_request_digest, requested_alias, capability, validated_recipe_ref, exact recipe/plan/profile digest, device/pool/backend scope, estimated input/output tokens or typed work units, bounded body bytes, required capability/limits, enqueue stamp, deadline, cancel ref, policy_digest, payload_handle). P1 read-only provider resolve once: exact revision; replay same scoped request/digest returns same ticket/result; different digest conflicts. Payload handle opaque per gateway session, no prompt/body/token/key in durable queue/journal/events. Canonical digest covers execution-relevant semantic fields; P4 supplies authenticated binding and privacy-safe digest (not unkeyed digest of sensitive prompt), schema validation. Handle expiry/lost session means no dispatch. Unknown actual tokens/bytes/capability cannot pass required limit via zero/default. P4 auth/body parsing/token guard before expensive request or queue insertion; P3 validates typed proof and rights/role.

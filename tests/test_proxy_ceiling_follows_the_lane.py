@@ -125,6 +125,15 @@ class TheProxyReadsTheServedLane(unittest.TestCase):
         self.assertEqual(m.served_window([{"id": "x", "max_model_len": "1048576"}, "junk"]), 0)
         self.assertEqual(m.served_window(None), 0)
 
+    def test_invalid_window_rows_do_not_hide_the_next_valid_window(self):
+        m = proxy_module(0, 250000)
+        for bad in (True, -1, 0, "1048576", 1048576.5):
+            with self.subTest(bad=bad):
+                rows = [{"id": "alias", "max_model_len": bad},
+                        {"id": "real", "max_model_len": 1048576}]
+                self.assertEqual(m.served_window(rows), 1048576)
+        self.assertEqual(m.served_window([{"owned_by": "llamacpp", "meta": {"n_ctx": True}}]), 0)
+
     def test_an_unreachable_engine_counts_as_unknown(self):
         m = proxy_module(0, 250000)
 

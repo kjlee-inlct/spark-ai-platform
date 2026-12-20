@@ -60,6 +60,23 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_resource*.py' -v
       - name: Resource 소비자 계약 및 합성 부작용 방지 시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_resource*.py' -v
+      - name: 메모리 정책 및 상한 계산 핵심 단위시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_memory*.py' -v
+      - name: 원본 Recipe 선언 및 27B·Flash 모드 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_recipes.ParseAssignments dashboard.tests.test_recipes.Builtins dashboard.tests.test_recipes.KvCacheDtype dashboard.tests.test_recipes.ContextModeRecipes dashboard.tests.test_recipes.Validate dashboard.tests.test_recipes.ProfileFromText dashboard.tests.test_recipes.FlashFamily dashboard.tests.test_recipes.FlashTierParity -v
+      - name: 원본 다종 Lane 부팅 로그 및 메모리 이력 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_lifecycle.ParseBootLog dashboard.tests.test_lifecycle.KolibriBootLog dashboard.tests.test_lifecycle.NemotronBootLog dashboard.tests.test_lifecycle.FlashLocalBootLog dashboard.tests.test_lifecycle.LlamaCppBootLog dashboard.tests.test_lifecycle.ImageBootLog dashboard.tests.test_lifecycle.ImageH3BootLog dashboard.tests.test_lifecycle.VideoBootLog dashboard.tests.test_lifecycle.PoolHistory dashboard.tests.test_lifecycle.PoolShortfall dashboard.tests.test_lifecycle.MemFloor dashboard.tests.test_cockpit_opencode_config -v
+
+      - name: 원본 Cockpit GPU 관측 시간 및 UNKNOWN 회귀시험
+        run: TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_cockpit_boot_watch dashboard.tests.test_cockpit_gpu_clock.TheClockIsReadWithThePowerAndTheTemperature -v
+      - name: 원본 기동 전 GPU 회수 검사 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_engine_preflight.py -k WhatBlocksAStart -k TheEngineOfALaneBeside -k TheCockpitReadsWhatItWrites -v
+      - name: 원본 Proxy Pool 및 Window 관측 경계 회귀시험
+        run: PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_proxy_guard.PoolCacheInvalidation test_proxy_guard.WedgePossibleUnits test_proxy_vllm_lane.PureParts test_proxy_tensorfold.ThePureParts test_proxy_ceiling_follows_the_lane.TheProxyReadsTheServedLane dashboard.tests.test_tensorfold_cockpit -v
+      - name: 원본 Proxy MemAvailable 및 floor episode 회귀시험
+        run: PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_proxy_floor_stop.FloorStop.test_meminfo_requires_a_single_bounded_kb_reading test_proxy_floor_stop.FloorStop.test_invalid_memory_cannot_end_the_existing_floor_episode test_proxy_floor_stop.FloorStop.test_memory_alone_refuses_nothing test_proxy_floor_stop.FloorStop.test_after_a_floor_stop_memory_under_the_floor_refuses_until_it_is_back test_proxy_floor_stop.FloorStop.test_a_floor_the_box_never_gets_back_over_ends_with_its_episode test_proxy_floor_stop.FloorStop.test_a_stop_meanwhile_keeps_its_episode -v
+      - name: 원본 클라이언트 Context 자동 조정 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_oc_fit_limits.py
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

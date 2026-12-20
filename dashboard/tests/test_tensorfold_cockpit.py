@@ -18,6 +18,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 DASH = HERE.parents[1]
@@ -159,6 +160,36 @@ class TheirFacts(Base):
         self.assertEqual(i["model_path"], "Qwen/Qwen4-35B-A3B-FP8")
         self.assertEqual(info["served_target"], "qwen4-35b-fp8")
         self.assertNotIn("/server_info", Engine.asked)
+
+    def test_invalid_or_duplicate_native_pool_and_lane_counts_are_unknown(self):
+        for value in ("0", "-1", "16.5", "NaN", "inf", "bad", "", "9" * 5000):
+            with self.subTest(value=value[:40]):
+                facts = self.ck.tensorfold_metrics_facts(
+                    f'tensorfold:lanes {value}\ntensorfold:kv_pool_capacity_tokens{{pool="main"}} {value}\n')
+                self.assertIsNone(facts["pool"])
+                self.assertIsNone(facts["lanes"])
+        for text, key in (("tensorfold:lanes 8192\n", "lanes"),
+                          ("tensorfold:lanes 16\ntensorfold:lanes 2\n", "lanes"),
+                          ('tensorfold:kv_pool_capacity_tokens{pool="main"} 10\ntensorfold:kv_pool_capacity_tokens{pool="main"} 20\n', "pool")):
+            self.assertIsNone(self.ck.tensorfold_metrics_facts(text)[key])
+        # Exact integer counts, not float round-trips.
+        n = 9007199254740993
+        self.assertEqual(self.ck.tensorfold_metrics_facts(f'tensorfold:kv_pool_capacity_tokens{{pool="main"}} {n}\n')["pool"], n)
+
+    def test_invalid_engine_window_is_not_a_configured_or_numeric_limit(self):
+        for value in (True, -1, 524288.5, "524288", "bad"):
+            with self.subTest(value=value), patch.object(self.ck, "proxy_prompt_ceiling", return_value=0) as ceiling:
+                row = {**MODELS["data"][0], "max_model_len": value}
+                info = self.ck.tensorfold_engine_info([row])["info"]
+                self.assertIsNone(info["context_length"])
+                ceiling.assert_called_once_with(SERVED, 0)
+        with patch.object(self.ck, "proxy_prompt_ceiling", return_value=0):
+            row = {**MODELS["data"][0], "max_model_len": None}
+            self.assertEqual(self.ck.tensorfold_engine_info([row])["info"]["context_length"], 524288)
+
+    def test_unit_window_does_not_accept_partial_number(self):
+        for value in ("0", "524288.5", "524288bad", "-1"):
+            self.assertIsNone(self.ck.tensorfold_window(f"serve --context {value} --parallel 16"))
 
     def test_its_boot_read_in_its_log(self):
         lc = self.ck.lc
