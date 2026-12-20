@@ -15,7 +15,8 @@
 #     a GPU allocation is in none of the kernel's own categories, so MemTotal minus all of
 #     them is what the driver holds (1.1 GiB with no engine and a desktop session, the
 #     engine's size plus 1 to 3 GiB with one, measured);
-#   - a driver that does not answer nvidia-smi, or host memory accounting that cannot establish release.
+#   - a driver that does not answer nvidia-smi, a remnant whose GPU memory is unknown,
+#     or host memory accounting that cannot establish release.
 # Anything else never blocks a start, another program's GPU memory included (the journal
 # names it): the engine sizes its pool to what it finds, as it always did. The engine of a lane beside
 # every lane on the GPU (the OvisOCR3 lane's SGLang, v1.62) is another program while its container runs:
@@ -148,9 +149,9 @@ remnant() {
 
 # One line, its fields split on the unit separator (read does not merge two of them when
 # one is empty, as it does tabs): MiB held by engine remnants, MiB held in all, the
-# remnants, the others. Returns 1 when the driver does not answer.
+# remnants, the others, and remnants with unknown memory. Returns 1 when the driver does not answer.
 gpu_holders() {
-  local out line pid name mib comm cmd eng=0 all=0 rem="" oth=""
+  local out line pid name mib comm cmd eng=0 all=0 rem="" oth="" unknown=""
   local -A llamacpp_ids=()
   local llamacpp_asked=""
   out="$(timeout -k 2 "$SMI_TIMEOUT_S" "$SMI" --query-compute-apps=pid,process_name,used_memory \
@@ -161,10 +162,18 @@ gpu_holders() {
     mib="${line##*,}"; mib="${mib// /}"
     name="${line#*,}"; name="${name%,*}"; name="${name# }"     # a name may hold commas
     case "$pid" in ''|*[!0-9]*) continue ;; esac
-    case "$mib" in ''|*[!0-9]*) continue ;; esac               # [N/A]: nothing to count
-    all=$((all + mib))
     comm="$(cat "$PROC/$pid/comm" 2>/dev/null)"
     cmd="$(tr '\0' ' ' < "$PROC/$pid/cmdline" 2>/dev/null)"
+    # [N/A] or an invalid amount is not zero. Keep the existing ownership rules:
+    # only an engine remnant with an unknown amount prevents proving release.
+    case "$mib" in
+      ''|*[!0-9]*)
+        if remnant "$pid" "$comm" "$cmd"; then
+          unknown+="$pid ${comm:-gone}; "
+        fi
+        continue ;;
+    esac
+    all=$((all + mib))
     # SGLang's lanes, and the Kolibri lane's vLLM: its engine core is VLLM::EngineCore (the
     # kernel keeps 15 characters of it) and its API server a python3 running vllm serve. The
     # TensorFold lanes' tensorfold-native (tensorfold-nati in the kernel's 15 characters). And a
@@ -177,7 +186,7 @@ gpu_holders() {
       oth+="$pid ${comm:-$name} $mib MiB; "
     fi
   done <<< "$out"
-  printf '%d\x1f%d\x1f%s\x1f%s\n' "$eng" "$all" "$rem" "$oth"
+  printf '%d\x1f%d\x1f%s\x1f%s\x1f%s\n' "$eng" "$all" "$rem" "$oth" "$unknown"
 }
 
 # GiB the driver holds beyond what the listed processes hold
@@ -204,9 +213,11 @@ while :; do
   if ! h="$(gpu_holders)"; then
     reason="the GPU driver does not answer nvidia-smi"
   else
-    IFS=$'\x1f' read -r eng all rem oth <<< "$h"
+    IFS=$'\x1f' read -r eng all rem oth unknown <<< "$h"
     if [ "$eng" -gt "$HELD_MIB_MAX" ]; then
       reason="what is left of an engine still holds $((eng / 1024)) GiB of GPU memory: ${rem%; }"
+    elif [ -n "$unknown" ]; then
+      reason="GPU memory for an engine remnant is unknown: ${unknown%; }"
     elif ! orphan="$(orphan_gib "$all" 2>/dev/null)"; then
       reason="the host memory accounting is unavailable or invalid"
     elif awk -v o="$orphan" -v m="$ORPHAN_GIB_MAX" 'BEGIN {exit !(o > m)}'; then
@@ -219,6 +230,10 @@ while :; do
     exit 0
   fi
   if [ $((SECONDS - start)) -ge "$WAIT_S" ]; then
+    if [[ "$reason" == "GPU memory for an engine remnant is unknown:"* ]]; then
+      echo "preflight: NOT starting $LANE: $reason, still after ${WAIT_S} s. Check GPU memory reporting; systemd tries again in 15 s."
+      exit 1
+    fi
     if [ "$reason" = "the host memory accounting is unavailable or invalid" ]; then
       echo "preflight: NOT starting $LANE: $reason, still after ${WAIT_S} s. Check host memory accounting; systemd tries again in 15 s."
       exit 1

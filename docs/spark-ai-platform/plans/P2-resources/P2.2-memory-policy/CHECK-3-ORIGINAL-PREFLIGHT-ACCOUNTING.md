@@ -30,3 +30,15 @@ Linux Python 3.12.16 부분 checkout. 기존 `Box`의 가짜 proc/meminfo/SMI/do
 - 다음: 기존 guard의 partial/N/A 및 실제 fit/pool/floor 차이를 원본/참고 소스와 비교하고, 기존 합성 결과의 유지·축소·이관 범위를 판단한다. 전체 구조 보류 해제나 Merge가 아니다.
 
 2026-12-20 원격 검증: 구현 head `cb68a4f9d9231d056d784056bcee60647241840e`, tree `28c90e682939a2926eec5a7a480c55d01396e80b`, [CI 50587848060](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50587848060) SUCCESS. policy job 156094986738 checkout adc48e96 (해당 head → develop 3037677434886a569dd64232cde22311cc80db23), 필수 steps 전체 SUCCESS, 원본 preflight 29/29 PASS(51.177s), 선택 2 SKIPPED. 변경 파일 13/13 exact. D1~D5 HOLD, 체크 3 CHANGE_REQUIRED, 공식 2/5 유지. 이 검증 기록 커밋 자체의 CI는 별도 원격 확인.
+
+## 후속: GPU remnant 사용량 UNKNOWN 구분 (2026-12-20)
+
+입력 head `caac62c1606e68f68de66a621a91e37b0fbbc820` / [기록 CI 50588016575](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50588016575) SUCCESS, develop `3037677434886a569dd64232cde22311cc80db23`, PR #15 Draft. 원본 Alzeo caller는 동일 ExecStartPre → `gpu_holders/remnant` → bounded wait/refuse → cockpit `parse_preflight`. 입력 guard blob `4b95e9670ca030c0621fc0995b81d95d50d86888`, 원본 테스트 blob `a1d7b1f4a53911bad73fecf722475e64cbebb607`, cockpit blob `39671d1ecb574593fca4513692d44f77fc282439`.
+
+**실제 차이:** 정상 rc0 SMI가 실제 이전 엔진 PID 또는 이미 사라진 PID를 보고하더라도 사용량이 [N/A], 공백, 비정수이면 기존 guard는 amount 파싱 시 해당 행을 버려 remnant 확인을 건너뛴다. host orphan 추정치가 임계값 아래인 상황에서 회수 완료라고 판정하는 합성 반례 재현. 기존 `remnant`가 식별하는 범위만 수정; 알려진 숫자 0 및 threshold, 기존 타 GPU 업무와 살아 있는 side lane의 비차단 의미를 유지한다.
+
+- R-01 **EXTEND**: `gpu_holders`에서 기존 comm/cmdline/cgroup 및 remnant 판정을 REUSE하여 unknown remnant를 별도 필드로 반환. 알려진 remnant 임계 초과가 우선, unknown이면 기존 bounded wait/refuse 사용. 새로운 collector/manager/daemon/lease/엔진 설정 없음. 기존 journal/cockpit 계약 재사용, 미측정 원인은 GPU reporting 점검 안내.
+- R-02 **DESIGN_REFERENCE**: Spark-Studio `6062680394b43e487a175c55c877350929fad2b6` / `runners.py::Runner._preflight_memory` L511–585 blob `23585a37785ffaaf291061fd02d0def14c40d9b0` 직접 재조회. 미측정 `None`인 경우 별도 분기하고 pool fit 부족은 재측정 후 거부하나 자동 stop/drop caches/force 예외/need 없음 통과는 목적과 권한이 다름; R-01 remnant authority에 맞지 않아 복사/ADAPT하지 않음.
+- R-03 **DEFER**: 위 고정 `lib-wait-mem-stable.sh` pin/path/blob 및 기존 [참고 분석](../../../audits/P1-P2.2-SOURCE-REUSE-P2.md) 근거 재사용(이번 직접 재조회 아님). 기존 R-01 bounded wait로 충분, G7/R09/B02 유지; 외부 코드/시험 실행 없음.
+
+**검증 및 한계:** Linux Python 3.12.16 부분 checkout 입력과 원격 두 파일 exact 확인. RED 신규 5 methods: 15 failures(12 invalid amount subcases, side gone, recheck, cockpit), 외부 program N/A 허용 대조군 PASS. GREEN `bash -n lanes/engine-preflight.sh` PASS; `python -m unittest discover -s tests -p test_engine_preflight.py -k WhatBlocksAStart -k TheEngineOfALaneBeside -k TheCockpitReadsWhatItWrites -v` 34/34 PASS (54.047s, 기존 29 + 신규 5 methods). 신규 head CI 확인 전. 기존 CI selector 그대로 사용. 유효하지 않은 PID/SMI partial output, proc/cgroup 권한 및 PID race, 숫자 합산/중복 측정, orphan 휴리스틱, global lease/admission 등 아직 별도 문제, 새 보안/실기 인증 아님. 실제 장비/전체 CPU/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED. SA04-F02/F09 기존 위험 REVIEW 유지. 다음 원본 pool/fit/floor와 합성 구조 각 산출물 유지·축소·이관 여부 검토. D1~D5 HOLD, 2/5, 체크 3 CHANGE_REQUIRED.

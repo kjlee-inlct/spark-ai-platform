@@ -345,6 +345,34 @@ class WhatBlocksAStart(unittest.TestCase):
                 self.assertIn("the GPU driver does not answer nvidia-smi", out)
                 self.assertLess(secs, 15, "a hung nvidia-smi is cut off, not waited for")
 
+    def test_unknown_remnant_memory_never_claims_release(self):
+        self.box.docker_containers({"qwen38-flash-unsloth": LANE_ID})
+        for pid, name in (("101", "sglang::scheduler"), ("104", "VLLM::EngineCore"),
+                          ("108", "llama-server"), ("999", "gone")):
+            for amount in ("[N/A]", "", "invalid"):
+                with self.subTest(pid=pid, amount=amount):
+                    self.box.smi(f'echo "{pid}, {name}, {amount}"')
+                    rc, out, _ = self.box.run(wait_s=0)
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn("memory for an engine remnant is unknown", out)
+                    self.assertIn(pid, out)
+                    self.assertNotIn("starts:", out)
+
+    def test_unknown_nonremnant_memory_preserves_external_policy(self):
+        self.box.smi('echo "103, python3, [N/A]"')
+        rc, out, _ = self.box.run(wait_s=0)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("starts:", out)
+
+    def test_unknown_remnant_memory_is_rechecked(self):
+        marker = self.box.t / "first-smi"
+        self.box.smi(f'if [ -f "{marker}" ]; then echo "101, sglang::scheduler, 0"; '
+                     f'else touch "{marker}"; echo "101, sglang::scheduler, [N/A]"; fi')
+        rc, out, _ = self.box.run(wait_s=4)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("memory for an engine remnant is unknown", out)
+        self.assertIn("starts:", out)
+
     def test_odd_lines_are_read_or_left_out(self):
         """[N/A] memory has nothing to count, and a process name may hold commas."""
         self.box.smi('echo "103, python3, [N/A]"; echo ""; echo "103, my,odd,app, 16578"')
@@ -440,6 +468,20 @@ class TheEngineOfALaneBeside(unittest.TestCase):
         rc, out, _ = self.box.run(mode="beside")
         self.assertEqual(rc, 1, out)
         self.assertIn("the GPU driver holds", out)
+
+    def test_unknown_memory_preserves_beside_ownership(self):
+        self.box.in_container("201", OCR_ID, comm="sglang::schedul")
+        self.box.docker_containers({"qwen38-ocr": OCR_ID})
+        self.box.smi('echo "201, sglang::scheduler, [N/A]"')
+        rc, out, _ = self.box.run(wait_s=0)
+        self.assertEqual(rc, 0, out)
+        self.box.smi('echo "101, sglang::scheduler, [N/A]"')
+        rc, out, _ = self.box.run(wait_s=0, mode="beside")
+        self.assertEqual(rc, 0, out)
+        self.box.smi('echo "999, python3, [N/A]"')
+        rc, out, _ = self.box.run(wait_s=0, mode="beside")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("memory for an engine remnant is unknown", out)
 
     def test_another_word_is_refused(self):
         self.box.smi("exit 0")
@@ -537,6 +579,15 @@ class TheCockpitReadsWhatItWrites(unittest.TestCase):
                                                       REPO / "dashboard" / "lifecycle.py")
         self.lc = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.lc)
+
+    def test_unknown_remnant_memory_is_reported_to_cockpit(self):
+        self.box.smi('echo "101, sglang::scheduler, [N/A]"')
+        rc, out, _ = self.box.run(wait_s=0)
+        self.assertEqual(rc, 1, out)
+        self.assertEqual(self.lc.parse_preflight(out.splitlines()), {
+            "verdict": "refused",
+            "reason": "GPU memory for an engine remnant is unknown: 101 sglang::schedul",
+        })
 
     def test_invalid_memory_accounting_is_reported_to_cockpit(self):
         self.box.smi("exit 0")

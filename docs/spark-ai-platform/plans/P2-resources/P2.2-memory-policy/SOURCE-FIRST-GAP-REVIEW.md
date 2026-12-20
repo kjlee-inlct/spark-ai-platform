@@ -73,3 +73,5 @@ P1.3 Flash profile.concurrency=None/partial 그대로, builtin serve의 default 
 2026-12-20 사용자 정정(위 D1 자동 재개보다 우선): [원본 메모리 구조 재평가 및 HOLD](SOURCE-FIRST-ARCHITECTURE-HOLD.md). Alzeo의 실제 preflight/pool/fit/floor 기존 호출 경로 보존; 신규 P2.2 선언/합성 함수 실제 제품 caller 미확인. 신규 투영률을 수용 기준에서 제거, D1~D5 자동 구현 보류 및 기존 정책 CI 보호. 다음 원본의 실제 차이 및 필요한 개선 선정.
 
 2026-12-20 HOLD 중 독립적 원본 수정: [원본 preflight 회계 결함](CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md). 실제 기존 기동 전 회계 오류의 R-01 최소 EXTEND, D1~D5/합성 구조 변경 없음. 체크 3 CHANGE_REQUIRED 유지.
+
+2026-12-20 R-01 원본 guard의 GPU remnant UNKNOWN 오판 후속 수정: [근거](CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md#후속-gpu-remnant-사용량-unknown-구분-2026-12-20). D1~D5 HOLD/2/5 유지, 다음 기존 pool/fit/floor 및 합성 구조 재평가.
