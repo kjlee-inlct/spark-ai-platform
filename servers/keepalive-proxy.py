@@ -3068,6 +3068,10 @@ def tokenize_count(body, path):
 
 
 _POOL = {"tokens": None, "window": None, "ts": 0.0}
+# Cache publication and invalidation must agree even when an upstream read is
+# still in flight. Never hold this lock across upstream I/O or systemctl.
+_CACHE_LOCK = threading.RLock()
+_CACHE_EPOCH = 0
 
 
 def fresh(ts, ttl):
@@ -3088,9 +3092,12 @@ def invalidate_pool():
     exists to prevent. Anything proving the engine is not the one we measured
     drops the cache.
     """
-    _POOL.update(tokens=None, window=None, ts=0.0)
-    _SERVED.update(names=(), engine="", window=0, ts=0.0)  # v6.19: the served model names are the same kind of fact
-    _INFO_ROUTE["path"] = "/server_info"  # v6.23: a new engine gets the current route first
+    global _CACHE_EPOCH
+    with _CACHE_LOCK:
+        _CACHE_EPOCH += 1
+        _POOL.update(tokens=None, window=None, ts=0.0)
+        _SERVED.update(names=(), engine="", window=0, ts=0.0)  # v6.19: the served model names are the same kind of fact
+        _INFO_ROUTE["path"] = "/server_info"  # v6.23: a new engine gets the current route first
 
 
 # v6.35: what proves the engine is not the one measured, when no request failed on the way.
@@ -3150,7 +3157,9 @@ _INFO_ROUTE = {"path": "/server_info"}
 
 
 def _server_info(key, timeout):
-    path = _INFO_ROUTE["path"] or "/server_info"
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
+        path = _INFO_ROUTE["path"] or "/server_info"
     for attempt in (path, "/get_server_info"):
         req = urllib.request.Request(UPSTREAM + attempt, headers={"Authorization": f"Bearer {key}"})
         try:
@@ -3159,9 +3168,13 @@ def _server_info(key, timeout):
             if e.code == 404 and attempt != "/get_server_info":
                 continue
             if e.code == 404:
-                _INFO_ROUTE["path"] = None    # v6.39: neither route, as on vLLM: not asked again
+                with _CACHE_LOCK:
+                    if epoch == _CACHE_EPOCH:
+                        _INFO_ROUTE["path"] = None    # v6.39: neither route, as on vLLM: not asked again
             raise
-        _INFO_ROUTE["path"] = attempt
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH:
+                _INFO_ROUTE["path"] = attempt
         return info
     raise RuntimeError("unreachable")
 
@@ -3241,6 +3254,8 @@ def tensorfold_pool_facts(metrics_text, rows):
 def _vllm_facts(key, timeout):
     """The pool and the window of an engine without SGLang's info routes, and, read on the
     way, its names and what it says it is (served_models' facts, kept as it keeps them)."""
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
     req = urllib.request.Request(UPSTREAM + "/metrics", headers={"Authorization": f"Bearer {key}"})
     text = urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
     req = urllib.request.Request(UPSTREAM + "/v1/models", headers={"Authorization": f"Bearer {key}"})
@@ -3250,8 +3265,10 @@ def _vllm_facts(key, timeout):
         owner = rows[0].get("owned_by")
         owner = owner if isinstance(owner, str) else ""
         names = tuple(m["id"] for m in rows)
-        note_engine(names, owner)
-        _SERVED.update(names=names, engine=owner, window=served_window(rows), ts=time.time())
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH:
+                note_engine(names, owner)
+                _SERVED.update(names=names, engine=owner, window=served_window(rows), ts=time.time())
     if rows and owner == "llamacpp":
         # v6.55: llama.cpp publishes no KV cache gauge. Its window is one request's, the context of a slot, which
         # /v1/models says (meta.n_ctx) and past which the engine refuses a prompt itself ("exceeds the available
@@ -3277,8 +3294,10 @@ def _vllm_facts(key, timeout):
 
 def pool_tokens():
     follow_engine_restarts()
-    if _POOL["tokens"] and fresh(_POOL["ts"], 600):
-        return _POOL["tokens"]
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
+        if _POOL["tokens"] and fresh(_POOL["ts"], 600):
+            return _POOL["tokens"]
     try:
         try:
             if _INFO_ROUTE["path"] is None and _SERVED["engine"] in CLOSE_ABORTS:
@@ -3290,13 +3309,20 @@ def pool_tokens():
                 raise
             # v6.37: no SGLang info route at all, as on vLLM (the Kolibri lane), which says
             # both on /metrics and /v1/models; an engine with neither stays unmeasured.
+            with _CACHE_LOCK:
+                if epoch != _CACHE_EPOCH:
+                    return _POOL["tokens"]
             n, w = _vllm_facts(_api_key(), POOL_READ_TIMEOUT_S)
-            if _SERVED["engine"] not in CLOSE_ABORTS:
-                # not the vLLM engine the route was noted on: one that took the port with no unit
-                # start seen (a proxy that names none) kept the pool unread, then this read gave
-                # the vLLM engine's pool for it. Its facts are dropped and its routes asked again
-                # (found in review, 2026-10-14).
-                invalidate_pool()
+            with _CACHE_LOCK:
+                if epoch != _CACHE_EPOCH:
+                    return _POOL["tokens"]
+                if _SERVED["engine"] not in CLOSE_ABORTS:
+                    # not the vLLM engine the route was noted on: one that took the port with no unit
+                    # start seen (a proxy that names none) kept the pool unread, then this read gave
+                    # the vLLM engine's pool for it. Its facts are dropped and its routes asked again
+                    # (found in review, 2026-10-14).
+                    invalidate_pool()
+                    epoch = _CACHE_EPOCH
         else:
             n = reported_tokens(info.get("max_total_num_tokens"))
             # The longest prompt the engine itself accepts, read with the pool (v6.34).
@@ -3304,17 +3330,22 @@ def pool_tokens():
             if raw_window is None or (type(raw_window) is int and raw_window == 0) or raw_window == "":
                 raw_window = info.get("context_length")
             w = reported_tokens(raw_window)
-        if n is not None and n > 0:
-            _POOL.update(tokens=n, window=w if w is not None and w > 0 else None, ts=time.time())
-        else:
-            # A successful response can still have no measurement. Never return
-            # an expired pool, but preserve the freshly read engine names/routes.
-            _POOL.update(tokens=None, window=None, ts=0.0)
+        with _CACHE_LOCK:
+            if epoch != _CACHE_EPOCH:
+                return _POOL["tokens"]
+            if n is not None and n > 0:
+                _POOL.update(tokens=n, window=w if w is not None and w > 0 else None, ts=time.time())
+            else:
+                # A successful response can still have no measurement. Never return
+                # an expired pool, but preserve the freshly read engine names/routes.
+                _POOL.update(tokens=None, window=None, ts=0.0)
+            return _POOL["tokens"]
     except Exception:
-        # A read that fails is itself evidence the engine moved: never keep
-        # serving a limit measured on an engine that no longer answers.
-        invalidate_pool()
-    return _POOL["tokens"]
+        # A failure from an old generation cannot invalidate a newer measurement.
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH:
+                invalidate_pool()
+            return _POOL["tokens"]
 
 
 # The vocabulary, which decides whether a token id a client sent is an index or a crash.
@@ -4213,30 +4244,34 @@ def served_models():
     The whole list, because a lane that advertises an alias next to its path should
     answer to both, and the first one is the name the answers carry."""
     follow_engine_restarts()
-    if _SERVED["names"] and fresh(_SERVED["ts"], 600):
-        return _SERVED["names"]
+    with _CACHE_LOCK:
+        epoch = _CACHE_EPOCH
+        if _SERVED["names"] and fresh(_SERVED["ts"], 600):
+            return _SERVED["names"]
     try:
         key = _api_key()
         req = urllib.request.Request(UPSTREAM + "/v1/models", headers={"Authorization": f"Bearer {key}"})
         data = json.loads(urllib.request.urlopen(req, timeout=4).read().decode())
         rows = [m for m in (data.get("data") or []) if isinstance(m, dict) and m.get("id")]
         ids = [m["id"] for m in rows]
-        if ids:
-            # v6.37: which engine serves, as it says itself: "owned_by" is "vllm" on vLLM
-            # (the Kolibri lane) and "sglang" on SGLang (the Qwen lanes).
-            owner = rows[0].get("owned_by")
-            owner = owner if isinstance(owner, str) else ""
-            note_engine(tuple(ids), owner)
-            _SERVED.update(names=tuple(ids), engine=owner, window=served_window(rows), ts=time.time())
-    except urllib.error.HTTPError:
-        _SERVED.update(names=(), engine="", window=0, ts=0.0)   # it answered, just not with a list of names
-    except (urllib.error.URLError, OSError) as e:
-        # Nothing on the other end: that is the relay path's 503, not "the lane is shy".
-        _SERVED.update(names=(), engine="", window=0, ts=0.0)
-        raise EngineUnreachable(str(getattr(e, "reason", None) or e)) from e
-    except Exception:
-        _SERVED.update(names=(), engine="", window=0, ts=0.0)
-    return _SERVED["names"]
+        with _CACHE_LOCK:
+            if epoch == _CACHE_EPOCH and ids:
+                # v6.37: which engine serves, as it says itself: "owned_by" is "vllm" on vLLM
+                # (the Kolibri lane) and "sglang" on SGLang (the Qwen lanes).
+                owner = rows[0].get("owned_by")
+                owner = owner if isinstance(owner, str) else ""
+                note_engine(tuple(ids), owner)
+                _SERVED.update(names=tuple(ids), engine=owner, window=served_window(rows), ts=time.time())
+            return _SERVED["names"]
+    except Exception as e:
+        with _CACHE_LOCK:
+            if epoch != _CACHE_EPOCH:
+                return _SERVED["names"]
+            _SERVED.update(names=(), engine="", window=0, ts=0.0)
+        if isinstance(e, (urllib.error.URLError, OSError)) and not isinstance(e, urllib.error.HTTPError):
+            # Nothing on the other end: that is the relay path's 503, not "the lane is shy".
+            raise EngineUnreachable(str(getattr(e, "reason", None) or e)) from e
+        return ()
 
 
 def served_window(rows) -> int:

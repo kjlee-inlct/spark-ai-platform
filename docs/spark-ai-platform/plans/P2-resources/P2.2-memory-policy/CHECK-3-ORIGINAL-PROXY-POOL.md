@@ -32,3 +32,19 @@
 ## 5. 원격 검증
 
 2026-12-20 원격 검증: 구현 head `33206ad8925b9da2ef27c1f3dbb614aa6e40a8c3`, tree `ec397b96cefdac86c0f609df917dd3d665f006f6`, [CI 50597774621](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50597774621) SUCCESS, policy job 156125618905 전체 필수 검사 성공(신규 Proxy Pool/Window selector 포함), 선택 2 SKIPPED. 입력 대비 ahead 1/behind 0, 변경 15/15 원격 blob exact, PR #15 head exact/Draft. 기록 Commit 자체 CI 별도 확인. 2/5, D1~D5 HOLD, 다음 stale generation/fit 및 계약 정합화. P9/GB10 NOT_RUN.
+
+
+## 6. 후속 in-flight 세대 경계
+
+2026-12-20 / SOURCE_ONLY / 입력 `1450ced9cbb231b1b5b850dd4660d7a64e2baf03`, CI 50597938682 SUCCESS. 공식 2/5, D1~D5 HOLD. 실제 제품 caller의 하위 결함 수정, 별도 관리 구조 없음.
+
+| 고정 원문 및 시험 | 비교·선정 |
+| --- | --- |
+| R-01 Alzeo `d4d82c196e378133670f1c8825537845974c0ce5` servers/keepalive-proxy.py blob `bc2de50ed1c94f623475da4e550037740924ba8d` L3070–3150; 현재 입력 blob `b8840e7f3abfb5af497b8eb4866ba043c187d3c1` invalidate_pool/follow_engine_restarts, _server_info/_vllm_facts/pool_tokens, served_models, note_engine. 기존 tests/test_proxy_follows_engine_restarts.py 및 test_proxy_guard.py PoolCacheInvalidation | KEEP/REUSE 기존 InvocationID/TTL/무효화/엔진별 facts/guard. EXTEND 실제 무효화와 공개 사이만 epoch 검증. 원본의 기존 lock과 invalidate_pool 단일 책임 유지. |
+| R-02 `6062680394b43e487a175c55c877350929fad2b6` runners.py blob `23585a37785ffaaf291061fd02d0def14c40d9b0` L489–494, L1105–1131 endpoint ownership RLock; tests/test_external_adoption.py blob `399e8b0448c76653e30a8dd8972ef4384947cb4a` L577–610 concurrent adoption test | 실제 원문 비교: atomic check/publication 및 Event로 interleaving 검증 참고(DESIGN_REFERENCE). Runner의 endpoint registration/DB/사용권·전체 ownership lock 이식은 불필요. HTTP 응답 동안 lock 유지하면 기존 proxy 지연 및 invalidation 차단. 외부 코드 ADAPT 없음; 외부 시험 실행 NOT_RUN. |
+| R-03 `eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd` llama-swap/scripts/guard-large-model.sh blob `531d51f4b07d970850c44b638f91d9332a16d0e0` L11–12 flock; tests/test_large_model_guard.py blob `0f0d8ee9bb813353699d3679366e863e0445de59` L54–59 shared lock | 고정 보존본 직접 비교. 별도 process launch admission lock이며 proxy cache publication과 다른 책임. DESIGN_REFERENCE/외부 복사 없음, G7/R09/B02 차단 유지, 외부 시험 NOT_RUN. |
+
+- 기존 invalidate_pool이 모든 관련 cache를 비운 뒤 이미 진행 중인 이전 요청이 _POOL/_SERVED/_INFO_ROUTE를 복원하거나 늦은 실패로 새로운 값을 지움. _vllm_facts의 metrics/models 사이에도 재현. 기존 invalidate_pool에 내부 _CACHE_EPOCH + RLock으로 atomic clearing/publication을 추가(새 모듈 없음). _server_info의 route 성공/404, _vllm_facts의 names/window, pool_tokens의 성공/실패 및 served_models를 해당 조회 시작 epoch와 비교한다. 늦은 결과는 현재 값 또는 UNKNOWN만 반환. 기존 fallback이 자신의 cache를 리셋한 경우 epoch를 갱신하고 기존 동작 유지. 네트워크/실제 systemctl I/O는 cache lock 밖, STARTS_LOCK→CACHE_LOCK 순서(역방향 없음). 
+- 이는 **이미 감지된 무효화 이후**의 늦은 결과를 차단하는 부분 경계다. InvocationID 확인 전의 변화, 동일 세대 내 최신성/일관된 다중 endpoint snapshot, vocabulary/기타 cache 및 AutoFit job generation 전체를 보증하지 않음. 기존 TTL/engine owner, API/installer/설정/데이터/hold/relay 및 단독 파일 설치 유지, 신규 서비스/권한/의존성 없음. 일반 non-force revert로 기존 경로 복귀 가능; 실제 배포/재기동 없음.
+- 기존 PoolCacheInvalidation에 6개 방법 추가(5개 deterministic fake I/O callback 및 1개 Event/thread: old read 정지 중 새 read 완료 후 이전 응답 release). RED 10 methods 중 5 FAIL, GREEN 11/11. 기존 CI selector 45/45 PASS, py_compile 2 파일 PASS. 위 §3과 동일한 관련 회귀 명령 104/104 PASS (53.952s). 격리 CPU/fake HTTP/systemctl/temp HOME, 실제 GB10/P9/전체 CPU/coverage/fuzz NOT_RUN, 운영 NOT_CERTIFIED.
+- 다음: AutoFit 동일 Lane job stale generation 및 TensorFold metric/ceiling 실제 caller 검토, P2.3/P3 계약 정합화 후 HOLD 해소 근거 판단. SA04-F02/F09 REVIEW 유지. 이번 구현 exact CI 대기.
