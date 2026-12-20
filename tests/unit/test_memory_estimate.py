@@ -41,6 +41,35 @@ class OriginalRecipeMemoryTests(unittest.TestCase):
         return resolve_legacy_memory_input(self.catalog, self.sources if sources is None else sources,
                                            self.pins, target, mode, memory_class)
 
+    def test_whole_original_catalog_memory_projection_boundary(self):
+        """SR-03 A~C의 제한을 전체 원본 catalog에서 드러낸다.
+
+        UNSUPPORTED는 신규 P2 입력 경계의 잔여 작업이며 원본 Lane 미지원이 아니다.
+        후속 연결 시 해당 범위를 명시적으로 확대하고 이 회귀를 갱신한다.
+        """
+        connected_lanes = {"27b", "flash", "flash-local", "flash-unsloth"}
+        connected, pending, side = 0, 0, 0
+        for lane in self.catalog.lanes:
+            if not lane.targets:
+                with self.subTest(lane=lane.lane_id):
+                    result = self.resolve(lane.lane_id)
+                    self.assertEqual(result.status, ResultStatus.UNSUPPORTED)
+                    self.assertIsNone(result.value)
+                    side += 1
+            for target in lane.targets:
+                with self.subTest(target=target, engine=lane.engine_family):
+                    result = self.resolve(target)
+                    if lane.lane_id in connected_lanes:
+                        self.assertEqual(result.status, ResultStatus.OK, result.issue)
+                        self.assertEqual(result.value.profile.target, target)
+                        self.assertEqual(result.value.engine_family, lane.engine_family)
+                        connected += 1
+                    else:
+                        self.assertEqual(result.status, ResultStatus.UNSUPPORTED, result.issue)
+                        self.assertIsNone(result.value)
+                        pending += 1
+        self.assertEqual((connected, pending, side), (12, 17, 4))
+
     def test_stock_modes_match_original(self):
         for mode, memory_class, tokens, requests, fraction, mamba in (
                 ("native", "128", None, 8, 5000, 96),
