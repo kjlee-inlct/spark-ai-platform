@@ -735,6 +735,38 @@ class PoolCacheInvalidation(unittest.TestCase):
         self.assertIsNone(self.m.pool_tokens(),
                           "a failed refresh must not fall back on the previous engine's pool")
 
+    def test_expired_pool_is_not_reused_after_invalid_successful_read(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        for n in (None, 0, -1, True, 900000.5, "0", "bad", "900000.0"):
+            with self.subTest(n=n):
+                m._POOL.update(tokens=913334, window=913334, ts=0.0)
+                m._server_info = lambda key, timeout: {"max_total_num_tokens": n}
+                self.assertIsNone(m.pool_tokens())
+                self.assertEqual(m._POOL, {"tokens": None, "window": None, "ts": 0.0})
+        for n in (184384, "184384"):
+            m._server_info = lambda key, timeout: {"max_total_num_tokens": n, "context_length": 262144}
+            m._POOL.update(tokens=913334, ts=0.0)
+            self.assertEqual(m.pool_tokens(), 184384)
+            self.assertEqual(m._POOL["window"], 262144)
+
+    def test_invalid_reported_window_cannot_become_a_numeric_limit(self):
+        m = self.m
+        m.follow_engine_restarts = lambda: False
+        m._api_key = lambda: "k"
+        for w in (True, 262144.5, -1, "bad", "262144.0"):
+            with self.subTest(w=w):
+                m.invalidate_pool()
+                m._server_info = lambda key, timeout: {"max_total_num_tokens": 900000,
+                                                        "max_req_input_len": w, "context_length": 1048576}
+                self.assertEqual(m.pool_tokens(), 900000)
+                self.assertIsNone(m._POOL["window"])
+        m.invalidate_pool()
+        m._server_info = lambda key, timeout: {"max_total_num_tokens": 900000, "context_length": 1048576}
+        self.assertEqual(m.pool_tokens(), 900000)
+        self.assertEqual(m._POOL["window"], 1048576)
+
     def test_a_smaller_pool_is_picked_up_after_invalidation(self):
         # 27B pool cached, then the box switches to the flash lane. Whatever the
         # cache said, the limit must follow the engine that is actually serving.

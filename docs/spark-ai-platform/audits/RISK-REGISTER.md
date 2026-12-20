@@ -124,3 +124,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-20 SA04-F02/F09 하위 관측 결함 [Fit/Floor](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-FIT-FLOOR.md): invalid floor 관측 및 invalid/cross-lane pool 자동 조정 경계 보강. 같은 Lane freshness/generation·job race/manual fit 기타 입력 검토 잔여, 전체 위험 REVIEW 및 P9/GB10 NOT_RUN 유지.
 
 2026-12-20 SA04-F02/F09 연계 [합성 구조 분류/수동 Fit](../plans/P2-resources/P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md): 수동 CLI malformed Pool/model 경계 보강. 실제 profile bound 및 generation/freshness/ceiling 위험 REVIEW 유지; GB10/P9 NOT_RUN.
+
+2026-12-20 SA04-F02/F09 [Proxy 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md): malformed/expired pool/window 보강, generation race 및 GB10 미검증, REVIEW 유지.

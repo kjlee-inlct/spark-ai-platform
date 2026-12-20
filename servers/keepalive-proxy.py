@@ -3182,6 +3182,23 @@ POOL_READ_TIMEOUT_S = float(os.environ.get("POOL_READ_TIMEOUT_S", "20"))
 _VLLM_POOL_RE = re.compile(r'^vllm:cache_config_info\{([^}]*)\}', re.M)
 
 
+def reported_tokens(value):
+    """Positive integral measurement, not request coercion (_engine_int).
+
+    Same input contract as dashboard/lifecycle.py::pool_tokens; the proxy is
+    installed as a standalone file, without the dashboard or repository.
+    """
+    if isinstance(value, str):
+        value = value.strip()
+        if not value.isascii() or not value.isdecimal():
+            return None
+        try:
+            value = int(value)
+        except ValueError:
+            return None
+    return value if type(value) is int and value > 0 else None
+
+
 def vllm_pool_facts(metrics_text, models):
     """(pool tokens, window) of a vLLM engine, from its /metrics text and its /v1/models
     list; 0 for what is not there."""
@@ -3189,15 +3206,13 @@ def vllm_pool_facts(metrics_text, models):
     m = _VLLM_POOL_RE.search(metrics_text or "")
     if m:
         labels = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
-        try:
-            pool = int(labels.get("kv_cache_size_tokens") or 0)
-        except ValueError:
-            pool = 0
-        if pool <= 0:
-            try:
-                pool = int(labels.get("num_gpu_blocks") or 0) * int(labels.get("block_size") or 0)
-            except ValueError:
-                pool = 0
+        if "kv_cache_size_tokens" in labels:
+            pool = reported_tokens(labels["kv_cache_size_tokens"]) or 0
+        else:
+            blocks = reported_tokens(labels.get("num_gpu_blocks"))
+            size = reported_tokens(labels.get("block_size"))
+            if blocks is not None and size is not None:
+                pool = blocks * size
     return pool, served_window(models)
 
 
@@ -3283,11 +3298,18 @@ def pool_tokens():
                 # (found in review, 2026-10-14).
                 invalidate_pool()
         else:
-            n = int(info.get("max_total_num_tokens") or 0)
+            n = reported_tokens(info.get("max_total_num_tokens"))
             # The longest prompt the engine itself accepts, read with the pool (v6.34).
-            w = int(info.get("max_req_input_len") or info.get("context_length") or 0)
-        if n > 0:
-            _POOL.update(tokens=n, window=w if w > 0 else None, ts=time.time())
+            raw_window = info.get("max_req_input_len")
+            if raw_window is None or (type(raw_window) is int and raw_window == 0) or raw_window == "":
+                raw_window = info.get("context_length")
+            w = reported_tokens(raw_window)
+        if n is not None and n > 0:
+            _POOL.update(tokens=n, window=w if w is not None and w > 0 else None, ts=time.time())
+        else:
+            # A successful response can still have no measurement. Never return
+            # an expired pool, but preserve the freshly read engine names/routes.
+            _POOL.update(tokens=None, window=None, ts=0.0)
     except Exception:
         # A read that fails is itself evidence the engine moved: never keep
         # serving a limit measured on an engine that no longer answers.
@@ -4223,11 +4245,11 @@ def served_window(rows) -> int:
     decides on the list it was read with (v6.54), and the one reader of it here (vllm_pool_facts reads the window
     through it too)."""
     for row in rows or []:
-        if isinstance(row, dict) and isinstance(row.get("max_model_len"), int):
-            return max(0, row["max_model_len"])
+        if isinstance(row, dict) and type(row.get("max_model_len")) is int and row["max_model_len"] > 0:
+            return row["max_model_len"]
         meta = row.get("meta") if isinstance(row, dict) and row.get("owned_by") == "llamacpp" else None
-        if isinstance(meta, dict) and isinstance(meta.get("n_ctx"), int):
-            return max(0, meta["n_ctx"])
+        if isinstance(meta, dict) and type(meta.get("n_ctx")) is int and meta["n_ctx"] > 0:
+            return meta["n_ctx"]
     return 0
 
 

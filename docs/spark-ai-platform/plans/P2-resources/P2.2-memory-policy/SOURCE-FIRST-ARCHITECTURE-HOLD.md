@@ -74,3 +74,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 [합성 산출물 개별 분류](CHECK-3-SYNTHETIC-DISPOSITION.md): 동결 유지, 기존 CLI Pool 입력 검증 보강, 다음 실제 proxy/fit 잔여 경계 및 계약 정합화. 공식 2/5·D1~D5 HOLD.
 
 2026-12-20 사용자 재강조: [확장 선행 및 중간 운용 호환성 불변조건](../../../workflow/REFERENCE-REUSE-STANDARD.md) 적용. 기존 Alzeo의 완성된 기본 운용 경로는 P2.2 및 후속 Task의 진행 중에도 유지해야 한다. 신규 합성 타입·정책으로 기존 엔진의 기본 실행을 차단하지 않으며, proxy/fit 등 다음 확장도 3개 참조 코드 원문/시험 비교 선행. D1~D5 HOLD/체크 3 CHANGE_REQUIRED/2/5 유지.
+
+2026-12-20 [원본 Proxy Pool/Window](CHECK-3-ORIGINAL-PROXY-POOL.md): lifecycle strict count R-01 ADAPT(standalone 파일), expired cache 및 invalid pool/window 최소 수정. R-02/R-03 직접 원문 검토, 외부 채택 없음. 개발 중 기존 경로 보존·관련 98개 회귀 PASS, 신규 CI 대기. 공식 2/5/D1~D5 HOLD. 다음 stale generation 및 fit 경계·계약 정합화.

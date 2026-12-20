@@ -1,0 +1,30 @@
+# 체크 3 — 원본 Keepalive Proxy Pool/Window 관측 경계
+
+2026-12-20 / SOURCE_ONLY / 입력 PR #15 Draft `138a0ed34e1d091bd6d5430a8fd69dd52b6f8336`, CI 50596915420 SUCCESS, develop `3037677434886a569dd64232cde22311cc80db23`. [참조 선행 및 중간 운용 호환성 규약](../../../workflow/REFERENCE-REUSE-STANDARD.md) 적용. 공식 2/5, D1~D5 HOLD, 체크 3 CHANGE_REQUIRED. [합성 구조 분류](CHECK-3-SYNTHETIC-DISPOSITION.md).
+
+## 1. 구현 전 참고 코드 및 선택 근거
+
+| 원본 (고정 pin, 실제 원문 확인) | 대상과 차이/선정 |
+| --- | --- |
+| R-01 Alzeo 현 input servers/keepalive-proxy.py blob `bc2de50ed1c94f623475da4e550037740924ba8d`, L3185–3300 vllm_pool_facts/tensorfold_pool_facts/_vllm_facts/pool_tokens, L4220 served_window, L3070–3150 invalidate_pool/follow_engine_restarts, L1171 lane_ceiling/L1224 prompt_limit, L10118 기존 guard | KEEP/EXTEND. 실제 caller, native engine facts, token count/hold/relay 및 기존 engine별 ceiling 보호. R-01 현 dashboard/lifecycle.py::pool_tokens blob `3abc27b7c1663e84f190e40d1b1282318a728a24` L851–861의 strict positive count parser를 ADAPT. 기존 standalone proxy 내부 reported_tokens 함수로 동일 의미 사용; installer L5125–5126이 파일만 복사하므로 dashboard import/새 설치 의존성 금지. _engine_int는 요청 coercion용이므로 관측에 부적합. |
+| R-02 Spark-Studio `6062680394b43e487a175c55c877350929fad2b6`, server.py blob `0c79b978202f13e216a42eb00d53d4166e4c2152` chat_proxy L2539~2611, /v1/models 및 engine_max_len 조회, prompt+output window 판단; runners.py blob `23585a37785ffaaf291061fd02d0def14c40d9b0` L511–585 | 직접 원문 비교, window 확인과 unknown 구분 참고. R-02 rough chars/media estimate/output clamp 기능을 Alzeo의 기존 실제 tokenizer/count/hold에 이식하면 동작 의미 변경. 기존 caller 충분, DESIGN_REFERENCE/외부 ADAPT 없음. R-02 tests/test_usage_proxy.py blob e1ae56e1e19a5ae8b073f8a1a496c52916fcdc50 L103–164 원문 추가 확인: stream/non-stream usage 및 thinking 경로이며 본 관측 경계 직접 시험 아님, 실행 NOT_RUN. |
+| R-03 Orchestration Stack `eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd`, llama-swap/scripts/launch-vllm-auto.sh blob `59fc57b56de991d621ef7a046221bd71f2273620` compute_gmem L173–247, parse_metrics.py blob `30228c1c0ec90c856054b2c254882d9ec0762c23` context_size 출력, tests/test_large_model_guard.py blob `0f0d8ee9bb813353699d3679366e863e0445de59` L47–61 | 공개 원문 조회 불가, 고정 권한 내 보존본 직접 재조회. launch-time GMU/회수, benchmark 표 및 no-side-effect 시험은 runtime token pool/ceiling과 다름. 기존 source 재사용이 적합; 직접 ADAPT 없음, G7/R09/B02 차단 유지. 외부 시험 실제 실행 NOT_RUN. |
+
+## 2. 실제 하위 결함 및 변경
+
+- 만료된 _POOL이 존재할 때 성공적 /server_info 응답에 n=0/누락/음수가 있으면 이전 n 그대로 반환. bool/float/소수 문자열이 int coercion되는 문제. 현 lifecycle의 strict 검증 로직을 standalone proxy 내부로 좁게 ADAPT. 비측정 응답은 _POOL만 비우며 새로 읽은 이름·지원 route를 보존; 읽기 실패 시 기존 invalidate_pool 경로 유지. valid decimal string 및 positive int 유지. 
+- vLLM 직접 kv_cache_size_tokens가 있을 때 invalid/0이면 blocks×size로 대체하여 hybrid pool 과대계산 가능. 원본 주석의 'label missing'에 맞춰 **직접 label 부재일 때만** 기존 blocks×size fallback; 양쪽 양수 검증. 없는/잘못된 측정은 0 sentinel, 최종 _POOL None. 유효 direct/fallback 공식 변경 없음.
+- SGLang max_req_input_len invalid 관측을 Window로 사용하지 않음. 없음/기존 zero sentinel이면 context_length의 기존 fallback 유지, 신뢰할 수 없는 명시값이면 window unknown. /v1/models의 served_window는 원본 strict int 계약(문자열 제외)을 유지하고 bool/zero/음수는 건너뛰어 다음 유효 row 사용. llama.cpp meta.n_ctx도 동일.
+- 실제 installer, systemd, Proxy API/relay/tokenize, 기존 warmup_hold 소형 요청 허용·대형 요청 503, lane ceiling/YaRN, SGLang/vLLM/llama.cpp/TensorFold 계열 처리, 기존 Pool TTL 및 실행권한 변경 없음. 신규 manager, 독립 collector, 새 의존성 없음. 실제 운영 파일 복사/서비스 재기동 없음. 본 수정은 관측 입력과 만료 응답 경계에만 한정하며 기존 소스 사용 가능성 관련 회귀로 확인, 운영 인증 아님.
+
+## 3. 실측 전 격리 검증
+
+- 입력 4 제품/관련 모듈 및 8 기존 시험 exact blob 확인. 원본 ceiling 11/11, vLLM 29/29 PASS baseline.
+- 새 시험 4 methods 추가(여러 subcase). RED: 관련 선택 20 methods, 19 subcase FAIL; GREEN: 20/20 PASS. 신규 시험에서 실제 pool_tokens, vllm_pool_facts, served_window 호출, fake 응답만 사용.
+- `PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python -m unittest test_proxy_guard.PoolCacheInvalidation test_proxy_guard.HardeningV615.test_monster_with_unknown_pool_is_503_not_relayed test_proxy_guard.HardeningV615.test_small_body_with_unknown_pool_is_relayed test_proxy_guard.WedgePossibleUnits test_proxy_vllm_lane test_proxy_llamacpp_guard test_proxy_tensorfold test_proxy_follows_engine_restarts test_proxy_clock test_proxy_ceiling_follows_the_lane -q`: 98/98 PASS (55.399s), isolated CPU/fake local HTTP/systemctl/temp HOME. 기존 네 계열·시각변경·전환·guard 회귀 포함. 
+- 신규 경량 CI selector와 동일한 `PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python -m unittest test_proxy_guard.PoolCacheInvalidation test_proxy_guard.WedgePossibleUnits test_proxy_vllm_lane.PureParts test_proxy_tensorfold.ThePureParts test_proxy_ceiling_follows_the_lane.TheProxyReadsTheServedLane -q` 39/39 PASS, py_compile 4 files PASS. 원본 전체 CPU/coverage/fuzz/GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. exact 신규 CI 대기.
+
+## 4. 잔여
+
+- 같은 Lane 재시작/전환 중 in-flight 조회가 나중에 cache를 덮는 race와 AutoFit job 사이의 stale generation, TensorFold metric 형식 및 malformed 기타 ceiling/window 입력은 추가 검토. 기존 TTL·systemd invocation 감지 및 기본 guard를 성급히 교체하지 않음. 실제 GB10/권리 상태 및 SA04-F02/F09 REVIEW 유지.
+- 다음 실제 source/caller 및 참조 비교 선행 후 stale generation/race 및 window/ceiling을 최소 보강, P2.3/P3 계약 정합화. D1~D5 HOLD 및 2/5 유지. 합성 freeze 불변.

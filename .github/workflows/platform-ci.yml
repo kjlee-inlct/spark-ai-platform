@@ -69,6 +69,8 @@ jobs:
 
       - name: 원본 기동 전 GPU 회수 검사 회귀시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_engine_preflight.py -k WhatBlocksAStart -k TheEngineOfALaneBeside -k TheCockpitReadsWhatItWrites -v
+      - name: 원본 Proxy Pool 및 Window 관측 경계 회귀시험
+        run: PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_proxy_guard.PoolCacheInvalidation test_proxy_guard.WedgePossibleUnits test_proxy_vllm_lane.PureParts test_proxy_tensorfold.ThePureParts test_proxy_ceiling_follows_the_lane.TheProxyReadsTheServedLane -v
       - name: 원본 클라이언트 Context 자동 조정 회귀시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_oc_fit_limits.py
       - name: 변경 소스 문법 검사
