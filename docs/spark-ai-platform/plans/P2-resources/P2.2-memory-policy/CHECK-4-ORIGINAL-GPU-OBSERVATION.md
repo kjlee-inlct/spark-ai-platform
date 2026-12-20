@@ -58,3 +58,5 @@ P1/P2.1과 달리 P2.2에서 실제 원본 제품 패치가 이미 수행됨. �
 
 ### 검증·상태
 RED 기존 guard로 신규 4 methods 9 subcase 실패(정상 시작 오판 및 사유/경계 불일치). GREEN `bash -n lanes/engine-preflight.sh` PASS, `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_engine_preflight.py -k WhatBlocksAStart -k TheEngineOfALaneBeside -k TheCockpitReadsWhatItWrites -v` 38/38 PASS (53.184s), 기존 Box fake proc/SMI/docker 사용, CI 기존 동일 selector. 입력 source/test SHA 일치, 신규 제품 파일은 기존 guard 1개와 시험 1개만. 신규 exact CI 대기. 전체 CPU/P9/GB10/운영 NOT_RUN, D1~D5 HOLD, 3/5 유지. 다음 체크 4 잔여 pressure 및 ownership/pending/자동 admission 범위 최종 수용 판단 후 체크 5. 복귀는 non-force revert 및 동일 시험.
+
+2026-12-21 SR-04-C 구현 head `27fcd8c61a9a28d5c9dd6aa4d964e0d3435e004c` [CI 50646951012](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50646951012) SUCCESS, policy 156279602675 필수 전체 성공(기존 preflight selector 포함), 선택 2 SKIPPED. 9/9 원격 blob exact, 소스·시험 2/2 로컬 SHA 일치, 실행 mode 100755 유지, PR #15 Draft/head 일치/develop 불변. 3/5, D1~D5 HOLD, 체크 4 잔여 수용 판단. 기록 commit CI는 별도 확인.
