@@ -13,3 +13,5 @@ P2.2 5/5 DONE 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED, PR #15 MERGED, 최�
 - 원 PS-01~08/RL-01~05 및 모든 기존 위험·권리, P9 합격 조건 보존. 최초 준비 head exact CI 및 실제 PR 확인 후 체크 1 착수; 0/5이다.
 
 실제 PR #16 Draft [링크](https://github.com/kjlee-inlct/spark-ai-platform/pull/16), 최초 source head f5a6de7f42b28271e677d5acef71728bc4108b21/tree 6078ffacba224961a8d5c9fd7e59bc4a8c0be0d3, 독립 fetch exact, 12/12 blob 일치. [최초 CI 50688681244](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50688681244) 진행 중. 이번 PR 번호 반영 head exact CI까지 확인 후 체크 1, 0/5.
+
+2026-12-21 준비 head a37e04be592a88fb2d67d356ddbc133e41f3ed9f / CI 50688764203 SUCCESS, 30/30 policy 및 선택 2 SKIPPED. [체크 1](CHECK-1-INPUT-REVIEW.md) 완료 1/5; 이 파일의 0/5 및 진행 중은 착수 당시 이력.

@@ -1,6 +1,6 @@
 # P2.3 — PLE·ATS·Storage 및 예약/반환 계약
 
-상태 IN_PROGRESS 0/5 (SOURCE_ONLY 착수 준비, [착수 입력](START-READINESS.md)); 기존 P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. PR #16 Draft 실제 생성; 제품/fixture/실기 NOT_RUN, 체크 1 미수행. 준비 head exact CI 확인 후 착수.
+상태 IN_PROGRESS 1/5 (SOURCE_ONLY, [체크 1 원문 비교](CHECK-1-INPUT-REVIEW.md)); 기존 P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. PR #16 Draft 실제 생성; 체크 1 완료, 제품/fixture/실기 NOT_RUN. 다음 체크 2 기존 경로 최소 보강.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [P2.1](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [F01/F02/F11](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md).
@@ -24,7 +24,8 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 - [PLE-STORAGE-CONTRACT.md](PLE-STORAGE-CONTRACT.md): engine-specific capability, artifact identity/path, PLE 생성/복사/in-place, manifest/참조 그래프, FS별 bytes/inodes/quota, failure.
 - [RESERVATION-RELEASE-CONTRACT.md](RESERVATION-RELEASE-CONTRACT.md): immutable ledger view, full proposal, CAS transition, release stable window/receipt, memory/storage 별도 반환, P3 authority 및 경합/복구.
 
-## 4. 예정 구현 파일 및 순서
+## 4. 과거 예정 구현 파일 및 현재 순서
+아래 파일 후보는 계획 이력이며 독립 신규 구현 지시가 아니다. [체크 1](CHECK-1-INPUT-REVIEW.md)의 원본 actual caller/REUSE/EXTEND/DEFER 판단이 우선한다. PS/RL 및 기존 권한 조건은 유지한다.
 | 구분 | 예정 경로 / 책임 |
 |---|---|
 | 신규 | core/storage/__init__.py, artifact_identity.py, path_policy.py — typed scoped locator/manifest/identity 및 검증 |
@@ -34,7 +35,7 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 | 확장 예정 | core/resources/admission_ports.py (P2.2), memory_policy.py, P2.1 observation ports — 합성 proposal/typed release input, 기존 API와 호환 확인 |
 | 신규 | tests/unit/test_ple_policy.py, test_storage_accounting.py, test_artifact_identity.py, test_reservation.py, test_release.py; tests/contract/test_resource_admission_contract.py; tests/fixtures/p2/storage 및 tests/fixtures/p2/reservations |
 | 문서 | 관련 SA/위험/F01/F02/F11 및 P3.1~3.3/P5/P8 소비 계약, 시험 이관 register |
-- [ ] 최신 P2.1/2.2 소스/CI 및 type/ownership/revision/estimate/plan/clock 확인, SA-04/05/01/02 및 F01/F02/F11·권리·원본 delta 대조.
+- [x] 최신 P2.1/2.2 소스/CI 및 type/ownership/revision/estimate/plan/clock 확인, SA-04/05/01/02 및 F01/F02/F11·권리·원본 delta 대조. [실제 근거](CHECK-1-INPUT-REVIEW.md).
 - [ ] scoped path/manifest/inventory reader 계약, capability 검증과 PLE 전략·read-only 계획, logical/allocated/resident 분리.
 - [ ] FS별 disk/inode/quota 및 image/cache/staging/rewrite budget, partial/unknown/duplicates/refs 보호, no cleanup credit.
 - [ ] read-only reservation view와 memory/storage 합성 proposal, pure CAS preconditions/transition 및 bounded stable release evaluator, P3/P5/P8 책임 대조.
