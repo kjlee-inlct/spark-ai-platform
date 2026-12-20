@@ -46,3 +46,18 @@ FP8 target의 `kv_cache_dtype=fp8_e4m3`는 원본 builtin의 치환 결과를 �
 2026-12-20 CI 확인: 구현 head `7769d02cf9eb03e66d0b62d28acd95f5508e3c75`, tree `3ab04e08a8799b0bc841e740863ff8c82aacb136`, [CI 50562133080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50562133080) SUCCESS; policy job 156014901539 checkout 5c3b5ae0 (해당 head → develop 3037677434886a569dd64232cde22311cc80db23), 필수 steps 전체 성공, 선택 2 SKIPPED. 메모리 19/19, Legacy 31/31, 원본 Recipe 선별 25/25 및 boxmem 15/15 PASS(Linux), 변경 11/11 원격 내용 exact. Windows cleanup ERROR는 기존 환경 한계로 기록 유지. 신규 제품 수용은 SR-03 부분 A에 한정.
 
 2026-12-20 사용자 추가 지시: [참고 코드 재사용·ADAPT 규약](../../../workflow/REFERENCE-REUSE-STANDARD.md)과 [P2 상세 후보](../../../audits/P1-P2.2-SOURCE-REUSE-P2.md) 적용. R-03 보존 pin adaptive launcher/compute_gmem 및 stable helper, R-02 preflight/reclaim 실제 원문 대조. SR-03 부분 A CI SUCCESS. 다음 SR-03 flash/기타 기존 입력 → SR-05 실제 계산 연결 및 선택된 ADAPT 후보(권리·안전·정확 증거 충족 시), SR-04/06 순서 보존. R-03 직접 복사는 G7/R09/B02 조건 해소 전 BLOCKED, 외부 시험 실행 NOT_RUN. 공식 2/5/CHANGE_REQUIRED 유지.
+
+## SR-03 부분 B — 기존 Flash 기본 Recipe 연결 (2026-12-20)
+입력 `f3d5379c00c1cccaad44e90a3ce24e5c8064d48f` / [CI 50564326810](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50564326810) SUCCESS, develop `3037677434886a569dd64232cde22311cc80db23`. [참고 ADAPT 규약](../../../workflow/REFERENCE-REUSE-STANDARD.md), [P2 후보](../../../audits/P1-P2.2-SOURCE-REUSE-P2.md) 적용. R-01 KEEP/REUSE: 고정 `103a56670a436a339d0247bfe6af5f758fbdd4b0` install.sh blob 392533e641cc49e04a7970b43ee2d03f89946a2a, systemd/qwen38-flash-launch.sh.template blob 38440b0eabdeab14eb31db0ea190176063650d1f, dashboard/recipes.py 기존 builtin/validate/profile_from_text/TIER_ARGS 및 P1.3 pin/selection. 기존 `memory_estimate.resolve_legacy_memory_input`와 `LegacyMemoryInput`만 최소 EXTEND, 별도 parser/table/manager 없음. R-02 fraction 공통화는 의미 충돌로 제외, R-03 compute_gmem은 Adaptive 후보(G7 차단 유지), 이 단계에서 외부 복사나 실행 없음.
+
+| 고정 installer default | flash / flash-nvda / flash-uncensored |
+|---|---|
+| tier / context | concurrency / 262144 |
+| max_running_requests / page_size | 8 / 64 |
+| mem_fraction / Mamba cache | 8500 bp / 40 |
+| PLE | file, offload embedding, RSS budget 8 (원본 GB 단위 명칭) |
+| quantization | flash/uncensored modelopt_fp4, nvda 생략 및 moe_runner_backend 유지 |
+
+P1.3 Flash profile.concurrency=None/partial 그대로, builtin serve의 default concurrency와 구분; 실제 installed tier/GMU/byte upper bound/manifest evidence가 아니다. 원본 tier table과 parser를 재사용해 선언 대조, missing/unknown tier의 기존 fallback을 여기서는 차단. PLE budget 원문 대조, target/lane/family, context, request type 및 fraction 일치 검증. flash-local/flash-unsloth 등 vLLM/llama.cpp 입력 분리/UNSUPPORTED, 64/잘못된 context 차단 기존대로. actual drafter/PLE resident footprint와 model/engine identity, adaptive/profiled 상한은 미확인.
+
+로컬 부분 checkout Windows Python 3.13: memory 21/21(추가 2 methods, 기존 19), Legacy 31/31, 원본 Recipe 선별 39/39(기존 25 + ProfileFromText/FlashFamily/FlashTierParity 14). 원본 tier parity는 install.sh 원문 정적 비교, 실행 없음. Linux 경량 CI에 해당 기존 3 class 추가. 새로운 head CI 미확인; GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. 공식 2/5 유지. 다음 SR-03 나머지 엔진별 native/1m 선언의 정확 GMU/slots/flags 입력과 SR-01/02 provenance, SR-05 existing estimate 소비 연결. 새로운 독립 mode/manager 및 R-03 조건 미충족 포팅 금지.

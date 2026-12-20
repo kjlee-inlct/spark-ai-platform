@@ -23,7 +23,8 @@ def resolve_legacy_memory_input(catalog: LegacyCatalog, sources: tuple[ProfileSo
                                 mode: str, memory_class: str) -> Result[LegacyMemoryInput]:
     """P1.3 pin/selection과 원본 dashboard recipe를 재사용하는 읽기 전용 입력 경계.
 
-    27B 템플릿만 수용한다. 선언 class/fraction을 물리 용량, GMU, byte
+    SGLang 27B/Flash builtin 선언만 수용한다. Flash는 고정 installer default
+    tier이지 설치 상태가 아니다. 선언 class/fraction을 물리 용량, GMU, byte
     상한 또는 MemoryProfileKey로 해석하지 않는다. 생략된 flag는 생략 상태 유지.
     """
     rules = load_profile_rules(catalog, sources, expected)
@@ -35,29 +36,59 @@ def resolve_legacy_memory_input(catalog: LegacyCatalog, sources: tuple[ProfileSo
     profile = resolve_profile(selected.value, mode, memory_class, catalog, rules.value)
     if profile.status is not ResultStatus.OK:
         return Result(profile.status, issue=profile.issue)
-    if selected.value.descriptor.lane_id != "27b":
+    lane = selected.value.descriptor.lane_id
+    if lane not in ("27b", "flash"):
         return Result(ResultStatus.UNSUPPORTED, issue=ValidationIssue(
-            "MEMORY_RECIPE_LANE_UNSUPPORTED", "$.memory", "27B declaration only"))
+            "MEMORY_RECIPE_LANE_UNSUPPORTED", "$.memory", "SGLang builtin declarations only"))
     # 위 load_profile_rules에서 raw bytes와 모든 pin을 이미 대조했다.
     by_path = {part.pin.path: part.raw.decode("utf-8") for part in sources}
     try:
-        recipe = recipes.builtin(target, recipes.parse_assignments(by_path[ROOT]),
+        assigns = recipes.parse_assignments(by_path[ROOT])
+        tier = assigns.get("FLASH_TIER") if lane == "flash" else None
+        if lane == "flash" and tier not in recipes.TIER_ARGS:
+            return Result(ResultStatus.UNKNOWN, issue=ValidationIssue(
+                "MEMORY_FLASH_TIER_UNKNOWN", "$.memory", "Explicit installer tier missing or unknown"))
+        recipe = recipes.builtin(target, assigns,
                                  {profile.value.source.path.rsplit("/", 1)[-1]:
                                   by_path[profile.value.source.path]}, context_mode=mode)
-        if recipes.validate(recipe):
+        if (recipes.validate(recipe) or recipe["id"] != target or recipe["lane"] != lane
+                or recipe["engine"]["family"] != "sglang"):
             raise ValueError("recipe validation")
         serve = recipe["serve"]
         context = check_recipe_context(profile.value, serve)
         if context.status is not ResultStatus.OK:
             return Result(context.status, issue=context.issue)
-        if serve.get("max_running_requests") != profile.value.concurrency:
+        ple_budget = None
+        if lane == "flash":
+            # P1.3의 partial profile(None)은 설치 상태를 알 수 없다는 의미로 유지.
+            # 기존 tier table/parser를 재사용해 builtin 치환의 선언값을 대조한다.
+            tier_serve = recipes.profile_from_text(recipes.TIER_ARGS[tier])["serve"]
+            if (type(tier_serve.get("max_running_requests")) is not int
+                    or type(serve.get("max_running_requests")) is not int
+                    or any(serve.get(k) != v for k, v in tier_serve.items())
+                    or type(serve.get("page_size")) is not int
+                    or serve.get("ple_offload_backend") != "file"
+                    or recipe["switches"].get("--ple-offload-embedding") is not True):
+                raise ValueError("flash declaration mismatch")
+            raw_budget = assigns.get("PLE_RSS_BUDGET_GB")
+            if (type(raw_budget) is not str or not raw_budget.isascii()
+                    or not raw_budget.isdecimal() or len(raw_budget) > 9
+                    or recipe["env"].get("SGLANG_QWEN4_PLE_FILE_RSS_BUDGET_GB") != raw_budget
+                    or int(raw_budget) <= 0):
+                raise ValueError("PLE declaration mismatch")
+            ple_budget = int(raw_budget)
+            if Decimal(str(serve["mem_fraction"])) != Decimal(assigns["FLASH_MEM_FRACTION"]):
+                raise ValueError("flash fraction mismatch")
+        elif (type(serve.get("max_running_requests")) is not int
+                or serve.get("max_running_requests") != profile.value.concurrency):
             raise ValueError("concurrency mismatch")
         # 원본 validator가 범위를 검증한 SGLang fraction만 정확한 bp로 변환한다.
         fraction = Decimal(str(serve["mem_fraction"])) * 10_000
         if not fraction.is_finite() or fraction != fraction.to_integral_value():
             raise ValueError("fraction precision")
         return Result(ResultStatus.OK, LegacyMemoryInput(
-            profile.value, rules.value.root_pin, serve, recipe["switches"], int(fraction)))
+            profile.value, rules.value.root_pin, serve, recipe["switches"], int(fraction),
+            tier, ple_budget))
     except (KeyError, TypeError, ValueError, ArithmeticError):
         return Result(ResultStatus.INVALID, issue=ValidationIssue(
             "MEMORY_RECIPE_DECLARATION", "$.memory", "Legacy recipe input rejected"))

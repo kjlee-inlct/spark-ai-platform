@@ -57,6 +57,8 @@ class OriginalRecipeMemoryTests(unittest.TestCase):
                                   value.mem_fraction_bp, value.serve["max_mamba_cache_size"]),
                                  (tokens, requests, fraction, mamba))
                 self.assertEqual(value.installer_source, self.pins[0])
+                self.assertIsNone(value.default_flash_tier)
+                self.assertIsNone(value.ple_file_rss_budget_gb)
                 self.assertIn(value.profile.source, self.pins)
                 self.assertEqual("context_length" in value.serve, tokens is not None)
                 for absent in ("kv_cache_dtype", "page_size", "max_total_tokens"):
@@ -72,13 +74,57 @@ class OriginalRecipeMemoryTests(unittest.TestCase):
             self.assertEqual(dict(result.value.serve),
                              recipes.builtin(target, self.assigns, self.templates)["serve"])
 
+    def test_flash_installer_default_matches_original(self):
+        for target in ("flash", "flash-nvda", "flash-uncensored"):
+            with self.subTest(target=target):
+                result = self.resolve(target)
+                self.assertEqual(result.status, ResultStatus.OK, result.issue)
+                value = result.value
+                original = recipes.builtin(target, self.assigns, self.templates)
+                self.assertEqual(dict(value.serve), original["serve"])
+                self.assertEqual(dict(value.switches), original["switches"])
+                self.assertEqual(value.profile.context_tokens, 262144)
+                self.assertIsNone(value.profile.concurrency)  # actual tier unknown
+                self.assertEqual(value.default_flash_tier, "concurrency")
+                self.assertEqual(value.mem_fraction_bp, 8500)
+                self.assertEqual(value.ple_file_rss_budget_gb, 8)
+                self.assertEqual(value.serve["max_running_requests"], 8)
+                self.assertEqual(value.serve["page_size"], 64)
+                self.assertEqual(value.serve["max_mamba_cache_size"], 40)
+                self.assertEqual(value.serve["ple_offload_backend"], "file")
+                if target == "flash-nvda":
+                    self.assertNotIn("quantization", value.serve)
+                else:
+                    self.assertEqual(value.serve["quantization"], "modelopt_fp4")
+
+    def test_flash_rejects_fallback_or_conflicting_declaration(self):
+        for tier in ("invalid", None):
+            changed = {k: v for k, v in self.assigns.items() if k != "FLASH_TIER"}
+            if tier is not None:
+                changed["FLASH_TIER"] = tier
+            with patch.object(recipes, "parse_assignments", return_value=changed):
+                self.assertEqual(self.resolve("flash").status, ResultStatus.UNKNOWN)
+        original = recipes.builtin("flash", self.assigns, self.templates)
+        for change in ({"max_running_requests": 4}, {"mem_fraction": 0.86},
+                       {"ple_offload_backend": "pinned"}):
+            altered = {**original, "serve": {**original["serve"], **change}}
+            with patch.object(recipes, "builtin", return_value=altered):
+                self.assertEqual(self.resolve("flash").status, ResultStatus.INVALID)
+        altered = {**original, "env": {**original["env"],
+                   "SGLANG_QWEN4_PLE_FILE_RSS_BUDGET_GB": "9"}}
+        with patch.object(recipes, "builtin", return_value=altered):
+            self.assertEqual(self.resolve("flash").status, ResultStatus.INVALID)
+
     def test_invalid_or_unconnected_target_and_class(self):
         for target, mode, memory_class, status in (
                 ("fp8", "64", "64", ResultStatus.BLOCKED),
                 ("stock", "1m", "64", ResultStatus.INVALID),
                 ("stock", "native", "unknown", ResultStatus.UNKNOWN),
                 ("missing", "native", "128", ResultStatus.UNKNOWN),
-                ("flash", "native", "128", ResultStatus.UNSUPPORTED)):
+                ("flash", "native", "64", ResultStatus.BLOCKED),
+                ("flash", "1m", "128", ResultStatus.UNSUPPORTED),
+                ("flash-local", "native", "128", ResultStatus.UNSUPPORTED),
+                ("flash-unsloth", "native", "128", ResultStatus.UNSUPPORTED)):
             with self.subTest(target=target, mode=mode):
                 result = self.resolve(target, mode, memory_class)
                 self.assertEqual(result.status, status, result.issue)
@@ -93,7 +139,7 @@ class OriginalRecipeMemoryTests(unittest.TestCase):
 
     def test_reject_inconsistent_original_projection(self):
         original = recipes.builtin("stock", self.assigns, self.templates)
-        for change in ({"max_running_requests": 4}, {"context_length": 1010000},
+        for change in ({"max_running_requests": 4}, {"max_running_requests": 8.0}, {"context_length": 1010000},
                        {"mem_fraction": 0.50001}):
             changed = {**original, "serve": {**original["serve"], **change}}
             with patch.object(recipes, "builtin", return_value=changed):

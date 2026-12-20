@@ -62,8 +62,8 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_resource*.py' -v
       - name: 메모리 정책 및 상한 계산 핵심 단위시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit -p 'test_memory*.py' -v
-      - name: 원본 Recipe 선언 및 27B 모드 회귀시험
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_recipes.ParseAssignments dashboard.tests.test_recipes.Builtins dashboard.tests.test_recipes.KvCacheDtype dashboard.tests.test_recipes.ContextModeRecipes dashboard.tests.test_recipes.Validate -v
+      - name: 원본 Recipe 선언 및 27B·Flash 모드 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_recipes.ParseAssignments dashboard.tests.test_recipes.Builtins dashboard.tests.test_recipes.KvCacheDtype dashboard.tests.test_recipes.ContextModeRecipes dashboard.tests.test_recipes.Validate dashboard.tests.test_recipes.ProfileFromText dashboard.tests.test_recipes.FlashFamily dashboard.tests.test_recipes.FlashTierParity -v
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
