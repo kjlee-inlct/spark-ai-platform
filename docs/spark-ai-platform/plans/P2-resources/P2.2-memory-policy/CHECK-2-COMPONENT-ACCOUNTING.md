@@ -18,3 +18,7 @@
 | python -m unittest discover -s tests/contract -p 'test_resource*.py' -q | 7/7 PASS |
 
 MP-03 lifetime/unknown/inclusive/shared 및 MP-05 단일 domain/peak/margin/overflow, MP-08 안전 여유 관련 일부; MP-01/02/08 부분 A 7 methods 보존. 전체 MP 원 시험 PASS 아님. 새로운 필수 CI는 기존 memory suite로 실행; 본 head CI 확인 후 체크 2 수용. 전체 CPU SKIPPED_BY_POLICY, P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## 수용 검토
+2026-12-20 P2.2 체크 2 DONE(합성 자료형/정수 연산/lifetime/overlap/peak+margin), 2/5. 구현 head `df15cf59899a1fdc407d27383bce9e2591215b72`, tree `75d4bfcf52a4ce48f60dfa27788eba18759e3451`, [CI 50558733220](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50558733220) SUCCESS, policy 156004110578 checkout 1b9674d529c778afc45d0f74a479f0b3ddca25eb (merge exact head into develop 3037677434886a569dd64232cde22311cc80db23), 필수 steps 3~21 PASS, memory 14 + resource 49+7 methods PASS, 선택 2 SKIPPED; 원격 11/11 exact. 합성 계산에 한정, 다음 체크 3 mode/typed engine knobs 및 exact profile/upper-bound 검증(본 마감 head CI 후). P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+코드 검토: source-only pure calculation, 기존 source/authority 불변. 미입증 lifetime은 전체 phase에 적용, phase/member/plan mismatch 및 invalid/overflow 차단. 확인된 증거만 차감하는 구조, 실제 증거 검증은 후속 경계. 체크 2 범위 수용이며 P2.2 최종 수용 아님.
