@@ -52,3 +52,6 @@
 - 정적 원장 검사(Python stdlib json duplicate-key reject, Git object/line comparison, set/Counter): 10/10 원 그룹, 63/63 unique keys, 43/43 pinned blobs, 48/15 route, 17/13/33 scope 분류, 모든 NOT_RUN 및 null argv/exact fixture 미할당, BLOCKED selector/예제 참조 조건 PASS(rc0). 원 manifest source tree exact. 입증 범위는 inventory 구조/일관성; P9 runner 및 실제 variant execution 아님.
 - stage 후 `python tools/platform_ci.py` 1475개 tracked path PASS, `python tools/platform_ci.py --syntax --base 3037677434886a569dd64232cde22311cc80db23` 변경 97 경로 검사 rc0, `git diff --cached --check` PASS. 기존 대형 Markdown은 세부 원문 대신 짧은 링크 갱신.
 - 현재 변경은 원장/영구 문서, 제품·설치·workflow·동결 합성 코드 변경 없음. 전체 CPU/Coverage/Fuzz, P9, GB10 NOT_RUN, 운영 NOT_CERTIFIED. 신규 head 경량 CI 확인 후 최종 평가 작성, 원격 PR 검토/권리/충돌 gate 및 merge evidence 확인 전 통합하지 않음.
+
+## 5. exact CI 및 최종 수용
+원장 입력 head 5b7944f7838968a5f429c692f50c8eb68f6b7427, tree a2e1b2905148344b8279c69ef82870a1425b2232, [CI 50687673051](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50687673051) SUCCESS, policy 156407409203 30/30 SUCCESS, 선택 2 SKIPPED, checkout 44974ae76c278b9b02ac01c3f98364581099b2d1 동일 tree. [최종 평가](FINAL-EVALUATION.md)로 원본 패치 범위 5/5 DONE; 실제 통합 확인 대기. 33 BLOCKED, 30 TEST_DEFERRED, 모든 P9 NOT_RUN.
