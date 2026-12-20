@@ -68,4 +68,4 @@ P1.3 Flash profile.concurrency=None/partial 그대로, builtin serve의 default 
 [분할 상세 근거 및 검증](CHECK-3-SR03-C-ENGINE-DECLARATIONS.md). 원본 P1.3 pin/selection과 parser 재사용, engine-specific GMU 및 요청별/총 context 구분. 로컬 memory 25, legacy 44, Recipe 39, boxmem 15 PASS. 구현 CI 50583069663 SUCCESS. 공식 2/5, 체크 3 CHANGE_REQUIRED; 다음 SR-01/02 및 SR-05 실제 소비 연결. P9/GB10 NOT_RUN.
 
 ## SR-03 D — 전체 Lane 계승 범위 정정 (2026-12-20)
-[SA-04 전수 원본/현 구현 대조](../../../audits/source-analysis/SA-04-P2.2-ALL-LANE-MEMORY.md). 7 engine family/22 Lane/29 Target, A~C 4 Lane/12 Target 선언만 연결, 17 Target/4 side 미연결. 원본 22/22 installer/unit 행 blob 동일, 엔진 자체 미지원 아님. D1~D5 범위와 R-01/R-02/R-03 선택/제외를 등록하고 전수 boundary 시험 및 기존 lifecycle 선별 60 PASS. 공식 2/5 유지. 다음 D1부터 기존 구현의 필요한 부분만 EXTEND, P9/GB10 NOT_RUN.
+[SA-04 전수 원본/현 구현 대조](../../../audits/source-analysis/SA-04-P2.2-ALL-LANE-MEMORY.md). 7 engine family/22 Lane/29 Target, A~C 4 Lane/12 Target 선언만 연결, 17 Target/4 side 미연결. 원본 22/22 installer/unit 행 blob 동일, 엔진 자체 미지원 아님. D1~D5 범위와 R-01/R-02/R-03 선택/제외를 등록하고 전수 boundary 시험 및 기존 lifecycle 선별 60 PASS, CI 50583928261 SUCCESS. 공식 2/5 유지. 다음 D1부터 기존 구현의 필요한 부분만 EXTEND, P9/GB10 NOT_RUN.
