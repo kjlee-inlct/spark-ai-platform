@@ -65,4 +65,4 @@ P1.3 Flash profile.concurrency=None/partial 그대로, builtin serve의 default 
 2026-12-20 CI 확인: 구현 head `ce5e9d6a4d863824ea8aa6fb43e2cbdb1c873d5a`, tree `726a678ba09b7b12517a8466e6532871cd396622`, [CI 50571425318](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50571425318) SUCCESS, policy job 156044028535 checkout c9921661 (정확 head → develop 3037677434886a569dd64232cde22311cc80db23), memory 21/21, legacy 31/31, Recipe 39/39, boxmem 15/15 PASS, 원격 10/10 exact. 필수 경량 검사 SUCCESS. 공식 2/5, 잔여 SR-03/01/02 및 SR-05, P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 ## SR-03 부분 C — vLLM/llama.cpp 선언 연결 (2026-12-20)
-[분할 상세 근거 및 검증](CHECK-3-SR03-C-ENGINE-DECLARATIONS.md). 원본 P1.3 pin/selection과 parser 재사용, engine-specific GMU 및 요청별/총 context 구분. 로컬 memory 25, legacy 44, Recipe 39, boxmem 15 PASS. 원격 CI 미확인. 공식 2/5, 체크 3 CHANGE_REQUIRED; 다음 SR-01/02 및 SR-05 실제 소비 연결. P9/GB10 NOT_RUN.
+[분할 상세 근거 및 검증](CHECK-3-SR03-C-ENGINE-DECLARATIONS.md). 원본 P1.3 pin/selection과 parser 재사용, engine-specific GMU 및 요청별/총 context 구분. 로컬 memory 25, legacy 44, Recipe 39, boxmem 15 PASS. 구현 CI 50583069663 SUCCESS. 공식 2/5, 체크 3 CHANGE_REQUIRED; 다음 SR-01/02 및 SR-05 실제 소비 연결. P9/GB10 NOT_RUN.

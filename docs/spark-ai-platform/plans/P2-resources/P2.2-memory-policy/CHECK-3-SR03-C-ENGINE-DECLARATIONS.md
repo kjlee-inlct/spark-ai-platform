@@ -23,6 +23,9 @@ R-01 Alzeo 고정 `103a56670a436a339d0247bfe6af5f758fbdd4b0`:
 GMU와 SGLang mem_fraction 별도 optional field, llama.cpp 양쪽 미정의. 기존 SGLang 반환 호환. 원본 native KV 생략은 명시 f16로 강제하지 않는다. template 바인딩은 기존 시험에서 정적 대조(7개 P1.3 pin은 installer/profile 선언 검증; template 실행/설치 확인 아님). source stale/누락/잘못된 mode/class, 비정상 GMU 정밀도/범위, shared 및 FP8 거절. byte bound/실제 manifest, profile identity, engine availability, load mode/cache RAM 등의 전체 실행 knob 목록은 제공하지 않으며 runtime 설정으로 사용 금지.
 
 ## 검증 및 다음
-Linux Python 3.12.16 원격 고정 head의 부분 checkout: memory 25/25(기존 21 + 4), legacy 44/44(unit discovery), 기존 Recipe 선별 39/39, boxmem 15/15 PASS. 초기 로컬 checkout에서 lane_registry.py 누락 및 tests/layout.py 누락으로 각각 ERROR, 원격 동일 파일 보충 후 재실행 PASS. 엔진 실행/렌더 설치/외부 시험 없음. 원격 CI는 이 변경의 head 확인 전 미확인. P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+Linux Python 3.12.16 원격 고정 head의 부분 checkout: memory 25/25(기존 21 + 4), legacy 44/44(unit discovery), 기존 Recipe 선별 39/39, boxmem 15/15 PASS. 초기 로컬 checkout에서 lane_registry.py 누락 및 tests/layout.py 누락으로 각각 ERROR, 원격 동일 파일 보충 후 재실행 PASS. 엔진 실행/렌더 설치/외부 시험 없음. 구현 head의 CI 확인은 아래 근거 참조. P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 공식 2/5, 체크 3 CHANGE_REQUIRED 유지. SR-03 A/B/C 대표 target 입력 완료(나머지 원본 lanes의 P1.3 미지원 선언 및 실제 metadata/knob 범위는 별도 확인 필요). 다음 SR-01/02 정확 provenance/identity의 필요한 범위 및 SR-05 기존 estimate 실제 소비 경로, fixed/adaptive/profiled UNKNOWN 차단; 단일 authority와 SR-04/06 회귀 후 체크 3 수용 판단. 원본 shell/dashboard/template 수정 없음.
+
+
+2026-12-20 원격 검증: 구현 head `4b7b9e8eaaf58e6ef272c87ce33a53b85b49c1bd`, tree `a514b034ba80a622447851bf327841ea5b0effc8`, [CI 50583069663](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50583069663) SUCCESS, policy job 156080294728 필수 step 전체 SUCCESS, 선택 job 2 SKIPPED. PR #15 draft head 및 변경 파일 10/10 원격 exact 확인. 공식 2/5/CHANGE_REQUIRED 유지. 이 검증 기록 커밋 자체의 CI는 원격 확인 전 미확인.
