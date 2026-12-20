@@ -50,3 +50,5 @@
 - 다음: AutoFit 동일 Lane job stale generation 및 TensorFold metric/ceiling 실제 caller 검토, P2.3/P3 계약 정합화 후 HOLD 해소 근거 판단. SA04-F02/F09 REVIEW 유지. 이번 구현 exact CI SUCCESS (아래 근거).
 
 2026-12-20 원격 검증: 구현 head `49c49ea7d82295ab542cbfd3832f02893397ad99`, tree `407347ba2a488c2ff9816cf2d0ce5e05deaf4e4a`, [CI 50613690499](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50613690499) SUCCESS, policy job 156175557570 전체 필수 검사 성공(기존 Proxy Pool/Window selector 포함), 선택 2 SKIPPED. 입력 대비 ahead 1/behind 0, 변경 10/10 원격 blob exact, PR #15 head exact/Draft. 기록 Commit 자체 CI 별도 확인. 2/5, D1~D5 HOLD, 다음 AutoFit job/ceiling 및 계약 정합화. P9/GB10 NOT_RUN.
+
+2026-12-20 후속 [AutoFit 세대 경계](CHECK-3-ORIGINAL-FIT-FLOOR.md#후속-autofit-동일-lane-활성화-경계) 부분 보강. 감지된 활성화 및 CLI 사전 비교, 외부 변경과 최종 쓰기의 원자성 미보장. TensorFold metric/ceiling 잔여, 체크 3 CHANGE_REQUIRED.

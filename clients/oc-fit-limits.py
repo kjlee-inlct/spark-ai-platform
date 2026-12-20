@@ -431,6 +431,23 @@ def upstream_from_env(text: str) -> str:
     return m.group(1).rstrip("/") if m else ""
 
 
+def autofit_activation_matches(unit: str, enter: str) -> bool:
+    """Read the same systemd activation identity as the cockpit lifecycle."""
+    try:
+        out = subprocess.run(["systemctl", "show", unit, "-p", "ActiveState,ActiveEnterTimestampMonotonic"],
+                             capture_output=True, text=True, timeout=5)
+        facts = dict(line.split("=", 1) for line in out.stdout.splitlines() if "=" in line)
+        return (out.returncode == 0 and facts.get("ActiveState") == "active"
+                and facts.get("ActiveEnterTimestampMonotonic") == enter)
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return False
+
+
+def stale_autofit() -> int:
+    print("automatic fit skipped: activation or engine observation changed; nothing written")
+    return 75
+
+
 def main(argv: list[str]) -> int:
     dry = "--dry-run" in argv
     restart = "--restart-agent" in argv
@@ -447,6 +464,24 @@ def main(argv: list[str]) -> int:
     if (CONFIG_DIR / "opencode.off").exists():
         print("opencode integration is off on this box (./install.sh --no-opencode): nothing to fit")
         return 0
+    # The cockpit already trusts only positive integer pool readings. Use its
+    # pure lifecycle validator here too; direct CLI execution has no repo on sys.path.
+    spec = importlib.util.spec_from_file_location("oc_fit_lifecycle", REPO_DIR / "dashboard/lifecycle.py")
+    lifecycle = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lifecycle)
+    observation = None
+    if "--autofit-observation" in argv:
+        pos = argv.index("--autofit-observation")
+        values = argv[pos + 1:]
+        if len(values) != 6:
+            return stale_autofit()
+        unit, enter, expected_model, expected_pool, expected_window, expected_ceiling = values
+        if (not LANE_MODEL.get(expected_model) or lifecycle.LANE_PROVIDER.get(unit) != LANE_MODEL[expected_model]
+                or lifecycle.pool_tokens(enter) is None or lifecycle.pool_tokens(expected_pool) is None
+                or not all(v.isascii() and v.isdecimal() for v in (expected_window, expected_ceiling))
+                or not autofit_activation_matches(unit, enter)):
+            return stale_autofit()
+        observation = (expected_model, int(expected_pool), int(expected_window), int(expected_ceiling))
     try:
         info = engine_info(base)
     except Exception as e:  # noqa: BLE001
@@ -464,11 +499,6 @@ def main(argv: list[str]) -> int:
     if not isinstance(info, dict):
         print("cannot fit: engine info is not an object; nothing written")
         return 1
-    # The cockpit already trusts only positive integer pool readings. Use its
-    # pure lifecycle validator here too; direct CLI execution has no repo on sys.path.
-    spec = importlib.util.spec_from_file_location("oc_fit_lifecycle", REPO_DIR / "dashboard/lifecycle.py")
-    lifecycle = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(lifecycle)
     pool = lifecycle.pool_tokens(info.get("max_total_num_tokens"))
     served = info.get("served_model_name")
     provider = LANE_MODEL.get(served) if isinstance(served, str) else None
@@ -477,6 +507,8 @@ def main(argv: list[str]) -> int:
         return 1
     window = int(info.get("context_length") or 0) or models_window(base, served)
     ceiling = ceiling_from_env(env, served, window)
+    if observation is not None and observation != (served, pool, window, ceiling):
+        return stale_autofit()
     cap = cap_for(served, window)
     context, output = fit(pool, ceiling, window, cap)
     # on a box that serves OpenCode 2, a lane of V2_WINDOW gets its v2 limits fitted to this pool (v2_fit), the pair
@@ -502,6 +534,8 @@ def main(argv: list[str]) -> int:
         print(f"OpenCode 2's limits that fit: context {v2['context']:,}, input {v2['input']:,}, output {output:,} "
               f"(compaction at {v2_ceiling(v2['context'], v2['input']):,}, a request {v2['context']:,} at most, "
               f"of {pool:,})")
+    if observation is not None and not autofit_activation_matches(unit, enter):
+        return stale_autofit()
     if dry:
         print("dry run: nothing written")
         return 0

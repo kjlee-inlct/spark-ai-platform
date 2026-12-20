@@ -2287,8 +2287,31 @@ def collect_kernel():
             "xid_last": xids[-1][1] if xids else None}
 
 
+def autofit_activation():
+    """The unique ready text unit and its existing lifecycle activation, or unknown."""
+    with LIFE_LOCK:
+        states = LIFE.get("states", {})
+        ready = [u for u in lc.TEXT_UNITS if states.get(u) == "ready"]
+        if len(ready) != 1:
+            return None
+        unit = ready[0]
+        enter = (LIFE.get("enter") or {}).get(unit)
+        if not isinstance(enter, str) or not enter.isascii() or not enter.isdecimal() or int(enter) <= 0:
+            return None
+        return unit, enter
+
+
 @guard
 def collect_engine_info():
+    activation = autofit_activation()
+    result = _collect_engine_info()
+    # Only a sample taken throughout one observed ready activation is eligible
+    # for automatic mutation. Still show all the existing panel's facts.
+    result["_autofit_activation"] = activation if activation == autofit_activation() else None
+    return result
+
+
+def _collect_engine_info():
     if kolibri_serving():
         return kolibri_engine_info()
     if nemotron_serving():
@@ -2931,7 +2954,7 @@ def fit_worst(verdict: dict, ctx: int, outp: int) -> int:
 # Fit opencode's limits once the serving engine has booted, when the ones declared do not
 # fit its pool (maybe_autofit). COCKPIT_AUTOFIT=0 leaves it to the Settings tab's button.
 AUTOFIT = os.environ.get("COCKPIT_AUTOFIT", "1") == "1"
-AUTOFIT_DONE: dict = {}          # text unit -> the activation its limits were fitted in
+AUTOFIT_DONE: dict = {}          # text unit -> activation, or (activation, scheduled job id)
 _OC_FIT: dict = {}               # oc-fit-limits.py, loaded once for its fit() formula
 
 
@@ -2992,8 +3015,8 @@ def autofit_said(fit: dict, ctx: int, outp: int) -> str:
     except Exception:                               # noqa: BLE001 (the words only)
         v2 = False
     got = f"limit.context {ctx:,}, prompt and answer together" if v2 else f"{ctx:,} + {outp:,}"
-    return (f"opencode limits fitted to the {int(fit['pool']):,}-token pool this boot got: {got}, where they asked "
-            f"for {int(fit['worst']):,}; the Agent view's server restarts to read them")
+    return (f"opencode limits proposed for the {int(fit['pool']):,}-token pool this boot got: {got}, where they asked "
+            f"for {int(fit['worst']):,}; the Agent view's server restarts if the fit writes them")
 
 
 def maybe_autofit(fit: dict | None, states: dict, ceiling: int) -> str:
@@ -3041,30 +3064,34 @@ def maybe_autofit(fit: dict | None, states: dict, ceiling: int) -> str:
         return "the fit formula could not be loaded"
     if not provider or provider != lc.LANE_PROVIDER.get(unit):
         return "served model does not match the ready lane"
-    with LIFE_LOCK:
-        enter = (LIFE.get("enter") or {}).get(unit)
-    if not enter or enter == "0":
-        return "already handled in this activation"
-    if AUTOFIT_DONE.get(unit) == enter:
-        # the job is still lowering the numbers: for those seconds the page warned that a
-        # session would break and named the button, after every Load of the 27B (second
-        # GX10, 2026-10-22)
+    activation = autofit_activation()
+    if activation is None or activation[0] != unit or fit.get("_activation") != activation:
+        return "waiting for a pool read in this activation"
+    _, enter = activation
+    previous = AUTOFIT_DONE.get(unit)
+    if previous == enter or (isinstance(previous, tuple) and previous[0] == enter):
         with JOBS_MUTEX:
-            jobs = list(JOBS.values())
-        if any(j.action == "fit_opencode" and j.status == "running" for j in jobs):
+            job = JOBS.get(previous[1]) if isinstance(previous, tuple) else None
+        if job and job.status == "running":
             return "fitting"
-        return "already handled in this activation"
+        # A skipped stale observation is not a completed fit. A later sample
+        # of the same activation may retry; other failures keep the old policy.
+        if not (job and job.status == "failed" and job.rc == 75):
+            return "already handled in this activation"
     pair = autofit_pair(fit, ceiling)
+    if activation != autofit_activation():
+        return "waiting for a pool read in this activation"
     if pair == AUTOFIT_RAISES:
         AUTOFIT_DONE[unit] = enter
     if isinstance(pair, str):
         return pair
     ctx, outp = pair
-    code, _ = start_action("fit_opencode", {}, origin="autofit")
+    observation = (unit, enter, fit["served"], str(fit["pool"]), str(fit["window"]), str(ceiling or 0))
+    code, result = start_action("fit_opencode", {}, origin="autofit", autofit_observation=observation)
     if code != 202:
         return f"not started yet ({code}): another job runs, the next tick tries again"
-    AUTOFIT_DONE[unit] = enter
-    add_event("guard", autofit_said(fit, ctx, outp))
+    AUTOFIT_DONE[unit] = (enter, result["job"])
+    add_event("guard", "automatic fit requested: " + autofit_said(fit, ctx, outp))
     return "started"
 
 
@@ -3140,7 +3167,8 @@ def collect_opencode():
     # larger than the pool does not fail early: the conversation grows until the
     # proxy refuses a prompt mid-session.
     with STATE_LOCK:
-        info = ((STATE.get("engine_info") or {}).get("data") or {}).get("info") or {}
+        engine_data = (STATE.get("engine_info") or {}).get("data") or {}
+        info = engine_data.get("info") or {}
     pool = lc.pool_tokens(info.get("max_total_num_tokens"))
     served = info.get("served_model_name") or ""
     out["fit"] = None
@@ -3159,7 +3187,7 @@ def collect_opencode():
             # two independent constraints: the prompt alone must pass the proxy (which
             # also applies the lane's absolute ceiling), and prompt plus answer must fit
             # the pool. The flash lane fails only the first, the FP8 lane only the second.
-            ceiling = ((STATE.get("engine_info") or {}).get("data") or {}).get("prompt_ceiling_tokens") or 0
+            ceiling = engine_data.get("prompt_ceiling_tokens") or 0
             prompt_cap = min(usable, ceiling) if ceiling else usable
             window = int(info.get("context_length") or 0)
             verdict = fit_verdict(ctx, outp, usable, prompt_cap, window, inp, opencode_major_choice())
@@ -3167,7 +3195,7 @@ def collect_opencode():
                           "usable": usable, "served": served, "input": inp,
                           "prompt_cap": prompt_cap, "window": window, "context": ctx, "output": outp,
                           **verdict}
-            out["fit"]["autofit"] = maybe_autofit(out["fit"], states, ceiling)
+            out["fit"]["autofit"] = maybe_autofit({**out["fit"], "_activation": engine_data.get("_autofit_activation")}, states, ceiling)
     return out
 
 
@@ -9093,7 +9121,7 @@ JOB_FUNCS = {"flush_cache": job_flush_cache, "abort_all": job_abort_all,
 
 
 
-def start_action(name: str, params: dict, origin: str = "ui") -> tuple[int, dict]:
+def start_action(name: str, params: dict, origin: str = "ui", *, autofit_observation=None) -> tuple[int, dict]:
     spec = ACTIONS.get(name)
     if not spec:
         return 404, {"error": "unknown action"}
@@ -9144,6 +9172,13 @@ def start_action(name: str, params: dict, origin: str = "ui") -> tuple[int, dict
                                 + (f": {cur.action}" if cur else "") + "; wait for it to finish"}
     try:
         argv = spec["argv"](clean) if spec["argv"] else None
+        if origin == "autofit":
+            if (name != "fit_opencode" or not autofit_observation
+                    or tuple(autofit_observation[:2]) != autofit_activation()):
+                JOB_LOCK.release()
+                return 409, {"error": "automatic fit observation is no longer current"}
+            # Internal-only arguments, never taken from the HTTP params.
+            argv += ["--autofit-observation", *autofit_observation]
         job = Job(name, argv, spec["timeout"], params=clean, fn=JOB_FUNCS.get(name), origin=origin, idle=spec.get("idle"))
         with JOBS_MUTEX:
             JOBS[job.id] = job

@@ -78,3 +78,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 [원본 Proxy Pool/Window](CHECK-3-ORIGINAL-PROXY-POOL.md): lifecycle strict count R-01 ADAPT(standalone 파일), expired cache 및 invalid pool/window 최소 수정. R-02/R-03 직접 원문 검토, 외부 채택 없음. 개발 중 기존 경로 보존·관련 98개 회귀 PASS, 신규 CI 대기. 공식 2/5/D1~D5 HOLD. 다음 stale generation 및 fit 경계·계약 정합화.
 
 2026-12-20 [Proxy 세대 경계](CHECK-3-ORIGINAL-PROXY-POOL.md#6-후속-in-flight-세대-경계): 이미 감지된 invalidation 이후 늦은 cache 성공/실패 차단. R-01 기존 권한 및 R-02/R-03 원문 비교, 새 manager 없음. Proxy in-flight 세대 경계 보강, 104/104 관련 회귀 및 45/45 경량 selector PASS, CI 50613690499 SUCCESS. AutoFit job 및 기타 window 경계 잔여. 2/5·D1~D5 HOLD.
+
+2026-12-20 [AutoFit 세대 경계](CHECK-3-ORIGINAL-FIT-FLOOR.md#후속-autofit-동일-lane-활성화-경계): 기존 lifecycle 활성화 및 job lock, 기존 fit CLI 재사용. AutoFit 활성화/관측 재검증, 334/334 관련 회귀 PASS·CI 대기. 마지막 확인 이후 외부 변경 원자성 미보장, 다음 TensorFold metric/ceiling·계약 정합화. 공식 2/5/D1~D5 HOLD.
