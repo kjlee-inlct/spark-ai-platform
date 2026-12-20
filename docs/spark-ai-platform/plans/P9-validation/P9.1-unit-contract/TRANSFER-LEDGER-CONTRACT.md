@@ -40,3 +40,6 @@ unittest discover 명령만으로 case timeout/격리/수집 완전성은 보장
 
 ## P2.1 실제 이관 입력 (2026-12-20)
 [RO 인덱스](../../../../../tests/manifest/p9/p2.1-ro-transfer.json) 및 8 group shards, [인계](../../P2-resources/P2.1-resource-observation/TRANSFER-AND-CONSUMER-HANDOFF.md). 원 8 group / 80 의미 변형(64 P9.1/16 P9.2), 36 blob pins, exact source/merge checkout tree 및 49 unit/7 contract representative methods 확인. P9 실행의 expanded fixture/selector/argv 및 실제 소스 revision, 환경/격리/deadline 독립 검증은 후속. 원래 기대조건/위험/권리 및 NOT_RUN 보존, P9 결과 전체 NOT_RUN.
+
+## P2.2 실제 이관 입력 (2026-12-21)
+[MP 인덱스](../../../../../tests/manifest/p9/p2.2-mp-transfer.json) 및 10 group shards, [인계](../../P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md). 원 10/63(48 P9.1/15 P9.2), 43 exact pins. 기존 17 및 합성 HOLD 13 TEST_DEFERRED, 미구현/증거 부재 33 BLOCKED, 모든 P9 NOT_RUN. BLOCKED를 단순 미실행으로 낮추지 않고 actual source/authority/approval 해결 전 selector 배정 금지. 기존 inline 예제는 exact fixture가 아님, required_fixtures=[]/argv=null; 독립 expanded inventory, fixture digest, exact integrated source, 실행 환경/timeout/argv 확인 후 실행. 실제 P9.3/4 별도 승인.

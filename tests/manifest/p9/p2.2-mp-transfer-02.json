@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.2_MP_TRANSFER_SHARD",
+  "source_commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+  "source_tree": "cad6064a3da194434e84f90b1dc58960f5c432ce",
+  "index_ref": "tests/manifest/p9/p2.2-mp-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.2",
+      "original_group_id": "MP-02",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md",
+          "commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+          "blob": "7e59eef549f47293a164c15d7b27ffa6f71f220e",
+          "line": 50,
+          "repo": "kjlee-inlct/spark-ai-platform"
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md",
+          "commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+          "blob": "459e54bdc568b7479df23d2820825fc0dd98e2ef",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        }
+      ],
+      "requirement_refs": [
+        "MP-02",
+        "MEMORY-POLICY-CONTRACT",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F01",
+        "SA04-F06"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02/B03 G7 BLOCKED",
+        "No new external adoption"
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "tests/unit/test_memory_estimate.py",
+          "git_blob_sha": "fff72efa5e7e7f9035abb71f3ae24f5c51960693",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "mp-02-integer-units",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "source_scope": "HELD_SYNTHETIC_ONLY",
+          "expected_assertion": "Integer checked byte arithmetic retains exact unit.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_memory_estimate.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Synthetic foundation only; D1~D5 remain HOLD, pinned code not wired into product; P9 variant may verify synthetic behavior only.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Frozen synthetic only; no product adoption"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-02-page-rounding",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "HELD_SYNTHETIC_ONLY",
+          "expected_assertion": "Integer ceil division and rounding enforce bounds.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_memory_estimate.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Synthetic foundation only; D1~D5 remain HOLD, pinned code not wired into product; P9 variant may verify synthetic behavior only.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Frozen synthetic only; no product adoption"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-02-overflow",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "HELD_SYNTHETIC_ONLY",
+          "expected_assertion": "Overflow or non-integer operands are rejected.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_memory_estimate.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Synthetic foundation only; D1~D5 remain HOLD, pinned code not wired into product; P9 variant may verify synthetic behavior only.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Frozen synthetic only; no product adoption"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-02-full-attention-kv",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Full attention estimator proves K/V dimensions, layer/head count, dtype and actual engine layout.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-02-unknown-dtype",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Unknown dtype does not yield numeric estimate.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-02-capacity-vs-request",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Configured capacity separated from per-request consumption.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        },
+        {
+          "variant_id": "mp-02-split-k-v",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "K and V dtype/layout and page overhead accounted separately without overlap.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        }
+      ],
+      "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md",
+      "expected_variant_coverage": "Original group conditions retained in planned semantic decomposition; final exact fixtures and independent expanded inventory required at P9."
+    }
+  ]
+}

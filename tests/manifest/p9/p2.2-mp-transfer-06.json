@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.2_MP_TRANSFER_SHARD",
+  "source_commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+  "source_tree": "cad6064a3da194434e84f90b1dc58960f5c432ce",
+  "index_ref": "tests/manifest/p9/p2.2-mp-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.2",
+      "original_group_id": "MP-06",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md",
+          "commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+          "blob": "7e59eef549f47293a164c15d7b27ffa6f71f220e",
+          "line": 54,
+          "repo": "kjlee-inlct/spark-ai-platform"
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md",
+          "commit": "39d2ffc7949763aa0e40812998a853ca5aa4f46a",
+          "blob": "459e54bdc568b7479df23d2820825fc0dd98e2ef",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        }
+      ],
+      "requirement_refs": [
+        "MP-06",
+        "MEMORY-POLICY-CONTRACT",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F02",
+        "SA04-F09",
+        "SA05-F04",
+        "SA04-F03",
+        "SA04-F05",
+        "SA04-F10",
+        "SA04-F14",
+        "SA04-F15"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02/B03 G7 BLOCKED",
+        "No new external adoption"
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "tests/unit/test_resource_observation.py",
+          "git_blob_sha": "31a62c2b6f165bf8d0c2f429f8944543fa702a99",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/unit/test_resource_freshness.py",
+          "git_blob_sha": "9c8bf0fe7ef7b4cbc50f7e5775178e82cac3d047",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/unit/test_resource_ownership.py",
+          "git_blob_sha": "4b3c9923378e9cfe06c620f1f27ad8a32352b2bd",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "dashboard/tests/test_cockpit_boot_watch.py",
+          "git_blob_sha": "61550c307510c0f7236fec11edbb44f458a72f84",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/test_engine_preflight.py",
+          "git_blob_sha": "1254fbaab0b05cd3034989e4481d7a7c75f08f9f",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/test_proxy_floor_stop.py",
+          "git_blob_sha": "d9e7b0ab8e73dd936222b7667742c91a983a7985",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "dashboard/tests/test_lifecycle.py",
+          "git_blob_sha": "5a9585d5bf684c343125b32a8496fe88946cc538",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "mp-06-stale-partial",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_EXISTING_READ_ONLY",
+          "expected_assertion": "Read-only observation stale/partial input not accepted as fresh complete evidence.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/unit/test_resource_ownership.py",
+            "dashboard/tests/test_cockpit_boot_watch.py",
+            "tests/test_engine_preflight.py",
+            "tests/test_proxy_floor_stop.py",
+            "dashboard/tests/test_lifecycle.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing source behavior has representative tests only; independent P9 variant selector and exact fixture still to resolve.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Preserve original path and current patch scope"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-06-boot-domain-mismatch",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_EXISTING_READ_ONLY",
+          "expected_assertion": "Original typed observation scope mismatch remains UNKNOWN.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/unit/test_resource_ownership.py",
+            "dashboard/tests/test_cockpit_boot_watch.py",
+            "tests/test_engine_preflight.py",
+            "tests/test_proxy_floor_stop.py",
+            "dashboard/tests/test_lifecycle.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing source behavior has representative tests only; independent P9 variant selector and exact fixture still to resolve.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Preserve original path and current patch scope"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-06-unsupported-required",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_EXISTING_READ_ONLY",
+          "expected_assertion": "Unsupported required observation not promoted to usable value.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/unit/test_resource_ownership.py",
+            "dashboard/tests/test_cockpit_boot_watch.py",
+            "tests/test_engine_preflight.py",
+            "tests/test_proxy_floor_stop.py",
+            "dashboard/tests/test_lifecycle.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing source behavior has representative tests only; independent P9 variant selector and exact fixture still to resolve.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Preserve original path and current patch scope"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-06-external-unknown-gpu",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_EXISTING_READ_ONLY",
+          "expected_assertion": "Read-only classification retains external/unknown protection; not actual authority.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/unit/test_resource_ownership.py",
+            "dashboard/tests/test_cockpit_boot_watch.py",
+            "tests/test_engine_preflight.py",
+            "tests/test_proxy_floor_stop.py",
+            "dashboard/tests/test_lifecycle.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing source behavior has representative tests only; independent P9 variant selector and exact fixture still to resolve.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Preserve original path and current patch scope"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-06-invalid-pressure-read",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_EXISTING_READ_ONLY",
+          "expected_assertion": "Malformed MemAvailable cannot end existing floor episode.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/unit/test_resource_ownership.py",
+            "dashboard/tests/test_cockpit_boot_watch.py",
+            "tests/test_engine_preflight.py",
+            "tests/test_proxy_floor_stop.py",
+            "dashboard/tests/test_lifecycle.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing source behavior has representative tests only; independent P9 variant selector and exact fixture still to resolve.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Preserve original path and current patch scope"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-06-swap-reset",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "ORIGINAL_PATCH_OR_EXISTING_READ_ONLY",
+          "expected_assertion": "Existing typed swap observation reset/unknown is not treated as a valid delta.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/unit/test_resource_observation.py",
+            "tests/unit/test_resource_freshness.py",
+            "tests/unit/test_resource_ownership.py",
+            "dashboard/tests/test_cockpit_boot_watch.py",
+            "tests/test_engine_preflight.py",
+            "tests/test_proxy_floor_stop.py",
+            "dashboard/tests/test_lifecycle.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing source behavior has representative tests only; independent P9 variant selector and exact fixture still to resolve.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Preserve original path and current patch scope"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md"
+          ]
+        },
+        {
+          "variant_id": "mp-06-auto-pressure-owner",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "New auto proposal blocks when pressure or exact GPU ownership proof unavailable.",
+          "expected_outcome": "Specified assertion and no forbidden effect; not actual readiness/certification.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no actual engine/model/GPU/network/service/privilege",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_FEATURE_ABSENT_OR_PROOF",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual feature, authoritative input or consumer not established; do not execute as if implemented. Resolve source-first dependency and applicable rights/approval before assigning P9 selector.",
+          "prerequisites": [
+            "Exact integrated commit/tree and pinned evidence; independent fixture/selector and scope review",
+            "Resolve source-first actual consumer, proof, or authority before assigning any selector; separate real-world approval"
+          ],
+          "isolation": "Temporary HOME and synthetic files/clock/loopback mock only; no external writes or live service.",
+          "prior_result_receipt_refs": []
+        }
+      ],
+      "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md",
+      "expected_variant_coverage": "Original group conditions retained in planned semantic decomposition; final exact fixtures and independent expanded inventory required at P9."
+    }
+  ]
+}

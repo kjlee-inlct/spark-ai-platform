@@ -2,7 +2,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 P1/P2.1 재점검 완료, [SR-04-A/B/C](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) 및 [SR-04-D/E](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-PRESSURE-BOUNDARY.md): 기존 Proxy/Lifecycle pressure 및 Cockpit 단일 pool 관측 보강, 관련 6+361 PASS, CI 50680729275 SUCCESS. P2.2 4/5, D1~D5 HOLD, 체크 4 원본 패치 범위 수용, 체크 5 이관/최종 수용 잔여. GB10/P9 NOT_RUN.
+최신 P1/P2.1 재점검 완료, [SR-04-A/B/C](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) 및 [SR-04-D/E](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-PRESSURE-BOUNDARY.md): 기존 Proxy/Lifecycle pressure 및 Cockpit 단일 pool 관측 보강, 관련 6+361 PASS, CI 50680729275 SUCCESS. P2.2 4/5, D1~D5 HOLD, 체크 4 원본 패치 범위 수용, [체크 5 A MP 이관](plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md) 제출 10/63(30 TEST_DEFERRED, 33 BLOCKED); exact CI·최종 수용/통합 잔여. GB10/P9 NOT_RUN.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|

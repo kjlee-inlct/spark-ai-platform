@@ -1,5 +1,7 @@
 # 현재 작업 재개 위치
 
+- **체크 5 A 제출:** [MP 이관 및 후속 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md), 원 10/63(48/15), 전체 P9 NOT_RUN; 17 기존 경계/13 합성 HOLD/33 BLOCKED. 로컬 26+49+7 PASS, 이전 head CI 50681115563 SUCCESS. 공식 4/5, exact CI 및 최종 수용/통합 다음.
+
 - **최신: P2.2 SR-04-D/E pressure 및 GPU pool 관측.** [근거](../plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-PRESSURE-BOUNDARY.md), 입력 1f78a20cc29f60aa85d63d4a8de9f8090894126e / CI 50647153120 SUCCESS. 기존 Proxy/Lifecycle MemAvailable 검증·Cockpit duplicate PID 보강, RED 13+1, GREEN Proxy 6/6 및 Lifecycle/Cockpit 361/361 PASS. 구현 88a0c2ed25a0e1708cd6bcaef7a3a618890b320c / CI 50680729275 SUCCESS. 4/5, D1~D5 HOLD, 체크 4 한정 수용, 다음 체크 5 MP-01~10 이관/최종 수용. P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 - 통합 develop `3037677434886a569dd64232cde22311cc80db23`, tree `f7ed02b42fe7fb5a11c5f05f3293d5254015d620`, [push CI 50505974144](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505974144) SUCCESS.
