@@ -37,3 +37,11 @@ R-02 Spark-Studio @6062680394b43e487a175c55c877350929fad2b6 runners.py::_mem_ava
 [기존 계약](MEMORY-POLICY-CONTRACT.md), [계승 및 후속 계약](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md), [P2.3](../P2.3-ple-storage/implement_plan.md) 및 [P3.3](../../P3-orchestration/P3.3-admission-queue/implement_plan.md) 범위 유지. **체크 4 최종 수용 후보**: 이번 실제 최소 patch exact CI 및 관련 코드 검토 확인 후 원본 패치 범위 수용 여부 결정. 합성 또는 수동 guard로 신규 자동 admission/ledger/실물 bound를 완료했다고 표시하지 않는다. 공식 3/5, P2.3 미착수. 복귀는 해당 patch non-force revert 및 동일 회귀.
 
 문서 검증: 신규 상세 파일 stage 전 tracked link 검사 6개 FAIL(신규 파일 미등록), stage 후 platform_ci 1463 추적 경로 PASS, test_layout 8/8 PASS, syntax 검사 PASS. 대표 계획/task.md 기존 16 KiB 초과 REVIEW 유지(추가 상세 분리, 32 KiB 초과 신규 없음).
+
+## 5. 체크 4 최종 한정 수용 (SOURCE_ONLY)
+
+구현 head `88a0c2ed25a0e1708cd6bcaef7a3a618890b320c`, tree `6829ac9ad23dc1536fb84d99688b8f54de7a20ee`, [CI 50680729275](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50680729275) SUCCESS, policy job 156385474754 30/30 steps SUCCESS, 선택 2 SKIPPED. 새 Proxy selector 및 기존 GPU/preflight/Pool/Window/문법 성공. 로컬 Git push 인증 부재로 GitHub API의 non-force ref 갱신 사용; 생성 18/18 blob·tree exact, 이후 독립 git fetch로 전체 tree와 diff 일치 및 PR #15 head/base 확인. develop 대비 0 behind/48 ahead, baseline 보존. PR review 0/thread 0, 자체 diff 검토는 독립 승인 아님. 제품 변경 3 파일 기존 함수 한정, 새 모듈/설치 의존성/실행 경로 없음. 기존 freeze 보호 및 정책 검사 통과; 운영 미실행.
+
+**판정: 체크 4 원본 누적 패치 범위 DONE, 공식 4/5 제출.** 기존 3/5 구현/검증 상태는 역사. 원본 관측/pressure/계상 결함 처리 및 실제 caller/권한 대조 완료. 새 독립 reservation writer/admission proposal은 실측 upper bound/full authority와 소비자가 없어 DEFER/BLOCKED_NEW_AUTOMATION; 실제 P2.3/P3 소비 조건 확인 전 구현/사용 금지, D1~D5 HOLD 유지. 실제 proof를 확인하지 않은 신규 자동 경로를 기존 수동 방식과 섞거나 안전 게이트를 통과시킨다는 판정 아님. 기존 원 요구와 안전 조건·SA04/05 위험·R03 권리 상태 보존. 소스 수용은 patch scope에 한정, 실기/전체 검증 수용 아님.
+
+다음 체크 5: 원 MP-01~10 그룹/합격 조건을 [원 그룹](../../P9-validation/TRANSFER-GROUPS-P1-P4.md)과 대조하여 P9.1/2 semantic variant 원장 작성(실제 physical proof P9.3/4 별도), 합성 TEST_DEFERRED와 제품에 아직 없는 자동 기능 BLOCKED를 명명해 분리. 구현/시험/fixture blob·representative receipt 고정, actual selector/argv 미확정은 NOT_RUN. SA04/05 최종 범위 검토 및 P2.3 실제 caller 기반 착수 재평가, 동일 PR 최종 수용/정합성/CI/통합 확인 후에만 착수. 체크 5 미완료; PR Draft 유지. 이 문서 갱신 head 자체 CI 별도 확인.
