@@ -29,3 +29,5 @@
 2026-12-20 원격 검증: 정합화 head `5e3e28622dbe432007d1154ffc26f69f2d33b97e`, tree `10b2282b16425c6150f1bacc83638d9417ebb98f`, [CI 50632332424](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50632332424) SUCCESS, policy job 156233745639 필수 steps 모두 SUCCESS, 선택 2 SKIPPED. 입력 대비 ahead 1/behind 0, 변경 28/28 blob exact, Markdown 28/28, PR #15 Draft/head exact.
 
 2026-12-20 체크 3 최종 처분 제출: [근거](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md#5-체크-3-최종-처분-범위-한정-ready--source_only). 공식 3/5, D1~D5 DEFER/HOLD; 보호 CI 규칙 동작 불변(주석/정책 의미 명확화), 정책 회귀 9/9 PASS. 처분 head exact CI 대기. 다음 체크 4 기존 실제 관측/권한/단일 pool budget 경계 선정 후 최소 patch; 실제 P2.3/P3 제품 구현/운영/GB10/P9 NOT_RUN, PR #15 Draft.
+
+2026-12-20 사용자 지시 P1부터 다시 점검: [재점검](../audits/P1-PATCH-REASSESSMENT.md), 입력 head 6cbb2580a83c5be990fcec81c6113d098e4518fe/CI 50632715602 SUCCESS. P1 4개 통합 tree 비교, 31/31 신규 Python blob 동일, 원본 기존 제품 실행 파일 수정 0. 원본·P1 관련 404/404 methods PASS, 부분 checkout 환경 오류 이후 exact 파일 보충 재시험. 제품/시험 변경 없음. P1 기존 DONE 유지, P2.2 3/5/D1~D5 HOLD, 다음 P2.1 실제 경계 재점검. 신규 문서 CI 대기. GB10/P9/운영 NOT_RUN.

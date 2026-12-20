@@ -2,6 +2,8 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
+최신 [P1 패치 재점검](audits/P1-PATCH-REASSESSMENT.md): P1 4/4 재검토, 실제 제품 연결과 합성 수용 분리, 원본 포함 404/404 PASS. 기존 DONE/TEST_DEFERRED 유지, 다음 P2.1 재검토 후 P2.2 체크 4. 3/5/D1~D5 HOLD, 운영 NOT_CERTIFIED.
+
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
 | P0.1~P0.7 및 GOV | DONE, 기존 제한·실패 보존 | [선행 수용](audits/P0.8-BASELINE-ACCEPTANCE.md) |

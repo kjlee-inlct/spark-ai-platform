@@ -1,5 +1,7 @@
 # 현재 작업 재개 위치
 
+- **최신 사용자 지시: P1부터 Alzeo 누적 패치 재점검.** [P1 재점검 결과](../audits/P1-PATCH-REASSESSMENT.md): 4/4 정적·관련 시험 평가, P1 신규 31 Python/4,777줄 원본 제품 caller 미연결, 기존 실행 경로 수정 0, 원본 포함 404/404 methods PASS. P1 과거 DONE 유지; 다음 P2.1 원본 실제 관측/소비자 재점검 후 P2.2 체크 4. PR #15 Draft 3/5 및 D1~D5 DEFER/HOLD 유지. 제품/시험 소스 변경 없음; 입력 head CI 50632715602 SUCCESS, 이번 문서 CI 대기. 실제 운영/GB10/P9 NOT_RUN.
+
 - 통합 develop `3037677434886a569dd64232cde22311cc80db23`, tree `f7ed02b42fe7fb5a11c5f05f3293d5254015d620`, [push CI 50505974144](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505974144) SUCCESS.
 - 직전 완료: P2.1 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED, PR #14 MERGED, 최종 head `11103fbde4cdd0d4679eb43e19de8749244b03e1` / [PR CI 50505882244](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505882244) SUCCESS; develop `3037677434886a569dd64232cde22311cc80db23`, tree `f7ed02b42fe7fb5a11c5f05f3293d5254015d620`, [push CI 50505974144](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50505974144) SUCCESS, policy job 155839490539 checkout exact, 필수 steps 3~20 및 Resource 49+7 methods PASS. Merge 부모 63c20c902e263d1190c127bb3590768b971745fa 및 11103fbde4cdd0d4679eb43e19de8749244b03e1. P9 NOT_RUN, 운영 NOT_CERTIFIED.
 - 공통 불변조건(2026-12-20 사용자 재강조): [확장 참조 코드 선행 및 중간 운용 호환성](REFERENCE-REUSE-STANDARD.md). 기존 Alzeo 경로를 모든 공개 개발 체크포인트에서 보존; 실제 운영 인증과 별도.

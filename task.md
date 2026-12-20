@@ -1,5 +1,7 @@
 # Master task checklist
 
+최신 후속 재점검: [P1 누적 패치 기준 재점검](docs/spark-ai-platform/audits/P1-PATCH-REASSESSMENT.md) 4/4(정적·관련 회귀 404/404). 기존 DONE 이력 유지; 다음 P2.1 재평가 후 P2.2 체크 4, 3/5 및 D1~D5 HOLD 유지.
+
 P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED, PR #10 MERGED·통합 CI SUCCESS; SOURCE_ONLY). P1.2 DONE 6/6 (PR #11 MERGED·CI SUCCESS). P1.3 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED; PR #12 MERGED·통합 CI SUCCESS). P1/P1.4 DONE(4/4, 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #13 MERGED·통합 CI SUCCESS), P2.1 DONE 5/5 (SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·통합 CI SUCCESS), P2.2 IN_PROGRESS 3/5. [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. Phase-level P1–P8 plans are initial drafts; expand into numbered subtasks before implementation. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.

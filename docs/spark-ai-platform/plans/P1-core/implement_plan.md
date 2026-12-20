@@ -2,6 +2,8 @@
 
 Status: DONE (4/4 child SOURCE_VERIFIED + TEST_DEFERRED; PR #13 최종 통합 gate 별도). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
 
+최신 사용자 지시 후속 [P1 누적 패치 재점검](../../audits/P1-PATCH-REASSESSMENT.md): 4/4 점검, 31개 신규 Python 원본 제품 caller 미연결·원본 기존 실행 소스 변경 없음, 404/404 관련 시험 PASS. 합성 계약 제품화 DEFER, 원본 기능 우선; 기존 종료 이력 보존. 다음 P2.1 실제 경계 재점검.
+
 2026-12-20 후속 [P1~P2.2 실제 구현 계승 재평가](../../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md): P1 종료/CI/이전 수용 유지, 실제 source/caller 연결 부족·중복 후보 및 SR-01~03/06 보완 책임 기록. 필요 정정은 Git 정책에 따라 범위를 좁혀 수행. [참고 코드 ADAPT 규약](../../workflow/REFERENCE-REUSE-STANDARD.md) 및 [P1 후보 상세](../../audits/P1-P2.2-SOURCE-REUSE-P1.md) 보강; 기존 DONE 유지.
 
 ## 구현 우선 수용 (2026-12-16)
