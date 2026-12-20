@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, fields
 from enum import StrEnum
 
-from core.contracts.engine import PlanScope, digest, is_digest, is_id, is_uint, require
+from core.contracts.engine import EstimateState, PlanScope, digest, is_digest, is_id, is_uint, require
 from .freshness import FreshnessPolicy
 from .observation import SourceKind
 
@@ -93,3 +93,145 @@ class MemoryProfileKey:
     @property
     def profile_digest(self) -> str:
         return digest({f.name: getattr(self, f.name) for f in fields(self)})
+
+
+class ComponentKind(StrEnum):
+    WEIGHTS = "WEIGHTS"
+    DRAFT_WEIGHTS = "DRAFT_WEIGHTS"
+    KV = "KV"
+    RECURRENT = "RECURRENT"
+    PLE_RESIDENT = "PLE_RESIDENT"
+    PAGE_CACHE_DELTA = "PAGE_CACHE_DELTA"
+    ACTIVATIONS = "ACTIVATIONS"
+    GRAPH = "GRAPH"
+    ALLOCATOR_TRANSIENT = "ALLOCATOR_TRANSIENT"
+    ENGINE_OVERHEAD = "ENGINE_OVERHEAD"
+    HOST_INCREMENTAL = "HOST_INCREMENTAL"
+
+
+class ComponentSemantics(StrEnum):
+    ADDITIONAL = "ADDITIONAL"
+    INCLUSIVE = "INCLUSIVE"
+    EXCLUDED = "EXCLUDED"
+
+
+STANDARD_PHASES = ("LOAD_WEIGHTS", "LOAD_DRAFT", "PREPARE_PLE", "ALLOCATE_KV",
+                   "CAPTURE_GRAPH", "WARMUP", "SERVE")
+
+
+def _ids(values: object) -> bool:
+    return (type(values) is tuple and 0 < len(values) <= 256
+            and all(is_id(x) for x in values) and len(set(values)) == len(values))
+
+
+@dataclass(frozen=True, slots=True)
+class MemoryComponent:
+    component_id: str
+    kind: ComponentKind
+    upper_bytes: int | None
+    provenance: EstimateState
+    phases: tuple[str, ...] | None
+    domain_id: str
+    backing_id: str | None
+    semantics: ComponentSemantics
+    applicable: bool
+    reason: str
+    source_ref: str
+    assumption_ref: str
+    lifetime_ref: str | None = None
+
+    def __post_init__(self):
+        require(is_id(self.component_id) and type(self.kind) is ComponentKind
+                and type(self.provenance) is EstimateState and is_id(self.domain_id)
+                and (self.backing_id is None or is_id(self.backing_id))
+                and type(self.semantics) is ComponentSemantics and type(self.applicable) is bool
+                and is_id(self.reason) and is_digest(self.source_ref)
+                and is_digest(self.assumption_ref), "MEMORY_COMPONENT_ID")
+        require((self.upper_bytes is None and self.provenance is EstimateState.UNAVAILABLE)
+                or (is_uint(self.upper_bytes) and self.provenance is not EstimateState.UNAVAILABLE),
+                "MEMORY_COMPONENT_BOUND")
+        require((self.phases is None and self.lifetime_ref is None)
+                or (_ids(self.phases) and is_digest(self.lifetime_ref)), "MEMORY_COMPONENT_LIFETIME")
+        if not self.applicable:
+            require(self.semantics is ComponentSemantics.EXCLUDED and self.upper_bytes is None
+                    and self.phases is None and self.backing_id is None, "MEMORY_COMPONENT_EXCLUDED")
+        else:
+            require(self.semantics is not ComponentSemantics.EXCLUDED, "MEMORY_COMPONENT_APPLICABLE")
+
+    @property
+    def component_digest(self) -> str:
+        value = {f.name: getattr(self, f.name) for f in fields(self)}
+        for name in ("kind", "provenance", "semantics"):
+            value[name] = value[name].value
+        value["phases"] = sorted(self.phases) if self.phases is not None else None
+        return digest(value)
+
+
+class OverlapKind(StrEnum):
+    SHARED = "SHARED"
+    INCLUSIVE = "INCLUSIVE"
+
+
+@dataclass(frozen=True, slots=True)
+class OverlapProof:
+    kind: OverlapKind
+    member_ids: tuple[str, ...]
+    profile_digest: str
+    plan_input_digest: str
+    member_digest: str
+    evidence_ref: str
+    parent_id: str | None = None
+
+    def __post_init__(self):
+        require(type(self.kind) is OverlapKind and _ids(self.member_ids)
+                and len(self.member_ids) >= 2 and all(is_digest(x) for x in (
+                    self.profile_digest, self.plan_input_digest, self.member_digest, self.evidence_ref)),
+                "MEMORY_OVERLAP_PROOF")
+        require((self.kind is OverlapKind.SHARED and self.parent_id is None)
+                or (self.kind is OverlapKind.INCLUSIVE and is_id(self.parent_id)
+                    and self.parent_id in self.member_ids),
+                "MEMORY_OVERLAP_PARENT")
+
+
+def overlap_member_digest(components: tuple[MemoryComponent, ...]) -> str:
+    """증거를 정확한 구성요소 bound/lifetime에 연결; 자료의 실측 진실성을 인증하지 않음."""
+    require(type(components) is tuple and len(components) >= 2
+            and all(type(c) is MemoryComponent for c in components)
+            and len({c.component_id for c in components}) == len(components), "MEMORY_OVERLAP_MEMBERS")
+    return digest(sorted(c.component_digest for c in components))
+
+
+@dataclass(frozen=True, slots=True)
+class DemandEstimate:
+    """계산 결과 값; admission/예약 권한이 아님. 생성은 summarize_demand의 책임."""
+    profile_key: MemoryProfileKey
+    policy_digest: str
+    plan_input_digest: str
+    mode: MemoryMode
+    architecture: str
+    domain_id: str
+    components: tuple[MemoryComponent, ...]
+    overlap_proofs: tuple[OverlapProof, ...]
+    phase_bounds: tuple[tuple[str, int], ...]
+    peak_bytes: int
+    policy_margin_bytes: int
+    required_bytes: int
+    scope: PlanScope
+
+    def __post_init__(self):
+        require(type(self.profile_key) is MemoryProfileKey and is_digest(self.policy_digest)
+                and is_digest(self.plan_input_digest) and type(self.mode) is MemoryMode
+                and is_id(self.architecture) and is_id(self.domain_id) and self.scope is PlanScope.SYNTHETIC,
+                "MEMORY_DEMAND_ID")
+        require(type(self.components) is tuple and all(type(c) is MemoryComponent for c in self.components)
+                and type(self.overlap_proofs) is tuple
+                and all(type(p) is OverlapProof for p in self.overlap_proofs), "MEMORY_DEMAND_COMPONENTS")
+        require(type(self.phase_bounds) is tuple and len(self.phase_bounds) > 0
+                and all(type(p) is tuple and len(p) == 2 and is_id(p[0]) and is_uint(p[1])
+                        for p in self.phase_bounds), "MEMORY_DEMAND_PHASES")
+        require(len({p[0] for p in self.phase_bounds}) == len(self.phase_bounds)
+                and set(STANDARD_PHASES).issubset(p[0] for p in self.phase_bounds)
+                and all(is_uint(x) for x in (self.peak_bytes, self.policy_margin_bytes, self.required_bytes))
+                and self.peak_bytes == max(p[1] for p in self.phase_bounds)
+                and self.required_bytes == self.peak_bytes + self.policy_margin_bytes,
+                "MEMORY_DEMAND_TOTAL")

@@ -1,8 +1,13 @@
 """메모리 상한에 쓰이는 순수 정수 연산. IO/실제 할당 없음."""
 from __future__ import annotations
 
-from core.contracts.engine import is_uint, require
-from core.contracts.recipe import INT_MAX
+from core.contracts.engine import is_digest, is_id, is_uint, require
+from core.contracts.recipe import INT_MAX, Result, ResultStatus, ValidationIssue
+from .memory_types import (
+    STANDARD_PHASES, ComponentKind, ComponentSemantics, DemandEstimate,
+    MemoryComponent, MemoryPolicy, MemoryProfileKey, OverlapKind, OverlapProof,
+    overlap_member_digest,
+)
 
 
 def _uint(value: int) -> int:
@@ -40,3 +45,112 @@ def ceil_basis_points(value: int, basis_points: int) -> int:
     quotient, remainder = divmod(value, 10_000)
     return checked_add(checked_mul(quotient, basis_points),
                        ceil_div(checked_mul(remainder, basis_points), 10_000))
+
+
+def _failure(status: ResultStatus, code: str) -> Result[DemandEstimate]:
+    return Result(status, issue=ValidationIssue(code, "$.memory", code))
+
+
+def _sum(values) -> int:
+    total = 0
+    for value in values:
+        total = checked_add(total, value)
+    return total
+
+
+def summarize_demand(policy: MemoryPolicy, key: MemoryProfileKey, plan_input_digest: str,
+                     architecture: str, domain_id: str, phases: tuple[str, ...],
+                     components: tuple[MemoryComponent, ...],
+                     proofs: tuple[OverlapProof, ...] = ()) -> Result[DemandEstimate]:
+    """합성 단일 UMA pool 상한. 미입증 lifetime은 모든 phase에서 동시 존재로 처리.
+
+    명시적 evidence reference는 identity/coverage를 대조하는 입력 계약이며,
+    증거 원문 검증, 실측 인증, profile mode 선택 및 admission은 이 함수의 책임이 아니다.
+    """
+    try:
+        require(type(policy) is MemoryPolicy and type(key) is MemoryProfileKey
+                and is_digest(plan_input_digest) and is_id(architecture) and is_id(domain_id),
+                "MEMORY_DEMAND_ID")
+        require(type(phases) is tuple and 0 < len(phases) <= 256
+                and all(is_id(p) for p in phases) and len(set(phases)) == len(phases),
+                "MEMORY_PHASES")
+        require(type(components) is tuple and len(components) <= 256
+                and all(type(c) is MemoryComponent for c in components)
+                and len({c.component_id for c in components}) == len(components),
+                "MEMORY_COMPONENTS")
+        require(type(proofs) is tuple and len(proofs) <= 128
+                and all(type(p) is OverlapProof for p in proofs), "MEMORY_PROOFS")
+        if architecture not in policy.supported_arch:
+            return _failure(ResultStatus.UNSUPPORTED, "MEMORY_ARCH_UNSUPPORTED")
+        if not set(STANDARD_PHASES).issubset(phases):
+            return _failure(ResultStatus.BLOCKED, "MEMORY_PHASE_COVERAGE")
+        if {c.kind for c in components} != set(ComponentKind):
+            return _failure(ResultStatus.BLOCKED, "MEMORY_COMPONENT_COVERAGE")
+        for kind in ComponentKind:
+            group = tuple(c for c in components if c.kind is kind)
+            require(all(c.applicable for c in group) or
+                    (len(group) == 1 and not group[0].applicable), "MEMORY_APPLICABILITY_CONFLICT")
+        require(all(c.domain_id == domain_id for c in components), "MEMORY_DOMAIN_MISMATCH")
+        active = {c.component_id: c for c in components if c.applicable}
+        if not any(c.kind is ComponentKind.WEIGHTS for c in active.values()):
+            return _failure(ResultStatus.BLOCKED, "MEMORY_WEIGHTS_REQUIRED")
+        if key.draft_manifest_digest is not None and not any(
+                c.kind is ComponentKind.DRAFT_WEIGHTS for c in active.values()):
+            return _failure(ResultStatus.BLOCKED, "MEMORY_DRAFT_REQUIRED")
+        if any(c.upper_bytes is None for c in active.values()):
+            return _failure(ResultStatus.BLOCKED, "MEMORY_BOUND_UNKNOWN")
+        phase_sets = {cid: set(phases if c.phases is None else c.phases) for cid, c in active.items()}
+        require(all(s.issubset(phases) for s in phase_sets.values()), "MEMORY_PHASE_UNKNOWN")
+
+        covered: set[str] = set()
+        groups: list[tuple[OverlapProof, tuple[MemoryComponent, ...]]] = []
+        for proof in proofs:
+            ids = set(proof.member_ids)
+            require(ids.issubset(active) and not ids.intersection(covered), "MEMORY_OVERLAP_COVERAGE")
+            members = tuple(active[cid] for cid in proof.member_ids)
+            require(proof.profile_digest == key.profile_digest
+                    and proof.plan_input_digest == plan_input_digest
+                    and proof.member_digest == overlap_member_digest(members), "MEMORY_OVERLAP_IDENTITY")
+            if proof.kind is OverlapKind.SHARED:
+                require(all(c.semantics is ComponentSemantics.ADDITIONAL for c in members)
+                        and members[0].backing_id is not None
+                        and all(c.backing_id == members[0].backing_id for c in members),
+                        "MEMORY_SHARED_BACKING")
+            else:
+                parent = active[proof.parent_id]
+                children = tuple(c for c in members if c.component_id != parent.component_id)
+                require(parent.semantics is ComponentSemantics.INCLUSIVE
+                        and all(c.semantics is ComponentSemantics.ADDITIONAL
+                                and phase_sets[c.component_id].issubset(phase_sets[parent.component_id])
+                                for c in children), "MEMORY_INCLUSIVE_LIFETIME")
+                # 상한이 상세 자식들의 동시 상한 합을 덮는 경우에만 대체 허용.
+                for phase in phase_sets[parent.component_id]:
+                    require(parent.upper_bytes >= _sum(c.upper_bytes for c in children
+                            if phase in phase_sets[c.component_id]), "MEMORY_INCLUSIVE_BOUND")
+            covered.update(ids)
+            groups.append((proof, members))
+        if any(c.semantics is ComponentSemantics.INCLUSIVE and cid not in covered
+               for cid, c in active.items()):
+            return _failure(ResultStatus.BLOCKED, "MEMORY_INCLUSIVE_UNPROVEN")
+
+        phase_bounds = []
+        for phase in phases:
+            total = _sum(c.upper_bytes for cid, c in active.items()
+                         if cid not in covered and phase in phase_sets[cid])
+            for proof, members in groups:
+                if proof.kind is OverlapKind.SHARED:
+                    bound = max((c.upper_bytes for c in members
+                                 if phase in phase_sets[c.component_id]), default=0)
+                else:
+                    parent = active[proof.parent_id]
+                    bound = parent.upper_bytes if phase in phase_sets[parent.component_id] else 0
+                total = checked_add(total, bound)
+            phase_bounds.append((phase, total))
+        peak = max(bound for _, bound in phase_bounds)
+        margin = max(policy.margin_bytes, ceil_basis_points(peak, policy.margin_bp))
+        required = checked_add(peak, margin)
+        return Result(ResultStatus.OK, DemandEstimate(key, policy.policy_digest, plan_input_digest,
+                      policy.mode, architecture, domain_id, components, proofs, tuple(phase_bounds),
+                      peak, margin, required, policy.scope))
+    except ValueError as exc:
+        return _failure(ResultStatus.INVALID, str(exc))

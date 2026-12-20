@@ -1,6 +1,6 @@
 # P2.2 — 메모리 정책 및 Unified Accounting 계약 상세
 
-[대표 계획](implement_plan.md) / [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md) / [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md). 2026-12-16 설계 제안, 구현/시험 NOT_RUN. 외부 보고 숫자와 합성 예는 운영 설정 아님. 기존 [RESOURCE](../../../contracts/RESOURCE.md) v0 의미를 구체화하되 기존 계약 원문 변경 없음. 최종 signature/실제 경로는 선행 구현 및 P2.3/P3 교차 검토로 확정.
+[대표 계획](implement_plan.md) / [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md) / [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md). 2026-12-16 설계 제안(당시 구현/시험 NOT_RUN). 현재 합성 자료형 및 계산 구현 근거: [부분 A](CHECK-2-ARITHMETIC-IDENTITY.md), [부분 B](CHECK-2-COMPONENT-ACCOUNTING.md). 세 정책/실제 소비 계약은 후속 구현. 외부 보고 숫자와 합성 예는 운영 설정 아님. 기존 [RESOURCE](../../../contracts/RESOURCE.md) v0 의미를 구체화하되 기존 계약 원문 변경 없음. 최종 signature/실제 경로는 선행 구현 및 P2.3/P3 교차 검토로 확정.
 
 ## 1. 자료형 및 경계
 Python 3.12 stdlib, immutable dataclass/tuple, P1 Result/ValidationIssue, ResourceEstimate, ExpectedIdentity, P2.1 ResourceValue/ResourceSnapshot/FreshnessVerdict. bytes/tokens/slots/basis_points/ns를 혼합하지 않음. bytes 0..2^63-1, bool/float/coercion 거부, checked add/mul/ceil_div/align, overflow INVALID; 0은 검증된 값, unknown은 None+reason. GPU fraction은 basis_points 0..10000 일반 표현, 실제 엔진별 유효 범위 별도; vLLM positive 등 P1 규칙 유지. MB/GB vs MiB/GiB 명시, Decimal/fractional bits는 유리수 또는 정수 분자/분모로 처리하고 상한 올림. 사용자의 context/native/slots/max_num_seqs를 암묵 변환하지 않는다.
