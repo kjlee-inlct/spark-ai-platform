@@ -34,7 +34,8 @@ P1/P2.1과 달리 P2.2에서 실제 원본 제품 패치가 이미 수행됨. �
 - [x] P2.2 기존 원본 및 합성 구조 재점검(기존 KEEP/DEFER 재확인)
 - [x] SR-04-A monotonic GPU cache age 및 public wrapper 보존
 - [x] SR-04-B GPU amount UNKNOWN 보존 및 boot-watch regression
-- [ ] 최신 head CI, 변경 검토 및 체크 4 나머지 실제 차이(single pool/pressure/ownership/pending liability, 신규 자동 proposal 필요 여부) 평가
+- [x] SR-04-A/B 구현 head `bc8b0537455cf6a7690bb6187977ab8f226e5610` [경량 CI 50645967568](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50645967568) SUCCESS, policy job 156276516188 필수 전체 성공; 선택 2 SKIPPED. 원격 변경 13/13 blob 및 PR head/base 일치.
+- [ ] 체크 4 나머지 실제 차이(single pool/pressure/ownership/pending liability, 신규 자동 proposal 필요 여부) 평가
 - [ ] 체크 4 조건 충족 시 수용, 체크 5 최종 회귀/이관. D1~D5 DEFER/HOLD, P2.2 3/5 Draft 유지.
 
 복귀는 해당 patch의 non-force revert와 관련 검증; 실운영 변경 승인 없음.
