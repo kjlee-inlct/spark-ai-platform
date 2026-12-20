@@ -2,7 +2,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 P1 4/4 및 P2.1 4/4 재점검 완료, [P2.2 원본 재점검 및 관측 패치](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) SR-04-A/B 로컬 44/44 PASS, CI 대기. 기존 DONE/TEST_DEFERRED 유지, 체크 4 나머지 실제 차이 평가. 3/5/D1~D5 HOLD, 운영 NOT_CERTIFIED.
+최신 P1 4/4 및 P2.1 4/4 재점검 완료, [P2.2 원본 재점검 및 관측 패치](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) SR-04-A/B 44/44 PASS 및 CI 50645967568 SUCCESS; 기록 CI 50646162596 SUCCESS. SR-04-C 기존 preflight 단일 pool 회계 보강 38/38 PASS, 신규 CI 대기. 기존 DONE/TEST_DEFERRED 유지, 체크 4 나머지 수용 판단. 3/5/D1~D5 HOLD, 운영 NOT_CERTIFIED.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|

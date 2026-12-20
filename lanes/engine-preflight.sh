@@ -149,30 +149,50 @@ remnant() {
 
 # One line, its fields split on the unit separator (read does not merge two of them when
 # one is empty, as it does tabs): MiB held by engine remnants, MiB held in all, the
-# remnants, the others, and remnants with unknown memory. Returns 1 when the driver does not answer.
+# remnants, the others, remnants with unknown memory, and invalid accounting.
+# Returns 1 when the driver does not answer.
 gpu_holders() {
-  local out line pid name mib comm cmd eng=0 all=0 rem="" oth="" unknown=""
-  local -A llamacpp_ids=()
+  local out line pid name mib comm cmd eng=0 all=0 rem="" oth="" unknown="" invalid=""
+  # Signed 64-bit byte bound, as in the resource GPU parser; do not feed unchecked
+  # decimal strings to Bash arithmetic (leading zeros are octal and overflow wraps).
+  local max_mib=8796093022207
+  local -A llamacpp_ids=() counted=()
   local llamacpp_asked=""
   out="$(timeout -k 2 "$SMI_TIMEOUT_S" "$SMI" --query-compute-apps=pid,process_name,used_memory \
            --format=csv,noheader,nounits 2>/dev/null)" || return 1
   while IFS= read -r line; do
     [ -n "$line" ] || continue
     pid="${line%%,*}"; pid="${pid// /}"
-    mib="${line##*,}"; mib="${mib// /}"
+    mib="${line##*,}"
     name="${line#*,}"; name="${name%,*}"; name="${name# }"     # a name may hold commas
     case "$pid" in ''|*[!0-9]*) continue ;; esac
+    while [[ "$pid" == 0?* ]]; do pid="${pid#0}"; done
     comm="$(cat "$PROC/$pid/comm" 2>/dev/null)"
     cmd="$(tr '\0' ' ' < "$PROC/$pid/cmdline" 2>/dev/null)"
     # [N/A] or an invalid amount is not zero. Keep the existing ownership rules:
     # only an engine remnant with an unknown amount prevents proving release.
-    case "$mib" in
-      ''|*[!0-9]*)
-        if remnant "$pid" "$comm" "$cmd"; then
-          unknown+="$pid ${comm:-gone}; "
-        fi
-        continue ;;
-    esac
+    if [[ "$mib" =~ ^[[:blank:]]*([0-9]{1,19})[[:blank:]]*$ ]]; then
+      mib="${BASH_REMATCH[1]}"
+      # Strip leading zeros before the length and lexicographic range check.
+      while [[ "$mib" == 0?* ]]; do mib="${mib#0}"; done
+    else
+      mib=""
+    fi
+    if [[ -z "$mib" || ${#mib} -gt ${#max_mib} || ( ${#mib} -eq ${#max_mib} && "$mib" > "$max_mib" ) ]]; then
+      if remnant "$pid" "$comm" "$cmd"; then
+        unknown+="$pid ${comm:-gone}; "
+      fi
+      continue
+    fi
+    mib=$((10#$mib))
+    # GB10 is one device / shared pool. A repeated known PID is ambiguous,
+    # not additional memory credit against the orphan estimate. Keep the
+    # original unknown external row policy (no credit for it).
+    if [[ -n "${counted[$pid]:-}" ]] || (( all > max_mib - mib )); then
+      invalid=1
+      continue
+    fi
+    counted["$pid"]=1
     all=$((all + mib))
     # SGLang's lanes, and the Kolibri lane's vLLM: its engine core is VLLM::EngineCore (the
     # kernel keeps 15 characters of it) and its API server a python3 running vllm serve. The
@@ -186,7 +206,7 @@ gpu_holders() {
       oth+="$pid ${comm:-$name} $mib MiB; "
     fi
   done <<< "$out"
-  printf '%d\x1f%d\x1f%s\x1f%s\x1f%s\n' "$eng" "$all" "$rem" "$oth" "$unknown"
+  printf '%d\x1f%d\x1f%s\x1f%s\x1f%s\x1f%s\n' "$eng" "$all" "$rem" "$oth" "$unknown" "$invalid"
 }
 
 # GiB the driver holds beyond what the listed processes hold
@@ -200,6 +220,7 @@ orphan_gib() {  # $1: MiB held by the listed processes
     END {
          if (bad || !("MemTotal:" in v) || !("MemFree:" in v) || v["MemTotal:"] <= 0 || v["MemFree:"] > v["MemTotal:"]) exit 1
          for (k in v) if (v[k] > v["MemTotal:"]) exit 1
+         if (held * 1024 > v["MemTotal:"]) exit 1
          u = v["MemTotal:"] - v["MemFree:"] - v["Buffers:"] - v["Cached:"] - v["SwapCached:"] - v["AnonPages:"] \
              - v["KReclaimable:"] - v["SUnreclaim:"] - v["KernelStack:"] - v["PageTables:"] - v["SecPageTables:"] - v["Percpu:"];
          o = (u - held * 1024) / 1048576; printf "%.1f\n", (o > 0 ? o : 0)}' "$MEMINFO"
@@ -213,12 +234,12 @@ while :; do
   if ! h="$(gpu_holders)"; then
     reason="the GPU driver does not answer nvidia-smi"
   else
-    IFS=$'\x1f' read -r eng all rem oth unknown <<< "$h"
+    IFS=$'\x1f' read -r eng all rem oth unknown invalid <<< "$h"
     if [ "$eng" -gt "$HELD_MIB_MAX" ]; then
       reason="what is left of an engine still holds $((eng / 1024)) GiB of GPU memory: ${rem%; }"
     elif [ -n "$unknown" ]; then
       reason="GPU memory for an engine remnant is unknown: ${unknown%; }"
-    elif ! orphan="$(orphan_gib "$all" 2>/dev/null)"; then
+    elif [ -n "$invalid" ] || ! orphan="$(orphan_gib "$all" 2>/dev/null)"; then
       reason="the host memory accounting is unavailable or invalid"
     elif awk -v o="$orphan" -v m="$ORPHAN_GIB_MAX" 'BEGIN {exit !(o > m)}'; then
       reason="the GPU driver holds $orphan GiB that no process accounts for"

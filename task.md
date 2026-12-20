@@ -1,6 +1,6 @@
 # Master task checklist
 
-최신 후속 재점검: P1 4/4, P2.1 4/4, [P2.2 원본 구조 재점검 및 SR-04-A/B 패치](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) 로컬 44/44 PASS. 기존 DONE 유지; P2.2 3/5/D1~D5 HOLD, 체크 4 나머지 실제 차이 평가.
+최신 후속 재점검: P1 4/4, P2.1 4/4, [P2.2 원본 구조 재점검 및 SR-04-A/B 패치](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) SR-04-A/B 44/44·CI SUCCESS, SR-04-C 기존 preflight 회계 38/38 PASS. 기존 DONE 유지; P2.2 3/5/D1~D5 HOLD, 체크 4 나머지 수용 판단.
 
 P0.5 DONE 8/8 / PR #6 MERGED. P0.6 DONE 7/7 / PR #7 MERGED. P0.7 DONE 7/7 / PR #8 MERGED. P0.8 DONE 16/16 / PR #9 MERGED·통합 CI SUCCESS. P1.1 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED, PR #10 MERGED·통합 CI SUCCESS; SOURCE_ONLY). P1.2 DONE 6/6 (PR #11 MERGED·CI SUCCESS). P1.3 DONE 6/6 (SOURCE_VERIFIED/TEST_DEFERRED; PR #12 MERGED·통합 CI SUCCESS). P1/P1.4 DONE(4/4, 6/6 SOURCE_VERIFIED/TEST_DEFERRED; PR #13 MERGED·통합 CI SUCCESS), P2.1 DONE 5/5 (SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·통합 CI SUCCESS), P2.2 IN_PROGRESS 3/5. [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 및 [Task별 세션 로그](docs/spark-ai-platform/workflow/SESSION-LOG.md)를 최신 기준으로 사용한다. 문서 크기·분할은 [문서 규약](docs/spark-ai-platform/workflow/DOCUMENTATION-STANDARD.md) 및 [정리 현황](docs/spark-ai-platform/workflow/DOCUMENT-SIZE-REGISTER.md)을 따른다. 다음부터 상세 체크포인트는 해당 로그/근거 파일에 보존하고 이 요약/체크리스트만 갱신한다.
 

@@ -373,6 +373,42 @@ class WhatBlocksAStart(unittest.TestCase):
         self.assertIn("memory for an engine remnant is unknown", out)
         self.assertIn("starts:", out)
 
+    def test_decimal_remnant_amount_is_not_octal(self):
+        for amount, expected in (("03000", 1), ("02048", 0), ("00000", 0)):
+            with self.subTest(amount=amount):
+                self.box.smi(f'echo "101, scheduler, {amount}"')
+                rc, out, _ = self.box.run(wait_s=0)
+                self.assertEqual(rc, expected, out)
+                self.assertIn("NOT starting" if expected else "starts:", out)
+
+    def test_out_of_range_remnant_amount_cannot_claim_release(self):
+        for amount in ("18446744073709551616", "9223372036854775808", "8796093022208", "3 000"):
+            with self.subTest(amount=amount):
+                self.box.smi(f'echo "101, scheduler, {amount}"')
+                rc, out, _ = self.box.run(wait_s=0)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("GPU memory for an engine remnant is unknown", out)
+
+    def test_duplicate_known_gpu_rows_cannot_credit_release_twice(self):
+        self.box.meminfo(30)
+        for mode in (None, "beside"):
+            for pid in ("103", "0103"):
+                with self.subTest(mode=mode, pid=pid):
+                    self.box.smi(f'echo "103, python3, 10240"; echo "{pid}, python3, 10240"')
+                    rc, out, _ = self.box.run(wait_s=0, mode=mode)
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn("the host memory accounting is unavailable or invalid", out)
+
+    def test_impossible_gpu_total_cannot_erase_orphan_memory(self):
+        self.box.meminfo(30)
+        for rows in ('echo "103, python3, 8796093022207"; echo "106, python3, 1"',
+                     'echo "103, python3, 200000"'):
+            with self.subTest(rows=rows):
+                self.box.smi(rows)
+                rc, out, _ = self.box.run(wait_s=0)
+                self.assertEqual(rc, 1, out)
+                self.assertIn("the host memory accounting is unavailable or invalid", out)
+
     def test_odd_lines_are_read_or_left_out(self):
         """[N/A] memory has nothing to count, and a process name may hold commas."""
         self.box.smi('echo "103, python3, [N/A]"; echo ""; echo "103, my,odd,app, 16578"')
