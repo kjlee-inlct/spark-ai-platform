@@ -3231,8 +3231,8 @@ def vllm_pool_facts(metrics_text, models):
 
 # v6.71: TensorFold's pool and lanes on its /metrics (load_metrics.zig): the tokens its page pool holds, with the label of
 # its one pool, and the requests it serves at once.
-_TF_POOL_RE = re.compile(r'^tensorfold:kv_pool_capacity_tokens\{pool="main"\}\s+(\d+)\s*$', re.M)
-_TF_LANES_RE = re.compile(r'^tensorfold:lanes\s+(\d+)\s*$', re.M)
+_TF_POOL_RE = re.compile(r'^tensorfold:kv_pool_capacity_tokens\{pool="main"\}(?:[ \t]+([^\r\n]*))?\r?$', re.M)
+_TF_LANES_RE = re.compile(r'^tensorfold:lanes(?:[ \t]+([^\r\n]*))?\r?$', re.M)
 
 
 def tensorfold_pool_facts(metrics_text, rows):
@@ -3243,12 +3243,16 @@ def tensorfold_pool_facts(metrics_text, rows):
     pages, its start line says), or, with no pool published, a window for each of its lanes, as llama.cpp's slots: read as
     less, a prompt the engine serves would be refused here."""
     w = served_window(rows)
-    m = _TF_POOL_RE.search(metrics_text or "")
-    if m and int(m.group(1)) > 0:
-        return max(int(m.group(1)), w), w
-    n = _TF_LANES_RE.search(metrics_text or "")
-    lanes = int(n.group(1)) if n and 0 < int(n.group(1)) <= 4096 else 1
-    return w * lanes, w
+    pools = _TF_POOL_RE.findall(metrics_text or "")
+    if pools:
+        pool = reported_tokens(pools[0]) if len(pools) == 1 else None
+        # An explicit but unusable observation is not an absent metric: never
+        # multiply the window by the lane count in its place. One window is the
+        # existing conservative fallback when no usable capacity is known.
+        return max(pool or 0, w), w
+    samples = _TF_LANES_RE.findall(metrics_text or "")
+    lanes = reported_tokens(samples[0]) if len(samples) == 1 else None
+    return w * (lanes if lanes is not None and lanes <= 4096 else 1), w
 
 
 def _vllm_facts(key, timeout):

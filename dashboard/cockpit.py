@@ -1554,7 +1554,7 @@ TENSORFOLD_LANES = {QWEN4_35B_FP8_UNIT: ("qwen38-qwen4-35b-fp8", "qwen4-35b-fp8"
                     CYBER_FROST_35B_UNIT: ("qwen38-cyber-frost-35b", "cyber-frost-35b", "cyber-frost-35b-fp8")}
 TENSORFOLD_LANE_NAME = {QWEN4_35B_FP8_UNIT: "the Qwen4 35B-A3B FP8 lane", CYBER_FROST_35B_UNIT: "the Cyber-Frost 35B FP8 lane"}
 TENSORFOLD_READY_ENTER: dict = {}
-_TENSORFOLD_SAMPLE = re.compile(r"^(tensorfold:[a-z_]+)(\{[^}]*\})?\s+(\S+)\s*$", re.M)
+_TENSORFOLD_SAMPLE = re.compile(r"^(tensorfold:[a-z_]+)(\{[^}\r\n]*\})?(?:[ \t]+([^\r\n]*))?\r?$", re.M)
 # What a TensorFold lane has no route for here, refused as the page refuses it (base.js, QWEN4_35B_FP8_CANNOT and
 # CYBER_FROST_35B_CANNOT): its own flush waits for every request in flight to end (up to 10 min, its cache_flush.zig),
 # which no cockpit action holds, and its prompt cache keeps to its 16 GiB by itself; its window decides its opencode
@@ -1597,8 +1597,8 @@ def tensorfold_window(text: str) -> int | None:
     """The window one request of a TensorFold unit gets: the --context of its engine, read in the unit's lines, its
     comments left out; None with none."""
     cmd = " ".join(ln for ln in (text or "").splitlines() if not ln.lstrip().startswith("#"))
-    m = re.search(r"\s--context\s+(\d+)", cmd)
-    return int(m.group(1)) if m else None
+    m = re.search(r"\s--context\s+(\S+)", cmd)
+    return lc.pool_tokens(m.group(1)) if m else None
 
 
 def tensorfold_metrics_text(timeout: float) -> str:
@@ -1615,7 +1615,15 @@ def tensorfold_metrics_facts(text: str) -> dict:
     those its prompt cache gave back, its lanes and its page pool's tokens (its load_metrics.zig and metrics.zig)."""
     out = {"running": 0, "waiting": 0, "spec_accepted": 0.0, "spec_drafts": 0.0, "gen": None, "prompt": None,
            "cached": None, "lanes": None, "pool": None}
+    counts = {"lanes": [], "pool": []}
     for name, labels, value in _TENSORFOLD_SAMPLE.findall(text or ""):
+        # These two native gauges are counts, not approximate float telemetry.
+        if name == "tensorfold:lanes" and not labels:
+            counts["lanes"].append(lc.pool_tokens(value))
+            continue
+        if name == "tensorfold:kv_pool_capacity_tokens" and labels == '{pool="main"}':
+            counts["pool"].append(lc.pool_tokens(value))
+            continue
         try:
             v = float(value)
         except ValueError:
@@ -1636,10 +1644,10 @@ def tensorfold_metrics_facts(text: str) -> dict:
             out["prompt"] = v
         elif name == "tensorfold:prompt_tokens_cached_total":
             out["cached"] = v
-        elif name == "tensorfold:lanes":
-            out["lanes"] = int(v)
-        elif name == "tensorfold:kv_pool_capacity_tokens" and 'pool="main"' in (labels or ""):
-            out["pool"] = int(v)
+    for key, values in counts.items():
+        if len(values) == 1 and values[0] is not None:
+            if key != "lanes" or values[0] <= 4096:
+                out[key] = values[0]
     return out
 
 
@@ -1692,7 +1700,9 @@ def tensorfold_engine_info(models: list | None = None):
         models = http_json(ENGINE_BASE + "/v1/models", timeout=10).get("data") or [{}]
     served = str(models[0].get("id") or "")
     unit = next((u for u, lane in TENSORFOLD_LANES.items() if lane[2] == served), None)
-    window = models[0].get("max_model_len") if isinstance(models[0].get("max_model_len"), int) else None
+    raw_window = models[0].get("max_model_len")
+    window = lc.pool_tokens(raw_window) if type(raw_window) is int else None
+    live_window = window
     try:
         facts = tensorfold_metrics_facts(tensorfold_metrics_text(6))
     except Exception:  # noqa: BLE001 (a panel without the pool rather than none)
@@ -1708,18 +1718,25 @@ def tensorfold_engine_info(models: list | None = None):
                              if not ln.lstrip().startswith("#"))
         except OSError:
             text = ""
-    kv, slots = re.search(r"--kv-cache\s+(\S+)", text), re.search(r"--parallel\s+(\d+)", text)
+    kv, slots = re.search(r"--kv-cache\s+(\S+)", text), re.search(r"--parallel\s+(\S+)", text)
+    # Only absence (or the old zero sentinel) permits the configured window
+    # fallback. A malformed explicit live window is not a configured fact.
+    if raw_window is None or (type(raw_window) is int and raw_window == 0):
+        window = tensorfold_window(text) if text else None
+    configured_lanes = lc.pool_tokens(slots.group(1)) if slots else None
+    if configured_lanes is not None and configured_lanes > 4096:
+        configured_lanes = None
     slim = {"model_path": unit_target(unit).get("model") if unit else None,
             "served_model_name": served or None,
-            "context_length": window or (tensorfold_window(text) if text else None),
+            "context_length": window,
             "max_total_num_tokens": facts.get("pool"),
-            "max_running_requests": facts.get("lanes") or (int(slots.group(1)) if slots else None),
+            "max_running_requests": facts.get("lanes") or configured_lanes,
             "kv_cache_dtype": kv.group(1) if kv else None,
             "quantization": "fp8" if unit else None,
             "speculative_algorithm": "DFlash2" if "--drafter" in text else None,
             "version": version}
     return {"node_id": "local", "info": slim,
-            "prompt_ceiling_tokens": proxy_prompt_ceiling(served or None, int(window or 0)),
+            "prompt_ceiling_tokens": proxy_prompt_ceiling(served or None, live_window or 0),
             "served_target": TENSORFOLD_LANES[unit][1] if unit else None}
 
 

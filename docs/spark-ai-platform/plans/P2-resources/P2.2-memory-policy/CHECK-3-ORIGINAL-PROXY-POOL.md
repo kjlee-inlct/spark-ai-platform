@@ -52,3 +52,19 @@
 2026-12-20 원격 검증: 구현 head `49c49ea7d82295ab542cbfd3832f02893397ad99`, tree `407347ba2a488c2ff9816cf2d0ce5e05deaf4e4a`, [CI 50613690499](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50613690499) SUCCESS, policy job 156175557570 전체 필수 검사 성공(기존 Proxy Pool/Window selector 포함), 선택 2 SKIPPED. 입력 대비 ahead 1/behind 0, 변경 10/10 원격 blob exact, PR #15 head exact/Draft. 기록 Commit 자체 CI 별도 확인. 2/5, D1~D5 HOLD, 다음 AutoFit job/ceiling 및 계약 정합화. P9/GB10 NOT_RUN.
 
 2026-12-20 후속 [AutoFit 세대 경계](CHECK-3-ORIGINAL-FIT-FLOOR.md#후속-autofit-동일-lane-활성화-경계) 부분 보강. 감지된 활성화 및 CLI 사전 비교, 외부 변경과 최종 쓰기의 원자성 미보장. TensorFold metric/ceiling 잔여, 체크 3 CHANGE_REQUIRED.
+
+## 7. 후속 TensorFold 관측 경계
+
+2026-12-20 / SOURCE_ONLY / 입력 head `80c4b72d5a6996bb78ed862f0776d5f878fd1bd2`, CI 50627235247 SUCCESS. PR #15 Draft, 공식 2/5, D1~D5 HOLD.
+
+### 구현 전 참조 코드 확인 및 채택
+- R-01 Alzeo 고정 `d4d82c196e378133670f1c8825537845974c0ce5`: `servers/keepalive-proxy.py::tensorfold_pool_facts` L3200~3240(blob bc2de50ed1c94f623475da4e550037740924ba8d), `dashboard/cockpit.py::tensorfold_metrics_facts/tensorfold_engine_info/tensorfold_window` L1600~1720(blob 5e7ee0bdce4a603dc0d515fc786fcfd2c3e931f4), `docs/tensorfold-lanes.md` L35~100(blob 4ab50aff91b98a4eac75c597d4e6b70dbe808d47). 기존 native /metrics main pool 및 /v1/models max_model_len, 524288 window/16 lanes 예시, pool 부재 시 window×lanes, AutoFit 제외 경로 REUSE. 고정 recipe MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark `9d5ad0d9143afea23876a37e557eddc2b4670fc4`는 Alzeo 문서로 확인; 외부 recipe 원문 직접 조회는 불가, native 엔진 실기/원문 직접 검증 아님.
+- R-01 현행 `dashboard/lifecycle.py::pool_tokens` L851~861 및 proxy 기존 `reported_tokens` strict positive integer ADAPT, 해당 원본 parser/표시 경로만 EXTEND. 현행 입력 blob proxy 2bfac4e82b919cef10ab1f4d050763705ed3ac05, cockpit 6661e3f7bf7d1c84a851516f4ee5f4902ca26d31.
+- R-02 Spark Studio `6062680394b43e487a175c55c877350929fad2b6` `server.py::chat_proxy` L2539~2611(blob 0c79b978202f13e216a42eb00d53d4166e4c2152), `tests/test_usage_proxy.py` L103~164(blob e1ae56e1e19a5ae8b073f8a1a496c52916fcdc50): 모델 context/추정 prompt 및 streaming 관측 비교 DESIGN_REFERENCE; TensorFold parser 대체 근거 없음.
+- R-03 Orchestration Stack `eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd` `parse_metrics.py` (blob 30228c1c0ec90c856054b2c254882d9ec0762c23) 및 `tests/test_large_model_guard.py` L46~65(blob 0f0d8ee9bb813353699d3679366e863e0445de59): 누락 context N/A, unknown/refusal 시 Docker 미호출 DESIGN_REFERENCE. 외부 코드 복사 없음, 권리 G7/R09/B02 차단 유지.
+
+### 실제 결함 및 최소 변경
+- 기존 proxy는 명시적으로 잘못된/중복 main pool 표본을 부재로 해석해 window×lanes로 과대 산정 가능. 원본의 유효 단일 native count 및 max(pool,window) 수식 유지. 진짜 부재일 때만 유효 lanes(1~4096)로 추정; 비정상 pool/lanes는 알려진 단일 window만(미확인 시 0). 별도 pool manager 없음.
+- Cockpit은 float→int truncation, 중복, 잘못된 context 설정/live JSON을 정상 count로 오인 가능. 단일 native 정수 표본 strict validator 재사용, invalid/duplicate main pool은 UNKNOWN(None); live max_model_len은 양의 정수, 누락/정수 0의 기존 configured fallback 유지, 명시적 malformed는 UNKNOWN. 설정 context/parallel도 전체 값 검증. 정상 lane/target/installer/API 및 엔진 설정 유지. 임의 Prometheus 표현 전체를 지원하는 새 파서 아님.
+- 기존 `tests/test_proxy_tensorfold.py` 및 `dashboard/tests/test_tensorfold_cockpit.py`에 5 methods 추가, 기존 fixture 사용. RED 선택 29 methods에서 19 FAIL/2 ERROR subcase 재현, GREEN 29/29, baseline Cockpit 9/9, 변경 4 Python py_compile PASS. 관련 Proxy/guard/vLLM/llama.cpp/TensorFold/clock/restart/ceiling/Cockpit/Lifecycle 452/452 PASS, 격리 HOME 및 기존 테스트 fixture 기반. 기존 경량 Proxy selector에 Cockpit TensorFold 회귀 포함, 로컬 동일 selector 59/59 PASS. exact CI 대기.
+- 다음은 P2.3/P3 계약의 제품 권한/관측 의미 정합화 및 HOLD 해소 체크리스트 재평가. SA04-F02/F09 REVIEW 유지. 실측 bytes/GB10/원본 운영 인증 NOT_RUN/NOT_CERTIFIED, 전체 CPU/P9 NOT_RUN. 체크 3 CHANGE_REQUIRED, 합성 구조 동결 유지.
