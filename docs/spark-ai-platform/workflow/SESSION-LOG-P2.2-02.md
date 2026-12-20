@@ -33,3 +33,5 @@
 2026-12-20 사용자 지시 P1부터 다시 점검: [재점검](../audits/P1-PATCH-REASSESSMENT.md), 입력 head 6cbb2580a83c5be990fcec81c6113d098e4518fe/CI 50632715602 SUCCESS. P1 4개 통합 tree 비교, 31/31 신규 Python blob 동일, 원본 기존 제품 실행 파일 수정 0. 원본·P1 관련 404/404 methods PASS, 부분 checkout 환경 오류 이후 exact 파일 보충 재시험. 제품/시험 변경 없음. P1 기존 DONE 유지, P2.2 3/5/D1~D5 HOLD, 다음 P2.1 실제 경계 재점검. 신규 문서 CI 대기. GB10/P9/운영 NOT_RUN.
 
 2026-12-20 P1 감사 문서 head d7ef8ac851f1d24c157dc1242e0c3f5c04bd0157, 9/9 원격 blob exact, ahead 1/behind 0. [CI 50638572551](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50638572551) FAIL: P2.2 계획의 신규 상대 링크 깊이 오류 1건, 후속 필수 step SKIPPED. 링크 수정 제출, 제품·시험 코드 변경 없음; 신규 exact CI 확인 필요.
+
+2026-12-21 P1 fix head f0d5c887a0cc7f850f788d0a96c680e4cc0d14b0, CI 50638638001 SUCCESS(policy 156253512648 필수 전체 성공, 선택 2 SKIPPED). [P2.1 다시 점검](../audits/P2.1-PATCH-REASSESSMENT.md): 12/12 신규 모듈 unchanged, 기존 실행 소스 0 변경, 원본 포함 133/133 PASS(부분 checkout 164/164 exact). 실제 원본 SR-04-A/B 재현, 후속 후보 OPEN. R-01/02/03 pin 비교, 제품/시험 코드 미변경. P1/P2.1 과거 DONE 및 P2.2 3/5 Draft/D1~D5 HOLD, 다음 P2.2 원본 재점검 및 최소 패치. 신규 CI 대기, GB10/P9/운영 NOT_RUN.

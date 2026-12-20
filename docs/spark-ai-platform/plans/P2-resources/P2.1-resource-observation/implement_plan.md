@@ -1,5 +1,7 @@
 # P2.1 — GB10 자원 관측 및 소유권 증거
 
+2026-12-21 [누적 패치 재점검](../../../audits/P2.1-PATCH-REASSESSMENT.md): 4/4, 관련 133/133, 신규 12 관측 모듈 원본 제품 caller 미연결. SR-04-A/B 실제 원본 관측 결함 재현·P2.2 후속 후보. 기존 5/5 DONE 및 P9 이관 보존. 별도 collector/authority 제품화 DEFER.
+
 상태 DONE 5/5 / SOURCE_VERIFIED + TEST_DEFERRED (소스 수용, PR 통합 확인 별도), 실제 관측 NOT_RUN. Parent P2; P1 전체 소스 수용(SOURCE_VERIFIED 및 이관 기록)·실제 통합/CI 및 P2 READY 선행; P9 전체 시험 선행 요구 아님. SOURCE_ONLY. 입력 b7ea0964c63e50958a333ae63f004d13a773866d, PR #9 Draft, platform-ci 49662582930 SUCCESS. 예약 branch feat/p2.1-resource-observation, PR 제목 [P2.1] feat: 자원 상태 관측, base develop, 선행 P1.4 PR/SHA/CI 실제 착수 시 확인. 최초 계획 당시 branch/PR 미생성; 실제 branch는 선행 통합 확인 후 생성. [착수 입력](START-READINESS.md).
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — RO-01 정상 bytes/unknown, RO-02 partial/N/A, RO-03 stale/reboot, RO-04 wrong owner/PID reuse, RO-07 partial/timeout, RO-08 side-effect 대표 case 및 변경 관련 필수 안전 검사. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.
