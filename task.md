@@ -40,7 +40,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
 | [x] | P2.1 | Resource observation | DONE | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md) | `feat/p2.1-resource-observation` | 5/5; SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS |
-| [ ] | P2.2 | Memory policy and unified accounting | IN_PROGRESS | P2.1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md) | `feat/p2.2-memory-policy` | 2/5; 체크 3 CHANGE_REQUIRED, SR-03 A CI SUCCESS; B Flash 연결 CI SUCCESS, [SR-03 우선 보완](docs/spark-ai-platform/audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md), PR #15 Draft |
+| [ ] | P2.2 | Memory policy and unified accounting | IN_PROGRESS | P2.1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md) | `feat/p2.2-memory-policy` | 2/5; 체크 3 CHANGE_REQUIRED, SR-03 A CI SUCCESS; B Flash 연결 CI SUCCESS; C vLLM/llama.cpp 로컬 PASS·CI 미확인, [SR-03 우선 보완](docs/spark-ai-platform/audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md), PR #15 Draft |
 | [ ] | P2.3 | PLE, ATS, storage and reservation/release | TODO | P2.2 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md) | `feat/p2.3-ple-storage` | Reserved |
 | [ ] | P2.4 | Fake GB10 resource acceptance | TODO | P2.3 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md) | `test/p2.4-resource-acceptance` | Reserved |
 

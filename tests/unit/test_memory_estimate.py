@@ -123,12 +123,74 @@ class OriginalRecipeMemoryTests(unittest.TestCase):
                 ("missing", "native", "128", ResultStatus.UNKNOWN),
                 ("flash", "native", "64", ResultStatus.BLOCKED),
                 ("flash", "1m", "128", ResultStatus.UNSUPPORTED),
-                ("flash-local", "native", "128", ResultStatus.UNSUPPORTED),
-                ("flash-unsloth", "native", "128", ResultStatus.UNSUPPORTED)):
+                ("flash-local", "native", "64", ResultStatus.BLOCKED),
+                ("flash-unsloth", "64", "128", ResultStatus.INVALID)):
             with self.subTest(target=target, mode=mode):
                 result = self.resolve(target, mode, memory_class)
                 self.assertEqual(result.status, status, result.issue)
                 self.assertIsNone(result.value)
+
+    def test_flash_local_declaration(self):
+        for mode, tokens in (("native", 262144), ("1m", 1048576)):
+            result = self.resolve("flash-local", mode)
+            self.assertEqual(result.status, ResultStatus.OK, result.issue)
+            value = result.value
+            self.assertEqual(value.engine_family, "vllm")
+            self.assertEqual(dict(value.serve), {"max_model_len": tokens, "max_num_seqs": 16,
+                                                "gpu_memory_utilization": 0.8})
+            self.assertEqual(value.gpu_memory_utilization_bp, 8000)
+            self.assertIsNone(value.mem_fraction_bp)
+            self.assertEqual(value.context_conditional, mode == "1m")
+            self.assertEqual(value.installer_source, self.pins[1])
+            self.assertIsNone(value.ple_file_rss_budget_gb)
+
+    def test_flash_unsloth_declarations(self):
+        for target, mode, tokens, slots, kv in (
+                ("flash-unsloth", "native", 262144, 2, None),
+                ("flash-unsloth-iq3", "native", 262144, 4, "q8_0"),
+                ("flash-unsloth", "1m", 1048576, 1, "q8_0"),
+                ("flash-unsloth-iq3", "1m", 1048576, 1, "q8_0")):
+            with self.subTest(target=target, mode=mode):
+                result = self.resolve(target, mode)
+                self.assertEqual(result.status, ResultStatus.OK, result.issue)
+                value = result.value
+                self.assertEqual(value.engine_family, "llamacpp")
+                self.assertEqual(value.profile.context_tokens, tokens)
+                self.assertEqual(value.serve["ctx_size"], tokens * slots)
+                self.assertEqual(value.serve["parallel"], slots)
+                self.assertEqual(value.serve.get("cache_type_k"), kv)
+                self.assertEqual(value.serve.get("cache_type_v"), kv)
+                self.assertEqual(value.serve.get("rope_scale"), 4 if mode == "1m" else None)
+                self.assertIsNone(value.mem_fraction_bp)
+                self.assertIsNone(value.gpu_memory_utilization_bp)
+                self.assertEqual(value.installer_source, self.pins[2])
+
+    def test_alternative_lane_original_template_bindings(self):
+        root = Path(__file__).resolve().parents[2]
+        for lane, flags in (("local", ("--max-model-len __MAXLEN__", "--max-num-seqs __SEQS__",
+                                       "--gpu-memory-utilization __GMU__")),
+                            ("unsloth", ("-c __CTX__ __SLOTS__ __KV__ __YARN__",))):
+            template = (root / f"systemd/qwen38-flash-{lane}.service.template").read_text()
+            for flag in flags:
+                self.assertIn(flag, template)
+        with patch.object(recipes, "builtin", side_effect=AssertionError("SGLang only")):
+            self.assertEqual(self.resolve("flash-local").status, ResultStatus.OK)
+            self.assertEqual(self.resolve("flash-unsloth").status, ResultStatus.OK)
+
+    def test_alternative_lane_invalid_and_stale(self):
+        for target, pin_index, var, bad in (
+                ("flash-local", 1, "FLASH_LOCAL_GMU", "NaN"),
+                ("flash-local", 1, "FLASH_LOCAL_GMU", "0.80001"),
+                ("flash-unsloth", 2, "FLASH_UNSLOTH_SHARED", "1"),
+                ("flash-unsloth-iq3", 2, "FLASH_UNSLOTH_IQ3_KV", "fp8")):
+            with self.subTest(target=target, var=var):
+                assigns = recipes.parse_assignments(self.sources[pin_index].raw.decode())
+                assigns[var] = bad
+                with patch.object(recipes, "parse_assignments", return_value=assigns):
+                    self.assertEqual(self.resolve(target).status, ResultStatus.INVALID)
+                changed = tuple(replace(s, raw=s.raw + b"\n") if s.pin == self.pins[pin_index]
+                                else s for s in self.sources)
+                self.assertEqual(self.resolve(target, sources=changed).status, ResultStatus.STALE)
 
     def test_changed_source_does_not_reach_parser(self):
         changed = tuple(replace(s, raw=s.raw + b"\n") if s.pin.path == "install.sh" else s

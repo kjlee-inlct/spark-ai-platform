@@ -63,3 +63,6 @@ P1.3 Flash profile.concurrency=None/partial 그대로, builtin serve의 default 
 로컬 부분 checkout Windows Python 3.13: memory 21/21(추가 2 methods, 기존 19), Legacy 31/31, 원본 Recipe 선별 39/39(기존 25 + ProfileFromText/FlashFamily/FlashTierParity 14). 원본 tier parity는 install.sh 원문 정적 비교, 실행 없음. Linux 경량 CI에 해당 기존 3 class 추가. 새로운 head CI 미확인; GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. 공식 2/5 유지. 다음 SR-03 나머지 엔진별 native/1m 선언의 정확 GMU/slots/flags 입력과 SR-01/02 provenance, SR-05 existing estimate 소비 연결. 새로운 독립 mode/manager 및 R-03 조건 미충족 포팅 금지.
 
 2026-12-20 CI 확인: 구현 head `ce5e9d6a4d863824ea8aa6fb43e2cbdb1c873d5a`, tree `726a678ba09b7b12517a8466e6532871cd396622`, [CI 50571425318](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50571425318) SUCCESS, policy job 156044028535 checkout c9921661 (정확 head → develop 3037677434886a569dd64232cde22311cc80db23), memory 21/21, legacy 31/31, Recipe 39/39, boxmem 15/15 PASS, 원격 10/10 exact. 필수 경량 검사 SUCCESS. 공식 2/5, 잔여 SR-03/01/02 및 SR-05, P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
+## SR-03 부분 C — vLLM/llama.cpp 선언 연결 (2026-12-20)
+[분할 상세 근거 및 검증](CHECK-3-SR03-C-ENGINE-DECLARATIONS.md). 원본 P1.3 pin/selection과 parser 재사용, engine-specific GMU 및 요청별/총 context 구분. 로컬 memory 25, legacy 44, Recipe 39, boxmem 15 PASS. 원격 CI 미확인. 공식 2/5, 체크 3 CHANGE_REQUIRED; 다음 SR-01/02 및 SR-05 실제 소비 연결. P9/GB10 NOT_RUN.

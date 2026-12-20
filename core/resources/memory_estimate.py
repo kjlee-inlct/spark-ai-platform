@@ -23,9 +23,9 @@ def resolve_legacy_memory_input(catalog: LegacyCatalog, sources: tuple[ProfileSo
                                 mode: str, memory_class: str) -> Result[LegacyMemoryInput]:
     """P1.3 pin/selection과 원본 dashboard recipe를 재사용하는 읽기 전용 입력 경계.
 
-    SGLang 27B/Flash builtin 선언만 수용한다. Flash는 고정 installer default
-    tier이지 설치 상태가 아니다. 선언 class/fraction을 물리 용량, GMU, byte
-    상한 또는 MemoryProfileKey로 해석하지 않는다. 생략된 flag는 생략 상태 유지.
+    SGLang builtin과 vLLM/llama.cpp installer의 엔진별 선언만 수용한다.
+    선언 class/fraction/GMU는 물리 용량, byte 상한 또는 MemoryProfileKey가
+    아니다. 생략된 flag는 생략 상태 유지; 설치 및 실행 상태는 확인하지 않는다.
     """
     rules = load_profile_rules(catalog, sources, expected)
     if rules.status is not ResultStatus.OK:
@@ -37,12 +37,50 @@ def resolve_legacy_memory_input(catalog: LegacyCatalog, sources: tuple[ProfileSo
     if profile.status is not ResultStatus.OK:
         return Result(profile.status, issue=profile.issue)
     lane = selected.value.descriptor.lane_id
-    if lane not in ("27b", "flash"):
+    family = selected.value.descriptor.lane.engine_family
+    if lane not in ("27b", "flash", "flash-local", "flash-unsloth"):
         return Result(ResultStatus.UNSUPPORTED, issue=ValidationIssue(
-            "MEMORY_RECIPE_LANE_UNSUPPORTED", "$.memory", "SGLang builtin declarations only"))
+            "MEMORY_RECIPE_LANE_UNSUPPORTED", "$.memory", "No connected installer declaration"))
     # 위 load_profile_rules에서 raw bytes와 모든 pin을 이미 대조했다.
     by_path = {part.pin.path: part.raw.decode("utf-8") for part in sources}
     try:
+        if lane in ("flash-local", "flash-unsloth"):
+            declared = profile.value
+            tokens, requests = declared.context_tokens, declared.concurrency
+            require(type(tokens) is int and tokens > 0 and type(requests) is int
+                    and requests > 0, "MEMORY_PROFILE_DECLARATION")
+            assigns = recipes.parse_assignments(by_path[declared.source.path])
+            if lane == "flash-local" and family == "vllm":
+                # 원본 render_unit의 __MAXLEN__/__SEQS__/__GMU__ 치환 선언.
+                gmu = Decimal(assigns["FLASH_LOCAL_GMU"]) * 10_000
+                require(gmu.is_finite() and 0 < gmu <= 10_000
+                        and gmu == gmu.to_integral_value(), "MEMORY_GMU_DECLARATION")
+                return Result(ResultStatus.OK, LegacyMemoryInput(
+                    declared, declared.source,
+                    {"max_model_len": tokens, "max_num_seqs": requests,
+                     "gpu_memory_utilization": float(gmu / 10_000)}, {}, None,
+                    engine_family=family, gpu_memory_utilization_bp=int(gmu),
+                    context_conditional=(mode == "1m")))
+            require(lane == "flash-unsloth" and family == "llamacpp",
+                    "MEMORY_ENGINE_FAMILY")
+            # 원본은 shared window를 거절한다. -c = 요청별 context * slots.
+            require(assigns["FLASH_UNSLOTH_SHARED"] == "0", "MEMORY_SHARED_WINDOW")
+            kv = assigns["FLASH_UNSLOTH_IQ3_KV" if target == "flash-unsloth-iq3"
+                         else "FLASH_UNSLOTH_KV"]
+            factor = assigns["FLASH_UNSLOTH_YARN"]
+            require(kv in ("", "f16", "q8_0"), "MEMORY_KV_DECLARATION")
+            if mode == "1m":
+                kv, factor = "q8_0", "4"  # 원본 render_unit의 1m override
+            serve = {"ctx_size": checked_mul(tokens, requests), "parallel": requests}
+            if kv:
+                serve.update(cache_type_k=kv, cache_type_v=kv)
+            if factor:
+                require(factor.isascii() and factor.isdecimal() and not factor.startswith("0")
+                        and 2 <= int(factor) <= INT_MAX, "MEMORY_YARN_DECLARATION")
+                serve.update(rope_scaling="yarn", yarn_orig_ctx=262144, rope_scale=int(factor))
+            return Result(ResultStatus.OK, LegacyMemoryInput(
+                declared, declared.source, serve, {}, None, engine_family=family))
+        require(family == "sglang", "MEMORY_ENGINE_FAMILY")
         assigns = recipes.parse_assignments(by_path[ROOT])
         tier = assigns.get("FLASH_TIER") if lane == "flash" else None
         if lane == "flash" and tier not in recipes.TIER_ARGS:

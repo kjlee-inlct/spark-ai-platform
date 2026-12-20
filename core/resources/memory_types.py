@@ -20,15 +20,19 @@ class MemoryMode(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class LegacyMemoryInput:
-    """기존 SGLang recipe의 선언 입력. byte bound, 실측 또는 exact key가 아니다."""
+    """기존 엔진별 installer/recipe의 선언 입력. byte bound, 실측 또는 exact key가 아니다."""
 
     profile: LegacyProfile
     installer_source: ProfileSourcePin
     serve: Mapping[str, int | float | str]
     switches: Mapping[str, bool]
-    mem_fraction_bp: int
+    mem_fraction_bp: int | None  # SGLang 전용
     default_flash_tier: str | None = None
     ple_file_rss_budget_gb: int | None = None  # 원본 env의 GB 표기, byte 상한 아님
+
+    engine_family: str = "sglang"
+    gpu_memory_utilization_bp: int | None = None  # vLLM 전용
+    context_conditional: bool = False  # vLLM 1m overrides 성공 조건
 
     def __post_init__(self):
         object.__setattr__(self, "serve", MappingProxyType(dict(self.serve)))
