@@ -41,9 +41,13 @@ clients/oc-fit-limits.py::main 입력 blob `164c4260b2e419849735713fdc5c03bc144a
 ## 5. 검증
 
 - exact 입력 7개 주요 소스/시험 blob local hash 일치. 신규 test_reported_pool_and_model_boundary: 11 negative + 2 positive variants; RED standalone rc1(7개 실패/예외), 기존 CLI mock subprocess/temp HOME. GREEN `python tests/test_oc_fit_limits.py` rc0 OK(13 variants 및 기존 전체 standalone). 변경된 CLI와 기존 cockpit fit 경로만 대상.
-- `python -m unittest dashboard.tests.test_lifecycle dashboard.tests.test_cockpit_opencode_config -q` 328/328 PASS; `python -m unittest tests.unit.test_memory_estimate tests.unit.test_memory_components -q` 26/26 PASS, 기존 보류 자산 무변경; py_compile PASS. 전체 CPU/coverage/fuzz/GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. 신규 exact CI 대기, 실제 OS 서비스/모델/GPU 실행·설정 변경 없음.
+- `python -m unittest dashboard.tests.test_lifecycle dashboard.tests.test_cockpit_opencode_config -q` 328/328 PASS; `python -m unittest tests.unit.test_memory_estimate tests.unit.test_memory_components -q` 26/26 PASS, 기존 보류 자산 무변경; py_compile PASS. 전체 CPU/coverage/fuzz/GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. 신규 구현 exact CI SUCCESS (원격 근거 아래), 실제 OS 서비스/모델/GPU 실행·설정 변경 없음.
 - P2.2 contract, P2.3 reservation, P3.3 admission 계획의 구현 전제에 합성 결과 비승격 명시. 본 분류 완료, 실제 코드 이관/삭제/새 mode 구현/보류 해제 아님.
 
 ## 6. 재개 위치
 
 체크 3 CHANGE_REQUIRED, 2/5 유지. 다음은 실제 proxy pool guard 경계 및 same-lane stale/engine switch/job race와 window/ceiling 검토를 원본 호출 경로에서 우선. 실질적인 제품 차이 존재 여부 및 참조 재사용 검토 후, P2.3/P3의 겹치는 제안 계약을 실제 Alzeo path/authority와 다시 정합화. 기존 위험 및 MP/P9 근거 보존. D1~D5 HOLD.
+
+## 7. 원격 검증 결과
+
+2026-12-20 원격 검증: 구현 head `f456e5a5af4e769ded9266b357473bd84a494fce`, tree `4dd8c76543f1573cb01b7486c536b462e52a0943`, [CI 50596329805](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50596329805) SUCCESS, policy job 156121092617 모든 필수 검사 SUCCESS(원본 Context 자동 조정 포함), 선택 2 SKIPPED. 입력 대비 ahead 1/behind 0, 변경 16/16 원격 blob SHA exact, PR #15 head exact/Draft. develop `3037677434886a569dd64232cde22311cc80db23` 유지. 기록 commit CI 별도 확인. 2/5, 체크 3 CHANGE_REQUIRED, D1~D5 HOLD, 다음 proxy/fit 경계 및 계약 정합화.
