@@ -21,9 +21,13 @@
 
 - Linux 부분 checkout: 실제 상기 입력 blob 및 cockpit import 의존 파일 exact 확보. 기존 config suite 6/6 PASS. 새 시험 먼저 실행: 14 methods, FAIL 9 / ERROR 3(기존 invalid pool coercion, lane mismatch/multiple, invalid floor 수치, parser 부재). 최초 partial checkout import 오류는 원본 모듈 확보 후 해소.
 - `python -m unittest dashboard.tests.test_lifecycle dashboard.tests.test_cockpit_opencode_config -q`: 328/328 PASS (320 Lifecycle + 8 Cockpit). 기존 JSONC/limits/launcher 및 전체 Lifecycle 회귀 포함. mock과 DRY_RUN, 임시 HOME 사용. 원본 `python tests/test_oc_fit_limits.py`: OK (offline). unittest discovery는 해당 standalone script에서 0 tests로 실행되지 않았고, 실제 script 직접 실행으로 검증. py_compile PASS.
-- 경량 CI 기존 Lifecycle 선별 + 실제 cockpit config suite 포함; exact 신규 head CI 확인 전. 전체 CPU/coverage/fuzz 및 GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. 실제 서비스/엔진 호출, 배포/삭제 없음.
+- 경량 CI 기존 Lifecycle 선별 + 실제 cockpit config suite 포함; 구현 head CI SUCCESS (아래 원격 근거). 전체 CPU/coverage/fuzz 및 GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED. 실제 서비스/엔진 호출, 배포/삭제 없음.
 
 ## 미완료 / 다음
 
 - 같은 served/lane 내 stale generation 및 collector/job 간 switch race, manual oc-fit-limits.py 입력 coercion, 기타 context/window/ceiling 관측 유효성은 별도 검토 대상. 이번 수정은 model/provider 불일치 차단으로 한정. 실제 Memory Floor 동작 및 보호 효과는 실기 미검증. SA04-F02/F09 REVIEW 유지.
-- 신규 independent synthetic memory types/estimate 및 profile/mode 각각 실제 caller 필요성 검토 후 KEEP/축소/이관; 기존 source 전체를 우선하고 D1~D5 자동 구현 금지. 체크 3~5 미완료. 
+- 신규 independent synthetic memory types/estimate 및 profile/mode 각각 실제 caller 필요성 검토 후 KEEP/축소/이관; 기존 source 전체를 우선하고 D1~D5 자동 구현 금지. 체크 3~5 미완료.
+
+## 원격 검증 결과
+
+2026-12-20 원격 검증: 구현 head `90ad6e7f06ce2b6a2382166b94d5e83d47d63558`, tree `b1f7e51ebe367278839be9eb671d11f50b07d8ff`, [CI 50593539794](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50593539794) SUCCESS, policy job 156112463827 모든 필수 step SUCCESS(추가 Cockpit config 포함), 선택 2 SKIPPED. 직전 head 대비 ahead 1/behind 0, 변경 15/15 원격 blob SHA exact, PR #15 head exact·Draft 유지. 이 기록 commit 자체 CI 별도 확인. 체크 3 CHANGE_REQUIRED/2/5, D1~D5 HOLD, 다음 합성 구조별 판단. P9/GB10 NOT_RUN.
