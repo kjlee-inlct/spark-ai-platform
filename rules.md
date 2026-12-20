@@ -44,3 +44,5 @@ CI는 [CI 정책](docs/spark-ai-platform/workflow/CI-POLICY.md)과 변경 범위
 2026-12-20: 원본 계승은 동일 blob 보존이나 합성/선언 커버리지로 수용하지 않는다. 실제 caller와 남는 차이를 먼저 확인하고 기존 기능을 우선 개선한다. [구현 보류 게이트](docs/spark-ai-platform/workflow/AUTONOMOUS-DEVELOPMENT.md)를 우회하지 않으며 권리/CI/운영 승인 불변.
 
 2026-12-20 사용자 재강조: 모든 확장은 구현 전 R-01/R-02/R-03 실제 코드/시험 비교 및 ADAPT 선정이 선행한다. 모든 공개 개발 체크포인트에서 기존 Alzeo 운용 경로를 호환 보존하고 미완성 신규 기능과 분리한다. [중간 운용 호환성 및 검증 규칙](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md) 적용. SOURCE_ONLY/권리/실기 승인 불변.
+
+2026-12-20 사용자 명시: 목표는 **Alzeo에 적용하는 누적 패치**와 같은 증분 확장이다. 새 제품/관리자/실행기/Queue/Registry를 처음부터 재개발하는 것을 기본안으로 삼지 않는다. 독립 저장소·기존 Git 이력은 보존하며 실제 배포용 patch 파일/패키징을 새로 요구하는 것은 아니다. [패치 우선 규약](docs/spark-ai-platform/workflow/REFERENCE-REUSE-STANDARD.md#alzeo-누적-패치-우선-원칙-2026-12-20) 적용.

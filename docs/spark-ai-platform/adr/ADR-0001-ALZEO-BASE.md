@@ -51,3 +51,7 @@ Alzeo 계승 기준선 d4d82c196e378133670f1c8825537845974c0ce5 및 기존 이�
 
 ## 2026-12-20 중간 운용 호환성 및 확장 참조 우선
 기존 ACCEPTED_DESIGN 유지. Alzeo는 완성된 운용 기반이며 각 공개 Commit 체크포인트·Task PR·통합 상태에서 기존 지원 범위, 설치/전환/실행/복구, Proxy/client/UI, 설정·데이터 호환 및 단일 권한을 보존한다. 미완성 신규 기능은 기존 경로의 필수 의존성으로 만들지 않는다. 모든 확장도 R-01/R-02/R-03 실제 참고 원문/시험을 설계 전에 비교해 최소 REUSE/ADAPT/EXTEND를 선택한다. [구현 및 검증 불변조건](../workflow/REFERENCE-REUSE-STANDARD.md). 실제 운영 인증·전환·배포는 별도 승인 및 검증이며 본 결정은 운영 승인 아님.
+
+## 2026-12-20 누적 패치 원칙 명확화
+
+사용자 목표: Alzeo에 적용하는 누적 패치에 가까운 제품 확장. 기존 ACCEPTED_DESIGN의 계승 전략을 구체화하며 독립 신규 Runtime/관리자 재개발은 기본안에서 제외한다. R-01 기존 실제 caller/기능/시험을 유지하고 R-02/R-03 검증된 코드의 조건부 ADAPT 및 실제 차이만 최소 EXTEND. 기존 독립 계약 후보·시험은 재평가 후 보존/재사용/이관하고 제품 필수 의존으로 자동 채택하지 않는다. 기존 history/별도 저장소/호환 및 안전·권리·운영 승인 불변. [패치 규약](../workflow/REFERENCE-REUSE-STANDARD.md#alzeo-누적-패치-우선-원칙-2026-12-20), [P2/P3 정합화](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md).

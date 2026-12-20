@@ -125,4 +125,4 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 
 2026-12-20 SA04-F02/F09 연계 [합성 구조 분류/수동 Fit](../plans/P2-resources/P2.2-memory-policy/CHECK-3-SYNTHETIC-DISPOSITION.md): 수동 CLI malformed Pool/model 경계 보강. 실제 profile bound 및 generation/freshness/ceiling 위험 REVIEW 유지; GB10/P9 NOT_RUN.
 
-2026-12-20 SA04-F02/F09 [Proxy 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md): malformed/expired pool/window 보강, [감지된 무효화 후 generation race](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#6-후속-in-flight-세대-경계) 보강, [TensorFold 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계) 보강, 기타 generation/GB10 미검증, REVIEW 유지.
+2026-12-20 SA04-F02/F09 [Proxy 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md): malformed/expired pool/window 보강, [감지된 무효화 후 generation race](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#6-후속-in-flight-세대-경계) 보강, [TensorFold 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계) 보강, 기타 generation/GB10·P2.3/P3 반환 미검증, REVIEW 유지.

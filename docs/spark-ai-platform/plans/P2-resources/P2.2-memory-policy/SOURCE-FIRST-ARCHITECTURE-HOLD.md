@@ -51,9 +51,9 @@ R-02 `runners.py::Runner._preflight_memory` 및 `_reclaim_after_teardown` (blob 
 기존 `tools/platform_ci.py::validate_source_review_hold`를 기존 policy step에 바로 연결했다(별도 workflow/manager 없음). exact 입력 head의 `memory_estimate.py`, `memory_types.py`, `legacy_profiles.py`, `profile-pins.json` 4개 Git blob 변경/삭제/읽기 실패 및 `core/resources/` 신규 tracked path 차단. 기존 P2.1 관측 파일의 독립 수정은 허용. Git blob 해시는 보류 기간의 소스 일치 확인이며 권리/보안 인증이 아님. 다른 디렉터리의 우회 구현이나 CI gate 자체 변경을 자동 감지하는 일반 설계 검증기는 아니다; 정책 변경은 명시 코드 검토와 사용자 지시/해소 근거 대조 대상. 새로운 package나 승인 시스템은 만들지 않는다.
 
 다음 작업 순서(보류 우선; 기존 D1~D5 및 체크 3/4 자동 착수 금지):
-- [ ] R-01 실제 기존 기능/호출/권한/원본 시험에 요구별 **충족/실제 차이/미확인**을 매핑하고 필요한 개선 하나를 선정한다. 전수 target projection이나 신규 mode가 목표가 아님.
-- [ ] R-02/R-03 해당 개선의 실제 코드·원문 시험·권리 조건과 기존 R-01 대안을 대조하고 KEEP/REUSE/ADAPT/EXTEND/NEW/DEFER를 선택한다. 기존 제품 함수 및 명확한 caller가 없으면 별도 신규 구조는 보류.
-- [ ] 기존 구현을 먼저 변경하는 최소 diff, 변경하지 않을 권한/동작, 사용 조건, 원본 regression 및 추가 equivalence/negative test, P9 이관을 확정한다. 신규 모듈은 기존 대안 불충분을 실제 근거로 정당화.
+- [x] R-01 실제 기존 기능/호출/권한/원본 시험에 요구별 **충족/실제 차이/미확인**을 매핑하고 필요한 개선 하나를 선정한다. 전수 target projection이나 신규 mode가 목표가 아님.
+- [x] R-02/R-03 해당 개선의 실제 코드·원문 시험·권리 조건과 기존 R-01 대안을 대조하고 KEEP/REUSE/ADAPT/EXTEND/NEW/DEFER를 선택한다. 기존 제품 함수 및 명확한 caller가 없으면 별도 신규 구조는 보류.
+- [x] 기존 구현을 먼저 변경하는 최소 diff, 변경하지 않을 권한/동작, 사용 조건, 원본 regression 및 추가 equivalence/negative test, P9 이관을 확정한다. 신규 모듈은 기존 대안 불충분을 실제 근거로 정당화.
 - [x] 기존 합성 산출물 개별 유지/축소/이관/폐기 여부와 영향 계약/호환성을 재검토하고 계획의 실제 차이 및 수용 범위를 갱신한다. [분류 결과](CHECK-3-SYNTHETIC-DISPOSITION.md) (합성 자산 보존·제품 채택 보류, 실제 이관/삭제/보류 해제 아님). 이전 합격 기록 보존.
 - [ ] 위 근거 및 실제 검토로 재평가를 READY로 판정한 다음, 별도 명시 diff로 보류를 해제하고 관련 CI 확인. CI 녹색/Target count/Baseline 동일만으로 해제·Merge 하지 않는다. 남은 운영 및 권리 게이트 유지.
 
@@ -82,3 +82,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 [AutoFit 세대 경계](CHECK-3-ORIGINAL-FIT-FLOOR.md#후속-autofit-동일-lane-활성화-경계): 기존 lifecycle 활성화 및 job lock, 기존 fit CLI 재사용. AutoFit 활성화/관측 재검증, 334/334 관련 회귀 PASS·CI 50627047465 SUCCESS. 마지막 확인 이후 외부 변경 원자성 미보장, 다음 TensorFold metric/ceiling·계약 정합화. 공식 2/5/D1~D5 HOLD.
 
 2026-12-20 [TensorFold 관측 경계](CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계): R-01 strict count/기존 native 경로 ADAPT, R-02/R-03 원문 비교; 잘못된 pool/lanes/context 입력 과대 산정 방지. 관련 452/452 PASS, CI 50629052273 SUCCESS. 다음 P2.3/P3 계약 정합화 및 HOLD 해소 판단. 공식 2/5/D1~D5 HOLD.
+
+2026-12-20 사용자 목표 명확화/체크리스트 부분 근거: [Alzeo 누적 패치 및 계약 정합화](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 실제 R-01 제품 경로/기능/잔여 차이, R-02/R-03 원문/시험 및 제외 로직, 기존 최소 보강/회귀 15/15 추가 확인에 따라 위 처음 3개 검토 항목에 체크(권리/실기/후속 기능 수용 아님). 기존 합성 분류 완료 유지. 마지막 명시적 처분/보류 해소 검토 미완료, D1~D5 HOLD, 공식 2/5. 위 Fit/Floor 기록의 CI 번호 오기 정정: 해당 구현 정확 CI 50593539794 SUCCESS, 50629052273은 TensorFold 구현 CI. 자세한 원격 SHA는 근거 문서 4절.

@@ -6,6 +6,8 @@
 
 **2026-12-20 사용자 정정:** 본 상세 계약은 합성 설계 후보이며 전체 독립 구성 구현을 자동 승인하지 않는다. [기존 메모리 관리 구조 재평가 및 HOLD](SOURCE-FIRST-ARCHITECTURE-HOLD.md) 선행. 원본 실제 caller/남는 차이/참고 재사용을 검증 후 필요한 부분만 채택한다. 이전 검증 범위·실패/권리/운영 게이트는 보존.
 
+2026-12-20 **구현 경로 정합화:** [누적 패치 계약 정합화](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 아래 estimate/account/evaluate API 및 새 파일은 설계 후보이며 기존 native sizing/preflight/fit/proxy를 대체하지 않는다. 실제 기존 caller가 요구하는 읽기·검증 차이만 패치하며 기존 P2.1 source/freshness/identity 재사용 우선. 신규 자동 경로의 ledger/physical bound 미확인은 BLOCKED; 기존 수동 경로에 미완성 합성 조건을 필수화하지 않는다. 기존 안전 조건 및 D1~D5 HOLD 유지.
+
 ## 1. 자료형 및 경계
 Python 3.12 stdlib, immutable dataclass/tuple, P1 Result/ValidationIssue, ResourceEstimate, ExpectedIdentity, P2.1 ResourceValue/ResourceSnapshot/FreshnessVerdict. bytes/tokens/slots/basis_points/ns를 혼합하지 않음. bytes 0..2^63-1, bool/float/coercion 거부, checked add/mul/ceil_div/align, overflow INVALID; 0은 검증된 값, unknown은 None+reason. GPU fraction은 basis_points 0..10000 일반 표현, 실제 엔진별 유효 범위 별도; vLLM positive 등 P1 규칙 유지. MB/GB vs MiB/GiB 명시, Decimal/fractional bits는 유리수 또는 정수 분자/분모로 처리하고 상한 올림. 사용자의 context/native/slots/max_num_seqs를 암묵 변환하지 않는다.
 - MemoryPolicy(mode FIXED/ADAPTIVE/PROFILED, policy_digest, version, required_fields, supported_arch, os_reserve_bytes, pressure_floor_bytes, margin_bytes, margin_bp, max_age_policy, exclusive, scope, approval_ref). 모든 required bound 명시, synthetic scope vs actual 분리, 실제 정책 임계값 미확정. reserve/margin의 목적과 중복 관계 기록.

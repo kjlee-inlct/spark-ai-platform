@@ -106,3 +106,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-20 P1~P2.2 누적 계승 재평가 (입력 `f61f067ab200bfd890bc53ffa7630b6a1b938364`): [종합](../audits/P1-P2.2-SOURCE-REUSE-REASSESSMENT.md), [P1](../audits/P1-P2.2-SOURCE-REUSE-P1.md), [P2](../audits/P1-P2.2-SOURCE-REUSE-P2.md), [인벤토리](../audits/P1-P2.2-SOURCE-REUSE-INVENTORY.md) 각각 6869/10270/8501/12386 B로 분리. task.md 16854 B 기존 REVIEW 유지, 상세 내용은 분할 파일에 보존; 대표 P2.2 계획 16207 B. 기존 등록부 이력 보존, 32 KiB 초과 신규 문서 없음.
 
 2026-12-20 참고 코드 ADAPT 규약/재평가: 신규 [세부 규약](REFERENCE-REUSE-STANDARD.md) 5881 B, P1/P2 기존 분할 감사 15984/15216 B. 16 KiB 검토: task.md 16912 B. 기존 대형 정식 체크리스트/상태·계획은 링크·요약만 수정, 상세는 분할 감사/규약에 보존; 32 KiB 초과 신규 문서 없음. 별도 과거 Task 재개 없음.
+
+2026-12-20 Alzeo 누적 패치 계약 정합화: 세부 근거는 [분할 상세](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md) 11855 B에 기록. 16 KiB 이상 기존 문서(AUTONOMOUS-DEVELOPMENT, task.md, P2.2 대표 계획·상세 계약)는 요약/링크만 갱신하고 별도 원문 이동 없이 REVIEW 유지. RISK-REGISTER 32884→32900 B: 기존 32 KiB 초과 구조화 위험 원장, 안정 ID/행/검색 경로 보존을 위해 현 checkpoint에서 예외 유지(신규 위험 본문 추가 대신 상세 Task 링크/기존 위험 상태). 다음 정리 시 분할 검토. 제품/시험 코드 변경 없음.
