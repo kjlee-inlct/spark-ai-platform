@@ -16,7 +16,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P2 | IN_PROGRESS 2/4 child DONE (P2.2 MERGED/CI SUCCESS; P2.3 0/5) | [상위](plans/P2-resources/implement_plan.md) |
 | P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
 | P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
-| P2.3 | IN_PROGRESS 0/5 준비, 선행 통합 CI SUCCESS; Draft PR 생성 확인 대기 | [착수 입력](plans/P2-resources/P2.3-ple-storage/START-READINESS.md) |
+| P2.3 | IN_PROGRESS 0/5 준비, 선행 통합 CI SUCCESS; PR #16 Draft | [착수 입력](plans/P2-resources/P2.3-ple-storage/START-READINESS.md) |
 | P2.4~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
