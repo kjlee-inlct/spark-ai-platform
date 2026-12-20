@@ -163,7 +163,7 @@ class FollowedStart(Base):
         ck.engine_server_info = lambda timeout: {"max_total_num_tokens": 0}
         self.unit = {"ActiveState": "active", "SubState": "running", "Result": "success"}
         self.run_id, self.log, self.healthy = "run-1", self.STILL, False
-        self.gpu = {"power_w": 5.0, "use_pct": 1, "procs": [{"pid": -1, "mem": "19900 MiB", "name": "sglang"}],
+        self.gpu = {"power_w": 5.0, "use_pct": 1, "procs": [{"pid": 2147483647, "mem": "19900 MiB", "name": "sglang"}],
                     "driver": "615.71.09", "smi": None, "held": None}
         self.disk, self.own = 0, 2 * 10**9
         ck.run = self.answer
@@ -324,7 +324,7 @@ class AStartThatBarelyMoves(FollowedStart):
         self.assertIn("nvidia-smi does not answer: Failed to initialize NVML: Driver/library version mismatch.", e["watch"]["causes"])
 
     def test_unknown_gpu_memory_is_not_zero_or_still(self):
-        self.gpu["procs"] = [{"pid": -1, "mem": "[N/A]", "name": "sglang"}]
+        self.gpu["procs"] = [{"pid": 2147483647, "mem": "[N/A]", "name": "sglang"}]
         self.held()
         e = self.past(80)
         sample = self.ck.BOOT_WATCH[INKLING]["watch"]["samples"][-1]
@@ -335,20 +335,34 @@ class AStartThatBarelyMoves(FollowedStart):
         for procs, want in (
             (None, None),
             ([], 0),
-            ([{"pid": -1, "mem": "0 MiB"}], 0),
-            ([{"pid": -1, "mem": "12 MiB"}], 12 * 2**20),
-            ([{"pid": -1, "mem": "12 MiB"}, {"pid": -2, "mem": "[N/A]"}], None),
-            ([{"pid": -1, "mem": "12 MiB invalid"}], None),
-            ([{"pid": -1, "mem": "-2 MiB"}], None),
-            ([{"pid": -1, "mem": "9" * 5000 + " MiB"}], None),
-            ([{"pid": -1, "mem": "8796093022208 MiB"}], None),
-            ([{"pid": -1, "mem": "8796093022207 MiB"}, {"pid": -2, "mem": "1 MiB"}], None),
+            ([{"pid": 2147483647, "mem": "0 MiB"}], 0),
+            ([{"pid": 2147483647, "mem": "12 MiB"}], 12 * 2**20),
+            ([{"pid": 2147483647, "mem": "12 MiB"}, {"pid": 2147483646, "mem": "[N/A]"}], None),
+            ([{"pid": 2147483647, "mem": "12 MiB invalid"}], None),
+            ([{"pid": 2147483647, "mem": "-2 MiB"}], None),
+            ([{"pid": 2147483647, "mem": "9" * 5000 + " MiB"}], None),
+            ([{"pid": 2147483647, "mem": "8796093022208 MiB"}], None),
+            ([{"pid": 2147483647, "mem": "8796093022207 MiB"}, {"pid": 2147483646, "mem": "1 MiB"}], None),
         ):
             with self.subTest(want=want, procs=[str(p)[:60] for p in (procs or [])]):
                 self.gpu["procs"] = procs
                 self.tick()
                 sample = self.ck.BOOT_WATCH[INKLING]["watch"]["samples"][-1]
                 self.assertEqual(sample["gpu_mem"], want)
+
+    def test_duplicate_gpu_processes_are_not_a_complete_pool_reading(self):
+        # Fictional distinct/duplicate PIDs: the existing boot watch must not
+        # count the same shared pool's reported process twice.
+        for procs, want in (
+            ([{"pid": 2147483646, "mem": "12 MiB"}, {"pid": 2147483647, "mem": "8 MiB"}], 20 * 2**20),
+            ([{"pid": 2147483647, "mem": "12 MiB"}, {"pid": 2147483647, "mem": "8 MiB"}], None),
+            ([{"pid": 0, "mem": "12 MiB"}], None),
+            ([{"pid": -1, "mem": "12 MiB"}], None),
+        ):
+            with self.subTest(procs=procs):
+                self.gpu["procs"] = procs
+                self.tick()
+                self.assertEqual(self.ck.BOOT_WATCH[INKLING]["watch"]["samples"][-1]["gpu_mem"], want)
 
     def test_another_programs_gpu_memory_is_named(self):
         self.gpu["procs"].append({"pid": os.getpid(), "mem": "24000 MiB", "name": "python3"})

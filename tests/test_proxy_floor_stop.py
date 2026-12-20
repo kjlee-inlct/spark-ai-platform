@@ -23,6 +23,7 @@ import select
 import socket
 import sys
 import threading
+import tempfile
 import time
 import unittest
 import uuid
@@ -606,6 +607,46 @@ class FloorStop(unittest.TestCase):
         got = self._read(s)
         s.close()
         return got
+
+    def test_meminfo_requires_a_single_bounded_kb_reading(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "meminfo"
+            self.assertIsNone(self.mod.mem_available_gib(path))
+            for raw, expected in (
+                (b"MemAvailable: 0 kB\n", 0.0),
+                (b"MemTotal: 8388608 kB\nMemAvailable: 4194304 kB\n", 4.0),
+                (b"MemAvailable: 4194304 MB\n", None),
+                (b"MemAvailable: 4194304\n", None),
+                (b"MemAvailable: 4194304 kB extra\n", None),
+                (b"MemAvailable: -1 kB\n", None),
+                (b"MemAvailable: +1 kB\n", None),
+                (b"MemAvailable: 4194304 kB\nMemAvailable: 1 kB\n", None),
+                (b"MemAvailable: 9007199254740992 kB\n", None),
+                (b"MemTotal: 1 kB\nMemAvailable: 4194304 kB\n", None),
+                (b"MemTotal: 8388608 MB\nMemAvailable: 4194304 kB\n", None),
+                (b"MemAvailable: 4194304 kB\n\xff", None),
+            ):
+                with self.subTest(raw=raw):
+                    path.write_bytes(raw)
+                    self.assertEqual(self.mod.mem_available_gib(path), expected)
+
+    def test_invalid_memory_cannot_end_the_existing_floor_episode(self):
+        mod = self.mod
+        read = mod.mem_available_gib
+        mod.FLOOR_EPISODE_S = 300
+        mod._FLOOR.update(at=10.0, until=None, why="test floor", floor_gib=3.0, episode=True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "meminfo"
+            mod.mem_available_gib = lambda: read(path)
+            path.write_text("MemAvailable: 4194304 MB\n")
+            # Preserve the legacy unknown policy: no refusal, but no proof of recovery.
+            self.assertIsNone(mod.floor_refusal(now=11.0))
+            self.assertTrue(mod._FLOOR["episode"])
+            path.write_text("MemAvailable: 1048576 kB\n")
+            self.assertIsNotNone(mod.floor_refusal(now=12.0))
+            path.write_text("MemAvailable: 4194304 kB\n")
+            self.assertIsNone(mod.floor_refusal(now=13.0))
+            self.assertFalse(mod._FLOOR["episode"])
 
     def test_memory_alone_refuses_nothing(self):
         # an idle box short of memory for other programs (a VS Code server and a browser beside the

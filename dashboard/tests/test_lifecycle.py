@@ -2082,7 +2082,10 @@ class MemFloor(unittest.TestCase):
         self.assertEqual(lc.parse_mem_available_gib("MemAvailable: 0 kB"), 0.0)
         for raw in ("", "MemAvailable:", "MemAvailable: -1 kB", "MemAvailable: 1 MB",
                     "MemAvailable: 1", "MemAvailable: 1 kB extra",
-                    "MemAvailable: 1 kB\nMemAvailable: 2 kB", "MemAvailable: 1.5 kB"):
+                    "MemAvailable: 1 kB\nMemAvailable: 2 kB", "MemAvailable: 1.5 kB",
+                    "MemAvailable: 9007199254740992 kB",
+                    "MemTotal: 1 kB\nMemAvailable: 4194304 kB",
+                    "MemTotal: 8388608 MB\nMemAvailable: 4194304 kB"):
             with self.subTest(raw=raw):
                 self.assertIsNone(lc.parse_mem_available_gib(raw))
 

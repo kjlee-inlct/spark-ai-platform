@@ -4220,14 +4220,19 @@ def proc_mib(p: dict) -> int | None:
 
 
 def gpu_process_bytes(procs: list | None) -> int | None:
-    """Empty is known zero; one unknown amount makes the total unknown."""
+    """Empty is known zero; unknown amounts or ambiguous PIDs make the total unknown."""
     if not isinstance(procs, list):
         return None
     total = 0
+    seen = set()
     for p in procs:
         mib = proc_mib(p)
-        if mib is None:
+        pid = p.get("pid") if isinstance(p, dict) else None
+        # On the single GB10 pool, repeating a PID is not additional memory
+        # evidence (the P2.1 parser and preflight reject the same ambiguity).
+        if mib is None or type(pid) is not int or pid <= 0 or pid in seen:
             return None
+        seen.add(pid)
         total += mib * 2**20
         if total > 2**63 - 1:
             return None

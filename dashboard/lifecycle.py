@@ -1282,16 +1282,27 @@ def boot_todo(*, held: dict | None, driver: str | None, kernel: str | None, last
 
 def parse_mem_available_gib(raw: str) -> float | None:
     """Read the kernel's single MemAvailable kB value; unknown is not zero."""
-    records = [line.split() for line in raw.splitlines() if line.startswith("MemAvailable:")]
-    if len(records) != 1 or len(records[0]) != 3:
+    # Keep the standalone proxy's floor reader in step with this one.
+    # If MemTotal was reported, it must also be valid; the legacy diagnostic
+    # reader still accepts MemAvailable alone, not as proof of admission.
+    values = {}
+    for line in raw.splitlines():
+        key, sep, rest = line.partition(":")
+        if key not in ("MemAvailable", "MemTotal"):
+            continue
+        fields = rest.split()
+        if (not sep or key in values or len(fields) != 2 or fields[1] != "kB"
+                or not fields[0].isascii() or not fields[0].isdecimal()
+                or len(fields[0]) > 19):
+            return None
+        kib = int(fields[0])
+        if kib > (2**63 - 1) // 1024:
+            return None
+        values[key] = kib
+    avail, total = values.get("MemAvailable"), values.get("MemTotal")
+    if avail is None or (total is not None and (total <= 0 or avail > total)):
         return None
-    _, value, unit = records[0]
-    if unit != "kB" or not value.isascii() or not value.isdecimal():
-        return None
-    try:
-        return int(value) / 1048576
-    except (ValueError, OverflowError):
-        return None
+    return avail / 1048576
 
 
 def decide_mem_floor(*, avail_gib: float | None, floor_gib: float, num_reqs: int,

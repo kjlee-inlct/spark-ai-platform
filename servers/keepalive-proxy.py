@@ -5846,15 +5846,33 @@ _GEN_LOCK = threading.Lock()
 
 
 def mem_available_gib(path="/proc/meminfo"):
-    """MemAvailable in GiB, or None when it cannot be read."""
+    """MemAvailable in GiB, or None when it cannot be read or is invalid."""
     try:
         with open(path, encoding="ascii") as f:
-            for line in f:
-                if line.startswith("MemAvailable:"):
-                    return int(line.split()[1]) / 1048576
-    except (OSError, ValueError, IndexError):
-        pass
-    return None
+            raw = f.read()
+    except (OSError, ValueError):
+        return None
+    # Adapt the cockpit's lifecycle.parse_mem_available_gib without importing
+    # it: the proxy is installed independently. An unknown reading must not
+    # end an already active floor episode, nor claim a known recovery.
+    values = {}
+    for line in raw.splitlines():
+        key, sep, rest = line.partition(":")
+        if key not in ("MemAvailable", "MemTotal"):
+            continue
+        fields = rest.split()
+        if (not sep or key in values or len(fields) != 2 or fields[1] != "kB"
+                or not fields[0].isascii() or not fields[0].isdecimal()
+                or len(fields[0]) > 19):
+            return None
+        kib = int(fields[0])
+        if kib > (2**63 - 1) // 1024:
+            return None
+        values[key] = kib
+    avail, total = values.get("MemAvailable"), values.get("MemTotal")
+    if avail is None or (total is not None and (total <= 0 or avail > total)):
+        return None
+    return avail / 1048576
 
 
 def floor_refusal(now=None, avail=None):
