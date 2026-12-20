@@ -69,7 +69,7 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 
 2026-12-20 원본 Pool 이력 재평가 부분 완료: [실제 caller/결함/검증](CHECK-3-ORIGINAL-POOL-HISTORY.md). 기존 Lane/Target별 KV token 이력·편차·pin 진단 KEEP/REUSE, 입력 검증만 EXTEND. prelaunch byte bound 아님; Profiled upper bound UNKNOWN. 신규 이력 관리자 불필요. 다음 fit/floor 및 합성 산출물 유지·축소·이관 판단, D1~D5 HOLD/2/5 유지.
 
-2026-12-20 [원본 Fit/Floor 재평가](CHECK-3-ORIGINAL-FIT-FLOOR.md): 기존 Fit/Floor 실제 경로 보강: invalid pool 및 lane 불일치 자동 조정 차단, MemAvailable 단위·값 검증. 로컬 Lifecycle+Cockpit 328/328 PASS, 원본 fit script OK; exact CI 대기. 다음 합성 구조별 유지·축소·이관 판단. D1~D5 HOLD/2/5 유지.
+2026-12-20 [원본 Fit/Floor 재평가](CHECK-3-ORIGINAL-FIT-FLOOR.md): 기존 Fit/Floor 실제 경로 보강: invalid pool 및 lane 불일치 자동 조정 차단, MemAvailable 단위·값 검증. 로컬 Lifecycle+Cockpit 328/328 PASS, 원본 fit script OK; CI 50629052273 SUCCESS. 다음 합성 구조별 유지·축소·이관 판단. D1~D5 HOLD/2/5 유지.
 
 2026-12-20 [합성 산출물 개별 분류](CHECK-3-SYNTHETIC-DISPOSITION.md): 동결 유지, 기존 CLI Pool 입력 검증 보강, 다음 실제 proxy/fit 잔여 경계 및 계약 정합화. 공식 2/5·D1~D5 HOLD.
 
@@ -81,4 +81,4 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 
 2026-12-20 [AutoFit 세대 경계](CHECK-3-ORIGINAL-FIT-FLOOR.md#후속-autofit-동일-lane-활성화-경계): 기존 lifecycle 활성화 및 job lock, 기존 fit CLI 재사용. AutoFit 활성화/관측 재검증, 334/334 관련 회귀 PASS·CI 50627047465 SUCCESS. 마지막 확인 이후 외부 변경 원자성 미보장, 다음 TensorFold metric/ceiling·계약 정합화. 공식 2/5/D1~D5 HOLD.
 
-2026-12-20 [TensorFold 관측 경계](CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계): R-01 strict count/기존 native 경로 ADAPT, R-02/R-03 원문 비교; 잘못된 pool/lanes/context 입력 과대 산정 방지. 관련 452/452 PASS, exact CI 대기. 다음 P2.3/P3 계약 정합화 및 HOLD 해소 판단. 공식 2/5/D1~D5 HOLD.
+2026-12-20 [TensorFold 관측 경계](CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계): R-01 strict count/기존 native 경로 ADAPT, R-02/R-03 원문 비교; 잘못된 pool/lanes/context 입력 과대 산정 방지. 관련 452/452 PASS, CI 50629052273 SUCCESS. 다음 P2.3/P3 계약 정합화 및 HOLD 해소 판단. 공식 2/5/D1~D5 HOLD.
