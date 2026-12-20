@@ -2,7 +2,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 P2.2 5/5 DONE (원본 패치 SOURCE_VERIFIED + TEST_DEFERRED, D1~D5 HOLD, 33 BLOCKED; PR #15 통합 확인 대기) [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md). 이전 P1/P2.1 재점검 완료, [SR-04-A/B/C](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) 및 [SR-04-D/E](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-PRESSURE-BOUNDARY.md): 기존 Proxy/Lifecycle pressure 및 Cockpit 단일 pool 관측 보강, 관련 6+361 PASS, CI 50680729275 SUCCESS. P2.2 4/5, D1~D5 HOLD, 체크 4 원본 패치 범위 수용, [체크 5 A MP 이관](plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md) 제출 10/63(30 TEST_DEFERRED, 33 BLOCKED); exact CI·최종 수용/통합 잔여. GB10/P9 NOT_RUN.
+최신 P2.3 0/5 착수 준비, P2.2 PR #15 MERGED/CI SUCCESS. 이전 P2.2 5/5 DONE (원본 패치 SOURCE_VERIFIED + TEST_DEFERRED, D1~D5 HOLD, 33 BLOCKED; PR #15 통합 확인 대기) [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md). 이전 P1/P2.1 재점검 완료, [SR-04-A/B/C](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-GPU-OBSERVATION.md) 및 [SR-04-D/E](plans/P2-resources/P2.2-memory-policy/CHECK-4-ORIGINAL-PRESSURE-BOUNDARY.md): 기존 Proxy/Lifecycle pressure 및 Cockpit 단일 pool 관측 보강, 관련 6+361 PASS, CI 50680729275 SUCCESS. P2.2 4/5, D1~D5 HOLD, 체크 4 원본 패치 범위 수용, [체크 5 A MP 이관](plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md) 제출 10/63(30 TEST_DEFERRED, 33 BLOCKED); exact CI·최종 수용/통합 잔여. GB10/P9 NOT_RUN.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -13,10 +13,11 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
-| P2 | IN_PROGRESS 2/4 child DONE (P2.2 소스 수용, 통합 확인 대기) | [상위](plans/P2-resources/implement_plan.md) |
+| P2 | IN_PROGRESS 2/4 child DONE (P2.2 MERGED/CI SUCCESS; P2.3 0/5) | [상위](plans/P2-resources/implement_plan.md) |
 | P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
-| P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50687673051 SUCCESS; PR #15 통합 확인 대기 | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
-| P2.3~P9.6 | TODO | [계획 인덱스](plans/README.md) |
+| P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
+| P2.3 | IN_PROGRESS 0/5 준비, 선행 통합 CI SUCCESS; Draft PR 생성 확인 대기 | [착수 입력](plans/P2-resources/P2.3-ple-storage/START-READINESS.md) |
+| P2.4~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
 2026-12-19 최신: P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 head `3dabd44f1915f3802c4427c09845b5f2086f40b9` / [PR CI 50480457305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480457305) SUCCESS; develop `63c20c902e263d1190c127bb3590768b971745fa`, tree `cd740e817e6c65edf1fd340e0e1644928c4f2f43`, [push CI 50480555464](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480555464) SUCCESS, policy job 155761491853. 실제 checkout/tree/base exact; 필수 검사·31 integration methods·HARNESS CLI 2/2 (4 assertions, 12 spy/0 attempts) SUCCESS. P2.1 READY/IN_PROGRESS 0/5, 신규 구현·관측·시험 NOT_RUN; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. [전환 평가](plans/P2-resources/P1-TO-P2-READINESS.md).
