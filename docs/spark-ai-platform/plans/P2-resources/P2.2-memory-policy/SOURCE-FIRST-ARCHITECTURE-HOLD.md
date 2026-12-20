@@ -2,6 +2,8 @@
 
 2026-12-20 사용자 명시 지시: D1 구현 전 신규 구조 자체의 중복 여부를 판단하고 개발 절차와 구현 방향을 수정한다. SOURCE_ONLY. 입력 PR #15 head `2e0553282be7af4613a9c34b9b353afe4d9b9e94`, [CI 50584002745](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50584002745) SUCCESS, develop `3037677434886a569dd64232cde22311cc80db23`. 기존 [A~C](CHECK-3-SR03-C-ENGINE-DECLARATIONS.md), [D 전수 조사](../../../audits/source-analysis/SA-04-P2.2-ALL-LANE-MEMORY.md), [참고 코드 후보](../../../audits/P1-P2.2-SOURCE-REUSE-P2.md)와 기존 2/5 수용 및 실패 이력은 보존한다. **D1~D5 자동 구현 HOLD; 체크 3 CHANGE_REQUIRED.**
 
+최신 판정: **체크 3 원본 패치 범위 수용(3/5 제출), D1~D5 독립 합성 자산 DEFER/HOLD**. 맨 아래 최종 처분 및 선행 exact CI 근거 우선; 이전 CHANGE_REQUIRED 상태는 이력.
+
 ## 1. 제품의 실제 권한/호출 경로를 먼저 본 결과
 
 R-01 고정 baseline `103a56670a436a339d0247bfe6af5f758fbdd4b0` 대비 현재 원본 경로 동일 blob. Registry 22 Lane 및 29 전환 target은 이미 원본 제품에서 지원한다(개별 실기 인증 의미 아님). 기존 코드에서 원본 설정/회귀가 실제로 쓰이는 경로:
@@ -55,7 +57,7 @@ R-02 `runners.py::Runner._preflight_memory` 및 `_reclaim_after_teardown` (blob 
 - [x] R-02/R-03 해당 개선의 실제 코드·원문 시험·권리 조건과 기존 R-01 대안을 대조하고 KEEP/REUSE/ADAPT/EXTEND/NEW/DEFER를 선택한다. 기존 제품 함수 및 명확한 caller가 없으면 별도 신규 구조는 보류.
 - [x] 기존 구현을 먼저 변경하는 최소 diff, 변경하지 않을 권한/동작, 사용 조건, 원본 regression 및 추가 equivalence/negative test, P9 이관을 확정한다. 신규 모듈은 기존 대안 불충분을 실제 근거로 정당화.
 - [x] 기존 합성 산출물 개별 유지/축소/이관/폐기 여부와 영향 계약/호환성을 재검토하고 계획의 실제 차이 및 수용 범위를 갱신한다. [분류 결과](CHECK-3-SYNTHETIC-DISPOSITION.md) (합성 자산 보존·제품 채택 보류, 실제 이관/삭제/보류 해제 아님). 이전 합격 기록 보존.
-- [ ] 위 근거 및 실제 검토로 재평가를 READY로 판정한 다음, 별도 명시 diff로 보류를 해제하고 관련 CI 확인. CI 녹색/Target count/Baseline 동일만으로 해제·Merge 하지 않는다. 남은 운영 및 권리 게이트 유지.
+- [x] 위 근거 및 실제 검토로 원본 패치 범위 READY를 판정하고 별도 명시 diff로 해당 범위만 보류 처분. [최종 처분](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md#5-체크-3-최종-처분-범위-한정-ready--source_only) 및 선행 CI 50632332424 SUCCESS, 정책 회귀 9/9 PASS. 이 처분 head CI 확인 후 체크 4 착수. D1~D5 합성 독립 구현은 DEFER/HOLD/동결 유지; 기존 운영·권리 게이트 유지.
 
 ## 4. 검증
 Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/독립 수정, 변경/삭제/신규 경로 차단, 읽기 실패); 실제 4개 pin 동일 확인. 기존 memory 26/26(전체 catalog 원본 Target 인식과 신규 합성 투영을 별도로 검증하도록 기존 시험 보강), Legacy 44/44, boxmem 15/15 PASS. 원본 `tests/test_engine_preflight.py -k WhatBlocksAStart` fake SMI/proc/docker 17/17 PASS. 원본 `python tests/test_oc_fit_limits.py` PASS; 최초 부분 checkout의 sudoers template, oc-merge-limits/oc-permissions, localports 및 원본 실행 mode 누락에 따른 ERROR를 동일 원본 파일/mode 보충 후 해소. 실제 엔진·운영 설정 접근 없음. 두 기존 원본 시험을 경량 CI에 편입한다.
@@ -84,3 +86,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 [TensorFold 관측 경계](CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계): R-01 strict count/기존 native 경로 ADAPT, R-02/R-03 원문 비교; 잘못된 pool/lanes/context 입력 과대 산정 방지. 관련 452/452 PASS, CI 50629052273 SUCCESS. 다음 P2.3/P3 계약 정합화 및 HOLD 해소 판단. 공식 2/5/D1~D5 HOLD.
 
 2026-12-20 사용자 목표 명확화/체크리스트 부분 근거: [Alzeo 누적 패치 및 계약 정합화](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 실제 R-01 제품 경로/기능/잔여 차이, R-02/R-03 원문/시험 및 제외 로직, 기존 최소 보강/회귀 15/15 추가 확인에 따라 위 처음 3개 검토 항목에 체크(권리/실기/후속 기능 수용 아님). 기존 합성 분류 완료 유지. 마지막 명시적 처분/보류 해소 검토 미완료, D1~D5 HOLD, 공식 2/5. 위 Fit/Floor 기록의 CI 번호 오기 정정: 해당 구현 정확 CI 50593539794 SUCCESS, 50629052273은 TensorFold 구현 CI. 자세한 원격 SHA는 근거 문서 4절.
+
+2026-12-20 최종 처분(별도 diff): [근거](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md#5-체크-3-최종-처분-범위-한정-ready--source_only). 원본 최소 패치의 체크 3 검토를 수용하고 D1~D5 자동 투영/새 mode의 의존성을 제거하는 범위로만 READY. 합성 보호 및 신규 core/resources 경로 차단의 구현/시험 불변, 독립 제품 채택은 HOLD. 공식 3/5 제출, 처분 head CI 이후 체크 4 실제 관측/권한 차이만 기존 제품 경로에 반영. 체크 4 및 5 미완료. 원본 운영 인증/실기/권리 미승인.

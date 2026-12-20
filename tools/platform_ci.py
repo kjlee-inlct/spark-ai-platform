@@ -16,9 +16,10 @@ LINK = re.compile(r"\]\((?!https?:|mailto:|#|/)([^)#\s]+)(?:#[^)\s]*)?\)")
 ROW = re.compile(r"^\| \[[ x]\] \|")
 TASK = re.compile(r"^(?:P\d+(?:\.\d+)*|GOV-\d+)$")
 
-# P2.2 원본/신규 구조 중복 재평가가 승인될 때까지 D1~D5 확장을 보류한다.
-# 기준: 2e0553282be7af4613a9c34b9b353afe4d9b9e94.
-# 해제는 실제 기존 caller/차이/재사용/회귀 근거의 검토 후 이 정책 자체를 명시적으로 변경한다.
+# P2.2 체크 3 원본 패치 범위 수용 후에도 D1~D5 합성 자산은 DEFER/HOLD로 보호한다.
+# 기준: 2e0553282be7af4613a9c34b9b353afe4d9b9e94 (동결 대상/규칙 불변).
+# 기존 제품 및 기존 관측 파일의 최소 패치는 허용; 합성 자산 채택/신규 경로는 실제 필요와
+# 기존 caller/참조/권리/회귀 근거를 검토한 별도 명시 정책 변경 없이는 금지한다.
 P22_HELD_BLOBS = {
     "core/compatibility/legacy_profiles.py": "c584f1058d23a383c7b4bff3a4e8a9e7e6ca5251",
     "core/resources/memory_estimate.py": "3059c9ad2c9148fca0e801b4886b760367b628ac",
