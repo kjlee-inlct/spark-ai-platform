@@ -62,3 +62,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 보류 구현 CI 50586472985 SUCCESS (아래 근거). 공식 2/5, 기존 A~C 합격 보존, 새로운 제품/엔진 구현이나 실제 서비스/GB10/P9 실행 없음. 다음은 3절의 최초 실제 개선 선정이지 D1이 아니다.
 
 2026-12-20 원격 검증: 보류 구현 head `4e3281cd6a35cca2f278cbc6ad53ce7347ce66a5`, tree `dde958eb2bb33e207e4d696a06c52bb117cf6dbf`, [CI 50586472985](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50586472985) SUCCESS, policy job 156090723445 전체 필수 검사 성공(정책 회귀 및 원본 기동 전 GPU 회수/클라이언트 Context 자동 조정 시험 포함), 선택 job 2 SKIPPED. 원격 변경 21/21 exact. D1~D5 HOLD 및 체크 3 CHANGE_REQUIRED 유지. 원본 운영 경로 변경 없음. 기록 커밋 자체 CI는 별도 확인.
+
+2026-12-20 첫 실제 차이 부분 해소: [원본 preflight 회계 결함](CHECK-3-ORIGINAL-PREFLIGHT-ACCOUNTING.md). 원본 `orphan_gib`의 미측정→0 오판 재현, 기존 대기/거부 경로에 한정한 R-01 EXTEND(새 모듈 없음). R-02 직접 재조회 및 R-03 기존 고정 근거 비교, 외부 복사 없음. 위 해소 체크리스트 전체 미완료; D1~D5 HOLD/공식 2/5 유지. 다음 남은 기존 guard/fit/pool 실제 차이 및 합성 구조별 유지·축소·이관 판단.

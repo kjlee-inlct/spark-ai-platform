@@ -8,7 +8,7 @@ power cycle. Measured on the reference box (2026-10-01): a crashed engine's 92 G
 other case, a driver that kept a dead engine's memory while the next start piled on top of
 it. Every engine unit now runs engine-preflight.sh first, which refuses a start while what
 is left of an engine holds GPU memory, while the driver holds memory no process accounts
-for, or while nvidia-smi does not answer, and lets anything else through.
+for, while nvidia-smi does not answer, or while host memory accounting is invalid.
 
 These run the guard as written against a fake /proc/meminfo, a fake nvidia-smi and a fake
 /proc, and pin where the units and the installers put it."""
@@ -134,6 +134,53 @@ class WhatBlocksAStart(unittest.TestCase):
         self.assertEqual(rc, 0, out)
         self.assertIn("preflight: qwen38-test.service starts: no GPU memory held from before", out)
         self.assertLess(secs, 2, out)
+
+    def test_unknown_memory_accounting_never_claims_release(self):
+        self.box.smi("exit 0")
+        meminfo = self.box.t / "meminfo"
+        cases = {
+            "missing file": None,
+            "empty": "",
+            "missing total": re.sub(r"^MemTotal:.*\n", "", MEMINFO, flags=re.M),
+            "missing free": re.sub(r"^MemFree:.*\n", "", MEMINFO, flags=re.M),
+            "zero total": re.sub(r"^MemTotal:.*", "MemTotal: 0 kB", MEMINFO, flags=re.M),
+            "bad total": re.sub(r"^MemTotal:.*", "MemTotal: unknown kB", MEMINFO, flags=re.M),
+            "bad unit": re.sub(r"^MemTotal:.*", "MemTotal: 127535084 MB", MEMINFO, flags=re.M),
+            "negative category": MEMINFO.replace("SwapCached:        50000", "SwapCached:        -1"),
+            "duplicate": MEMINFO + "MemTotal: 0 kB\n",
+            "impossible free": re.sub(r"^MemFree:.*", "MemFree: 999999999 kB", MEMINFO, flags=re.M),
+        }
+        for mode in (None, "beside"):
+            for label, content in cases.items():
+                with self.subTest(mode=mode, label=label):
+                    if content is None:
+                        meminfo.unlink(missing_ok=True)
+                    else:
+                        meminfo.write_text(content)
+                    rc, out, _ = self.box.run(wait_s=0, mode=mode)
+                    self.assertEqual(rc, 1, out)
+                    self.assertIn("the host memory accounting is unavailable or invalid", out)
+                    self.assertNotIn("starts: no GPU memory held from before", out)
+
+    def test_memory_accounting_is_rechecked_before_start(self):
+        meminfo = self.box.t / "meminfo"
+        meminfo.write_text("")
+        valid = self.box.t / "valid-meminfo"
+        valid.write_text(MEMINFO)
+        marker = self.box.t / "first-smi"
+        self.box.smi(f'if [ -f "{marker}" ]; then cp "{valid}" "{meminfo}"; '
+                     f'else touch "{marker}"; fi')
+        rc, out, _ = self.box.run(wait_s=3)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("waits: the host memory accounting is unavailable or invalid", out)
+        self.assertIn("starts: no GPU memory held from before", out)
+
+    def test_optional_kernel_category_can_be_absent(self):
+        self.box.smi("exit 0")
+        (self.box.t / "meminfo").write_text(
+            re.sub(r"^SecPageTables:.*\n", "", MEMINFO, flags=re.M))
+        rc, out, _ = self.box.run(wait_s=0)
+        self.assertEqual(rc, 0, out)
 
     def test_a_scheduler_still_holding_memory_is_refused_and_named(self):
         self.box.smi('echo "101, sglang::scheduler, 89531"')
@@ -490,6 +537,16 @@ class TheCockpitReadsWhatItWrites(unittest.TestCase):
                                                       REPO / "dashboard" / "lifecycle.py")
         self.lc = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.lc)
+
+    def test_invalid_memory_accounting_is_reported_to_cockpit(self):
+        self.box.smi("exit 0")
+        (self.box.t / "meminfo").write_text("")
+        rc, out, _ = self.box.run(wait_s=0)
+        self.assertEqual(rc, 1, out)
+        self.assertEqual(self.lc.parse_preflight(out.splitlines()), {
+            "verdict": "refused",
+            "reason": "the host memory accounting is unavailable or invalid",
+        })
 
     def test_its_lines_are_the_words_the_cockpit_reads(self):
         # 3 s, not 1: the guard counts whole seconds ($SECONDS), so with 1 s a first look

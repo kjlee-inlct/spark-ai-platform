@@ -15,7 +15,7 @@
 #     a GPU allocation is in none of the kernel's own categories, so MemTotal minus all of
 #     them is what the driver holds (1.1 GiB with no engine and a desktop session, the
 #     engine's size plus 1 to 3 GiB with one, measured);
-#   - a driver that does not answer nvidia-smi.
+#   - a driver that does not answer nvidia-smi, or host memory accounting that cannot establish release.
 # Anything else never blocks a start, another program's GPU memory included (the journal
 # names it): the engine sizes its pool to what it finds, as it always did. The engine of a lane beside
 # every lane on the GPU (the OvisOCR3 lane's SGLang, v1.62) is another program while its container runs:
@@ -182,8 +182,16 @@ gpu_holders() {
 
 # GiB the driver holds beyond what the listed processes hold
 orphan_gib() {  # $1: MiB held by the listed processes
-  awk -v held="$1" '/^(MemTotal|MemFree|Buffers|Cached|SwapCached|AnonPages|KReclaimable|SUnreclaim|KernelStack|PageTables|SecPageTables|Percpu):/ {v[$1] = $2}
-    END {u = v["MemTotal:"] - v["MemFree:"] - v["Buffers:"] - v["Cached:"] - v["SwapCached:"] - v["AnonPages:"] \
+  # Missing subtractive categories can only overestimate the orphan size (e.g. older kernels
+  # have no SecPageTables). But total/free and every reported category must be valid.
+  awk -v held="$1" '/^(MemTotal|MemFree|Buffers|Cached|SwapCached|AnonPages|KReclaimable|SUnreclaim|KernelStack|PageTables|SecPageTables|Percpu):/ {
+      if ($1 in v || $2 !~ /^[0-9]+$/ || $3 != "kB" || NF != 3) bad = 1
+      v[$1] = $2 + 0
+    }
+    END {
+         if (bad || !("MemTotal:" in v) || !("MemFree:" in v) || v["MemTotal:"] <= 0 || v["MemFree:"] > v["MemTotal:"]) exit 1
+         for (k in v) if (v[k] > v["MemTotal:"]) exit 1
+         u = v["MemTotal:"] - v["MemFree:"] - v["Buffers:"] - v["Cached:"] - v["SwapCached:"] - v["AnonPages:"] \
              - v["KReclaimable:"] - v["SUnreclaim:"] - v["KernelStack:"] - v["PageTables:"] - v["SecPageTables:"] - v["Percpu:"];
          o = (u - held * 1024) / 1048576; printf "%.1f\n", (o > 0 ? o : 0)}' "$MEMINFO"
 }
@@ -197,9 +205,10 @@ while :; do
     reason="the GPU driver does not answer nvidia-smi"
   else
     IFS=$'\x1f' read -r eng all rem oth <<< "$h"
-    orphan="$(orphan_gib "$all")"
     if [ "$eng" -gt "$HELD_MIB_MAX" ]; then
       reason="what is left of an engine still holds $((eng / 1024)) GiB of GPU memory: ${rem%; }"
+    elif ! orphan="$(orphan_gib "$all" 2>/dev/null)"; then
+      reason="the host memory accounting is unavailable or invalid"
     elif awk -v o="$orphan" -v m="$ORPHAN_GIB_MAX" 'BEGIN {exit !(o > m)}'; then
       reason="the GPU driver holds $orphan GiB that no process accounts for"
     fi
@@ -210,6 +219,10 @@ while :; do
     exit 0
   fi
   if [ $((SECONDS - start)) -ge "$WAIT_S" ]; then
+    if [ "$reason" = "the host memory accounting is unavailable or invalid" ]; then
+      echo "preflight: NOT starting $LANE: $reason, still after ${WAIT_S} s. Check host memory accounting; systemd tries again in 15 s."
+      exit 1
+    fi
     echo "preflight: NOT starting $LANE: $reason, still after ${WAIT_S} s. Starting into memory" \
          "the driver has not given back is how sglang#40948 froze a DGX Spark until a power" \
          "cycle. Stop what holds it, or reboot if nothing does; systemd tries again in 15 s."
