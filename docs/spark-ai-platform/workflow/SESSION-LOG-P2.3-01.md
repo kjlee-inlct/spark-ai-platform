@@ -19,3 +19,5 @@
 2026-12-21 독립 [3-A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md): D-P23-05 cross-FS inode 충돌 RED 1, GREEN registry 33/33, legacy apparent bytes/UI 유지. 1/5, 2/3 미완료 및 Merge 차단.
 
 2026-12-21 3-A head 1c15c95c3412b378a2157475495114d06879c2a9 / CI 50721226379 SUCCESS 32/32, 2 SKIPPED. 독립 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) RED 17 subtest failures, GREEN 62 PASS + 추가 좁은 회귀 40 PASS, 기존 Vector 최초 x86 환경 FAIL 이력 및 fixture 보강 기록. D-P23-04 공유 가용량·장치합계 보강, 1/5 및 Merge 차단 유지; 다음 3-C 독립 caller/cached/partial/refs.
+
+2026-12-21 3-B head dae60fa1e74f120db4250b33104b0d547243ed3c / CI 50730692465 SUCCESS 33/33, 2 SKIPPED. 독립 [3-C1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) RED 10 failures, GREEN 관련 122 + 추가 29 = 151 PASS. vLLM 동일 장치/UNKNOWN, Switch 공유 helper 및 ckpt 명시 0, 1/5 및 Merge 차단 유지; 다음 3-C2.

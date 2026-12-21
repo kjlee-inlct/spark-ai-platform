@@ -135,3 +135,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-21 [3-A Registry device/inode 원문 및 회귀](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) D-P23-05 cross-FS inode 충돌 부분 수정 33/33 PASS, actual alloc/partial/ref/owner 미검증. 기존 SA 상태 유지.
 
 2026-12-21 [3-B 공통 디스크 가용량](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) D-P23-04, 기존 df -BG 오판/UNKNOWN 덮어쓰기 보강. 정확 physical quota/inode 및 직접 caller/partial/ref/allocated 미완료.
+
+2026-12-21 [3-C1 기존 디스크 소비자](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) D-P23-04, vLLM 동일 장치·UNKNOWN, Switch 공유 FLOOR, ckpt 명시 0 보강. 독립 installer/Video 및 cache/ref/allocated 잔여.

@@ -20,3 +20,5 @@
 - 추가 좁은 회귀: Inkling/LFM3/LFM2.5/Qwen4 TheSwitch 합 9 PASS, Image Turbo TheRoomCheck 2 PASS, switch_fetch_only 15 PASS, switch_model_cache 4 PASS, update_no_boot_lane NoLaneAtBoot 10 PASS(66.2s). 총 102 PASS (62 필수 + 40 추가). 전체 CPU/P9/coverage/fuzz/실제 GPU/외부 다운로드/운영 NOT_RUN/NOT_CERTIFIED. P2.3 최종 수용 아님.
 
 로컬 최종 문서/Task/경로 1486 PASS, policy 9/9, layout 8/8, exact develop 기준 변경 문법 검사 32 경로 PASS, staged diff check PASS.
+
+3-B 원격 head dae60fa1e74f120db4250b33104b0d547243ed3c / [CI 50730692465](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50730692465) SUCCESS 33/33, 선택 2 SKIPPED. 다음 [3-C1](CHECK-3-C1-DISK-CALLERS.md).

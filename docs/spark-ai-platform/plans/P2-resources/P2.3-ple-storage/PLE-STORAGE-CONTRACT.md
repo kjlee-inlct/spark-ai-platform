@@ -40,3 +40,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-21 [3-A](CHECK-3-A-REGISTRY-DEVICE-INODE.md): 기존 scan_hf_cache repo apparent st_size dedup (device,inode), cross-FS inode 충돌 보강. 기존 UI 키·hub_bytes/삭제 동작 보존; partial/refs/physical capacity 미검증, D-P23-04/05 잔여.
 
 2026-12-21 [3-B](CHECK-3-B-DISK-AVAILABILITY.md): 기존 free_gb_at whole-GiB FLOOR/UNKNOWN 및 room_per_disk 보수 합산, 62 PASS. 정확한 quota/inode/reservation·독립 caller/partial/refs 미수용.
+
+2026-12-21 [3-C1](CHECK-3-C1-DISK-CALLERS.md): 기존 vLLM 동일 장치 최소/UNKNOWN, Switch 공유 FLOOR 및 fetch 명시 0 유지. 122 PASS; UNKNOWN 기존 fallback 및 cache/refs 미수용.

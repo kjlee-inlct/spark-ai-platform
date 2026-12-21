@@ -17,7 +17,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 GIB = 1024 ** 3
 
 
-def run(weights_gb, image_gb, free_gib, cached_bytes=0, mode="full", image_here=False):
+def run(weights_gb, image_gb, free_gib, cached_bytes=0, mode="full", image_here=False, docker_free="same", devices=None):
     d = pathlib.Path(tempfile.mkdtemp(prefix="vlane-room-"))
     blobs = d / "hf/hub/models--org--model/blobs"
     blobs.mkdir(parents=True)
@@ -26,7 +26,20 @@ def run(weights_gb, image_gb, free_gib, cached_bytes=0, mode="full", image_here=
         with open(blobs / "b", "wb") as f:
             f.truncate(cached_bytes)
     (d / "bin").mkdir()
-    (d / "bin/df").write_text(f"#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo {free_gib * 1073741824}; else echo {free_gib}G; fi\n")
+    def answer(gib):
+        return "exit 1" if gib is None else f'printf "Avail\\n{gib * GIB}\\n"'
+    if docker_free == "same":
+        docker_free = free_gib
+    (d / "bin/df").write_text('#!/bin/bash\ncase "${@: -1}" in\n'
+                              f'  "{d}/docker-root") {answer(docker_free)} ;;\n'
+                              f'  *) {answer(free_gib)} ;;\nesac\n')
+    if devices is not None:
+        def device(value):
+            return "exit 1" if value is None else f"echo {value}"
+        (d / "bin/stat").write_text('#!/bin/bash\ncase "${@: -1}" in\n'
+                                    f'  "{d}/docker-root") {device(devices[1])} ;;\n'
+                                    f'  *) {device(devices[0])} ;;\nesac\n')
+        (d / "bin/stat").chmod(0o755)
     (d / "bin/docker").write_text(
         "#!/bin/sh\n"
         f'[ "$1" = info ] && {{ echo "{d}/docker-root"; exit 0; }}\n'
@@ -78,6 +91,32 @@ class AVllmLaneCountsItsRoomInOneUnit(unittest.TestCase):
         out = run(79, 32, 74, image_here=True)
         self.assertIn("NEED weights=74 image=0", out)
         self.assertIn("ROOM-OK", out)
+
+
+    def test_same_device_uses_both_observations(self):
+        for a, b in ((106, 105), (105, 106), (106, None), (None, 106)):
+            with self.subTest(a=a, b=b):
+                out = run(79, 32, a, docker_free=b, devices=(42, 42))
+                self.assertIn("DIE:", out)
+                self.assertNotIn("ROOM-OK", out)
+        self.assertIn("ROOM-OK", run(79, 32, 106, docker_free=110, devices=(42, 42)))
+
+    def test_device_identity_must_be_known_when_summing(self):
+        for devices in ((None, None), (None, 42), (42, None), ("garbage", "garbage")):
+            with self.subTest(devices=devices):
+                out = run(79, 32, 106, devices=devices)
+                self.assertIn("DIE: unknown disk device", out)
+                self.assertNotIn("ROOM-OK", out)
+
+    def test_separate_devices_do_not_share_capacity(self):
+        self.assertIn("ROOM-OK", run(79, 32, 74, docker_free=32, devices=(42, 43)))
+        self.assertIn("DIE:", run(79, 32, 100, docker_free=31, devices=(42, 43)))
+        self.assertIn("DIE:", run(79, 32, 73, docker_free=100, devices=(42, 43)))
+
+    def test_zero_demand_does_not_query_unused_device(self):
+        self.assertIn("ROOM-OK", run(79, 32, None, docker_free=32, mode="prepare", devices=(None, 42)))
+        self.assertIn("ROOM-OK", run(79, 32, 74, docker_free=None, image_here=True, devices=(42, None)))
+        self.assertIn("ROOM-OK", run(79, 32, None, docker_free=None, mode="prepare", image_here=True, devices=(None, None)))
 
 
 class SharedDiskRoom(unittest.TestCase):

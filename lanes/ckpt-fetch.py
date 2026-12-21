@@ -179,11 +179,11 @@ def room(repo, rev, kw, need_gb, free_gb, known=False):
     old revision was whole (2026-11-30). Without the Hub's sizes, what the cache
     already holds of the repo comes off the need: a fetch that stopped resumes from there. In
     bytes: the need is the callers' GB (10^9, as the Hub states repository sizes) and the free
-    side df -BG's GiB. The copies before subtracted what the cache held in GB in one (Kolibri's)
+    side the caller's whole GiB. The copies before subtracted what the cache held in GB in one (Kolibri's)
     and in GiB in the other (the image switch's), against the same GiB of df."""
     lacks = left_to_fetch(repo, rev, kw)
     if lacks is not None:
-        free = free_gb * 2**30 if free_gb else disk_left(constants.HF_HUB_CACHE)
+        free = free_gb * 2**30 if free_gb is not None else disk_left(constants.HF_HUB_CACHE)
         if lacks and free is not None and free < lacks + min(lacks // 20, 10**9):
             # refused, unless it is whole (known: looked for already): in a cache with no links (exFAT, a share), the blobs
             # say nothing of it
@@ -192,7 +192,7 @@ def room(repo, rev, kw, need_gb, free_gb, known=False):
             raise SystemExit(f"{free // 2**30} GiB free in the cache, and {repo} needs about {-(-lacks // 10**9)} GB more: "
                              "free some space first")
         return
-    if not free_gb:
+    if free_gb is None:
         return
     blobs = os.path.join(constants.HF_HUB_CACHE, "models--" + repo.replace("/", "--"), "blobs")
     have = sum(e.stat().st_size for e in os.scandir(blobs) if e.is_file()) if os.path.isdir(blobs) else 0
@@ -247,9 +247,13 @@ def refs_main(path, rev, mode):
 
 
 def gb(value):
-    """A whole number of GB, and none when the caller's df could not answer (an empty value):
-    no room check then, as before."""
+    """A whole number of requested GB; an empty need retains the legacy zero default."""
     return int(value) if value.strip() else 0
+
+
+def available_gb(value):
+    """Preserve a measured zero separately from an unavailable/omitted observation."""
+    return gb(value) if value.strip() else None
 
 
 def main():
@@ -259,7 +263,7 @@ def main():
     ap.add_argument("--allow", default="", help="allow patterns, space separated (the whole repo when empty)")
     ap.add_argument("--offline-first", action="store_true")
     ap.add_argument("--need-gb", type=gb, default=0)
-    ap.add_argument("--free-gb", type=gb, default=0)
+    ap.add_argument("--free-gb", type=available_gb, default=None)
     ap.add_argument("--refs-main", choices=("pin", "fill"))
     ap.add_argument("--sha256", action="append", default=[], metavar="PATH=SHA256",
                     help="a file of the revision pinned by its sha256, verified on the snapshot as it stands")

@@ -138,3 +138,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-21 D-P23-05 [3-A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) cross-FS 같은 inode apparent bytes 누락만 보강/33 PASS. partial/refs/actual allocated 및 release/권한 위험 REVIEW/BLOCKED 유지.
 
 2026-12-21 D-P23-04 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) 공통 helper floor/UNKNOWN 및 device 보수 합산 부분 SOURCE_VERIFIED; 독립 caller/vlane_room, apparent/cached/PLE size-only, 실제 quota/inode/partial/refs 및 admission/release 위험 REVIEW/BLOCKED 유지.
+
+2026-12-21 D-P23-04 [3-C1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) vLLM 최소 및 UNKNOWN, Switch 공유 floor, ckpt 명시 0 부분 SOURCE_VERIFIED. UNKNOWN 기존 fallback/독립 installer 및 Video/cache/partial/refs/실제 quota/inode REVIEW/BLOCKED.

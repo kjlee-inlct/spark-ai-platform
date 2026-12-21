@@ -297,6 +297,15 @@ class Room(unittest.TestCase):
         self.assertIn("10 GiB free in the cache, and org/model needs about 34 GB more: free some space first", err)
         self.assertEqual([c["local"] for c in calls], [True], "nothing asked of the network")
 
+    def test_explicit_zero_is_not_an_unavailable_observation(self):
+        rc, out, err, calls = Box(cached=False).run("--offline-first", "--need-gb", "34", "--free-gb", "0")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("0 GiB free in the cache", err)
+        self.assertEqual([c["local"] for c in calls], [True])
+        rc, out, err, calls = Box(["model.safetensors"]).run("--offline-first", "--need-gb", "34", "--free-gb", "0")
+        self.assertEqual(rc, 0, err)
+        self.assertEqual([c["local"] for c in calls], [True])
+
     def test_what_the_cache_holds_comes_off_the_need(self):
         # counted in bytes: the need in GB (10^9), the free side in df -BG's GiB; 30 GiB held of
         # 34 GB leave 1.79 GB to fetch
@@ -346,6 +355,17 @@ class Room(unittest.TestCase):
             with open(b.cache / "blobs" / blob, "wb") as f:
                 f.truncate(size)
         return b
+
+    def test_zero_observation_is_kept_when_revision_sizes_are_known(self):
+        b = self.tree()
+        b.env["FAKE_FREE"] = str(100 * 10**9)
+        rc, out, err, calls = b.run("--offline-first", "--need-gb", "34", "--free-gb", "0")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("0 GiB free in the cache", err)
+        self.assertEqual([c["local"] for c in calls], [True])
+        # The legacy unknown/omitted case may still use the live byte observation.
+        rc, out, err, calls = b.run("--offline-first", "--need-gb", "34", "--free-gb", "")
+        self.assertEqual(rc, 0, err)
 
     def test_another_revision_whole_in_the_cache_does_not_count(self):
         b = self.tree(held=[("d" * 64, 33 * 10**9)])            # the old revision's, 33 GB of it

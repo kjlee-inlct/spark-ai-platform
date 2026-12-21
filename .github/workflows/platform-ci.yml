@@ -87,6 +87,9 @@ jobs:
       - name: 원본 공통 디스크 가용량 및 준비 경계 회귀시험
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_vllm_lane_room.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_switch_room.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ckpt_fetch.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_lane_on_demand.py TheVllmLanesInTwoHalves
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_lane_on_demand.py TheFlashPreparation TheTwentySevenBPreparation
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_prepare_load_wait.py
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_embed_lane.py' -k ItsFirstLoad

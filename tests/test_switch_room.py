@@ -25,7 +25,7 @@ _at = next(i for i, ln in enumerate(_lines) if ln.startswith("dl_free_gb(){"))
 DLFREE = "".join(_lines[_at:_at + 2])
 
 
-def run(lane, free_gb, cached_gib=0.0, whole=False):
+def run(lane, free_gb, cached_gib=0.0, whole=False, raw_df=None):
     d = pathlib.Path(tempfile.mkdtemp(prefix="sw-room-"))
     blobs = d / "hf/hub/models--org--target/blobs"
     blobs.mkdir(parents=True)
@@ -35,7 +35,10 @@ def run(lane, free_gb, cached_gib=0.0, whole=False):
     if whole:                                    # the target's revision whole in the cache
         (d / "hf/hub/models--org--target/snapshots/abc123").mkdir(parents=True)
         (d / "hf/hub/models--org--target/snapshots/abc123/model.safetensors").write_text("w")
-    (d / "df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb}G\n")
+    response = f'echo Avail; if [ "$1" = -B1 ]; then echo {free_gb * 1024 ** 3}; else echo {free_gb}G; fi'
+    if raw_df is not None:
+        response = raw_df
+    (d / "df").write_text("#!/bin/sh\n" + response + "\n")
     (d / "df").chmod(0o755)
     script = ('set -euo pipefail\ndie(){ echo "DIE: $*"; exit 1; }\n'
               f'HF_CACHE="{d}/hf"; TARGET_REPO=org/target; TARGET_REV=abc123; TARGET_LANE={lane}\n. "{REPO}/lanes/lanes.sh"\n'
@@ -66,6 +69,18 @@ class ASwitchChecksForRoom(unittest.TestCase):
         self.assertIn("ROOM-OK", run("27b", free_gb=100))
 
 
+    def test_rounded_or_invalid_space_is_not_used(self):
+        # A whole cached target needs 1 GiB for patches, not a rounded-up 1G.
+        cases = ('echo Avail; if [ "$1" = -B1 ]; then echo 1073741823; else echo 1G; fi',
+                 'echo Avail; echo -1; exit 0',
+                 'echo Avail; echo 1; exit 1')
+        for df in cases:
+            with self.subTest(df=df):
+                out = run("flash", 1, whole=True, raw_df=df)
+                self.assertIn("DIE: not enough room", out)
+                self.assertNotIn("ROOM-OK", out)
+
+
 VID_START = TEXT.index('VID_WANT_GB="$(grep')
 VID_END = TEXT.index('nothing was changed). Free some space first, or point HF_HOME at a bigger disk."', VID_START)
 VID_BLOCK = TEXT[VID_START:TEXT.index("\n", VID_END) + 1]
@@ -92,10 +107,10 @@ def run_video(free_gb, cached_gib=0.0, caches_there=False, home_disk_gb=None, re
             (d / "home/.cache" / sub).mkdir(parents=True)
             with open(d / "home/.cache" / sub / "w.bin", "wb") as f:
                 f.truncate(gib * 1024 ** 3)
-    (d / "df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb}G\n")
+    (d / "df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb * 1024 ** 3}\n")
     if home_disk_gb is not None:
         (d / "home").mkdir(exist_ok=True)
-        (d / "df").write_text('#!/bin/bash\necho Avail\ncase "${@: -1}" in ' + f'"{d}/home"*) echo {home_disk_gb}G ;; *) echo {free_gb}G ;; esac\n')
+        (d / "df").write_text('#!/bin/bash\necho Avail\ncase "${@: -1}" in ' + f'"{d}/home"*) echo {home_disk_gb * 1024 ** 3} ;; *) echo {free_gb * 1024 ** 3} ;; esac\n')
         (d / "stat").write_text('#!/bin/bash\ncase "${@: -1}" in ' + f'"{d}/home"*) echo 2 ;; *) echo 1 ;; esac\n')
         (d / "stat").chmod(0o755)
     (d / "df").chmod(0o755)
@@ -131,7 +146,7 @@ class TheH3ImageSwitchChecksForRoomToo(unittest.TestCase):
                     enc.mkdir(parents=True)
                     (enc / "model.safetensors.index.json").write_text('{"weight_map": {"a": "1.safetensors"}}')
                     (enc / "1.safetensors").write_text("w")
-                (d / "df").write_text(f"#!/bin/sh\necho Avail; echo {free}G\n")
+                (d / "df").write_text(f"#!/bin/sh\necho Avail; echo {free * 1024 ** 3}\n")
                 (d / "df").chmod(0o755)
                 script = ('set -euo pipefail\ndie(){ echo "DIE: $*"; exit 1; }\n'
                           f'HF_CACHE="{d}/hf"; H3_HF=""; H3_MODEL=MiniMaxAI/MiniMax-H3-Image; H3_REV=abc123; WEIGHTS_GB=64; ENCODER_GB=63\n'

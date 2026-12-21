@@ -29,3 +29,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-21 독립 [3-A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) 관련 Registry 33건 추가, 기존 PLE XFAIL 및 실패 이력 보존. 전체/실기 게이트 없음.
 
 2026-12-21 독립 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) 공유 가용량 및 원본 caller 62건을 platform-ci에 한 단계 추가, 기존 필수/실패/XFAIL 및 P9 전체/실기 경계 유지.
+
+2026-12-21 독립 [3-C1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) 기존 공통 디스크 단계 62→122건 확대(신규·기존 vLLM, Switch, ckpt-fetch, 준비 회귀), 기존 필수/실패/XFAIL 및 P9 경계 유지.
