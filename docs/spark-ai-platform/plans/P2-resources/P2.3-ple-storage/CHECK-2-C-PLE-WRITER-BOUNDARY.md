@@ -20,3 +20,5 @@ Alzeo 기존 lanes/ple-table.py의 kept, keep_list, whole_copy, copy 반복 및 
 - 체크 2는 capability exact device/ATS fallback, manifest identity 및 logical/allocated/resident 경계 평가 미완료. 1/5 유지, 다음 2-D 해당 항목 대조. D-P23-04/05는 체크 3에서 진행, 체크 4/5 순서 유지; PR Draft.
 
 별도 소비자 cockpit flash_local_copies 및 uninstall manifest 읽기/삭제 경계는 이 patch의 대상이 아니며 P2/P3/P8 소유·참조 검증에 연결한다. 로컬 최종 문서/Task/경로 1483 PASS, 문법 23 대상 PASS, layout 8/8, policy 9/9, diff check PASS.
+
+2026-12-21 원격 head 0bc1ebf8f56888f6b19302657ca0bc77e2bfe331 / [CI 50717227609](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50717227609) SUCCESS, policy 156501055729 31/31, 선택 2 SKIPPED, 독립 fetch 및 tree exact. 후속 [2-D](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md).

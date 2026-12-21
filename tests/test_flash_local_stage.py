@@ -78,7 +78,17 @@ class Box:
     def stage(self, cwd=None, **env):
         e = {"PATH": "/usr/bin:/bin", "HOME": str(self.home), "HF_CACHE": str(self.hf),
              "LANES_UNIT_DIR": str(self.units), **env}
-        r = subprocess.run(["bash", str(REPO / "lanes/install-flash-local.sh"), "--stage", str(self.out)],
+        # This existing small cache contains synthetic bytes. Run the installer's
+        # actual body with only its location and the synthetic replacement pin set;
+        # do not add a configurable production pin bypass.
+        script = (REPO / "lanes/install-flash-local.sh").read_text()
+        script = script.replace('HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"',
+                                f'HERE="{REPO}"', 1)
+        script = script.replace(f'FLASH_LOCAL_MTP_SHA256="{PINS["FLASH_LOCAL_MTP_SHA256"]}"',
+                                f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}"', 1)
+        path = self.t / "install-flash-local.sh"
+        path.write_text(script)
+        r = subprocess.run(["bash", str(path), "--stage", str(self.out)],
                            capture_output=True, text=True, env=e, timeout=120, cwd=cwd)
         return r.returncode, r.stdout + r.stderr
 
@@ -565,7 +575,7 @@ class TheMillionTokenWindow(unittest.TestCase):
                             f"LOCAL_IMAGE=img GMU=0.8 SEQS={PINS['FLASH_LOCAL_SEQS']} ENGINE_BIND=127.0.0.1 PORT=30000",
                             f'FLASH_LOCAL_MTP_BLOB="{PINS["FLASH_LOCAL_MTP_BLOB"]}" FLASH_LOCAL_MTP_REPO="{PINS["FLASH_LOCAL_MTP_REPO"]}" '
                             f'FLASH_LOCAL_MTP_REV="{PINS["FLASH_LOCAL_MTP_REV"]}" FLASH_LOCAL_MTP_FILE="{PINS["FLASH_LOCAL_MTP_FILE"]}" '
-                            f'FLASH_LOCAL_MTP_SHA256="{PINS["FLASH_LOCAL_MTP_SHA256"]}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
+                            f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
                             part, tail])
         r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=60,
                            env={"PATH": "/usr/bin:/bin", "HOME": str(self.box.home), **env})
@@ -708,7 +718,7 @@ class TheEffortARequestThatNamesNoneGets(unittest.TestCase):
                             f"LOCAL_IMAGE=img GMU=0.8 SEQS={PINS['FLASH_LOCAL_SEQS']} ENGINE_BIND=127.0.0.1 PORT=30000",
                             f'FLASH_LOCAL_MTP_BLOB="{PINS["FLASH_LOCAL_MTP_BLOB"]}" FLASH_LOCAL_MTP_REPO="{PINS["FLASH_LOCAL_MTP_REPO"]}" '
                             f'FLASH_LOCAL_MTP_REV="{PINS["FLASH_LOCAL_MTP_REV"]}" FLASH_LOCAL_MTP_FILE="{PINS["FLASH_LOCAL_MTP_FILE"]}" '
-                            f'FLASH_LOCAL_MTP_SHA256="{PINS["FLASH_LOCAL_MTP_SHA256"]}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
+                            f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
                             part, tail])
         r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=60,
                            env={"PATH": "/usr/bin:/bin", "HOME": str(self.box.home), **env})
@@ -930,6 +940,53 @@ class TheHeadNotFetchedYetWaitsForTheLoad(unittest.TestCase):
                 self.assertEqual(good.returncode, 0, good.stderr)
                 legacy = subprocess.run(command + [action], capture_output=True, text=True, timeout=60)
                 self.assertEqual((legacy.returncode, legacy.stdout), (0, good.stdout), legacy.stderr)
+
+    def test_cached_wrong_replacement_pin_does_not_render_or_stage_the_unit(self):
+        shutil.move(self.kept, self.mtp)
+        # A different blob of the same length at the same pinned snapshot path.
+        old = self.mtp / "blobs" / MTP_SHA
+        body = b"x" * len(MTP_BODY)
+        wrong = old.with_name(hashlib.sha256(body).hexdigest())
+        wrong.write_bytes(body)
+        link = self.mtp / "snapshots" / PINS["FLASH_LOCAL_MTP_REV"] / PINS["FLASH_LOCAL_MTP_FILE"]
+        link.unlink()
+        link.symlink_to(wrong)
+        for action in ("mounts", "copy"):
+            with self.subTest(action=action):
+                rc, out = self.run_lines("units", f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}"\n'
+                                         f'lane_table {action}\nrender_unit "{self.box.out}"',
+                                         FLASH_LOCAL_PLE_DIR="none", INSTALLED=str(self.box.units / "unit"),
+                                         FLASH_LOCAL_TABLE_GB=PINS["FLASH_LOCAL_TABLE_GB"])
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("pinned sha256", out)
+                self.assertFalse(self.box.out.exists())
+        self.assertEqual(wrong.read_bytes(), body)
+
+    def test_pinned_in_place_copy_rejects_same_length_wrong_content(self):
+        shutil.move(self.kept, self.mtp)
+        blob = self.mtp / "blobs" / MTP_SHA
+        blob.write_bytes(b"x" * len(MTP_BODY))
+        rc, out = self.run_lines("units", f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}"\n'
+                                 f'lane_table copy\nrender_unit "{self.box.out}"',
+                                 FLASH_LOCAL_PLE_DIR="none", INSTALLED=str(self.box.units / "unit"),
+                                 FLASH_LOCAL_TABLE_GB=PINS["FLASH_LOCAL_TABLE_GB"])
+        self.assertNotEqual(rc, 0, out)
+        self.assertIn("does not match its sha256", out)
+        self.assertFalse(self.box.out.exists())
+        self.assertEqual(blob.read_bytes(), b"x" * len(MTP_BODY))
+
+    def test_replacement_target_must_be_a_selected_table_blob(self):
+        shutil.move(self.kept, self.mtp)
+        command = [sys.executable, "-I", str(REPO / "lanes/ple-table.py"), str(self.box.hf),
+                   PINS["FLASH_LOCAL_REPO"], PINS["FLASH_LOCAL_REV"], "--home", str(self.box.home),
+                   "--dir", "none", "--replace", "0" * 64, PINS["FLASH_LOCAL_MTP_REPO"],
+                   PINS["FLASH_LOCAL_MTP_REV"], PINS["FLASH_LOCAL_MTP_FILE"], "--replace-sha256", MTP_SHA]
+        for action in ("plan", "copy", "mounts", "named"):
+            with self.subTest(action=action):
+                r = subprocess.run(command + [action], capture_output=True, text=True, timeout=60)
+                self.assertNotEqual(r.returncode, 0, r.stdout)
+                self.assertIn("not a selected table blob", r.stderr)
+                self.assertEqual(r.stdout, "")
 
     def test_shared_replacement_keeps_the_pinned_repository_name(self):
         shutil.move(self.kept, self.mtp)

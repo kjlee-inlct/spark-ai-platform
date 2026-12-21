@@ -80,7 +80,8 @@ jobs:
       - name: 원본 PLE 복사 경계 및 교체 pin 회귀시험
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ple_table.py
-          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_flash_ats_check.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad TheStagedUnit CopiesDeletedAreTheLoadsToMakeAgain
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

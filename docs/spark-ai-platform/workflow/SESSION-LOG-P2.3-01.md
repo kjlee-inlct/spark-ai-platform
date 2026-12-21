@@ -11,3 +11,5 @@
 2026-12-21 체크 2-A head 110410c6278bbccebb35957d9167bf3a2837ba27 / CI 50695184143 SUCCESS(31/31). [체크 2-B](../plans/P2-resources/P2.3-ple-storage/CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) snapshot/index/repo alias·shared store 경계, 56/56 PASS. D-P23-06 기존 writer 경계 sentinel 변경 재현 3건, BLOCKED; 실제 운영 변경 없음. 1/5 유지, 다음 writer 보강 및 capability/manifest/관측 경계. 신규 CI 확인 후 계속.
 
 2026-12-21 2-B head f670811980a7ae7eaa62cbc829e00a022fda8ee8 / CI 50705742026 SUCCESS 31/31. [2-C writer](../plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md) RED 3/4 fail, GREEN 62/62; D-P23-06 정적 alias 보강. 경합/실기 NOT_RUN. 1/5, 다음 capability/manifest/관측 경계. 최신 CI 확인 후 계속.
+
+2026-12-21 2-C head 0bc1ebf8f56888f6b19302657ca0bc77e2bfe331 / CI 50717227609 SUCCESS(31/31). [2-D](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md) D-P23-07~09 ATS·pin/target 보강, 142/142 관련 PASS. 2/5 소스 범위 수용, 자동 gate·actual manifest/backend/reader/실기 BLOCKED/TEST_DEFERRED. 다음 체크 3 D-P23-04/05, Draft 유지, 최신 CI 확인.

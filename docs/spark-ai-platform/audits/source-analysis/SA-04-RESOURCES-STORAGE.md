@@ -127,3 +127,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-20 P2.1 소스 수용: [최종 평가](../../plans/P2-resources/P2.1-resource-observation/FINAL-EVALUATION.md), 입력 `cdf24cd0d6a8466b87b42c7a87b015487e1e41ea`, CI 50505591647 SUCCESS. SA04-F01/02/03/06/09/11/15·SA05-F03/F04 연결, 기존 caller KEEP 및 신규 read-only 합성 typed observer/소유권 증거 확인. RO-01~08 80 variant TEST_DEFERRED, 기존 위험/권리/운영 미확인 원문 유지. P2.1 SOURCE_VERIFIED, 실제 P2.1 통합/GB10/운영 검증과 구분.
 
 2026-12-21 P2.2 체크 5 A: [MP 이관/SA 처분](../../plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md). SA04-F01/F06 및 F02/F09 원본 패치 경계 검토, F03/F05/F10/F14/F15 P2.3/P1/P5 및 MP 이관. 기존 위험 상태/권리/실기 NOT_RUN 유지, 4/5 최종 수용/통합 대기.
+
+2026-12-21 P2.3 체크 2 [2-D ATS·pin·관측 원문/검증](../../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): D-P23-07~09, SA04-F03/F04/F12/F13, 142/142 격리 PASS. 2/5 소스 범위; exact backend/manifest/mount/reader/ownership 및 실제 allocated/resident 미검증, 3/4 및 P9 이관. 기존 SA 위험 REVIEW 유지.

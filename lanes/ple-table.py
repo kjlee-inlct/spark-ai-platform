@@ -388,6 +388,8 @@ def main() -> None:
         return
     files = table_files(snapshot)
     rep = replacement(args)
+    if rep and not any(b.name == rep[0] for _, b in files):
+        raise SystemExit(f"--replace: {rep[0]} is not a selected table blob")
     # (the blob mounted over, the blob served for it): the replaced one is the other repository's file
     serving = [(b, rep[2]) if rep and b.name == rep[0] else (b, b) for _, b in files]
     folder = where(args, repo_dir / "blobs")
@@ -415,6 +417,10 @@ def main() -> None:
         print(" ".join(f"-v {folder / src.name}:{mount}/{tgt.name}:ro" for tgt, src in serving))
         return
     if folder is None:
+        # The stage's explicit replacement pin must be checked even when no copy
+        # is made. Mount/named are intentionally render-only; no large hash there.
+        if rep and args.replace_sha256 and sha256(rep[2]) != args.replace_sha256:
+            raise SystemExit(f"the in-place replacement {rep[2]} does not match its sha256: fetch it again")
         print(f"the table is read in place, from {repo_dir / 'blobs'}: no copy")
         return
     writable_folder(folder)

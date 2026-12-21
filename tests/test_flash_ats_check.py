@@ -66,6 +66,15 @@ class TheCheck(Box):
     def test_ats_starts(self):
         self.assertEqual(self.check(self.smi("ATS\n")), (0, "addressing mode ATS"))
 
+    def test_multiple_devices_are_not_reported_as_the_first_device(self):
+        # The unit exposes all GPUs; row order is not an exact execution-device mapping.
+        for rows in ("ATS\nNone\n", "None\nATS\n", "ATS\nATS\n", "HMM\n[N/A]\n"):
+            with self.subTest(rows=rows):
+                rc, out = self.check(self.smi(rows))
+                self.assertEqual(rc, 0)  # legacy engine-decision fallback, not authorization
+                self.assertIn("multiple GPU", out)
+                self.assertIn("engine decides", out)
+
     def test_hmm_and_none_are_refused_with_the_reason(self):
         for mode in ("HMM", "None", " None "):
             rc, out = self.check(self.smi(mode + "\n"))

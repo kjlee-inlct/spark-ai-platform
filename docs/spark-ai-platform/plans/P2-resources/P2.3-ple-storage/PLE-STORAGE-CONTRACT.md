@@ -32,3 +32,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-21 [2-B](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) snapshot/index 첫 hop, 논리 blob vs shared backing, relocated repo 보호를 기존 경로에서 보강. D-P23-06 writer 결함 재현으로 BLOCKED, root/owner/freshness/실제 mount 및 hash/상주 승인 증명 미완료.
 
 2026-12-21 [2-C](CHECK-2-C-PLE-WRITER-BOUNDARY.md): 기존 writer 정적 alias 보강, 전체 ownership/root handle/동시성 및 자동 mutation BLOCKED 유지.
+
+2026-12-21 [2-D](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): 기존 ATS 다중 행 ambiguous fallback(rc0≠승인), 기존 installer cached pin·selected target·in-place replacement content 보강. 기존 P2.1 exact required scope/freshness/manifest expected/논리·할당·상주 관측 재사용; 실제 backend/root/mount/whole manifest·reader 증명 BLOCKED. 기존 plan logical/size-only 및 실제 allocated/resident 분리, 체크 3/4·5 이관.

@@ -130,3 +130,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-21 SA04-F04/F05/F12/F13/F14 연계 [P2.3 체크 2-B](../plans/P2-resources/P2.3-ple-storage/CHECK-2-B-PLE-SNAPSHOT-SCOPE.md): D-P23-03 source 경계 일부 보강, D-P23-06 임시 파일/manifest writer 외부 sentinel 변경 재현 H/BLOCKED, P2.3 체크 2 종료 전 최소 보강, 경합/owner/실기 REVIEW 유지.
 
 2026-12-21 D-P23-06 [2-C](../plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md) 정적 alias source 회귀 PASS, 실제 root/동시 writer/reader lease REVIEW/BLOCKED 유지(SA04-F05/F13).
+
+2026-12-21 P2.3 D-P23-07~09 / SA04-F03/F04/F12/F13 [2-D](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): 복수 ATS 행, cached replacement pin/동일 크기 손상, selected target 불일치 실제 재현 후 기존 경로 SOURCE_VERIFIED; 자동 backend/whole manifest/reader/ownership/실기 BLOCKED, 기존 위험 REVIEW 및 P9 이관 유지.
