@@ -43,7 +43,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 |---|---|---|---|---|---|---|---|
 | [x] | P2.1 | Resource observation | DONE | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.1-resource-observation/implement_plan.md) | `feat/p2.1-resource-observation` | 5/5; SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS |
 | [x] | P2.2 | Memory policy and unified accounting | DONE | P2.1 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/implement_plan.md) | `feat/p2.2-memory-policy` | 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; [최종 평가](docs/spark-ai-platform/plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md), D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED, develop CI 50688314815 SUCCESS |
-| [ ] | P2.3 | PLE, ATS, storage and reservation/release | IN_PROGRESS | P2.2 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md) | `feat/p2.3-ple-storage` | 1/5 체크 2-A 부분 구현 46/46 PASS; [체크 1](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-1-INPUT-REVIEW.md), PR #16 Draft |
+| [ ] | P2.3 | PLE, ATS, storage and reservation/release | IN_PROGRESS | P2.2 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md) | `feat/p2.3-ple-storage` | 1/5 체크 2-B 56/56 PASS, D-P23-06 BLOCKED; [근거](docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-B-PLE-SNAPSHOT-SCOPE.md), PR #16 Draft |
 | [ ] | P2.4 | Fake GB10 resource acceptance | TODO | P2.3 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md) | `test/p2.4-resource-acceptance` | Reserved |
 
 ## P3 예약 child (계획 작성 완료, 실제 착수 금지)

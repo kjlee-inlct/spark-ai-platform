@@ -47,6 +47,7 @@ import pathlib
 import pwd
 import re
 import shutil
+import stat
 import sys
 
 BLOB = re.compile(r"^[0-9a-f]{64}$")
@@ -58,19 +59,95 @@ OURS = ".qwen38-ple-copies"
 PLAIN = re.compile(r"/[A-Za-z0-9._/+@-]*")
 
 
-def table_files(snapshot: pathlib.Path) -> list[tuple[str, pathlib.Path]]:
-    """(the file's path in the snapshot, its blob), for every file holding a tensor of the table."""
-    index = snapshot / "model.safetensors.index.json"
-    weight_map = json.loads(index.read_text())["weight_map"]
+def repository_dir(cache: pathlib.Path, repo: str) -> pathlib.Path:
+    if not re.fullmatch(r"[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)?", repo) or any(
+            part in (".", "..") for part in repo.split("/")):
+        raise SystemExit(f"{repo!r} is not a repository name")
+    return cache / "hub" / ("models--" + repo.replace("/", "--"))
+
+
+def snapshot_dir(repo_dir: pathlib.Path, rev: str) -> pathlib.Path:
+    if not re.fullmatch(r"[A-Za-z0-9._+-]+", rev) or rev in (".", ".."):
+        raise SystemExit(f"{rev!r} is not a snapshot revision")
+    return repo_dir / "snapshots" / rev
+
+
+def snapshot_blob(snapshot: pathlib.Path, name: str, *, index=False, expected_sha=None) -> pathlib.Path | None:
+    """Read only the repository's own blob identity, allowing its shared-store backing file.
+
+    An entire repository can be a link to another disk. Resolve that root first, but keep
+    the repository blob basename (the Hub's hash), not the shared store's physical name.
+    Missing files have no blob; invalid paths are errors, not missing downloads.
+    """
+    if (not isinstance(name, str) or any(part in ("", ".", "..") for part in name.split("/"))
+            or "\\" in name or "\x00" in name):
+        raise SystemExit(f"{name!r} is not a snapshot relative path")
+    repo_dir = snapshot.parent.parent
+    repo_root = repo_dir.resolve()
+    root = repo_root / "snapshots" / snapshot.name
+    own = repo_root / "blobs"
+    if (repo_dir / "blobs").resolve() != own:
+        raise SystemExit(f"{repo_dir / 'blobs'} is outside its repository blob scope")
+    if snapshot.resolve() != root:
+        raise SystemExit(f"{snapshot} is outside its repository snapshot scope")
+    link = snapshot / name
+    if not link.parent.resolve().is_relative_to(root):
+        raise SystemExit(f"{link} is outside its snapshot relative path scope")
+    try:
+        entry = link.lstat()
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISLNK(entry.st_mode):
+        if index and stat.S_ISREG(entry.st_mode):  # unlike a shard
+            return link
+        raise SystemExit(f"{link} does not name a repository blob")
+    # Like registry._hop, look at the first link before resolving the blob itself.
+    hop = link.parent.resolve() / os.readlink(link)
+    allowed = re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", hop.name) if index else BLOB.fullmatch(hop.name)
+    if not allowed or hop.parent.resolve() != own:
+        raise SystemExit(f"{link} does not name a repository blob")
+    blob = own / hop.name
+    if expected_sha and blob.name != expected_sha:
+        raise SystemExit(f"{link} does not match the pinned sha256 {expected_sha}: fetch it again")
+    real = blob.resolve()
+    if real != blob:
+        shared = (repo_dir.parent / "blobs").resolve()
+        # Alzeo's shared store: hub/blobs/<two hex>/<hash>. Its hash may differ from
+        # the repository's SHA. The first hop above is the logical copy/mount identity.
+        if (real.parent.parent != shared or not re.fullmatch(r"[0-9a-f]{2}", real.parent.name)
+                or not BLOB.fullmatch(real.name)):
+            raise SystemExit(f"{blob} does not resolve within its repository or shared store")
+    try:
+        target = blob.stat()
+        reached = link.stat()
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(target.st_mode) or (target.st_dev, target.st_ino) != (reached.st_dev, reached.st_ino):
+        raise SystemExit(f"{link} does not reach its repository blob file")
+    return blob
+
+
+def table_files(snapshot: pathlib.Path, *, quiet_missing_index=False) -> list[tuple[str, pathlib.Path]]:
+    """(the file's path in the snapshot, its repository blob), for each table shard."""
+    index = snapshot_blob(snapshot, "model.safetensors.index.json", index=True)
+    if index is None:
+        if not quiet_missing_index:
+            print(f"no snapshot at {snapshot}: fetch the checkpoint first", file=sys.stderr)
+        sys.exit(2)
+    try:
+        weight_map = json.loads(index.read_text())["weight_map"]
+        if not isinstance(weight_map, dict) or any(not isinstance(f, str) for f in weight_map.values()):
+            raise ValueError("invalid weight_map")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(f"{index} has an invalid weight_map: {e}") from None
     names = sorted({f for t, f in weight_map.items() if ".ngram_embedding." in t})
     if not names:
         raise SystemExit(f"{index} names no n-gram table: is this the FP4-Local checkpoint?")
     out = []
     for name in names:
-        link = snapshot / name
-        blob = link.resolve()
-        if not blob.is_file() or not BLOB.match(blob.name):
-            print(f"{link} is not in the cache as a blob: fetch the checkpoint first", file=sys.stderr)
+        blob = snapshot_blob(snapshot, name)
+        if blob is None:
+            print(f"{snapshot / name} is not in the cache as a blob: fetch the checkpoint first", file=sys.stderr)
             sys.exit(2)
         out.append((name, blob))
     return out
@@ -91,9 +168,18 @@ def where(args, blobs_dir: pathlib.Path) -> pathlib.Path | None:
     if not PLAIN.fullmatch(args.dir or str(folder)):
         raise SystemExit(f"FLASH_LOCAL_PLE_DIR={folder}: the lane's unit cannot carry that path. Use an absolute"
                          " path of letters, digits and . _ / + @ - only, as for HF_CACHE.")
-    cache = pathlib.Path(args.hf_cache).resolve()
+    cache_path = pathlib.Path(os.path.abspath(args.hf_cache))
+    cache = cache_path.resolve()
+    roots = [cache, (cache_path / "hub" / "blobs").resolve()]
+    # An explicitly relocated repository is still cache data, not a copy folder.
+    if getattr(args, "repo", None):
+        roots.append(repository_dir(cache_path, args.repo).resolve())
+    if getattr(args, "replace", None):
+        roots.append(repository_dir(cache_path, args.replace[1]).resolve())
     resolved = folder.resolve()
-    if resolved == cache or cache in resolved.parents:
+    lexical = pathlib.Path(os.path.abspath(folder))
+    if lexical.is_relative_to(cache_path) or any(
+            lexical.is_relative_to(root) or resolved.is_relative_to(root) for root in roots):
         raise SystemExit(f"FLASH_LOCAL_PLE_DIR={folder} is inside the Hugging Face cache ({args.hf_cache}):"
                          " the copies go in a folder outside it, or FLASH_LOCAL_PLE_DIR=none reads the table"
                          " where the cache is")
@@ -173,25 +259,18 @@ def replacement(args):
     rblob, rrepo, rrev, rfile = args.replace
     if not BLOB.fullmatch(rblob):
         raise SystemExit(f"--replace: {rblob} is not a blob name (64 hexadecimal characters)")
-    rdir = pathlib.Path(args.hf_cache) / "hub" / ("models--" + rrepo.replace("/", "--"))
-    link = rdir / "snapshots" / rrev / rfile
-    if not link.is_file():
+    rdir = repository_dir(pathlib.Path(args.hf_cache), rrepo)
+    snapshot = snapshot_dir(rdir, rrev)
+    blob = snapshot_blob(snapshot, rfile, expected_sha=args.replace_sha256)
+    if blob is None:
         if args.replace_sha256 and args.action in ("mounts", "named"):
-            # not fetched yet, its sha256 pinned (--replace-sha256): where its Load puts it, the blob the Hub's cache
-            # names by that sha256. An update renders the unit before it (--units-only): rendered without it, the unit
-            # lacked nothing, and the update went on to the install whole and downloaded its 4.86 GB (proof of v1.61.0
-            # on the reference box, 2026-12-03, against the rule that an update downloads nothing large); named, the new unit lacks it
-            # (lanes.sh's unit_needs) and waits for the Load, which fetches it (mounts refuses: a copy is missing)
+            # Not fetched yet, its sha256 pinned (--replace-sha256): the unit names where its next Load
+            # puts the file. An update renders the unit before it (--units-only); without that mount,
+            # the unit lacked nothing and the update downloaded its 4.86 GB (proof of v1.61.0,
+            # 2026-12-03, against the rule that an update downloads nothing large).
             return rblob, rdir, (rdir / "blobs").resolve() / args.replace_sha256
         print(f"no {rfile} of {rrepo} @ {rrev[:12]} in {args.hf_cache}: fetch it first", file=sys.stderr)
         sys.exit(2)
-    blob = link.resolve()
-    # the cache may be reached through a link (on another disk: ~/.cache/huggingface -> /mnt/ssd/huggingface):
-    # the blob resolves past it, so the folder it must be in is resolved too (proof of v1.61.0, 2026-12-03)
-    if not blob.is_file() or not BLOB.fullmatch(blob.name) or (rdir / "blobs").resolve() not in blob.parents:
-        raise SystemExit(f"{link} does not resolve to a blob of {rrepo}'s cache: fetch it again")
-    if args.replace_sha256 and blob.name != args.replace_sha256:
-        raise SystemExit(f"{link} does not match the pinned sha256 {args.replace_sha256}: fetch it again")
     return rblob, rdir, blob
 
 
@@ -204,12 +283,13 @@ def room(args, repo_dir: pathlib.Path) -> None:
         print("the table is read where the cache is: no copy to make room for")
         return
     need = args.need_gb * 10 ** 9
-    snapshot = repo_dir / "snapshots" / args.rev
-    if (snapshot / "model.safetensors.index.json").is_file():
-        try:
-            need = sum(b.stat().st_size for _, b in table_files(snapshot) if not whole_copy(folder / b.name, b))
-        except SystemExit:
-            pass              # not whole yet: the table's size, as before the download
+    snapshot = snapshot_dir(repo_dir, args.rev)
+    try:
+        need = sum(b.stat().st_size for _, b in table_files(snapshot, quiet_missing_index=True) if not whole_copy(folder / b.name, b))
+    except SystemExit as e:
+        if e.code != 2:
+            raise
+        # Not downloaded yet: use the supplied estimate, not an invalid path as absence.
     free = shutil.disk_usage(existing(folder)).free
     if free < need + (1 << 30):
         raise SystemExit(f"{free // 10 ** 9} GB free under {folder}, and the copies of the n-gram table need about"
@@ -237,7 +317,8 @@ def main() -> None:
         raise SystemExit(f"--replace: {args.replace[0]} is not a blob name (64 hexadecimal characters)")
     if args.replace_sha256 and (not args.replace or not BLOB.fullmatch(args.replace_sha256)):
         raise SystemExit("--replace-sha256 takes the 64 hexadecimal characters of --replace's FILE, with --replace")
-    repo_dir = pathlib.Path(args.hf_cache) / "hub" / ("models--" + args.repo.replace("/", "--"))
+    repo_dir = repository_dir(pathlib.Path(args.hf_cache), args.repo)
+    snapshot = snapshot_dir(repo_dir, args.rev)
     if args.action == "check":
         # the folder chosen, refused before the installer keeps it for the runs after; no checkpoint needed
         if args.dir and args.dir != "none":
@@ -246,11 +327,6 @@ def main() -> None:
     if args.action == "room":
         room(args, repo_dir)
         return
-    snapshot = repo_dir / "snapshots" / args.rev
-    if not (snapshot / "model.safetensors.index.json").is_file():
-        print(f"no snapshot of {args.repo} @ {args.rev[:12]} in {args.hf_cache}: fetch the checkpoint first",
-              file=sys.stderr)
-        sys.exit(2)
     files = table_files(snapshot)
     rep = replacement(args)
     # (the blob mounted over, the blob served for it): the replaced one is the other repository's file

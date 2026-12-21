@@ -81,6 +81,105 @@ class TableFiles(unittest.TestCase):
         got = [b.name for _, b in mod.table_files(self.cache.snap)]
         self.assertEqual(got, self.cache.table)
 
+    def test_index_rejects_absolute_and_parent_relative_shard_names(self):
+        index = self.cache.snap / "model.safetensors.index.json"
+        weight_map = json.loads(index.read_text())["weight_map"]
+        tensor = next(t for t in weight_map if ".ngram_embedding." in t)
+        outside = self.d / ("a" * 64)
+        outside.write_bytes(b"not a checkpoint shard")
+        folder = self.d / "copies"
+        for name in (str(outside), os.path.relpath(outside, self.cache.snap)):
+            with self.subTest(name=name):
+                weight_map[tensor] = name
+                index.write_text(json.dumps({"weight_map": weight_map}))
+                for action in ("plan", "named", "room"):
+                    r = self.run_it(action, "--dir", str(folder))
+                    self.assertNotEqual(r.returncode, 0, r.stdout)
+                    self.assertNotEqual(r.returncode, 2, r.stderr)
+                    self.assertEqual(r.stdout, "")
+                    self.assertIn("snapshot relative path", r.stderr)
+                self.assertFalse(folder.exists())
+
+    def test_snapshot_link_to_another_repository_is_not_a_table_blob(self):
+        name = next(n for n, sha in self.cache.files.items() if sha == self.cache.table[0])
+        link = self.cache.snap / name
+        outside = self.cache.root / "hub" / "models--other--model" / "blobs" / self.cache.table[0]
+        outside.parent.mkdir(parents=True)
+        outside.write_bytes(b"foreign")
+        link.unlink()
+        link.symlink_to(outside)
+        r = self.run_it("named", "--dir", str(self.d / "copies"))
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertNotEqual(r.returncode, 2)
+        self.assertIn("repository blob", r.stderr)
+
+    def test_repository_blob_cannot_point_outside_the_shared_store(self):
+        alias = self.cache.blobs / self.cache.table[0]
+        outside = self.d / alias.name
+        alias.rename(outside)
+        alias.symlink_to(outside)
+        r = self.run_it("plan")
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertIn("shared store", r.stderr)
+
+    def test_index_symlink_outside_the_repository_is_refused(self):
+        index = self.cache.snap / "model.safetensors.index.json"
+        outside = self.d / "index.json"
+        index.rename(outside)
+        index.symlink_to(outside)
+        r = self.run_it("plan")
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertIn("repository blob", r.stderr)
+
+    def test_shared_store_retains_the_repository_blob_name_for_copy_and_mount(self):
+        alias = self.cache.blobs / self.cache.table[0]
+        shared = self.cache.root / "hub" / "blobs" / "11" / ("1" * 64)
+        shared.parent.mkdir(parents=True)
+        alias.rename(shared)
+        alias.symlink_to(shared)
+        folder = self.d / "copies"
+        r = self.run_it("copy", "--dir", str(folder))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual((folder / alias.name).read_bytes(), shared.read_bytes())
+        self.assertFalse((folder / shared.name).exists())
+        r = self.run_it("mounts", "--dir", str(folder))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"-v {folder / alias.name}:/root/.cache/huggingface/hub/{HUB}/blobs/{alias.name}:ro", r.stdout)
+
+    def test_relocated_repository_and_repository_index_blob_are_supported(self):
+        index = self.cache.snap / "model.safetensors.index.json"
+        index_blob = self.cache.blobs / ("a" * 40)
+        index.rename(index_blob)
+        index.symlink_to(os.path.relpath(index_blob, index.parent))
+        repo = self.cache.blobs.parent
+        relocated = self.d / "another-disk"
+        repo.rename(relocated)
+        repo.symlink_to(relocated, target_is_directory=True)
+        r = self.run_it("plan", "--dir", str(self.d / "copies"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("copies: 2 files", r.stdout)
+
+    def test_missing_snapshot_link_is_not_rescued_by_an_existing_blob_name(self):
+        name = next(n for n, sha in self.cache.files.items() if sha == self.cache.table[0])
+        link = self.cache.snap / name
+        link.unlink()
+        # Normalizing away a missing parent is not evidence that the actual link works.
+        link.symlink_to(self.cache.blobs.parent / "missing-parent" / ".." / "blobs" / self.cache.table[0])
+        r = self.run_it("plan")
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("fetch the checkpoint first", r.stderr)
+
+    def test_copy_folder_cannot_point_into_a_relocated_repository(self):
+        repo = self.cache.blobs.parent
+        relocated = self.d / "another-disk"
+        repo.rename(relocated)
+        repo.symlink_to(relocated, target_is_directory=True)
+        for folder in (repo / "blobs", relocated / "blobs"):
+            with self.subTest(folder=folder):
+                r = self.run_it("check", "--dir", str(folder))
+                self.assertNotEqual(r.returncode, 0, r.stdout)
+                self.assertIn("inside the Hugging Face cache", r.stderr)
+
     def test_a_cache_on_the_home_directorys_disk_is_read_in_place(self):
         r = self.run_it("plan")
         self.assertEqual(r.returncode, 0, r.stderr)

@@ -931,6 +931,32 @@ class TheHeadNotFetchedYetWaitsForTheLoad(unittest.TestCase):
                 legacy = subprocess.run(command + [action], capture_output=True, text=True, timeout=60)
                 self.assertEqual((legacy.returncode, legacy.stdout), (0, good.stdout), legacy.stderr)
 
+    def test_shared_replacement_keeps_the_pinned_repository_name(self):
+        shutil.move(self.kept, self.mtp)
+        alias = self.mtp / "blobs" / MTP_SHA
+        shared = self.box.hf / "hub" / "blobs" / "11" / ("1" * 64)
+        shared.parent.mkdir(parents=True)
+        alias.rename(shared)
+        alias.symlink_to(shared)
+        command = [sys.executable, "-I", str(REPO / "lanes/ple-table.py"), str(self.box.hf),
+                   PINS["FLASH_LOCAL_REPO"], PINS["FLASH_LOCAL_REV"], "--home", str(self.box.home),
+                   "--dir", "none", "--replace", MTP_BLOB, PINS["FLASH_LOCAL_MTP_REPO"],
+                   PINS["FLASH_LOCAL_MTP_REV"], PINS["FLASH_LOCAL_MTP_FILE"], "--replace-sha256", MTP_SHA]
+        r = subprocess.run(command + ["mounts"], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"-v {alias}:/root/.cache/huggingface/hub/{HUB}/blobs/{MTP_BLOB}:ro", r.stdout)
+
+    def test_missing_replacement_with_escaping_path_is_not_named(self):
+        command = [sys.executable, "-I", str(REPO / "lanes/ple-table.py"), str(self.box.hf),
+                   PINS["FLASH_LOCAL_REPO"], PINS["FLASH_LOCAL_REV"], "--home", str(self.box.home),
+                   "--dir", "none", "--replace", MTP_BLOB, PINS["FLASH_LOCAL_MTP_REPO"],
+                   PINS["FLASH_LOCAL_MTP_REV"], "../missing.bin", "--replace-sha256", MTP_SHA, "named"]
+        r = subprocess.run(command, capture_output=True, text=True, timeout=60)
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertNotEqual(r.returncode, 2)
+        self.assertEqual(r.stdout, "")
+        self.assertIn("snapshot relative path", r.stderr)
+
     def test_a_copy_is_never_made_of_a_file_not_fetched(self):
         r = subprocess.run([sys.executable, "-I", str(REPO / "lanes/ple-table.py"), str(self.box.hf), PINS["FLASH_LOCAL_REPO"],
                             PINS["FLASH_LOCAL_REV"], "--home", str(self.box.home), "--dir", str(self.box.t / "copies"),

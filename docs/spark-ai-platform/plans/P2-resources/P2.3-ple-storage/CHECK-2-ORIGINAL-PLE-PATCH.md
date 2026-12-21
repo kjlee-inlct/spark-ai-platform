@@ -22,3 +22,5 @@
 - 나머지 PS/RL variant, 전체 CPU/coverage/fuzz, 실제 GB10/모델/운영 NOT_RUN. D-P23-01/02의 좁은 source regression만 완료, 체크 2 전체 미수용. 다음 D-P23-03 및 ATS/PLE capability/manifest/observed scope와 logical/allocated/resident 계약의 실제 경계. D-P23-04/05 이후 체크 3; 체크 4/5 순서 유지.
 
 로컬 현 변경: `git diff --cached --check`, `python3 tools/platform_ci.py` 1481 추적 경로, `python3 tools/platform_ci.py --syntax --base be3d51d89127201d07f12b0dfba8b05544e43aac`, layout 8/8 및 policy 9/9 PASS.
+
+2026-12-21 실제 head 110410c6278bbccebb35957d9167bf3a2837ba27 / CI 50695184143 SUCCESS. [2-B 후속](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md).

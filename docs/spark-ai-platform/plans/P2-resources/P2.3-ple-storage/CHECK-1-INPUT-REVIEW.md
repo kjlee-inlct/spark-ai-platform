@@ -67,3 +67,5 @@ D-P23-01~05는 이 Task의 발견 사항 ID이며 별도 신규 Phase/독립 관
 체크 1은 비교 및 수정 범위 확정 완료, 소스 변경/제품 시험은 체크 2 이후다. 새 head CI는 원격 반영 후 확인한다.
 
 문서 검증: staging 이전 추적 경로 검사가 신규 링크를 인식하지 못해 실패, 신규 문서를 index에 등록한 후 `python3 tools/platform_ci.py` 1480 추적 경로 PASS. `python3 tests/test_layout.py` 8/8, `python3 tests/test_platform_ci.py` 9/9 PASS, `git diff --cached --check` PASS. 제품 시험과 별도.
+
+2026-12-21 D-P23-03 [2-B 후속](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md): 정적 snapshot/shared scope 부분 수용; 신규 D-P23-06 (기존 임시 파일/manifest writer 취약 경계) 재현/BLOCKED, 체크 2 종료 전 보강.
