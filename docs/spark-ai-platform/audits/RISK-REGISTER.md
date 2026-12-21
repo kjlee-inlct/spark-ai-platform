@@ -140,3 +140,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-21 D-P23-04 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) 공통 helper floor/UNKNOWN 및 device 보수 합산 부분 SOURCE_VERIFIED; 독립 caller/vlane_room, apparent/cached/PLE size-only, 실제 quota/inode/partial/refs 및 admission/release 위험 REVIEW/BLOCKED 유지.
 
 2026-12-21 D-P23-04 [3-C1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) vLLM 최소 및 UNKNOWN, Switch 공유 floor, ckpt 명시 0 부분 SOURCE_VERIFIED. UNKNOWN 기존 fallback/독립 installer 및 Video/cache/partial/refs/실제 quota/inode REVIEW/BLOCKED.
+
+2026-12-21 D-P23-10 [3-C1 정정](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): 기존 Switch df -BG sub-GiB/negative/failed-stdout 거부 결함 3 XFAIL, Legacy Catalog exact pin 충돌 FAIL 및 원본 복구, H/BLOCKED. 명시 pin 처분 후 최소 patch 및 무 XFAIL 재검증 필요.

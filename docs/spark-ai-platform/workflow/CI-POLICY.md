@@ -31,3 +31,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-21 독립 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) 공유 가용량 및 원본 caller 62건을 platform-ci에 한 단계 추가, 기존 필수/실패/XFAIL 및 P9 전체/실기 경계 유지.
 
 2026-12-21 독립 [3-C1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) 기존 공통 디스크 단계 62→122건 확대(신규·기존 vLLM, Switch, ckpt-fetch, 준비 회귀), 기존 필수/실패/XFAIL 및 P9 경계 유지.
+
+2026-12-21 [3-C1 정정](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): CI 50731864683 FAIL(LegacyCatalog reference Switch blob). 검증 규칙 유지/원본 byte exact 복구. 해당 단계 121 PASS 및 신규 3 XFAIL(기존 성공 검증 약화 없음), D-P23-10 BLOCKED 및 기존 D-P23-08 XFAIL 2 유지.

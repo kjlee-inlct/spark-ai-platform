@@ -21,3 +21,5 @@
 2026-12-21 3-A head 1c15c95c3412b378a2157475495114d06879c2a9 / CI 50721226379 SUCCESS 32/32, 2 SKIPPED. 독립 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) RED 17 subtest failures, GREEN 62 PASS + 추가 좁은 회귀 40 PASS, 기존 Vector 최초 x86 환경 FAIL 이력 및 fixture 보강 기록. D-P23-04 공유 가용량·장치합계 보강, 1/5 및 Merge 차단 유지; 다음 3-C 독립 caller/cached/partial/refs.
 
 2026-12-21 3-B head dae60fa1e74f120db4250b33104b0d547243ed3c / CI 50730692465 SUCCESS 33/33, 2 SKIPPED. 독립 [3-C1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) RED 10 failures, GREEN 관련 122 + 추가 29 = 151 PASS. vLLM 동일 장치/UNKNOWN, Switch 공유 helper 및 ckpt 명시 0, 1/5 및 Merge 차단 유지; 다음 3-C2.
+
+2026-12-21 3-C1 제출 head cfb9b25f147e23eef226b1d3710fadb4c71a6a18 / CI 50731864683 FAIL: LegacyCatalogTests.test_reference_blobs Switch 고정 1/44 재현. [정정](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21) Switch byte exact 원복, 121 PASS/3 XFAIL + 추가 29 PASS, Legacy 56 PASS; D-P23-10 BLOCKED, vLLM/ckpt 0 보강 유지. 1/5 및 Merge 차단, 다음 독립 3-C2.
