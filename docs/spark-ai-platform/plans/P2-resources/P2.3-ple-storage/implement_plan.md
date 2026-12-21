@@ -1,6 +1,6 @@
 # P2.3 — PLE·ATS·Storage 및 예약/반환 계약
 
-상태 IN_PROGRESS 1/5 (SOURCE_ONLY, [체크 1 원문 비교](CHECK-1-INPUT-REVIEW.md)); 기존 P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. PR #16 Draft 실제 생성; 체크 1 완료, 제품/fixture/실기 NOT_RUN. 체크 2-A [원본 PLE 경로·교체 pin 최소 패치](CHECK-2-ORIGINAL-PLE-PATCH.md) 46/46 PASS; [체크 2-B snapshot/shared scope](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) 56/56 PASS, D-P23-06 BLOCKED, 2~5 미완료.
+상태 IN_PROGRESS 1/5 (SOURCE_ONLY, [체크 1 원문 비교](CHECK-1-INPUT-REVIEW.md)); 기존 P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. PR #16 Draft 실제 생성; 체크 1 완료, 제품/fixture/실기 NOT_RUN. 체크 2-A [원본 PLE 경로·교체 pin 최소 패치](CHECK-2-ORIGINAL-PLE-PATCH.md) 46/46 PASS; [체크 2-B snapshot/shared scope](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) 56/56 PASS; [2-C writer](CHECK-2-C-PLE-WRITER-BOUNDARY.md) 62/62 PASS, 2~5 미완료.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [P2.1](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [F01/F02/F11](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md).
@@ -36,7 +36,7 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 | 신규 | tests/unit/test_ple_policy.py, test_storage_accounting.py, test_artifact_identity.py, test_reservation.py, test_release.py; tests/contract/test_resource_admission_contract.py; tests/fixtures/p2/storage 및 tests/fixtures/p2/reservations |
 | 문서 | 관련 SA/위험/F01/F02/F11 및 P3.1~3.3/P5/P8 소비 계약, 시험 이관 register |
 - [x] 최신 P2.1/2.2 소스/CI 및 type/ownership/revision/estimate/plan/clock 확인, SA-04/05/01/02 및 F01/F02/F11·권리·원본 delta 대조. [실제 근거](CHECK-1-INPUT-REVIEW.md).
-- [ ] scoped path/manifest/inventory reader 계약, capability 검증과 PLE 전략·read-only 계획, logical/allocated/resident 분리. [2-A](CHECK-2-ORIGINAL-PLE-PATCH.md), [2-B](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) scope 부분 완료; D-P23-06 writer 및 capability/manifest/관측 미완료.
+- [ ] scoped path/manifest/inventory reader 계약, capability 검증과 PLE 전략·read-only 계획, logical/allocated/resident 분리. [2-A](CHECK-2-ORIGINAL-PLE-PATCH.md), [2-B](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) scope 및 [2-C writer](CHECK-2-C-PLE-WRITER-BOUNDARY.md) 정적 alias 보강; capability/manifest/관측 미완료.
 - [ ] FS별 disk/inode/quota 및 image/cache/staging/rewrite budget, partial/unknown/duplicates/refs 보호, no cleanup credit.
 - [ ] read-only reservation view와 memory/storage 합성 proposal, pure CAS preconditions/transition 및 bounded stable release evaluator, P3/P5/P8 책임 대조.
 - [ ] 시험 자산 및 핵심 필수 검사, 전체 PS/RL 명세 P9 이관, SA 마감, 실제 결과·미확인·차단/권리, 동일 PR 종료 상태/검토/CI 및 통합 확인 후 P2.4.

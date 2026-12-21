@@ -128,3 +128,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-20 SA04-F02/F09 [Proxy 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md): malformed/expired pool/window 보강, [감지된 무효화 후 generation race](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#6-후속-in-flight-세대-경계) 보강, [TensorFold 관측 경계](../plans/P2-resources/P2.2-memory-policy/CHECK-3-ORIGINAL-PROXY-POOL.md#7-후속-tensorfold-관측-경계) 보강, 기타 generation/GB10·P2.3/P3 반환 미검증, REVIEW 유지.
 
 2026-12-21 SA04-F04/F05/F12/F13/F14 연계 [P2.3 체크 2-B](../plans/P2-resources/P2.3-ple-storage/CHECK-2-B-PLE-SNAPSHOT-SCOPE.md): D-P23-03 source 경계 일부 보강, D-P23-06 임시 파일/manifest writer 외부 sentinel 변경 재현 H/BLOCKED, P2.3 체크 2 종료 전 최소 보강, 경합/owner/실기 REVIEW 유지.
+
+2026-12-21 D-P23-06 [2-C](../plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md) 정적 alias source 회귀 PASS, 실제 root/동시 writer/reader lease REVIEW/BLOCKED 유지(SA04-F05/F13).

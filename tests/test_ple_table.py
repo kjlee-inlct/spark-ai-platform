@@ -242,6 +242,93 @@ class TableFiles(unittest.TestCase):
         self.assertFalse((folder / self.cache.table[1]).exists())
         self.assertFalse((folder / (self.cache.table[1] + ".part")).exists())
 
+    def test_copy_and_manifest_part_aliases_are_refused_before_writing(self):
+        for slot in (self.cache.table[0] + ".part", ".qwen38-ple-copies.part"):
+            for kind in ("symlink", "hardlink"):
+                with self.subTest(slot=slot, kind=kind):
+                    folder = self.d / (slot + "-" + kind)
+                    folder.mkdir()
+                    sentinel = self.d / (folder.name + "-sentinel")
+                    original = b"outside the copy folder"
+                    sentinel.write_bytes(original)
+                    part = folder / slot
+                    if kind == "symlink":
+                        part.symlink_to(sentinel)
+                    else:
+                        os.link(sentinel, part)
+                    r = self.run_it("copy", "--dir", str(folder))
+                    self.assertNotEqual(r.returncode, 0, r.stdout)
+                    self.assertEqual(sentinel.read_bytes(), original)
+                    self.assertEqual(set(folder.iterdir()), {part})
+
+    def test_existing_manifest_alias_is_not_a_list_of_owned_copies(self):
+        folder = self.d / "copies"
+        folder.mkdir()
+        sentinel = self.d / "outside-manifest"
+        unrelated = "1" * 64
+        sentinel.write_text(unrelated + "\n")
+        (folder / unrelated).write_bytes(b"not a table copy")
+        (folder / ".qwen38-ple-copies").symlink_to(sentinel)
+        r = self.run_it("copy", "--dir", str(folder))
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertEqual((folder / unrelated).read_bytes(), b"not a table copy")
+        self.assertEqual(sentinel.read_text(), unrelated + "\n")
+
+    def test_existing_copy_alias_is_not_a_whole_copy(self):
+        for kind in ("symlink", "hardlink"):
+            with self.subTest(kind=kind):
+                folder = self.d / kind
+                folder.mkdir()
+                sha = self.cache.table[0]
+                sentinel = self.d / ("outside-" + kind)
+                sentinel.write_bytes((self.cache.blobs / sha).read_bytes())
+                dest = folder / sha
+                if kind == "symlink":
+                    dest.symlink_to(sentinel)
+                else:
+                    os.link(sentinel, dest)
+                for action in ("plan", "mounts", "named", "copy"):
+                    r = self.run_it(action, "--dir", str(folder))
+                    self.assertNotEqual(r.returncode, 0, r.stdout)
+                    self.assertEqual(sentinel.read_bytes(), (self.cache.blobs / sha).read_bytes())
+
+    def test_open_owned_refuses_an_alias_even_without_the_slot_preflight(self):
+        mod = load()
+        sentinel = self.d / "sentinel"
+        sentinel.write_bytes(b"unchanged")
+        symlink = self.d / "symlink.part"
+        hardlink = self.d / "hardlink.part"
+        symlink.symlink_to(sentinel)
+        os.link(sentinel, hardlink)
+        for path in (symlink, hardlink):
+            with self.subTest(path=path):
+                with self.assertRaises(SystemExit):
+                    mod.open_owned(path, write=True)
+                self.assertEqual(sentinel.read_bytes(), b"unchanged")
+
+    def test_open_slot_recheck_detects_a_replaced_name(self):
+        mod = load()
+        part = self.d / "copy.part"
+        with mod.open_owned(part, write=True) as f:
+            f.write(b"original")
+            f.flush()
+            part.rename(self.d / "old.part")
+            part.write_bytes(b"replacement")
+            with self.assertRaisesRegex(SystemExit, "changed while it was open"):
+                mod.check_open_slot(part, f)
+        self.assertEqual(part.read_bytes(), b"replacement")
+
+    def test_an_interrupted_regular_part_is_replaced_by_a_whole_copy(self):
+        folder = self.d / "copies"
+        folder.mkdir()
+        sha = self.cache.table[0]
+        part = folder / (sha + ".part")
+        part.write_bytes(b"interrupted")
+        r = self.run_it("copy", "--dir", str(folder))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(part.exists())
+        self.assertEqual((folder / sha).read_bytes(), (self.cache.blobs / sha).read_bytes())
+
     def test_a_copy_that_changed_since_is_made_again(self):
         folder = self.d / "copies"
         self.assertEqual(self.run_it("copy", "--dir", str(folder)).returncode, 0)

@@ -186,26 +186,84 @@ def where(args, blobs_dir: pathlib.Path) -> pathlib.Path | None:
     return folder
 
 
+def check_slot(path: pathlib.Path, *, owner=False, directory_ok=False):
+    """A copy/manifest slot is a regular file, not an alias to someone else's file."""
+    try:
+        st = path.lstat()
+    except FileNotFoundError:
+        return None
+    if directory_ok and stat.S_ISDIR(st.st_mode):
+        return None  # Docker may have made a directory for a missing copy
+    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or (owner and st.st_uid != os.getuid()):
+        raise SystemExit(f"{path} is not a regular, single-link copy/manifest file owned as required")
+    return st
+
+
+def open_owned(path: pathlib.Path, *, write=False):
+    """Open without following a final symlink or truncating before the fd is checked."""
+    flags = os.O_NOFOLLOW | os.O_NONBLOCK
+    flags |= (os.O_RDWR | os.O_CREAT) if write else os.O_RDONLY
+    try:
+        fd = os.open(path, flags, 0o666)
+    except FileNotFoundError:
+        if not write:
+            return None
+        raise
+    except OSError as e:
+        raise SystemExit(f"{path} could not be opened safely: {e.strerror}") from None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or st.st_uid != os.getuid():
+            raise SystemExit(f"{path} is not a regular, single-link file owned by this user")
+        f = os.fdopen(fd, "r+b" if write else "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+    return f
+
+
+def check_open_slot(path: pathlib.Path, f) -> None:
+    current = check_slot(path, owner=True)
+    opened = os.fstat(f.fileno())
+    if current is None or (current.st_dev, current.st_ino) != (opened.st_dev, opened.st_ino):
+        raise SystemExit(f"{path} changed while it was open")
+
+
 def kept(folder: pathlib.Path) -> set[str]:
     """The names of the copies this tool keeps in the folder."""
-    try:
-        return {n for n in (folder / OURS).read_text().split() if BLOB.match(n)}
-    except OSError:
+    f = open_owned(folder / OURS)
+    if f is None:
         return set()
+    with f:
+        try:
+            names = f.read().decode("utf-8").split()
+        except UnicodeError:
+            raise SystemExit(f"{folder / OURS} is not a valid copy list") from None
+        check_open_slot(folder / OURS, f)
+        return {n for n in names if BLOB.fullmatch(n)}
 
 
 def keep_list(folder: pathlib.Path, names: set[str]) -> None:
     part = folder / (OURS + ".part")
-    part.write_text("".join(n + "\n" for n in sorted(names)))
-    part.rename(folder / OURS)
+    with open_owned(part, write=True) as f:
+        f.truncate(0)
+        f.write("".join(n + "\n" for n in sorted(names)).encode("utf-8"))
+        f.flush()
+        check_open_slot(part, f)
+        check_slot(folder / OURS, owner=True)
+        part.rename(folder / OURS)
+
+
+def file_sha256(f) -> str:
+    h = hashlib.sha256()
+    for chunk in iter(lambda: f.read(1 << 24), b""):
+        h.update(chunk)
+    return h.hexdigest()
 
 
 def sha256(path: pathlib.Path) -> str:
-    h = hashlib.sha256()
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 24), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        return file_sha256(f)
 
 
 def existing(path: pathlib.Path) -> pathlib.Path:
@@ -219,7 +277,8 @@ def whole_copy(copy: pathlib.Path, blob: pathlib.Path) -> bool:
     check refuses at every start, or one cut short, was taken for there and mounted (found in
     review, 2026-10-20); its sha256 is the copy's own check, too slow for a mount line."""
     try:
-        return copy.is_file() and copy.stat().st_size == blob.stat().st_size
+        st = check_slot(copy, directory_ok=True)
+        return st is not None and st.st_size == blob.stat().st_size
     except OSError:
         return False
 
@@ -361,6 +420,12 @@ def main() -> None:
     writable_folder(folder)
     keep = {src.name for _, src in serving}
     ours = kept(folder)
+    # Check every existing slot before changing even the manifest. An interrupted regular
+    # .part can be rewritten; a link, shared inode or foreign file cannot.
+    check_slot(folder / (OURS + ".part"), owner=True)
+    for sha in keep | ours:
+        check_slot(folder / sha, owner=True, directory_ok=True)
+        check_slot(folder / (sha + ".part"), owner=True)
     for (name, _), (_, src) in zip(files, serving):
         dest = folder / src.name
         # A start of v1.37.0 with this copy missing made Docker create a folder in its place, owned by
@@ -382,25 +447,39 @@ def main() -> None:
         keep_list(folder, ours)
         # a copy already there is checked again (15 s for the seven on the reference box): one that
         # changed since would feed the model wrong embeddings without a single error
-        if dest.is_file() and dest.stat().st_size == src.stat().st_size and sha256(dest) == src.name:
-            continue
+        current = open_owned(dest)
+        if current is not None:
+            with current:
+                matches = (os.fstat(current.fileno()).st_size == src.stat().st_size
+                           and file_sha256(current) == src.name)
+                check_open_slot(dest, current)
+            if matches:
+                continue
         part = folder / (src.name + ".part")
         free = shutil.disk_usage(folder).free
         if free < src.stat().st_size + (1 << 30):
             raise SystemExit(f"{free // 10**9} GB free under {folder}, {name} needs {src.stat().st_size // 10**9 + 1} GB:"
                              " free some space, or set FLASH_LOCAL_PLE_DIR")
         print(f"copying {name} ({src.stat().st_size / 10**9:.1f} GB) into {folder}", flush=True)
-        shutil.copyfile(src, part)
-        # on the disk before it takes its name, the folder's entry too: a power cut (this box has had
-        # them) could leave a renamed copy empty or cut short, which a start then read (found in
-        # review, 2026-10-20)
-        with open(part, "rb") as f:
+        # Write and verify the same checked descriptor. A fixed .part may be from an
+        # interrupted copy, but never follow an alias or truncate a shared inode.
+        with open_owned(part, write=True) as f:
+            f.truncate(0)
+            with src.open("rb") as source:
+                shutil.copyfileobj(source, f, length=1 << 24)
+            # on the disk before it takes its name, the folder's entry too: a power cut
+            # could leave a renamed copy empty or cut short (review, 2026-10-20)
+            f.flush()
             os.fsync(f.fileno())
-        if sha256(part) != src.name:
-            part.unlink()
-            raise SystemExit(f"the copy of {name} does not match its sha256: the cache's file may be damaged"
-                             " (fetch it again), or the disk of the copy is failing")
-        part.rename(dest)
+            f.seek(0)
+            matches = file_sha256(f) == src.name
+            check_open_slot(part, f)
+            if not matches:
+                part.unlink()
+                raise SystemExit(f"the copy of {name} does not match its sha256: the cache's file may be damaged"
+                                 " (fetch it again), or the disk of the copy is failing")
+            check_slot(dest, owner=True)
+            part.rename(dest)
         fd = os.open(folder, os.O_RDONLY)
         try:
             os.fsync(fd)
@@ -408,7 +487,7 @@ def main() -> None:
             os.close(fd)
     for stale in sorted(ours - keep):
         for p in (folder / stale, folder / (stale + ".part")):
-            if p.is_file():
+            if check_slot(p, owner=True, directory_ok=True) is not None:
                 p.unlink()
                 print(f"removed {p.name[:12]}..., a copy no file of this table names any more")
     keep_list(folder, keep)

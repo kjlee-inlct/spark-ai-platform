@@ -30,3 +30,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-21 [체크 2-A 원본 패치](CHECK-2-ORIGINAL-PLE-PATCH.md): 기존 선택/복사/명시 pin 경계의 필요한 부분만 보강했다. 이 문서의 proposed API는 구현/등록 완료가 아니며 자동 admission 및 전체 scoped inventory/manifest/residency evidence는 미완료. 기존 size-only mount와 legacy ATS fallback은 새 검증 증명 아님.
 
 2026-12-21 [2-B](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) snapshot/index 첫 hop, 논리 blob vs shared backing, relocated repo 보호를 기존 경로에서 보강. D-P23-06 writer 결함 재현으로 BLOCKED, root/owner/freshness/실제 mount 및 hash/상주 승인 증명 미완료.
+
+2026-12-21 [2-C](CHECK-2-C-PLE-WRITER-BOUNDARY.md): 기존 writer 정적 alias 보강, 전체 ownership/root handle/동시성 및 자동 mutation BLOCKED 유지.

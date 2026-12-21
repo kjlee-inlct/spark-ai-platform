@@ -38,3 +38,5 @@
 - 체크 2 전체 미완료 1/5. 다음 D-P23-06 및 capability/manifest/관측 경계, D-P23-04/05 체크 3, 이후 4~5 순서 유지.
 
 로컬 최종 검증: 문서/Task/경로 1482 PASS, 변경 문법 21개 대상 PASS, layout 8/8, policy 9/9, git diff --cached --check PASS.
+
+2026-12-21 입력 2-B head f670811980a7ae7eaa62cbc829e00a022fda8ee8 / CI 50705742026 SUCCESS. D-P23-06 [2-C 실제 보강](CHECK-2-C-PLE-WRITER-BOUNDARY.md) 정적 alias SOURCE_VERIFIED; 경합/운영 미확인 유지. 위 BLOCKED는 당시 기록.

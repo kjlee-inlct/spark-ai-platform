@@ -19,3 +19,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-21 P2.3 체크 2-A: 기존 PLE copy/path 및 명시 artifact pin 회귀 보존을 위해 policy에 기존 격리 `tests/test_ple_table.py`와 `tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad` (26건) 한 단계 추가. [관련 시험 근거](../plans/P2-resources/P2.3-ple-storage/CHECK-2-ORIGINAL-PLE-PATCH.md). 전체 CPU/실기 인증 요구를 추가하지 않으며 기존 필수 검사 유지.
 
 2026-12-21 P2.3 체크 2-B: 기존 PLE step의 test file/class 자체에 10개 관련 회귀 추가(29+7=36건, workflow 변경 없음); [검증 근거](../plans/P2-resources/P2.3-ple-storage/CHECK-2-B-PLE-SNAPSHOT-SCOPE.md). 새로운 전체/실기 게이트 없음.
+
+2026-12-21 2-C 기존 PLE 검증에 6개 회귀 추가(35+7=42), workflow·기존 게이트 유지. [2-C](../plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md).
