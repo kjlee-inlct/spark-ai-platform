@@ -403,6 +403,51 @@ class Room(unittest.TestCase):
         rc, out, err, calls = self.tree().run("--offline-first", "--allow", "*-00002-of-*.safetensors", "--free-gb", "15")
         self.assertEqual(rc, 0, err)
 
+    def test_invalid_final_blob_length_gives_no_room_credit(self):
+        # The progress display can count a capped number, but a too short or oversized
+        # final file is not the expected blob. Do not count it as reusable capacity.
+        for size in (19 * 10**9, 21 * 10**9):
+            with self.subTest(size=size):
+                b = self.tree(held=[("a" * 64, size), ("b" * 64, 14 * 10**9)])
+                rc, out, err, calls = b.run("--offline-first", "--free-gb", "2")
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("needs about 21 GB more", err)
+                self.assertEqual([c["local"] for c in calls], [True])
+
+    def test_invalid_partial_is_not_credited_by_room(self):
+        for suffix, size in ((".garbage.incomplete", 19 * 10**9),
+                             (".deadbeef.incomplete", 20 * 10**9),
+                             (".incomplete", 21 * 10**9)):
+            with self.subTest(suffix=suffix, size=size):
+                b = self.tree(held=[("a" * 64 + suffix, size), ("b" * 64, 14 * 10**9)])
+                rc, out, err, calls = b.run("--offline-first", "--free-gb", "2")
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("needs about 21 GB more", err)
+                self.assertEqual([c["local"] for c in calls], [True])
+
+    def test_shared_store_blob_with_a_different_physical_name_is_reused(self):
+        b = self.tree(held=[("b" * 64, 14 * 10**9)])
+        shared = b.cache.parent / "blobs" / "de" / ("d" * 64)
+        shared.parent.mkdir(parents=True)
+        with shared.open("wb") as f:
+            f.truncate(20 * 10**9)
+        (b.cache / "blobs" / ("a" * 64)).symlink_to(shared)
+        rc, out, err, calls = b.run("--offline-first", "--free-gb", "2")
+        self.assertEqual(rc, 0, err)
+
+    def test_foreign_blob_and_partial_aliases_give_no_room_credit(self):
+        for suffix in ("", ".deadbeef.incomplete"):
+            with self.subTest(suffix=suffix):
+                b = self.tree(held=[("b" * 64, 14 * 10**9)])
+                foreign = b.d / "foreign"
+                with foreign.open("wb") as f:
+                    f.truncate(20 * 10**9 if not suffix else 19 * 10**9)
+                (b.cache / "blobs" / ("a" * 64 + suffix)).symlink_to(foreign)
+                rc, out, err, calls = b.run("--offline-first", "--free-gb", "2")
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("needs about 21 GB more", err)
+                self.assertEqual([c["local"] for c in calls], [True])
+
     def test_a_partial_blob_comes_off_what_is_asked(self):
         b = self.tree(held=[("a" * 64 + ".1a2b3c4d.incomplete", 19 * 10**9), ("b" * 64, 14 * 10**9)])
         rc, out, err, calls = b.run("--offline-first", "--free-gb", "1")

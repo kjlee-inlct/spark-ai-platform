@@ -94,6 +94,11 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_prepare_load_wait.py
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_embed_lane.py' -k ItsFirstLoad
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_clipstral_lane.py' -k ItsFirstLoad
+      - name: 원본 HF Revision 캐시 진행률 및 Fetch 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_hf_progress.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_one_fetch.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_xet_retry.py
       - name: 원본 Image H3 Video Speech 설치 디스크 경계 회귀시험
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_lane_install_paths.py TheSpaceWhereItLands SharedInstallerDiskPreflight

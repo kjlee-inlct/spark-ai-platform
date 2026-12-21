@@ -112,3 +112,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-21 P2.3 준비: CURRENT 갱신 후보 16,556 bytes에서 원본 종료 본문 15,508 bytes(입력 be3d51d89127201d07f12b0dfba8b05544e43aac, blob ea4b4b607ae6670e2d5ea9818187ace606df438f, 줄 1~42)를 [동일 디렉터리 원문](CURRENT-HISTORY-P2.2-FINAL.md)에 byte exact 보존, [CURRENT](CURRENT.md)는 최신 재개/목차 2,126 bytes로 정리. 기존 상대 링크 유지, git blob 및 원문 bytes 일치 확인.
 
 2026-12-21 P2.3 3-C2: 상세는 [독립 installer 검증](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C2-INSTALLER-DISK-ROOM.md)에 분리. 변경 16 KiB 이상 기존 문서 task.md 18691 B, SA-04 18715 B, PLE-STORAGE-CONTRACT 16682 B, RISK-REGISTER 35570 B. 안정 ID·기존 실패·원문·링크 보존, 기존 32 KiB 초과 위험 원장은 구조화 원장 예외 유지(기존 행의 짧은 링크 갱신만, 별도 원문 이동 없음). 다음 정리 시 분할 REVIEW. 대표 P2.3 계획 16161 B로 상세 추가 대신 링크 유지.
+
+2026-12-22 P2.3 3-D1: [HF cache 상세](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md)로 분리. 변경 16 KiB 이상 task.md 18914 B, SA-04 18899 B, PLE-STORAGE-CONTRACT 16922 B, RISK-REGISTER 35660 B; 기존 안정 ID/이력 보존형 원장 예외 및 분할 REVIEW 유지, 신규 상세는 대표 문서에 링크. 기존 DOCUMENT-SIZE-REGISTER도 16 KiB 이상 구조화 이력으로 REVIEW 유지.

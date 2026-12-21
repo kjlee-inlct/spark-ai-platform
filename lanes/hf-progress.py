@@ -17,6 +17,8 @@ download goes on as before. A file fetched over Xet (the one repo ckpt-fetch.py 
 lands whole at its end, so the count holds still while it comes.
 """
 import os
+import re
+import stat
 import threading
 import time
 from contextlib import contextmanager
@@ -27,49 +29,97 @@ def _field(obj, name):
     return obj.get(name) if isinstance(obj, dict) else getattr(obj, name, None)
 
 
+# The Hub names LFS and regular Git blobs by their respective content IDs.
+BLOB_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
+PARTIAL_ID = re.compile(r"((?:[0-9a-f]{40}|[0-9a-f]{64}))(?:\.[0-9a-f]{8})?\.incomplete")
+
+
 def blob_sizes(siblings):
     """{name of the file's blob in the cache: size} for the files listed. A file kept in LFS
     is stored under its sha256, any other under its git blob id, and files with the same
-    content share one blob, counted once. Also returns how many files had no size."""
-    out, unsized = {}, 0
+    content share one blob, counted once. Also returns how many files have unusable metadata."""
+    out, unsized, conflicts, occurrences = {}, 0, set(), {}
     for s in siblings:
         lfs = _field(s, "lfs")
         name, size = (_field(lfs, "sha256"), _field(lfs, "size")) if lfs else (_field(s, "blob_id"), _field(s, "size"))
-        if name and isinstance(size, int) and size >= 0:
-            out[name] = size
-        else:
+        if not isinstance(name, str) or not BLOB_ID.fullmatch(name) or type(size) is not int or size < 0:
             unsized += 1
+        elif name in conflicts:
+            unsized += 1
+        elif name in out and out[name] != size:
+            # One content ID cannot have two lengths. Do not pick the last size
+            # or let a later duplicate restore the disputed observation.
+            conflicts.add(name)
+            del out[name]
+            unsized += occurrences[name] + 1
+        else:
+            out[name] = size
+            occurrences[name] = occurrences.get(name, 0) + 1
     return out, unsized
 
 
-def bytes_here(blob_dir, sizes):
+def bytes_here(blob_dir, sizes, *, for_room=False):
     """Bytes of those blobs in the cache: the whole ones, and what has come of the others.
     A blob on its way is written beside its final name, as <name>.incomplete by older
     huggingface_hub releases and as <name>.<8 hex>.incomplete, one per process, by recent
     ones (1.33 on this box). Several can be there, one left by a killed fetch: the one
-    written last is the live one."""
+    written last is the live one.
+
+    The progress display caps by the expected size. The legacy room estimate cannot
+    credit a final blob of the wrong length, a foreign alias, or an already full-sized
+    partial without finalization. A valid-looking smaller partial remains an estimate
+    of resume progress, not proof of reusable content or allocated bytes."""
     try:
         entries = os.listdir(blob_dir)
     except OSError:
         return 0
     partial = {}
     for entry in entries:
-        if not entry.endswith(".incomplete"):
+        match = PARTIAL_ID.fullmatch(entry)
+        if not match:
             continue
-        name = entry.split(".", 1)[0]
+        name = match[1]
         try:
-            st = os.stat(os.path.join(blob_dir, entry))
+            # A link or directory does not represent a file this fetch is writing.
+            st = os.stat(os.path.join(blob_dir, entry), follow_symlinks=False)
         except OSError:
+            continue
+        if not stat.S_ISREG(st.st_mode):
             continue
         if name not in partial or st.st_mtime > partial[name][0]:
             partial[name] = (st.st_mtime, st.st_size)
+    if for_room:
+        own = os.path.realpath(blob_dir)
+        # Same shared store form as ple-table.py and the registry. Keep the cache's
+        # lexical hub root even if its repository directory is relocated via a link.
+        shared = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(blob_dir))), "blobs"))
     n = 0
     for name, size in sizes.items():
+        if not isinstance(name, str) or not BLOB_ID.fullmatch(name):
+            continue
+        path = os.path.join(blob_dir, name)
         try:
-            n += min(os.path.getsize(os.path.join(blob_dir, name)), size)
-        except OSError:
-            if name in partial:
+            st = os.stat(path)
+        except OSError as e:
+            # An unreadable final name should not grant room from a partial either.
+            if for_room and (not isinstance(e, FileNotFoundError) or os.path.lexists(path)):
+                continue
+            if name in partial and (not for_room or partial[name][1] < size):
                 n += min(partial[name][1], size)
+            continue
+        if not stat.S_ISREG(st.st_mode):
+            continue
+        if for_room:
+            real = os.path.realpath(path)
+            parent = os.path.dirname(real)
+            if real != os.path.join(own, name) and not (
+                    os.path.dirname(parent) == shared
+                    and re.fullmatch(r"[0-9a-f]{2}", os.path.basename(parent))
+                    and BLOB_ID.fullmatch(os.path.basename(real))):
+                continue
+            if st.st_size != size:
+                continue
+        n += min(st.st_size, size)
     return n
 
 

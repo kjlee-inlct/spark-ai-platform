@@ -152,11 +152,12 @@ def whole_here(repo, rev, kw):
 
 def left_to_fetch(repo, rev, kw):
     """The bytes of this revision's files that the cache does not hold, by the sizes the Hub gives; None when it does not
-    answer, or gives no size for one of them: never what a fetch waits on."""
+    answer, or gives no usable size for one of them. Use the room estimate, not display bytes; a smaller
+    partial remains a legacy resume estimate, not an exact allocation or content proof."""
     try:
         mod = progress()
         sizes, unsized, blobs = mod.revision_sizes(repo, rev, kw.get("allow_patterns"), timeout=20)
-        return max(sum(sizes.values()) - mod.bytes_here(blobs, sizes), 0) if sizes and not unsized else None
+        return max(sum(sizes.values()) - mod.bytes_here(blobs, sizes, for_room=True), 0) if sizes and not unsized else None
     except Exception:
         return None
 

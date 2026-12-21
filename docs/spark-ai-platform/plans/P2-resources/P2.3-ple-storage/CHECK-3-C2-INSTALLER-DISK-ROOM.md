@@ -26,3 +26,5 @@ REUSE/EXTEND: 기존 helper에 내부 선택 인자 `--setup "HF_CACHE or …_LA
 3-C2 독립 installer 가용량만 SOURCE_VERIFIED; 체크 3 전체 미완료, P2.3 **1/5**. 다음 3-D: 기존 cached/apparent-size, partial/ref/allocated/shared extent 및 PLE size-only 관측의 실제 caller/원문·pin 확인 후 최소 보강. Video Switch 쪽 device별 cache 합산, root install 동결, D-P23-08/10은 승인된 명시 처분 필요; XFAIL 5 유지, Merge BLOCKED. FS namespace/mount 변경, quota, inode, DockerRootDir fallback/소유·상주량은 이 관측만으로 증명 불가. 실제 reservation/release/cleanup credit 금지, P9/운영 게이트 유지.
 
 로컬 문서/Task/경로 1488 PASS, 정책 9/9, layout 8/8, Legacy 단위 44/44·계약 12/12 PASS, develop 기준 변경 문법 51 경로 PASS(기존 SyntaxWarning), staged diff check PASS. 원격 exact head/CI는 제출 후 확인하며 다음 세션에서 근거 연결.
+
+2026-12-22 exact head a22baf59bdfa45b5bfe3af4bfe0768af59b0078d / [CI 50800897323](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50800897323) SUCCESS 34/34, 선택 2 SKIPPED. 다음 [3-D1](CHECK-3-D1-HF-CACHE-CREDIT.md).

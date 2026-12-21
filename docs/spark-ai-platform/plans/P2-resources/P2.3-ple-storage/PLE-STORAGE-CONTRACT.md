@@ -46,3 +46,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-21 [3-C1 정정](CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): Switch wrapper 원본 SHA 복구, D-P23-10 3 XFAIL, vLLM/ckpt 0 보강 유지. 121 PASS/3 XFAIL; UNKNOWN/ref 및 정확 admission 미수용.
 
 2026-12-21 [3-C2](CHECK-3-C2-INSTALLER-DISK-ROOM.md): 4 installer의 독립 df 제거, 공유 FLOOR·UNKNOWN/장치 합산 사용. 기존 수요·설치 모드 유지; Switch/root 및 partial/ref/allocated/PLE size-only 잔여. 100 PASS, 전체 체크 미완료.
+
+2026-12-22 [3-D1](CHECK-3-D1-HF-CACHE-CREDIT.md): revision metadata/normal file/final length/alias 경계 보강, legacy progress/partial·fallback 유지. 97 PASS; exact content/resume/allocated 및 refs 증명은 미수용, 3-D2 잔여.

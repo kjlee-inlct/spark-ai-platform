@@ -72,6 +72,21 @@ class WhatIsCounted(unittest.TestCase):
         self.assertEqual((sizes, unsized), ({}, 2))
 
 
+    def test_malformed_blob_metadata_is_not_a_size(self):
+        for blob, size in (("../outside", 30), ("/absolute", 30), (GIT_C, True),
+                           ("z" * 40, 30)):
+            with self.subTest(blob=blob, size=size):
+                self.assertEqual(HP.blob_sizes([sib("a", size, blob)]), ({}, 1))
+
+    def test_conflicting_sizes_are_not_silently_overwritten(self):
+        for sizes in ((10, 20, 10), (20, 10, 20), (10, 10, 20, 20)):
+            with self.subTest(sizes=sizes):
+                observed, unsized = HP.blob_sizes([sib(str(i), size, GIT_C)
+                                                  for i, size in enumerate(sizes)])
+                self.assertNotIn(GIT_C, observed)
+                self.assertEqual(unsized, len(sizes))
+
+
 class WhatIsHere(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -120,6 +135,32 @@ class WhatIsHere(unittest.TestCase):
         self.put("d" * 64, 5000)
         self.put("e" * 64 + ".incomplete", 5000)
         self.assertEqual(HP.bytes_here(self.blobs, self.sizes), 0)
+
+    def test_nonregular_entries_are_not_downloaded_bytes(self):
+        (self.blobs / SHA_A).mkdir()
+        (self.blobs / (SHA_B + ".incomplete")).mkdir()
+        self.assertEqual(HP.bytes_here(self.blobs, self.sizes), 0)
+
+    def test_a_partial_alias_is_not_a_file_being_downloaded(self):
+        outside = self.blobs.parent / "foreign"
+        outside.write_bytes(b"x" * 400)
+        (self.blobs / (SHA_A + ".incomplete")).symlink_to(outside)
+        self.assertEqual(HP.bytes_here(self.blobs, self.sizes), 0)
+
+    def test_room_keeps_relocated_repo_and_lexical_shared_store(self):
+        # A whole repo can live on another disk while its shared store remains at hub/.
+        root = pathlib.Path(self.tmp.name)
+        hub, relocated = root / "hub", root / "external" / "models--org--model"
+        (relocated / "blobs").mkdir(parents=True)
+        hub.mkdir()
+        (hub / "models--org--model").symlink_to(relocated, target_is_directory=True)
+        store = hub / "blobs" / "ab"
+        store.mkdir(parents=True)
+        (store / SHA_B).write_bytes(b"b" * 500)
+        (relocated / "blobs" / SHA_A).symlink_to(store / SHA_B)
+        (relocated / "blobs" / GIT_C).write_bytes(b"c" * 20)
+        observed = hub / "models--org--model" / "blobs"
+        self.assertEqual(HP.bytes_here(observed, {SHA_A: 500, GIT_C: 20}, for_room=True), 520)
 
     def test_a_cache_not_made_yet_holds_nothing(self):
         self.assertEqual(HP.bytes_here(self.blobs / "nope", self.sizes), 0)

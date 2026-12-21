@@ -25,3 +25,5 @@
 2026-12-21 3-C1 제출 head cfb9b25f147e23eef226b1d3710fadb4c71a6a18 / CI 50731864683 FAIL: LegacyCatalogTests.test_reference_blobs Switch 고정 1/44 재현. [정정](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21) Switch byte exact 원복, 121 PASS/3 XFAIL + 추가 29 PASS, Legacy 56 PASS; D-P23-10 BLOCKED, vLLM/ckpt 0 보강 유지. 1/5 및 Merge 차단, 다음 독립 3-C2.
 
 2026-12-21 3-C1 원복 exact head 14c7657088a24a4d3d7ab95adf9432b84281ceaa / CI 50732278271 SUCCESS 33/33, 선택 2 SKIPPED. 독립 [3-C2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C2-INSTALLER-DISK-ROOM.md) 원본 4 installer 공통 가용량 검사 100 PASS + 기존 49 PASS, 초기 fixture runner 용량 의존 FAIL 및 격리 정정 근거 포함. 다음 3-D cached/partial/ref/allocated/PLE size-only; D-P23-08/10 pin BLOCKED, 1/5, Merge 금지.
+
+2026-12-22 3-C2 exact head a22baf59bdfa45b5bfe3af4bfe0768af59b0078d / CI 50800897323 SUCCESS 34/34, 선택 2 SKIPPED. 독립 [3-D1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md) HF revision metadata/credit 15 RED 실패→97 PASS(89 필수+8 추가), 기존 partial resume 및 fallback 경계 유지. 다음 3-D2 fallback/apparent-size·partial/refs/allocated/PLE size-only, 1/5, D-P23-08/10 BLOCKED.
