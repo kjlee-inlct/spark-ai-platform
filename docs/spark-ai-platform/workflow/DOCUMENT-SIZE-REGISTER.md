@@ -110,3 +110,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-20 Alzeo 누적 패치 계약 정합화: 세부 근거는 [분할 상세](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md) 11855 B에 기록. 16 KiB 이상 기존 문서(AUTONOMOUS-DEVELOPMENT, task.md, P2.2 대표 계획·상세 계약)는 요약/링크만 갱신하고 별도 원문 이동 없이 REVIEW 유지. RISK-REGISTER 32884→32900 B: 기존 32 KiB 초과 구조화 위험 원장, 안정 ID/행/검색 경로 보존을 위해 현 checkpoint에서 예외 유지(신규 위험 본문 추가 대신 상세 Task 링크/기존 위험 상태). 다음 정리 시 분할 검토. 제품/시험 코드 변경 없음.
 
 2026-12-21 P2.3 준비: CURRENT 갱신 후보 16,556 bytes에서 원본 종료 본문 15,508 bytes(입력 be3d51d89127201d07f12b0dfba8b05544e43aac, blob ea4b4b607ae6670e2d5ea9818187ace606df438f, 줄 1~42)를 [동일 디렉터리 원문](CURRENT-HISTORY-P2.2-FINAL.md)에 byte exact 보존, [CURRENT](CURRENT.md)는 최신 재개/목차 2,126 bytes로 정리. 기존 상대 링크 유지, git blob 및 원문 bytes 일치 확인.
+
+2026-12-21 P2.3 3-C2: 상세는 [독립 installer 검증](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C2-INSTALLER-DISK-ROOM.md)에 분리. 변경 16 KiB 이상 기존 문서 task.md 18691 B, SA-04 18715 B, PLE-STORAGE-CONTRACT 16682 B, RISK-REGISTER 35570 B. 안정 ID·기존 실패·원문·링크 보존, 기존 32 KiB 초과 위험 원장은 구조화 원장 예외 유지(기존 행의 짧은 링크 갱신만, 별도 원문 이동 없음). 다음 정리 시 분할 REVIEW. 대표 P2.3 계획 16161 B로 상세 추가 대신 링크 유지.

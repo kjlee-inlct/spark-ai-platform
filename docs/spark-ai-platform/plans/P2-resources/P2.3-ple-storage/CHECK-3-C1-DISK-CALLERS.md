@@ -31,3 +31,5 @@ D-P23-04/05 일부만 SOURCE_VERIFIED. 3-C2 기존 diffusion/image-h3/video/spee
 - 3-C1은 부분 SOURCE_VERIFIED/BLOCKED, 1/5. 다음 독립 3-C2 (image/image-h3/video/speech installer 원본 helper 및 device 회계, Switch/root install 고정은 건드리지 않음), 이후 cached/partial/refs/allocated 및 PLE size-only. 최종 exact CI 재검증 필요.
 
 원복 후 로컬 문서/Task/경로 1487 PASS, policy 9/9, layout 8/8, develop 기준 변경 문법 52 경로 PASS, staged diff check PASS. Switch/LegacyCatalog test/profile-pins develop과 byte exact.
+
+2026-12-21 원복 head 14c7657088a24a4d3d7ab95adf9432b84281ceaa / [CI 50732278271](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50732278271) SUCCESS 33/33, 선택 2 SKIPPED. 다음 [3-C2](CHECK-3-C2-INSTALLER-DISK-ROOM.md).

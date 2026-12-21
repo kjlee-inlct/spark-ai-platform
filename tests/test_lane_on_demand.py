@@ -88,6 +88,9 @@ class Box:
                            ("systemctl", RECORD + '[ "$1" = daemon-reload ] && exit 0\nexit 1\n'),
                            ("docker", RECORD + "exit 1\n"),
                            ("nvidia-smi", RECORD + "exit 0\n"), ("uname", "#!/bin/sh\necho aarch64\n"),
+                           # Capacity is exercised by dedicated room tests. Keep this fake
+                           # installation independent of the test runner's physical free space.
+                           ("df", '#!/bin/sh\ncase "$1" in -B1) echo Avail; echo 1073741824000;; -BG) echo Avail; echo 1000G;; *) exit 1;; esac\n'),
                            ("ffmpeg", RECORD + "exit 0\n"), ("ffprobe", RECORD + "exit 0\n")):
             (self.bin / name).write_text(body)
             (self.bin / name).chmod(0o755)

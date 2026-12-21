@@ -94,6 +94,15 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_prepare_load_wait.py
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_embed_lane.py' -k ItsFirstLoad
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_clipstral_lane.py' -k ItsFirstLoad
+      - name: 원본 Image H3 Video Speech 설치 디스크 경계 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_lane_install_paths.py TheSpaceWhereItLands SharedInstallerDiskPreflight
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_lane.py TheInstaller
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_video_lane.py TheInstaller
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_h3_lane.py TheWeights TheEncoderRuleIsReadOnce
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_speech.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_room_unit_and_lane_names.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_lane_on_demand.py TheImageAndVideoLanesInTwoHalves TheVideoLaneTurboAdapter
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

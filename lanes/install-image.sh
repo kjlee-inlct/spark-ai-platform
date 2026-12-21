@@ -285,25 +285,15 @@ RUNTIME_GB="$(runtime_room_gb "$LANE_DIR" "$WHEEL" "$PIN" "$RUNTIME_GB")"   # 1 
 # nothing, since huggingface_hub creates it before the first byte (found in review,
 # 2026-09-24).
 # existing: lanes.sh's (the nearest folder of a path that exists)
-free_gb(){ { df -BG --output=avail "$(existing "$1")" 2>/dev/null || true; } | tail -1 | tr -dc '0-9'; }
 HAVE_B="$({ du -s --apparent-size -B1 "$HF_CACHE/hub/models--${MODEL//\//--}/blobs" 2>/dev/null || true; } | cut -f1)"
 # what is left, in whole GiB (a complete 30.86 GiB checkpoint is 0 left, not 1)
 WEIGHTS_NEED=$(( (WEIGHTS_GB * 1073741824 - ${HAVE_B:-0}) / 1073741824 )); [ "$WEIGHTS_NEED" -ge 0 ] || WEIGHTS_NEED=0
 # --prepare builds the runtime only: the checkpoint's room is the switch's to check, as it
 # fetches it. --units-only downloads nothing.
 [ "$MODE" = prepare ] && WEIGHTS_NEED=0
-FREE_W="$(free_gb "$HF_CACHE")"; FREE_R="$(free_gb "$LANE_DIR")"
-if [ "$MODE" = units ]; then
-  :
-elif [ "$(stat -L -c %d "$(existing "$HF_CACHE")")" = "$(stat -L -c %d "$(existing "$LANE_DIR")")" ]; then
-  WANT=$((WEIGHTS_NEED + RUNTIME_GB))
-  [ "${FREE_W:-0}" -ge "$WANT" ] \
-    || die "${FREE_W:-?} GiB free on the disk of $HF_CACHE and $LANE_DIR, this needs about $WANT GiB ($WEIGHTS_NEED for the checkpoint, $RUNTIME_GB for the runtime and its build). Free some space, or point HF_CACHE or IMAGE_LANE_DIR at a bigger disk."
-else
-  [ "${FREE_W:-0}" -ge "$WEIGHTS_NEED" ] \
-    || die "${FREE_W:-?} GiB free under HF_CACHE=$HF_CACHE, the checkpoint needs about $WEIGHTS_NEED GiB more. Free some space, or point HF_CACHE at a bigger disk."
-  [ "${FREE_R:-0}" -ge "$RUNTIME_GB" ] \
-    || die "${FREE_R:-?} GiB free under $LANE_DIR, the runtime and its build need about $RUNTIME_GB GiB. Free some space, or point IMAGE_LANE_DIR at a bigger disk."
+if [ "$MODE" != units ]; then
+  room_per_disk --setup "HF_CACHE or IMAGE_LANE_DIR" \
+    "$HF_CACHE|$WEIGHTS_NEED|the checkpoint" "$LANE_DIR|$RUNTIME_GB|the runtime and its build"
 fi
 if [ "$MODE" = units ]; then
   echo "OK: $(uname -m), key present; the runtime and the checkpoint come with the lane's first Load"

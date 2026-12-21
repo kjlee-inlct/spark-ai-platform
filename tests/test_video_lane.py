@@ -319,7 +319,7 @@ class TheInstaller(unittest.TestCase):
         d = pathlib.Path(tempfile.mkdtemp(prefix="vid-room-"))
         self.addCleanup(shutil.rmtree, d, True)
         (d / "bin").mkdir()
-        (d / "bin/df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb}G\n")
+        (d / "bin/df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb * 2**30}\n")
         (d / "bin/df").chmod(0o755)
         if spill_gib:
             s = d / "home/.cache/sglang/diffusion/host_spill/fp"

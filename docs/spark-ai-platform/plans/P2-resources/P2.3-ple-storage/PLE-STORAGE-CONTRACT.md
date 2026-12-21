@@ -44,3 +44,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-21 [3-C1](CHECK-3-C1-DISK-CALLERS.md): 기존 vLLM 동일 장치 최소/UNKNOWN, Switch 공유 FLOOR 및 fetch 명시 0 유지. 122 PASS; UNKNOWN 기존 fallback 및 cache/refs 미수용.
 
 2026-12-21 [3-C1 정정](CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): Switch wrapper 원본 SHA 복구, D-P23-10 3 XFAIL, vLLM/ckpt 0 보강 유지. 121 PASS/3 XFAIL; UNKNOWN/ref 및 정확 admission 미수용.
+
+2026-12-21 [3-C2](CHECK-3-C2-INSTALLER-DISK-ROOM.md): 4 installer의 독립 df 제거, 공유 FLOOR·UNKNOWN/장치 합산 사용. 기존 수요·설치 모드 유지; Switch/root 및 partial/ref/allocated/PLE size-only 잔여. 100 PASS, 전체 체크 미완료.

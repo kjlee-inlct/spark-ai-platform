@@ -1040,7 +1040,12 @@ ckpt_room_gb(){  # $1 flash|27b, $2 the HF cache, $3 the repo, $4 its revision
 # folders of its parts: "on one disk" left a box with two to guess which (the same review).
 room_per_disk(){
   local -A need=() free=() what=() at=()
-  local part path gb w p dev avail
+  local part path gb w p dev avail setup_paths=""
+  # Installers share the accounting but retain an installation-specific, actionable error.
+  if [ "${1:-}" = --setup ]; then
+    setup_paths="${2:?missing installer path variables}"
+    shift 2
+  fi
   for part in "$@"; do
     IFS='|' read -r path gb w <<< "$part"
     # Limit demand to the representable whole GiB of a signed 64-bit byte count.
@@ -1068,8 +1073,14 @@ room_per_disk(){
     what[$dev]="${what[$dev]:+${what[$dev]}; }$gb for $w"; at[$dev]="${at[$dev]:+${at[$dev]} and }$path"
   done
   for dev in "${!need[@]}"; do
-    [ "${free[$dev]:-0}" -ge "${need[$dev]}" ] \
-      || die "need ~${need[$dev]} GiB free on the disk of ${at[$dev]} for this first Load (${what[$dev]}); found ${free[$dev]:-unknown} GiB. Free some space, then Load the lane again: what came already is kept."
+    if [ "${free[$dev]:-0}" -lt "${need[$dev]}" ]; then
+      if [ -n "$setup_paths" ]; then
+        die "${free[$dev]:-unknown} GiB free on the disk of ${at[$dev]}, and this lane needs about ${need[$dev]} GiB there: ${what[$dev]}. Free some space, or point $setup_paths at a bigger disk."
+      else
+        die "need ~${need[$dev]} GiB free on the disk of ${at[$dev]} for this first Load (${what[$dev]}); found ${free[$dev]:-unknown} GiB. Free some space, then Load the lane again: what came already is kept."
+      fi
+      return 1
+    fi
   done
 }
 
