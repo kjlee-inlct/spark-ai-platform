@@ -114,3 +114,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-21 P2.3 3-C2: 상세는 [독립 installer 검증](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C2-INSTALLER-DISK-ROOM.md)에 분리. 변경 16 KiB 이상 기존 문서 task.md 18691 B, SA-04 18715 B, PLE-STORAGE-CONTRACT 16682 B, RISK-REGISTER 35570 B. 안정 ID·기존 실패·원문·링크 보존, 기존 32 KiB 초과 위험 원장은 구조화 원장 예외 유지(기존 행의 짧은 링크 갱신만, 별도 원문 이동 없음). 다음 정리 시 분할 REVIEW. 대표 P2.3 계획 16161 B로 상세 추가 대신 링크 유지.
 
 2026-12-22 P2.3 3-D1: [HF cache 상세](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md)로 분리. 변경 16 KiB 이상 task.md 18914 B, SA-04 18899 B, PLE-STORAGE-CONTRACT 16922 B, RISK-REGISTER 35660 B; 기존 안정 ID/이력 보존형 원장 예외 및 분할 REVIEW 유지, 신규 상세는 대표 문서에 링크. 기존 DOCUMENT-SIZE-REGISTER도 16 KiB 이상 구조화 이력으로 REVIEW 유지.
+
+2026-12-22 P2.3 3-D2A: [Fetch fallback 상세](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md) 분리. 변경 16 KiB 이상 task.md 19149 B, SA-04 19138 B, PLE-STORAGE-CONTRACT 17168 B, RISK-REGISTER 35766 B. 기존 안정 ID/이력 보존형 원장 및 분할 REVIEW 유지, 신규 상세는 링크. 기존 DOCUMENT-SIZE-REGISTER는 구조화 변경 이력으로 REVIEW.

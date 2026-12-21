@@ -324,6 +324,82 @@ class Room(unittest.TestCase):
             "--offline-first", "--need-gb", "79", "--free-gb", "8")
         self.assertIn("8 GiB free in the cache, and org/model needs about 9 GB more", err)
 
+    def test_fallback_ignores_unrelated_files_and_foreign_aliases(self):
+        for kind in ("unrelated", "foreign", "partial_alias"):
+            with self.subTest(kind=kind):
+                b = Box(cached=False)
+                blobs = b.cache / "blobs"
+                blobs.mkdir(parents=True)
+                target = blobs / "not-a-blob" if kind == "unrelated" else b.d / "foreign"
+                with target.open("wb") as f:
+                    f.truncate(33 * 10**9)
+                if kind != "unrelated":
+                    name = "a" * 64 + (".incomplete" if kind == "partial_alias" else "")
+                    (blobs / name).symlink_to(target)
+                rc, out, err, calls = b.run("--offline-first", "--need-gb", "34", "--free-gb", "2")
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("needs about 34 GB more", err)
+                self.assertEqual([c["local"] for c in calls], [True])
+
+    def test_fallback_keeps_only_one_partial_per_id_and_prefers_final(self):
+        for finalized in (False, True):
+            with self.subTest(finalized=finalized):
+                b = Box(cached=False)
+                blobs = b.cache / "blobs"
+                blobs.mkdir(parents=True)
+                old = blobs / ("a" * 64 + ".deadbeef.incomplete")
+                new = blobs / ("a" * 64 + ("" if finalized else ".0badcafe.incomplete"))
+                for path, size, mtime in ((old, 19, 3 if finalized else 1), (new, 14, 2)):
+                    with path.open("wb") as f:
+                        f.truncate(size * 10**9)
+                    os.utime(path, (mtime, mtime))
+                rc, out, err, calls = b.run("--offline-first", "--need-gb", "34", "--free-gb", "2")
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("needs about 20 GB more", err)
+                self.assertEqual([c["local"] for c in calls], [True])
+
+    def test_fallback_counts_hardlinks_and_shared_aliases_once(self):
+        for shared in (False, True):
+            with self.subTest(shared=shared):
+                b = Box(cached=False)
+                blobs = b.cache / "blobs"
+                blobs.mkdir(parents=True)
+                first, second = blobs / ("a" * 64), blobs / ("b" * 64)
+                target = b.cache.parent / "blobs" / "de" / ("d" * 64) if shared else first
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with target.open("wb") as f:
+                    f.truncate(16 * 10**9)
+                if shared:
+                    first.symlink_to(target)
+                    second.symlink_to(target)
+                else:
+                    second.hardlink_to(first)
+                rc, out, err, calls = b.run("--offline-first", "--need-gb", "34", "--free-gb", "2")
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("needs about 18 GB more", err)
+                self.assertEqual([c["local"] for c in calls], [True])
+
+    def test_fallback_does_not_discard_the_known_missing_subset(self):
+        for given in (True, False):
+            with self.subTest(given=given):
+                b = Box(cached=False, blobs_bytes=33 * 10**9)
+                b.env["FAKE_TREE"] = json.dumps([["model.safetensors", "a" * 64, 20 * 10**9],
+                                                 ["unknown.json", "b" * 40, None]])
+                b.env["FAKE_FREE"] = str(2 * 2**30)
+                args = ["--offline-first", "--need-gb", "34"]
+                if given:
+                    args += ["--free-gb", "2"]
+                rc, out, err, calls = b.run(*args)
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("needs about 20 GB more", err)
+                self.assertEqual([c["local"] for c in calls], [True])
+                b.env["FAKE_FREE"] = str(21 * 2**30)
+                args = ["--offline-first", "--need-gb", "34"]
+                if given:
+                    args += ["--free-gb", "21"]
+                rc, out, err, calls = b.run(*args)
+                self.assertEqual(rc, 0, err)
+
     def test_a_free_space_df_could_not_say_checks_nothing(self):
         # dl_free_gb answers "" when df cannot: the copies before took that as no check
         rc, out, err, calls = Box(cached=False).run("--offline-first", "--need-gb", "34", "--free-gb", "")

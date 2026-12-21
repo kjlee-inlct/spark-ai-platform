@@ -58,6 +58,48 @@ def blob_sizes(siblings):
     return out, unsized
 
 
+def _partials(blob_dir, entries):
+    """The newest regular partial for each logical blob ID, never a link."""
+    partial = {}
+    for entry in entries:
+        match = PARTIAL_ID.fullmatch(entry)
+        if not match:
+            continue
+        name = match[1]
+        try:
+            st = os.stat(os.path.join(blob_dir, entry), follow_symlinks=False)
+        except OSError:
+            continue
+        if not stat.S_ISREG(st.st_mode):
+            continue
+        prior = partial.get(name)
+        # A tie gives no evidence which process is live: retain the smaller observation.
+        if prior is None or (st.st_mtime_ns, -st.st_size) > (prior.st_mtime_ns, -prior.st_size):
+            partial[name] = st
+    return partial
+
+
+def _room_scope(blob_dir):
+    # Same shared store form as ple-table.py and the registry. Keep the cache's
+    # lexical hub root even if its repository directory is relocated via a link.
+    own = os.path.realpath(blob_dir)
+    shared = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(blob_dir))), "blobs"))
+    return own, shared
+
+
+def _room_blob(path, name, st, scope):
+    """A regular final blob in its canonical repository slot or Alzeo's shared store."""
+    if not stat.S_ISREG(st.st_mode):
+        return False
+    own, shared = scope
+    real = os.path.realpath(path)
+    parent = os.path.dirname(real)
+    return real == os.path.join(own, name) or (
+        os.path.dirname(parent) == shared
+        and re.fullmatch(r"[0-9a-f]{2}", os.path.basename(parent)) is not None
+        and BLOB_ID.fullmatch(os.path.basename(real)) is not None)
+
+
 def bytes_here(blob_dir, sizes, *, for_room=False):
     """Bytes of those blobs in the cache: the whole ones, and what has come of the others.
     A blob on its way is written beside its final name, as <name>.incomplete by older
@@ -73,26 +115,8 @@ def bytes_here(blob_dir, sizes, *, for_room=False):
         entries = os.listdir(blob_dir)
     except OSError:
         return 0
-    partial = {}
-    for entry in entries:
-        match = PARTIAL_ID.fullmatch(entry)
-        if not match:
-            continue
-        name = match[1]
-        try:
-            # A link or directory does not represent a file this fetch is writing.
-            st = os.stat(os.path.join(blob_dir, entry), follow_symlinks=False)
-        except OSError:
-            continue
-        if not stat.S_ISREG(st.st_mode):
-            continue
-        if name not in partial or st.st_mtime > partial[name][0]:
-            partial[name] = (st.st_mtime, st.st_size)
-    if for_room:
-        own = os.path.realpath(blob_dir)
-        # Same shared store form as ple-table.py and the registry. Keep the cache's
-        # lexical hub root even if its repository directory is relocated via a link.
-        shared = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(blob_dir))), "blobs"))
+    partial = _partials(blob_dir, entries)
+    scope = _room_scope(blob_dir) if for_room else None
     n = 0
     for name, size in sizes.items():
         if not isinstance(name, str) or not BLOB_ID.fullmatch(name):
@@ -104,23 +128,49 @@ def bytes_here(blob_dir, sizes, *, for_room=False):
             # An unreadable final name should not grant room from a partial either.
             if for_room and (not isinstance(e, FileNotFoundError) or os.path.lexists(path)):
                 continue
-            if name in partial and (not for_room or partial[name][1] < size):
-                n += min(partial[name][1], size)
+            if name in partial and (not for_room or partial[name].st_size < size):
+                n += min(partial[name].st_size, size)
             continue
         if not stat.S_ISREG(st.st_mode):
             continue
-        if for_room:
-            real = os.path.realpath(path)
-            parent = os.path.dirname(real)
-            if real != os.path.join(own, name) and not (
-                    os.path.dirname(parent) == shared
-                    and re.fullmatch(r"[0-9a-f]{2}", os.path.basename(parent))
-                    and BLOB_ID.fullmatch(os.path.basename(real))):
-                continue
-            if st.st_size != size:
-                continue
+        if for_room and (st.st_size != size or not _room_blob(path, name, st, scope)):
+            continue
         n += min(st.st_size, size)
     return n
+
+
+def repo_bytes_here(blob_dir):
+    """Legacy apparent-size resume estimate when revision metadata is unavailable.
+
+    Count valid final names or the newest partial per ID, and each observed device/inode
+    once. No directory/sidecar, foreign link, or superseded partial is credit. This cannot prove
+    membership in the requested revision, actual allocation, content, or resumability.
+    """
+    try:
+        entries = os.listdir(blob_dir)
+    except OSError:
+        return 0
+    scope = _room_scope(blob_dir)
+    partial = _partials(blob_dir, entries)
+    final = {name for name in entries if BLOB_ID.fullmatch(name)}
+    seen, total = set(), 0
+    for name in sorted(final | partial.keys()):
+        if name in final:
+            path = os.path.join(blob_dir, name)
+            try:
+                st = os.stat(path)
+            except OSError:
+                continue
+            # A final slot wins even when invalid: do not resurrect a stale partial.
+            if not _room_blob(path, name, st, scope):
+                continue
+        else:
+            st = partial[name]
+        key = (st.st_dev, st.st_ino)
+        if key not in seen:
+            seen.add(key)
+            total += st.st_size
+    return total
 
 
 def say_gb(n):

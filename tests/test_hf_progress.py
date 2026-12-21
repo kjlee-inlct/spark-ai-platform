@@ -161,6 +161,23 @@ class WhatIsHere(unittest.TestCase):
         (relocated / "blobs" / GIT_C).write_bytes(b"c" * 20)
         observed = hub / "models--org--model" / "blobs"
         self.assertEqual(HP.bytes_here(observed, {SHA_A: 500, GIT_C: 20}, for_room=True), 520)
+        self.assertEqual(HP.repo_bytes_here(observed), 520)
+
+    def test_fallback_tied_partial_observations_keep_the_smaller_one(self):
+        for suffix, size in ((".deadbeef.incomplete", 900), (".0badcafe.incomplete", 100)):
+            self.put(SHA_A + suffix, size)
+            os.utime(self.blobs / (SHA_A + suffix), ns=(1000000000, 1000000000))
+        # A tie is not evidence of which download is live.
+        self.assertEqual(HP.repo_bytes_here(self.blobs), 100)
+        self.assertEqual(HP.bytes_here(self.blobs, self.sizes, for_room=True), 100)
+
+    def test_fallback_invalid_final_slot_cannot_revive_a_partial(self):
+        self.put(SHA_A + ".incomplete", 400)
+        (self.blobs / SHA_A).symlink_to(self.blobs.parent / "missing")
+        self.assertEqual(HP.repo_bytes_here(self.blobs), 0)
+
+    def test_fallback_missing_directory_is_no_credit(self):
+        self.assertEqual(HP.repo_bytes_here(self.blobs / "not-created"), 0)
 
     def test_a_cache_not_made_yet_holds_nothing(self):
         self.assertEqual(HP.bytes_here(self.blobs / "nope", self.sizes), 0)
