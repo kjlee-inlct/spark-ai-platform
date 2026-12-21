@@ -84,6 +84,13 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad TheStagedUnit CopiesDeletedAreTheLoadsToMakeAgain
       - name: 원본 Registry 파일 식별 및 불완전 캐시 회귀시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_registry dashboard.tests.test_registry_stale_incomplete -q
+      - name: 원본 공통 디스크 가용량 및 준비 경계 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_vllm_lane_room.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_lane_on_demand.py TheFlashPreparation TheTwentySevenBPreparation
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_prepare_load_wait.py
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_embed_lane.py' -k ItsFirstLoad
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_clipstral_lane.py' -k ItsFirstLoad
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

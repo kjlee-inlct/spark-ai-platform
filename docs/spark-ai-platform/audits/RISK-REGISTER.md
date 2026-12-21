@@ -136,3 +136,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-21 D-P23-08 [정정](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): installer cached recipe pin propagation 및 invalid render 수정은 P2.2 profile-pins 동결 충돌(필수 CI FAIL)로 원본 복구. content-vs-blob SHA 보강 유지, wrong recipe pin mounts/copy XFAIL 2, BLOCKED, 사용자 명시 exact pin 처분 후 재검증 필수. 원 위험 REVIEW 및 운영 금지.
 
 2026-12-21 D-P23-05 [3-A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) cross-FS 같은 inode apparent bytes 누락만 보강/33 PASS. partial/refs/actual allocated 및 release/권한 위험 REVIEW/BLOCKED 유지.
+
+2026-12-21 D-P23-04 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) 공통 helper floor/UNKNOWN 및 device 보수 합산 부분 SOURCE_VERIFIED; 독립 caller/vlane_room, apparent/cached/PLE size-only, 실제 quota/inode/partial/refs 및 admission/release 위험 REVIEW/BLOCKED 유지.

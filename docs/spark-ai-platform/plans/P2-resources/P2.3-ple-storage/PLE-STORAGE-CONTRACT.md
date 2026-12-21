@@ -38,3 +38,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-21 2-D [정정](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 동결 profile-pins와 충돌하여 installer pin propagation/invalid render 보강 원본 복구, D-P23-08 caller BLOCKED/XFAIL 2. 독립 PLE content-vs-logical blob SHA/selected target 및 ATS·관측 보강 유지, 1/5.
 
 2026-12-21 [3-A](CHECK-3-A-REGISTRY-DEVICE-INODE.md): 기존 scan_hf_cache repo apparent st_size dedup (device,inode), cross-FS inode 충돌 보강. 기존 UI 키·hub_bytes/삭제 동작 보존; partial/refs/physical capacity 미검증, D-P23-04/05 잔여.
+
+2026-12-21 [3-B](CHECK-3-B-DISK-AVAILABILITY.md): 기존 free_gb_at whole-GiB FLOOR/UNKNOWN 및 room_per_disk 보수 합산, 62 PASS. 정확한 quota/inode/reservation·독립 caller/partial/refs 미수용.

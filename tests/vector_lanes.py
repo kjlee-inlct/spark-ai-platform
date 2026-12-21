@@ -316,7 +316,9 @@ class FirstLoadTests:
             (d / f).mkdir()
         b, log = d / "bin", d / "log"
         log.write_text("")
-        (b / "df").write_text(f"#!/bin/sh\necho Avail\necho {free_gib}G\n")
+        (b / "df").write_text(f"#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo {free_gib * 1073741824}; else echo {free_gib}G; fi\n")
+        # Match the synthetic ARM64 platform used by the full-run fixture below.
+        (b / "uname").write_text("#!/bin/sh\necho aarch64\n")
         (b / "getent").write_text("#!/bin/sh\nexit 2\n")
         (b / "id").write_text("#!/bin/sh\ncase $1 in -u) echo 1000 ;; -G) echo 1000 ;; -un|-gn) echo user ;; -nG) echo user ;; *) exit 1 ;; esac\n")
         (b / "docker").write_text(f'#!/bin/sh\n[ "$1" = info ] && {{ echo "{d}/docker-root"; exit 0; }}\n'
@@ -327,7 +329,8 @@ class FirstLoadTests:
         for f in b.iterdir():
             f.chmod(0o755)
         r = subprocess.run(["bash", str(self.L.installer), "--prepare"], capture_output=True, text=True, timeout=60,
-                           env={"PATH": f"{b}:/usr/bin:/bin", "HOME": str(d / "home"), "LANES_UNIT_DIR": str(d / "units")})
+                           env={"PATH": f"{b}:/usr/bin:/bin", "HOME": str(d / "home"),
+                                "LANES_UNIT_DIR": str(d / "units"), "QWEN38_MEMORY_CLASS": "128"})
         return r.returncode, r.stdout + r.stderr, log.read_text().splitlines()
 
     def test_the_image_then_the_model_by_their_pins(self):
@@ -371,7 +374,7 @@ class ProofRunTests:
             (d / f).mkdir()
         log, checks, unit = d / "systemctl.log", d / "checks.log", self.L.unit
         fakes = {
-            "df": "#!/bin/sh\necho Avail\necho 999G\n",
+            "df": "#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo 1072668082176; else echo 999G; fi\n",
             "getent": "#!/bin/sh\nexit 2\n",
             "uname": "#!/bin/sh\necho aarch64\n",
             "id": "#!/bin/sh\ncase $1 in -u) echo 1000 ;; -G) echo 1000 ;; -un|-gn) echo user ;; -nG) echo user ;; *) exit 1 ;; esac\n",

@@ -980,9 +980,16 @@ draft_in_cache(){  # $1 the 27B unit
   for f in "$snap/snapshots/$rev"/*.safetensors; do [ -e "$f" ] && return 0; done
   return 1
 }
-# Room on the disk that holds a path, in GB: the nearest folder of it that exists.
+# Available whole GiB on the nearest existing ancestor's filesystem. Floor the byte
+# count, not GNU df's upward-rounded -BG result; empty means UNKNOWN (not zero).
 free_gb_at(){  # $1 a path
-  { df -BG --output=avail "$(existing "$1")" 2>/dev/null || true; } | tail -1 | tr -dc '0-9'
+  local out bytes
+  out="$(LC_ALL=C df -B1 --output=avail -- "$(existing "$1")" 2>/dev/null)" || return 0
+  [[ "$out" =~ ^[[:blank:]]*Avail[[:blank:]]*$'\n'[[:blank:]]*(0|[1-9][0-9]{0,18})[[:blank:]]*$ ]] || return 0
+  bytes="${BASH_REMATCH[1]}"
+  # Bash arithmetic is signed 64-bit on the target; reject out-of-range observations.
+  [[ ${#bytes} -lt 19 || "$bytes" < 9223372036854775808 ]] || return 0
+  printf '%s\n' "$(( bytes / 1073741824 ))"
 }
 
 # The video lane's runtime writes two caches of its own at its first start, reused after, on the
@@ -1033,13 +1040,31 @@ ckpt_room_gb(){  # $1 flash|27b, $2 the HF cache, $3 the repo, $4 its revision
 # folders of its parts: "on one disk" left a box with two to guess which (the same review).
 room_per_disk(){
   local -A need=() free=() what=() at=()
-  local part path gb w p dev
+  local part path gb w p dev avail
   for part in "$@"; do
     IFS='|' read -r path gb w <<< "$part"
-    [ "${gb:-0}" -gt 0 ] || continue
+    # Limit demand to the representable whole GiB of a signed 64-bit byte count.
+    if ! [[ -n "$path" && "$gb" =~ ^(0|[1-9][0-9]{0,9})$ ]] || [ "$gb" -gt 8589934591 ]; then
+      die "invalid disk demand for $path: $gb GiB"; return 1
+    fi
+    [ "$gb" -gt 0 ] || continue
     p="$(existing "$path")"
-    dev="$(stat -L -c %d "$p")"
-    need[$dev]=$(( ${need[$dev]:-0} + gb )); free[$dev]="$(free_gb_at "$path")"
+    if ! dev="$(stat -L -c %d -- "$p")" || ! [[ "$dev" =~ ^[0-9]+$ ]]; then
+      die "unknown disk device for $path"; return 1
+    fi
+    if [ "$gb" -gt "$(( 8589934591 - ${need[$dev]:-0} ))" ]; then
+      die "disk demand exceeds supported range for $path"; return 1
+    fi
+    need[$dev]=$(( ${need[$dev]:-0} + gb ))
+    avail="$(free_gb_at "$path")"
+    # Same device: retain the smallest observation, and never overwrite UNKNOWN.
+    if [ -z "${free[$dev]+set}" ]; then
+      free[$dev]="$avail"
+    elif [ -z "${free[$dev]}" ] || [ -z "$avail" ]; then
+      free[$dev]=""
+    elif [ "$avail" -lt "${free[$dev]}" ]; then
+      free[$dev]="$avail"
+    fi
     what[$dev]="${what[$dev]:+${what[$dev]}; }$gb for $w"; at[$dev]="${at[$dev]:+${at[$dev]} and }$path"
   done
   for dev in "${!need[@]}"; do

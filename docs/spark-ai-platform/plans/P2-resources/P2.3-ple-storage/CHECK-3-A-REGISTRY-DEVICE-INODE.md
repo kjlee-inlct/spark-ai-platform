@@ -19,3 +19,5 @@
 입력 정정 head d4d94356477ae5c1433c718a8475f6dd8c975673 [CI 50720814651](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50720814651) SUCCESS, policy 156512383135 31/31 단계 성공, 선택 2 SKIPPED. 이 CI SUCCESS는 D-P23-08 XFAIL 2건의 해결/운영 허가가 아니다. 이후 3-A head 별도 CI 필요.
 
 로컬 최종 문서/Task/경로 1485 PASS, layout 8/8, policy 9/9, exact develop SHA 기준 변경 문법 29 경로 PASS, staged diff check PASS. 신규 Registry 33건은 기존 관련 CI에 추가했으며 D-P23-08 및 P2.2 동결 자산은 변경하지 않았다.
+
+3-A 원격 head 1c15c95c3412b378a2157475495114d06879c2a9 / [CI 50721226379](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50721226379) SUCCESS 32/32, 선택 2 SKIPPED. 다음 [3-B](CHECK-3-B-DISK-AVAILABILITY.md).

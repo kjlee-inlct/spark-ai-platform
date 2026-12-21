@@ -376,15 +376,15 @@ class TextBox:
                   f'    [ -e "{t}/pulled" ] || [ {int(image_here)} = 1 ] || exit 1; echo sha256:abc ;;\n'
                   f'  "pull "*) touch "{t}/pulled" ;;\n'
                   'esac\nexit 0\n')
-        self.stub("df", f'printf "Avail\\n{free_gb}G\\n"')
+        self.stub("df", f'if [ "$1" = -B1 ]; then printf "Avail\\n{free_gb * 1073741824}\\n"; else printf "Avail\\n{free_gb}G\\n"; fi')
         # the reference box's GPU: the flash lane's first Load asks its addressing mode
         # (flash-ats-check.sh), and every case here asked the host's own GPU (review, 2026-10-19)
         self.stub("nvidia-smi", 'echo ATS')
         if free_at:
             # df answers for the disk of the folder it is given, a link followed
             self.stub("df", 'p="$(readlink -f "${@: -1}")"\ncase "$p" in\n'
-                      + "".join(f'  "{pathlib.Path(d).resolve()}"*) printf "Avail\\n{gb}G\\n" ;;\n' for d, gb in free_at)
-                      + f'  *) printf "Avail\\n{free_gb}G\\n" ;;\nesac\n')
+                      + "".join(f'  "{pathlib.Path(d).resolve()}"*) if [ "$1" = -B1 ]; then printf "Avail\\n{gb * 1073741824}\\n"; else printf "Avail\\n{gb}G\\n"; fi ;;\n' for d, gb in free_at)
+                      + f'  *) if [ "$1" = -B1 ]; then printf "Avail\\n{free_gb * 1073741824}\\n"; else printf "Avail\\n{free_gb}G\\n"; fi ;;\nesac\n')
 
     def stub(self, name, body):
         (self.t / "bin" / name).write_text(("#!/bin/bash\n" if "${@" in body else "#!/bin/sh\n") + body)

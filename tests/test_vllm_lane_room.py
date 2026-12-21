@@ -26,7 +26,7 @@ def run(weights_gb, image_gb, free_gib, cached_bytes=0, mode="full", image_here=
         with open(blobs / "b", "wb") as f:
             f.truncate(cached_bytes)
     (d / "bin").mkdir()
-    (d / "bin/df").write_text(f"#!/bin/sh\necho Avail; echo {free_gib}G\n")
+    (d / "bin/df").write_text(f"#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo {free_gib * 1073741824}; else echo {free_gib}G; fi\n")
     (d / "bin/docker").write_text(
         "#!/bin/sh\n"
         f'[ "$1" = info ] && {{ echo "{d}/docker-root"; exit 0; }}\n'
@@ -78,6 +78,83 @@ class AVllmLaneCountsItsRoomInOneUnit(unittest.TestCase):
         out = run(79, 32, 74, image_here=True)
         self.assertIn("NEED weights=74 image=0", out)
         self.assertIn("ROOM-OK", out)
+
+
+class SharedDiskRoom(unittest.TestCase):
+    """Exercise the original shared shell functions with synthetic df/stat results."""
+
+    def probe(self, commands):
+        with tempfile.TemporaryDirectory(prefix="shared-room-") as tmp:
+            root = pathlib.Path(tmp)
+            for name in ("a", "b", "c"):
+                (root / name).mkdir()
+            script = (
+                'set -euo pipefail\n'
+                'die(){ echo "DIE: $*"; exit 1; }\n'
+                f'. "{REPO}/lanes/lanes.sh"\n'
+                f'cd "{root}"\n' + commands
+            )
+            return subprocess.run(["bash", "-c", script], capture_output=True, text=True,
+                                  timeout=15, env={"PATH": "/usr/bin:/bin", "HOME": tmp})
+
+    def test_available_bytes_are_floored_to_gib(self):
+        for raw, expected in (("0", "0"), (str(GIB - 1), "0"),
+                              (str(GIB), "1"), (str(2 * GIB - 1), "1"),
+                              ("9223372036854775807", "8589934591")):
+            with self.subTest(raw=raw):
+                r = self.probe(f'df(){{ [ "$1" = -B1 ] || return 1; printf "Avail\\n  {raw}\\n"; }}\n'
+                               'printf "<%s>\\n" "$(free_gb_at a/future)"')
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(r.stdout.strip(), f"<{expected}>")
+
+    def test_failed_or_invalid_df_is_unknown(self):
+        for result, rc in (("-1", 0), ("12G", 0), ("1 2", 0), ("1\\n2", 0),
+                           ("9223372036854775808", 0), ("", 0),
+                           (str(GIB), 1)):
+            with self.subTest(result=result, rc=rc):
+                r = self.probe(f'df(){{ printf "Avail\\n{result}\\n"; return {rc}; }}\n'
+                               'printf "<%s>\\n" "$(free_gb_at a)"')
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(r.stdout.strip(), "<>")
+
+    def test_same_disk_conservative_and_unknown_is_sticky(self):
+        for a, b, expected in ((5, 9, False), (9, 5, False),
+                               (None, 9, False), (9, None, False), (6, 8, True)):
+            with self.subTest(a=a, b=b):
+                def reply(value):
+                    return "return 1" if value is None else f'printf "Avail\\n{value * GIB}\\n"'
+                r = self.probe('stat(){ echo 42; }\n'
+                               f'df(){{ case "${{@: -1}}" in a) {reply(a)};; b) {reply(b)};; esac; }}\n'
+                               'room_per_disk "a|3|image" "b|3|weights"\necho ROOM-OK')
+                self.assertEqual(r.returncode == 0, expected, r.stdout + r.stderr)
+                if expected:
+                    self.assertIn("ROOM-OK", r.stdout)
+                else:
+                    self.assertIn("DIE:", r.stdout)
+
+    def test_separate_devices_and_zero_demand(self):
+        r = self.probe('stat(){ case "${@: -1}" in a) echo 42;; b) echo 43;; *) return 1;; esac; }\n'
+                       f'df(){{ printf "Avail\\n{3 * GIB}\\n"; }}\n'
+                       'room_per_disk "a|3|image" "b|3|weights" "c|0|cached"\necho ROOM-OK')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("ROOM-OK", r.stdout)
+
+    def test_unknown_device_and_invalid_demand_refused(self):
+        for part, stat in (("a|1|image", "return 1"), ("a|1|image", 'echo garbage'), ("a|1|image", "echo 42; return 1"),
+                           ("a|oops|image", "echo 42"), ("a|9223372036854775808|image", "echo 42")):
+            with self.subTest(part=part, stat=stat):
+                r = self.probe(f'stat(){{ {stat}; }}\n'
+                               f'df(){{ printf "Avail\\n{GIB}\\n"; }}\n'
+                               f'room_per_disk "{part}"\necho ROOM-OK')
+                self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn("DIE:", r.stdout)
+
+    def test_sum_overflow_is_refused(self):
+        r = self.probe('stat(){ echo 42; }\n'
+                       'df(){ printf "Avail\\n9223372036854775807\\n"; }\n'
+                       'room_per_disk "a|8589934591|image" "b|1|weights"\necho ROOM-OK')
+        self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("DIE: disk demand exceeds supported range", r.stdout)
 
 
 if __name__ == "__main__":
