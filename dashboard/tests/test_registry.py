@@ -332,6 +332,35 @@ class WhatARevisionTakes(unittest.TestCase):
         self.assertEqual(m["revisions"][0]["bytes"], 102)
         self.assertEqual(m["disk_bytes"], 102)
 
+    def test_repository_blob_identity_includes_device(self):
+        # A relocated blob/shared store can have the same inode number on a
+        # different filesystem. No actual device or mount is required here.
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        repo = fake_repo(self.root, {"a" * 40: {"config.json": b"{}", "w.safetensors": b"x" * 10}})
+        blobs = sorted((repo / "blobs").iterdir())
+        self.assertEqual(len(blobs), 2)
+        original = Path.stat
+
+        def stat(path, *args, **kwargs):
+            st = original(path, *args, **kwargs)
+            if path in blobs:
+                return SimpleNamespace(st_dev=blobs.index(path) + 1, st_ino=42, st_size=st.st_size)
+            return st
+
+        with patch.object(Path, "stat", stat):
+            (m,) = rg.scan_hf_cache(self.root)
+        self.assertEqual(m["disk_bytes"], 12)
+
+    def test_two_names_on_one_device_and_inode_count_once(self):
+        import os
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+        blobs = repo / "blobs"
+        blob = next(blobs.iterdir())
+        os.link(blob, blobs / "another-name")
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertEqual(m["disk_bytes"], 10)
+
     def test_a_blob_two_revisions_share_counts_in_each(self):
         fake_repo(self.root, {"a" * 40: {"config.json": b"same", "w.safetensors": b"x" * 10},
                               "b" * 40: {"config.json": b"same", "w.safetensors": b"y" * 20}}, shared={"config.json"})

@@ -25,3 +25,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-21 P2.3 2-D 기존 PLE policy step 확대(35 PLE + 20 ATS + 30 Stage/복구 = 85건), Resource 49+8 기존 단계 유지. [근거](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md). 변경 관련 격리 시험만, 새로운 전체/실기 조건 없음.
 
 2026-12-21 2-D [정정](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 85 PASS 제출 이후 필수 CI 50720103642 FAIL, 기존 frozen profile-pins 검사 변경 금지. installer 복구 후 원본 84 PASS/2 XFAIL(차단 caller 명시, PASS 아님), Resource 57 PASS, 다른 필수 단계 유지. P2.3 Merge 차단 해소 전까지 금지.
+
+2026-12-21 독립 [3-A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) 관련 Registry 33건 추가, 기존 PLE XFAIL 및 실패 이력 보존. 전체/실기 게이트 없음.

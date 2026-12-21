@@ -131,3 +131,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-21 P2.3 체크 2 [2-D ATS·pin·관측 원문/검증](../../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): D-P23-07~09, SA04-F03/F04/F12/F13, 142/142 격리 PASS. 2/5 소스 범위; exact backend/manifest/mount/reader/ownership 및 실제 allocated/resident 미검증, 3/4 및 P9 이관. 기존 SA 위험 REVIEW 유지.
 
 2026-12-21 P2.3 2-D [정정](../../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 제출 CI FAIL, P2.2 동결 보존으로 installer 원본 blob 복구. D-P23-08 recipe pin caller BLOCKED, PLE content-vs-blob 및 target/ATS 보강 유지; 141 PASS/2 XFAIL, 1/5, 독립 3 가능, Merge 금지.
+
+2026-12-21 [3-A Registry device/inode 원문 및 회귀](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) D-P23-05 cross-FS inode 충돌 부분 수정 33/33 PASS, actual alloc/partial/ref/owner 미검증. 기존 SA 상태 유지.

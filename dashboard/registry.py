@@ -308,7 +308,8 @@ def scan_hf_cache(root: Path) -> list[dict]:
     """[{repo_id, disk_bytes, incomplete, active, revisions:[{rev, bytes, complete}]}] for
     models--* dirs.
 
-    disk_bytes = physical blobs (deduped); a revision's bytes are the blobs its
+    disk_bytes = apparent bytes (st_size) of repository blobs, deduped by device and inode;
+    this is not allocated or reclaimable bytes. A revision's bytes are the blobs its
     snapshot links to, each once (two of its files can link one blob: MiniMax-H3's
     partitions share their weights, and counted per file its one revision read twice
     its size), so a blob two revisions share counts in each, and once in disk_bytes.
@@ -317,7 +318,7 @@ def scan_hf_cache(root: Path) -> list[dict]:
     now = time.time()
     for d in sorted(root.glob("models--*")):
         repo_id = d.name[len("models--"):].replace("--", "/")
-        seen: set[int] = set()
+        seen: set[tuple[int, int]] = set()
         disk = 0
         incomplete = active = 0
         blobs = d / "blobs"
@@ -338,9 +339,10 @@ def scan_hf_cache(root: Path) -> list[dict]:
                     st = f.stat()
                 except OSError:
                     continue
-                if st.st_ino in seen:
+                key = (st.st_dev, st.st_ino)
+                if key in seen:
                     continue
-                seen.add(st.st_ino)
+                seen.add(key)
                 disk += st.st_size
         revs = []
         snaps = d / "snapshots"

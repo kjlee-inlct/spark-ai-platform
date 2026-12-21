@@ -36,3 +36,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-21 [2-D](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): 기존 ATS 다중 행 ambiguous fallback(rc0≠승인), 기존 installer cached pin·selected target·in-place replacement content 보강. 기존 P2.1 exact required scope/freshness/manifest expected/논리·할당·상주 관측 재사용; 실제 backend/root/mount/whole manifest·reader 증명 BLOCKED. 기존 plan logical/size-only 및 실제 allocated/resident 분리, 체크 3/4·5 이관.
 
 2026-12-21 2-D [정정](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 동결 profile-pins와 충돌하여 installer pin propagation/invalid render 보강 원본 복구, D-P23-08 caller BLOCKED/XFAIL 2. 독립 PLE content-vs-logical blob SHA/selected target 및 ATS·관측 보강 유지, 1/5.
+
+2026-12-21 [3-A](CHECK-3-A-REGISTRY-DEVICE-INODE.md): 기존 scan_hf_cache repo apparent st_size dedup (device,inode), cross-FS inode 충돌 보강. 기존 UI 키·hub_bytes/삭제 동작 보존; partial/refs/physical capacity 미검증, D-P23-04/05 잔여.
