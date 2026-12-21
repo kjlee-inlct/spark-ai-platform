@@ -129,3 +129,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-21 P2.2 체크 5 A: [MP 이관/SA 처분](../../plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md). SA04-F01/F06 및 F02/F09 원본 패치 경계 검토, F03/F05/F10/F14/F15 P2.3/P1/P5 및 MP 이관. 기존 위험 상태/권리/실기 NOT_RUN 유지, 4/5 최종 수용/통합 대기.
 
 2026-12-21 P2.3 체크 2 [2-D ATS·pin·관측 원문/검증](../../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): D-P23-07~09, SA04-F03/F04/F12/F13, 142/142 격리 PASS. 2/5 소스 범위; exact backend/manifest/mount/reader/ownership 및 실제 allocated/resident 미검증, 3/4 및 P9 이관. 기존 SA 위험 REVIEW 유지.
+
+2026-12-21 P2.3 2-D [정정](../../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 제출 CI FAIL, P2.2 동결 보존으로 installer 원본 blob 복구. D-P23-08 recipe pin caller BLOCKED, PLE content-vs-blob 및 target/ATS 보강 유지; 141 PASS/2 XFAIL, 1/5, 독립 3 가능, Merge 금지.

@@ -13,3 +13,5 @@
 2026-12-21 2-B head f670811980a7ae7eaa62cbc829e00a022fda8ee8 / CI 50705742026 SUCCESS 31/31. [2-C writer](../plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md) RED 3/4 fail, GREEN 62/62; D-P23-06 정적 alias 보강. 경합/실기 NOT_RUN. 1/5, 다음 capability/manifest/관측 경계. 최신 CI 확인 후 계속.
 
 2026-12-21 2-C head 0bc1ebf8f56888f6b19302657ca0bc77e2bfe331 / CI 50717227609 SUCCESS(31/31). [2-D](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md) D-P23-07~09 ATS·pin/target 보강, 142/142 관련 PASS. 2/5 소스 범위 수용, 자동 gate·actual manifest/backend/reader/실기 BLOCKED/TEST_DEFERRED. 다음 체크 3 D-P23-04/05, Draft 유지, 최신 CI 확인.
+
+2026-12-21 2-D 제출 head 6a843c528cd93aa5dc261ffca4128df680c18014 / CI 50720103642 FAIL Legacy 8/44; P2.2 동결 profile-pins 보호 위해 installer byte exact 복구. [정정](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21) 141 PASS/2 XFAIL, Legacy 44+12 memory 26 PASS; 1/5 D-P23-08 caller BLOCKED, 독립 3 가능, Merge 금지.

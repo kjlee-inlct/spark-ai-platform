@@ -417,9 +417,11 @@ def main() -> None:
         print(" ".join(f"-v {folder / src.name}:{mount}/{tgt.name}:ro" for tgt, src in serving))
         return
     if folder is None:
-        # The stage's explicit replacement pin must be checked even when no copy
-        # is made. Mount/named are intentionally render-only; no large hash there.
-        if rep and args.replace_sha256 and sha256(rep[2]) != args.replace_sha256:
+        # Verify the replacement's content even with no copy. An explicit recipe
+        # pin was checked against its logical blob name by replacement(); legacy
+        # callers without it get content-vs-blob verification, not recipe identity.
+        # Mount/named are intentionally render-only; no large hash there.
+        if rep and sha256(rep[2]) != rep[2].name:
             raise SystemExit(f"the in-place replacement {rep[2]} does not match its sha256: fetch it again")
         print(f"the table is read in place, from {repo_dir / 'blobs'}: no copy")
         return

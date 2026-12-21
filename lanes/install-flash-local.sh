@@ -355,13 +355,12 @@ lane_table(){  # $1 copy: make the copies whole first; mounts: only name the cop
   if [ -n "${FLASH_LOCAL_MTP_BLOB:-}" ]; then
     mtp_snap="$HF_CACHE/hub/models--${FLASH_LOCAL_MTP_REPO//\//--}/snapshots/$FLASH_LOCAL_MTP_REV/$FLASH_LOCAL_MTP_FILE"
     TABLE_REPLACE=(--replace "$FLASH_LOCAL_MTP_BLOB" "$FLASH_LOCAL_MTP_REPO" "$FLASH_LOCAL_MTP_REV" "$FLASH_LOCAL_MTP_FILE")
-    # A cached replacement is still subject to the recipe's pin. The fetch's earlier
-    # validation does not establish the identity of a snapshot link at this call.
-    if [ -n "${FLASH_LOCAL_MTP_SHA256:-}" ]; then
-      TABLE_REPLACE+=(--replace-sha256 "$FLASH_LOCAL_MTP_SHA256")
-      if [ ! -f "$mtp_snap" ] && [ "$1" != copy ]; then mtp_wait=1; fi
-    elif [ ! -f "$mtp_snap" ]; then
-      TABLE_REPLACE=()
+    if [ ! -f "$mtp_snap" ]; then
+      if [ "$1" != copy ] && [ -n "${FLASH_LOCAL_MTP_SHA256:-}" ]; then
+        TABLE_REPLACE+=(--replace-sha256 "$FLASH_LOCAL_MTP_SHA256"); mtp_wait=1
+      else
+        TABLE_REPLACE=()
+      fi
     fi
   fi
   if [ "$mtp_wait" = 1 ]; then
@@ -369,10 +368,8 @@ lane_table(){  # $1 copy: make the copies whole first; mounts: only name the cop
     TABLE_MOUNTS="$(python3 "$HERE/lanes/ple-table.py" "$HF_CACHE" "$MODEL" "$MODEL_REV" --home "$HOME" "${TABLE_DIR_ARG[@]}" "${TABLE_REPLACE[@]}" named 2>/dev/null)" || rc=$?
     if [ "$rc" = 0 ] && [ -n "$TABLE_MOUNTS" ]; then
       echo "NOTE: the MTP head diffbot retrained is not in the cache yet: the lane's new unit names it, and the lane waits for its next Load (or ./switch-model.sh flash-local), which fetches it (about $FLASH_LOCAL_MTP_GB GB)"
-    elif [ "$rc" = 2 ] || [ "$rc" = 0 ]; then
-      TABLE_MOUNTS=""   # no checkpoint in the cache yet: the lane's first Load fetches it all
     else
-      die "the n-gram table's pinned replacement or snapshot is invalid; the unit was not rendered"
+      TABLE_MOUNTS=""   # no checkpoint in the cache yet: the lane's first Load fetches it all
     fi
     return 0
   fi
@@ -389,10 +386,7 @@ lane_table(){  # $1 copy: make the copies whole first; mounts: only name the cop
        # lacked nothing: the lane read its table from the cache's disk with no word of it, five times slower from a USB
        # SSD, and the Load of a lane already at boot, which only starts a unit that lacks nothing, never made them again
        # (found with discussion 78, 2026-11-30).
-       rc=0
-       named="$(python3 "$HERE/lanes/ple-table.py" "$HF_CACHE" "$MODEL" "$MODEL_REV" --home "$HOME" "${TABLE_DIR_ARG[@]}" "${TABLE_REPLACE[@]}" named)" || rc=$?
-       # Missing copies can be named for a future Load; invalid snapshot/pin cannot.
-       [ "$rc" = 0 ] || [ "$rc" = 2 ] || die "the n-gram table's pinned replacement or snapshot is invalid; the unit was not rendered"
+       named="$(python3 "$HERE/lanes/ple-table.py" "$HF_CACHE" "$MODEL" "$MODEL_REV" --home "$HOME" "${TABLE_DIR_ARG[@]}" "${TABLE_REPLACE[@]}" named 2>/dev/null || true)"
        if [ -n "$named" ] && grep -qsF -- "$named" "$INSTALLED"; then
          TABLE_MOUNTS="$named"
          echo "NOTE: the n-gram table's copies this lane reads are not all there any more: it does not start until its next Load (or ./switch-model.sh flash-local) copies them again, about $FLASH_LOCAL_TABLE_GB GB"

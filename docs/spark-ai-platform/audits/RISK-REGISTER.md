@@ -132,3 +132,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-21 D-P23-06 [2-C](../plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md) 정적 alias source 회귀 PASS, 실제 root/동시 writer/reader lease REVIEW/BLOCKED 유지(SA04-F05/F13).
 
 2026-12-21 P2.3 D-P23-07~09 / SA04-F03/F04/F12/F13 [2-D](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): 복수 ATS 행, cached replacement pin/동일 크기 손상, selected target 불일치 실제 재현 후 기존 경로 SOURCE_VERIFIED; 자동 backend/whole manifest/reader/ownership/실기 BLOCKED, 기존 위험 REVIEW 및 P9 이관 유지.
+
+2026-12-21 D-P23-08 [정정](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): installer cached recipe pin propagation 및 invalid render 수정은 P2.2 profile-pins 동결 충돌(필수 CI FAIL)로 원본 복구. content-vs-blob SHA 보강 유지, wrong recipe pin mounts/copy XFAIL 2, BLOCKED, 사용자 명시 exact pin 처분 후 재검증 필수. 원 위험 REVIEW 및 운영 금지.
