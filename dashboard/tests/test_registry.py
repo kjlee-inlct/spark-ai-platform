@@ -345,7 +345,8 @@ class WhatARevisionTakes(unittest.TestCase):
         def stat(path, *args, **kwargs):
             st = original(path, *args, **kwargs)
             if path in blobs:
-                return SimpleNamespace(st_dev=blobs.index(path) + 1, st_ino=42, st_size=st.st_size)
+                return SimpleNamespace(st_dev=blobs.index(path) + 1, st_ino=42, st_size=st.st_size,
+                                       st_blocks=st.st_blocks, st_mode=st.st_mode, st_mtime=st.st_mtime)
             return st
 
         with patch.object(Path, "stat", stat):
@@ -360,6 +361,101 @@ class WhatARevisionTakes(unittest.TestCase):
         os.link(blob, blobs / "another-name")
         (m,) = rg.scan_hf_cache(self.root)
         self.assertEqual(m["disk_bytes"], 10)
+
+    def test_partial_logical_and_allocated_are_distinct(self):
+        import os
+        import time
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+        blobs = repo / "blobs"
+        final = next(blobs.iterdir())
+        partial = blobs / "old.incomplete"
+        with partial.open("wb") as f:
+            f.truncate(8 * 1024 * 1024)  # sparse logical bytes, not allocated bytes
+        os.utime(partial, (time.time() - 3600, time.time() - 3600))
+        os.link(partial, blobs / "alias.incomplete")
+        fresh = blobs / "fresh.incomplete"
+        fresh.write_bytes(b"abc")
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertEqual(m["disk_bytes"], 10)
+        self.assertEqual(m["partial_bytes"], 8 * 1024 * 1024 + 3)
+        self.assertEqual(m["allocated_bytes"], sum(p.stat().st_blocks * 512 for p in (final, partial, fresh)))
+        self.assertEqual((m["incomplete"], m["active"]), (3, 1))
+        self.assertTrue(m["blob_scan_complete"])
+        self.assertEqual(rg.hub_bytes(self.root), {rg.mount_of(final): m["allocated_bytes"]})
+
+    def test_bad_blob_entries_mark_the_observation_partial(self):
+        import os
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+        blobs = repo / "blobs"
+        final = next(blobs.iterdir())
+        (blobs / "folder.incomplete").mkdir()
+        (blobs / "broken.incomplete").symlink_to(blobs / "missing")
+        os.mkfifo(blobs / "fifo")
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(m["blob_scan_complete"])
+        self.assertEqual((m["incomplete"], m["active"], m["partial_bytes"]), (2, 0, 0))
+        self.assertEqual(m["disk_bytes"], 10)
+        self.assertEqual(m["allocated_bytes"], final.stat().st_blocks * 512)
+        self.assertEqual(rg.hub_bytes(self.root), {rg.mount_of(final): m["allocated_bytes"]})
+
+    def test_unreadable_blob_is_not_a_complete_zero(self):
+        from unittest.mock import patch
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+        blob = next((repo / "blobs").iterdir())
+        original = Path.stat
+
+        def denied(path, *args, **kwargs):
+            if path == blob:
+                raise PermissionError("fixture")
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "stat", denied):
+            (m,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(m["blob_scan_complete"])
+        self.assertEqual((m["disk_bytes"], m["partial_bytes"], m["allocated_bytes"]), (0, 0, 0))
+
+    def test_partial_alias_of_final_does_not_duplicate_allocated_bytes(self):
+        import os
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+        final = next((repo / "blobs").iterdir())
+        os.link(final, final.with_name("alias.incomplete"))
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertEqual((m["disk_bytes"], m["partial_bytes"]), (10, 10))
+        self.assertEqual(m["allocated_bytes"], final.stat().st_blocks * 512)
+
+    def test_missing_blob_directory_is_known_empty_for_existing_repo(self):
+        (self.root / "models--o--m").mkdir()
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(m["blob_scan_complete"])
+        self.assertEqual((m["disk_bytes"], m["partial_bytes"], m["allocated_bytes"]), (0, 0, 0))
+
+    def test_missing_blob_link_is_not_known_empty(self):
+        repo = self.root / "models--o--m"
+        repo.mkdir()
+        (repo / "blobs").symlink_to(self.root / "missing")
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(m["blob_scan_complete"])
+
+    def test_unlistable_blob_directory_keeps_existing_failure_boundary(self):
+        from unittest.mock import patch
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+        original = Path.iterdir
+
+        def denied(path):
+            if path == repo / "blobs":
+                raise PermissionError("fixture")
+            return original(path)
+
+        with patch.object(Path, "iterdir", denied):
+            with self.assertRaises(PermissionError):
+                rg.scan_hf_cache(self.root)
+
+    def test_hub_only_nonregular_files_does_not_report_an_occupied_mount(self):
+        import os
+        blobs = self.root / "models--o--m" / "blobs"
+        blobs.mkdir(parents=True)
+        os.mkfifo(blobs / "pipe")
+        self.assertEqual(rg.hub_bytes(self.root), {})
 
     def test_a_blob_two_revisions_share_counts_in_each(self):
         fake_repo(self.root, {"a" * 40: {"config.json": b"same", "w.safetensors": b"x" * 10},

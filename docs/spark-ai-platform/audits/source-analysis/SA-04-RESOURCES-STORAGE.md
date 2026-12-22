@@ -145,3 +145,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-22 [3-D1](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md) HF metadata/credit 진행률 분리(97 PASS), exact resume/physical 및 fallback 미수용.
 
 2026-12-22 [3-D2A](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md) fetch fallback final/partial/aliases/dev+ino 중복 보강, known subset 유지; [3-D2B1](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B-SHELL-HF-CREDIT.md) Text/vLLM 공통 관측 재사용, [3-D2B2](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md) 멀티모달 HF·Video 변환 regular bytes 중복 제외, exact resume/physical/refs 미수용.
+
+2026-12-22 [3-D3A](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) 기존 scan_hf_cache/hub_bytes의 regular blob apparent/partial/allocated 및 entry unknown 관측 보강, 101 PASS. root/snapshot/refs·consumer unknown/실제 회수 미수용, SA 상태 유지.

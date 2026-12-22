@@ -20,3 +20,7 @@
 D-P23-04/05 부분 SOURCE_VERIFIED. P2.3 1/5, 체크 2/3 미완료. 다음 **3-D3** 기존 registry의 partial/refs/allocated 및 PLE size-only 경계, 실제 caller/기존 보강 및 동결 확인 후 최소 patch. Root/Switch 내부 apparent-size와 floor, D-P23-08/10 5 XFAIL 및 동결에 따른 Merge BLOCKED 유지. 기존 cache credit은 근사치이고 exact artifact membership/resume/physical extent/quota/inode/ownership 및 예약·반환 증거 미수용. 변환 캐시에 writer manifest가 없는 상태에서 모든 regular-file 크기를 재사용 가능한 정품/완성 데이터로 승격 금지. 원격 exact head/CI 제출 후 확인.
 
 로컬 문서/Task/경로 1492 PASS, 정책 9/9, layout 8/8, develop 대비 문법 66 경로 PASS(기존 SyntaxWarning), diff/동결 pin 비교 PASS 및 baseline ancestor 확인. 원격 exact head/CI 결과 제출 후 확인.
+
+## 원격 확인 (2026-12-22)
+
+exact head `f2c6a3ee180438a56022381b58b7bbe5bceb02bb`, tree `21ea42be07650f4f60e660ce16f4447a4fb0937f`, [CI 50940263516](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50940263516) SUCCESS(policy 157254341094 35/35, 선택 2 SKIPPED), 원격 develop 대비 17 ahead/0 behind, baseline ancestor PASS. [다음 3-D3A](CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md), Merge BLOCKED 유지.

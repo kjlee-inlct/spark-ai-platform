@@ -10,6 +10,7 @@ import fnmatch
 import json
 import os
 import re
+import stat
 import time
 from pathlib import Path
 
@@ -305,43 +306,63 @@ def image_h3_allow(installer_text: str):
 
 
 def scan_hf_cache(root: Path) -> list[dict]:
-    """[{repo_id, disk_bytes, incomplete, active, revisions:[{rev, bytes, complete}]}] for
-    models--* dirs.
+    """Inventory of models--* dirs, with the existing logical revision sizes.
 
-    disk_bytes = apparent bytes (st_size) of repository blobs, deduped by device and inode;
-    this is not allocated or reclaimable bytes. A revision's bytes are the blobs its
-    snapshot links to, each once (two of its files can link one blob: MiniMax-H3's
-    partitions share their weights, and counted per file its one revision read twice
-    its size), so a blob two revisions share counts in each, and once in disk_bytes.
+    disk_bytes and partial_bytes are apparent bytes (st_size) of non-partial and
+    .incomplete regular blobs respectively, each deduped by device and inode.
+    They can overlap if a final and partial name share one inode. allocated_bytes
+    counts blocks (st_blocks * 512) across both sets once per repository; it isn't
+    exclusive extent ownership or reclaimable space. blob_scan_complete reports
+    whether the blob entries were observable, not revision or cache completeness.
+    A revision counts its linked blobs once, even if several files link one blob.
     """
     out = []
     now = time.time()
     for d in sorted(root.glob("models--*")):
         repo_id = d.name[len("models--"):].replace("--", "/")
-        seen: set[tuple[int, int]] = set()
-        disk = 0
+        seen, partial_seen, alloc_seen = set(), set(), set()
+        disk = partial_bytes = allocated_bytes = 0
         incomplete = active = 0
+        blob_scan_complete = True
         blobs = d / "blobs"
-        if blobs.is_dir():
-            for f in blobs.iterdir():
-                # huggingface_hub writes <sha>.incomplete while a blob is still arriving.
-                # One that nothing writes to any more is what an interrupted download
-                # left, and it marked the repo "downloading" for good (found in review,
-                # 2026-09-24): only a recent one is a download in progress.
-                if f.name.endswith(".incomplete"):
-                    incomplete += 1
-                    try:
-                        active += now - f.stat().st_mtime < ACTIVE_S
-                    except OSError:
-                        pass
-                    continue
-                try:
-                    st = f.stat()
-                except OSError:
-                    continue
-                key = (st.st_dev, st.st_ino)
-                if key in seen:
-                    continue
+        try:
+            mode = blobs.stat().st_mode
+        except FileNotFoundError:
+            # A missing blobs directory in an existing repo is normal; a
+            # broken link or a disappearing repository is not known empty.
+            blob_scan_complete = d.is_dir() and not blobs.is_symlink()
+            entries = []
+        except NotADirectoryError:
+            blob_scan_complete = False
+            entries = []
+        else:
+            blob_scan_complete = stat.S_ISDIR(mode)
+            # Preserve the caller's existing OSError boundary for a directory
+            # that cannot be listed. Never turn that failure into an empty repo.
+            entries = list(blobs.iterdir()) if blob_scan_complete else []
+        for f in entries:
+            partial = f.name.endswith(".incomplete")
+            if partial:
+                incomplete += 1
+            try:
+                st = f.stat()
+            except OSError:
+                blob_scan_complete = False
+                continue
+            if not stat.S_ISREG(st.st_mode):
+                blob_scan_complete = False
+                continue
+            key = (st.st_dev, st.st_ino)
+            if key not in alloc_seen:
+                alloc_seen.add(key)
+                allocated_bytes += st.st_blocks * 512
+            if partial:
+                # Keep the original recent-write heuristic, not a writer lock.
+                active += now - st.st_mtime < ACTIVE_S
+                if key not in partial_seen:
+                    partial_seen.add(key)
+                    partial_bytes += st.st_size
+            elif key not in seen:
                 seen.add(key)
                 disk += st.st_size
         revs = []
@@ -360,7 +381,9 @@ def scan_hf_cache(root: Path) -> list[dict]:
                             size += st.st_size
                 revs.append({"rev": rd.name, "bytes": size, "complete": snapshot_complete(rd)})
         out.append({"repo_id": repo_id, "disk_bytes": disk,
-                    "incomplete": incomplete, "active": active, "revisions": revs})
+                    "incomplete": incomplete, "active": active, "revisions": revs,
+                    "partial_bytes": partial_bytes, "allocated_bytes": allocated_bytes,
+                    "blob_scan_complete": blob_scan_complete})
     return out
 
 
@@ -577,7 +600,7 @@ def hub_bytes(hub: Path) -> dict:
                 st = os.stat(b)
             except OSError:
                 continue
-            if (st.st_dev, st.st_ino) in seen or os.path.isdir(b):
+            if (st.st_dev, st.st_ino) in seen or not stat.S_ISREG(st.st_mode):
                 continue
             seen.add((st.st_dev, st.st_ino))
             if st.st_dev not in mounts:

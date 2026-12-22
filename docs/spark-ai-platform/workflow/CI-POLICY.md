@@ -43,3 +43,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-22 3-D2A 제출 CI 50930455968 FAIL(기존 메시지 정적 assertion). [3-D2B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B-SHELL-HF-CREDIT.md) 실제 오류 문구/단위 및 fetch 미호출 검증 강화, 공통 디스크 단계 Text 2개 및 vLLM 기존 파일 신규 3 methods 반영. 3개 관련 policy 단계 284 PASS/3 XFAIL 로컬, 원격 exact CI 확인. 다른 필수·동결 규칙 및 XFAIL 5 유지.
 
 2026-12-22 3-D2B1 exact CI 50932417905 SUCCESS. [3-D2B2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md) 기존 3 policy 단계 내 신규 8 methods(HF 3, 멀티모달/Video 5), 총 292 PASS/3 기존 XFAIL 로컬. workflow·기존 필수 게이트 변경 없음. 동결 및 5 XFAIL 유지, 원격 exact CI 확인.
+
+2026-12-22 3-D2B2 exact CI 50940263516 SUCCESS. [3-D3A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) 기존 Registry 필수 단계 내 신규 8 methods, 41 PASS + 관련 기존 20+40 PASS. workflow·필수 게이트 변경 없음, 5 기존 XFAIL Merge BLOCKED, 원격 exact CI 확인.
