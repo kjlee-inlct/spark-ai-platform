@@ -20,3 +20,7 @@
 1/5 유지, 체크 2/3 미완료. 다음 **3-D2B2** Image/Image-H3/Video 기존 HF apparent-size/rounding 및 Video transformed cache 추정; 실제 원본·fixture·동결 경계 선확인. exact revision, 물리 allocation/extent, partial 실제 resume, refs/PLE size-only·quota/inodes/mount, 예약/반환 증거 미수용. Root/Switch 동결 및 D-P23-08/10 5 XFAIL Merge BLOCKED 유지. 실제 GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED.
 
 최종 로컬 문서/Task/경로 1491 PASS, 정책 9/9, layout 8/8, develop 대비 문법 64 경로 PASS(기존 SyntaxWarning), staged diff check PASS, Legacy 보호 pin·동결 Switch/root 불변. 원격 exact head/CI 제출 후 확인.
+
+## 제출 검증
+
+exact head `62a304cda0bf2cd0a7f7195d8a4e7abc11278d50`, tree `84694f8394b606ef9d4e7790002ea30f52de1ff3`, [CI 50932417905](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50932417905) SUCCESS(policy 157227848786 35/35, 선택 2 SKIPPED), 원격 일치 25/25·16 ahead/0 behind·Alzeo ancestor. [3-D2B2](CHECK-3-D2B2-MULTIMODAL-CREDIT.md)로 진행, XFAIL/동결 및 전체 체크 미완료 유지.

@@ -118,3 +118,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-22 P2.3 3-D2A: [Fetch fallback 상세](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md) 분리. 변경 16 KiB 이상 task.md 19149 B, SA-04 19138 B, PLE-STORAGE-CONTRACT 17168 B, RISK-REGISTER 35766 B. 기존 안정 ID/이력 보존형 원장 및 분할 REVIEW 유지, 신규 상세는 링크. 기존 DOCUMENT-SIZE-REGISTER는 구조화 변경 이력으로 REVIEW.
 
 2026-12-22 P2.3 3-D2B1: [상세](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B-SHELL-HF-CREDIT.md) 분리. 기존 16 KiB 이상 task.md 19505 B, SA-04 19269 B, PLE-STORAGE-CONTRACT 17290 B, RISK-REGISTER 35923 B는 고정 ID/이력 원장으로 분할 REVIEW 유지; 상세 신규 문서는 분리 링크.
+
+2026-12-22 P2.3 3-D2B2: [상세](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md) 분리. 기존 16 KiB 이상 task.md 19819 B, SA-04 19378 B, PLE-STORAGE-CONTRACT 17479 B, RISK-REGISTER 36062 B는 고정 ID/이력 원장으로 분할 REVIEW 유지; 상세 신규 문서는 분리 링크.

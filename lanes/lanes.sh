@@ -999,13 +999,19 @@ free_gb_at(){  # $1 a path
 # (what is already there comes off): install-video.sh counts them with the runtime, and
 # switch-model.sh with the checkpoint, on the disk each lands on.
 video_first_start_caches(){
-  local p d gb what have n
-  for p in "$HOME/.cache/sglang/diffusion/host_spill|12|the runtime's transformed weights" \
-           "$HOME/.cache/sgl_diffusion/decode_dtype_store|5|the decoder's converted weights"; do
-    IFS='|' read -r d gb what <<< "$p"
-    have="$({ du -s --apparent-size -B1 "$d" 2>/dev/null || true; } | cut -f1)"
-    n=$(( (gb * 1073741824 - ${have:-0}) / 1073741824 )); [ "$n" -ge 0 ] || n=0
-    printf '%s|%s|%s\n' "$d" "$n" "$what"
+  local i bytes have n
+  local -a dirs=("$HOME/.cache/sglang/diffusion/host_spill" "$HOME/.cache/sgl_diffusion/decode_dtype_store")
+  local -a gb=(12 5) what=("the runtime's transformed weights" "the decoder's converted weights") observed=()
+  # The two trees can share inodes. Observe both once; unlike HF, these are
+  # runtime cache files, not hash-named blobs. Failure gives no cache credit.
+  bytes="$(python3 -I "$(_lanes_dir)/hf-progress.py" --cache-tree-bytes "${dirs[@]}" 2>/dev/null)" || bytes=""
+  mapfile -t observed <<< "$bytes"
+  [ "${#observed[@]}" -eq "${#dirs[@]}" ] || observed=()
+  for i in "${!dirs[@]}"; do
+    have="${observed[$i]:-0}"
+    valid_room_bytes "$have" || have=0
+    n=$(( (gb[i] * 1073741824 - have) / 1073741824 )); [ "$n" -ge 0 ] || n=0
+    printf '%s|%s|%s\n' "${dirs[$i]}" "$n" "${what[$i]}"
   done
 }
 
@@ -1036,11 +1042,14 @@ ckpt_room_gb(){  # $1 flash|27b, $2 the HF cache, $3 the repo, $4 its revision
 # Legacy HF cache estimate, shared with the actual fetch. One observation for
 # all blob directories, so a shared inode is not subtracted more than once.
 # No helper/valid output gives zero credit, never an apparent-size du fallback.
+valid_room_bytes(){
+  [[ "$1" =~ ^(0|[1-9][0-9]{0,18})$ ]] && [ "$1" -le 9223372036854775807 ] 2>/dev/null
+}
 hf_repo_bytes(){
   local bytes
   if [ "$#" -eq 0 ]; then echo 0; return; fi
   bytes="$(python3 -I "$(_lanes_dir)/hf-progress.py" --repo-bytes "$@" 2>/dev/null)" || bytes=""
-  if [[ "$bytes" =~ ^(0|[1-9][0-9]{0,18})$ ]] && [ "$bytes" -le 9223372036854775807 ] 2>/dev/null; then
+  if valid_room_bytes "$bytes"; then
     echo "$bytes"
   else
     echo 0

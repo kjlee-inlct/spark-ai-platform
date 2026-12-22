@@ -282,7 +282,7 @@ RUNTIME_GB="$(runtime_room_gb "$LANE_DIR" "$WHEEL" "$PIN" "$RUNTIME_GB")"   # 1 
 # What is left to fetch, measured where each part lands, by bytes in the blobs (the folder alone
 # says nothing: huggingface_hub creates it before the first byte), in whole GiB down.
 # existing: lanes.sh's (the nearest folder of a path that exists)
-HAVE_B="$({ du -s --apparent-size -B1 "$HF_CACHE/hub/models--${MODEL//\//--}/blobs" 2>/dev/null || true; } | cut -f1)"
+HAVE_B="$(hf_repo_bytes "$HF_CACHE/hub/models--${MODEL//\//--}/blobs")"
 WEIGHTS_NEED=$(( (WEIGHTS_GB * 1073741824 - ${HAVE_B:-0}) / 1073741824 )); [ "$WEIGHTS_NEED" -ge 0 ] || WEIGHTS_NEED=0
 # The text encoder: nothing when the pinned revision of MiniMax-H3 holds its 14 shards whole in
 # any of its three text_encoder folders (the root's, FL2VA's or Ref2VA's: the same blobs), since

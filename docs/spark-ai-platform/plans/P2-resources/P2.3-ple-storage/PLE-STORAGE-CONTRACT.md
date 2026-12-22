@@ -49,4 +49,4 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 
 2026-12-22 [3-D1](CHECK-3-D1-HF-CACHE-CREDIT.md): revision metadata/normal file/final length/alias 경계 보강, legacy progress/partial·fallback 유지. 97 PASS; exact content/resume/allocated 및 refs 증명은 미수용, 3-D2 잔여.
 
-2026-12-22 [3-D2A](CHECK-3-D2A-HF-FALLBACK-CREDIT.md): Fetch fallback의 final/partial/aliases/dev+ino 중복 제외, known subset 부족 추정 유지. legacy estimate, exact revision/resume/allocated/refs 증명 미수용. [3-D2B1](CHECK-3-D2B-SHELL-HF-CREDIT.md): Text/vLLM 기존 helper 연결, 중복 dev+ino 제외, 오류 0 credit; 멀티모달 3-D2B2 잔여.
+2026-12-22 [3-D2A](CHECK-3-D2A-HF-FALLBACK-CREDIT.md): Fetch fallback의 final/partial/aliases/dev+ino 중복 제외, known subset 부족 추정 유지. legacy estimate, exact revision/resume/allocated/refs 증명 미수용. [3-D2B1](CHECK-3-D2B-SHELL-HF-CREDIT.md): Text/vLLM 기존 helper 연결, 중복 dev+ino 제외, 오류 0 credit; [3-D2B2](CHECK-3-D2B2-MULTIMODAL-CREDIT.md): 멀티모달 HF 및 Video 변환 cache logical regular-file 추정, shared inode/비정규·다른 dev 제외; writer/actual allocation/refs 증명 미수용, 3-D3 잔여.

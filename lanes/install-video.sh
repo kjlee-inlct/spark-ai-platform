@@ -285,7 +285,7 @@ RUNTIME_GB="$(runtime_room_gb "$LANE_DIR" "$WHEEL" "$PIN" "$RUNTIME_GB")"   # 1 
 # Measured where each part lands, by bytes in the blobs: the folder alone says nothing,
 # since huggingface_hub creates it before the first byte.
 # existing: lanes.sh's (the nearest folder of a path that exists)
-HAVE_B="$({ du -s --apparent-size -B1 "$HF_CACHE/hub/models--${MODEL//\//--}/blobs" 2>/dev/null || true; } | cut -f1)"
+HAVE_B="$(hf_repo_bytes "$HF_CACHE/hub/models--${MODEL//\//--}/blobs")"
 # what is left, in whole GiB (a complete checkpoint is 0 left, not 1)
 WEIGHTS_NEED=$(( (WEIGHTS_GB * 1073741824 - ${HAVE_B:-0}) / 1073741824 )); [ "$WEIGHTS_NEED" -ge 0 ] || WEIGHTS_NEED=0
 # --prepare: the checkpoint is the Load's switch's to fetch, and to measure

@@ -22,6 +22,7 @@ import threading
 import time
 import types
 import unittest
+from unittest import mock
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from layout import where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
@@ -181,6 +182,61 @@ class WhatIsHere(unittest.TestCase):
 
     def test_a_cache_not_made_yet_holds_nothing(self):
         self.assertEqual(HP.bytes_here(self.blobs / "nope", self.sizes), 0)
+
+
+class RuntimeCacheTreeEstimate(unittest.TestCase):
+    def test_regular_files_once_and_links_are_not_tree_credit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            a, b = root / "a", root / "b"
+            a.mkdir()
+            b.mkdir()
+            (a / "nested").mkdir()
+            (a / "nested/weight.bin").write_bytes(b"x" * 400)
+            os.link(a / "nested/weight.bin", b / "alias.bin")
+            (b / "own.bin").write_bytes(b"x" * 20)
+            (root / "outside").write_bytes(b"x" * 500)
+            (b / "link").symlink_to(root / "outside")
+            (b / "dir-link").symlink_to(a, target_is_directory=True)
+            (root / "redirect").symlink_to(a, target_is_directory=True)
+            seen = set()
+            self.assertEqual(HP.cache_tree_bytes_here(a, seen=seen), 400)
+            self.assertEqual(HP.cache_tree_bytes_here(b, seen=seen), 20)
+            self.assertEqual(HP.cache_tree_bytes_here(root / "redirect", seen=set()), 0)
+            self.assertEqual(HP.cache_tree_bytes_here(root / "missing", seen=set()), 0)
+
+    def test_an_incomplete_observation_has_no_credit_or_seen_side_effect(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "unreadable").mkdir()
+            (root / "weight.bin").write_bytes(b"x" * 50)
+            real_listdir = os.listdir
+            def listdir(path):
+                if pathlib.Path(path) == root / "unreadable":
+                    raise PermissionError(path)
+                return real_listdir(path)
+            seen = set()
+            with mock.patch.object(HP.os, "listdir", side_effect=listdir):
+                self.assertEqual(HP.cache_tree_bytes_here(root, seen=seen), 0)
+            self.assertEqual(seen, set())
+            self.assertEqual(HP.cache_tree_bytes_here(root, seen=seen), 50)
+
+    def test_nested_other_device_is_not_root_cache_credit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            mount = root / "mount"
+            mount.mkdir()
+            (mount / "weight.bin").write_bytes(b"x" * 100)
+            (root / "own.bin").write_bytes(b"x" * 20)
+            real_lstat = os.lstat
+            def lstat(path):
+                st = real_lstat(path)
+                if pathlib.Path(path) == mount:
+                    return types.SimpleNamespace(st_mode=st.st_mode, st_dev=st.st_dev+1,
+                                                 st_ino=st.st_ino, st_size=st.st_size)
+                return st
+            with mock.patch.object(HP.os, "lstat", side_effect=lstat):
+                self.assertEqual(HP.cache_tree_bytes_here(root, seen=set()), 20)
 
 
 class HowItIsSaid(unittest.TestCase):

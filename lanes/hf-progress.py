@@ -176,6 +176,40 @@ def repo_bytes_here(blob_dir, *, seen=None):
     return total
 
 
+def cache_tree_bytes_here(root, *, seen):
+    """Legacy apparent-size estimate of a runtime cache, not an HF blob directory.
+
+    The original video preflight subtracts existing transformed/converted weights.
+    Count regular files only, without following links or crossing the root device.
+    A directory/inode is visited once; no credit for an unreadable observation.
+    The caller shares file identities across both cache trees. This is not proof of
+    target membership, complete writer output, actual allocation or reuse.
+    """
+    try:
+        root_st = os.lstat(root)
+        if not stat.S_ISDIR(root_st.st_mode):
+            return 0
+        stack, dirs, files, total = [root], set(), set(), 0
+        while stack:
+            path = stack.pop()
+            st = os.lstat(path)
+            if st.st_dev != root_st.st_dev:
+                continue
+            key = (st.st_dev, st.st_ino)
+            if stat.S_ISDIR(st.st_mode) and key not in dirs:
+                dirs.add(key)
+                stack.extend(os.path.join(path, name) for name in os.listdir(path))
+            elif stat.S_ISREG(st.st_mode) and key not in seen and key not in files:
+                files.add(key)
+                total += st.st_size
+        if total > 2**63 - 1:
+            return 0
+    except OSError:
+        return 0
+    seen.update(files)
+    return total
+
+
 def say_gb(n):
     return f"{n / 1e9:.1f} GB"
 
@@ -254,10 +288,17 @@ if __name__ == "__main__":
     # The host-side room checks need only this stdlib observation, never the Hub.
     import argparse
 
-    parser = argparse.ArgumentParser(description="Legacy apparent-size estimate of HF blob directories")
-    parser.add_argument("--repo-bytes", nargs="+", required=True, metavar="BLOB_DIR")
+    parser = argparse.ArgumentParser(description="Legacy apparent-size cache estimates")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--repo-bytes", nargs="+", metavar="BLOB_DIR")
+    group.add_argument("--cache-tree-bytes", nargs="+", metavar="CACHE_DIR")
     args = parser.parse_args()
     seen = set()
-    total = sum(repo_bytes_here(path, seen=seen) for path in args.repo_bytes)
-    # Bash callers use signed 64-bit arithmetic: no unsupported credit on overflow.
-    print(total if 0 <= total <= 2**63 - 1 else 0)
+    if args.repo_bytes is not None:
+        total = sum(repo_bytes_here(path, seen=seen) for path in args.repo_bytes)
+        # Bash callers use signed 64-bit arithmetic: no unsupported credit on overflow.
+        print(total if 0 <= total <= 2**63 - 1 else 0)
+    else:
+        # One observation per cache path, in input order, with shared inode identity.
+        for path in args.cache_tree_bytes:
+            print(cache_tree_bytes_here(path, seen=seen))

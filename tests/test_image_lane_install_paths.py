@@ -76,7 +76,7 @@ class TheSpaceWhereItLands(unittest.TestCase):
         d = pathlib.Path(tempfile.mkdtemp(prefix="img-space-"))
         blobs = d / "hf/hub/models--Qwen--Qwen-Image-2.1/blobs"
         blobs.mkdir(parents=True)
-        with open(blobs / "b", "wb") as f:
+        with open(blobs / ("b" * 64), "wb") as f:
             f.truncate(int(have_gib * 1024 ** 3))
         stub = d / "bin"
         stub.mkdir()
@@ -152,7 +152,7 @@ class SharedInstallerDiskPreflight(unittest.TestCase):
 
     GIB = 1024 ** 3
 
-    def probe(self, lane, hf, runtime, cache=None, mode="full", devices=(42, 42, 42)):
+    def probe(self, lane, hf, runtime, cache=None, mode="full", devices=(42, 42, 42), layout=None):
         text = (REPO / f"lanes/install-{lane}.sh").read_text()
         if lane == "speech":
             start = text.index("\npython3 -c 'import venv, ensurepip' 2>/dev/null || die") + 1
@@ -167,6 +167,8 @@ class SharedInstallerDiskPreflight(unittest.TestCase):
             for path in ("hf", "runtime", "home/.cache/sglang/diffusion/host_spill",
                          "home/.cache/sgl_diffusion/decode_dtype_store"):
                 (root / path).mkdir(parents=True)
+            if layout:
+                layout(root)
             # Both the old rounded-GiB and the exact byte observation are modeled;
             # no filesystem capacity, network or actual service is probed.
             def df_reply(value):
@@ -191,10 +193,30 @@ class SharedInstallerDiskPreflight(unittest.TestCase):
                       f'HF_CACHE="{root}/hf"; LANE_DIR="{root}/runtime"; HOME="{root}/home"\n'
                       f'MODE={mode}; MODEL=org/model; WEIGHTS_GB=4; RUNTIME_GB=3; ENCODER_GB=2; MODELS_GB=2\n'
                       'IMAGE_H3_ENCODER_PIN=org/encoder; IMAGE_H3_ENCODER_PIN_REV=abc\n'
-                      'h3_encoder_cached(){ return 1; }\ndu(){ echo "0"; }\n'
+                      'h3_encoder_cached(){ return 1; }\n'
                       'install_service(){ echo SERVICE; }\nstep(){ :; }\n'
                       + df + stat + text[start:end] + '\necho ROOM-OK\n')
             return bash(script, {"HOME": str(root)})
+
+    def test_multimodal_hf_credit_excludes_unrelated_and_stale_blobs(self):
+        def layout(root):
+            blobs = root / "hf/hub/models--org--model/blobs"
+            blobs.mkdir(parents=True)
+            with open(blobs / ("a" * 64), "wb") as f:
+                f.truncate(2 * self.GIB)
+            for name in ("unrelated", "a" * 64 + ".incomplete"):
+                with open(blobs / name, "wb") as f:
+                    f.truncate(4 * self.GIB)
+        # 2 GiB known-looking file counts; the other two do not. H3's
+        # encoder and Video's first-start caches keep their own budget.
+        for lane, need in (("image", 5), ("image-h3", 7), ("video", 22)):
+            with self.subTest(lane=lane):
+                rc, out = self.probe(lane, (need-1)*self.GIB, (need-1)*self.GIB,
+                                     (need-1)*self.GIB, layout=layout)
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("DIE:", out)
+                rc, out = self.probe(lane, need*self.GIB, need*self.GIB, need*self.GIB, layout=layout)
+                self.assertEqual(rc, 0, out)
 
     def test_same_disk_requires_the_smaller_observation(self):
         for lane, need in (("image", 7), ("image-h3", 9), ("video", 24)):
