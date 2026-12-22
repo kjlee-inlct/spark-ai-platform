@@ -8,6 +8,7 @@ Nemotron lanes the same five GiB too many (found in review, 2026-10-16). Every o
 of the repo counts in GiB (install.sh, install-image.sh, install-video.sh, lanes.sh). The
 function runs here as the installers source it, against a fake cache, df and docker.
 """
+import os
 import pathlib
 import subprocess
 import tempfile
@@ -17,14 +18,16 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 GIB = 1024 ** 3
 
 
-def run(weights_gb, image_gb, free_gib, cached_bytes=0, mode="full", image_here=False, docker_free="same", devices=None):
+def run(weights_gb, image_gb, free_gib, cached_bytes=0, mode="full", image_here=False, docker_free="same", devices=None, layout=None, repos=("org/model",)):
     d = pathlib.Path(tempfile.mkdtemp(prefix="vlane-room-"))
     blobs = d / "hf/hub/models--org--model/blobs"
     blobs.mkdir(parents=True)
     (d / "docker-root").mkdir()
     if cached_bytes:
-        with open(blobs / "b", "wb") as f:
+        with open(blobs / ("b" * 64), "wb") as f:
             f.truncate(cached_bytes)
+    if layout:
+        layout(blobs)
     (d / "bin").mkdir()
     def answer(gib):
         return "exit 1" if gib is None else f'printf "Avail\\n{gib * GIB}\\n"'
@@ -51,7 +54,7 @@ def run(weights_gb, image_gb, free_gib, cached_bytes=0, mode="full", image_here=
               f'. "{REPO}/lanes/lanes.sh"\n. "{REPO}/lanes/vllm-lane.sh"\n'
               f'HF_CACHE="{d}/hf"; WEIGHTS_GB={weights_gb}; IMAGE_GB={image_gb}; LOCAL_IMAGE=local:tag\n'
               f'MODE={mode}; VLANE=kolibri; ENGINE_BIND=127.0.0.1; PORT=30000\n'
-              'vlane_room base:tag org/model\n'
+              f'vlane_room base:tag {" ".join(repos)}\n'
               'echo "NEED weights=$WEIGHTS_NEED image=$IMAGE_NEED"\necho ROOM-OK\n')
     r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30,
                        env={"PATH": f"{d}/bin:/usr/bin:/bin", "HOME": str(d)})
@@ -80,6 +83,24 @@ class AVllmLaneCountsItsRoomInOneUnit(unittest.TestCase):
         # all of it there: nothing to fetch, whatever the rounding
         self.assertIn("NEED weights=0 image=32", run(79, 32, 0, cached_bytes=79_000_000_000, mode="units"))
         self.assertIn("NEED weights=0 image=32", run(79, 32, 0, cached_bytes=80 * GIB, mode="units"))
+
+    def test_invalid_and_stale_partial_do_not_reduce_demand(self):
+        def layout(blobs):
+            for name in ("foreign", "b" * 64 + ".incomplete", "c" * 64 + ".incomplete"):
+                with open(blobs / name, "wb") as f:
+                    f.truncate(40_000_000_000)
+            # A final slot exists but is not a valid regular blob.
+            (blobs / ("c" * 64)).mkdir()
+        self.assertIn("NEED weights=37 image=32", run(79, 32, 0, cached_bytes=40_000_000_000,
+                                                    mode="units", layout=layout))
+
+    def test_a_shared_inode_is_not_credit_twice_across_repos(self):
+        def layout(blobs):
+            other = blobs.parent.parent / "models--org--other" / "blobs"
+            other.mkdir(parents=True)
+            os.link(blobs / ("b" * 64), other / ("b" * 64))
+        self.assertIn("NEED weights=37 image=32", run(79, 32, 0, cached_bytes=40_000_000_000,
+                                                    mode="units", layout=layout, repos=("org/model", "org/other")))
 
     def test_the_line_that_says_it_fits_gives_the_download_in_gb(self):
         # the check counts 74 GiB, and the line still says what is downloaded: 79 GB, 39 of 40 cached
@@ -135,6 +156,16 @@ class SharedDiskRoom(unittest.TestCase):
             )
             return subprocess.run(["bash", "-c", script], capture_output=True, text=True,
                                   timeout=15, env={"PATH": "/usr/bin:/bin", "HOME": tmp})
+
+    def test_hf_estimate_never_credits_failed_or_invalid_helper_output(self):
+        for raw, rc, expected in (("42", 0, 42), ("42", 1, 0), ("-1", 0, 0),
+                                  ("1+2", 0, 0), ("9223372036854775808", 0, 0),
+                                  ("1\\n2", 0, 0), ("", 0, 0)):
+            with self.subTest(raw=raw, rc=rc):
+                result = self.probe(f'python3(){{ printf "{raw}\\n"; return {rc}; }}\n'
+                                    'hf_repo_bytes a')
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.strip(), str(expected))
 
     def test_available_bytes_are_floored_to_gib(self):
         for raw, expected in (("0", "0"), (str(GIB - 1), "0"),

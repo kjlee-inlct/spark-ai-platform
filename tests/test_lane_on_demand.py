@@ -354,7 +354,7 @@ class TextBox:
         self.t = t = pathlib.Path(tempfile.mkdtemp(prefix="prepare-text-"))
         self.d = d = t / "repo"
         d.mkdir()
-        for f in ("lanes.sh", "install.sh", "flash-ats-check.sh"):
+        for f in ("lanes.sh", "install.sh", "flash-ats-check.sh", "hf-progress.py"):
             (mkfile(d / where(f))).write_text((REPO / where(f)).read_text())
         self.units = t / "units"
         self.units.mkdir()
@@ -540,7 +540,7 @@ class TheFlashPreparation(unittest.TestCase):
         (b.ple / "ple_table_0.bin").write_text("t")
         blobs = b.hf / "hub" / ("models--" + b.PINS["FLASH_NVDA_REPO"].replace("/", "--")) / "blobs"
         blobs.mkdir(parents=True)
-        with open(blobs / "part.incomplete", "wb") as f:
+        with open(blobs / ("a" * 64 + ".incomplete"), "wb") as f:
             f.truncate(90 * 1024 ** 3)                               # sparse: its apparent size counts
         rc, out, calls = b.run("flash", "flash-nvda")
         self.assertEqual(rc, 0, out)                                 # 180 - 90 = 90 of the 95 free
@@ -685,7 +685,7 @@ class TheTwentySevenBPreparation(unittest.TestCase):
         b = self.box(image_here=True, free_gb=20)
         blobs = b.hf / "hub" / ("models--" + b.PINS["FP8_REPO"].replace("/", "--")) / "blobs"
         blobs.mkdir(parents=True)
-        with open(blobs / "part.incomplete", "wb") as f:
+        with open(blobs / ("a" * 64 + ".incomplete"), "wb") as f:
             f.truncate(30 * 1024 ** 3)
         rc, out, calls = b.run("27b", "fp8")
         self.assertEqual(rc, 0, out)                                 # 45 - 30 = 15 of the 20 free

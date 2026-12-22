@@ -20,3 +20,7 @@
 D-P23-04/05 부분 SOURCE_VERIFIED, 1/5, 2/3 전체 미완료. **3-D2B**: Shell 실제 `ckpt_room_gb`, `vlane_room`, diffusion installer apparent-size 및 Video transformed cache 추정의 원본·시험·동결 경계 대조, 동일 HF helper 재사용 가능성 및 caller별 단위/호환 검증. Frozen Switch/root 변경 금지. Repository fallback은 metadata 없을 때 target revision 소속/실제 partial 재사용/파일 내용과 allocation을 증명하지 않음; unproven refs/extent, PLE size-only, quota/inodes/mount 및 권한 실측 잔여. Exact admission/reservation/release/cleanup credit 금지. D-P23-08/10 5 XFAIL·Merge BLOCKED; SOURCE_ONLY, GB10/P9 NOT_RUN, 운영 NOT_CERTIFIED.
 
 입력 기존 시험 current fetch blob `24382ba41fdf08e735d4640343d9e903e40e2517`, progress `a18a65c536d6f6be3bf3f10b6b23681bbaec1f93`. 최종 로컬 문서/Task/경로 1490 PASS, 정책 9/9, layout 8/8, Legacy 단위 44/44·계약 12/12 PASS, develop 대비 문법 63 경로 PASS(기존 SyntaxWarning), staged diff check 및 동결 자산 비교 PASS. 원격 exact head/CI는 제출 후 확인.
+
+## 4. 제출 CI 실패 및 후속 정정
+
+exact head `173b91d757b90f99c6d09a95946efdad2f92f552` / [CI 50930455968](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50930455968) FAIL (policy 157221228330, 33 성공/1 FAIL/1 SKIPPED, 선택 2 SKIPPED). 기존 GB/GiB 메시지 정적 assertion이 내부 변수명을 고정한 회귀 FAIL, 실제 출력 단위는 정상. 다음 [3-D2B1](CHECK-3-D2B-SHELL-HF-CREDIT.md)에서 3가지 실제 오류 출력 및 다운로드 미수행 검증으로 강화, 전체 영향받은 세 policy step 로컬 재검증. 이 head를 CI SUCCESS로 승격하지 않는다.

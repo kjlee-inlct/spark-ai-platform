@@ -1029,9 +1029,22 @@ runtime_room_gb(){  # $1 the lane's folder, $2 its wheel, $3 its SGLang commit, 
 ckpt_room_gb(){  # $1 flash|27b, $2 the HF cache, $3 the repo, $4 its revision
   local n=45 have dir="$2/hub/models--${3//\//--}"; [ "$1" = flash ] && n=180
   if ckpt_cached "$dir" "${4:-main}"; then echo 1; return 0; fi
-  have="$({ du -s --apparent-size -B1 "$dir/blobs" 2>/dev/null || true; } | cut -f1)"
+  have="$(hf_repo_bytes "$dir/blobs")"
   n=$(( n - ${have:-0} / 1073741824 )); [ "$n" -ge 10 ] || n=10
   echo "$n"
+}
+# Legacy HF cache estimate, shared with the actual fetch. One observation for
+# all blob directories, so a shared inode is not subtracted more than once.
+# No helper/valid output gives zero credit, never an apparent-size du fallback.
+hf_repo_bytes(){
+  local bytes
+  if [ "$#" -eq 0 ]; then echo 0; return; fi
+  bytes="$(python3 -I "$(_lanes_dir)/hf-progress.py" --repo-bytes "$@" 2>/dev/null)" || bytes=""
+  if [[ "$bytes" =~ ^(0|[1-9][0-9]{0,18})$ ]] && [ "$bytes" -le 9223372036854775807 ] 2>/dev/null; then
+    echo "$bytes"
+  else
+    echo 0
+  fi
 }
 # What a first Load downloads, summed on each disk before the first byte: "path|GiB|what" each.
 # Each part checked its own room as it came, so a disk with room for the image and the

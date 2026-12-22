@@ -139,12 +139,13 @@ def bytes_here(blob_dir, sizes, *, for_room=False):
     return n
 
 
-def repo_bytes_here(blob_dir):
+def repo_bytes_here(blob_dir, *, seen=None):
     """Legacy apparent-size resume estimate when revision metadata is unavailable.
 
     Count valid final names or the newest partial per ID, and each observed device/inode
     once. No directory/sidecar, foreign link, or superseded partial is credit. This cannot prove
     membership in the requested revision, actual allocation, content, or resumability.
+    A caller aggregating repositories may share a device/inode set across observations.
     """
     try:
         entries = os.listdir(blob_dir)
@@ -153,7 +154,9 @@ def repo_bytes_here(blob_dir):
     scope = _room_scope(blob_dir)
     partial = _partials(blob_dir, entries)
     final = {name for name in entries if BLOB_ID.fullmatch(name)}
-    seen, total = set(), 0
+    if seen is None:
+        seen = set()
+    total = 0
     for name in sorted(final | partial.keys()):
         if name in final:
             path = os.path.join(blob_dir, name)
@@ -245,3 +248,16 @@ def reporting(repo, revision=None, allow_patterns=None, every=10.0, say=_say):
         stop.set()
         if thread is not None:
             thread.join(timeout=5)
+
+
+if __name__ == "__main__":
+    # The host-side room checks need only this stdlib observation, never the Hub.
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Legacy apparent-size estimate of HF blob directories")
+    parser.add_argument("--repo-bytes", nargs="+", required=True, metavar="BLOB_DIR")
+    args = parser.parse_args()
+    seen = set()
+    total = sum(repo_bytes_here(path, seen=seen) for path in args.repo_bytes)
+    # Bash callers use signed 64-bit arithmetic: no unsupported credit on overflow.
+    print(total if 0 <= total <= 2**63 - 1 else 0)

@@ -14,10 +14,12 @@ and check-pins.sh headed their pins "Kolibri lane", "Nemotron lane" and "Nemotro
 Run: python3 tests/test_room_unit_and_lane_names.py
 """
 import importlib.util
+import json
 import pathlib
 import re
 import unittest
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from test_ckpt_fetch import Box
 from layout import glob, where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
@@ -94,7 +96,26 @@ class ARoomMessageSaysGiB(unittest.TestCase):
         """ckpt-fetch.py is handed df -BG's figure (--free-gb) and a need in GB of 10^9 bytes (--need-gb), which
         its room() compares in bytes: each side is said in its own unit."""
         text = (REPO / "lanes/ckpt-fetch.py").read_text()
-        self.assertIn('f"{free_gb} GiB free in the cache, and {repo} needs about {-(-rest // 10**9)} GB more: "', text)
+        # Exercise the actual message rather than pin a local variable name.
+        # Explicit free GiB, measured bytes with partially sized metadata, and fully
+        # sized revision must all preserve free GiB vs decimal missing GB.
+        for metadata, measured in ((None, False), (False, True), (True, True)):
+            with self.subTest(metadata=metadata, measured=measured):
+                b = Box(cached=False)
+                if metadata is not None:
+                    files = [["model.safetensors", "a" * 64, 2_500_000_001]]
+                    if not metadata:
+                        files.append(["config.json", "b" * 40, None])
+                    b.env["FAKE_TREE"] = json.dumps(files)
+                args = ["--offline-first", "--need-gb", "3"]
+                if measured:
+                    b.env["FAKE_FREE"] = str(2**30 + 123)
+                else:
+                    args += ["--free-gb", "1"]
+                rc, out, err, calls = b.run(*args)
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("1 GiB free in the cache, and org/model needs about 3 GB more: free some space first", err)
+                self.assertEqual([c["local"] for c in calls], [True])
         self.assertNotIn("GB free in the cache", text.replace("GiB free in the cache", ""))
 
 

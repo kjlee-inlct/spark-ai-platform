@@ -123,7 +123,7 @@ class TheCheckpointsRoomIsInOnePlace(unittest.TestCase):
 
     def test_what_it_answers(self):
         # 1 for a target whole in the cache, else the lane's number less what its blobs hold, 10
-        # at least (a sparse file: its apparent size is what du counts)
+        # at least (a sparse file: the legacy estimate is its apparent size)
         d = pathlib.Path(tempfile.mkdtemp(prefix="ckpt-room-"))
         repo = d / "hub" / "models--org--m"
         (repo / "blobs").mkdir(parents=True)
@@ -134,13 +134,16 @@ class TheCheckpointsRoomIsInOnePlace(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             return int(r.stdout)
         self.assertEqual((ask("flash"), ask("27b")), (180, 45))
-        with open(repo / "blobs" / "x.incomplete", "wb") as f:
+        with open(repo / "blobs" / "unrelated", "wb") as f:
+            f.truncate(100 * 1024 ** 3)
+        self.assertEqual((ask("flash"), ask("27b")), (180, 45))
+        with open(repo / "blobs" / ("a" * 64 + ".incomplete"), "wb") as f:
             f.truncate(100 * 1024 ** 3)
         self.assertEqual((ask("flash"), ask("27b")), (80, 10))
-        with open(repo / "blobs" / "x.incomplete", "wb") as f:
+        with open(repo / "blobs" / ("a" * 64 + ".incomplete"), "wb") as f:
             f.truncate(200 * 1024 ** 3)
         self.assertEqual(ask("flash"), 10)
-        (repo / "blobs" / "x.incomplete").unlink()
+        (repo / "blobs" / ("a" * 64 + ".incomplete")).unlink()
         (repo / "snapshots" / "abc123").mkdir(parents=True)
         (repo / "snapshots" / "abc123" / "model.safetensors").write_text("w")
         self.assertEqual((ask("flash"), ask("27b")), (1, 1))

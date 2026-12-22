@@ -30,7 +30,7 @@ def run(lane, free_gb, cached_gib=0.0, whole=False, raw_df=None):
     blobs = d / "hf/hub/models--org--target/blobs"
     blobs.mkdir(parents=True)
     if cached_gib:
-        with open(blobs / "b", "wb") as f:
+        with open(blobs / ("b" * 64), "wb") as f:
             f.truncate(int(cached_gib * 1024 ** 3))
     if whole:                                    # the target's revision whole in the cache
         (d / "hf/hub/models--org--target/snapshots/abc123").mkdir(parents=True)

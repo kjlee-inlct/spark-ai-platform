@@ -289,17 +289,18 @@ vlane_preflight(){  # $1... the files of the repository this needs beside it
 
 # Measured where each part lands: the weights go to HF_CACHE, the image to Docker's own disk. What
 # the cache already holds of the checkpoints comes off their share, by bytes; an image built, or
-# its base pulled, needs no room. -L: a cache moved to another disk behind a symlink
+# its base pulled, needs no room. A cache moved to another disk behind a symlink
 # (~/.cache/huggingface on an SSD) is on that disk; the link's own device is the home directory's,
 # which skipped Docker's check. Reads WEIGHTS_GB, IMAGE_GB, LOCAL_IMAGE and MODE; sets WEIGHTS_NEED,
 # IMAGE_NEED and DOCKER_ROOT, and refuses when a disk is short, before anything is downloaded.
 vlane_room(){  # $1 the base image, $2... the checkpoints' repos
-  local base="$1" r b have=0 what free_w free_d hf_dev docker_dev dl_gb
+  local base="$1" r have=0 what free_w free_d hf_dev docker_dev dl_gb
+  local -a blob_dirs=()
   shift
   for r in "$@"; do
-    b="$({ du -s --apparent-size -B1 -L "$HF_CACHE/hub/models--${r//\//--}/blobs" 2>/dev/null || true; } | cut -f1)"
-    have=$(( have + ${b:-0} ))
+    blob_dirs+=("$HF_CACHE/hub/models--${r//\//--}/blobs")
   done
+  have="$(hf_repo_bytes "${blob_dirs[@]}")"
   # In GiB, rounded up for demand (free_gb_at floors available GiB): the download is
   # given in GB of 10^9 bytes, and its GB held against GiB asked a Kolibri-1 install for five
   # GiB too many (found in review, 2026-10-16).

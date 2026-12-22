@@ -39,3 +39,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-22 [3-D1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md) 기존 fetch 시험 38→42건, HF progress/one_fetch/Xet 관련 47건 한 단계 추가, 기존 경량 필수 및 XFAIL 5 보존. ckpt_whole 8 로컬 추가 회귀, 전체/P9 미실행.
 
 2026-12-22 [3-D2A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md) 기존 동일 단계 fetch 42→46, progress 34→37, one_fetch/Xet 유지(합 96 PASS), ckpt_whole 8 로컬 추가 회귀. 신규 workflow 추가 없음, 기존 필수 및 XFAIL 5 보존.
+
+2026-12-22 3-D2A 제출 CI 50930455968 FAIL(기존 메시지 정적 assertion). [3-D2B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B-SHELL-HF-CREDIT.md) 실제 오류 문구/단위 및 fetch 미호출 검증 강화, 공통 디스크 단계 Text 2개 및 vLLM 기존 파일 신규 3 methods 반영. 3개 관련 policy 단계 284 PASS/3 XFAIL 로컬, 원격 exact CI 확인. 다른 필수·동결 규칙 및 XFAIL 5 유지.
