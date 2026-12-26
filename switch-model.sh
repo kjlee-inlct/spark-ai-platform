@@ -1378,7 +1378,7 @@ if [ "$CHOICE" = "video" ]; then
   # install-video.sh's number when its line cannot be read: GiB, as it counts them since v1.20.0 (this
   # said 145, the GB it counted before)
   VID_WANT_GB="${VID_WANT_GB:-135}"
-  VID_HAVE_B="$({ du -s --apparent-size -B1 "$VID_MODEL_DIR/blobs" 2>/dev/null || true; } | cut -f1)"
+  VID_HAVE_B="$(hf_repo_bytes "$VID_MODEL_DIR/blobs")"
   VID_WANT_GB=$((VID_WANT_GB - ${VID_HAVE_B:-0} / 1073741824)); [ "$VID_WANT_GB" -ge 10 ] || VID_WANT_GB=10
   # the partition whole: nothing comes (the floor refused it on a disk with less than 10 left, 2026-11-30)
   if ckpt_cached "$VID_MODEL_DIR" "$VID_REV" "$(ckpt_served "$VID_MODEL" "$VID_VARIANT")"; then VID_WANT_GB=1; fi
@@ -1386,29 +1386,16 @@ if [ "$CHOICE" = "video" ]; then
   # disk they share and on their own otherwise: a first Load's preparation counts them with the
   # runtime, before the checkpoint, and this counted the checkpoint alone, so a disk with room
   # for each part passed both and filled up at the first start (found in review, 2026-10-15).
-  dev_of(){ stat -L -c %d "$(existing "$1")"; }
-  VID_DEV="$(dev_of "${VID_HF:-$HF_CACHE}")"; VID_WHAT="about $VID_WANT_GB GiB for the checkpoint"
-  declare -A C_NEED=() C_AT=() C_DIRS=() C_WHAT_ON=()
-  while IFS='|' read -r C_DIR C_GB C_WHAT; do
-    [ "$C_GB" -gt 0 ] || continue
-    C_DEV="$(dev_of "$C_DIR")"
-    if [ "$C_DEV" = "$VID_DEV" ]; then
-      VID_WANT_GB=$((VID_WANT_GB + C_GB)); VID_WHAT="$VID_WHAT, $C_GB for $C_WHAT"
-    else
-      # summed on their own disk: each was checked alone there (found in review, 2026-10-15)
-      C_NEED[$C_DEV]=$(( ${C_NEED[$C_DEV]:-0} + C_GB )); C_AT[$C_DEV]="${C_AT[$C_DEV]:-$C_DIR}"
-      C_DIRS[$C_DEV]="${C_DIRS[$C_DEV]:+${C_DIRS[$C_DEV]} and }$C_DIR"     # each named, not the last alone
-      C_WHAT_ON[$C_DEV]="${C_WHAT_ON[$C_DEV]:+${C_WHAT_ON[$C_DEV]}, }$C_GB for $C_WHAT"
-    fi
-  done < <(video_first_start_caches)
-  for C_DEV in "${!C_NEED[@]}"; do
-    C_FREE="$(dl_free_gb "${C_AT[$C_DEV]}")"
-    [ "${C_FREE:-0}" -ge "${C_NEED[$C_DEV]}" ] \
-      || die "not enough room for the video lane's first start under ${C_DIRS[$C_DEV]}: ${C_FREE:-?} GiB free, about ${C_NEED[$C_DEV]} GiB needed (${C_WHAT_ON[$C_DEV]}; nothing was changed). Free some space first."
-  done
-  VID_FREE_GB="$(dl_free_gb "${VID_HF:-$HF_CACHE}")"
-  [ "${VID_FREE_GB:-0}" -ge "$VID_WANT_GB" ] \
-    || die "not enough room for $VID_MODEL under HF_HOME=${VID_HF:-$HF_CACHE}: ${VID_FREE_GB:-?} GiB free, about $VID_WANT_GB GiB needed ($VID_WHAT; nothing was changed). Free some space first, or point HF_HOME at a bigger disk."
+  case "${VID_HF:-$HF_CACHE}$HOME" in
+    *'|'*|*$'\n'*) die "unsupported video cache path (nothing was changed)." ;;
+  esac
+  VID_PARTS=("${VID_HF:-$HF_CACHE}|$VID_WANT_GB|the checkpoint $VID_MODEL")
+  mapfile -t VID_CACHES < <(video_first_start_caches)
+  # The helper returns both cache paths even when their remaining demand is zero.
+  [ "${#VID_CACHES[@]}" -eq 2 ] || die "unknown video first-start cache demand (nothing was changed)."
+  # Retain the shared accounting diagnostic, as well as the switch's no-fetch refusal.
+  (room_per_disk --setup "HF_HOME" "${VID_PARTS[@]}" "${VID_CACHES[@]}") \
+    || die "not enough room or unknown disk for the video lane's first start (nothing was changed)."
   # ckpt-fetch.py, the one fetch of every lane: the cache first (a full sha resolves straight
   # from snapshots/, refs or no refs), then the rest with resumed attempts. refs/main is what
   # the offline unit resolves, and a download by sha never writes it: --refs-main fill creates
