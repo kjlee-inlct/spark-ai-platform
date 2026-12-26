@@ -128,3 +128,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-26 P2.3 3-D3B2/C, 4/5 상세는 독립 체크 파일에 분리, 기존 고정 ID 장문 원장은 링크 요약만 추가. [대표 계획](../plans/P2-resources/P2.3-ple-storage/implement_plan.md).
 
 2026-12-26 [D-P23-08/10 상세 분리](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): 원본/새 provenance·시험·차단 조건을 별도 체크 문서에 기록. 기존 장문 원장은 링크 요약만 갱신.
+
+2026-12-26 [3-E 잔여 경계 RED](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) 상세만 분리, 기존 원장 요약 갱신.

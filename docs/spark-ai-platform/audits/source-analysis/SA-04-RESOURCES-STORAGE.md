@@ -153,3 +153,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-26 [3-D3B2/C](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) 부분 read-only refs/plan/hub 및 PLE size-only 경계, [4](../../plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md) 실제 authority BLOCKED; [5](../../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 예비 이관. SA 최종 수용/실기 미완료.
 
 2026-12-26 [D-P23-08/10 처분](../../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): 기존 caller pin/df FLOOR 문제의 과거 두 CI FAIL·원복 근거에서 실제 Git source patch 복구, 5 XFAIL 정상 PASS(로컬). 공유 helper symlink actual cross-device 회귀 보강; SA 전체/실기 미수용.
+
+2026-12-26 [정확 CI/체크 2 소스 수용](../../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md) 및 [3-E 실제 root/Video 소비 경계 RED](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md). SA 전체/실기 수용 미완료.

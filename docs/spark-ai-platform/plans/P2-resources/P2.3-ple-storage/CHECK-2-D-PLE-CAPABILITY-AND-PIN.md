@@ -1,6 +1,6 @@
 # P2.3 체크 2-D — 기존 ATS·교체 pin·용량 관측 경계
 
-**최신 정정:** 아래 6a843c52 제출의 CI FAIL로 installer patch만 원본 복구. 체크 2는 1/5 부분 진행, D-P23-08 caller pin BLOCKED. [정정 및 차단 조건](#5-동결-충돌-정정-및-재검증-2026-12-21)이 우선하며 이전 제안/시험 증거는 역사로 보존.
+**최신 수용:** [D-P23-08/10 한정 처분](PIN-DISPOSITION-D-P23-08-10.md) 및 CI 51928825336 SUCCESS로 체크 2 기존 source patch 범위 수용(2/5). 아래 6a843c52 최초 제출 CI FAIL/원본 복구 및 이전 XFAIL은 역사로 보존. actual capability/device/reader/P9 미인증.
 
 2026-12-21 KST / SOURCE_ONLY. 입력 PR #16 head `0bc1ebf8f56888f6b19302657ca0bc77e2bfe331` / tree `7052f035a25d95081b712914b03210eac2a0e1a5`, [CI 50717227609](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50717227609) SUCCESS, policy 156501055729 31/31, 선택 2 SKIPPED. 실제 PR head/base, 독립 fetch exact, develop be3d51d89127201d07f12b0dfba8b05544e43aac, 6 ahead/0 behind. [2-C](CHECK-2-C-PLE-WRITER-BOUNDARY.md) 62/62 기존 근거 유지.
 
@@ -53,3 +53,5 @@ RED: 2-C 입력에서 multi GPU test 4 subtest fail, cached wrong pin mounts/cop
 정정 head d4d94356477ae5c1433c718a8475f6dd8c975673 / tree 510912b3fd1ba96ef4b179f788d35f7e2d27e175, [CI 50720814651](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50720814651) SUCCESS(policy 156512383135 31/31, 선택 2 SKIPPED), 17/17 blob 및 독립 fetch exact. D-P23-08 XFAIL 2건 명시/BLOCKED 및 Merge 금지 불변. 독립 [3-A](CHECK-3-A-REGISTRY-DEVICE-INODE.md) 진행.
 
 2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.
+
+2026-12-26 [최신 source receipt](PIN-DISPOSITION-D-P23-08-10.md) CI 51928825336 SUCCESS, D-P23-08/10 5 XFAIL 정상 해소, 체크 2 SOURCE_VERIFIED(2/5). 다음 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) root/Video RED 및 별도 pin 처분, 체크 4 authority/5 미완료. 이전 5 XFAIL/동결 충돌은 역사, P2.2 D1~D5 HOLD/실제 P9 NOT_RUN 불변.

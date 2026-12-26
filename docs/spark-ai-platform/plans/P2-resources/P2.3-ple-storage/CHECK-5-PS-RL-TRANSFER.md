@@ -22,3 +22,5 @@
 명령/환경: 기존 isolated CPU Python3.12 stdlib test selectors는 각 체크 근거 참조. 아직 구현되지 않은 variant는 실행 명령·fixture/receipt를 추정하지 않음. 실기/서비스/삭제/모델/배포는 별도 승인, 이번 모두 NOT_RUN. SA04-F02/F09, SA05-F04 및 나머지 원 위험/권리/FAIL/5 XFAIL 보존. P9.1/2 primary route는 기존 인벤토리 그대로, 추가 실기 route는 원 계획 조건부. 이 문서는 이관 준비이며 소스 수용이나 완료 아님. P2.4/후속 Task 생성은 실제 merge/통합 CI 이후.
 
 2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.
+
+2026-12-26 [최신 source receipt](PIN-DISPOSITION-D-P23-08-10.md) CI 51928825336 SUCCESS, D-P23-08/10 5 XFAIL 정상 해소, 체크 2 SOURCE_VERIFIED(2/5). 다음 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) root/Video RED 및 별도 pin 처분, 체크 4 authority/5 미완료. 이전 5 XFAIL/동결 충돌은 역사, P2.2 D1~D5 HOLD/실제 P9 NOT_RUN 불변.
