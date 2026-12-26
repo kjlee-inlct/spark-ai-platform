@@ -5230,9 +5230,13 @@ def served_snapshot(text: str, model: str, allow=None, rev: str | None = None):
         r = rev
         if not r:
             try:
-                r = (repo_dir / "refs" / "main").read_text().strip()
-            except OSError:
+                r = rg.read_ref(repo_dir / "refs" / "main")
+            except (OSError, ValueError):
+                return "unknown", None
+            if r is None:
                 continue
+        if not rg.REV_RE.fullmatch(r):
+            return "unknown", None
         snap = repo_dir / "snapshots" / r
         if snap.is_dir():
             where = snap
@@ -5356,7 +5360,13 @@ def lane_startable(lane: str):
     hf = re.search(r"-v\s+(\S+?):/root/\.cache/huggingface(?=\s)", text)
     for src, rel in re.findall(r"-v\s+(\S+?):/root/\.cache/huggingface/(hub/\S+/blobs/[0-9a-f]{64}):ro", text):
         try:
-            size = Path(src).stat().st_size if Path(src).is_file() else 0
+            source = Path(src)
+            size = source.stat().st_size if source.is_file() else 0
+            in_place = hf and source.parent.name == "blobs" and source.parent.parent.name.startswith("models--") and source.parent.parent.parent == Path(hf.group(1)) / "hub"
+            if not in_place:
+                st = source.lstat()
+                if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+                    return False
             if size == 0 or (hf and size != (Path(hf.group(1)) / rel).stat().st_size):
                 return False
             # a copy of another repository's file than the blob it is served over (the MTP head diffbot retrained, over
@@ -8233,7 +8243,7 @@ def job_delete_strays(job: Job):
     if reg.get("partial"):
         # not "the disk is clean": a scan that missed anything deletes nothing
         lines.append("this scan missed something (" + ", ".join(reg["partial"][:3]) + "): nothing was deleted; scan "
-                     "again once the clone is whole")
+                     "again once the clone and caches can be read")
     return True, lines, {"ok": True, "deleted": gone, "bytes": freed}
 
 
@@ -8480,7 +8490,8 @@ def repo_delete_plan(cache: str, repo_id: str, hub: bool = True) -> dict:
         # (MiniMax-H3's text_encoder/, which MiniMax-H3-Image reads) would read as deletable, as job_delete_strays
         # refuses too (revue of v1.51.0, 2026-11-19)
         return {"refused": "this scan missed something (" + ", ".join(reg["partial"][:3]) + "): nothing is deleted "
-                           "until a scan reads the clone whole"}
+                           "until a scan reads the clone whole"
+                           + (" and the caches are observable" if any(s.startswith("cache ") for s in reg["partial"]) else "")}
     who = kept_for([repo_id])
     if who:
         return {"refused": f"kept for {who} (library-keep)"}
@@ -8891,7 +8902,7 @@ def bytes_by_mount(paths) -> dict:
     return {mount: tree_bytes(ps) for mount, ps in out.items()}
 
 
-def disk_rows(caches: list, runtimes: list) -> list[dict]:
+def disk_rows(caches: list, runtimes: list, *, errors=None) -> list[dict]:
     """Library's disks: each one a cache, Docker or a runtime lives on, its size and what is free, and what is there of
     the models (registry.hub_bytes: a shared blob once), of Docker's images (every project's, as docker system df
     counts them) and of the lanes' runtimes and caches."""
@@ -8902,7 +8913,7 @@ def disk_rows(caches: list, runtimes: list) -> list[dict]:
             d = disks.setdefault(mount, {"mount": mount})
             d[key] = d.get(key, 0) + n
     for cache in caches:
-        for mount, n in rg.hub_bytes(Path(cache) / "hub").items():
+        for mount, n in rg.hub_bytes(Path(cache) / "hub", errors=errors).items():
             add(mount, "models", n)
     root = run(["docker", "info", "--format", "{{.DockerRootDir}}"], timeout=10).strip()
     for ln in run(["docker", "system", "df", "--format", "{{json .}}"], timeout=30).splitlines():
@@ -8943,7 +8954,9 @@ def storage_snapshot(max_age: float = STORAGE_TTL) -> dict:
         if STORAGE_CACHE["data"] is not None and time.time() - STORAGE_CACHE["ts"] < max_age:
             return STORAGE_CACHE["data"]
         rows = runtime_rows()
-        data = {"runtimes": rows, "disks": disk_rows(lane_caches(), rows)}
+        errors = []
+        data = {"runtimes": rows, "disks": disk_rows(lane_caches(include_unknown=True), rows, errors=errors),
+                "storage_partial": errors}
         STORAGE_CACHE.update(ts=time.time(), data=data)
         return data
 
@@ -9528,6 +9541,19 @@ INSTALLED_INVOCATION = {"27b": SYSTEMD_DIR / "qwen38-sglang.service",
                         "flash": CONFIG_DIR / "launch-flash.sh"}
 
 
+def recipe_presence(recipe: dict, registry: dict) -> dict:
+    """Keep the pinned recipe evaluator; mask verdicts based on an incomplete cache scan."""
+    result = rp.presence(recipe, registry)
+    unknown = {m["repo_id"] for m in registry.get("models", [])
+               if m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False
+               or any(r.get("scan_complete") is False for r in m.get("revisions", []))}
+    for key in ("model", "drafter"):
+        repo = recipe.get(key, {}).get("repo")
+        if registry.get("cache_scan_incomplete") or repo in unknown:
+            result[key] = None
+    return result
+
+
 def recipes_snapshot(max_age: float = 60.0) -> dict:
     """Built-in recipes (from the repo's own pins and templates), custom ones
     (JSON files), and for each: what is on the box and where the installed
@@ -9547,7 +9573,7 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
 
         def enrich(rec):
             inst = installed.get(rec["lane"])
-            return {"recipe": rec, "presence": rp.presence(rec, reg),
+            return {"recipe": rec, "presence": recipe_presence(rec, reg),
                     "drift": rp.drift(rec, inst) if inst else None,
                     "installed": bool(inst) and inst["model"].get("revision") == rec["model"]["revision"]
                     and inst["model"].get("repo") == rec["model"]["repo"]}
@@ -9578,14 +9604,28 @@ UPSTREAM_PARTIAL_TTL = 60.0     # s the upstream view built on a scan that lost 
 REGISTRY_LOCK = threading.Lock()
 
 
-def lane_caches() -> list[str]:
+def lane_caches(*, include_unknown=False) -> list[str]:
     """Every cache a lane reads, as its unit names it (install.sh takes HF_CACHE), once each by
     where it really is: ~/.cache/huggingface alone left a box installed with another cache an
     empty Library (found in review, 2026-10-14)."""
     caches, real = [], set()
     for d in rg.cache_dirs(_lane_unit_texts()) + [str(Path.home() / ".cache/huggingface")]:
         r = os.path.realpath(d)
-        if r not in real and os.path.isdir(os.path.join(r, "hub")):
+        if r in real:
+            continue
+        hub = Path(d) / "hub"
+        if include_unknown:
+            try:
+                hub.stat()
+                # A non-directory at a cache path is not a known empty hub.
+                candidate = True
+            except FileNotFoundError:
+                candidate = hub.is_symlink() or (Path(d).is_symlink() and not Path(d).exists())
+            except OSError:
+                candidate = True
+        else:
+            candidate = os.path.isdir(os.path.join(r, "hub"))
+        if candidate:
             real.add(r)
             caches.append(d)
     return caches
@@ -9604,21 +9644,28 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
     """Local registry, cached; the scan is metadata-only but not free."""
     with REGISTRY_LOCK:
         cached = REGISTRY_CACHE["data"]
-        # a scan that missed a pin is kept a few seconds only: the checkout that caused it is over by then
+        # A partial pin or cache scan is kept only briefly so a later scan can recover.
         if cached and time.time() - REGISTRY_CACHE["ts"] < (min(max_age, PARTIAL_TTL) if cached["partial"] else max_age):
             return cached
         # What it could not read even when read again is said in "partial" and concludes nothing of the repositories
         # and targets it touches: none of their revisions is called stray or offered for deletion, none of those
         # targets absent (read_pins)
         read = read_pins()
-        pins, partial = read["pins"], read["missed"]
-        caches = lane_caches()
+        pins, partial = read["pins"], list(read["missed"])
+        caches = lane_caches(include_unknown=True)
         models = []
+        cache_scan_incomplete = False
+        unknown_repos = set()
         for d in caches:
             try:
                 models += [{**m, "cache": d} for m in rg.classify(rg.scan_hf_cache(Path(d) / "hub"), pins)]
             except OSError:
-                pass
+                cache_scan_incomplete = True
+                partial.append(f"cache scan incomplete: {d}")
+        for m in models:
+            if m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False:
+                unknown_repos.add(m["repo_id"])
+                partial.append(f"cache observation incomplete: {m['repo_id']}")
         # What the models view's delete would free for each stray revision, or why it keeps
         # it (an installed unit or launcher names it, or a ref does): job_delete_strays acts
         # on exactly this, scanned again.
@@ -9637,7 +9684,8 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                     # stray, but a scan that missed anything deletes nothing: a checkout in progress shows first as a
                     # file not read, while what it did read may mix two releases
                     r["delete"] = {"refused": "this scan missed something (" + ", ".join(partial[:3]) + "): nothing "
-                                   "is deleted until a scan reads the clone whole"}
+                                   "is deleted until a scan reads the clone whole"
+                                   + (" and the caches are observable" if cache_scan_incomplete or unknown_repos else "")}
                     continue
                 if r["rev"] in named:
                     r["delete"] = {"refused": "an installed unit or launcher names it"}
@@ -9669,23 +9717,29 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
             """complete, incomplete or absent: the checkpoint at its pin in the caches the lanes read. files: the paths
             a target serves of a repository that holds others (TARGET_FILES), of which none there is no download
             begun, whatever the others' files."""
+            if cache_scan_incomplete or repo in unknown_repos:
+                return "unknown"
             state = "absent"
             for d in caches:
                 repo_dir = Path(d) / "hub" / ("models--" + repo.replace("/", "--"))
                 r = rev
                 if t == "video":
                     try:
-                        ref = (repo_dir / "refs" / "main").read_text().strip()
-                        r = ref if rg.REV_RE.match(ref) else rev
-                    except OSError:
-                        pass
-                if r and (repo_dir / "snapshots" / r).is_dir():
-                    snap = repo_dir / "snapshots" / r
-                    if files is not None and not any((snap / f).is_symlink() or (snap / f).exists() for f in files):
-                        continue
-                    state = "complete" if rg.snapshot_complete(snap, allow) else "incomplete"
-                    if state == "complete":
-                        break
+                        ref = rg.read_ref(repo_dir / "refs" / "main")
+                        r = ref if ref is not None else rev
+                    except (OSError, ValueError):
+                        return "unknown"
+                try:
+                    if r and (repo_dir / "snapshots" / r).is_dir():
+                        snap = repo_dir / "snapshots" / r
+                        if files is not None and not any((snap / f).is_symlink() or (snap / f).exists() for f in files):
+                            continue
+                        state = "complete" if rg.snapshot_complete(snap, allow, strict=True) else "incomplete"
+                        if state == "complete":
+                            break
+                except OSError:
+                    # A subsequent lane-specific read can still fail after the scan.
+                    return "unknown"
             return state
 
         for t in ACTIONS["switch"]["params"]["target"]:
@@ -9707,12 +9761,14 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                 # TARGET_FILES with none of its files is absent whatever its drafter, which the lane's other target
                 # loads too (the Unsloth GGUF lane's DFlash2 draft, v1.49)
                 dstate = ckpt_state(t, rg.PIN_MODELS[dvar], pins.get(dvar, ""), TARGET_DRAFT_ALLOW.get(t))
-                if t == "image-h3" and dstate != "complete" and any(
+                if t == "image-h3" and dstate not in ("complete", "unknown") and any(
                         h3_encoder_whole(Path(d) / "hub" / ("models--" + rg.PIN_MODELS[dvar].replace("/", "--"))
                                          / "snapshots" / pins.get(dvar, "")) for d in caches if pins.get(dvar)):
                     dstate = "complete"     # its Load links the encoder's blobs already there: nothing to download
                 # an encoder that needs no download says nothing of the image lane's own checkpoint: its state is that one's
-                if not (t == "image-h3" and dstate == "complete"):
+                if "unknown" in (state, dstate):
+                    state = "unknown"
+                elif not (t == "image-h3" and dstate == "complete"):
                     state = state if state == dstate or (files is not None and state == "absent") else "incomplete"
             targets.append({"target": t, "repo": repo, "rev": rev, "state": state,
                             "installed": target_unit(t).exists()})
@@ -9724,6 +9780,7 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                                  for m in models if not m["managed"]],
                 "images": rg.engine_images(images),
                 "partial": partial,
+                "cache_scan_incomplete": cache_scan_incomplete,
                 "pins_lost": read["pins_lost"],
                 "ts": time.time()}
         REGISTRY_CACHE.update(ts=time.time(), data=data)

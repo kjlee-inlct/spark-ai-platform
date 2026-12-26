@@ -117,6 +117,25 @@ class ResourceConsumerContractTest(unittest.TestCase):
                          (8192, 4096, 1024))
         self.assertIs(device.ats_mode, AtsMode.ATS)
 
+    def test_ple_consumer_never_selects_unknown_ats_wrong_device_or_missing_manifest(self):
+        # These are observation gates only, not proof of engine/backend support.
+        for req, raw in (
+                (self.device, DEVICE.replace(b",ATS,", b",[N/A],")),
+                (self.device, DEVICE.replace(GPU.encode(), b"GPU-11111111-1111-1111-1111-111111111111")),
+                (self.device, DEVICE + b"\n" + DEVICE),
+                (self.ple, b"\n".join(line for line in PLE.splitlines()
+                                      if not line.startswith(b"expected_manifest=")))):
+            with self.subTest(req=req, raw=raw):
+                snap = self.collect((read(req, raw),))[0].value
+                selected = self.select(snap, req)
+                self.assertIsNot(selected.status, ResultStatus.OK)
+                self.assertIsNone(selected.value)
+        snap = self.collect((read(self.device, DEVICE),))[0].value
+        self.assertIs(self.select(snap, self.device, context=ClockContext(
+            "host", "boot", at(5*NS+11))).status, ResultStatus.STALE)
+        wrong = replace(self.device, scope_id="GPU-11111111-1111-1111-1111-111111111111")
+        self.assertIs(self.select(snap, wrong).status, ResultStatus.BLOCKED)
+
     def test_missing_scope_and_source_do_not_pass(self):
         snap = self.collect((self.script[0],))[0].value
         self.assertIs(snap.coverage, Coverage.COMPLETE)

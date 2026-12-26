@@ -1,6 +1,6 @@
 # P2.3 — PLE·ATS·Storage 및 예약/반환 계약
 
-상태 TODO / P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. 현재 계획만, 실제 branch/제품/fixture/실기 NOT_RUN.
+상태 IN_PROGRESS 2/5 (SOURCE_ONLY, [체크 1 원문 비교](CHECK-1-INPUT-REVIEW.md)); 기존 P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. PR #16 Draft 실제 생성; 체크 1 완료, 제품/fixture/실기 NOT_RUN. 체크 2-A [원본 PLE 경로·교체 pin 최소 패치](CHECK-2-ORIGINAL-PLE-PATCH.md) 46/46 PASS; [체크 2-B snapshot/shared scope](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) 56/56 PASS; [2-C writer](CHECK-2-C-PLE-WRITER-BOUNDARY.md) 62/62 PASS; [2-D ATS·pin·관측](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md) 141 PASS/2 XFAIL, D-P23-08 caller 복구 이력; 신규 처분은 아래 참조, 체크 2 소스 수용 완료, 체크 3~5 미완료, CI 실패/원복 근거 2-D 정정 참조.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [P2.1](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [P1.2](../../P1-core/P1.2-engine-contract/implement_plan.md), [공통 경계](../../P0.8-phase-closure/COMMON-IMPLEMENTATION-BOUNDARIES.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [F01/F02/F11](../../../research/decisions/FEATURE-ADOPTION-MATRIX.md).
@@ -24,7 +24,8 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 - [PLE-STORAGE-CONTRACT.md](PLE-STORAGE-CONTRACT.md): engine-specific capability, artifact identity/path, PLE 생성/복사/in-place, manifest/참조 그래프, FS별 bytes/inodes/quota, failure.
 - [RESERVATION-RELEASE-CONTRACT.md](RESERVATION-RELEASE-CONTRACT.md): immutable ledger view, full proposal, CAS transition, release stable window/receipt, memory/storage 별도 반환, P3 authority 및 경합/복구.
 
-## 4. 예정 구현 파일 및 순서
+## 4. 과거 예정 구현 파일 및 현재 순서
+아래 파일 후보는 계획 이력이며 독립 신규 구현 지시가 아니다. [체크 1](CHECK-1-INPUT-REVIEW.md)의 원본 actual caller/REUSE/EXTEND/DEFER 판단이 우선한다. PS/RL 및 기존 권한 조건은 유지한다.
 | 구분 | 예정 경로 / 책임 |
 |---|---|
 | 신규 | core/storage/__init__.py, artifact_identity.py, path_policy.py — typed scoped locator/manifest/identity 및 검증 |
@@ -34,11 +35,11 @@ R-01/02/03 기존 [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPA
 | 확장 예정 | core/resources/admission_ports.py (P2.2), memory_policy.py, P2.1 observation ports — 합성 proposal/typed release input, 기존 API와 호환 확인 |
 | 신규 | tests/unit/test_ple_policy.py, test_storage_accounting.py, test_artifact_identity.py, test_reservation.py, test_release.py; tests/contract/test_resource_admission_contract.py; tests/fixtures/p2/storage 및 tests/fixtures/p2/reservations |
 | 문서 | 관련 SA/위험/F01/F02/F11 및 P3.1~3.3/P5/P8 소비 계약, 시험 이관 register |
-- [ ] 최신 P2.1/2.2 소스/CI 및 type/ownership/revision/estimate/plan/clock 확인, SA-04/05/01/02 및 F01/F02/F11·권리·원본 delta 대조.
-- [ ] scoped path/manifest/inventory reader 계약, capability 검증과 PLE 전략·read-only 계획, logical/allocated/resident 분리.
-- [ ] FS별 disk/inode/quota 및 image/cache/staging/rewrite budget, partial/unknown/duplicates/refs 보호, no cleanup credit.
-- [ ] read-only reservation view와 memory/storage 합성 proposal, pure CAS preconditions/transition 및 bounded stable release evaluator, P3/P5/P8 책임 대조.
-- [ ] 시험 자산 및 핵심 필수 검사, 전체 PS/RL 명세 P9 이관, SA 마감, 실제 결과·미확인·차단/권리, 동일 PR 종료 상태/검토/CI 및 통합 확인 후 P2.4.
+- [x] 최신 P2.1/2.2 소스/CI 및 type/ownership/revision/estimate/plan/clock 확인, SA-04/05/01/02 및 F01/F02/F11·권리·원본 delta 대조. [실제 근거](CHECK-1-INPUT-REVIEW.md).
+- [x] scoped path/manifest/inventory reader 계약, capability 검증과 PLE 전략·read-only 계획, logical/allocated/resident 분리 — 기존 caller 최소 패치 및 관측 계약 소스 범위. [2-A](CHECK-2-ORIGINAL-PLE-PATCH.md), [2-B](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md), [2-C](CHECK-2-C-PLE-WRITER-BOUNDARY.md), [2-D](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md) 141 PASS/2 XFAIL; D-P23-08 caller pin 보강의 과거 동결 충돌 원복 이력, [2-D 정정](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21). actual backend/device/manifest/reader/ownership 및 actual allocated/resident는 BLOCKED/TEST_DEFERRED, 3/4 및 5 P9 이관. 전체 PS 시험 PASS 아님. [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md) CI 51928825336 SUCCESS; 기존 source patch 범위 수용, actual/P9 미인증.
+- [ ] FS별 disk/inode/quota 및 image/cache/staging/rewrite budget, partial/unknown/duplicates/refs 보호, no cleanup credit. [3-A Registry device/inode](CHECK-3-A-REGISTRY-DEVICE-INODE.md) D-P23-05 부분 33/33 PASS, [3-B 가용량](CHECK-3-B-DISK-AVAILABILITY.md) D-P23-04 공유 helper 부분 62 PASS; [3-C1 기존 소비자](CHECK-3-C1-DISK-CALLERS.md) 121 PASS/3 XFAIL(D-P23-10 Switch pin BLOCKED), [3-C2](CHECK-3-C2-INSTALLER-DISK-ROOM.md) 독립 installer 가용량 100 PASS; [3-D1](CHECK-3-D1-HF-CACHE-CREDIT.md) HF metadata/credit 97 PASS; [3-D2A](CHECK-3-D2A-HF-FALLBACK-CREDIT.md) fallback 104 PASS(로컬, 제출 CI FAIL); [3-D2B1](CHECK-3-D2B-SHELL-HF-CREDIT.md) Text/vLLM 및 단위 시험 정정 284 PASS/3 XFAIL (CI 50932417905 SUCCESS); [3-D2B2](CHECK-3-D2B2-MULTIMODAL-CREDIT.md) 멀티모달 292 PASS/3 XFAIL (CI 50940263516 SUCCESS); [3-D3A](CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) Registry partial/alloc 101 PASS (CI 50946783483 SUCCESS); [3-D3B1](CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) root/snapshot/caller unknown 188 PASS, CI 51874325734 SUCCESS; [3-D3B2](CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) refs/plan/hub 131 PASS; [3-D3C](CHECK-3-D3C-PLE-SIZE-BOUNDARY.md) PLE 66 PASS/2 XFAIL; [4](CHECK-4-RESERVATION-BOUNDARY.md) authority BLOCKED, [5](CHECK-5-PS-RL-TRANSFER.md) 13 그룹 예비 이관; 소스 CI 51926000510 SUCCESS, [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md) 좁은 수정/5 XFAIL 정상 해소, CI 51928825336 SUCCESS; 다음 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) root/Video SOURCE_VERIFIED, 213+129 PASS/CI 51979245304 SUCCESS; 다음 3-F H3 Image RED.
+- [ ] read-only reservation view와 memory/storage 합성 proposal, pure CAS preconditions/transition 및 bounded stable release evaluator, P3/P5/P8 책임 대조. [4 기존 source/책임 대조](CHECK-4-RESERVATION-BOUNDARY.md): SOURCE_REVIEWED, P2.2 HOLD/P3 권한 미확정으로 BLOCKED; 체크 미완료.
+- [ ] 시험 자산 및 핵심 필수 검사, 전체 PS/RL 명세 P9 이관, SA 마감, 실제 결과·미확인·차단/권리, 동일 PR 종료 상태/검토/CI 및 통합 확인 후 P2.4. [5 예비 PS/RL 이관](CHECK-5-PS-RL-TRANSFER.md) 13/13 원 그룹 보존, 전체 NOT_RUN, variant manifest 및 최종 판정 미완료.
 
 ## 5. 시험 명세 및 실행 시점 (NOT_RUN)
 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). PS-01~08, RL-01~05는 신규 계획 trace ID 후보. 기존 RO/MP/위험 ID 보존. 상세 variant P9.1/2, 실제 GB10/PLE/성능 P9.3/4, 저장소 설치/복구 P9.5 별도 승인. 개발 중 최소 대표 및 해당 변경의 필수 안전 검사 수행. 아래 전체 조건은 P9 합격 기준, 소스 수용에는 최소 및 이관.

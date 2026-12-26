@@ -26,3 +26,41 @@ StorageDemandItem(kind, artifact_id, target_root_id, fs_id, bytes_upper, inode_u
 FsCapacityKey(host_id, boot_id, fs_id, allocation_domain, mount_namespace, quota_scope) dedup by verified underlying shared capacity domain; bind mounts/multiple roots not new capacity, distinct device/FS or verified separate quota constraints separate. Same FS root paths validate mount identity/namespace and take conservative minimum fresh availability if views differ (mismatch beyond policy → BLOCKED). For target missing path, nearest existing ancestor only candidate; intended root/target mount identity must be verified before use, unmounted external disk falling back to root FS forbidden. statvfs f_bavail×f_frsize (not f_bfree for unprivileged writer), f_favail/free inode semantics, quota applicable bytes/inodes; read-only/permission/unknown fs semantics/insufficient observation fail closed; explicitly supported unlimited/not-applicable distinct from unknown. Docker data root cannot fallback to "/". External writers are accounted by fresh observation + known outstanding reservation; no physical guarantee.
 Per capacity domain i: A_i = available allocatable bytes, R_i = approved safety headroom, L_i = outstanding unreflected committed liability from same-domain reservations, X_i = approved additional external demand if distinct. H_i = max(0,A_i−R_i−L_i−X_i). D_i = max phase simultaneous incremental upper bounds (each verified unique allocation once, staging and old kept accounted correctly) + explicit overhead. Require D_i≤H_i and applicable inode/quota bounds; separate quota scopes on same FS share global FS budget plus own tighter bound, not duplicate free capacities. If unknown/inconsistent required input BLOCKED; known shortage INSUFFICIENT. Pending liability credit requires evidence already reflected in that same snapshot, no speculative free. Full reserve across ALL required domains and P2.2 memory; never partial commit. Example synthetic: cache and image share FS A 100 GiB, reserve 10, pending 15→75; HF incremental 40 + image pull/unpack peak 25 + temp 15 simultaneously→80, insufficient. Separate PLE FS availability 50 does not cover shortage on A. inode shortage blocks even when bytes suffice. Already present verified artifact can have zero incremental download while still requiring prepare workspace/inodes. Unknown output is not zero.
 Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[ArtifactEvidence]; read_inventory(request, reader, deadline,cancel)->Result[StorageInventory]; validate_ple(requirement, capabilities, artifacts, storage_context)->Result[PlePlan]; estimate_storage(plan,inventory,policy)->Result[StorageDemand]; account_storage(snapshot,view,demand,policy,clock)->Result[StorageBudgetResult]. Pure validation/calculation and bounded injected reads, no actual allocate/copy/download/delete. P2.2 memory demand consumes validated PLE resident upper bound, no circular import (shared immutable types/ports). P3/P5/P8 execute only authorized structured plans, reobserve before mutation, own locks/rollback and receipt. P6/P9 approved actual measurements, P7 read-only projection. 
+
+2026-12-21 [체크 2-A 원본 패치](CHECK-2-ORIGINAL-PLE-PATCH.md): 기존 선택/복사/명시 pin 경계의 필요한 부분만 보강했다. 이 문서의 proposed API는 구현/등록 완료가 아니며 자동 admission 및 전체 scoped inventory/manifest/residency evidence는 미완료. 기존 size-only mount와 legacy ATS fallback은 새 검증 증명 아님.
+
+2026-12-21 [2-B](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) snapshot/index 첫 hop, 논리 blob vs shared backing, relocated repo 보호를 기존 경로에서 보강. D-P23-06 writer 결함 재현으로 BLOCKED, root/owner/freshness/실제 mount 및 hash/상주 승인 증명 미완료.
+
+2026-12-21 [2-C](CHECK-2-C-PLE-WRITER-BOUNDARY.md): 기존 writer 정적 alias 보강, 전체 ownership/root handle/동시성 및 자동 mutation BLOCKED 유지.
+
+2026-12-21 [2-D](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): 기존 ATS 다중 행 ambiguous fallback(rc0≠승인), 기존 installer cached pin·selected target·in-place replacement content 보강. 기존 P2.1 exact required scope/freshness/manifest expected/논리·할당·상주 관측 재사용; 실제 backend/root/mount/whole manifest·reader 증명 BLOCKED. 기존 plan logical/size-only 및 실제 allocated/resident 분리, 체크 3/4·5 이관.
+
+2026-12-21 2-D [정정](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 동결 profile-pins와 충돌하여 installer pin propagation/invalid render 보강 원본 복구, D-P23-08 caller BLOCKED/XFAIL 2. 독립 PLE content-vs-logical blob SHA/selected target 및 ATS·관측 보강 유지, 1/5.
+
+2026-12-21 [3-A](CHECK-3-A-REGISTRY-DEVICE-INODE.md): 기존 scan_hf_cache repo apparent st_size dedup (device,inode), cross-FS inode 충돌 보강. 기존 UI 키·hub_bytes/삭제 동작 보존; partial/refs/physical capacity 미검증, D-P23-04/05 잔여.
+
+2026-12-21 [3-B](CHECK-3-B-DISK-AVAILABILITY.md): 기존 free_gb_at whole-GiB FLOOR/UNKNOWN 및 room_per_disk 보수 합산, 62 PASS. 정확한 quota/inode/reservation·독립 caller/partial/refs 미수용.
+
+2026-12-21 [3-C1](CHECK-3-C1-DISK-CALLERS.md): 기존 vLLM 동일 장치 최소/UNKNOWN, Switch 공유 FLOOR 및 fetch 명시 0 유지. 122 PASS; UNKNOWN 기존 fallback 및 cache/refs 미수용.
+
+2026-12-21 [3-C1 정정](CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): Switch wrapper 원본 SHA 복구, D-P23-10 3 XFAIL, vLLM/ckpt 0 보강 유지. 121 PASS/3 XFAIL; UNKNOWN/ref 및 정확 admission 미수용.
+
+2026-12-21 [3-C2](CHECK-3-C2-INSTALLER-DISK-ROOM.md): 4 installer의 독립 df 제거, 공유 FLOOR·UNKNOWN/장치 합산 사용. 기존 수요·설치 모드 유지; Switch/root 및 partial/ref/allocated/PLE size-only 잔여. 100 PASS, 전체 체크 미완료.
+
+2026-12-22 [3-D1](CHECK-3-D1-HF-CACHE-CREDIT.md): revision metadata/normal file/final length/alias 경계 보강, legacy progress/partial·fallback 유지. 97 PASS; exact content/resume/allocated 및 refs 증명은 미수용, 3-D2 잔여.
+
+2026-12-22 [3-D2A](CHECK-3-D2A-HF-FALLBACK-CREDIT.md): Fetch fallback의 final/partial/aliases/dev+ino 중복 제외, known subset 부족 추정 유지. legacy estimate, exact revision/resume/allocated/refs 증명 미수용. [3-D2B1](CHECK-3-D2B-SHELL-HF-CREDIT.md): Text/vLLM 기존 helper 연결, 중복 dev+ino 제외, 오류 0 credit; [3-D2B2](CHECK-3-D2B2-MULTIMODAL-CREDIT.md): 멀티모달 HF 및 Video 변환 cache logical regular-file 추정, shared inode/비정규·다른 dev 제외; writer/actual allocation/refs 증명 미수용, 3-D3 잔여.
+
+2026-12-22 [3-D3A](CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) D-P23-05 per-repo partial apparent/allocated regular dev+ino 및 blob_scan_complete 관측 구분, 101 PASS. apparent 범주 합산 금지, 할당은 독점/회수 증명 아님. root/snapshot/refs 및 unknown 전달/회수 보호, PLE size-only 잔여.
+
+2026-12-26 [3-D3B1](CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) D-P23-05 root/snapshot unknown 및 기존 partial/recipe/target 소비자 전달, 188 PASS. 기존 동결 recipes evaluator는 제품 caller에서 결과만 mask; partial 관측의 실제 회수 금지. 직접 refs/plan/hub partial 및 PLE size-only 잔여.
+
+2026-12-26 [3-D3B2](CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) refs/plan/shared owner/partial 131 PASS; [3-D3C](CHECK-3-D3C-PLE-SIZE-BOUNDARY.md) positive source/alias/size-only 66 PASS/2 XFAIL. 물리 release/reader/경합 미수용, 동결 5 XFAIL 유지.
+
+2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.
+
+2026-12-26 [최신 source receipt](PIN-DISPOSITION-D-P23-08-10.md) CI 51928825336 SUCCESS, D-P23-08/10 5 XFAIL 정상 해소, 체크 2 SOURCE_VERIFIED(2/5). 다음 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) root/Video RED 및 별도 pin 처분, 체크 4 authority/5 미완료. 이전 5 XFAIL/동결 충돌은 역사, P2.2 D1~D5 HOLD/실제 P9 NOT_RUN 불변.
+
+2026-12-27 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) 기존 root/Video의 byte floor·device grouped minimum/UNKNOWN 및 HF 추정 소비 로컬 213 PASS, exact CI 대기. D-P23-04 잔여 3-F H3 RED, actual FS quota/physical/reader와 P3 권한 BLOCKED, PS/RL 전체 NOT_RUN. 2/5 유지.
+
+2026-12-27 [3-E exact receipt](CHECK-3-E-ROOT-VIDEO-ROOM.md) CI 51979245304 SUCCESS, root/Video SOURCE_VERIFIED. 체크 3 전체/H3 3-F 및 authority/PS·RL 잔여, 2/5 유지.

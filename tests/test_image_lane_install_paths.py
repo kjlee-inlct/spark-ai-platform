@@ -76,13 +76,13 @@ class TheSpaceWhereItLands(unittest.TestCase):
         d = pathlib.Path(tempfile.mkdtemp(prefix="img-space-"))
         blobs = d / "hf/hub/models--Qwen--Qwen-Image-2.1/blobs"
         blobs.mkdir(parents=True)
-        with open(blobs / "b", "wb") as f:
+        with open(blobs / ("b" * 64), "wb") as f:
             f.truncate(int(have_gib * 1024 ** 3))
         stub = d / "bin"
         stub.mkdir()
         two = free_r is not None
-        (stub / "df").write_text("#!/bin/sh\ncase \"$*\" in *lane*) echo Avail; echo %sG;; *) echo Avail; echo %sG;; esac\n"
-                                 % (free_r if two else free_w, free_w))
+        (stub / "df").write_text("#!/bin/sh\ncase \"$*\" in *lane*) echo Avail; echo %s;; *) echo Avail; echo %s;; esac\n"
+                                 % ((free_r if two else free_w) * 2**30, free_w * 2**30))
         (stub / "stat").write_text("#!/bin/sh\ncase \"$*\" in *lane*) echo %s;; *) echo 1;; esac\n" % (2 if two else 1))
         for f in stub.iterdir():
             f.chmod(0o755)
@@ -126,7 +126,7 @@ class TheSpaceWhereItLands(unittest.TestCase):
         for lane in ("image", "video", "image-h3"):
             text = (REPO / where(f"lanes/install-{lane}.sh")).read_text()
             at = text.index('RUNTIME_GB="$(runtime_room_gb "$LANE_DIR" "$WHEEL" "$PIN" "$RUNTIME_GB")"')
-            self.assertLess(at, text.index("free_gb(){"), f"install-{lane}.sh measures after it")
+            self.assertLess(at, text.index("room_per_disk --setup"), f"install-{lane}.sh measures after it")
 
     def test_a_prepare_needs_room_for_the_runtime_only(self):
         # the checkpoint is the Load's switch's to fetch, and to measure (on demand, 2026-10-14)
@@ -145,6 +145,132 @@ class TheSpaceWhereItLands(unittest.TestCase):
         rc, out = self.run_space(have_gib=0.0, free_w=500, free_r=5)
         self.assertEqual(rc, 1, out)
         self.assertIn("runtime", out)
+
+
+class SharedInstallerDiskPreflight(unittest.TestCase):
+    """Run only the real preflight blocks against isolated path/device/df fixtures."""
+
+    GIB = 1024 ** 3
+
+    def probe(self, lane, hf, runtime, cache=None, mode="full", devices=(42, 42, 42), layout=None):
+        text = (REPO / f"lanes/install-{lane}.sh").read_text()
+        if lane == "speech":
+            start = text.index("\npython3 -c 'import venv, ensurepip' 2>/dev/null || die") + 1
+            start = text.index("\n", start) + 1
+            end = text.index("# The ports must be ours", start)
+        else:
+            start = text.index("# existing: lanes.sh's")
+            end = text.index('echo "OK: $(uname -m), key present, ' +
+                             ("weights" if lane == "image-h3" else "checkpoint"), start)
+        with tempfile.TemporaryDirectory(prefix="installer-room-") as tmp:
+            root = pathlib.Path(tmp)
+            for path in ("hf", "runtime", "home/.cache/sglang/diffusion/host_spill",
+                         "home/.cache/sgl_diffusion/decode_dtype_store"):
+                (root / path).mkdir(parents=True)
+            if layout:
+                layout(root)
+            # Both the old rounded-GiB and the exact byte observation are modeled;
+            # no filesystem capacity, network or actual service is probed.
+            def df_reply(value):
+                if value is None:
+                    return "return 1"
+                return (f'if [ "$1" = -B1 ]; then printf "Avail\\n{value}\\n"; '
+                        f'else printf "Avail\\n{(value + self.GIB - 1)//self.GIB}G\\n"; fi')
+
+            def stat_reply(value):
+                return "return 1" if value is None else f"printf '%s\\n' {value}"
+
+            df = ('df(){ case "${@: -1}" in '
+                  f'"{root}/hf"*) {df_reply(hf)};; '
+                  f'"{root}/runtime"*) {df_reply(runtime)};; '
+                  f'*) {df_reply(cache)};; esac; }}\n')
+            stat = ('stat(){ case "${@: -1}" in '
+                    f'"{root}/hf"*) {stat_reply(devices[0])};; '
+                    f'"{root}/runtime"*) {stat_reply(devices[1])};; '
+                    f'*) {stat_reply(devices[2])};; esac; }}\n')
+            script = ('set -euo pipefail\ndie(){ echo "DIE: $*"; exit 1; }\n'
+                      f'. "{REPO}/lanes/lanes.sh"\n'
+                      f'HF_CACHE="{root}/hf"; LANE_DIR="{root}/runtime"; HOME="{root}/home"\n'
+                      f'MODE={mode}; MODEL=org/model; WEIGHTS_GB=4; RUNTIME_GB=3; ENCODER_GB=2; MODELS_GB=2\n'
+                      'IMAGE_H3_ENCODER_PIN=org/encoder; IMAGE_H3_ENCODER_PIN_REV=abc\n'
+                      'h3_encoder_cached(){ return 1; }\n'
+                      'install_service(){ echo SERVICE; }\nstep(){ :; }\n'
+                      + df + stat + text[start:end] + '\necho ROOM-OK\n')
+            return bash(script, {"HOME": str(root)})
+
+    def test_multimodal_hf_credit_excludes_unrelated_and_stale_blobs(self):
+        def layout(root):
+            blobs = root / "hf/hub/models--org--model/blobs"
+            blobs.mkdir(parents=True)
+            with open(blobs / ("a" * 64), "wb") as f:
+                f.truncate(2 * self.GIB)
+            for name in ("unrelated", "a" * 64 + ".incomplete"):
+                with open(blobs / name, "wb") as f:
+                    f.truncate(4 * self.GIB)
+        # 2 GiB known-looking file counts; the other two do not. H3's
+        # encoder and Video's first-start caches keep their own budget.
+        for lane, need in (("image", 5), ("image-h3", 7), ("video", 22)):
+            with self.subTest(lane=lane):
+                rc, out = self.probe(lane, (need-1)*self.GIB, (need-1)*self.GIB,
+                                     (need-1)*self.GIB, layout=layout)
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("DIE:", out)
+                rc, out = self.probe(lane, need*self.GIB, need*self.GIB, need*self.GIB, layout=layout)
+                self.assertEqual(rc, 0, out)
+
+    def test_same_disk_requires_the_smaller_observation(self):
+        for lane, need in (("image", 7), ("image-h3", 9), ("video", 24)):
+            for first, second in ((need, need - 1), (need - 1, need)):
+                with self.subTest(lane=lane, first=first, second=second):
+                    rc, out = self.probe(lane, first * self.GIB, second * self.GIB, need * self.GIB)
+                    self.assertNotEqual(rc, 0, out)
+                    self.assertIn("DIE:", out)
+            rc, out = self.probe(lane, need * self.GIB, need * self.GIB, need * self.GIB)
+            self.assertEqual(rc, 0, out)
+
+    def test_unknown_is_not_overwritten_by_another_path(self):
+        for lane, need in (("image", 7), ("image-h3", 9), ("video", 24)):
+            for first, second in ((None, need), (need, None)):
+                with self.subTest(lane=lane, first=first, second=second):
+                    rc, out = self.probe(lane, None if first is None else first * self.GIB,
+                                         None if second is None else second * self.GIB, need * self.GIB)
+                    self.assertNotEqual(rc, 0, out)
+                    self.assertIn("DIE:", out)
+
+    def test_unknown_device_does_not_allow_positive_demand(self):
+        for lane, need in (("image", 7), ("image-h3", 9), ("video", 24)):
+            with self.subTest(lane=lane):
+                rc, out = self.probe(lane, need*self.GIB, need*self.GIB, need*self.GIB,
+                                     devices=(None, 42, 42))
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("DIE: unknown disk device", out)
+
+    def test_prepare_ignores_zero_checkpoint_demand(self):
+        for lane, need in (("image", 3), ("image-h3", 3), ("video", 20)):
+            with self.subTest(lane=lane):
+                rc, out = self.probe(lane, None, need*self.GIB, need*self.GIB,
+                                     mode="prepare", devices=(None, 42, 42))
+                self.assertEqual(rc, 0, out)
+
+    def test_separate_devices_do_not_share_capacity(self):
+        for lane, weights, caches in (("image", 4, 0), ("image-h3", 6, 0), ("video", 4, 17)):
+            with self.subTest(lane=lane):
+                rc, out = self.probe(lane, weights*self.GIB, 3*self.GIB, caches*self.GIB,
+                                     devices=(41, 42, 43))
+                self.assertEqual(rc, 0, out)
+                rc, out = self.probe(lane, 100*self.GIB, 2*self.GIB, caches*self.GIB,
+                                     devices=(41, 42, 43))
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("runtime", out)
+
+    def test_sub_gib_shortfall_is_not_rounded_into_room(self):
+        for lane, need in (("image", 7), ("image-h3", 9), ("video", 24), ("speech", 6)):
+            with self.subTest(lane=lane):
+                rc, out = self.probe(lane, need*self.GIB-1, need*self.GIB-1, need*self.GIB-1)
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("DIE:", out)
+                rc, out = self.probe(lane, need*self.GIB, need*self.GIB, need*self.GIB)
+                self.assertEqual(rc, 0, out)
 
 
 class RemovingTheLaneThatBooted(unittest.TestCase):

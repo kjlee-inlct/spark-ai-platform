@@ -314,12 +314,12 @@ class TheInstaller(unittest.TestCase):
         self.assertIn("WEIGHTS_GB=135", self.text)
         self.assertIn("WEIGHTS_NEED=$(( (WEIGHTS_GB * 1073741824 - ${HAVE_B:-0}) / 1073741824 ))", self.text)
 
-    def room(self, free_gb, spill_gib=0, cached_gib=0, cached_bytes=0):
+    def room(self, free_gb, spill_gib=0, cached_gib=0, cached_bytes=0, layout=None, helper=None):
         """The installer's own room check, run on one throwaway disk with df answering free_gb."""
         d = pathlib.Path(tempfile.mkdtemp(prefix="vid-room-"))
         self.addCleanup(shutil.rmtree, d, True)
         (d / "bin").mkdir()
-        (d / "bin/df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb}G\n")
+        (d / "bin/df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb * 2**30}\n")
         (d / "bin/df").chmod(0o755)
         if spill_gib:
             s = d / "home/.cache/sglang/diffusion/host_spill/fp"
@@ -329,13 +329,16 @@ class TheInstaller(unittest.TestCase):
         blobs = d / "hf/hub/models--MiniMaxAI--MiniMax-H3/blobs"
         blobs.mkdir(parents=True)
         if cached_gib or cached_bytes:
-            with open(blobs / "b", "wb") as f:
+            with open(blobs / ("b" * 64), "wb") as f:
                 f.truncate(cached_bytes or cached_gib * 2**30)
+        if layout:
+            layout(d)
         start = self.text.index("# existing: lanes.sh's")   # lanes.sh's, which the script sources below
         end = self.text.index('echo "OK: $(uname -m), key present, checkpoint')
         script = ('set -euo pipefail\ndie(){ echo "DIE: $*"; exit 1; }\n'
                   f'HOME="{d}/home"; HF_CACHE="{d}/hf"; LANE_DIR="{d}/lane"; MODEL=MiniMaxAI/MiniMax-H3; MODE=full\n'
                   f'. "{REPO}/lanes/lanes.sh"\n'
+                  + (helper + "\n" if helper else "")
                   + "\n".join(ln for ln in self.text.splitlines() if ln.startswith(("WEIGHTS_GB=",)))
                   + "\n" + self.text[start:end] + 'echo "NEED=$WEIGHTS_NEED"; echo ROOM-OK\n')
         r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30,
@@ -365,6 +368,41 @@ class TheInstaller(unittest.TestCase):
         self.assertIn("ROOM-OK", self.room(free_gb=151, spill_gib=12))
         self.assertIn("DIE:", self.room(free_gb=150, spill_gib=12))
         self.assertIn("ROOM-OK", self.room(free_gb=17, spill_gib=12, cached_gib=135))
+
+    def test_empty_cache_directories_do_not_reduce_the_first_start_budget(self):
+        def layout(root):
+            for sub in ("sglang/diffusion/host_spill", "sgl_diffusion/decode_dtype_store"):
+                (root / "home/.cache" / sub).mkdir(parents=True)
+        self.assertIn("DIE:", self.room(free_gb=162, layout=layout))
+        self.assertIn("ROOM-OK", self.room(free_gb=163, layout=layout))
+
+    def test_transformed_cache_inode_is_not_credit_twice_across_trees(self):
+        def layout(root):
+            spill = root / "home/.cache/sglang/diffusion/host_spill/fp/w.bin"
+            decoder = root / "home/.cache/sgl_diffusion/decode_dtype_store"
+            decoder.mkdir(parents=True)
+            os.link(spill, decoder / "alias.bin")
+        self.assertIn("DIE:", self.room(free_gb=150, spill_gib=12, layout=layout))
+        self.assertIn("ROOM-OK", self.room(free_gb=151, spill_gib=12, layout=layout))
+
+    def test_nonregular_entries_do_not_reduce_the_budget(self):
+        def layout(root):
+            spill = root / "home/.cache/sglang/diffusion/host_spill"
+            spill.mkdir(parents=True)
+            (spill / "link").symlink_to(root / "unrelated")
+            os.mkfifo(spill / "fifo")
+        self.assertIn("DIE:", self.room(free_gb=162, layout=layout))
+        self.assertIn("ROOM-OK", self.room(free_gb=163, layout=layout))
+
+    def test_invalid_or_failed_tree_observation_grants_no_credit(self):
+        for answer in ('echo 0; echo 12884901888; echo 5368709120',
+                       'echo 12884901888; echo 5368709120; return 1',
+                       'echo invalid; echo 9223372036854775808'):
+            with self.subTest(answer=answer):
+                helper = ('python3(){ if [ "$3" = --cache-tree-bytes ]; then '
+                          + answer + '; else command python3 "$@"; fi; }')
+                self.assertIn("DIE:", self.room(free_gb=162, helper=helper))
+                self.assertIn("ROOM-OK", self.room(free_gb=163, helper=helper))
 
     def test_an_unknown_option_is_refused_rather_than_ignored(self):
         self.assertIn('die "unknown option: $a"', self.text)

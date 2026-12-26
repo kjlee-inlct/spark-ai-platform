@@ -81,6 +81,116 @@ class TableFiles(unittest.TestCase):
         got = [b.name for _, b in mod.table_files(self.cache.snap)]
         self.assertEqual(got, self.cache.table)
 
+    def test_zero_source_and_copy_are_not_whole(self):
+        mod = load()
+        blob = self.cache.blobs / self.cache.table[0]
+        copy = self.d / "empty"
+        blob.write_bytes(b"")
+        copy.write_bytes(b"")
+        self.assertFalse(mod.whole_copy(copy, blob))
+        for action in ("plan", "mounts", "copy"):
+            r = self.run_it(action, "--dir", str(self.d / "copies"))
+            self.assertNotEqual(r.returncode, 0, (action, r.stdout))
+
+    def test_index_rejects_absolute_and_parent_relative_shard_names(self):
+        index = self.cache.snap / "model.safetensors.index.json"
+        weight_map = json.loads(index.read_text())["weight_map"]
+        tensor = next(t for t in weight_map if ".ngram_embedding." in t)
+        outside = self.d / ("a" * 64)
+        outside.write_bytes(b"not a checkpoint shard")
+        folder = self.d / "copies"
+        for name in (str(outside), os.path.relpath(outside, self.cache.snap)):
+            with self.subTest(name=name):
+                weight_map[tensor] = name
+                index.write_text(json.dumps({"weight_map": weight_map}))
+                for action in ("plan", "named", "room"):
+                    r = self.run_it(action, "--dir", str(folder))
+                    self.assertNotEqual(r.returncode, 0, r.stdout)
+                    self.assertNotEqual(r.returncode, 2, r.stderr)
+                    self.assertEqual(r.stdout, "")
+                    self.assertIn("snapshot relative path", r.stderr)
+                self.assertFalse(folder.exists())
+
+    def test_snapshot_link_to_another_repository_is_not_a_table_blob(self):
+        name = next(n for n, sha in self.cache.files.items() if sha == self.cache.table[0])
+        link = self.cache.snap / name
+        outside = self.cache.root / "hub" / "models--other--model" / "blobs" / self.cache.table[0]
+        outside.parent.mkdir(parents=True)
+        outside.write_bytes(b"foreign")
+        link.unlink()
+        link.symlink_to(outside)
+        r = self.run_it("named", "--dir", str(self.d / "copies"))
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertNotEqual(r.returncode, 2)
+        self.assertIn("repository blob", r.stderr)
+
+    def test_repository_blob_cannot_point_outside_the_shared_store(self):
+        alias = self.cache.blobs / self.cache.table[0]
+        outside = self.d / alias.name
+        alias.rename(outside)
+        alias.symlink_to(outside)
+        r = self.run_it("plan")
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertIn("shared store", r.stderr)
+
+    def test_index_symlink_outside_the_repository_is_refused(self):
+        index = self.cache.snap / "model.safetensors.index.json"
+        outside = self.d / "index.json"
+        index.rename(outside)
+        index.symlink_to(outside)
+        r = self.run_it("plan")
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertIn("repository blob", r.stderr)
+
+    def test_shared_store_retains_the_repository_blob_name_for_copy_and_mount(self):
+        alias = self.cache.blobs / self.cache.table[0]
+        shared = self.cache.root / "hub" / "blobs" / "11" / ("1" * 64)
+        shared.parent.mkdir(parents=True)
+        alias.rename(shared)
+        alias.symlink_to(shared)
+        folder = self.d / "copies"
+        r = self.run_it("copy", "--dir", str(folder))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual((folder / alias.name).read_bytes(), shared.read_bytes())
+        self.assertFalse((folder / shared.name).exists())
+        r = self.run_it("mounts", "--dir", str(folder))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"-v {folder / alias.name}:/root/.cache/huggingface/hub/{HUB}/blobs/{alias.name}:ro", r.stdout)
+
+    def test_relocated_repository_and_repository_index_blob_are_supported(self):
+        index = self.cache.snap / "model.safetensors.index.json"
+        index_blob = self.cache.blobs / ("a" * 40)
+        index.rename(index_blob)
+        index.symlink_to(os.path.relpath(index_blob, index.parent))
+        repo = self.cache.blobs.parent
+        relocated = self.d / "another-disk"
+        repo.rename(relocated)
+        repo.symlink_to(relocated, target_is_directory=True)
+        r = self.run_it("plan", "--dir", str(self.d / "copies"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("copies: 2 files", r.stdout)
+
+    def test_missing_snapshot_link_is_not_rescued_by_an_existing_blob_name(self):
+        name = next(n for n, sha in self.cache.files.items() if sha == self.cache.table[0])
+        link = self.cache.snap / name
+        link.unlink()
+        # Normalizing away a missing parent is not evidence that the actual link works.
+        link.symlink_to(self.cache.blobs.parent / "missing-parent" / ".." / "blobs" / self.cache.table[0])
+        r = self.run_it("plan")
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("fetch the checkpoint first", r.stderr)
+
+    def test_copy_folder_cannot_point_into_a_relocated_repository(self):
+        repo = self.cache.blobs.parent
+        relocated = self.d / "another-disk"
+        repo.rename(relocated)
+        repo.symlink_to(relocated, target_is_directory=True)
+        for folder in (repo / "blobs", relocated / "blobs"):
+            with self.subTest(folder=folder):
+                r = self.run_it("check", "--dir", str(folder))
+                self.assertNotEqual(r.returncode, 0, r.stdout)
+                self.assertIn("inside the Hugging Face cache", r.stderr)
+
     def test_a_cache_on_the_home_directorys_disk_is_read_in_place(self):
         r = self.run_it("plan")
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -96,11 +206,33 @@ class TableFiles(unittest.TestCase):
             if pathlib.Path(p) == self.cache.blobs:
                 return types.SimpleNamespace(st_dev=st.st_dev + 1)
             return st
-        args = types.SimpleNamespace(dir="", home=str(self.home))
+        args = types.SimpleNamespace(dir="", home=str(self.home), hf_cache=str(self.cache.root))
         with mock.patch.object(mod.os, "stat", fake_stat):
             self.assertEqual(mod.where(args, self.cache.blobs), self.home / "flash-local-ple")
         self.assertIsNone(mod.where(args, self.cache.blobs))
         self.assertIsNone(mod.where(types.SimpleNamespace(dir="none", home=str(self.home)), self.cache.blobs))
+
+    def test_default_copy_folder_inside_the_cache_is_refused(self):
+        mod = load()
+        alias = self.home / "flash-local-ple"
+        alias.symlink_to(self.cache.blobs, target_is_directory=True)
+        before = sorted(self.cache.blobs.iterdir())
+        real = os.stat
+
+        def fake_stat(p, *a, **k):
+            st = real(p, *a, **k)
+            if pathlib.Path(p) == self.cache.blobs:
+                return types.SimpleNamespace(st_dev=st.st_dev + 1)
+            return st
+
+        args = types.SimpleNamespace(dir="", home=str(self.home), hf_cache=str(self.cache.root))
+        with mock.patch.object(mod.os, "stat", fake_stat):
+            with self.assertRaisesRegex(SystemExit, "inside the Hugging Face cache"):
+                mod.where(args, self.cache.blobs)
+        self.assertEqual(sorted(self.cache.blobs.iterdir()), before)
+        self.assertTrue(alias.is_symlink())
+        # No copies are needed on the same disk. The unused default folder is irrelevant.
+        self.assertIsNone(mod.where(args, self.cache.blobs))
 
     def test_copies_are_checked_then_mounted_over_the_caches_blobs(self):
         folder = self.d / "copies"
@@ -120,6 +252,93 @@ class TableFiles(unittest.TestCase):
         self.assertIn("does not match its sha256", r.stderr)
         self.assertFalse((folder / self.cache.table[1]).exists())
         self.assertFalse((folder / (self.cache.table[1] + ".part")).exists())
+
+    def test_copy_and_manifest_part_aliases_are_refused_before_writing(self):
+        for slot in (self.cache.table[0] + ".part", ".qwen38-ple-copies.part"):
+            for kind in ("symlink", "hardlink"):
+                with self.subTest(slot=slot, kind=kind):
+                    folder = self.d / (slot + "-" + kind)
+                    folder.mkdir()
+                    sentinel = self.d / (folder.name + "-sentinel")
+                    original = b"outside the copy folder"
+                    sentinel.write_bytes(original)
+                    part = folder / slot
+                    if kind == "symlink":
+                        part.symlink_to(sentinel)
+                    else:
+                        os.link(sentinel, part)
+                    r = self.run_it("copy", "--dir", str(folder))
+                    self.assertNotEqual(r.returncode, 0, r.stdout)
+                    self.assertEqual(sentinel.read_bytes(), original)
+                    self.assertEqual(set(folder.iterdir()), {part})
+
+    def test_existing_manifest_alias_is_not_a_list_of_owned_copies(self):
+        folder = self.d / "copies"
+        folder.mkdir()
+        sentinel = self.d / "outside-manifest"
+        unrelated = "1" * 64
+        sentinel.write_text(unrelated + "\n")
+        (folder / unrelated).write_bytes(b"not a table copy")
+        (folder / ".qwen38-ple-copies").symlink_to(sentinel)
+        r = self.run_it("copy", "--dir", str(folder))
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertEqual((folder / unrelated).read_bytes(), b"not a table copy")
+        self.assertEqual(sentinel.read_text(), unrelated + "\n")
+
+    def test_existing_copy_alias_is_not_a_whole_copy(self):
+        for kind in ("symlink", "hardlink"):
+            with self.subTest(kind=kind):
+                folder = self.d / kind
+                folder.mkdir()
+                sha = self.cache.table[0]
+                sentinel = self.d / ("outside-" + kind)
+                sentinel.write_bytes((self.cache.blobs / sha).read_bytes())
+                dest = folder / sha
+                if kind == "symlink":
+                    dest.symlink_to(sentinel)
+                else:
+                    os.link(sentinel, dest)
+                for action in ("plan", "mounts", "named", "copy"):
+                    r = self.run_it(action, "--dir", str(folder))
+                    self.assertNotEqual(r.returncode, 0, r.stdout)
+                    self.assertEqual(sentinel.read_bytes(), (self.cache.blobs / sha).read_bytes())
+
+    def test_open_owned_refuses_an_alias_even_without_the_slot_preflight(self):
+        mod = load()
+        sentinel = self.d / "sentinel"
+        sentinel.write_bytes(b"unchanged")
+        symlink = self.d / "symlink.part"
+        hardlink = self.d / "hardlink.part"
+        symlink.symlink_to(sentinel)
+        os.link(sentinel, hardlink)
+        for path in (symlink, hardlink):
+            with self.subTest(path=path):
+                with self.assertRaises(SystemExit):
+                    mod.open_owned(path, write=True)
+                self.assertEqual(sentinel.read_bytes(), b"unchanged")
+
+    def test_open_slot_recheck_detects_a_replaced_name(self):
+        mod = load()
+        part = self.d / "copy.part"
+        with mod.open_owned(part, write=True) as f:
+            f.write(b"original")
+            f.flush()
+            part.rename(self.d / "old.part")
+            part.write_bytes(b"replacement")
+            with self.assertRaisesRegex(SystemExit, "changed while it was open"):
+                mod.check_open_slot(part, f)
+        self.assertEqual(part.read_bytes(), b"replacement")
+
+    def test_an_interrupted_regular_part_is_replaced_by_a_whole_copy(self):
+        folder = self.d / "copies"
+        folder.mkdir()
+        sha = self.cache.table[0]
+        part = folder / (sha + ".part")
+        part.write_bytes(b"interrupted")
+        r = self.run_it("copy", "--dir", str(folder))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(part.exists())
+        self.assertEqual((folder / sha).read_bytes(), (self.cache.blobs / sha).read_bytes())
 
     def test_a_copy_that_changed_since_is_made_again(self):
         folder = self.d / "copies"

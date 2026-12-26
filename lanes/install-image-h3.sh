@@ -282,8 +282,7 @@ RUNTIME_GB="$(runtime_room_gb "$LANE_DIR" "$WHEEL" "$PIN" "$RUNTIME_GB")"   # 1 
 # What is left to fetch, measured where each part lands, by bytes in the blobs (the folder alone
 # says nothing: huggingface_hub creates it before the first byte), in whole GiB down.
 # existing: lanes.sh's (the nearest folder of a path that exists)
-free_gb(){ { df -BG --output=avail "$(existing "$1")" 2>/dev/null || true; } | tail -1 | tr -dc '0-9'; }
-HAVE_B="$({ du -s --apparent-size -B1 "$HF_CACHE/hub/models--${MODEL//\//--}/blobs" 2>/dev/null || true; } | cut -f1)"
+HAVE_B="$(hf_repo_bytes "$HF_CACHE/hub/models--${MODEL//\//--}/blobs")"
 WEIGHTS_NEED=$(( (WEIGHTS_GB * 1073741824 - ${HAVE_B:-0}) / 1073741824 )); [ "$WEIGHTS_NEED" -ge 0 ] || WEIGHTS_NEED=0
 # The text encoder: nothing when the pinned revision of MiniMax-H3 holds its 14 shards whole in
 # any of its three text_encoder folders (the root's, FL2VA's or Ref2VA's: the same blobs), since
@@ -293,19 +292,8 @@ ENCODER_NEED="$ENCODER_GB"; encoder_cached && ENCODER_NEED=0
 # --prepare: the weights are the Load's switch's to fetch, and to measure
 if [ "$MODE" = prepare ]; then WEIGHTS_NEED=0; ENCODER_NEED=0; fi
 # Summed per disk: on a stock box all of it lands on one.
-declare -A NEED_ON=() FREE_ON=() WHAT_ON=()
 PARTS=("$HF_CACHE|$WEIGHTS_NEED|the checkpoint" "$HF_CACHE|$ENCODER_NEED|its text encoder" "$LANE_DIR|$RUNTIME_GB|the runtime and its build")
-for PART in "${PARTS[@]}"; do
-  IFS='|' read -r WHERE GB WHAT <<< "$PART"
-  DEV="$(stat -L -c %d "$(existing "$WHERE")")"
-  NEED_ON[$DEV]=$(( ${NEED_ON[$DEV]:-0} + GB ))
-  FREE_ON[$DEV]="$(free_gb "$WHERE")"
-  WHAT_ON[$DEV]="${WHAT_ON[$DEV]:+${WHAT_ON[$DEV]}, }$GB for $WHAT ($WHERE)"
-done
-for DEV in "${!NEED_ON[@]}"; do
-  [ "${FREE_ON[$DEV]:-0}" -ge "${NEED_ON[$DEV]}" ] \
-    || die "${FREE_ON[$DEV]:-?} GiB free on one disk, and this lane needs about ${NEED_ON[$DEV]} GiB there: ${WHAT_ON[$DEV]}. Free some space, or point HF_CACHE or IMAGE_H3_LANE_DIR at a bigger disk."
-done
+room_per_disk --setup "HF_CACHE or IMAGE_H3_LANE_DIR" "${PARTS[@]}"
 echo "OK: $(uname -m), key present, weights $([ "$MODE" = prepare ] && echo "left to the Load's switch" || { [ $((WEIGHTS_NEED + ENCODER_NEED)) -eq 0 ] && echo 'already cached'; } || echo "$((WEIGHTS_NEED + ENCODER_NEED)) GiB to download") into $HF_CACHE"
 
 step "2/6 Runtime ($LANE_DIR)"

@@ -17,7 +17,8 @@ answers without a single request (a cockpit Load on a box whose cache is complet
 throttled). Without it the Hub is asked, which finds and fetches any missing file. A fetch is
 refused before the first byte when the disk has no room for what it lacks of the revision, by the
 Hub's own sizes, or, when the Hub does not give them, when --need-gb, less what the cache holds
-of the repo, is over --free-gb. Five attempts, each resuming from the files already
+of the repo, is over --free-gb. A usable subset of the revision listing is still checked.
+Five attempts, each resuming from the files already
 whole, with the byte count of hf-progress.py when it is beside this file. --refs-main says what
 becomes of refs/main, which a download by commit never writes and an offline unit that names
 the repo resolves: pin points it at the commit fetched (the image and video installers and the
@@ -151,14 +152,19 @@ def whole_here(repo, rev, kw):
 
 
 def left_to_fetch(repo, rev, kw):
-    """The bytes of this revision's files that the cache does not hold, by the sizes the Hub gives; None when it does not
-    answer, or gives no size for one of them: never what a fetch waits on."""
+    """(Missing bytes of the usable revision metadata, whether the listing is sized throughout).
+
+    None/False when no usable sizes are available. A partially sized listing supplies a
+    lower bound, not an exact demand. A smaller partial remains a legacy resume estimate.
+    """
     try:
         mod = progress()
         sizes, unsized, blobs = mod.revision_sizes(repo, rev, kw.get("allow_patterns"), timeout=20)
-        return max(sum(sizes.values()) - mod.bytes_here(blobs, sizes), 0) if sizes and not unsized else None
+        if sizes:
+            return max(sum(sizes.values()) - mod.bytes_here(blobs, sizes, for_room=True), 0), not unsized
     except Exception:
-        return None
+        pass
+    return None, False
 
 
 def disk_left(path):
@@ -174,33 +180,42 @@ def disk_left(path):
 
 def room(repo, rev, kw, need_gb, free_gb, known=False):
     """Refused before the first byte rather than stopped by a full disk halfway. First by what this
-    revision lacks (left_to_fetch), with a twentieth more, 1 GB at most, on the disk as it is: the
-    blobs of the repository's other revisions do not count, as they did for a pin that moved, whose
-    old revision was whole (2026-11-30). Without the Hub's sizes, what the cache
-    already holds of the repo comes off the need: a fetch that stopped resumes from there. In
-    bytes: the need is the callers' GB (10^9, as the Hub states repository sizes) and the free
-    side df -BG's GiB. The copies before subtracted what the cache held in GB in one (Kolibri's)
-    and in GiB in the other (the image switch's), against the same GiB of df."""
-    lacks = left_to_fetch(repo, rev, kw)
-    if lacks is not None:
-        free = free_gb * 2**30 if free_gb else disk_left(constants.HF_HUB_CACHE)
+    revision lacks (left_to_fetch), with a twentieth more, 1 GB at most, when fully sized.
+    Without complete Hub sizes, the repository's existing blob estimate comes off the caller's
+    estimate; never discard the missing bytes of a usable subset of the revision listing.
+    The caller's need is decimal GB (10^9), its free observation whole GiB (2^30).
+    This fallback is not proof of the revision's contents, resumability or actual allocation."""
+    lacks, fully_sized = left_to_fetch(repo, rev, kw)
+    if fully_sized:
+        free = free_gb * 2**30 if free_gb is not None else disk_left(constants.HF_HUB_CACHE)
         if lacks and free is not None and free < lacks + min(lacks // 20, 10**9):
-            # refused, unless it is whole (known: looked for already): in a cache with no links (exFAT, a share), the blobs
-            # say nothing of it
+            # Refused, unless it is whole (known: looked for already): in a cache with no links
+            # (exFAT, a share), the blobs say nothing of it.
             if not known and whole_here(repo, rev, kw) is not None:
                 return
             raise SystemExit(f"{free // 2**30} GiB free in the cache, and {repo} needs about {-(-lacks // 10**9)} GB more: "
                              "free some space first")
         return
-    if not free_gb:
-        return
-    blobs = os.path.join(constants.HF_HUB_CACHE, "models--" + repo.replace("/", "--"), "blobs")
-    have = sum(e.stat().st_size for e in os.scandir(blobs) if e.is_file()) if os.path.isdir(blobs) else 0
-    rest = max(need_gb * 10**9 - have, 10**9)
-    if free_gb * 2**30 < rest:
+    if free_gb is None:
+        # With no sized metadata or caller observation, preserve the old optional check.
+        if not lacks:
+            return
+        free = disk_left(constants.HF_HUB_CACHE)
+        if free is None:
+            return
+        rest = lacks
+    else:
+        free = free_gb * 2**30
+        blobs = os.path.join(constants.HF_HUB_CACHE, "models--" + repo.replace("/", "--"), "blobs")
+        try:
+            have = progress().repo_bytes_here(blobs)
+        except Exception:
+            have = 0  # no observation, no cache credit
+        rest = max(need_gb * 10**9 - have, 10**9, lacks or 0)
+    if free < rest:
         if not known and whole_here(repo, rev, kw) is not None:
             return
-        raise SystemExit(f"{free_gb} GiB free in the cache, and {repo} needs about {-(-rest // 10**9)} GB more: "
+        raise SystemExit(f"{free // 2**30} GiB free in the cache, and {repo} needs about {-(-rest // 10**9)} GB more: "
                          "free some space first")
 
 
@@ -247,9 +262,13 @@ def refs_main(path, rev, mode):
 
 
 def gb(value):
-    """A whole number of GB, and none when the caller's df could not answer (an empty value):
-    no room check then, as before."""
+    """A whole number of requested GB; an empty need retains the legacy zero default."""
     return int(value) if value.strip() else 0
+
+
+def available_gb(value):
+    """Preserve a measured zero separately from an unavailable/omitted observation."""
+    return gb(value) if value.strip() else None
 
 
 def main():
@@ -259,7 +278,7 @@ def main():
     ap.add_argument("--allow", default="", help="allow patterns, space separated (the whole repo when empty)")
     ap.add_argument("--offline-first", action="store_true")
     ap.add_argument("--need-gb", type=gb, default=0)
-    ap.add_argument("--free-gb", type=gb, default=0)
+    ap.add_argument("--free-gb", type=available_gb, default=None)
     ap.add_argument("--refs-main", choices=("pin", "fill"))
     ap.add_argument("--sha256", action="append", default=[], metavar="PATH=SHA256",
                     help="a file of the revision pinned by its sha256, verified on the snapshot as it stands")

@@ -980,9 +980,16 @@ draft_in_cache(){  # $1 the 27B unit
   for f in "$snap/snapshots/$rev"/*.safetensors; do [ -e "$f" ] && return 0; done
   return 1
 }
-# Room on the disk that holds a path, in GB: the nearest folder of it that exists.
+# Available whole GiB on the nearest existing ancestor's filesystem. Floor the byte
+# count, not GNU df's upward-rounded -BG result; empty means UNKNOWN (not zero).
 free_gb_at(){  # $1 a path
-  { df -BG --output=avail "$(existing "$1")" 2>/dev/null || true; } | tail -1 | tr -dc '0-9'
+  local out bytes
+  out="$(LC_ALL=C df -B1 --output=avail -- "$(existing "$1")" 2>/dev/null)" || return 0
+  [[ "$out" =~ ^[[:blank:]]*Avail[[:blank:]]*$'\n'[[:blank:]]*(0|[1-9][0-9]{0,18})[[:blank:]]*$ ]] || return 0
+  bytes="${BASH_REMATCH[1]}"
+  # Bash arithmetic is signed 64-bit on the target; reject out-of-range observations.
+  [[ ${#bytes} -lt 19 || "$bytes" < 9223372036854775808 ]] || return 0
+  printf '%s\n' "$(( bytes / 1073741824 ))"
 }
 
 # The video lane's runtime writes two caches of its own at its first start, reused after, on the
@@ -992,13 +999,19 @@ free_gb_at(){  # $1 a path
 # (what is already there comes off): install-video.sh counts them with the runtime, and
 # switch-model.sh with the checkpoint, on the disk each lands on.
 video_first_start_caches(){
-  local p d gb what have n
-  for p in "$HOME/.cache/sglang/diffusion/host_spill|12|the runtime's transformed weights" \
-           "$HOME/.cache/sgl_diffusion/decode_dtype_store|5|the decoder's converted weights"; do
-    IFS='|' read -r d gb what <<< "$p"
-    have="$({ du -s --apparent-size -B1 "$d" 2>/dev/null || true; } | cut -f1)"
-    n=$(( (gb * 1073741824 - ${have:-0}) / 1073741824 )); [ "$n" -ge 0 ] || n=0
-    printf '%s|%s|%s\n' "$d" "$n" "$what"
+  local i bytes have n
+  local -a dirs=("$HOME/.cache/sglang/diffusion/host_spill" "$HOME/.cache/sgl_diffusion/decode_dtype_store")
+  local -a gb=(12 5) what=("the runtime's transformed weights" "the decoder's converted weights") observed=()
+  # The two trees can share inodes. Observe both once; unlike HF, these are
+  # runtime cache files, not hash-named blobs. Failure gives no cache credit.
+  bytes="$(python3 -I "$(_lanes_dir)/hf-progress.py" --cache-tree-bytes "${dirs[@]}" 2>/dev/null)" || bytes=""
+  mapfile -t observed <<< "$bytes"
+  [ "${#observed[@]}" -eq "${#dirs[@]}" ] || observed=()
+  for i in "${!dirs[@]}"; do
+    have="${observed[$i]:-0}"
+    valid_room_bytes "$have" || have=0
+    n=$(( (gb[i] * 1073741824 - have) / 1073741824 )); [ "$n" -ge 0 ] || n=0
+    printf '%s|%s|%s\n' "${dirs[$i]}" "$n" "${what[$i]}"
   done
 }
 
@@ -1022,9 +1035,25 @@ runtime_room_gb(){  # $1 the lane's folder, $2 its wheel, $3 its SGLang commit, 
 ckpt_room_gb(){  # $1 flash|27b, $2 the HF cache, $3 the repo, $4 its revision
   local n=45 have dir="$2/hub/models--${3//\//--}"; [ "$1" = flash ] && n=180
   if ckpt_cached "$dir" "${4:-main}"; then echo 1; return 0; fi
-  have="$({ du -s --apparent-size -B1 "$dir/blobs" 2>/dev/null || true; } | cut -f1)"
+  have="$(hf_repo_bytes "$dir/blobs")"
   n=$(( n - ${have:-0} / 1073741824 )); [ "$n" -ge 10 ] || n=10
   echo "$n"
+}
+# Legacy HF cache estimate, shared with the actual fetch. One observation for
+# all blob directories, so a shared inode is not subtracted more than once.
+# No helper/valid output gives zero credit, never an apparent-size du fallback.
+valid_room_bytes(){
+  [[ "$1" =~ ^(0|[1-9][0-9]{0,18})$ ]] && [ "$1" -le 9223372036854775807 ] 2>/dev/null
+}
+hf_repo_bytes(){
+  local bytes
+  if [ "$#" -eq 0 ]; then echo 0; return; fi
+  bytes="$(python3 -I "$(_lanes_dir)/hf-progress.py" --repo-bytes "$@" 2>/dev/null)" || bytes=""
+  if valid_room_bytes "$bytes"; then
+    echo "$bytes"
+  else
+    echo 0
+  fi
 }
 # What a first Load downloads, summed on each disk before the first byte: "path|GiB|what" each.
 # Each part checked its own room as it came, so a disk with room for the image and the
@@ -1033,18 +1062,47 @@ ckpt_room_gb(){  # $1 flash|27b, $2 the HF cache, $3 the repo, $4 its revision
 # folders of its parts: "on one disk" left a box with two to guess which (the same review).
 room_per_disk(){
   local -A need=() free=() what=() at=()
-  local part path gb w p dev
+  local part path gb w p dev avail setup_paths=""
+  # Installers share the accounting but retain an installation-specific, actionable error.
+  if [ "${1:-}" = --setup ]; then
+    setup_paths="${2:?missing installer path variables}"
+    shift 2
+  fi
   for part in "$@"; do
     IFS='|' read -r path gb w <<< "$part"
-    [ "${gb:-0}" -gt 0 ] || continue
+    # Limit demand to the representable whole GiB of a signed 64-bit byte count.
+    if ! [[ -n "$path" && "$gb" =~ ^(0|[1-9][0-9]{0,9})$ ]] || [ "$gb" -gt 8589934591 ]; then
+      die "invalid disk demand for $path: $gb GiB"; return 1
+    fi
+    [ "$gb" -gt 0 ] || continue
     p="$(existing "$path")"
-    dev="$(stat -L -c %d "$p")"
-    need[$dev]=$(( ${need[$dev]:-0} + gb )); free[$dev]="$(free_gb_at "$path")"
+    if ! dev="$(stat -L -c %d -- "$p")" || ! [[ "$dev" =~ ^[0-9]+$ ]]; then
+      die "unknown disk device for $path"; return 1
+    fi
+    if [ "$gb" -gt "$(( 8589934591 - ${need[$dev]:-0} ))" ]; then
+      die "disk demand exceeds supported range for $path"; return 1
+    fi
+    need[$dev]=$(( ${need[$dev]:-0} + gb ))
+    avail="$(free_gb_at "$path")"
+    # Same device: retain the smallest observation, and never overwrite UNKNOWN.
+    if [ -z "${free[$dev]+set}" ]; then
+      free[$dev]="$avail"
+    elif [ -z "${free[$dev]}" ] || [ -z "$avail" ]; then
+      free[$dev]=""
+    elif [ "$avail" -lt "${free[$dev]}" ]; then
+      free[$dev]="$avail"
+    fi
     what[$dev]="${what[$dev]:+${what[$dev]}; }$gb for $w"; at[$dev]="${at[$dev]:+${at[$dev]} and }$path"
   done
   for dev in "${!need[@]}"; do
-    [ "${free[$dev]:-0}" -ge "${need[$dev]}" ] \
-      || die "need ~${need[$dev]} GiB free on the disk of ${at[$dev]} for this first Load (${what[$dev]}); found ${free[$dev]:-unknown} GiB. Free some space, then Load the lane again: what came already is kept."
+    if [ "${free[$dev]:-0}" -lt "${need[$dev]}" ]; then
+      if [ -n "$setup_paths" ]; then
+        die "${free[$dev]:-unknown} GiB free on the disk of ${at[$dev]}, and this lane needs about ${need[$dev]} GiB there: ${what[$dev]}. Free some space, or point $setup_paths at a bigger disk."
+      else
+        die "need ~${need[$dev]} GiB free on the disk of ${at[$dev]} for this first Load (${what[$dev]}); found ${free[$dev]:-unknown} GiB. Free some space, then Load the lane again: what came already is kept."
+      fi
+      return 1
+    fi
   done
 }
 

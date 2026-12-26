@@ -127,3 +127,33 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-20 P2.1 소스 수용: [최종 평가](../../plans/P2-resources/P2.1-resource-observation/FINAL-EVALUATION.md), 입력 `cdf24cd0d6a8466b87b42c7a87b015487e1e41ea`, CI 50505591647 SUCCESS. SA04-F01/02/03/06/09/11/15·SA05-F03/F04 연결, 기존 caller KEEP 및 신규 read-only 합성 typed observer/소유권 증거 확인. RO-01~08 80 variant TEST_DEFERRED, 기존 위험/권리/운영 미확인 원문 유지. P2.1 SOURCE_VERIFIED, 실제 P2.1 통합/GB10/운영 검증과 구분.
 
 2026-12-21 P2.2 체크 5 A: [MP 이관/SA 처분](../../plans/P2-resources/P2.2-memory-policy/CHECK-5-MP-TRANSFER.md). SA04-F01/F06 및 F02/F09 원본 패치 경계 검토, F03/F05/F10/F14/F15 P2.3/P1/P5 및 MP 이관. 기존 위험 상태/권리/실기 NOT_RUN 유지, 4/5 최종 수용/통합 대기.
+
+2026-12-21 P2.3 체크 2 [2-D ATS·pin·관측 원문/검증](../../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md): D-P23-07~09, SA04-F03/F04/F12/F13, 142/142 격리 PASS. 2/5 소스 범위; exact backend/manifest/mount/reader/ownership 및 실제 allocated/resident 미검증, 3/4 및 P9 이관. 기존 SA 위험 REVIEW 유지.
+
+2026-12-21 P2.3 2-D [정정](../../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 제출 CI FAIL, P2.2 동결 보존으로 installer 원본 blob 복구. D-P23-08 recipe pin caller BLOCKED, PLE content-vs-blob 및 target/ATS 보강 유지; 141 PASS/2 XFAIL, 1/5, 독립 3 가능, Merge 금지.
+
+2026-12-21 [3-A Registry device/inode 원문 및 회귀](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) D-P23-05 cross-FS inode 충돌 부분 수정 33/33 PASS, actual alloc/partial/ref/owner 미검증. 기존 SA 상태 유지.
+
+2026-12-21 [3-B 공통 디스크 가용량](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) D-P23-04, 기존 df -BG 오판/UNKNOWN 덮어쓰기 보강. 정확 physical quota/inode 및 직접 caller/partial/ref/allocated 미완료.
+
+2026-12-21 [3-C1 기존 디스크 소비자](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) D-P23-04, vLLM 동일 장치·UNKNOWN, Switch 공유 FLOOR, ckpt 명시 0 보강. 독립 installer/Video 및 cache/ref/allocated 잔여.
+
+2026-12-21 [3-C1 정정](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): D-P23-10 Switch 원본 SHA 복구, wrapper 수정 취소/3 XFAIL, 독립 vLLM 및 ckpt 명시 0 보강 유지.
+
+2026-12-21 [3-C2](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-C2-INSTALLER-DISK-ROOM.md) installer 공통 helper 적용, 원본 4개 blob 비교·100 PASS·잔여 cache/partial/ref/allocated. Switch/root 동결 유지.
+
+2026-12-22 [3-D1](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md) HF metadata/credit 진행률 분리(97 PASS), exact resume/physical 및 fallback 미수용.
+
+2026-12-22 [3-D2A](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md) fetch fallback final/partial/aliases/dev+ino 중복 보강, known subset 유지; [3-D2B1](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B-SHELL-HF-CREDIT.md) Text/vLLM 공통 관측 재사용, [3-D2B2](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md) 멀티모달 HF·Video 변환 regular bytes 중복 제외, exact resume/physical/refs 미수용.
+
+2026-12-22 [3-D3A](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) 기존 scan_hf_cache/hub_bytes의 regular blob apparent/partial/allocated 및 entry unknown 관측 보강, 101 PASS. root/snapshot/refs·consumer unknown/실제 회수 미수용, SA 상태 유지.
+
+2026-12-26 [3-D3B1](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) 기존 scan_hf_cache/cockpit 부분 관측의 partial 차단·recipe/target unknown 전달, 188 PASS. Legacy 직접 recipe pin 보존. 직접 refs/plan/hub partial 및 실제 release/ownership 미수용, SA 상태 유지.
+
+2026-12-26 [3-D3B2/C](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) 부분 read-only refs/plan/hub 및 PLE size-only 경계, [4](../../plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md) 실제 authority BLOCKED; [5](../../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 예비 이관. SA 최종 수용/실기 미완료.
+
+2026-12-26 [D-P23-08/10 처분](../../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): 기존 caller pin/df FLOOR 문제의 과거 두 CI FAIL·원복 근거에서 실제 Git source patch 복구, 5 XFAIL 정상 PASS(로컬). 공유 helper symlink actual cross-device 회귀 보강; SA 전체/실기 미수용.
+
+2026-12-26 [정확 CI/체크 2 소스 수용](../../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md) 및 [3-E 실제 root/Video 소비 경계 RED](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md). SA 전체/실기 수용 미완료.
+
+2026-12-27 [3-E](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) D-P23-04 root/Video 공통 회계 보강 213 PASS 로컬, exact pin 처분/CI 대기. 추가 D-P23-04 H3 Image Switch unrelated apparent credit RED (3-F), 실제 quota·physical·authority BLOCKED. 소스 범위 수용 전.

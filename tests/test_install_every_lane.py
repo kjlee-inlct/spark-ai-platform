@@ -842,9 +842,9 @@ class TheOtherTextLaneOnDemand(unittest.TestCase):
 
     def test_a_units_only_run_takes_no_room(self):
         # 10 GB free and no image: a whole install of either lane is refused, its units are not
-        section = between('FREE_DISK_GB=$({ df -BG --output=avail "$HF_CACHE"', "\n# A secondary run shares the port")
+        section = between('NEED_GB=45; DOCKER_NEED_GB=', "\n# A secondary run shares the port")
         t = tmp("room-")
-        stub(t / "df", 'printf "Avail\\n10G\\n"')
+        stub(t / "df", 'printf "Avail\\n10737418240\\n"')
         stub(t / "docker", f'case "$1" in info) echo "{t}/docker-root" ;; *) exit 1 ;; esac')
         (t / "docker-root").mkdir(); (t / "hf").mkdir(); (t / "ple").mkdir()
         for lane in ("flash", "27b"):
@@ -855,7 +855,7 @@ class TheOtherTextLaneOnDemand(unittest.TestCase):
                               f'. "{REPO}/lanes/lanes.sh"\n' + section + '\necho ROOM-OK\n')
                     r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=60, env={"PATH": f"{t}:/usr/bin:/bin"})
                     self.assertEqual(r.returncode, rc, r.stdout + r.stderr)
-                    self.assertIn("ROOM-OK" if rc == 0 else "DIE Need ~", r.stdout)
+                    self.assertIn("ROOM-OK" if rc == 0 else "DIE 10 GiB free", r.stdout)
 
     def map_line(self, size, built, tier="--speculative-algorithm NEXTN"):
         block = between("SPEC_TOKEN_MAP_LINE=\"\"\ncase", "\nesac\n") + "\nesac\n"

@@ -77,6 +77,47 @@ jobs:
         run: PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_proxy_floor_stop.FloorStop.test_meminfo_requires_a_single_bounded_kb_reading test_proxy_floor_stop.FloorStop.test_invalid_memory_cannot_end_the_existing_floor_episode test_proxy_floor_stop.FloorStop.test_memory_alone_refuses_nothing test_proxy_floor_stop.FloorStop.test_after_a_floor_stop_memory_under_the_floor_refuses_until_it_is_back test_proxy_floor_stop.FloorStop.test_a_floor_the_box_never_gets_back_over_ends_with_its_episode test_proxy_floor_stop.FloorStop.test_a_stop_meanwhile_keeps_its_episode -v
       - name: 원본 클라이언트 Context 자동 조정 회귀시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_oc_fit_limits.py
+      - name: 원본 PLE 복사 경계 및 교체 pin 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ple_table.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_flash_ats_check.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad TheStagedUnit CopiesDeletedAreTheLoadsToMakeAgain
+      - name: 원본 Registry 파일 식별 및 불완전 캐시 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_registry dashboard.tests.test_registry_stale_incomplete dashboard.tests.test_registry_delete_repo -q
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
+            dashboard.tests.test_cockpit_delete_strays.Delete.test_unknown_cache_scan_blocks_absence_and_deletion_offers \
+            dashboard.tests.test_cockpit_delete_strays.Delete.test_unknown_repo_blocks_delete_preview_and_recipe_presence \
+            dashboard.tests.test_cockpit_delete_strays.Delete.test_unobservable_hub_is_not_dropped_at_cache_discovery \
+            dashboard.tests.test_cockpit_fetch.Fetch.test_invalid_named_ref_is_unknown_not_missing_or_pinned -q
+      - name: 원본 공통 디스크 가용량 및 준비 경계 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_vllm_lane_room.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_docker_room.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_disk_need.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_small_fixes.py ADfThatFailsSaysSo OneDiskForBoth
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_switch_room.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_disk_checks_follow_symlinks.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ckpt_fetch.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_lane_on_demand.py TheVllmLanesInTwoHalves
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_lane_on_demand.py TheFlashPreparation TheTwentySevenBPreparation
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_prepare_load_wait.py
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_embed_lane.py' -k ItsFirstLoad
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_clipstral_lane.py' -k ItsFirstLoad
+      - name: 원본 HF Revision 캐시 진행률 및 Fetch 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_hf_progress.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_one_fetch.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_xet_retry.py
+      - name: 원본 Image H3 Video Speech 설치 디스크 경계 회귀시험
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_lane_install_paths.py TheSpaceWhereItLands SharedInstallerDiskPreflight
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_lane.py TheInstaller
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_video_lane.py TheInstaller
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_image_h3_lane.py TheWeights TheEncoderRuleIsReadOnce
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_speech.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_room_unit_and_lane_names.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_lane_on_demand.py TheImageAndVideoLanesInTwoHalves TheVideoLaneTurboAdapter
       - name: 변경 소스 문법 검사
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

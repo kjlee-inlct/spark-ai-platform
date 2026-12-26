@@ -15,3 +15,45 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 - 2026-12-20 [중간 운용 호환성](REFERENCE-REUSE-STANDARD.md): 기존 경로 보존 및 참조 코드 선행 확인은 변경 관련 최소 회귀/코드 검토 및 PR 체크리스트에서 확인한다. 전체 CPU/GB10 필수화 또는 자동 운영 배포를 의미하지 않는다. 알려진 변경 관련 기존 기능 회귀는 차단한다.
 
 2026-12-20 체크 3 한정 처분: 기존 4개 합성 자산 보호, 신규 core/resources 경로 차단 및 관련 시험은 변경·완화하지 않는다. 원본/기존 관측 경로의 최소 패치만 다음 체크에서 진행 가능. [최종 처분](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md).
+
+2026-12-21 P2.3 체크 2-A: 기존 PLE copy/path 및 명시 artifact pin 회귀 보존을 위해 policy에 기존 격리 `tests/test_ple_table.py`와 `tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad` (26건) 한 단계 추가. [관련 시험 근거](../plans/P2-resources/P2.3-ple-storage/CHECK-2-ORIGINAL-PLE-PATCH.md). 전체 CPU/실기 인증 요구를 추가하지 않으며 기존 필수 검사 유지.
+
+2026-12-21 P2.3 체크 2-B: 기존 PLE step의 test file/class 자체에 10개 관련 회귀 추가(29+7=36건, workflow 변경 없음); [검증 근거](../plans/P2-resources/P2.3-ple-storage/CHECK-2-B-PLE-SNAPSHOT-SCOPE.md). 새로운 전체/실기 게이트 없음.
+
+2026-12-21 2-C 기존 PLE 검증에 6개 회귀 추가(35+7=42), workflow·기존 게이트 유지. [2-C](../plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md).
+
+2026-12-21 P2.3 2-D 기존 PLE policy step 확대(35 PLE + 20 ATS + 30 Stage/복구 = 85건), Resource 49+8 기존 단계 유지. [근거](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md). 변경 관련 격리 시험만, 새로운 전체/실기 조건 없음.
+
+2026-12-21 2-D [정정](../plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md#5-동결-충돌-정정-및-재검증-2026-12-21): 85 PASS 제출 이후 필수 CI 50720103642 FAIL, 기존 frozen profile-pins 검사 변경 금지. installer 복구 후 원본 84 PASS/2 XFAIL(차단 caller 명시, PASS 아님), Resource 57 PASS, 다른 필수 단계 유지. P2.3 Merge 차단 해소 전까지 금지.
+
+2026-12-21 독립 [3-A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md) 관련 Registry 33건 추가, 기존 PLE XFAIL 및 실패 이력 보존. 전체/실기 게이트 없음.
+
+2026-12-21 독립 [3-B](../plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md) 공유 가용량 및 원본 caller 62건을 platform-ci에 한 단계 추가, 기존 필수/실패/XFAIL 및 P9 전체/실기 경계 유지.
+
+2026-12-21 독립 [3-C1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md) 기존 공통 디스크 단계 62→122건 확대(신규·기존 vLLM, Switch, ckpt-fetch, 준비 회귀), 기존 필수/실패/XFAIL 및 P9 경계 유지.
+
+2026-12-21 [3-C1 정정](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): CI 50731864683 FAIL(LegacyCatalog reference Switch blob). 검증 규칙 유지/원본 byte exact 복구. 해당 단계 121 PASS 및 신규 3 XFAIL(기존 성공 검증 약화 없음), D-P23-10 BLOCKED 및 기존 D-P23-08 XFAIL 2 유지.
+
+2026-12-21 독립 [3-C2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C2-INSTALLER-DISK-ROOM.md) 설치 디스크 경계 관련 100 methods 한 단계 추가, 기존 게이트·XFAIL 5 유지. 실제 runner 용량에 의존하던 준비 fixture는 df 모의값 격리, 경계 시험 별도 유지.
+
+2026-12-22 [3-D1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md) 기존 fetch 시험 38→42건, HF progress/one_fetch/Xet 관련 47건 한 단계 추가, 기존 경량 필수 및 XFAIL 5 보존. ckpt_whole 8 로컬 추가 회귀, 전체/P9 미실행.
+
+2026-12-22 [3-D2A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md) 기존 동일 단계 fetch 42→46, progress 34→37, one_fetch/Xet 유지(합 96 PASS), ckpt_whole 8 로컬 추가 회귀. 신규 workflow 추가 없음, 기존 필수 및 XFAIL 5 보존.
+
+2026-12-22 3-D2A 제출 CI 50930455968 FAIL(기존 메시지 정적 assertion). [3-D2B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B-SHELL-HF-CREDIT.md) 실제 오류 문구/단위 및 fetch 미호출 검증 강화, 공통 디스크 단계 Text 2개 및 vLLM 기존 파일 신규 3 methods 반영. 3개 관련 policy 단계 284 PASS/3 XFAIL 로컬, 원격 exact CI 확인. 다른 필수·동결 규칙 및 XFAIL 5 유지.
+
+2026-12-22 3-D2B1 exact CI 50932417905 SUCCESS. [3-D2B2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md) 기존 3 policy 단계 내 신규 8 methods(HF 3, 멀티모달/Video 5), 총 292 PASS/3 기존 XFAIL 로컬. workflow·기존 필수 게이트 변경 없음. 동결 및 5 XFAIL 유지, 원격 exact CI 확인.
+
+2026-12-22 3-D2B2 exact CI 50940263516 SUCCESS. [3-D3A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) 기존 Registry 필수 단계 내 신규 8 methods, 41 PASS + 관련 기존 20+40 PASS. workflow·필수 게이트 변경 없음, 5 기존 XFAIL Merge BLOCKED, 원격 exact CI 확인.
+
+2026-12-26 3-D3A exact CI 50946783483 SUCCESS. [3-D3B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) 기존 Registry 필수 단계 45 PASS + 신규 실제 Cockpit caller 3 methods를 필수 단계에 명시(기존 35 단계 유지), 관련 기존 plan/recipe 등 143 PASS 로컬; Legacy pin 직접 수정 실패 복구, 44+12 PASS. 원격 exact CI 확인 예정, 5 기존 XFAIL Merge BLOCKED.
+
+2026-12-26 [3-D3B2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) 기존 Registry 필수 step에 repo plan 모듈과 실제 named-ref consumer method를 추가. 기존 경량 35 steps와 pin 정책 유지. [3-D3C](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3C-PLE-SIZE-BOUNDARY.md)는 기존 PLE step에 포함.
+
+2026-12-26 [D-P23-08/10 처분](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): profile-pins의 갱신된 exact fixture hash와 역사 provenance 확인 시험 1개(정책 10/10), 기존 디스크 step에 실제 symlink/shared room 회귀 4/4 추가. 기존 FAIL 이력, 3개 합성 동결/신규 경로 차단 및 경량 필수 단계 유지. 새 CI 확인 예정.
+
+2026-12-26 D-P23-08/10 exact CI 51928825336 SUCCESS: 정책 35/35, 선택 2 SKIPPED, 두 원본 caller 5 former XFAIL 정상 PASS. [근거](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md).
+
+2026-12-27 [P2.3 3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md): 기존 경량 디스크 step에 Root disk/전체 Docker/df unknown·same-device 기존 시험 선택 추가, 정책 exact pin 검사 역사 보존 강화. 원격 CI 대기.
+
+2026-12-27 CI 51979245304 SUCCESS(35/35, 2 SKIPPED), [3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) 변경 관련 필수 단계와 exact pin 검증 수용.

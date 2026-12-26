@@ -26,7 +26,7 @@ tries="${FLASH_LOCAL_FILES_TRIES:-30}"
 
 # The first of the files given that is missing or not whole, said on stdout; nothing when all are.
 first_missing() {
-  local f blobs="" orig
+  local f blobs="" orig n expect links bad
   for f in "$@"; do
     if [ ! -f "$f" ] || [ ! -s "$f" ]; then
       echo "$f"; return
@@ -35,11 +35,18 @@ first_missing() {
       */snapshots/*/model.safetensors.index.json)
         # the copies are named by their sha256, as the cache's blobs they copy
         blobs="${f%/snapshots/*}/blobs"
-        python3 -I - "$f" <<'EOF'
+        if ! bad="$(python3 -I - "$f" <<'EOF'
 import json, os, sys
+from pathlib import PurePosixPath
 index = sys.argv[1]
 try:
-    shards = sorted(set(json.load(open(index))["weight_map"].values()))
+    mapping = json.load(open(index))["weight_map"]
+    if not isinstance(mapping, dict) or not mapping:
+        raise ValueError("empty weight map")
+    shards = sorted(set(mapping.values()))
+    if any(not isinstance(s, str) or not s or PurePosixPath(s).is_absolute()
+           or ".." in PurePosixPath(s).parts for s in shards):
+        raise ValueError("invalid shard path")
 except (OSError, ValueError, KeyError, AttributeError, TypeError):
     print(index)
     sys.exit()
@@ -49,6 +56,10 @@ for shard in shards:
         print(path)
         break
 EOF
+        )"; then
+          echo "$f"; return
+        fi
+        if [ -n "$bad" ]; then echo "$bad"; return; fi
         ;;
       *)
         orig="$blobs/${f##*/}"
@@ -60,8 +71,19 @@ EOF
             [ -f "$o" ] && { orig="$o"; break; }
           done
         fi
-        if [ -n "$blobs" ] && { [ ! -f "$orig" ] || [ "$(stat -c %s "$f")" != "$(stat -L -c %s "$orig")" ]; }; then
-          echo "$f"; return
+        if [ -n "$blobs" ]; then
+          # In-place replacement lives in a repository's blobs and may use
+          # the shared store. A separate local copy must not be an alias.
+          case "$f" in
+            "${blobs%/models--*}"/models--*/blobs/"${f##*/}") ;;
+            *) links="$(stat -c %h -- "$f")" || { echo "$f"; return; }
+               if [ -L "$f" ] || [ "$links" != 1 ]; then echo "$f"; return; fi ;;
+          esac
+          n="$(stat -L -c %s -- "$f")" || { echo "$f"; return; }
+          expect="$(stat -L -c %s -- "$orig")" || { echo "$f"; return; }
+          if [ ! -f "$orig" ] || [ "$n" -le 0 ] || [ "$n" != "$expect" ]; then
+            echo "$f"; return
+          fi
         fi
         ;;
     esac

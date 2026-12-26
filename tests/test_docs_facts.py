@@ -129,8 +129,8 @@ class TheTabsTheDocsNameExist(unittest.TestCase):
 
 
 def gb(gib):
-    """A size of the preflight's in the README's unit. install.sh counts GiB, as df -BG gives
-    them; the README says GB of 10^9 bytes, as disks are sold, rounded up, and a sum of the
+    """A size of the preflight's in the README's unit. install.sh counts GiB, flooring available
+    bytes; the README says GB of 10^9 bytes, as disks are sold, rounded up, and a sum of the
     parts it names (its 93 GiB were 93 GB there, 99.9 GB of disk; found in review, 2026-10-16)."""
     return math.ceil(int(gib) * 2 ** 30 / 10 ** 9)
 
@@ -141,7 +141,7 @@ class TheDiskNeedsAreThePreflights(unittest.TestCase):
         pairs = [(gb(h), gb(d)) for h, d in re.findall(r"NEED_GB=(\d+); DOCKER_NEED_GB=(\d+); IMG_LABEL=", sh)]
         self.assertEqual(len(pairs), 2, "the preflight's two needs moved: fix the pattern")
         (b_hf, b_docker), (f_hf, f_docker) = pairs
-        ple = re.findall(r"NEED_GB=\$\(\(NEED_GB \+ (\d+)\)\)", sh)
+        ple = re.findall(r"(?m)^  PLE_NEED_GB=([1-9][0-9]*)$", sh)
         self.assertEqual(len(ple), 1, "the PLE table's share moved: fix the pattern")
         f_hf += gb(ple[0])
         labels = [gb(n) for n in re.findall(r'IMG_LABEL="(\d+) GiB Docker image"', sh)]

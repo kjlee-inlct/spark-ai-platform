@@ -22,6 +22,7 @@ import threading
 import time
 import types
 import unittest
+from unittest import mock
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from layout import where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
@@ -70,6 +71,21 @@ class WhatIsCounted(unittest.TestCase):
     def test_a_file_without_a_size_is_counted_as_missing_not_as_zero(self):
         sizes, unsized = HP.blob_sizes([sib("a", None, GIT_C), sib("b", 3, None)])
         self.assertEqual((sizes, unsized), ({}, 2))
+
+
+    def test_malformed_blob_metadata_is_not_a_size(self):
+        for blob, size in (("../outside", 30), ("/absolute", 30), (GIT_C, True),
+                           ("z" * 40, 30)):
+            with self.subTest(blob=blob, size=size):
+                self.assertEqual(HP.blob_sizes([sib("a", size, blob)]), ({}, 1))
+
+    def test_conflicting_sizes_are_not_silently_overwritten(self):
+        for sizes in ((10, 20, 10), (20, 10, 20), (10, 10, 20, 20)):
+            with self.subTest(sizes=sizes):
+                observed, unsized = HP.blob_sizes([sib(str(i), size, GIT_C)
+                                                  for i, size in enumerate(sizes)])
+                self.assertNotIn(GIT_C, observed)
+                self.assertEqual(unsized, len(sizes))
 
 
 class WhatIsHere(unittest.TestCase):
@@ -121,8 +137,106 @@ class WhatIsHere(unittest.TestCase):
         self.put("e" * 64 + ".incomplete", 5000)
         self.assertEqual(HP.bytes_here(self.blobs, self.sizes), 0)
 
+    def test_nonregular_entries_are_not_downloaded_bytes(self):
+        (self.blobs / SHA_A).mkdir()
+        (self.blobs / (SHA_B + ".incomplete")).mkdir()
+        self.assertEqual(HP.bytes_here(self.blobs, self.sizes), 0)
+
+    def test_a_partial_alias_is_not_a_file_being_downloaded(self):
+        outside = self.blobs.parent / "foreign"
+        outside.write_bytes(b"x" * 400)
+        (self.blobs / (SHA_A + ".incomplete")).symlink_to(outside)
+        self.assertEqual(HP.bytes_here(self.blobs, self.sizes), 0)
+
+    def test_room_keeps_relocated_repo_and_lexical_shared_store(self):
+        # A whole repo can live on another disk while its shared store remains at hub/.
+        root = pathlib.Path(self.tmp.name)
+        hub, relocated = root / "hub", root / "external" / "models--org--model"
+        (relocated / "blobs").mkdir(parents=True)
+        hub.mkdir()
+        (hub / "models--org--model").symlink_to(relocated, target_is_directory=True)
+        store = hub / "blobs" / "ab"
+        store.mkdir(parents=True)
+        (store / SHA_B).write_bytes(b"b" * 500)
+        (relocated / "blobs" / SHA_A).symlink_to(store / SHA_B)
+        (relocated / "blobs" / GIT_C).write_bytes(b"c" * 20)
+        observed = hub / "models--org--model" / "blobs"
+        self.assertEqual(HP.bytes_here(observed, {SHA_A: 500, GIT_C: 20}, for_room=True), 520)
+        self.assertEqual(HP.repo_bytes_here(observed), 520)
+
+    def test_fallback_tied_partial_observations_keep_the_smaller_one(self):
+        for suffix, size in ((".deadbeef.incomplete", 900), (".0badcafe.incomplete", 100)):
+            self.put(SHA_A + suffix, size)
+            os.utime(self.blobs / (SHA_A + suffix), ns=(1000000000, 1000000000))
+        # A tie is not evidence of which download is live.
+        self.assertEqual(HP.repo_bytes_here(self.blobs), 100)
+        self.assertEqual(HP.bytes_here(self.blobs, self.sizes, for_room=True), 100)
+
+    def test_fallback_invalid_final_slot_cannot_revive_a_partial(self):
+        self.put(SHA_A + ".incomplete", 400)
+        (self.blobs / SHA_A).symlink_to(self.blobs.parent / "missing")
+        self.assertEqual(HP.repo_bytes_here(self.blobs), 0)
+
+    def test_fallback_missing_directory_is_no_credit(self):
+        self.assertEqual(HP.repo_bytes_here(self.blobs / "not-created"), 0)
+
     def test_a_cache_not_made_yet_holds_nothing(self):
         self.assertEqual(HP.bytes_here(self.blobs / "nope", self.sizes), 0)
+
+
+class RuntimeCacheTreeEstimate(unittest.TestCase):
+    def test_regular_files_once_and_links_are_not_tree_credit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            a, b = root / "a", root / "b"
+            a.mkdir()
+            b.mkdir()
+            (a / "nested").mkdir()
+            (a / "nested/weight.bin").write_bytes(b"x" * 400)
+            os.link(a / "nested/weight.bin", b / "alias.bin")
+            (b / "own.bin").write_bytes(b"x" * 20)
+            (root / "outside").write_bytes(b"x" * 500)
+            (b / "link").symlink_to(root / "outside")
+            (b / "dir-link").symlink_to(a, target_is_directory=True)
+            (root / "redirect").symlink_to(a, target_is_directory=True)
+            seen = set()
+            self.assertEqual(HP.cache_tree_bytes_here(a, seen=seen), 400)
+            self.assertEqual(HP.cache_tree_bytes_here(b, seen=seen), 20)
+            self.assertEqual(HP.cache_tree_bytes_here(root / "redirect", seen=set()), 0)
+            self.assertEqual(HP.cache_tree_bytes_here(root / "missing", seen=set()), 0)
+
+    def test_an_incomplete_observation_has_no_credit_or_seen_side_effect(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "unreadable").mkdir()
+            (root / "weight.bin").write_bytes(b"x" * 50)
+            real_listdir = os.listdir
+            def listdir(path):
+                if pathlib.Path(path) == root / "unreadable":
+                    raise PermissionError(path)
+                return real_listdir(path)
+            seen = set()
+            with mock.patch.object(HP.os, "listdir", side_effect=listdir):
+                self.assertEqual(HP.cache_tree_bytes_here(root, seen=seen), 0)
+            self.assertEqual(seen, set())
+            self.assertEqual(HP.cache_tree_bytes_here(root, seen=seen), 50)
+
+    def test_nested_other_device_is_not_root_cache_credit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            mount = root / "mount"
+            mount.mkdir()
+            (mount / "weight.bin").write_bytes(b"x" * 100)
+            (root / "own.bin").write_bytes(b"x" * 20)
+            real_lstat = os.lstat
+            def lstat(path):
+                st = real_lstat(path)
+                if pathlib.Path(path) == mount:
+                    return types.SimpleNamespace(st_mode=st.st_mode, st_dev=st.st_dev+1,
+                                                 st_ino=st.st_ino, st_size=st.st_size)
+                return st
+            with mock.patch.object(HP.os, "lstat", side_effect=lstat):
+                self.assertEqual(HP.cache_tree_bytes_here(root, seen=set()), 20)
 
 
 class HowItIsSaid(unittest.TestCase):

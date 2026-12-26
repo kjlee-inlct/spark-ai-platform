@@ -289,18 +289,19 @@ vlane_preflight(){  # $1... the files of the repository this needs beside it
 
 # Measured where each part lands: the weights go to HF_CACHE, the image to Docker's own disk. What
 # the cache already holds of the checkpoints comes off their share, by bytes; an image built, or
-# its base pulled, needs no room. -L: a cache moved to another disk behind a symlink
+# its base pulled, needs no room. A cache moved to another disk behind a symlink
 # (~/.cache/huggingface on an SSD) is on that disk; the link's own device is the home directory's,
 # which skipped Docker's check. Reads WEIGHTS_GB, IMAGE_GB, LOCAL_IMAGE and MODE; sets WEIGHTS_NEED,
 # IMAGE_NEED and DOCKER_ROOT, and refuses when a disk is short, before anything is downloaded.
 vlane_room(){  # $1 the base image, $2... the checkpoints' repos
-  local base="$1" r b have=0 what free_w free_d hf_dev docker_dev dl_gb
+  local base="$1" r have=0 what free_w free_d hf_dev docker_dev dl_gb
+  local -a blob_dirs=()
   shift
   for r in "$@"; do
-    b="$({ du -s --apparent-size -B1 -L "$HF_CACHE/hub/models--${r//\//--}/blobs" 2>/dev/null || true; } | cut -f1)"
-    have=$(( have + ${b:-0} ))
+    blob_dirs+=("$HF_CACHE/hub/models--${r//\//--}/blobs")
   done
-  # In GiB, rounded up, as df -BG counts the free space and IMAGE_GB the image: the download is
+  have="$(hf_repo_bytes "${blob_dirs[@]}")"
+  # In GiB, rounded up for demand (free_gb_at floors available GiB): the download is
   # given in GB of 10^9 bytes, and its GB held against GiB asked a Kolibri-1 install for five
   # GiB too many (found in review, 2026-10-16).
   WEIGHTS_NEED=$(( (WEIGHTS_GB * 1000000000 - have + 1073741823) / 1073741824 )); [ "$WEIGHTS_NEED" -ge 0 ] || WEIGHTS_NEED=0
@@ -314,9 +315,25 @@ vlane_room(){  # $1 the base image, $2... the checkpoints' repos
   docker image inspect "$base" >/dev/null 2>&1 && IMAGE_NEED=0
   [ "$MODE" = units ] && return 0
   what="checkpoints"; [ "$#" -eq 1 ] && what="checkpoint"
-  free_w="$(free_gb_at "$HF_CACHE")"; free_d="$(free_gb_at "$DOCKER_ROOT")"
-  hf_dev="$(existing "$HF_CACHE")"; docker_dev="$(existing "$DOCKER_ROOT")"
-  if [ "$(stat -L -c %d "$hf_dev")" = "$(stat -L -c %d "$docker_dev")" ]; then
+  # An already present part needs no disk observation. For two positive demands,
+  # require device identity before summing, and keep the smaller/unknown observation.
+  free_w=""; free_d=""; hf_dev=""; docker_dev=""
+  if [ "$WEIGHTS_NEED" -gt 0 ]; then free_w="$(free_gb_at "$HF_CACHE")"; fi
+  if [ "$IMAGE_NEED" -gt 0 ]; then free_d="$(free_gb_at "$DOCKER_ROOT")"; fi
+  if [ "$WEIGHTS_NEED" -gt 0 ] && [ "$IMAGE_NEED" -gt 0 ]; then
+    if ! hf_dev="$(stat -L -c %d -- "$(existing "$HF_CACHE")")" || ! [[ "$hf_dev" =~ ^[0-9]+$ ]]; then
+      die "unknown disk device for $HF_CACHE"; return 1
+    fi
+    if ! docker_dev="$(stat -L -c %d -- "$(existing "$DOCKER_ROOT")")" || ! [[ "$docker_dev" =~ ^[0-9]+$ ]]; then
+      die "unknown disk device for $DOCKER_ROOT"; return 1
+    fi
+  fi
+  if [ -n "$hf_dev" ] && [ "$hf_dev" = "$docker_dev" ]; then
+    if [ -z "$free_w" ] || [ -z "$free_d" ]; then
+      free_w=""
+    elif [ "$free_d" -lt "$free_w" ]; then
+      free_w="$free_d"
+    fi
     [ "${free_w:-0}" -ge "$((WEIGHTS_NEED + IMAGE_NEED))" ] \
       || die "${free_w:-?} GiB free on the disk of $HF_CACHE and $DOCKER_ROOT, this needs about $((WEIGHTS_NEED + IMAGE_NEED)) GiB ($WEIGHTS_NEED for the $what, $IMAGE_NEED for the image). Free some space, or ./install.sh --no-$VLANE to leave this lane out."
   else

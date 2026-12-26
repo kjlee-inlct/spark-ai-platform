@@ -233,8 +233,8 @@ class TheInstaller(unittest.TestCase):
         # where the checkpoint lands, before the download step (the behaviour itself is
         # in test_image_lane_install_paths.py)
         text = INSTALLER.read_text()
-        self.assertIn("df -BG", text)
-        check = text.index('FREE_W="$(free_gb "$HF_CACHE")"')
+        self.assertIn('"$HF_CACHE|$WEIGHTS_NEED|the checkpoint"', text)
+        check = text.index('room_per_disk --setup "HF_CACHE or IMAGE_LANE_DIR"')
         self.assertLess(check, text.index('step "4/6 Checkpoint'))
 
     def test_an_unknown_option_is_refused_rather_than_ignored(self):
