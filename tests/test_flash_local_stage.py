@@ -195,6 +195,25 @@ class TheStagedUnit(unittest.TestCase):
         index.with_name("gone.json").rename(index)
         self.assertEqual(start().returncode, 0)
 
+    def test_copy_alias_and_invalid_index_are_not_startable(self):
+        folder = self.box.t / "copies"
+        rc, out = self.box.stage(FLASH_LOCAL_PLE_DIR=str(folder))
+        self.assertEqual(rc, 0, out)
+        guard = self.guard(self.box.out.read_text())
+        copy = next(p for p in sorted(folder.iterdir()) if not p.name.startswith("."))
+        outside = self.box.t / "other"
+        copy.rename(outside)
+        copy.symlink_to(outside)
+        self.assertEqual(subprocess.run(guard, capture_output=True, timeout=30).returncode, 78)
+        copy.unlink()
+        os.link(outside, copy)
+        self.assertEqual(subprocess.run(guard, capture_output=True, timeout=30).returncode, 78)
+        copy.unlink()
+        outside.rename(copy)
+        index = self.box.hf / "hub" / HUB / "snapshots" / PINS["FLASH_LOCAL_REV"] / "model.safetensors.index.json"
+        index.write_text('{"weight_map":{}}')
+        self.assertEqual(subprocess.run(guard, capture_output=True, timeout=30).returncode, 78)
+
     def test_a_checkpoint_cut_short_or_a_copy_cut_short_stays_failed(self):
         # a fetch cut short leaves the small index before the large files, and a copy cut short
         # (a power cut, a full disk) has the copy's name: the check took both for whole, and the

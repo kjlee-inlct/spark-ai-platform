@@ -541,6 +541,32 @@ class WhatADeleteRemoves(unittest.TestCase):
         repo = fake_repo(self.root, {self.a: {"w.safetensors": b"x"}}, refs={"main": self.a})
         self.assertIn("refs/main", rg.deletion_plan(repo, self.a)["refused"])
 
+    def test_malformed_ref_and_walk_error_refuse(self):
+        from unittest.mock import patch
+        repo = fake_repo(self.root, {self.a: {"w.safetensors": b"x"}}, refs={"main": "../escape"})
+        self.assertIn("refused", rg.deletion_plan(repo, self.a))
+        (repo / "refs" / "main").write_text(self.b)
+        def fail(path, **kwargs):
+            kwargs["onerror"](PermissionError("fixture"))
+            return iter(())
+        with patch.object(rg.os, "walk", fail):
+            self.assertIn("refused", rg.deletion_plan(repo, self.a))
+
+    def test_named_ref_is_missing_or_valid_never_an_alias(self):
+        root = self.root / "refs"
+        root.mkdir()
+        main = root / "main"
+        self.assertIsNone(rg.read_ref(main))
+        main.write_text(self.a + "\n")
+        self.assertEqual(rg.read_ref(main), self.a)
+        main.write_text("../" + self.a)
+        with self.assertRaises(ValueError):
+            rg.read_ref(main)
+        main.unlink()
+        main.symlink_to(root / "missing")
+        with self.assertRaises(OSError):
+            rg.read_ref(main)
+
     def test_a_revision_not_in_the_cache_is_refused(self):
         repo = fake_repo(self.root, {self.a: {"w.safetensors": b"x"}})
         self.assertIn("refused", rg.deletion_plan(repo, self.b))

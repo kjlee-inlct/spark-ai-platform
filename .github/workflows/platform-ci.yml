@@ -84,11 +84,12 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_flash_local_stage.py TheHeadNotFetchedYetWaitsForTheLoad TheStagedUnit CopiesDeletedAreTheLoadsToMakeAgain
       - name: 원본 Registry 파일 식별 및 불완전 캐시 회귀시험
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_registry dashboard.tests.test_registry_stale_incomplete -q
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_registry dashboard.tests.test_registry_stale_incomplete dashboard.tests.test_registry_delete_repo -q
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
             dashboard.tests.test_cockpit_delete_strays.Delete.test_unknown_cache_scan_blocks_absence_and_deletion_offers \
             dashboard.tests.test_cockpit_delete_strays.Delete.test_unknown_repo_blocks_delete_preview_and_recipe_presence \
-            dashboard.tests.test_cockpit_delete_strays.Delete.test_unobservable_hub_is_not_dropped_at_cache_discovery -q
+            dashboard.tests.test_cockpit_delete_strays.Delete.test_unobservable_hub_is_not_dropped_at_cache_discovery \
+            dashboard.tests.test_cockpit_fetch.Fetch.test_invalid_named_ref_is_unknown_not_missing_or_pinned -q
       - name: 원본 공통 디스크 가용량 및 준비 경계 회귀시험
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_vllm_lane_room.py

@@ -124,3 +124,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-22 P2.3 3-D3A: [3-D3A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) 상세 분리. 기존 16 KiB 이상 task.md 20255 B, SA-04-RESOURCES-STORAGE.md 19681 B, PLE-STORAGE-CONTRACT.md 17797 B, RISK-REGISTER.md 36379 B 고정 ID/이력 원장 분할 REVIEW 유지; 신규 상세 문서 분리 링크.
 
 2026-12-26 P2.3 3-D3B1: [3-D3B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) 상세 분리. 기존 16 KiB 이상 task.md 20595 B, SA-04-RESOURCES-STORAGE.md 20008 B, PLE-STORAGE-CONTRACT.md 18118 B, RISK-REGISTER.md 36796 B 고정 ID/이력 원장 분할 REVIEW 유지; 신규 상세 문서 분리 링크.
+
+2026-12-26 P2.3 3-D3B2/C, 4/5 상세는 독립 체크 파일에 분리, 기존 고정 ID 장문 원장은 링크 요약만 추가. [대표 계획](../plans/P2-resources/P2.3-ple-storage/implement_plan.md).

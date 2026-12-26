@@ -122,7 +122,8 @@ def snapshot_blob(snapshot: pathlib.Path, name: str, *, index=False, expected_sh
         reached = link.stat()
     except FileNotFoundError:
         return None
-    if not stat.S_ISREG(target.st_mode) or (target.st_dev, target.st_ino) != (reached.st_dev, reached.st_ino):
+    if (not stat.S_ISREG(target.st_mode) or target.st_size <= 0
+            or (target.st_dev, target.st_ino) != (reached.st_dev, reached.st_ino)):
         raise SystemExit(f"{link} does not reach its repository blob file")
     return blob
 
@@ -278,7 +279,9 @@ def whole_copy(copy: pathlib.Path, blob: pathlib.Path) -> bool:
     review, 2026-10-20); its sha256 is the copy's own check, too slow for a mount line."""
     try:
         st = check_slot(copy, directory_ok=True)
-        return st is not None and st.st_size == blob.stat().st_size
+        source = blob.stat()
+        return (st is not None and stat.S_ISREG(source.st_mode)
+                and source.st_size > 0 and st.st_size == source.st_size)
     except OSError:
         return False
 

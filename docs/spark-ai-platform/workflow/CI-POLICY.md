@@ -47,3 +47,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-22 3-D2B2 exact CI 50940263516 SUCCESS. [3-D3A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) 기존 Registry 필수 단계 내 신규 8 methods, 41 PASS + 관련 기존 20+40 PASS. workflow·필수 게이트 변경 없음, 5 기존 XFAIL Merge BLOCKED, 원격 exact CI 확인.
 
 2026-12-26 3-D3A exact CI 50946783483 SUCCESS. [3-D3B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) 기존 Registry 필수 단계 45 PASS + 신규 실제 Cockpit caller 3 methods를 필수 단계에 명시(기존 35 단계 유지), 관련 기존 plan/recipe 등 143 PASS 로컬; Legacy pin 직접 수정 실패 복구, 44+12 PASS. 원격 exact CI 확인 예정, 5 기존 XFAIL Merge BLOCKED.
+
+2026-12-26 [3-D3B2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) 기존 Registry 필수 step에 repo plan 모듈과 실제 named-ref consumer method를 추가. 기존 경량 35 steps와 pin 정책 유지. [3-D3C](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3C-PLE-SIZE-BOUNDARY.md)는 기존 PLE step에 포함.

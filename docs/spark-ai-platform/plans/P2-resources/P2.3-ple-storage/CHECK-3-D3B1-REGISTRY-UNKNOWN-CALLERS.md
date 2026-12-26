@@ -20,3 +20,5 @@
 D-P23-05 부분 SOURCE_VERIFIED, 1/5, 체크 2/3 미완료. cache root 오류=global unknown, repo 관측 오류=해당 repo unknown, 기존 global partial deletion gate; 미관측을 회수 가능/실제 allocation/release proof로 승격 금지. 다음 **3-D3B2** 기존 refs/main, refs/.refs 무결성 및 직접 deletion_plan/repo_deletion_plan의 목록·권한 실패/보호 경계, hub_bytes partial 여부 검토. 현재 scan 이후 경로 변화/경쟁, 별도 reader/ownership/lease 및 실제 파일시스템 quota/physical extent는 미수용. 3-D3C PLE size-only 잔여. D-P23-08/10 5 XFAIL 동결 BLOCKED 유지, Merge 금지.
 
 추가 검증: 기존 Cockpit fetch/collectors 및 lifecycle.RegistryParsers 150/150 PASS(상기 188와 별도 모듈), CI에 명시한 세 methods 단독 3/3 PASS(상기 188에 포함). 문서/Task/경로 1494 PASS, 정책 9/9, layout 8/8, develop 대비 syntax 68 경로 PASS(기존 SyntaxWarning), staged diff 및 동결 원본/P22 pin 비교 PASS. Library 기존 global partial 안내와 서버 plan 거절을 재사용하므로 별도 revision UI/other_models 할당·unknown 표시 개선은 잔여; 기존 웹 버튼 자체를 없애는 변경은 아님.
+
+2026-12-26 exact head 038b9496f48c28cbcbdc854fb2d9f6b3e4698c74, tree 1873f055317d65e58429addb047439acf8076084, [CI 51874325734](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/51874325734) SUCCESS, policy 160378643708 35/35, 선택 2 SKIPPED.

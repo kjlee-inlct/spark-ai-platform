@@ -5230,9 +5230,13 @@ def served_snapshot(text: str, model: str, allow=None, rev: str | None = None):
         r = rev
         if not r:
             try:
-                r = (repo_dir / "refs" / "main").read_text().strip()
-            except OSError:
+                r = rg.read_ref(repo_dir / "refs" / "main")
+            except (OSError, ValueError):
+                return "unknown", None
+            if r is None:
                 continue
+        if not rg.REV_RE.fullmatch(r):
+            return "unknown", None
         snap = repo_dir / "snapshots" / r
         if snap.is_dir():
             where = snap
@@ -5356,7 +5360,13 @@ def lane_startable(lane: str):
     hf = re.search(r"-v\s+(\S+?):/root/\.cache/huggingface(?=\s)", text)
     for src, rel in re.findall(r"-v\s+(\S+?):/root/\.cache/huggingface/(hub/\S+/blobs/[0-9a-f]{64}):ro", text):
         try:
-            size = Path(src).stat().st_size if Path(src).is_file() else 0
+            source = Path(src)
+            size = source.stat().st_size if source.is_file() else 0
+            in_place = hf and source.parent.name == "blobs" and source.parent.parent.name.startswith("models--") and source.parent.parent.parent == Path(hf.group(1)) / "hub"
+            if not in_place:
+                st = source.lstat()
+                if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+                    return False
             if size == 0 or (hf and size != (Path(hf.group(1)) / rel).stat().st_size):
                 return False
             # a copy of another repository's file than the blob it is served over (the MTP head diffbot retrained, over
@@ -8892,7 +8902,7 @@ def bytes_by_mount(paths) -> dict:
     return {mount: tree_bytes(ps) for mount, ps in out.items()}
 
 
-def disk_rows(caches: list, runtimes: list) -> list[dict]:
+def disk_rows(caches: list, runtimes: list, *, errors=None) -> list[dict]:
     """Library's disks: each one a cache, Docker or a runtime lives on, its size and what is free, and what is there of
     the models (registry.hub_bytes: a shared blob once), of Docker's images (every project's, as docker system df
     counts them) and of the lanes' runtimes and caches."""
@@ -8903,7 +8913,7 @@ def disk_rows(caches: list, runtimes: list) -> list[dict]:
             d = disks.setdefault(mount, {"mount": mount})
             d[key] = d.get(key, 0) + n
     for cache in caches:
-        for mount, n in rg.hub_bytes(Path(cache) / "hub").items():
+        for mount, n in rg.hub_bytes(Path(cache) / "hub", errors=errors).items():
             add(mount, "models", n)
     root = run(["docker", "info", "--format", "{{.DockerRootDir}}"], timeout=10).strip()
     for ln in run(["docker", "system", "df", "--format", "{{json .}}"], timeout=30).splitlines():
@@ -8944,7 +8954,9 @@ def storage_snapshot(max_age: float = STORAGE_TTL) -> dict:
         if STORAGE_CACHE["data"] is not None and time.time() - STORAGE_CACHE["ts"] < max_age:
             return STORAGE_CACHE["data"]
         rows = runtime_rows()
-        data = {"runtimes": rows, "disks": disk_rows(lane_caches(), rows)}
+        errors = []
+        data = {"runtimes": rows, "disks": disk_rows(lane_caches(include_unknown=True), rows, errors=errors),
+                "storage_partial": errors}
         STORAGE_CACHE.update(ts=time.time(), data=data)
         return data
 
@@ -9713,10 +9725,10 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                 r = rev
                 if t == "video":
                     try:
-                        ref = (repo_dir / "refs" / "main").read_text().strip()
-                        r = ref if rg.REV_RE.match(ref) else rev
-                    except OSError:
-                        pass
+                        ref = rg.read_ref(repo_dir / "refs" / "main")
+                        r = ref if ref is not None else rev
+                    except (OSError, ValueError):
+                        return "unknown"
                 try:
                     if r and (repo_dir / "snapshots" / r).is_dir():
                         snap = repo_dir / "snapshots" / r

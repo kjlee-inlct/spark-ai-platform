@@ -81,6 +81,17 @@ class TableFiles(unittest.TestCase):
         got = [b.name for _, b in mod.table_files(self.cache.snap)]
         self.assertEqual(got, self.cache.table)
 
+    def test_zero_source_and_copy_are_not_whole(self):
+        mod = load()
+        blob = self.cache.blobs / self.cache.table[0]
+        copy = self.d / "empty"
+        blob.write_bytes(b"")
+        copy.write_bytes(b"")
+        self.assertFalse(mod.whole_copy(copy, blob))
+        for action in ("plan", "mounts", "copy"):
+            r = self.run_it(action, "--dir", str(self.d / "copies"))
+            self.assertNotEqual(r.returncode, 0, (action, r.stdout))
+
     def test_index_rejects_absolute_and_parent_relative_shard_names(self):
         index = self.cache.snap / "model.safetensors.index.json"
         weight_map = json.loads(index.read_text())["weight_map"]

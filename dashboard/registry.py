@@ -429,44 +429,116 @@ def scan_hf_cache(root: Path) -> list[dict]:
 REV_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
+def _entries(folder: Path) -> list[Path]:
+    """List an observable directory; an actually missing directory is empty."""
+    try:
+        mode = folder.stat().st_mode
+    except FileNotFoundError:
+        if folder.is_symlink():
+            raise OSError(f"broken directory link: {folder}")
+        return []
+    if not stat.S_ISDIR(mode):
+        raise OSError(f"not a directory: {folder}")
+    return sorted(folder.iterdir())
+
+
+def _files(folder: Path):
+    """Walk without silently skipping inaccessible or linked directories."""
+    if folder.is_symlink() or not stat.S_ISDIR(folder.stat().st_mode):
+        raise OSError(f"unobservable directory: {folder}")
+
+    def fail(error):
+        raise error
+
+    for base, dirs, files in os.walk(folder, onerror=fail):
+        if any((Path(base) / d).is_symlink() for d in dirs):
+            raise OSError(f"linked subdirectory: {base}")
+        for name in files:
+            p = Path(base) / name
+            if not stat.S_ISREG(p.stat().st_mode):
+                raise OSError(f"not a regular file: {p}")
+            yield p
+
+
+def read_ref(path: Path) -> str | None:
+    """A missing ref is different from a malformed/unreadable ref."""
+    if path.parent.is_symlink():
+        raise OSError(f"linked ref directory: {path.parent}")
+    try:
+        mode = path.lstat().st_mode
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(mode):
+        raise OSError(f"not a regular ref: {path}")
+    rev = path.read_text(encoding="utf-8").strip()
+    if not REV_RE.fullmatch(rev):
+        raise ValueError(f"invalid ref: {path}")
+    return rev
+
+
+def _repo_refs(repo_dir: Path):
+    refs = repo_dir / "refs"
+    if refs.is_symlink():
+        raise OSError(f"linked refs directory: {refs}")
+    if _entries(refs):
+        for p in _files(refs):
+            rev = read_ref(p)
+            if rev is None:
+                raise OSError(f"ref disappeared: {p}")
+            yield p.relative_to(repo_dir), rev
+
+
+def _plan_blob_entries(repo_dir: Path):
+    entries = _entries(repo_dir / "blobs")
+    now = time.time()
+    for b in entries:
+        st = b.stat()
+        if not stat.S_ISREG(st.st_mode):
+            raise OSError(f"not a regular blob: {b}")
+        if b.name.endswith(".incomplete") and now - st.st_mtime < ACTIVE_S:
+            raise OSError("a download is writing to it now")
+    return entries
+
+
 def deletion_plan(repo_dir: Path, rev: str) -> dict:
-    """What deleting one cached revision removes: its snapshot folder and the blobs no other
-    snapshot of the repo links to, with the bytes that frees. {"refused": why} for a name
-    that is not a revision here, and for a revision a ref names, which a load by name reads.
-    Nothing is removed here: the cockpit's job does that, after the page showed this."""
-    if not REV_RE.match(rev or ""):
+    """Read-only stray revision plan; missing or ambiguous observations refuse."""
+    try:
+        return _deletion_plan(Path(repo_dir), rev)
+    except (OSError, ValueError, RuntimeError) as e:
+        return {"refused": f"cache observation incomplete: {e}"}
+
+
+def _deletion_plan(repo_dir: Path, rev: str) -> dict:
+    if not REV_RE.fullmatch(rev or ""):
         return {"refused": "not a revision hash"}
     snaps = repo_dir / "snapshots"
     target = snaps / rev
-    if not target.is_dir():
+    revisions = _entries(snaps)
+    if target not in revisions or not target.is_dir():
         return {"refused": "this revision is not in the cache"}
-    refs = repo_dir / "refs"
-    if refs.is_dir():
-        for ref in sorted(refs.rglob("*")):
-            try:
-                named = ref.is_file() and ref.read_text().strip() == rev
-            except OSError:
-                named = True                 # unreadable: assume it names it
-            if named:
-                return {"refused": f"refs/{ref.relative_to(refs)} names it, and a load by name reads it"}
+    for ref, named in _repo_refs(repo_dir):
+        if named == rev:
+            return {"refused": f"{ref} names it, and a load by name reads it"}
+    _plan_blob_entries(repo_dir)
     blobs = (repo_dir / "blobs").resolve()
-    mine: set[str] = set()
-    others: set[str] = set()
-    for d in snaps.iterdir():
+    mine, others = set(), set()
+    for d in revisions:
         bucket = mine if d.name == rev else others
-        for base, _dirs, files in os.walk(d):
-            for fn in files:
-                link = Path(base) / fn
-                if link.is_symlink():
-                    bucket.add(os.path.realpath(link))
-    # only this repo's own blobs, whatever a link says
+        for link in _files(d):
+            if link.is_symlink():
+                bucket.add(str(link.resolve(strict=True)))
     only = sorted(b for b in mine - others if Path(b).parent == blobs)
-    size = 0
+    # The existing stray plan reports apparent bytes, not a physical receipt.
+    # An external hardlink/alias contributes no known reclaim credit.
+    seen, size = set(), 0
     for b in only:
-        try:
-            size += os.stat(b).st_size
-        except OSError:
-            pass
+        st = os.stat(b)
+        key = (st.st_dev, st.st_ino)
+        if st.st_nlink == 1 and key not in seen:
+            size += st.st_size
+            seen.add(key)
+    if folder := unwritable([target, *only]):
+        return {"refused": f"this user may not change {folder}: nothing is deleted"}
     return {"snapshot": str(target), "blobs": only, "bytes": size}
 
 
@@ -500,11 +572,14 @@ def unwritable(paths) -> str | None:
             if not os.access(d, os.W_OK | os.X_OK):
                 return str(d)
         if p.is_dir() and not p.is_symlink():
-            for base, dirs, _files in os.walk(p):
+            failures = []
+            for base, dirs, _files in os.walk(p, onerror=failures.append):
                 for name in dirs:
                     d = os.path.join(base, name)
                     if not os.path.islink(d) and not os.access(d, os.W_OK | os.X_OK):
                         return d
+            if failures:
+                return str(p)
     return None
 
 
@@ -517,15 +592,60 @@ def _hop(link: Path) -> str | None:
 
 
 def _refs_lines(refs: Path) -> list[str] | None:
-    """The lines of a shared blob's .refs (the repository blobs that link to it, from the cache root), None when it
-    cannot be read: a reader that cannot tell who else uses a blob keeps it."""
+    """Read only a regular, single-link sidecar with canonical relative owners."""
     try:
-        return [ln.strip() for ln in refs.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        st = refs.lstat()
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            return None
+        lines = [ln.strip() for ln in refs.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        for ln in lines:
+            parts = Path(ln).parts
+            if (len(parts) != 3 or not parts[0].startswith(("models--", "datasets--", "spaces--"))
+                    or parts[1] != "blobs" or parts[2] in (".", "..") or "/".join(parts) != ln):
+                return None
+        return lines if len(set(lines)) == len(lines) else None
     except (OSError, UnicodeDecodeError):
         return None
 
 
+def _visible_shared_owners(hub: Path, store: str) -> dict:
+    """Compare .refs with the repository blob links visible in this cache."""
+    owners: dict[str, set[str]] = {}
+    for repo in _entries(hub):
+        if not repo.name.startswith(("models--", "datasets--", "spaces--")):
+            continue
+        for blob in _entries(repo / "blobs"):
+            if blob.is_symlink():
+                real = str(blob.resolve(strict=True))
+                if os.path.dirname(os.path.dirname(real)) == store:
+                    owners.setdefault(real, set()).add(blob.relative_to(hub).as_posix())
+        # A direct snapshot link (or a link via another repository) is not
+        # representable by the sidecar convention. Preserve that shared blob.
+        blobs = (repo / "blobs").resolve()
+        for snap in _entries(repo / "snapshots"):
+            for link in _files(snap):
+                if not link.is_symlink():
+                    continue
+                real = str(link.resolve(strict=True))
+                if os.path.dirname(os.path.dirname(real)) != store:
+                    continue
+                hop = _hop(link)
+                if hop is None:
+                    raise OSError(f"unreadable snapshot link: {link}")
+                if Path(hop).parent.resolve() != blobs:
+                    owners.setdefault(real, set()).add(link.relative_to(hub).as_posix())
+    return owners
+
+
 def repo_deletion_plan(repo_dir: Path, keep=None) -> dict:
+    """Read-only repository plan; a failed observation cannot authorize deletion."""
+    try:
+        return _repo_deletion_plan(Path(repo_dir), keep)
+    except (OSError, ValueError, RuntimeError) as e:
+        return {"refused": f"cache observation incomplete: {e}"}
+
+
+def _repo_deletion_plan(repo_dir: Path, keep=None) -> dict:
     """What deleting a repository of a Hugging Face cache removes, and the bytes that frees.
 
     keep: patterns (as allowed() reads them) of the snapshot paths another lane still reads in it (MiniMax-H3's
@@ -542,43 +662,39 @@ def repo_deletion_plan(repo_dir: Path, keep=None) -> dict:
     snaps, blobs_dir = repo_dir / "snapshots", repo_dir / "blobs"
     if not repo_dir.name.startswith(("models--", "datasets--", "spaces--")) or not (snaps.is_dir() or blobs_dir.is_dir()):
         return {"refused": "not a repository of this cache"}
-    now = time.time()
-    if blobs_dir.is_dir():
-        for b in blobs_dir.iterdir():
-            try:
-                if b.name.endswith(".incomplete") and now - b.stat().st_mtime < ACTIVE_S:
-                    return {"refused": "a download is writing to it now"}
-            except OSError:
-                pass
+    entries = _plan_blob_entries(repo_dir)
+    list(_repo_refs(repo_dir))  # malformed/unreadable refs are not an empty graph
     hub = repo_dir.parent
     store = os.path.normpath(os.path.realpath(hub / "blobs"))
     own = os.path.normpath(os.path.realpath(blobs_dir))
     links, kept = [], []
-    for snap in sorted(snaps.iterdir()) if snaps.is_dir() else []:
-        for base, _dirs, files in os.walk(snap):
-            for fn in files:
-                p = Path(base) / fn
-                (kept if keep and allowed(str(p.relative_to(snap)), keep) else links).append(p)
+    for snap in _entries(snaps):
+        for p in _files(snap):
+            (kept if keep and allowed(str(p.relative_to(snap)), keep) else links).append(p)
     kept_hops = {_hop(p) for p in kept if p.is_symlink()}
+    if None in kept_hops:
+        return {"refused": "cannot read a kept snapshot link"}
     kept_real = {os.path.realpath(p) for p in kept}
     gone = []
-    for b in sorted(blobs_dir.iterdir()) if blobs_dir.is_dir() else []:
+    for b in entries:
         if os.path.normpath(str(b)) not in kept_hops and os.path.realpath(b) not in kept_real:
             gone.append(str(b))
     gone_set = {os.path.normpath(g) for g in gone}
     seen, size, kept_bytes, shared, rewrite = set(), 0, 0, [], {}
+    visible_owners = None
     for g in gone:
         real = os.path.realpath(g)
-        try:
-            st = os.stat(real)
-        except OSError:
-            continue                                    # a link to nothing: it goes, it frees nothing
+        st = os.stat(real)
         key = (st.st_dev, st.st_ino)
         parent = os.path.dirname(real)
         if os.path.dirname(parent) == store:            # the shared store: by what its .refs says
             lines = _refs_lines(Path(real + ".refs"))
             if not lines:
                 continue                                # no owner said: kept, counted nowhere
+            if visible_owners is None:
+                visible_owners = _visible_shared_owners(hub, store)
+            if set(lines) != visible_owners.get(real, set()) or st.st_nlink != 1:
+                continue                                # unknown/shared aliases: never remove or rewrite
             mine = [ln for ln in lines if os.path.normpath(str(hub / ln)) in gone_set]
             if len(mine) == len(lines):
                 if key not in seen:
@@ -591,30 +707,26 @@ def repo_deletion_plan(repo_dir: Path, keep=None) -> dict:
         if parent != own or key in seen:
             continue                                    # not this cache's file (a link out of it): only the link goes
         seen.add(key)
-        size += st.st_blocks * 512
+        if st.st_nlink == 1:
+            size += st.st_blocks * 512
     # the snapshot's files that are real files, not links to a blob (a config an installer rewrote, the original kept
     # as .pre-yarn): the deletion removes them too (the whole folder's rmtree, or their unlink), counted as the disks
     # line counts them
     for p in links:
         if p.is_symlink():
             continue
-        try:
-            st = os.stat(p)
-        except OSError:
-            continue
+        st = os.stat(p)
         if (st.st_dev, st.st_ino) not in seen:
             seen.add((st.st_dev, st.st_ino))
-            size += st.st_blocks * 512
+            if st.st_nlink == 1:
+                size += st.st_blocks * 512
     for p in kept:
-        try:
-            st = os.stat(p)
-        except OSError:
-            continue
+        st = os.stat(p)
         if (st.st_dev, st.st_ino) not in seen:
             seen.add((st.st_dev, st.st_ino))
             kept_bytes += st.st_blocks * 512
     # the cache's own folder too, whose entry for the repository goes (a link to another disk: the link)
-    folder = unwritable([os.path.realpath(repo_dir), repo_dir] + [os.path.dirname(s) for s in shared])
+    folder = unwritable([os.path.realpath(repo_dir), repo_dir] + [os.path.dirname(s) for s in shared] + [os.path.dirname(s) for s in rewrite])
     if folder:
         return {"refused": f"this user may not change {folder} (another user's, root's?): nothing is deleted"}
     return {"repo_dir": str(repo_dir), "whole": not kept, "links": [str(p) for p in links] if kept else [],
@@ -622,26 +734,41 @@ def repo_deletion_plan(repo_dir: Path, keep=None) -> dict:
             "mount": mount_of(repo_dir)}
 
 
-def hub_bytes(hub: Path) -> dict:
-    """{mount: bytes} the blobs of a Hugging Face cache hold on each disk: every repository's blobs and the shared
-    store's, each real file once (a repository blob that links to the shared store counts there), in blocks, on the
-    disk the file really is. A repository folder can be a link to another disk: the reference box keeps MiniMax-H3 on
-    its own disk, linked from the cache on the SSD, and counted under the cache's disk it read 62 GiB too many there
-    (2026-11-17). scan_hf_cache counts a shared blob in each repository that links to it."""
+def hub_bytes(hub: Path, *, errors=None) -> dict:
+    """Observed regular-file allocated bytes by mount, deduped by device/inode.
+
+    An optional errors list receives incomplete observations; without it the
+    legacy dict shape is unchanged. Neither form proves exclusive allocation.
+    """
     seen, out, mounts = set(), {}, {}
-    for d in list(Path(hub).glob("*/blobs")) + list(Path(hub).glob("blobs/*")):
+
+    def entries(path, required=False):
         try:
-            entries = list(d.iterdir())
+            if required:
+                return sorted(path.iterdir())
+            return _entries(path)
         except OSError:
-            continue
-        for b in entries:
+            if errors is not None:
+                errors.append(f"cannot list {path}")
+            return []
+
+    roots = entries(Path(hub), required=True)
+    folders = [d / "blobs" for d in roots if d.name.startswith(("models--", "datasets--", "spaces--"))]
+    folders += entries(Path(hub) / "blobs")
+    for d in folders:
+        for b in entries(d):
             try:
-                st = os.stat(b)
+                st = b.stat()
+                if not stat.S_ISREG(st.st_mode):
+                    raise OSError("not a regular blob")
             except OSError:
+                if errors is not None:
+                    errors.append(f"cannot observe {b}")
                 continue
-            if (st.st_dev, st.st_ino) in seen or not stat.S_ISREG(st.st_mode):
+            key = (st.st_dev, st.st_ino)
+            if key in seen:
                 continue
-            seen.add((st.st_dev, st.st_ino))
+            seen.add(key)
             if st.st_dev not in mounts:
                 mounts[st.st_dev] = mount_of(b)
             out[mounts[st.st_dev]] = out.get(mounts[st.st_dev], 0) + st.st_blocks * 512

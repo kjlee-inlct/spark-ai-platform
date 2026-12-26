@@ -146,3 +146,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-22 D-P23-05 [3-D3A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) blob partial/alloc 관측만 부분 SOURCE_VERIFIED (101 PASS). 불완전 flag의 UI/recipe/삭제 plan 전파 및 hub/root/snapshot/ref 불확실성 미해소: 기존 REVIEW/BLOCKED 유지, 다음 3-D3B.
 
 2026-12-26 D-P23-05 [3-D3B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) root/snapshot/consumer unknown 관측 부분 SOURCE_VERIFIED (188 PASS). 기존 recipes.py pin 직접 변경 로컬 FAIL→byte-exact 복구 및 유일 제품 caller mask. 기존 refs/main/.refs 직접 plan, hub partial, 경쟁/reader·ownership 및 실제 회수 미해소: REVIEW/BLOCKED 유지, 3-D3B2.
+
+2026-12-26 D-P23-05 [3-D3B2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) partial/refs/shared owners/alias 131 PASS, 회수량 추정은 physical settlement 아님; [3-D3C](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3C-PLE-SIZE-BOUNDARY.md) 66 PASS/2 XFAIL, D-P23-08/10 동결 5 XFAIL, P3 authority 및 P5/P8 reader/writer/lock/TOCTOU REVIEW/BLOCKED. 별도 새 Task 신설 없음(기존 PS/RL 범위).
