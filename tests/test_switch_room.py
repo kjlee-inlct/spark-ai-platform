@@ -87,11 +87,11 @@ class ASwitchChecksForRoom(unittest.TestCase):
 
 
 VID_START = TEXT.index('VID_WANT_GB="$(grep')
-VID_END = TEXT.index('nothing was changed). Free some space first, or point HF_HOME at a bigger disk."', VID_START)
-VID_BLOCK = TEXT[VID_START:TEXT.index("\n", VID_END) + 1]
+VID_END = TEXT.index("  # ckpt-fetch.py, the one fetch", VID_START)
+VID_BLOCK = TEXT[VID_START:VID_END]
 
 
-def run_video(free_gb, cached_gib=0.0, caches_there=False, home_disk_gb=None, repo_dir=REPO, whole=False):
+def run_video(free_gb, cached_gib=0.0, caches_there=False, home_disk_gb=None, repo_dir=REPO, whole=False, same_device=False, raw_df=None, stat_body=None, invalid_blob=False):
     """home_disk_gb: $HOME on another disk than the cache, with that free (df and stat stubs); repo_dir:
     where the switch reads install-video.sh; whole: the fl2va partition is whole in the cache."""
     d = pathlib.Path(tempfile.mkdtemp(prefix="sw-room-"))
@@ -104,8 +104,9 @@ def run_video(free_gb, cached_gib=0.0, caches_there=False, home_disk_gb=None, re
         (snap / "FL2VA/transformer/config.json").write_text("{}")
         (snap / "FL2VA/transformer/model.safetensors").write_text("w")
     if cached_gib:
-        with open(blobs / "b", "wb") as f:
+        with open(blobs / ("b" if invalid_blob else "b" * 64), "wb") as f:
             f.truncate(int(cached_gib * 1024 ** 3))
+    (d / "home").mkdir(exist_ok=True)
     # the two caches the runtime writes at its first start, already written (lanes.sh)
     if caches_there:
         for sub, gib in (("sglang/diffusion/host_spill", 12), ("sgl_diffusion/decode_dtype_store", 5)):
@@ -118,6 +119,11 @@ def run_video(free_gb, cached_gib=0.0, caches_there=False, home_disk_gb=None, re
         (d / "df").write_text('#!/bin/bash\necho Avail\ncase "${@: -1}" in ' + f'"{d}/home"*) if [ "$1" = -B1 ]; then echo {home_disk_gb * 1024 ** 3}; else echo {home_disk_gb}G; fi ;; *) if [ "$1" = -B1 ]; then echo {free_gb * 1024 ** 3}; else echo {free_gb}G; fi ;; esac\n')
         (d / "stat").write_text('#!/bin/bash\ncase "${@: -1}" in ' + f'"{d}/home"*) echo 2 ;; *) echo 1 ;; esac\n')
         (d / "stat").chmod(0o755)
+    if same_device or stat_body:
+        (d / "stat").write_text("#!/bin/sh\n" + (stat_body or "echo 1") + "\n")
+        (d / "stat").chmod(0o755)
+    if raw_df:
+        (d / "df").write_text("#!/bin/sh\n" + raw_df + "\n")
     (d / "df").chmod(0o755)
     script = ('set -euo pipefail\ndie(){ echo "DIE: $*"; exit 1; }\n'
               f'REPO_DIR="{repo_dir}"; HF_CACHE="{d}/hf"; HOME="{d}/home"; VID_MODEL=MiniMaxAI/MiniMax-H3; '
@@ -191,7 +197,7 @@ class TheVideoSwitchChecksForRoomToo(unittest.TestCase):
         # they take nothing more
         out = run_video(free_gb=150)
         self.assertIn("DIE: not enough room", out)
-        self.assertIn("12 for the runtime's transformed weights, 5 for the decoder's converted weights", out)
+        self.assertIn("12 for the runtime's transformed weights; 5 for the decoder's converted weights", out)
         out = run_video(free_gb=150, caches_there=True)
         self.assertIn("NEED=135", out)
         self.assertIn("ROOM-OK", out)
@@ -200,12 +206,32 @@ class TheVideoSwitchChecksForRoomToo(unittest.TestCase):
         # $HOME on its own disk with 15 GB free: 12 and 5 passed one by one (found in review,
         # 2026-10-15)
         out = run_video(free_gb=200, home_disk_gb=16)
-        self.assertIn("DIE: not enough room for the video lane's first start", out)
-        self.assertIn("about 17 GiB needed", out)
+        self.assertIn("DIE: not enough room or unknown disk for the video lane's first start", out)
+        self.assertIn("needs about 17 GiB there", out)
         # each folder named, not the last one alone (found in review, 2026-10-15)
         self.assertIn("/home/.cache/sglang/diffusion/host_spill and ", out)
-        self.assertIn("/home/.cache/sgl_diffusion/decode_dtype_store: 16 GiB free", out)
+        self.assertIn("/home/.cache/sgl_diffusion/decode_dtype_store, and this lane", out)
         self.assertIn("NEED=135", run_video(free_gb=200, home_disk_gb=17))
+        self.assertIn("16 GiB free", out)
+
+    def test_same_device_minimum_and_unknown(self):
+        out = run_video(200, home_disk_gb=1, same_device=True)
+        self.assertIn("1 GiB free", out)
+        self.assertIn("needs about 152 GiB", out)
+        self.assertNotIn("ROOM-OK", out)
+        for raw in ('echo Avail; case "$*" in *home*) exit 1;; *) echo 214748364800;; esac',
+                    'echo Avail; case "$*" in *home*) echo 214748364800;; *) exit 1;; esac',
+                    'echo Avail; echo -1', 'echo Avail; echo 1073741823'):
+            with self.subTest(raw=raw):
+                out = run_video(200, raw_df=raw, same_device=True)
+                self.assertIn("DIE: not enough room", out)
+                self.assertNotIn("ROOM-OK", out)
+
+    def test_missing_device_and_invalid_blob(self):
+        for out in (run_video(200, stat_body="echo bogus"),
+                    run_video(90, cached_gib=135, invalid_blob=True)):
+            self.assertIn("DIE: not enough room", out)
+            self.assertNotIn("ROOM-OK", out)
 
     def test_without_install_video_sh_it_asks_the_same_room(self):
         # its fallback, when install-video.sh or its WEIGHTS_GB line cannot be read, is that number in

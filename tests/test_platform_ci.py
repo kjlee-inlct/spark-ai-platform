@@ -97,6 +97,8 @@ class SourceReviewHoldTests(unittest.TestCase):
         old_head = "2bc0e5538c296320567a527349b5167bd279b055"
         new_source = "6a843c528cd93aa5dc261ffca4128df680c18014"
         switch_source = "cfb9b25f147e23eef226b1d3710fadb4c71a6a18"
+        prior_receipt = "fcec43f08d143c2eea0cfaf2255c654e27c40fa2"
+        source_3e = "c28e38eb0a298d7a69d1ccee364359d3e4616b4b"
         profile = "tests/fixtures/p1/legacy/profile-pins.json"
         registry = "tests/fixtures/p1/legacy/lane-inventory.json"
         installer = "lanes/install-flash-local.sh"
@@ -116,17 +118,35 @@ class SourceReviewHoldTests(unittest.TestCase):
                 self.assertEqual(item["blob"], "be99cb7a26c2a3953b51efa677df41952a338731")
                 item["blob"] = "720644174dbe13d8ce1a410b95c97c4c7559baa1"
             self.assertEqual(blob(raw(new_source, item["path"])), item["blob"])
+        historic = json.loads(raw(prior_receipt, profile))
+        self.assertEqual(historic, expected)
+        self.assertEqual(sum(a["blob"] != b["blob"] for a, b in zip(prior, historic)), 1)
+        self.assertEqual(blob(raw(prior_receipt, profile)), "cbdf63d452cee4e492926f5c530318993cc16634")
+        for item in expected:
+            item["source_sha"] = source_3e
+            if item["path"] == "install.sh":
+                self.assertEqual(item["blob"], "392533e641cc49e04a7970b43ee2d03f89946a2a")
+                item["blob"] = "234e73b6bbe3b0d99e781bb411ea6441d04b272d"
+            self.assertEqual(blob(raw(source_3e, item["path"])), item["blob"])
             self.assertEqual(blob((root / item["path"]).read_bytes()), item["blob"])
         current = json.loads((root / profile).read_bytes())
         self.assertEqual(current, expected)
-        self.assertEqual(sum(a["blob"] != b["blob"] for a, b in zip(prior, current)), 1)
+        self.assertEqual(sum(a["blob"] != b["blob"] for a, b in zip(historic, current)), 1)
         self.assertEqual(CI.P22_HELD_BLOBS[profile], blob((root / profile).read_bytes()))
         inventory = json.loads(raw(old_head, registry))
         inventory["source_sha"] = new_source
-        self.assertEqual(json.loads((root / registry).read_bytes()), inventory)
+        self.assertEqual(json.loads(raw(prior_receipt, registry)), inventory)
         self.assertEqual(blob(raw(new_source, "lanes/lane_registry.py")), inventory["source_blob"])
+        inventory["source_sha"] = source_3e
+        self.assertEqual(json.loads((root / registry).read_bytes()), inventory)
+        self.assertEqual(blob(raw(source_3e, "lanes/lane_registry.py")), inventory["source_blob"])
         self.assertEqual(blob(raw(switch_source, "switch-model.sh")), "de8614875cf897ff9fa8b84fd5981b9406627025")
-        self.assertEqual(blob((root / "switch-model.sh").read_bytes()), "de8614875cf897ff9fa8b84fd5981b9406627025")
+        self.assertEqual(blob(raw(prior_receipt, "switch-model.sh")), "de8614875cf897ff9fa8b84fd5981b9406627025")
+        self.assertEqual(blob(raw(source_3e, "switch-model.sh")), "f78c767304644fabab1f904c009139cdcf626c7d")
+        self.assertEqual(blob((root / "switch-model.sh").read_bytes()), "f78c767304644fabab1f904c009139cdcf626c7d")
+        self.assertEqual(subprocess.check_output(
+            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", source_3e], cwd=root
+        ).decode().splitlines(), ["install.sh", "switch-model.sh"])
         # The three independent synthetic source pins remain the original bytes.
         self.assertEqual({p: v for p, v in CI.P22_HELD_BLOBS.items() if p != profile}, {
             "core/compatibility/legacy_profiles.py": "c584f1058d23a383c7b4bff3a4e8a9e7e6ca5251",

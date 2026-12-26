@@ -22,3 +22,5 @@
 
 소스 head `fcec43f08d143c2eea0cfaf2255c654e27c40fa2`, tree `44ecd23278eecb43eae6b57baaab4f5afd37b809`, [CI 51928825336](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/51928825336) SUCCESS, policy 160552915862 35/35, 선택 2 SKIPPED. 33/33 blob exact, 독립 fetch 및 develop 22 ahead/0 behind, baseline ancestor, PR #16 Draft. Clean exact checkout P1 acceptance 2/2 PASS (report run 891e93b7b9b6482c8582bf19ba597037, assertions 4, spies 12/0 attempts), dirty checkout BLOCKED 역사 유지. 문서/Task 1499, layout 8, policy 10, syntax 81, diff PASS.
 D-P23-08/10 좁은 결함 해소 SOURCE_VERIFIED. 체크 2 기존 source patch 범위 수용 **2/5**, actual manifest/device/reader/resident 및 P9 NOT_RUN, BLOCKED/TEST_DEFERRED 유지. 체크 3 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) 추가 RED 실제 source 재현, root/Video pin 처분 별도. 체크 4 P2.2/P3 authority 및 5 최종 이관 미완료. Merge 금지.
+
+2026-12-27 후속 [3-E 한정 처분](CHECK-3-E-ROOT-VIDEO-ROOM.md): 기존 두 caller 처분과 별개인 root/Video exact source 객체 c28e38eb0a298d7a69d1ccee364359d3e4616b4b, fixture 두 provenance 갱신; 역사 및 3 합성 blob/HOLD 보존. 213 PASS 로컬, exact CI 대기. 다음 3-F H3 별도 잔여.

@@ -1,37 +1,37 @@
 [
   {
     "path": "install.sh",
-    "source_sha": "6a843c528cd93aa5dc261ffca4128df680c18014",
-    "blob": "392533e641cc49e04a7970b43ee2d03f89946a2a"
+    "source_sha": "c28e38eb0a298d7a69d1ccee364359d3e4616b4b",
+    "blob": "234e73b6bbe3b0d99e781bb411ea6441d04b272d"
   },
   {
     "path": "lanes/install-flash-local.sh",
-    "source_sha": "6a843c528cd93aa5dc261ffca4128df680c18014",
+    "source_sha": "c28e38eb0a298d7a69d1ccee364359d3e4616b4b",
     "blob": "720644174dbe13d8ce1a410b95c97c4c7559baa1"
   },
   {
     "path": "lanes/install-flash-unsloth.sh",
-    "source_sha": "6a843c528cd93aa5dc261ffca4128df680c18014",
+    "source_sha": "c28e38eb0a298d7a69d1ccee364359d3e4616b4b",
     "blob": "679fd52e4d775f73f0c9afb18c3fc5a1b885e236"
   },
   {
     "path": "systemd/qwen38-sglang.service.template",
-    "source_sha": "6a843c528cd93aa5dc261ffca4128df680c18014",
+    "source_sha": "c28e38eb0a298d7a69d1ccee364359d3e4616b4b",
     "blob": "8def25df64d5b5d9a3f0b2c32ed69de98c0a6305"
   },
   {
     "path": "systemd/qwen38-sglang-1m.service.template",
-    "source_sha": "6a843c528cd93aa5dc261ffca4128df680c18014",
+    "source_sha": "c28e38eb0a298d7a69d1ccee364359d3e4616b4b",
     "blob": "96c9604e5ac8a444dbf612571f1343e499a2e50a"
   },
   {
     "path": "systemd/qwen38-sglang-64.service.template",
-    "source_sha": "6a843c528cd93aa5dc261ffca4128df680c18014",
+    "source_sha": "c28e38eb0a298d7a69d1ccee364359d3e4616b4b",
     "blob": "5c1df5003fc0d1ab35b8ddfa5558cb94dbdabb62"
   },
   {
     "path": "systemd/qwen38-flash-launch.sh.template",
-    "source_sha": "6a843c528cd93aa5dc261ffca4128df680c18014",
+    "source_sha": "c28e38eb0a298d7a69d1ccee364359d3e4616b4b",
     "blob": "38440b0eabdeab14eb31db0ea190176063650d1f"
   }
 ]

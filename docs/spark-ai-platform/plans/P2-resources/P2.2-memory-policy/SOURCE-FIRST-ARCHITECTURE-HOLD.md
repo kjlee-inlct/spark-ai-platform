@@ -90,3 +90,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 최종 처분(별도 diff): [근거](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md#5-체크-3-최종-처분-범위-한정-ready--source_only). 원본 최소 패치의 체크 3 검토를 수용하고 D1~D5 자동 투영/새 mode의 의존성을 제거하는 범위로만 READY. 합성 보호 및 신규 core/resources 경로 차단의 구현/시험 불변, 독립 제품 채택은 HOLD. 공식 3/5 제출, 처분 head CI 이후 체크 4 실제 관측/권한 차이만 기존 제품 경로에 반영. 체크 4 및 5 미완료. 원본 운영 인증/실기/권리 미승인.
 
 2026-12-26 [P2.3 한정 pin 처분](../P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): 기존 SOURCE_ONLY PLE caller 변경에 대해 동결 profile-pins fixture 1 row blob 및 common commit provenance를 실제 Git object로 대조 갱신. 나머지 3개 동결 blob·합성 D1~D5 HOLD·신규 resource 경로 차단·검증 알고리즘 불변. P2.2 운영/권한/신규 합성 채택 보류 해제 아님.
+
+2026-12-27 [P2.3 3-E exact pin 처분](../P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md): root/Video source 및 공통 provenance만 좁게 갱신, 3개 합성 source blob 및 D1~D5 HOLD·신규 resource 경로 차단 불변. 실제 운영/자동 권한/별도 H3 수정 승인 아님.

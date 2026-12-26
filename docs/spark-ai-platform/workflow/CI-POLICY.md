@@ -53,3 +53,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-26 [D-P23-08/10 처분](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): profile-pins의 갱신된 exact fixture hash와 역사 provenance 확인 시험 1개(정책 10/10), 기존 디스크 step에 실제 symlink/shared room 회귀 4/4 추가. 기존 FAIL 이력, 3개 합성 동결/신규 경로 차단 및 경량 필수 단계 유지. 새 CI 확인 예정.
 
 2026-12-26 D-P23-08/10 exact CI 51928825336 SUCCESS: 정책 35/35, 선택 2 SKIPPED, 두 원본 caller 5 former XFAIL 정상 PASS. [근거](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md).
+
+2026-12-27 [P2.3 3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md): 기존 경량 디스크 step에 Root disk/전체 Docker/df unknown·same-device 기존 시험 선택 추가, 정책 exact pin 검사 역사 보존 강화. 원격 CI 대기.

@@ -75,14 +75,16 @@ class ARoomMessageSaysGiB(unittest.TestCase):
 
     def test_the_scripts_still_have_their_room_messages(self):
         """The rule above passes on a script with no room message at all: these still have theirs, in GiB."""
-        for name, least in (("install.sh", 5), ("install-speech.sh", 1),
-                            ("vllm-lane.sh", 3), ("lanes.sh", 1), ("prepare-lane.sh", 1), ("switch-model.sh", 4)):
+        for name, least in (("install-speech.sh", 1),
+                            ("vllm-lane.sh", 3), ("lanes.sh", 1), ("prepare-lane.sh", 1), ("switch-model.sh", 3)):
             n = sum(len(re.findall(r"\bGiB (?:free|left under)\b", line)) for _, line in code_lines(REPO / where(name)))
             self.assertGreaterEqual(n, least, name)
 
     def test_diffusion_installers_share_the_room_message(self):
         # The messages moved to the original shared accounting helper; the actual callers
         # and the actionable GiB message must both still be present.
+        self.assertIn('room_per_disk --setup "HF_CACHE or PLE_DIR"', (REPO / "install.sh").read_text())
+        self.assertIn('room_per_disk --setup "HF_HOME"', (REPO / "switch-model.sh").read_text())
         for lane, variable in (("image", "IMAGE_LANE_DIR"), ("image-h3", "IMAGE_H3_LANE_DIR"),
                                ("video", "VIDEO_LANE_DIR")):
             text = (REPO / f"lanes/install-{lane}.sh").read_text()

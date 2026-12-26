@@ -155,3 +155,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-26 [D-P23-08/10 처분](../../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): 기존 caller pin/df FLOOR 문제의 과거 두 CI FAIL·원복 근거에서 실제 Git source patch 복구, 5 XFAIL 정상 PASS(로컬). 공유 helper symlink actual cross-device 회귀 보강; SA 전체/실기 미수용.
 
 2026-12-26 [정확 CI/체크 2 소스 수용](../../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md) 및 [3-E 실제 root/Video 소비 경계 RED](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md). SA 전체/실기 수용 미완료.
+
+2026-12-27 [3-E](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) D-P23-04 root/Video 공통 회계 보강 213 PASS 로컬, exact pin 처분/CI 대기. 추가 D-P23-04 H3 Image Switch unrelated apparent credit RED (3-F), 실제 quota·physical·authority BLOCKED. 소스 범위 수용 전.

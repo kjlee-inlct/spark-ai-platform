@@ -34,7 +34,7 @@ class TheDiskChecksFollowSymlinks(unittest.TestCase):
 
     def test_the_scripts_that_compare_disks_follow_the_links(self):
         # and the comparison is there to be checked: none of these passes for want of one
-        for name in ("install.sh", "switch-model.sh", "vllm-lane.sh", "lanes.sh"):
+        for name in ("vllm-lane.sh", "lanes.sh"):
             with self.subTest(script=name):
                 self.assertRegex((REPO / where(name)).read_text(), r"\bstat\s+-L\s+-c\s+%d", name)
         # P2.3 moved these actual callers to the shared function. Require
@@ -44,6 +44,12 @@ class TheDiskChecksFollowSymlinks(unittest.TestCase):
                 source = (REPO / where(name)).read_text()
                 self.assertIn('. "$HERE/lanes/lanes.sh"', source)
                 self.assertRegex(source, r"(?m)^\s*room_per_disk --setup ")
+        for name, call in (("install.sh", 'room_per_disk --setup "HF_CACHE or PLE_DIR"'),
+                           ("switch-model.sh", 'room_per_disk --setup "HF_HOME"')):
+            with self.subTest(script=name):
+                source = (REPO / name).read_text()
+                self.assertIn('. "$REPO_DIR/lanes/lanes.sh"', source)
+                self.assertIn(call, source)
         helper = (REPO / where("lanes.sh")).read_text().split("room_per_disk(){", 1)[1]
         self.assertRegex(helper.split("\n}\n", 1)[0], r"\bstat\s+-L\s+-c\s+%d")
 

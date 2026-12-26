@@ -152,3 +152,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-26 [D-P23-08/10 처분](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): D-P23-08/10 prior 실패 보존 및 기존 원본 patch 복구, 5 XFAIL 로컬 정상 PASS. 실제 운영 artifact 안전·physical allocation/P3 authority 미검증, root installer pin 및 Video Switch device/cache grouping은 D-P23-04 잔여. stale symlink 확인 시험 2 subtest FAIL→공유 caller·actual device fixture 4 PASS. 최종 CI 대기.
 
 2026-12-26 [CI 51928825336 SUCCESS](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md) D-P23-08/10 5 XFAIL 기존 증인 일반 PASS(좁은 source 범위). D-P23-04 잔여 [3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) root/Video actual RED, pin 처분 대기, exact quota/physical release/authority 미인증. 별도 신규 Phase/Task 생성 아님.
+
+2026-12-27 [3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) D-P23-04 root/Video 공통 회계 보강 213 PASS 로컬, exact pin 처분/CI 대기. 추가 D-P23-04 H3 Image Switch unrelated apparent credit RED (3-F), 실제 quota·physical·authority BLOCKED. 소스 범위 수용 전.
