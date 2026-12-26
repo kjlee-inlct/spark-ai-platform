@@ -16,3 +16,8 @@
 - D-P23-05 부분 SOURCE_VERIFIED: hub 외부 참조, reader/lock/namespace, reflink/extent, concurrent scan/TOCTOU, permission 변화, actual filesystem/quota/physical release 증명 없음. 공유 store .refs writer의 진실성/시점 보장 및 기존 sidecar rewrite의 경쟁은 P5/P8/P3 검토. 이 단계는 운영 삭제/정리 승인·실행이 아니다. D-P23-08/10 pin 충돌 미해소, 체크 3 미체크.
 
 공통 검사: Legacy unit 44 + contract 12 PASS, `node --check dashboard/static/js/ops.js` PASS, 문서/Task/경로 1498 PASS, policy 9/9, layout 8/8, develop 대비 syntax 71 경로 PASS(기존 SyntaxWarning), staged diff check PASS. 개발 branch에서 install-flash-local.sh / switch-model.sh / install.sh / dashboard/recipes.py 동결 SHA 차이 없음, Alzeo baseline ancestor 확인. 실제 CI는 새 head에서 확인.
+
+## exact CI 및 인수인계
+
+소스 head `89c9947c6681eda3a9efa5c2d2e923e1af5469d8`, tree `07a9484d03836e76f59dd95bc70a263d13214d30`, [CI 51926000510](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/51926000510) SUCCESS, policy 160544006440 35/35 SUCCESS, 선택 2 SKIPPED. 32/32 원격 blob exact, 독립 Git fetch/staged tree 일치 및 develop 20 ahead/0 behind, baseline ancestor 확인. PR #16 open Draft, mergeable=true, 실질 차단으로 Merge 금지.
+이 기록 commit은 문서만 갱신. 실제 제품·테스트·동결 변경 없음. 사용자에게 두 결함 한정 Legacy pin 처분 명시 결정을 요청했고, 미응답 상태에서 변경하지 않음.
