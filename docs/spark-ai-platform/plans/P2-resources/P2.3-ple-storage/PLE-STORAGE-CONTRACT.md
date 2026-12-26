@@ -52,3 +52,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-22 [3-D2A](CHECK-3-D2A-HF-FALLBACK-CREDIT.md): Fetch fallback의 final/partial/aliases/dev+ino 중복 제외, known subset 부족 추정 유지. legacy estimate, exact revision/resume/allocated/refs 증명 미수용. [3-D2B1](CHECK-3-D2B-SHELL-HF-CREDIT.md): Text/vLLM 기존 helper 연결, 중복 dev+ino 제외, 오류 0 credit; [3-D2B2](CHECK-3-D2B2-MULTIMODAL-CREDIT.md): 멀티모달 HF 및 Video 변환 cache logical regular-file 추정, shared inode/비정규·다른 dev 제외; writer/actual allocation/refs 증명 미수용, 3-D3 잔여.
 
 2026-12-22 [3-D3A](CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) D-P23-05 per-repo partial apparent/allocated regular dev+ino 및 blob_scan_complete 관측 구분, 101 PASS. apparent 범주 합산 금지, 할당은 독점/회수 증명 아님. root/snapshot/refs 및 unknown 전달/회수 보호, PLE size-only 잔여.
+
+2026-12-26 [3-D3B1](CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) D-P23-05 root/snapshot unknown 및 기존 partial/recipe/target 소비자 전달, 188 PASS. 기존 동결 recipes evaluator는 제품 caller에서 결과만 mask; partial 관측의 실제 회수 금지. 직접 refs/plan/hub partial 및 PLE size-only 잔여.

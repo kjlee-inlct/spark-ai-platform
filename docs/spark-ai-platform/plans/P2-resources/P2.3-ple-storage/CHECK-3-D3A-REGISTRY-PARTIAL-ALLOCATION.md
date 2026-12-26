@@ -19,3 +19,7 @@
 P2.3 1/5, 체크 2/3 미완료. D-P23-05 blob partial/alloc 관측 SOURCE_VERIFIED(부분), 다음 **3-D3B** Registry root/snapshot/refs 불확실성과 기존 caller/보호 경계; 이후 **3-D3C** PLE size-only 검토. D-P23-08/10 pin 동결 및 5 XFAIL Merge BLOCKED 유지. 전체 CPU/Coverage/Fuzz/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED. 원격 exact head/CI 제출 후 확인.
 
 Legacy 44 단위 + 12 계약 PASS, 문서/Task/경로 1493 PASS(신규 파일 index 등록 후), 정책 9/9, layout 8/8, develop 대비 문법 67 경로 PASS(기존 SyntaxWarning), diff/동결 pin 비교 PASS, baseline ancestor 확인. 최초 문서 검사는 미추적 신규 문서 링크가 FAIL이었으며 index 등록 후 재검증 PASS.
+
+## 원격 확인 (2026-12-26)
+
+exact head `c50a26268b054913e643c86b6b05a01dba8b7418`, tree `f0db3badb30524caa40e6dcf536a171dc753c36f`, [CI 50946783483](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50946783483) SUCCESS (policy 157276103750 35/35, 선택 2 SKIPPED, PR 기록 및 exact run 재확인), develop 대비 18 ahead/0 behind, baseline ancestor PASS. [다음 3-D3B1](CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md), Merge BLOCKED 유지.

@@ -457,6 +457,59 @@ class WhatARevisionTakes(unittest.TestCase):
         os.mkfifo(blobs / "pipe")
         self.assertEqual(rg.hub_bytes(self.root), {})
 
+    def test_root_listing_failure_is_not_an_empty_cache(self):
+        from unittest.mock import patch
+        with patch.object(Path, "iterdir", side_effect=PermissionError("fixture")):
+            with self.assertRaises(PermissionError):
+                rg.scan_hf_cache(self.root)
+
+    def test_unreadable_snapshot_entry_is_unknown(self):
+        from unittest.mock import patch
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+        snap = repo / "snapshots" / ("a" * 40)
+        original = Path.stat
+
+        def denied(path, *args, **kwargs):
+            if path == snap / "w.safetensors":
+                raise PermissionError("fixture")
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "stat", denied):
+            (m,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(m["snapshot_scan_complete"])
+        self.assertFalse(m["revisions"][0]["scan_complete"])
+
+    def test_walk_error_is_not_a_complete_snapshot(self):
+        from unittest.mock import patch
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x" * 10}})
+
+        def failed_walk(path, **kwargs):
+            if kwargs.get("onerror"):
+                kwargs["onerror"](PermissionError("fixture"))
+            return iter(())
+
+        with patch.object(rg.os, "walk", failed_walk):
+            (m,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(m["snapshot_scan_complete"])
+        self.assertFalse(m["revisions"][0]["complete"])
+
+    def test_unreadable_index_is_unknown_not_an_incomplete_download(self):
+        from unittest.mock import patch
+        repo = fake_repo(self.root, {"a" * 40: {"model.safetensors.index.json": b'{"weight_map":{"x":"w.safetensors"}}',
+                                                "w.safetensors": b"x"}})
+        idx = repo / "snapshots" / ("a" * 40) / "model.safetensors.index.json"
+        original = Path.read_text
+
+        def denied(path, *args, **kwargs):
+            if path == idx:
+                raise PermissionError("fixture")
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "read_text", denied):
+            (m,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(m["snapshot_scan_complete"])
+        self.assertFalse(m["revisions"][0]["complete"])
+
     def test_a_blob_two_revisions_share_counts_in_each(self):
         fake_repo(self.root, {"a" * 40: {"config.json": b"same", "w.safetensors": b"x" * 10},
                               "b" * 40: {"config.json": b"same", "w.safetensors": b"y" * 20}}, shared={"config.json"})

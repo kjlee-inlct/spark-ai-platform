@@ -183,7 +183,7 @@ def allowed(rel: str, allow) -> bool:
     return not allow or any(fnmatch.fnmatchcase(rel, p + "*" if p.endswith("/") else p) for p in allow)
 
 
-def snapshot_complete(snap: Path, allow=None) -> bool:
+def snapshot_complete(snap: Path, allow=None, *, strict=False) -> bool:
     """Every weight file each of the snapshot's indexes names is in it (a file appears there
     only once its blob is whole): the root index of a checkpoint, or one per component in a
     diffusers layout, whose components without one have their file (component_missing). With
@@ -202,7 +202,11 @@ def snapshot_complete(snap: Path, allow=None) -> bool:
     for idx in indexes:
         try:
             shards = set(json.loads(idx.read_text())["weight_map"].values())
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        except OSError:
+            if strict:
+                raise
+            return False
+        except (ValueError, KeyError, TypeError, AttributeError):
             return False
         if not shards or not all((idx.parent / s).exists() for s in shards):
             return False
@@ -318,7 +322,8 @@ def scan_hf_cache(root: Path) -> list[dict]:
     """
     out = []
     now = time.time()
-    for d in sorted(root.glob("models--*")):
+    # glob can suppress a directory read error and look like an empty cache.
+    for d in sorted(p for p in root.iterdir() if p.name.startswith("models--")):
         repo_id = d.name[len("models--"):].replace("--", "/")
         seen, partial_seen, alloc_seen = set(), set(), set()
         disk = partial_bytes = allocated_bytes = 0
@@ -367,23 +372,57 @@ def scan_hf_cache(root: Path) -> list[dict]:
                 disk += st.st_size
         revs = []
         snaps = d / "snapshots"
-        if snaps.is_dir():
-            for rd in sorted(snaps.iterdir()):
-                size, mine = 0, set()
-                for base, _dirs, files in os.walk(rd):
-                    for fn in files:
-                        try:
-                            st = (Path(base) / fn).stat()
-                        except OSError:
-                            continue
-                        if (st.st_dev, st.st_ino) not in mine:
-                            mine.add((st.st_dev, st.st_ino))
-                            size += st.st_size
-                revs.append({"rev": rd.name, "bytes": size, "complete": snapshot_complete(rd)})
+        snapshot_scan_complete = True
+        try:
+            mode = snaps.stat().st_mode
+        except FileNotFoundError:
+            snapshot_scan_complete = d.is_dir() and not snaps.is_symlink()
+            revisions = []
+        except NotADirectoryError:
+            snapshot_scan_complete = False
+            revisions = []
+        else:
+            snapshot_scan_complete = stat.S_ISDIR(mode)
+            revisions = sorted(snaps.iterdir()) if snapshot_scan_complete else []
+        for rd in revisions:
+            size, mine = 0, set()
+            observed = True
+
+            def missed(_error):
+                nonlocal observed
+                observed = False
+
+            try:
+                if rd.is_symlink() or not stat.S_ISDIR(rd.stat().st_mode):
+                    observed = False
+                else:
+                    for base, dirs, files in os.walk(rd, onerror=missed):
+                        # A directory symlink is not traversed by os.walk.
+                        if any((Path(base) / dn).is_symlink() for dn in dirs):
+                            observed = False
+                        for fn in files:
+                            try:
+                                st = (Path(base) / fn).stat()
+                            except OSError:
+                                observed = False
+                                continue
+                            if not stat.S_ISREG(st.st_mode):
+                                observed = False
+                                continue
+                            key = (st.st_dev, st.st_ino)
+                            if key not in mine:
+                                mine.add(key)
+                                size += st.st_size
+                complete = observed and snapshot_complete(rd, strict=True)
+            except OSError:
+                observed = complete = False
+            snapshot_scan_complete &= observed
+            revs.append({"rev": rd.name, "bytes": size, "complete": complete, "scan_complete": observed})
         out.append({"repo_id": repo_id, "disk_bytes": disk,
                     "incomplete": incomplete, "active": active, "revisions": revs,
                     "partial_bytes": partial_bytes, "allocated_bytes": allocated_bytes,
-                    "blob_scan_complete": blob_scan_complete})
+                    "blob_scan_complete": blob_scan_complete,
+                    "snapshot_scan_complete": snapshot_scan_complete})
     return out
 
 

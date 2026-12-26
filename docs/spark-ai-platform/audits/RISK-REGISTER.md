@@ -144,3 +144,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-21 D-P23-10 [3-C1 정정](../plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md#4-제출-ci-실패-및-원본-복구-2026-12-21): 기존 Switch df -BG sub-GiB/negative/failed-stdout 거부 결함 3 XFAIL, Legacy Catalog exact pin 충돌 FAIL 및 원본 복구, H/BLOCKED. 명시 pin 처분 후 최소 patch 및 무 XFAIL 재검증 필요.
 
 2026-12-22 D-P23-05 [3-D3A](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md) blob partial/alloc 관측만 부분 SOURCE_VERIFIED (101 PASS). 불완전 flag의 UI/recipe/삭제 plan 전파 및 hub/root/snapshot/ref 불확실성 미해소: 기존 REVIEW/BLOCKED 유지, 다음 3-D3B.
+
+2026-12-26 D-P23-05 [3-D3B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) root/snapshot/consumer unknown 관측 부분 SOURCE_VERIFIED (188 PASS). 기존 recipes.py pin 직접 변경 로컬 FAIL→byte-exact 복구 및 유일 제품 caller mask. 기존 refs/main/.refs 직접 plan, hub partial, 경쟁/reader·ownership 및 실제 회수 미해소: REVIEW/BLOCKED 유지, 3-D3B2.
