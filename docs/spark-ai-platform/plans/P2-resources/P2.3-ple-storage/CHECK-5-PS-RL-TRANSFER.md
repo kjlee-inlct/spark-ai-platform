@@ -26,3 +26,5 @@
 2026-12-26 [최신 source receipt](PIN-DISPOSITION-D-P23-08-10.md) CI 51928825336 SUCCESS, D-P23-08/10 5 XFAIL 정상 해소, 체크 2 SOURCE_VERIFIED(2/5). 다음 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) root/Video RED 및 별도 pin 처분, 체크 4 authority/5 미완료. 이전 5 XFAIL/동결 충돌은 역사, P2.2 D1~D5 HOLD/실제 P9 NOT_RUN 불변.
 
 2026-12-27 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) 기존 root/Video의 byte floor·device grouped minimum/UNKNOWN 및 HF 추정 소비 로컬 213 PASS, exact CI 대기. D-P23-04 잔여 3-F H3 RED, actual FS quota/physical/reader와 P3 권한 BLOCKED, PS/RL 전체 NOT_RUN. 2/5 유지.
+
+2026-12-27 [3-E exact receipt](CHECK-3-E-ROOT-VIDEO-ROOM.md) CI 51979245304 SUCCESS, root/Video SOURCE_VERIFIED. 체크 3 전체/H3 3-F 및 authority/PS·RL 잔여, 2/5 유지.

@@ -32,3 +32,10 @@
 ## 다음 3-F — D-P23-04 잔여 H3 Image Switch (신규 발견, RED)
 
 동일 결함군의 별도 caller로 등록한다(3-E narrow 승인에 미포함). 실제 `switch-model.sh` 위 source snapshot의 H3 block: `H3_HAVE_B` apparent du, encoder whole 확인만; H3 target 미완료이고 encoder whole인 경우 unrelated sparse 64 GiB 파일 + fake df 10 GiB를 격리 tempdir에서 실제 block 재실행. rc0 `ROOM-OK need=10`, 같은 blobs에 `hf_repo_bytes` 결과 0. 요구 64 GiB 내 잘못된 credit. 다음 단계에서 R01/R02/R03 실제 관련 원문 및 H3 encoder/revision/first Load 계약 대조, 변경·정확 pin 처분 범위 판단, 기존 회귀와 해당 RED 검증. actual quota/physical 보장 아님. 이 결함은 별도 미완료로 기록하며 체크 3을 완료 처리하지 않는다.
+
+
+## exact 원격 수용 (2026-12-27)
+
+- [x] 소스 및 pin·시험·문서 포함 head `7b9a9145d345042420c653a79bcace7f8699297b`, tree `e5e7c8cdaacd83d01b82395d74702f5bb362253d`, 이전 3-E source SHA 부모이며 입력 대비 36/36 blob SHA 일치. 비강제 ref update, 독립 Git fetch로 원격 branch/PR head 일치; develop 대비 25 ahead/0 behind, Alzeo baseline ancestor PASS, working tree clean. [PR #16](https://github.com/kjlee-inlct/spark-ai-platform/pull/16) Draft, mergeable true(수용 의미 아님).
+- [x] [platform-ci 51979245304](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/51979245304) SUCCESS, policy 160711654127 35/35 success, history-evidence/p03-runner-probe 2 SKIPPED. 기존 보호/Legacy/P1 및 새 Root disk/Video 관련 필수 단계 성공. Clean local P1 acceptance 2/2, run 1f3c2cba11074002834f3a467a9679c1, assertions 4/12 spies/0 attempts, Python 3.12.16, exact input/tree 기록. D-P23-04 root/Video 기존 소스 보강 범위 **SOURCE_VERIFIED**, 3-E 국소 완료. 실제 PLE/device/quota/physical/reader/운영 및 전체 P9 NOT_RUN.
+- [ ] 체크 3 전체는 다음 3-F에 따라 재평가: H3 Image Switch 기존 installer의 실제 `hf_repo_bytes`(install-image-h3.sh L285~296)·encoder whole·64/63 GiB 경계를 대조. [기존 R01/R02/R03 검토](CHECK-3-D2B2-MULTIMODAL-CREDIT.md). H3 narrow source/pin 처분은 이번 root/Video 승인 밖; 다음 사용자 계속 범위 결정 후 최소 patch 및 regression. 기존 runtime cache rounding/physical claim 한계는 유지. 2/5, 체크 4 권한/5 최종 이관 미완료; Merge 금지. D1~D5 HOLD, P2.4 TODO. 이 기록은 성공한 소스 head에 대한 receipt로서 receipt head CI는 별도 확인한다.

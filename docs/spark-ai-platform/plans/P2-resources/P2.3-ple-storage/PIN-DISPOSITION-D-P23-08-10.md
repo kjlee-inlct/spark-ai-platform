@@ -24,3 +24,5 @@
 D-P23-08/10 좁은 결함 해소 SOURCE_VERIFIED. 체크 2 기존 source patch 범위 수용 **2/5**, actual manifest/device/reader/resident 및 P9 NOT_RUN, BLOCKED/TEST_DEFERRED 유지. 체크 3 [3-E](CHECK-3-E-ROOT-VIDEO-ROOM.md) 추가 RED 실제 source 재현, root/Video pin 처분 별도. 체크 4 P2.2/P3 authority 및 5 최종 이관 미완료. Merge 금지.
 
 2026-12-27 후속 [3-E 한정 처분](CHECK-3-E-ROOT-VIDEO-ROOM.md): 기존 두 caller 처분과 별개인 root/Video exact source 객체 c28e38eb0a298d7a69d1ccee364359d3e4616b4b, fixture 두 provenance 갱신; 역사 및 3 합성 blob/HOLD 보존. 213 PASS 로컬, exact CI 대기. 다음 3-F H3 별도 잔여.
+
+2026-12-27 [3-E exact receipt](CHECK-3-E-ROOT-VIDEO-ROOM.md) CI 51979245304 SUCCESS, root/Video SOURCE_VERIFIED. 체크 3 전체/H3 3-F 및 authority/PS·RL 잔여, 2/5 유지.
