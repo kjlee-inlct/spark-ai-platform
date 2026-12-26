@@ -56,3 +56,5 @@ Proposed APIs: inspect_artifact(request, reader, deadline, cancel)->Result[Artif
 2026-12-26 [3-D3B1](CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) D-P23-05 root/snapshot unknown 및 기존 partial/recipe/target 소비자 전달, 188 PASS. 기존 동결 recipes evaluator는 제품 caller에서 결과만 mask; partial 관측의 실제 회수 금지. 직접 refs/plan/hub partial 및 PLE size-only 잔여.
 
 2026-12-26 [3-D3B2](CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) refs/plan/shared owner/partial 131 PASS; [3-D3C](CHECK-3-D3C-PLE-SIZE-BOUNDARY.md) positive source/alias/size-only 66 PASS/2 XFAIL. 물리 release/reader/경합 미수용, 동결 5 XFAIL 유지.
+
+2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.

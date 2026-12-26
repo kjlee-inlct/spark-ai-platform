@@ -16,3 +16,5 @@ P2.2 D1~D5 HOLD, 33 MP BLOCKED(30 TEST_DEFERRED), frozen synthetic memory types/
 [체크 5 예비 이관](CHECK-5-PS-RL-TRANSFER.md). 핀 D-P23-08/10에 대한 명시 처분과 authority 계약 의존 해결 없이는 P2.3 완료/merge 불가. P2.4는 아직 TODO.
 
 기존 `PYTHONDONTWRITEBYTECODE=1 python3 tests/test_engine_preflight.py -q` 42/42 PASS(rc0, 53.5s, fake /proc, nvidia-smi, Docker 및 격리 tempdir). 실제 stable release, CAS 및 전체 RL variant는 NOT_RUN. 코드 변경 없음.
+
+2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.

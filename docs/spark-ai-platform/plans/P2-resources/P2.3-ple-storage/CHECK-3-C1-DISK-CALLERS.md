@@ -33,3 +33,5 @@ D-P23-04/05 일부만 SOURCE_VERIFIED. 3-C2 기존 diffusion/image-h3/video/spee
 원복 후 로컬 문서/Task/경로 1487 PASS, policy 9/9, layout 8/8, develop 기준 변경 문법 52 경로 PASS, staged diff check PASS. Switch/LegacyCatalog test/profile-pins develop과 byte exact.
 
 2026-12-21 원복 head 14c7657088a24a4d3d7ab95adf9432b84281ceaa / [CI 50732278271](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50732278271) SUCCESS 33/33, 선택 2 SKIPPED. 다음 [3-C2](CHECK-3-C2-INSTALLER-DISK-ROOM.md).
+
+2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.

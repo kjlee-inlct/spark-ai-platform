@@ -88,3 +88,5 @@ Linux Python 3.12 부분 checkout. 정책 회귀 9/9(기존 6 + 3, pin 일치/�
 2026-12-20 사용자 목표 명확화/체크리스트 부분 근거: [Alzeo 누적 패치 및 계약 정합화](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 실제 R-01 제품 경로/기능/잔여 차이, R-02/R-03 원문/시험 및 제외 로직, 기존 최소 보강/회귀 15/15 추가 확인에 따라 위 처음 3개 검토 항목에 체크(권리/실기/후속 기능 수용 아님). 기존 합성 분류 완료 유지. 마지막 명시적 처분/보류 해소 검토 미완료, D1~D5 HOLD, 공식 2/5. 위 Fit/Floor 기록의 CI 번호 오기 정정: 해당 구현 정확 CI 50593539794 SUCCESS, 50629052273은 TensorFold 구현 CI. 자세한 원격 SHA는 근거 문서 4절.
 
 2026-12-20 최종 처분(별도 diff): [근거](CHECK-3-PATCH-CONTRACT-ALIGNMENT.md#5-체크-3-최종-처분-범위-한정-ready--source_only). 원본 최소 패치의 체크 3 검토를 수용하고 D1~D5 자동 투영/새 mode의 의존성을 제거하는 범위로만 READY. 합성 보호 및 신규 core/resources 경로 차단의 구현/시험 불변, 독립 제품 채택은 HOLD. 공식 3/5 제출, 처분 head CI 이후 체크 4 실제 관측/권한 차이만 기존 제품 경로에 반영. 체크 4 및 5 미완료. 원본 운영 인증/실기/권리 미승인.
+
+2026-12-26 [P2.3 한정 pin 처분](../P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): 기존 SOURCE_ONLY PLE caller 변경에 대해 동결 profile-pins fixture 1 row blob 및 common commit provenance를 실제 Git object로 대조 갱신. 나머지 3개 동결 blob·합성 D1~D5 HOLD·신규 resource 경로 차단·검증 알고리즘 불변. P2.2 운영/권한/신규 합성 채택 보류 해제 아님.

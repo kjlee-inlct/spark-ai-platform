@@ -9,3 +9,5 @@
 - 실제 모델/장비/서비스/파일 삭제는 NOT_RUN. 3-D3B2와 함께 source 검증 중; 전체 체크 2/3 remains BLOCKED. 다음 [체크 4 원본 책임 대조](CHECK-4-RESERVATION-BOUNDARY.md).
 
 추가 `python3 tests/test_flash_ats_check.py -q` 20/20 PASS(rc0). 동일 소스 head의 [exact CI](CHECK-3-D3B2-REGISTRY-REFS-PLANS.md#exact-ci-및-인수인계) SUCCESS, PLE/Registry 필수 단계 SUCCESS. 전체 PS/RL NOT_RUN.
+
+2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.

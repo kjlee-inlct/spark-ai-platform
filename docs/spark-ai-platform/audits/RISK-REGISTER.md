@@ -148,3 +148,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-26 D-P23-05 [3-D3B1](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md) root/snapshot/consumer unknown 관측 부분 SOURCE_VERIFIED (188 PASS). 기존 recipes.py pin 직접 변경 로컬 FAIL→byte-exact 복구 및 유일 제품 caller mask. 기존 refs/main/.refs 직접 plan, hub partial, 경쟁/reader·ownership 및 실제 회수 미해소: REVIEW/BLOCKED 유지, 3-D3B2.
 
 2026-12-26 D-P23-05 [3-D3B2](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md) partial/refs/shared owners/alias 131 PASS, 회수량 추정은 physical settlement 아님; [3-D3C](../plans/P2-resources/P2.3-ple-storage/CHECK-3-D3C-PLE-SIZE-BOUNDARY.md) 66 PASS/2 XFAIL, D-P23-08/10 동결 5 XFAIL, P3 authority 및 P5/P8 reader/writer/lock/TOCTOU REVIEW/BLOCKED. 별도 새 Task 신설 없음(기존 PS/RL 범위).
+
+2026-12-26 [D-P23-08/10 처분](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md): D-P23-08/10 prior 실패 보존 및 기존 원본 patch 복구, 5 XFAIL 로컬 정상 PASS. 실제 운영 artifact 안전·physical allocation/P3 authority 미검증, root installer pin 및 Video Switch device/cache grouping은 D-P23-04 잔여. stale symlink 확인 시험 2 subtest FAIL→공유 caller·actual device fixture 4 PASS. 최종 CI 대기.

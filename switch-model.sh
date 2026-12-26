@@ -164,9 +164,9 @@ CYBER_FROST_35B_UNIT_NAME="qwen38-cyber-frost-35b.service"
 # root-owned directory in its place.
 [ -f "$REPO_DIR/lanes/ckpt-fetch.py" ] || die "lanes/ckpt-fetch.py is missing in this clone: run this script from the repository."
 
-# Free GB under a path's filesystem, whole numbers, "" when df cannot answer. Every
+# Available whole GiB (floored), "" when the shared observation cannot answer. Every
 # branch's room check reads through this, so it lives before the branches run.
-dl_free_gb(){ { df -BG --output=avail "$(existing "${1:-$HF_CACHE}")" 2>/dev/null || true; } | tail -1 | tr -dc '0-9'; }
+dl_free_gb(){ free_gb_at "${1:-$HF_CACHE}"; }
 
 # The text lane the box comes back to, one record (lanes.sh says why): a switch to a side lane
 # notes the SGLang text unit it takes the boot from, a switch to a text target notes its own.

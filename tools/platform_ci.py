@@ -17,14 +17,16 @@ ROW = re.compile(r"^\| \[[ x]\] \|")
 TASK = re.compile(r"^(?:P\d+(?:\.\d+)*|GOV-\d+)$")
 
 # P2.2 체크 3 원본 패치 범위 수용 후에도 D1~D5 합성 자산은 DEFER/HOLD로 보호한다.
-# 기준: 2e0553282be7af4613a9c34b9b353afe4d9b9e94 (동결 대상/규칙 불변).
+# 기준: 2e0553282be7af4613a9c34b9b353afe4d9b9e94.
+# P2.3 D-P23-08: profile-pins만 실제 수정본 provenance로 갱신; 보호 대상/알고리즘 불변.
+# CHECK: PIN-DISPOSITION-D-P23-08-10.md, 원본 3개 합성 blob 및 신규 경로 차단 유지.
 # 기존 제품 및 기존 관측 파일의 최소 패치는 허용; 합성 자산 채택/신규 경로는 실제 필요와
 # 기존 caller/참조/권리/회귀 근거를 검토한 별도 명시 정책 변경 없이는 금지한다.
 P22_HELD_BLOBS = {
     "core/compatibility/legacy_profiles.py": "c584f1058d23a383c7b4bff3a4e8a9e7e6ca5251",
     "core/resources/memory_estimate.py": "3059c9ad2c9148fca0e801b4886b760367b628ac",
     "core/resources/memory_types.py": "5f417b497580dd6dd1db92a1efa123048f3529f4",
-    "tests/fixtures/p1/legacy/profile-pins.json": "77cbd5acf91c0d2e29a7d9ee729af0903730f930",
+    "tests/fixtures/p1/legacy/profile-pins.json": "cbdf63d452cee4e492926f5c530318993cc16634",
 }
 P22_RESOURCE_PATHS = frozenset((
     "core/resources/__init__.py",

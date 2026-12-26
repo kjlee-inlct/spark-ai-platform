@@ -78,7 +78,17 @@ class Box:
     def stage(self, cwd=None, **env):
         e = {"PATH": "/usr/bin:/bin", "HOME": str(self.home), "HF_CACHE": str(self.hf),
              "LANES_UNIT_DIR": str(self.units), **env}
-        r = subprocess.run(["bash", str(REPO / "lanes/install-flash-local.sh"), "--stage", str(self.out)],
+        # The cache is synthetic. Only revise its harness path and synthetic hash;
+        # the production installer has no configurable pin bypass.
+        script = (REPO / "lanes/install-flash-local.sh").read_text()
+        location = 'HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"'
+        production_pin = f'FLASH_LOCAL_MTP_SHA256="{PINS["FLASH_LOCAL_MTP_SHA256"]}"'
+        assert script.count(location) == 1 and script.count(production_pin) == 1
+        script = script.replace(location, f'HERE="{REPO}"', 1)
+        script = script.replace(production_pin, f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}"', 1)
+        path = self.t / "install-flash-local.sh"
+        path.write_text(script)
+        r = subprocess.run(["bash", str(path), "--stage", str(self.out)],
                            capture_output=True, text=True, env=e, timeout=120, cwd=cwd)
         return r.returncode, r.stdout + r.stderr
 
@@ -584,7 +594,7 @@ class TheMillionTokenWindow(unittest.TestCase):
                             f"LOCAL_IMAGE=img GMU=0.8 SEQS={PINS['FLASH_LOCAL_SEQS']} ENGINE_BIND=127.0.0.1 PORT=30000",
                             f'FLASH_LOCAL_MTP_BLOB="{PINS["FLASH_LOCAL_MTP_BLOB"]}" FLASH_LOCAL_MTP_REPO="{PINS["FLASH_LOCAL_MTP_REPO"]}" '
                             f'FLASH_LOCAL_MTP_REV="{PINS["FLASH_LOCAL_MTP_REV"]}" FLASH_LOCAL_MTP_FILE="{PINS["FLASH_LOCAL_MTP_FILE"]}" '
-                            f'FLASH_LOCAL_MTP_SHA256="{PINS["FLASH_LOCAL_MTP_SHA256"]}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
+                            f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
                             part, tail])
         r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=60,
                            env={"PATH": "/usr/bin:/bin", "HOME": str(self.box.home), **env})
@@ -727,7 +737,7 @@ class TheEffortARequestThatNamesNoneGets(unittest.TestCase):
                             f"LOCAL_IMAGE=img GMU=0.8 SEQS={PINS['FLASH_LOCAL_SEQS']} ENGINE_BIND=127.0.0.1 PORT=30000",
                             f'FLASH_LOCAL_MTP_BLOB="{PINS["FLASH_LOCAL_MTP_BLOB"]}" FLASH_LOCAL_MTP_REPO="{PINS["FLASH_LOCAL_MTP_REPO"]}" '
                             f'FLASH_LOCAL_MTP_REV="{PINS["FLASH_LOCAL_MTP_REV"]}" FLASH_LOCAL_MTP_FILE="{PINS["FLASH_LOCAL_MTP_FILE"]}" '
-                            f'FLASH_LOCAL_MTP_SHA256="{PINS["FLASH_LOCAL_MTP_SHA256"]}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
+                            f'FLASH_LOCAL_MTP_SHA256="{MTP_SHA}" FLASH_LOCAL_MTP_GB="{PINS["FLASH_LOCAL_MTP_GB"]}"',
                             part, tail])
         r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=60,
                            env={"PATH": "/usr/bin:/bin", "HOME": str(self.box.home), **env})
@@ -968,13 +978,10 @@ class TheHeadNotFetchedYetWaitsForTheLoad(unittest.TestCase):
         self.assertFalse(self.box.out.exists())
         self.assertEqual(wrong.read_bytes(), body)
 
-    # D-P23-08: fixed P2.2 profile-pins blocks touching the installer. These
-    # execute the existing caller and retain the observed failure (not PASS).
-    @unittest.expectedFailure
+    # D-P23-08: actual caller rejects the wrong pinned replacement before render.
     def test_cached_wrong_replacement_pin_does_not_render_the_unit(self):
         self.cached_wrong_replacement_pin("mounts")
 
-    @unittest.expectedFailure
     def test_cached_wrong_replacement_pin_does_not_stage_the_unit(self):
         self.cached_wrong_replacement_pin("copy")
 

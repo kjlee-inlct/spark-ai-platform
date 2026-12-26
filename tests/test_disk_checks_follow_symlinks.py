@@ -34,21 +34,55 @@ class TheDiskChecksFollowSymlinks(unittest.TestCase):
 
     def test_the_scripts_that_compare_disks_follow_the_links(self):
         # and the comparison is there to be checked: none of these passes for want of one
-        for name in ("install.sh", "install-image.sh", "install-video.sh", "vllm-lane.sh", "lanes.sh"):
+        for name in ("install.sh", "switch-model.sh", "vllm-lane.sh", "lanes.sh"):
             with self.subTest(script=name):
                 self.assertRegex((REPO / where(name)).read_text(), r"\bstat\s+-L\s+-c\s+%d", name)
+        # P2.3 moved these actual callers to the shared function. Require
+        # delegation, sourcing the helper, and the dereferencing stat in it.
+        for name in ("install-image.sh", "install-image-h3.sh", "install-video.sh"):
+            with self.subTest(script=name):
+                source = (REPO / where(name)).read_text()
+                self.assertIn('. "$HERE/lanes/lanes.sh"', source)
+                self.assertRegex(source, r"(?m)^\s*room_per_disk --setup ")
+        helper = (REPO / where("lanes.sh")).read_text().split("room_per_disk(){", 1)[1]
+        self.assertRegex(helper.split("\n}\n", 1)[0], r"\bstat\s+-L\s+-c\s+%d")
 
     def test_a_link_to_another_disk_is_on_that_disk(self):
         # why the flag matters: /dev/shm is a tmpfs, another device than a temporary directory
-        other = tempfile.mkdtemp(dir="/dev/shm", prefix="disk-check-")
-        home = pathlib.Path(tempfile.mkdtemp(prefix="disk-check-home-"))
-        link = home / "huggingface"
-        os.symlink(other, link)
-        dev = lambda *a: subprocess.run(["stat", *a, "-c", "%d", str(link)], capture_output=True, text=True).stdout.strip()
-        self.assertEqual(dev(), str(os.stat(home).st_dev), "without -L: the home directory's device")
-        self.assertEqual(dev("-L"), str(os.stat(other).st_dev), "with -L: the disk the cache is on")
-        self.assertNotEqual(dev(), dev("-L"))
-        os.rmdir(other)
+        with tempfile.TemporaryDirectory(dir="/dev/shm", prefix="disk-check-") as other, \
+             tempfile.TemporaryDirectory(prefix="disk-check-home-") as home:
+            link = pathlib.Path(home) / "huggingface"
+            os.symlink(other, link)
+            dev = lambda *a: subprocess.run(["stat", *a, "-c", "%d", str(link)], capture_output=True, text=True, check=True).stdout.strip()
+            self.assertEqual(dev(), str(os.stat(home).st_dev), "without -L: the home directory's device")
+            self.assertEqual(dev("-L"), str(os.stat(other).st_dev), "with -L: the disk the cache is on")
+            self.assertNotEqual(dev(), dev("-L"))
+
+    def test_shared_room_helper_groups_the_resolved_devices(self):
+        with tempfile.TemporaryDirectory(dir="/dev/shm", prefix="disk-check-") as other, \
+             tempfile.TemporaryDirectory(prefix="disk-check-home-") as home:
+            link = pathlib.Path(home) / "huggingface"
+            os.symlink(other, link)
+            if os.stat(home).st_dev == os.stat(other).st_dev:
+                self.skipTest("requires two actual devices for a symlink fixture")
+            df = pathlib.Path(home) / "df"
+            df.write_text("#!/bin/sh\nprintf 'Avail\\n3221225472\\n'\n")
+            df.chmod(0o755)
+            script = ('set -euo pipefail\n'
+                      'die(){ echo "$*" >&2; exit 1; }\n'
+                      f'. "{REPO}/lanes/lanes.sh"\n'
+                      'room_per_disk "$1|2|cache" "$2|2|runtime"\n'
+                      'echo ROOM-OK\n')
+            env = {**os.environ, "PATH": f"{home}:/usr/bin:/bin"}
+            separate = subprocess.run(["bash", "-c", script, "room", str(link), home],
+                                      env=env, text=True, capture_output=True, timeout=10)
+            self.assertEqual(separate.returncode, 0, separate.stderr)
+            self.assertIn("ROOM-OK", separate.stdout)
+            together = subprocess.run(["bash", "-c", script, "room", str(link), other],
+                                      env=env, text=True, capture_output=True, timeout=10)
+            self.assertNotEqual(together.returncode, 0)
+            self.assertIn("need ~4 GiB", together.stderr)
+            self.assertNotIn("ROOM-OK", together.stdout)
 
 
 if __name__ == "__main__":

@@ -69,23 +69,19 @@ class ASwitchChecksForRoom(unittest.TestCase):
         self.assertIn("ROOM-OK", run("27b", free_gb=100))
 
 
-    # D-P23-10: switch-model.sh is byte-pinned by LegacyCatalogTests.test_reference_blobs.
-    # These are independent, actual unresolved witnesses, not accepted behavior.
+    # D-P23-10: actual ordinary regressions for the shared floor/UNKNOWN guard.
     def assert_unusable_space_refused(self, response):
         out = run("flash", 1, whole=True, raw_df=response)
         self.assertIn("DIE: not enough room", out)
         self.assertNotIn("ROOM-OK", out)
 
-    @unittest.expectedFailure
     def test_sub_gib_is_not_rounded_up(self):
         self.assert_unusable_space_refused(
             'echo Avail; if [ "$1" = -B1 ]; then echo 1073741823; else echo 1G; fi')
 
-    @unittest.expectedFailure
     def test_negative_space_is_unknown(self):
         self.assert_unusable_space_refused('echo Avail; echo -1; exit 0')
 
-    @unittest.expectedFailure
     def test_failed_df_output_is_unknown(self):
         self.assert_unusable_space_refused('echo Avail; echo 1; exit 1')
 

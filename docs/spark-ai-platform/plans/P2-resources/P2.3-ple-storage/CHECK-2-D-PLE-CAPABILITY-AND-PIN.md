@@ -51,3 +51,5 @@ RED: 2-C 입력에서 multi GPU test 4 subtest fail, cached wrong pin mounts/cop
 정정 staged 검증: 문서/Task/경로 1484 PASS, exact develop 기준 syntax 30 경로 PASS, policy 9/9, layout 8/8, staged diff check PASS. 원본 installer와 보호 fixture blob exact. 2-D 최초 실패 head의 이력과 실제 실패는 보존한다.
 
 정정 head d4d94356477ae5c1433c718a8475f6dd8c975673 / tree 510912b3fd1ba96ef4b179f788d35f7e2d27e175, [CI 50720814651](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50720814651) SUCCESS(policy 156512383135 31/31, 선택 2 SKIPPED), 17/17 blob 및 독립 fetch exact. D-P23-08 XFAIL 2건 명시/BLOCKED 및 Merge 금지 불변. 독립 [3-A](CHECK-3-A-REGISTRY-DEVICE-INODE.md) 진행.
+
+2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.

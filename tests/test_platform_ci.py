@@ -1,6 +1,8 @@
 """경량 검사기가 잘못된 경로, 상태, 의존성을 거부하는지 확인한다."""
 import importlib.util
 import hashlib
+import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -85,6 +87,52 @@ class SourceReviewHoldTests(unittest.TestCase):
                 Path(directory), ("held.py",), {"held.py": "0" * 40}, set())
             self.assertEqual(len(errors), 1)
             self.assertIn("읽기 실패", errors[0])
+
+
+    def test_p23_repin_only_exact_historical_caller_and_provenance(self):
+        # Full Git history in platform-ci (fetch-depth: 0). Preserve the old
+        # oracle and check the new one against actual commit objects, not against
+        # a hash computed from a possibly changed current source.
+        root = CI.ROOT
+        old_head = "2bc0e5538c296320567a527349b5167bd279b055"
+        new_source = "6a843c528cd93aa5dc261ffca4128df680c18014"
+        switch_source = "cfb9b25f147e23eef226b1d3710fadb4c71a6a18"
+        profile = "tests/fixtures/p1/legacy/profile-pins.json"
+        registry = "tests/fixtures/p1/legacy/lane-inventory.json"
+        installer = "lanes/install-flash-local.sh"
+
+        def raw(ref, path):
+            return subprocess.check_output(["git", "show", f"{ref}:{path}"], cwd=root)
+
+        def blob(data):
+            return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+        prior = json.loads(raw(old_head, profile))
+        expected = json.loads(raw(old_head, profile))
+        self.assertEqual(len(expected), 7)
+        for item in expected:
+            item["source_sha"] = new_source
+            if item["path"] == installer:
+                self.assertEqual(item["blob"], "be99cb7a26c2a3953b51efa677df41952a338731")
+                item["blob"] = "720644174dbe13d8ce1a410b95c97c4c7559baa1"
+            self.assertEqual(blob(raw(new_source, item["path"])), item["blob"])
+            self.assertEqual(blob((root / item["path"]).read_bytes()), item["blob"])
+        current = json.loads((root / profile).read_bytes())
+        self.assertEqual(current, expected)
+        self.assertEqual(sum(a["blob"] != b["blob"] for a, b in zip(prior, current)), 1)
+        self.assertEqual(CI.P22_HELD_BLOBS[profile], blob((root / profile).read_bytes()))
+        inventory = json.loads(raw(old_head, registry))
+        inventory["source_sha"] = new_source
+        self.assertEqual(json.loads((root / registry).read_bytes()), inventory)
+        self.assertEqual(blob(raw(new_source, "lanes/lane_registry.py")), inventory["source_blob"])
+        self.assertEqual(blob(raw(switch_source, "switch-model.sh")), "de8614875cf897ff9fa8b84fd5981b9406627025")
+        self.assertEqual(blob((root / "switch-model.sh").read_bytes()), "de8614875cf897ff9fa8b84fd5981b9406627025")
+        # The three independent synthetic source pins remain the original bytes.
+        self.assertEqual({p: v for p, v in CI.P22_HELD_BLOBS.items() if p != profile}, {
+            "core/compatibility/legacy_profiles.py": "c584f1058d23a383c7b4bff3a4e8a9e7e6ca5251",
+            "core/resources/memory_estimate.py": "3059c9ad2c9148fca0e801b4886b760367b628ac",
+            "core/resources/memory_types.py": "5f417b497580dd6dd1db92a1efa123048f3529f4",
+        })
 
 
 if __name__ == "__main__":

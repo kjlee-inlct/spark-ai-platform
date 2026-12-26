@@ -28,3 +28,5 @@ REUSE/EXTEND: 기존 helper에 내부 선택 인자 `--setup "HF_CACHE or …_LA
 로컬 문서/Task/경로 1488 PASS, 정책 9/9, layout 8/8, Legacy 단위 44/44·계약 12/12 PASS, develop 기준 변경 문법 51 경로 PASS(기존 SyntaxWarning), staged diff check PASS. 원격 exact head/CI는 제출 후 확인하며 다음 세션에서 근거 연결.
 
 2026-12-22 exact head a22baf59bdfa45b5bfe3af4bfe0768af59b0078d / [CI 50800897323](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50800897323) SUCCESS 34/34, 선택 2 SKIPPED. 다음 [3-D1](CHECK-3-D1-HF-CACHE-CREDIT.md).
+
+2026-12-26 최신 [D-P23-08/10 처분](PIN-DISPOSITION-D-P23-08-10.md): 두 결함 과거 원복·FAIL 이력 보존. 실제 기존 수정본 복구 및 pin 출처 검증, 5 XFAIL 로컬 정상 PASS; exact CI 대기. root install/Video Switch 잔여 및 P2.2/P3 authority 보류와 실제 PS/RL NOT_RUN 불변.
