@@ -47,3 +47,5 @@ unittest discover 명령만으로 case timeout/격리/수집 완전성은 보장
 2026-12-27 [P2.3 체크 5-A](../../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) [PS/RL 인덱스](../../../../../tests/manifest/p9/p2.3-ps-rl-transfer.json): 13/77 의미 변형(43 P9.1/34 P9.2, 29 TEST_DEFERRED/48 BLOCKED), 역사 56 blob/67 representative method refs; 정적 7+대표 67 PASS, exact CI 대기. 원 572 그룹 및 P9 자체 134 불변. 전체 P9 NOT_RUN, 실제 FS/reader 및 P2.2/P3 authority와 RL 차단 유지. P2.3 3/5, 체크 4/5 미완료.
 
 2026-12-27 [P2.3 체크 5-B](../../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 교차 SA 위험 7개/추가 역사 pin 5 및 순환 의존 기록, 원 77 변형의 owner/state/NOT_RUN 및 source/selector/fixture 경계 불변. 권한 미구현은 BLOCKED, P9 시험만의 보류로 승격 금지.
+
+2026-12-27 [P2.3 source 범위 처분](../../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): index source_scope_disposition는 실제 책임/해소 조건 추가이며 original group/owner/variant/state/selector/fixture/route/NOT_RUN 불변. 정적 9/9은 이관 증거만 검증.

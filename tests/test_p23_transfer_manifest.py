@@ -265,6 +265,42 @@ class P23TransferManifestTests(unittest.TestCase):
             self.assertEqual(set(group.get("cross_phase_risk_refs", [])), refs)
             self.assertTrue(refs <= set(group["risk_refs"]))
 
+    def test_scope_disposition_preserves_blockers_and_dispatch(self):
+        x = self.index["source_scope_disposition"]
+        self.assertEqual(x["decision"], "APPROVED_SOURCE_ONLY_LEGACY_PATCH_ACCEPTANCE_SEQUENCE")
+        self.assertEqual(x["decision_input"], "f0ddd2e13380cb5648121a39ec895784c7c15b09")
+        self.assertEqual(x["p22_hold"], "D1-D5_HOLD_UNCHANGED")
+        self.assertIs(x["new_authority_enabled"], False)
+        self.assertEqual(x["p9_result"], "NOT_RUN")
+        expected_owners = {
+            "PS-01": "P3.3", "PS-02": "P3.3", "PS-03": "P5.1",
+            "PS-04": "P5.1", "PS-05": "P8.1", "PS-06": "P8.1",
+            "PS-07": "P5.1", "PS-08": "P3.3", "RL-01": "P3.1",
+            "RL-02": "P3.1", "RL-03": "P3.2", "RL-04": "P3.1",
+            "RL-05": "P3.2",
+        }
+        self.assertEqual(set(x["groups"]), set(EXPECTED))
+        self.assertEqual(set(x["ra_scope"]), {f"RA-{i:02}" for i in range(1, 9)})
+        count = 0
+        for group, record in x["groups"].items():
+            expected = {group.lower() + "-" + v for v in EXPECTED[group][1].split()}
+            self.assertEqual(set(record["blocked_variant_ids"]), expected)
+            self.assertEqual(len(record["blocked_variant_ids"]), len(expected))
+            self.assertEqual(record["implementation_review_owner"], expected_owners[group])
+            self.assertEqual(record["original_owner"], "P2.3")
+            self.assertEqual(record["state"], "BLOCKED")
+            self.assertEqual(record["p9_result"], "NOT_RUN")
+            self.assertTrue(record["resolution_gate"])
+            self.assertTrue(record["cooperating_tasks"])
+            count += len(expected)
+        self.assertEqual(count, 48)
+        for key, record in x["ra_scope"].items():
+            self.assertEqual(record["execution_result"], "NOT_RUN")
+            self.assertTrue(record["required_existing_source_review"])
+            self.assertTrue(record["unimplemented_or_unauthorized_scope"])
+            self.assertEqual(bool(record["followup_review_tasks"]), key != "RA-08")
+        self.assertTrue((ROOT / x["decision_ref"]).is_file())
+
     def test_duplicate_json_rejected(self):
         with self.assertRaises(ValueError):
             json.loads('{"owner_task":"P2.3","owner_task":"P2.2"}', object_pairs_hook=reject_duplicates)

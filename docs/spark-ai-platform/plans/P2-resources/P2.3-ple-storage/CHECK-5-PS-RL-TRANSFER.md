@@ -77,3 +77,5 @@
 
 ### 5-B exact receipt (2026-12-27)
 head `293fce6fbccead6ac6b08b88b29adae6b86321d5`, tree `a8b40495f5c54534d23097016f01519b3e90d698`, [CI 52042775311](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52042775311) SUCCESS, policy job 160915155617 35/35, 선택 2 SKIPPED. 29/29 blob remote SHA 일치·독립 fetch, PR #16 Draft head 일치, develop 31 ahead/0 behind, Alzeo baseline ancestor. Clean exact checkout P1 acceptance 2/2 PASS run be20274542f64ea0a4b35357de4e08cc, 4 assertions, 12 spies/0 attempts; 최초 이미 존재하는 report 경로 입력 rc2 BLOCKED, 신규 report 경로 정상 재검증. 신규 정적 8/8 PASS, 제품 동결/원본 변경 없음. 5-B evidence 수용, 3/5 유지, 체크 4/5 최종 수용·P3 의존 처분 미완료. P9 NOT_RUN/실기 NOT_RUN/운영 NOT_CERTIFIED. receipt commit 자체 exact CI는 별도 확인. Merge 및 후속 branch 금지.
+
+2026-12-27 [최종 수용 범위 처분](SOURCE-SCOPE-DISPOSITION.md), [최종 평가](FINAL-EVALUATION.md): 입력 f0ddd2e13380cb5648121a39ec895784c7c15b09 / CI 52043213471 SUCCESS 35/35. 48 BLOCKED의 원 ID와 실제 후속 책임 및 RA8 분리, 9/9 static PASS, 기존 67 대표 및 42 preflight PASS. 체크 5 소스 이관·검증 완료, 5/5 소스 수용, 실제 P9 NOT_RUN/운영 NOT_CERTIFIED. final head exact CI 및 통합 대기.

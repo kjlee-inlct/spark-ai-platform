@@ -136,3 +136,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-27 [3-F](../plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md) H3 상세를 별도 파일로 분리, 기존 원장의 최신 요약 및 관련 감사/계약 연결만 갱신.
 
 2026-12-27 [체크 5-A](../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 기존 상세 파일 갱신, 13개 JSON shard로 의미 원장 분리, 기존 상위 장문 원장은 최신 짧은 링크 갱신.
+
+2026-12-27 P2.3 [수용 범위 처분](../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md), [최종 평가](../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 상세 분리 및 상위 요약 갱신, 기존 역사 증거 보존.

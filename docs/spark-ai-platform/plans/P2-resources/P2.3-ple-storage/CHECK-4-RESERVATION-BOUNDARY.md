@@ -38,3 +38,5 @@ P2.2 D1~D5 HOLD, 33 MP BLOCKED(30 TEST_DEFERRED), frozen synthetic memory types/
 - 권고안(승인 전 제안): P2.2의 원본 최소 패치 수용/실제 미구현 분리 선례에 따라 P2.3의 현재 실제 legacy source 및 무부작용 경계만 종료 대상으로 명확히 재정의하고, 미구현 RL/PS-08 책임·실제 caller·권한 계약/최소 검증/필요한 후속 정정 등은 P2.4 준비 및 P3 acceptance로 연결. P2.4 RA 시험의 필수 항목 중 actual authority 의존 항목에 대한 별도 명시 처분 필요. P3 authority/실제 RL/PS-08을 PASS 또는 단순 P9 시험 보류로 승격하지 않으며, 선행 Source-only acceptance 기준 및 P3 착수 자체가 변경되므로 정책·계획의 명시적 처분 이후만 진행.
 - 대안: P2.2 실제 기존 consumer와 기존 lifecycle 구현을 추적한 선행 정정 PR/범위 재평가 후 P2.3 체크 4의 필요·책임·구현 순서를 다시 결정. 기존 HOLD 해제는 별도 명시 정책 처분 필요. 별도 synthetic reservation/authority를 만들어 순환을 우회하지 않는다.
 - 판정 조건: 사용자 승인 또는 명시적인 범위/순서 처분, actual caller 및 기존 코드 우선 검토, 영향받는 Task/ADR/소스·계약/시험의 합격 범위, P3/P5/P8 권한과 검증 소유권 명확화, 관련 필수 검증 및 exact CI. 승인 전 현재 체크 4/5 미완료 및 Merge 금지, P2.4/P3.1 TODO, 실제 동작/실기/P9 NOT_RUN.
+
+2026-12-27 최신 처분: [사용자 재개 지시 및 원본 수용 범위](SOURCE-SCOPE-DISPOSITION.md). 기존 preflight 42/42 PASS(54.616s, 격리 fake), 체크 4 소스 대조/인계 완료. 순환 착수 순서만 처분, 실제 권한 BLOCKED/P2.2 D1~D5 HOLD 불변; RL 전부 NOT_RUN. [최종 평가](FINAL-EVALUATION.md).

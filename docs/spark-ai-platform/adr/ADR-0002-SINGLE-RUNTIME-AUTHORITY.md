@@ -49,3 +49,5 @@ CD01~12별 목표 권한은 [제어권 지도](../audits/LANE-CONTRACT-MAP-P0.6-
 [Migration/rollback 설계](../plans/P0.6-lane-mapping/MIGRATION-ROLLBACK.md): MG00~08 개발·검증 순서, RC00~06 운영 전환 후보 게이트 및 복귀 조건. 이 ADR의 ACCEPTED_DESIGN 및 기존 승인/제약을 변경하지 않는다. 실제 전환 NOT_RUN.
 
 2026-12-20 누적 패치 적용: 단일 authority는 새 독립 executor/daemon을 추가하는 의미가 아니다. 기존 Cockpit Job/lock, systemd unit, launcher, proxy의 권한 경계를 먼저 매핑하고 정확 identity/공통 fence/terminal proof 등 실제 부족한 부분만 보강한다. 기존 직접 CLI는 운영 호환을 보존하고 신규 자동 orchestration 기능은 해당 권한 경계를 검증한 뒤에만 선택적으로 활성화한다. [정합화 근거](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 기존 안전 목표·별도 승인 유지.
+
+2026-12-27 순서 보강: [P2.3 원본 소스 수용 처분](../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md). 소스 증분 수용과 실제 단일 durable 권한을 분리하며 P2.4 이후 P3 실제 caller 기반 권한 검토를 유지. 기존 Runtime 단일 권한, fail-closed, HOLD/권리/승인 불변; 신규 독립 manager/실기/권한 활성화 승인 아님.

@@ -86,3 +86,5 @@ F01/F02/F11 [기능 추적](../../research/decisions/FEATURE-ADOPTION-MATRIX.md)
 [실제 입력 및 7 기준](P1-TO-P2-READINESS.md): 계획 PASS(보완 반영), 4/4 child·39 groups·22/22 legacy source pins, 원 위험/ID/기존 실패 보존. 실행 매니페스트 및 P2 시험 NOT_RUN; 실제 선행 통합 gate 이후만 착수.
 
 2026-12-27 실제 착수 검토: [P2.3 체크 4 순환 의존](P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md#2026-12-27-착수-순환-의존-검토) CHANGE_REQUIRED/BLOCKED. [5-B](P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md)의 7 SA 위험 원 그룹 링크 및 5 역사 pin 추가. P2.3 → P2.4 → P3.1 선행 통합 조건과 체크 4의 실제 P3.1 authority/P2.2 HOLD 충돌, 위 수용 요구 및 소유권은 명시적 범위·순서 처분 전 변경 없음. P2.4/P3.1 착수·Merge 금지, P9 NOT_RUN.
+
+2026-12-27 [P2.3 원본 수용 처분](P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): 앞선 순환 의존은 기존 source-only 수용 순서에 한정하여 명시 처분. actual 권한/48 BLOCKED 및 P2.2 HOLD·원 안전/시험 조건 유지. P2.4 RA 기존 제품/RA-08 필수 확인, 미구현 하위 원 RA BLOCKED/후속 책임. P3 READY는 actual P2.4 종료 평가·CI 이후.

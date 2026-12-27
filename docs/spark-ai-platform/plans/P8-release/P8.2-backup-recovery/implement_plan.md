@@ -82,3 +82,5 @@ P08-C03 / R01-DELTA-02: BR-02/10/12/14/15: missing/empty/corrupt source note, �
 
 ## 5R-2B4 구체 인계 (2026-12-18, 계획)
 [원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md): 기존 registry/cockpit protected deletion plan/guards, PLE and prior lane restore KEEP. exact owner+closed refs/hash/active/terminal, scoped backup manifest and actual restore proof separate, source archive≠device backup. Foreign/unknown/shared active 보호, new P3 generation; no delete/retry/restore without approval. BR28 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
+
+2026-12-27 [P2.3 소스 범위 처분/48 BLOCKED 원장](../../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): PS-04/06/07/RL-04 협력. actual artifact rollback/reader/authorized reclaim 및 재관측. 원본·참고 실제 caller 우선, 실제 기능/fixture/시험 아직 BLOCKED 또는 NOT_RUN, 권한/안전/기존 선행 착수 조건 불변.

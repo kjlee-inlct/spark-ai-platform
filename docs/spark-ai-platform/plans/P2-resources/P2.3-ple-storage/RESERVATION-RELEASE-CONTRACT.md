@@ -39,3 +39,5 @@ Proposed shared immutable interface in P2.2 admission_ports.py / P2.3 extensions
 2026-12-26 [체크 4 실제 원본 대조](CHECK-4-RESERVATION-BOUNDARY.md): 기존 bounded preflight/RO/diagnostic을 유지, P2.2 HOLD/P3 authority 미확정에서 신규 standalone ledger/CAS/evaluator 미구현 및 BLOCKED. [체크 5 예비 이관](CHECK-5-PS-RL-TRANSFER.md), 전체 P9 NOT_RUN.
 
 2026-12-27 [P2.3 체크 5-A](CHECK-5-PS-RL-TRANSFER.md) [PS/RL 인덱스](../../../../../tests/manifest/p9/p2.3-ps-rl-transfer.json): 13/77 의미 변형(43 P9.1/34 P9.2, 29 TEST_DEFERRED/48 BLOCKED), 역사 56 blob/67 representative method refs; 정적 7+대표 67 PASS, exact CI 대기. 원 572 그룹 및 P9 자체 134 불변. 전체 P9 NOT_RUN, 실제 FS/reader 및 P2.2/P3 authority와 RL 차단 유지. P2.3 3/5, 체크 4/5 미완료.
+
+2026-12-27 [범위 처분](SOURCE-SCOPE-DISPOSITION.md): P2.3 기존 소스 한정 수용, 미구현 P2 pure/실제 P3 single authority 포트는 후속 실제 소비 검토 시 결정. 48 BLOCKED, P2.2 HOLD 및 기존 전이·liability·안전 요구 불변, 실제 기능 미구현/NOT_RUN.

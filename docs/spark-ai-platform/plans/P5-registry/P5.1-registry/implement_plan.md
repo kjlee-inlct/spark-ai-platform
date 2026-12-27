@@ -67,3 +67,5 @@ IR18 planned groups. P9.1/2 full variants; P9.3 approved actual artifact/identit
 
 ## 5R-2B2 구체 인계 (2026-12-18, 계획)
 [원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B2-P5-REGISTRY.md): legacy recipes/lane registry/cache inventory KEEP; P1 provider exact resolve/get_by_digest·guard_revision 직접 재사용, durable immutable revision/alias CAS/provenance만 최소 추가. 22/29+9 유지, cache presence≠strict identity/READY. 원 IR18 및 회귀 유지. 실제 TODO, 선행 조건/기존 체크박스/수용 기준 불변.
+
+2026-12-27 [P2.3 소스 범위 처분/48 BLOCKED 원장](../../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): PS-03/04/07 및 PS/RL 협력. exact artifact/ref/reader/root, 실제 writer/cleanup 권한·retained allocation과 별개. 원본·참고 실제 caller 우선, 실제 기능/fixture/시험 아직 BLOCKED 또는 NOT_RUN, 권한/안전/기존 선행 착수 조건 불변.

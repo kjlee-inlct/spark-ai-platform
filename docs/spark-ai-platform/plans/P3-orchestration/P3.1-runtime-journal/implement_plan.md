@@ -69,3 +69,5 @@ P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/e
 2026-12-20 인계(아직 TODO): [P2.2 누적 패치 계약 정합화](../../P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 사용자의 Alzeo 누적 패치 목표에 따라 실제 caller/기존 기능·시험과 검증된 참고 코드 비교를 우선하고 이 계획의 기존 추상 타입/파일 후보를 독립 재개발 지시로 해석하지 않는다. 실제 차이만 기존 경로에 보강; 기존 ID/시험·안전·권리/의존성 유지. 실제 구현/브랜치 착수 금지.
 
 2026-12-27 선행 의존 재검토: [P2.3 체크 4 순환 의존](../../P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md#2026-12-27-착수-순환-의존-검토) CHANGE_REQUIRED/BLOCKED. P3.1 actual authority를 P2.3 체크 4가 요구하나 본 Task 선행 P2 전체 통합/READY 조건 미충족. 기존 단일 authority/소유권 및 수용 요구는 명시적 처분 전 유지, branch 미생성/TODO, P3 구현/실기/운영 미착수.
+
+2026-12-27 [P2.3 소스 범위 처분/48 BLOCKED 원장](../../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): RL-01/02/04 및 PS-08/RL-03/05 협력. 단일 durable CAS/settlement 및 P2.2 HOLD 실제 소비 검토, P2 전체 source-only 통합과 READY 후 착수. 원본·참고 실제 caller 우선, 실제 기능/fixture/시험 아직 BLOCKED 또는 NOT_RUN, 권한/안전/기존 선행 착수 조건 불변.

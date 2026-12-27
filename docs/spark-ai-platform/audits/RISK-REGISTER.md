@@ -162,3 +162,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-27 [P2.3 체크 5-A](../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) [PS/RL 인덱스](../../../tests/manifest/p9/p2.3-ps-rl-transfer.json): 13/77 의미 변형(43 P9.1/34 P9.2, 29 TEST_DEFERRED/48 BLOCKED), 역사 56 blob/67 representative method refs; 정적 7+대표 67 PASS, exact CI 대기. 원 572 그룹 및 P9 자체 134 불변. 전체 P9 NOT_RUN, 실제 FS/reader 및 P2.2/P3 authority와 RL 차단 유지. P2.3 3/5, 체크 4/5 미완료.
 
 2026-12-27 [P2.3 체크 5-B](../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md): SA02-F02 및 SA01-F13/F23/F24, SA02-F06/F07/F10의 PS/RL 원 그룹 mapping 보존; P3/P5/P8 실제 책임 유지. [권한 순환 의존](../plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md#2026-12-27-착수-순환-의존-검토) CHANGE_REQUIRED/BLOCKED, 위험 마감 아님.
+
+2026-12-27 [P2.3 최종 평가](../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 및 [수용 범위 처분](../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): D-P23-01~10 원본 source 해당 범위 및 관련 회귀 확인; D-P23-04/05/06 actual quota/reader/physical/TOCTOU, actual backend/whole manifest, P3 authority 및 48 BLOCKED 위험은 해소 아님. 원 위험/권리/후속 owner 유지, 신규 구현/운영 승인 아님.
