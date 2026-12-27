@@ -31,3 +31,9 @@
 SOURCE_ONLY 기존 caller의 좁은 경계 수용 후보. 실제 filesystem·운영 전체 시험 또는 PS/RL 합격이 아님. exact CI 및 코드 검토 전까지 체크 3 미체크(2/5). 체크 4는 P2.2 HOLD/P3 단일 authority 미확정으로 BLOCKED, 독립 신규 관리자·권한 발급 없음. 체크 5 variant manifest 준비는 독립 수행 가능하지만 최종 수용/merge는 미완료. 전체 P9 NOT_RUN, 운영 NOT_CERTIFIED, P2.4 TODO.
 
 문서 검사 최초 미추적 신규 상세 파일 때문에 link 누락 FAIL(17곳), staging 후 재실행 1501/1501 추적 경로 PASS. syntax 98개 PASS(기존 SyntaxWarning 1); staged diff check PASS.
+
+## exact 원격 수용 (2026-12-27)
+
+- [x] 최종 소스/시험/문서 제출 head `4399f92e74d116f22c03b21c3927bc33530d13d7`, tree `d93a23c50f5e93445feedd575b6510417643d766`, 원격 blob 22/22(소스 1+descendant 21) 및 독립 fetch/index 동일. 비강제 ref update, 원격 branch 및 PR head 일치, develop 28 ahead/0 behind, Alzeo baseline ancestor PASS, working tree clean. [PR #16](https://github.com/kjlee-inlct/spark-ai-platform/pull/16) Draft/mergeable true(수용 의미 아님).
+- [x] [CI 52030412223](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52030412223) SUCCESS, policy 160875248205 35/35 success, 선택 history-evidence 및 p03-runner-probe 2 SKIPPED. 기존 필수 source hold/Legacy/P1 및 disk/HF/H3 검사 통과. Clean local P1 acceptance 2/2 PASS, run 4671d83e58a242fea4342cfb4b721c77, assertions 4, 12 spies/0 attempts, Python 3.12.16, exact head/tree/base 동일.
+- [x] 기존 source-first 체크 3 수용: 최소 대표 회귀 및 actual caller 검토에 한해 SOURCE_VERIFIED + TEST_DEFERRED, 3/5. 3-F에서 D-P23-04 해당 legacy caller source defect 보완을 마무리; 위 PS-05~07 잔여 및 D-P23-05 actual reader/quota/physical/TOCTOU 보류. 기존 P2.2 D1~D5 HOLD, actual PLE/GPU/모델/서비스/삭제/운영 NOT_RUN/NOT_CERTIFIED. 4 authority BLOCKED, 5 variant manifest 독립 준비 가능하나 최종 이관 및 Merge 금지, P2.4 TODO. 전체 P9 NOT_RUN. receipt head CI 별도 확인.

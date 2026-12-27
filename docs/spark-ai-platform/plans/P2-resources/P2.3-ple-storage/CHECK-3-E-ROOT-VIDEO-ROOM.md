@@ -41,3 +41,5 @@
 - [ ] 체크 3 전체는 다음 3-F에 따라 재평가: H3 Image Switch 기존 installer의 실제 `hf_repo_bytes`(install-image-h3.sh L285~296)·encoder whole·64/63 GiB 경계를 대조. [기존 R01/R02/R03 검토](CHECK-3-D2B2-MULTIMODAL-CREDIT.md). H3 narrow source/pin 처분은 이번 root/Video 승인 밖; 다음 사용자 계속 범위 결정 후 최소 patch 및 regression. 기존 runtime cache rounding/physical claim 한계는 유지. 2/5, 체크 4 권한/5 최종 이관 미완료; Merge 금지. D1~D5 HOLD, P2.4 TODO. 이 기록은 성공한 소스 head에 대한 receipt로서 receipt head CI는 별도 확인한다.
 
 2026-12-27 [3-F](CHECK-3-F-H3-SWITCH-CREDIT.md): H3 Switch D-P23-04 unrelated/stale/alias credit 최소 보강, 127/127 PASS 로컬, exact Switch pin 및 원격 CI 대기. 실제 quota/physical/reader/authority/P9 미인증, P2.2 D1~D5 HOLD, 2/5 유지.
+
+2026-12-27 [3-F exact 수용](CHECK-3-F-H3-SWITCH-CREDIT.md) CI 52030412223 SUCCESS, 체크 3 기존 소스 SOURCE_VERIFIED + TEST_DEFERRED(3/5). D-P23-04 해당 caller 소스 보강 완료, D-P23-05 actual reader/quota/physical/TOCTOU 미검증. 체크 4 authority BLOCKED 및 5 variant/최종 수용 미완료, 전체 P9 NOT_RUN.
