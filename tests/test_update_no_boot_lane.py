@@ -180,7 +180,7 @@ class Update:
                            '"inspect "*) exit 1 ;; esac\n'
                            'case "$*" in *nvidia-smi*) echo "GPU 0: NVIDIA GB10" ;; esac\nexit 0\n'),
                 ("sudo", SAFE_SUDO), ("ss", "exit 0\n"), ("apt-get", "exit 1\n"),
-                ("df", 'echo " Avail"; echo "  900G"\n')):       # not the disk the suite runs on
+                ("df", 'echo " Avail"; if [ "$1" = -B1 ]; then echo "  966367641600"; else echo "  900G"; fi\n')):       # not the disk the suite runs on
             (stubs / name).write_text(f'#!/bin/bash\necho "{name} $*" >> "{self.calls_file}"\n' + body)
             (stubs / name).chmod(0o755)
         (stubs / "systemctl").write_text(SYSTEMCTL)

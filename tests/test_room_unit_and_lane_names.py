@@ -14,10 +14,12 @@ and check-pins.sh headed their pins "Kolibri lane", "Nemotron lane" and "Nemotro
 Run: python3 tests/test_room_unit_and_lane_names.py
 """
 import importlib.util
+import json
 import pathlib
 import re
 import unittest
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from test_ckpt_fetch import Box
 from layout import glob, where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
@@ -73,16 +75,49 @@ class ARoomMessageSaysGiB(unittest.TestCase):
 
     def test_the_scripts_still_have_their_room_messages(self):
         """The rule above passes on a script with no room message at all: these still have theirs, in GiB."""
-        for name, least in (("install.sh", 5), ("install-image.sh", 3), ("install-video.sh", 1), ("install-speech.sh", 1),
-                            ("vllm-lane.sh", 3), ("lanes.sh", 1), ("prepare-lane.sh", 1), ("switch-model.sh", 4)):
+        for name, least in (("install-speech.sh", 1),
+                            ("vllm-lane.sh", 3), ("lanes.sh", 1), ("prepare-lane.sh", 1), ("switch-model.sh", 3)):
             n = sum(len(re.findall(r"\bGiB (?:free|left under)\b", line)) for _, line in code_lines(REPO / where(name)))
             self.assertGreaterEqual(n, least, name)
+
+    def test_diffusion_installers_share_the_room_message(self):
+        # The messages moved to the original shared accounting helper; the actual callers
+        # and the actionable GiB message must both still be present.
+        self.assertIn('room_per_disk --setup "HF_CACHE or PLE_DIR"', (REPO / "install.sh").read_text())
+        self.assertIn('room_per_disk --setup "HF_HOME"', (REPO / "switch-model.sh").read_text())
+        for lane, variable in (("image", "IMAGE_LANE_DIR"), ("image-h3", "IMAGE_H3_LANE_DIR"),
+                               ("video", "VIDEO_LANE_DIR")):
+            text = (REPO / f"lanes/install-{lane}.sh").read_text()
+            self.assertIn(f'room_per_disk --setup "HF_CACHE or {variable}"', text)
+        helper = (REPO / "lanes/lanes.sh").read_text()
+        self.assertIn('GiB free on the disk of ${at[$dev]}', helper)
+        self.assertIn('this lane needs about ${need[$dev]} GiB there', helper)
+        self.assertIn('point $setup_paths at a bigger disk', helper)
 
     def test_the_fetch_says_gib_of_the_free_side_and_gb_of_the_need(self):
         """ckpt-fetch.py is handed df -BG's figure (--free-gb) and a need in GB of 10^9 bytes (--need-gb), which
         its room() compares in bytes: each side is said in its own unit."""
         text = (REPO / "lanes/ckpt-fetch.py").read_text()
-        self.assertIn('f"{free_gb} GiB free in the cache, and {repo} needs about {-(-rest // 10**9)} GB more: "', text)
+        # Exercise the actual message rather than pin a local variable name.
+        # Explicit free GiB, measured bytes with partially sized metadata, and fully
+        # sized revision must all preserve free GiB vs decimal missing GB.
+        for metadata, measured in ((None, False), (False, True), (True, True)):
+            with self.subTest(metadata=metadata, measured=measured):
+                b = Box(cached=False)
+                if metadata is not None:
+                    files = [["model.safetensors", "a" * 64, 2_500_000_001]]
+                    if not metadata:
+                        files.append(["config.json", "b" * 40, None])
+                    b.env["FAKE_TREE"] = json.dumps(files)
+                args = ["--offline-first", "--need-gb", "3"]
+                if measured:
+                    b.env["FAKE_FREE"] = str(2**30 + 123)
+                else:
+                    args += ["--free-gb", "1"]
+                rc, out, err, calls = b.run(*args)
+                self.assertNotEqual(rc, 0, out)
+                self.assertIn("1 GiB free in the cache, and org/model needs about 3 GB more: free some space first", err)
+                self.assertEqual([c["local"] for c in calls], [True])
         self.assertNotIn("GB free in the cache", text.replace("GiB free in the cache", ""))
 
 

@@ -19,25 +19,21 @@ class ADfThatFailsSaysSo(unittest.TestCase):
     """A df that fails under pipefail ended the install at its own line, and the
     "found unknown GiB" message written for exactly that case never showed."""
 
-    def run_lines(self, *lines):
-        d = pathlib.Path(tempfile.mkdtemp(prefix="df-fail-"))
-        (d / "df").write_text("#!/bin/sh\necho 'df: cannot reach it' >&2\nexit 1\n")
-        (d / "df").chmod(0o755)
-        script = ("set -euo pipefail\ndie(){ echo \"DIE: $*\"; exit 1; }\n"
-                  f'HF_CACHE="{d}"; NEED_GB=45; DOCKER_ROOT="{d}"; DOCKER_NEED_GB=40; IMG_LABEL=img\n'
-                  + "\n".join(lines) + "\n")
-        r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30,
-                           env={"PATH": f"{d}:/usr/bin:/bin"})
-        return r.stdout + r.stderr
-
     def test_the_hf_cache_disk(self):
-        out = self.run_lines(line("FREE_DISK_GB="), line('[ -n "$FREE_DISK_GB" ]'))
-        self.assertIn("DIE: Need ~45 GiB free", out)
-        self.assertIn("found unknown GiB", out)
+        from test_install_disk_need import cache, run
+        root = cache(pathlib.Path(tempfile.mkdtemp(prefix="df-fail-")), 0)
+        need, out = run("27b", root, raw_df='echo Avail; case "$*" in *docker*) echo 107374182400;; *) exit 1;; esac')
+        self.assertIsNone(need, out)
+        self.assertIn("unknown GiB free", out)
+        self.assertIn("needs about 45 GiB", out)
 
     def test_the_docker_disk(self):
-        out = self.run_lines(line("DOCKER_FREE_GB="), line('[ "${DOCKER_FREE_GB:-0}"'))
-        self.assertIn("DIE: Need ~40 GiB free on", out)
+        from test_install_disk_need import cache, run
+        root = cache(pathlib.Path(tempfile.mkdtemp(prefix="df-fail-")), 0)
+        need, out = run("27b", root, raw_df='echo Avail; case "$*" in *docker*) exit 1;; *) echo 107374182400;; esac')
+        self.assertIsNone(need, out)
+        self.assertIn("unknown GiB free", out)
+        self.assertIn("needs about 54 GiB", out)
 
 
 class TheDownloadHintNamesTheDraftPin(unittest.TestCase):
@@ -259,41 +255,36 @@ class TheSummarySaysWhatBecameOfEachOtherLane(unittest.TestCase):
 
 class OneDiskForBoth(unittest.TestCase):
     """HF_CACHE and Docker's root on one disk, as on a stock box: the needs add up there."""
-    START = TEXT.index('HF_DEV="$(stat -L -c %d "$HF_CACHE"')
-    BLOCK = TEXT[START:TEXT.index("\nfi\n", START) + 4]
-
     def run_block(self, same_disk, free):
-        d = pathlib.Path(tempfile.mkdtemp(prefix="one-disk-"))
-        (d / "hf").mkdir()
-        other = pathlib.Path("/dev/shm") if not same_disk else d / "docker"
-        other.mkdir(exist_ok=True)
-        script = ("set -euo pipefail\ndie(){ echo \"DIE: $*\"; exit 1; }\n"
-                  f'HF_CACHE="{d}/hf"; DOCKER_ROOT="{other}"; NEED_GB=45; DOCKER_NEED_GB=40; IMG_LABEL=img; '
-                  f"FREE_DISK_GB={free}\n" + self.BLOCK + "\necho FITS\n")
-        r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30)
-        return r.stdout
+        from test_install_disk_need import cache, run
+        root = cache(pathlib.Path(tempfile.mkdtemp(prefix="one-disk-")), 0)
+        return run("27b", root, free_gb=free, same_device=same_disk)[1]
 
     def test_the_sum_is_asked_on_one_disk(self):
-        self.assertIn("DIE: Need ~85 GiB free on the disk that holds both", self.run_block(True, 60))
-        self.assertIn("FITS", self.run_block(True, 90))
+        self.assertIn("needs about 99 GiB there", self.run_block(True, 60))
+        self.assertIn("NEED=45", self.run_block(True, 99))
 
     def test_two_disks_are_left_to_their_own_checks(self):
-        self.assertIn("FITS", self.run_block(False, 60))
+        self.assertIn("NEED=45", self.run_block(False, 60))
 
     def test_a_cache_linked_to_another_disk_is_on_that_disk(self):
-        # ~/.cache/huggingface a symlink to an SSD, Docker on the home disk (the reference box
-        # since 2026-10-13): the link's own device is the home disk's, and the two needs were
-        # summed against the SSD's free space (found in review, 2026-10-14)
+        # Exercise the actual root accounting call with a real symlink and a
+        # synthetic free-byte observation; no real free-space dependency.
         d = pathlib.Path(tempfile.mkdtemp(prefix="one-disk-link-"))
         ssd = pathlib.Path(tempfile.mkdtemp(dir="/dev/shm", prefix="ssd-"))
         self.addCleanup(__import__("shutil").rmtree, ssd, True)
         (d / "docker").mkdir()
         (d / "hf").symlink_to(ssd)
-        script = ("set -euo pipefail\ndie(){ echo \"DIE: $*\"; exit 1; }\n"
-                  f'HF_CACHE="{d}/hf"; DOCKER_ROOT="{d}/docker"; NEED_GB=45; DOCKER_NEED_GB=40; IMG_LABEL=img; '
-                  "FREE_DISK_GB=60\n" + self.BLOCK + "\necho FITS\n")
-        out = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30).stdout
-        self.assertIn("FITS", out)
+        (d / "df").write_text("#!/bin/sh\necho Avail; echo 64424509440\n")
+        (d / "df").chmod(0o755)
+        start = TEXT.index('room_per_disk --setup "HF_CACHE or PLE_DIR"')
+        block = TEXT[start:TEXT.index("# Informational display only", start)]
+        script = (f'PATH="{d}:$PATH"\nset -euo pipefail\ndie(){{ echo "DIE: $*"; exit 1; }}\n. "{REPO}/lanes/lanes.sh"\n'
+                  f'HF_CACHE="{d}/hf"; PLE_DIR="{d}"; PLE_NEED_GB=0; DOCKER_ROOT="{d}/docker"; NEED_GB=45; DOCKER_NEED_GB=54; IMG_LABEL=img\n'
+                  + block + "\necho FITS\n")
+        out = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("FITS", out.stdout)
 
 
 

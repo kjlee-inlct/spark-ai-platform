@@ -523,7 +523,7 @@ class TheSwitch(unittest.TestCase):
                              'case "$*" in "is-enabled --quiet qwen38-sglang.service") exit 0 ;; esac\n'
                              'case "$1" in is-enabled|is-active|list-unit-files) exit 1 ;; esac\nexit 0',
                 "sudo": f'echo "sudo $*" >> "{self.log}"\nexec "$@"',
-                "df": "echo Avail; echo 500G"}
+                "df": "echo Avail; if [ \"$1\" = -B1 ]; then echo 536870912000; else echo 500G; fi"}
         for name, body in stub.items():
             (self.bin / name).write_text("#!/bin/bash\n" + body + "\n")
             (self.bin / name).chmod(0o755)

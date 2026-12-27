@@ -47,6 +47,7 @@ import pathlib
 import pwd
 import re
 import shutil
+import stat
 import sys
 
 BLOB = re.compile(r"^[0-9a-f]{64}$")
@@ -58,19 +59,96 @@ OURS = ".qwen38-ple-copies"
 PLAIN = re.compile(r"/[A-Za-z0-9._/+@-]*")
 
 
-def table_files(snapshot: pathlib.Path) -> list[tuple[str, pathlib.Path]]:
-    """(the file's path in the snapshot, its blob), for every file holding a tensor of the table."""
-    index = snapshot / "model.safetensors.index.json"
-    weight_map = json.loads(index.read_text())["weight_map"]
+def repository_dir(cache: pathlib.Path, repo: str) -> pathlib.Path:
+    if not re.fullmatch(r"[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)?", repo) or any(
+            part in (".", "..") for part in repo.split("/")):
+        raise SystemExit(f"{repo!r} is not a repository name")
+    return cache / "hub" / ("models--" + repo.replace("/", "--"))
+
+
+def snapshot_dir(repo_dir: pathlib.Path, rev: str) -> pathlib.Path:
+    if not re.fullmatch(r"[A-Za-z0-9._+-]+", rev) or rev in (".", ".."):
+        raise SystemExit(f"{rev!r} is not a snapshot revision")
+    return repo_dir / "snapshots" / rev
+
+
+def snapshot_blob(snapshot: pathlib.Path, name: str, *, index=False, expected_sha=None) -> pathlib.Path | None:
+    """Read only the repository's own blob identity, allowing its shared-store backing file.
+
+    An entire repository can be a link to another disk. Resolve that root first, but keep
+    the repository blob basename (the Hub's hash), not the shared store's physical name.
+    Missing files have no blob; invalid paths are errors, not missing downloads.
+    """
+    if (not isinstance(name, str) or any(part in ("", ".", "..") for part in name.split("/"))
+            or "\\" in name or "\x00" in name):
+        raise SystemExit(f"{name!r} is not a snapshot relative path")
+    repo_dir = snapshot.parent.parent
+    repo_root = repo_dir.resolve()
+    root = repo_root / "snapshots" / snapshot.name
+    own = repo_root / "blobs"
+    if (repo_dir / "blobs").resolve() != own:
+        raise SystemExit(f"{repo_dir / 'blobs'} is outside its repository blob scope")
+    if snapshot.resolve() != root:
+        raise SystemExit(f"{snapshot} is outside its repository snapshot scope")
+    link = snapshot / name
+    if not link.parent.resolve().is_relative_to(root):
+        raise SystemExit(f"{link} is outside its snapshot relative path scope")
+    try:
+        entry = link.lstat()
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISLNK(entry.st_mode):
+        if index and stat.S_ISREG(entry.st_mode):  # unlike a shard
+            return link
+        raise SystemExit(f"{link} does not name a repository blob")
+    # Like registry._hop, look at the first link before resolving the blob itself.
+    hop = link.parent.resolve() / os.readlink(link)
+    allowed = re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", hop.name) if index else BLOB.fullmatch(hop.name)
+    if not allowed or hop.parent.resolve() != own:
+        raise SystemExit(f"{link} does not name a repository blob")
+    blob = own / hop.name
+    if expected_sha and blob.name != expected_sha:
+        raise SystemExit(f"{link} does not match the pinned sha256 {expected_sha}: fetch it again")
+    real = blob.resolve()
+    if real != blob:
+        shared = (repo_dir.parent / "blobs").resolve()
+        # Alzeo's shared store: hub/blobs/<two hex>/<hash>. Its hash may differ from
+        # the repository's SHA. The first hop above is the logical copy/mount identity.
+        if (real.parent.parent != shared or not re.fullmatch(r"[0-9a-f]{2}", real.parent.name)
+                or not BLOB.fullmatch(real.name)):
+            raise SystemExit(f"{blob} does not resolve within its repository or shared store")
+    try:
+        target = blob.stat()
+        reached = link.stat()
+    except FileNotFoundError:
+        return None
+    if (not stat.S_ISREG(target.st_mode) or target.st_size <= 0
+            or (target.st_dev, target.st_ino) != (reached.st_dev, reached.st_ino)):
+        raise SystemExit(f"{link} does not reach its repository blob file")
+    return blob
+
+
+def table_files(snapshot: pathlib.Path, *, quiet_missing_index=False) -> list[tuple[str, pathlib.Path]]:
+    """(the file's path in the snapshot, its repository blob), for each table shard."""
+    index = snapshot_blob(snapshot, "model.safetensors.index.json", index=True)
+    if index is None:
+        if not quiet_missing_index:
+            print(f"no snapshot at {snapshot}: fetch the checkpoint first", file=sys.stderr)
+        sys.exit(2)
+    try:
+        weight_map = json.loads(index.read_text())["weight_map"]
+        if not isinstance(weight_map, dict) or any(not isinstance(f, str) for f in weight_map.values()):
+            raise ValueError("invalid weight_map")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(f"{index} has an invalid weight_map: {e}") from None
     names = sorted({f for t, f in weight_map.items() if ".ngram_embedding." in t})
     if not names:
         raise SystemExit(f"{index} names no n-gram table: is this the FP4-Local checkpoint?")
     out = []
     for name in names:
-        link = snapshot / name
-        blob = link.resolve()
-        if not blob.is_file() or not BLOB.match(blob.name):
-            print(f"{link} is not in the cache as a blob: fetch the checkpoint first", file=sys.stderr)
+        blob = snapshot_blob(snapshot, name)
+        if blob is None:
+            print(f"{snapshot / name} is not in the cache as a blob: fetch the checkpoint first", file=sys.stderr)
             sys.exit(2)
         out.append((name, blob))
     return out
@@ -82,42 +160,111 @@ def where(args, blobs_dir: pathlib.Path) -> pathlib.Path | None:
         return None
     if args.dir:
         folder = pathlib.Path(args.dir)
-        if not PLAIN.fullmatch(args.dir):
-            raise SystemExit(f"FLASH_LOCAL_PLE_DIR={args.dir}: the lane's unit cannot carry that path. Use an absolute"
-                             " path of letters, digits and . _ / + @ - only, as for HF_CACHE.")
-        # inside the cache, the copies would be the cache's own files (its blobs folder), or files the
-        # Hub's tools take for the cache's
-        cache = pathlib.Path(args.hf_cache).resolve()
-        if folder.resolve() == cache or cache in folder.resolve().parents:
-            raise SystemExit(f"FLASH_LOCAL_PLE_DIR={args.dir} is inside the Hugging Face cache ({args.hf_cache}):"
-                             " the copies go in a folder outside it, or FLASH_LOCAL_PLE_DIR=none reads the table"
-                             " where the cache is")
-        return folder
-    if os.stat(blobs_dir).st_dev == os.stat(args.home).st_dev:
+    else:
+        if os.stat(blobs_dir).st_dev == os.stat(args.home).st_dev:
+            return None
+        folder = pathlib.Path(args.home) / "flash-local-ple"
+    # The default folder is also a folder used for copies, and may be a symlink.
+    # Apply the same unit-path and cache boundary checks to both choices.
+    if not PLAIN.fullmatch(args.dir or str(folder)):
+        raise SystemExit(f"FLASH_LOCAL_PLE_DIR={folder}: the lane's unit cannot carry that path. Use an absolute"
+                         " path of letters, digits and . _ / + @ - only, as for HF_CACHE.")
+    cache_path = pathlib.Path(os.path.abspath(args.hf_cache))
+    cache = cache_path.resolve()
+    roots = [cache, (cache_path / "hub" / "blobs").resolve()]
+    # An explicitly relocated repository is still cache data, not a copy folder.
+    if getattr(args, "repo", None):
+        roots.append(repository_dir(cache_path, args.repo).resolve())
+    if getattr(args, "replace", None):
+        roots.append(repository_dir(cache_path, args.replace[1]).resolve())
+    resolved = folder.resolve()
+    lexical = pathlib.Path(os.path.abspath(folder))
+    if lexical.is_relative_to(cache_path) or any(
+            lexical.is_relative_to(root) or resolved.is_relative_to(root) for root in roots):
+        raise SystemExit(f"FLASH_LOCAL_PLE_DIR={folder} is inside the Hugging Face cache ({args.hf_cache}):"
+                         " the copies go in a folder outside it, or FLASH_LOCAL_PLE_DIR=none reads the table"
+                         " where the cache is")
+    return folder
+
+
+def check_slot(path: pathlib.Path, *, owner=False, directory_ok=False):
+    """A copy/manifest slot is a regular file, not an alias to someone else's file."""
+    try:
+        st = path.lstat()
+    except FileNotFoundError:
         return None
-    return pathlib.Path(args.home) / "flash-local-ple"
+    if directory_ok and stat.S_ISDIR(st.st_mode):
+        return None  # Docker may have made a directory for a missing copy
+    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or (owner and st.st_uid != os.getuid()):
+        raise SystemExit(f"{path} is not a regular, single-link copy/manifest file owned as required")
+    return st
+
+
+def open_owned(path: pathlib.Path, *, write=False):
+    """Open without following a final symlink or truncating before the fd is checked."""
+    flags = os.O_NOFOLLOW | os.O_NONBLOCK
+    flags |= (os.O_RDWR | os.O_CREAT) if write else os.O_RDONLY
+    try:
+        fd = os.open(path, flags, 0o666)
+    except FileNotFoundError:
+        if not write:
+            return None
+        raise
+    except OSError as e:
+        raise SystemExit(f"{path} could not be opened safely: {e.strerror}") from None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or st.st_uid != os.getuid():
+            raise SystemExit(f"{path} is not a regular, single-link file owned by this user")
+        f = os.fdopen(fd, "r+b" if write else "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+    return f
+
+
+def check_open_slot(path: pathlib.Path, f) -> None:
+    current = check_slot(path, owner=True)
+    opened = os.fstat(f.fileno())
+    if current is None or (current.st_dev, current.st_ino) != (opened.st_dev, opened.st_ino):
+        raise SystemExit(f"{path} changed while it was open")
 
 
 def kept(folder: pathlib.Path) -> set[str]:
     """The names of the copies this tool keeps in the folder."""
-    try:
-        return {n for n in (folder / OURS).read_text().split() if BLOB.match(n)}
-    except OSError:
+    f = open_owned(folder / OURS)
+    if f is None:
         return set()
+    with f:
+        try:
+            names = f.read().decode("utf-8").split()
+        except UnicodeError:
+            raise SystemExit(f"{folder / OURS} is not a valid copy list") from None
+        check_open_slot(folder / OURS, f)
+        return {n for n in names if BLOB.fullmatch(n)}
 
 
 def keep_list(folder: pathlib.Path, names: set[str]) -> None:
     part = folder / (OURS + ".part")
-    part.write_text("".join(n + "\n" for n in sorted(names)))
-    part.rename(folder / OURS)
+    with open_owned(part, write=True) as f:
+        f.truncate(0)
+        f.write("".join(n + "\n" for n in sorted(names)).encode("utf-8"))
+        f.flush()
+        check_open_slot(part, f)
+        check_slot(folder / OURS, owner=True)
+        part.rename(folder / OURS)
+
+
+def file_sha256(f) -> str:
+    h = hashlib.sha256()
+    for chunk in iter(lambda: f.read(1 << 24), b""):
+        h.update(chunk)
+    return h.hexdigest()
 
 
 def sha256(path: pathlib.Path) -> str:
-    h = hashlib.sha256()
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 24), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        return file_sha256(f)
 
 
 def existing(path: pathlib.Path) -> pathlib.Path:
@@ -131,7 +278,10 @@ def whole_copy(copy: pathlib.Path, blob: pathlib.Path) -> bool:
     check refuses at every start, or one cut short, was taken for there and mounted (found in
     review, 2026-10-20); its sha256 is the copy's own check, too slow for a mount line."""
     try:
-        return copy.is_file() and copy.stat().st_size == blob.stat().st_size
+        st = check_slot(copy, directory_ok=True)
+        source = blob.stat()
+        return (st is not None and stat.S_ISREG(source.st_mode)
+                and source.st_size > 0 and st.st_size == source.st_size)
     except OSError:
         return False
 
@@ -171,23 +321,18 @@ def replacement(args):
     rblob, rrepo, rrev, rfile = args.replace
     if not BLOB.fullmatch(rblob):
         raise SystemExit(f"--replace: {rblob} is not a blob name (64 hexadecimal characters)")
-    rdir = pathlib.Path(args.hf_cache) / "hub" / ("models--" + rrepo.replace("/", "--"))
-    link = rdir / "snapshots" / rrev / rfile
-    if not link.is_file():
+    rdir = repository_dir(pathlib.Path(args.hf_cache), rrepo)
+    snapshot = snapshot_dir(rdir, rrev)
+    blob = snapshot_blob(snapshot, rfile, expected_sha=args.replace_sha256)
+    if blob is None:
         if args.replace_sha256 and args.action in ("mounts", "named"):
-            # not fetched yet, its sha256 pinned (--replace-sha256): where its Load puts it, the blob the Hub's cache
-            # names by that sha256. An update renders the unit before it (--units-only): rendered without it, the unit
-            # lacked nothing, and the update went on to the install whole and downloaded its 4.86 GB (proof of v1.61.0
-            # on the reference box, 2026-12-03, against the rule that an update downloads nothing large); named, the new unit lacks it
-            # (lanes.sh's unit_needs) and waits for the Load, which fetches it (mounts refuses: a copy is missing)
+            # Not fetched yet, its sha256 pinned (--replace-sha256): the unit names where its next Load
+            # puts the file. An update renders the unit before it (--units-only); without that mount,
+            # the unit lacked nothing and the update downloaded its 4.86 GB (proof of v1.61.0,
+            # 2026-12-03, against the rule that an update downloads nothing large).
             return rblob, rdir, (rdir / "blobs").resolve() / args.replace_sha256
         print(f"no {rfile} of {rrepo} @ {rrev[:12]} in {args.hf_cache}: fetch it first", file=sys.stderr)
         sys.exit(2)
-    blob = link.resolve()
-    # the cache may be reached through a link (on another disk: ~/.cache/huggingface -> /mnt/ssd/huggingface):
-    # the blob resolves past it, so the folder it must be in is resolved too (proof of v1.61.0, 2026-12-03)
-    if not blob.is_file() or not BLOB.fullmatch(blob.name) or (rdir / "blobs").resolve() not in blob.parents:
-        raise SystemExit(f"{link} does not resolve to a blob of {rrepo}'s cache: fetch it again")
     return rblob, rdir, blob
 
 
@@ -200,12 +345,13 @@ def room(args, repo_dir: pathlib.Path) -> None:
         print("the table is read where the cache is: no copy to make room for")
         return
     need = args.need_gb * 10 ** 9
-    snapshot = repo_dir / "snapshots" / args.rev
-    if (snapshot / "model.safetensors.index.json").is_file():
-        try:
-            need = sum(b.stat().st_size for _, b in table_files(snapshot) if not whole_copy(folder / b.name, b))
-        except SystemExit:
-            pass              # not whole yet: the table's size, as before the download
+    snapshot = snapshot_dir(repo_dir, args.rev)
+    try:
+        need = sum(b.stat().st_size for _, b in table_files(snapshot, quiet_missing_index=True) if not whole_copy(folder / b.name, b))
+    except SystemExit as e:
+        if e.code != 2:
+            raise
+        # Not downloaded yet: use the supplied estimate, not an invalid path as absence.
     free = shutil.disk_usage(existing(folder)).free
     if free < need + (1 << 30):
         raise SystemExit(f"{free // 10 ** 9} GB free under {folder}, and the copies of the n-gram table need about"
@@ -225,7 +371,7 @@ def main() -> None:
     ap.add_argument("--replace", nargs=4, metavar=("BLOB", "REPO", "REV", "FILE"), default=None,
                     help="serve another repository's FILE over the checkpoint's blob BLOB")
     ap.add_argument("--replace-sha256", default=None, metavar="SHA256",
-                    help="with --replace, FILE's pinned sha256: before it is fetched, mounts and named name where it goes")
+                    help="with --replace, FILE's pinned sha256: check its blob name; before fetch, mounts and named name where it goes")
     ap.add_argument("--need-gb", type=int, default=0)
     ap.add_argument("action", choices=("plan", "copy", "mounts", "named", "check", "room"))
     args = ap.parse_args()
@@ -233,7 +379,8 @@ def main() -> None:
         raise SystemExit(f"--replace: {args.replace[0]} is not a blob name (64 hexadecimal characters)")
     if args.replace_sha256 and (not args.replace or not BLOB.fullmatch(args.replace_sha256)):
         raise SystemExit("--replace-sha256 takes the 64 hexadecimal characters of --replace's FILE, with --replace")
-    repo_dir = pathlib.Path(args.hf_cache) / "hub" / ("models--" + args.repo.replace("/", "--"))
+    repo_dir = repository_dir(pathlib.Path(args.hf_cache), args.repo)
+    snapshot = snapshot_dir(repo_dir, args.rev)
     if args.action == "check":
         # the folder chosen, refused before the installer keeps it for the runs after; no checkpoint needed
         if args.dir and args.dir != "none":
@@ -242,13 +389,10 @@ def main() -> None:
     if args.action == "room":
         room(args, repo_dir)
         return
-    snapshot = repo_dir / "snapshots" / args.rev
-    if not (snapshot / "model.safetensors.index.json").is_file():
-        print(f"no snapshot of {args.repo} @ {args.rev[:12]} in {args.hf_cache}: fetch the checkpoint first",
-              file=sys.stderr)
-        sys.exit(2)
     files = table_files(snapshot)
     rep = replacement(args)
+    if rep and not any(b.name == rep[0] for _, b in files):
+        raise SystemExit(f"--replace: {rep[0]} is not a selected table blob")
     # (the blob mounted over, the blob served for it): the replaced one is the other repository's file
     serving = [(b, rep[2]) if rep and b.name == rep[0] else (b, b) for _, b in files]
     folder = where(args, repo_dir / "blobs")
@@ -276,11 +420,23 @@ def main() -> None:
         print(" ".join(f"-v {folder / src.name}:{mount}/{tgt.name}:ro" for tgt, src in serving))
         return
     if folder is None:
+        # Verify the replacement's content even with no copy. An explicit recipe
+        # pin was checked against its logical blob name by replacement(); legacy
+        # callers without it get content-vs-blob verification, not recipe identity.
+        # Mount/named are intentionally render-only; no large hash there.
+        if rep and sha256(rep[2]) != rep[2].name:
+            raise SystemExit(f"the in-place replacement {rep[2]} does not match its sha256: fetch it again")
         print(f"the table is read in place, from {repo_dir / 'blobs'}: no copy")
         return
     writable_folder(folder)
     keep = {src.name for _, src in serving}
     ours = kept(folder)
+    # Check every existing slot before changing even the manifest. An interrupted regular
+    # .part can be rewritten; a link, shared inode or foreign file cannot.
+    check_slot(folder / (OURS + ".part"), owner=True)
+    for sha in keep | ours:
+        check_slot(folder / sha, owner=True, directory_ok=True)
+        check_slot(folder / (sha + ".part"), owner=True)
     for (name, _), (_, src) in zip(files, serving):
         dest = folder / src.name
         # A start of v1.37.0 with this copy missing made Docker create a folder in its place, owned by
@@ -302,25 +458,39 @@ def main() -> None:
         keep_list(folder, ours)
         # a copy already there is checked again (15 s for the seven on the reference box): one that
         # changed since would feed the model wrong embeddings without a single error
-        if dest.is_file() and dest.stat().st_size == src.stat().st_size and sha256(dest) == src.name:
-            continue
+        current = open_owned(dest)
+        if current is not None:
+            with current:
+                matches = (os.fstat(current.fileno()).st_size == src.stat().st_size
+                           and file_sha256(current) == src.name)
+                check_open_slot(dest, current)
+            if matches:
+                continue
         part = folder / (src.name + ".part")
         free = shutil.disk_usage(folder).free
         if free < src.stat().st_size + (1 << 30):
             raise SystemExit(f"{free // 10**9} GB free under {folder}, {name} needs {src.stat().st_size // 10**9 + 1} GB:"
                              " free some space, or set FLASH_LOCAL_PLE_DIR")
         print(f"copying {name} ({src.stat().st_size / 10**9:.1f} GB) into {folder}", flush=True)
-        shutil.copyfile(src, part)
-        # on the disk before it takes its name, the folder's entry too: a power cut (this box has had
-        # them) could leave a renamed copy empty or cut short, which a start then read (found in
-        # review, 2026-10-20)
-        with open(part, "rb") as f:
+        # Write and verify the same checked descriptor. A fixed .part may be from an
+        # interrupted copy, but never follow an alias or truncate a shared inode.
+        with open_owned(part, write=True) as f:
+            f.truncate(0)
+            with src.open("rb") as source:
+                shutil.copyfileobj(source, f, length=1 << 24)
+            # on the disk before it takes its name, the folder's entry too: a power cut
+            # could leave a renamed copy empty or cut short (review, 2026-10-20)
+            f.flush()
             os.fsync(f.fileno())
-        if sha256(part) != src.name:
-            part.unlink()
-            raise SystemExit(f"the copy of {name} does not match its sha256: the cache's file may be damaged"
-                             " (fetch it again), or the disk of the copy is failing")
-        part.rename(dest)
+            f.seek(0)
+            matches = file_sha256(f) == src.name
+            check_open_slot(part, f)
+            if not matches:
+                part.unlink()
+                raise SystemExit(f"the copy of {name} does not match its sha256: the cache's file may be damaged"
+                                 " (fetch it again), or the disk of the copy is failing")
+            check_slot(dest, owner=True)
+            part.rename(dest)
         fd = os.open(folder, os.O_RDONLY)
         try:
             os.fsync(fd)
@@ -328,7 +498,7 @@ def main() -> None:
             os.close(fd)
     for stale in sorted(ours - keep):
         for p in (folder / stale, folder / (stale + ".part")):
-            if p.is_file():
+            if check_slot(p, owner=True, directory_ok=True) is not None:
                 p.unlink()
                 print(f"removed {p.name[:12]}..., a copy no file of this table names any more")
     keep_list(folder, keep)

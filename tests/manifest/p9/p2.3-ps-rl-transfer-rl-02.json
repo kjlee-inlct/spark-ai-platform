@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.3_PS_RL_TRANSFER_SHARD",
+  "source_commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+  "source_tree": "39a507de5bc3d577b96e2acc7a224f9f1ee5de7a",
+  "index_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.3",
+      "original_group_id": "RL-02",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "8709354e2353b8b12868c91b5609ef0d83e3f4e1",
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "line": 57
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "655378cee171114ffc274f41eb94bf3aa6ce64a0",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P9-validation/TRANSFER-GROUPS-P1-P4.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "535e645596fc65b5e368e131dce1a6ac7e86e9e7",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        }
+      ],
+      "original_spec_row": "| RL-02 | pending/active/releasing/blocked/released, no expiry credit, reconciliation/restart and failed side effects | timeout/crash retains liability |",
+      "requirement_refs": [
+        "RL-02",
+        "RESERVATION-RELEASE-CONTRACT",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F02",
+        "SA04-F09",
+        "SA05-F04",
+        "SA02-F02",
+        "SA01-F13",
+        "SA01-F23",
+        "SA01-F24",
+        "SA02-F06",
+        "SA02-F07",
+        "SA02-F10"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02/B03 G7 BLOCKED",
+        "No new external adoption"
+      ],
+      "implementation_source_refs": [
+        {
+          "path": "lanes/engine-preflight.sh",
+          "git_blob_sha": "0c094bf43729ae76a727399c3b5fa450aec2233d",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        },
+        {
+          "path": "dashboard/lifecycle.py",
+          "git_blob_sha": "2961937f14f705d81efedcb80027a41c24d34a10",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        }
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "tests/test_engine_preflight.py",
+          "git_blob_sha": "1254fbaab0b05cd3034989e4481d7a7c75f08f9f",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/unit/test_resource_ownership.py",
+          "git_blob_sha": "4b3c9923378e9cfe06c620f1f27ad8a32352b2bd",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "source_acceptance_refs": [
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md"
+      ],
+      "variants": [
+        {
+          "variant_id": "rl-02-pending-active",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "PENDING becomes ACTIVE only on exact owned prepare/start evidence; active is not ready.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P3.1 durable journal and P3.2 lifecycle evidence absent.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P3.1 durable journal and P3.2 lifecycle evidence absent."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "rl-02-pending-active-to-releasing",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Cancel, failed start or exact stop transitions to releasing and retains liability without cleanup credit.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P3.1 durable reservation lifecycle absent.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P3.1 durable reservation lifecycle absent."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "rl-02-blocked-held-timeout-crash-expiry",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Crash, expiry, timeout, unknown side effect preserve liability BLOCKED_HELD; no TTL auto-release.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P3.1 recovery journal and P8 approved recovery.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P3.1 recovery journal and P8 approved recovery.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "rl-02-reconcile-restart",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "After restart ambiguous external results stay held until authorized fresh reconcile; bounded retry only, no guessed cleanup.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P3.1/P8 exact observation and journal reconciliation.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P3.1/P8 exact observation and journal reconciliation.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "rl-02-released-replay",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Release only on exact settled evidence and same receipt replays without double credit; wrong key/revision rejects.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P3.1 atomic release and P2.2/P2.3 settlement absent.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P3.1 atomic release and P2.2/P2.3 settlement absent."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md"
+          ],
+          "representative_method_refs": []
+        }
+      ],
+      "cross_phase_risk_refs": [
+        "SA02-F02",
+        "SA01-F13",
+        "SA01-F23",
+        "SA01-F24",
+        "SA02-F06",
+        "SA02-F07",
+        "SA02-F10"
+      ]
+    }
+  ]
+}

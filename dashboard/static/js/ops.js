@@ -729,7 +729,7 @@ async function scanRegistry(fresh = true){
     setText('reg-other-tag', others.length ? fmtGiB(others.reduce((a, m) => a + m.disk_bytes, 0)) + ' in ' + others.length : '');
     const strays = (d.models || []).flatMap(m => m.revisions).filter(rv => rv.status === 'stray');
     lost = !!fk && !refocus(lib, fk);
-    setText(b, strays.length ? `Rescan (${strays.length} stray)` : 'Rescan'); setText('reg-age', (d.partial || []).length ? 'scan incomplete, nothing deleted and nothing offered for what it missed: ' + d.partial.join(', ') : 'scanned ' + new Date().toLocaleTimeString([], {hour12: false}));
+    setText(b, strays.length ? `Rescan (${strays.length} stray)` : 'Rescan'); setText('reg-age', ((d.partial || []).length ? 'scan incomplete, nothing deleted and nothing offered for what it missed: ' + d.partial.join(', ') : 'scanned ' + new Date().toLocaleTimeString([], {hour12: false})) + ((d.storage_partial || []).length ? '; disk model totals incomplete' : ''));
   }catch(e){ setText(b, 'Retry'); setText('reg-age', 'scan failed: ' + e.message); }
   finally{ setOff(b, ''); if (lost) b.focus({preventScroll: true}); }
 }

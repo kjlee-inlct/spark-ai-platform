@@ -88,6 +88,9 @@ class Box:
                            ("systemctl", RECORD + '[ "$1" = daemon-reload ] && exit 0\nexit 1\n'),
                            ("docker", RECORD + "exit 1\n"),
                            ("nvidia-smi", RECORD + "exit 0\n"), ("uname", "#!/bin/sh\necho aarch64\n"),
+                           # Capacity is exercised by dedicated room tests. Keep this fake
+                           # installation independent of the test runner's physical free space.
+                           ("df", '#!/bin/sh\ncase "$1" in -B1) echo Avail; echo 1073741824000;; -BG) echo Avail; echo 1000G;; *) exit 1;; esac\n'),
                            ("ffmpeg", RECORD + "exit 0\n"), ("ffprobe", RECORD + "exit 0\n")):
             (self.bin / name).write_text(body)
             (self.bin / name).chmod(0o755)
@@ -351,7 +354,7 @@ class TextBox:
         self.t = t = pathlib.Path(tempfile.mkdtemp(prefix="prepare-text-"))
         self.d = d = t / "repo"
         d.mkdir()
-        for f in ("lanes.sh", "install.sh", "flash-ats-check.sh"):
+        for f in ("lanes.sh", "install.sh", "flash-ats-check.sh", "hf-progress.py"):
             (mkfile(d / where(f))).write_text((REPO / where(f)).read_text())
         self.units = t / "units"
         self.units.mkdir()
@@ -376,15 +379,15 @@ class TextBox:
                   f'    [ -e "{t}/pulled" ] || [ {int(image_here)} = 1 ] || exit 1; echo sha256:abc ;;\n'
                   f'  "pull "*) touch "{t}/pulled" ;;\n'
                   'esac\nexit 0\n')
-        self.stub("df", f'printf "Avail\\n{free_gb}G\\n"')
+        self.stub("df", f'if [ "$1" = -B1 ]; then printf "Avail\\n{free_gb * 1073741824}\\n"; else printf "Avail\\n{free_gb}G\\n"; fi')
         # the reference box's GPU: the flash lane's first Load asks its addressing mode
         # (flash-ats-check.sh), and every case here asked the host's own GPU (review, 2026-10-19)
         self.stub("nvidia-smi", 'echo ATS')
         if free_at:
             # df answers for the disk of the folder it is given, a link followed
             self.stub("df", 'p="$(readlink -f "${@: -1}")"\ncase "$p" in\n'
-                      + "".join(f'  "{pathlib.Path(d).resolve()}"*) printf "Avail\\n{gb}G\\n" ;;\n' for d, gb in free_at)
-                      + f'  *) printf "Avail\\n{free_gb}G\\n" ;;\nesac\n')
+                      + "".join(f'  "{pathlib.Path(d).resolve()}"*) if [ "$1" = -B1 ]; then printf "Avail\\n{gb * 1073741824}\\n"; else printf "Avail\\n{gb}G\\n"; fi ;;\n' for d, gb in free_at)
+                      + f'  *) if [ "$1" = -B1 ]; then printf "Avail\\n{free_gb * 1073741824}\\n"; else printf "Avail\\n{free_gb}G\\n"; fi ;;\nesac\n')
 
     def stub(self, name, body):
         (self.t / "bin" / name).write_text(("#!/bin/bash\n" if "${@" in body else "#!/bin/sh\n") + body)
@@ -537,7 +540,7 @@ class TheFlashPreparation(unittest.TestCase):
         (b.ple / "ple_table_0.bin").write_text("t")
         blobs = b.hf / "hub" / ("models--" + b.PINS["FLASH_NVDA_REPO"].replace("/", "--")) / "blobs"
         blobs.mkdir(parents=True)
-        with open(blobs / "part.incomplete", "wb") as f:
+        with open(blobs / ("a" * 64 + ".incomplete"), "wb") as f:
             f.truncate(90 * 1024 ** 3)                               # sparse: its apparent size counts
         rc, out, calls = b.run("flash", "flash-nvda")
         self.assertEqual(rc, 0, out)                                 # 180 - 90 = 90 of the 95 free
@@ -682,7 +685,7 @@ class TheTwentySevenBPreparation(unittest.TestCase):
         b = self.box(image_here=True, free_gb=20)
         blobs = b.hf / "hub" / ("models--" + b.PINS["FP8_REPO"].replace("/", "--")) / "blobs"
         blobs.mkdir(parents=True)
-        with open(blobs / "part.incomplete", "wb") as f:
+        with open(blobs / ("a" * 64 + ".incomplete"), "wb") as f:
             f.truncate(30 * 1024 ** 3)
         rc, out, calls = b.run("27b", "fp8")
         self.assertEqual(rc, 0, out)                                 # 45 - 30 = 15 of the 20 free

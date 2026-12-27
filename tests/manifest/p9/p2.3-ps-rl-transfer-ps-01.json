@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.3_PS_RL_TRANSFER_SHARD",
+  "source_commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+  "source_tree": "39a507de5bc3d577b96e2acc7a224f9f1ee5de7a",
+  "index_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.3",
+      "original_group_id": "PS-01",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "8709354e2353b8b12868c91b5609ef0d83e3f4e1",
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "line": 48
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/PLE-STORAGE-CONTRACT.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "5def79e43f9611831f3c321e79bf7c581cdb7c8f",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P9-validation/TRANSFER-GROUPS-P1-P4.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "535e645596fc65b5e368e131dce1a6ac7e86e9e7",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        }
+      ],
+      "original_spec_row": "| PS-01 | exact device/backend ATS/HMM/NONE/UNKNOWN/unsupported, stale/partial/multiple device, no rc0 bypass | wrong device/UNKNOWN 차단 |",
+      "requirement_refs": [
+        "PS-01",
+        "PLE-STORAGE-CONTRACT",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F03"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02/B03 G7 BLOCKED",
+        "No new external adoption"
+      ],
+      "implementation_source_refs": [
+        {
+          "path": "lanes/flash-ats-check.sh",
+          "git_blob_sha": "a0db003ffe032efd707f2474f303e0c668029b9e",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        },
+        {
+          "path": "systemd/qwen38-flash-launch.sh.template",
+          "git_blob_sha": "38440b0eabdeab14eb31db0ea190176063650d1f",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        }
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "tests/test_flash_ats_check.py",
+          "git_blob_sha": "c7bce947c6161ee269da9f90fbe7fe1633201569",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "source_acceptance_refs": [
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md"
+      ],
+      "variants": [
+        {
+          "variant_id": "ps-01-legacy-ats-hmm-none",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "normal",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Existing ATS allows legacy check; reported HMM or NONE refuses an ATS-required legacy lane, without treating legacy rc0 as automatic approval.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/test_flash_ats_check.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.3"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "tests/test_flash_ats_check.py",
+              "test_id": "TheCheck.test_ats_starts",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_flash_ats_check.py",
+              "test_id": "TheCheck.test_hmm_and_none_are_refused_with_the_reason",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-01-legacy-multiple-device",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Multiple device report is not interpreted as first GPU identity; unknown output preserves legacy engine-delegation without automatic authorization.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/test_flash_ats_check.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.3"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "tests/test_flash_ats_check.py",
+              "test_id": "TheCheck.test_multiple_devices_are_not_reported_as_the_first_device",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_flash_ats_check.py",
+              "test_id": "TheCheck.test_what_nvidia_smi_does_not_name_leaves_the_engine_to_decide",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_flash_ats_check.py",
+              "test_id": "TheCheck.test_an_nvidia_smi_that_does_not_answer_leaves_the_engine_to_decide_in_time",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-01-exact-device-backend",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Wrong device, driver, backend or unsupported recipe capability never grants new PLE admission.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.3"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P2.1 exact scope plus engine-specific capability consumer; P3/P9.3 approved device evidence.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P2.1 exact scope plus engine-specific capability consumer; P3/P9.3 approved device evidence.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "ps-01-unknown-and-rc0-bypass",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Unreported, timeout, unknown or rc0-only capability blocks automated ATS-required admission; legacy delegation remains separate.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.3"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P2.2 HOLD / actual automated capability gate; no legacy rc0 promotion.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P2.2 HOLD / actual automated capability gate; no legacy rc0 promotion.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "ps-01-stale-partial-identity",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Stale, partial or wrong boot/scope capability cannot authorize a recipe; complete exact device evidence required.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.3"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P2.1 stamped device collection and P3 consumer not wired.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P2.1 stamped device collection and P3 consumer not wired.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "ps-01-non-ats-backend",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "boundary",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Explicit supported non-ATS strategy is not rejected merely for HMM/NONE; unsupported or unproven vLLM/io_uring/sandbox capability cannot be assumed.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.3"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Engine-specific actual capability contract and approved sandbox/mount evidence.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Engine-specific actual capability contract and approved sandbox/mount evidence.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md"
+          ],
+          "representative_method_refs": []
+        }
+      ]
+    }
+  ]
+}

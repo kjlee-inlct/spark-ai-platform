@@ -40,3 +40,7 @@ P0.4-1 DONE / REVIEWED (합의 범위, 사용자 승인). 기존 실제 근거�
 
 
 이 위의 F/G/H 및 최종 판정은 원문 마지막 부분에서 그대로 발췌한 탐색용 요약이며 원문 자체는 마지막 상세 파일에 보존된다. 기존 SA01-F01~F28 및 교차 근거는 상세 파일 전체를 대상으로 검색한다. 새로운 소스 분석이나 수용 조건 변경은 없다.
+
+2026-12-27 [P2.3 체크 5-B](../../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md): 상위 P2 위험→PS/RL mapping 원장에 연결(7 ID). 실제 mutation/recovery P3/P5/P8 책임 및 BLOCKED 증명 미해소. 위험·권리 상태 변경 없음.
+
+2026-12-27 [P2.3 최종 소스 평가](../../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 및 [수용 범위/후속 책임](../../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): SA 해당 기존 source patch·관련 시험 검토 마감, 실제 mutation/권리/미구현 위험 BLOCKED/REVIEW 유지(P3/P5/P8). 기존 시험·위험 이력 보존.

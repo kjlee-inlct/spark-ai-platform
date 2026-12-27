@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.3_PS_RL_TRANSFER_SHARD",
+  "source_commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+  "source_tree": "39a507de5bc3d577b96e2acc7a224f9f1ee5de7a",
+  "index_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.3",
+      "original_group_id": "PS-06",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "8709354e2353b8b12868c91b5609ef0d83e3f4e1",
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "line": 53
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/PLE-STORAGE-CONTRACT.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "5def79e43f9611831f3c321e79bf7c581cdb7c8f",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P9-validation/TRANSFER-GROUPS-P1-P4.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "535e645596fc65b5e368e131dce1a6ac7e86e9e7",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        }
+      ],
+      "original_spec_row": "| PS-06 | partial/download/image layer compressed/unpacked/copy staging/rewrite+rollback peak, no unsupported credit | staging peak/중복 차감 방지 |",
+      "requirement_refs": [
+        "PS-06",
+        "PLE-STORAGE-CONTRACT",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F05",
+        "SA04-F13",
+        "SA04-F11",
+        "SA01-F13",
+        "SA01-F23",
+        "SA01-F24",
+        "SA02-F06",
+        "SA02-F07",
+        "SA02-F10"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02/B03 G7 BLOCKED",
+        "No new external adoption"
+      ],
+      "implementation_source_refs": [
+        {
+          "path": "lanes/hf-progress.py",
+          "git_blob_sha": "b56470175b4d14ab92b739d1e2e6f24eaf27b9e6",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        },
+        {
+          "path": "lanes/lanes.sh",
+          "git_blob_sha": "419b14aa4a039cf9966b7c3f5d6a894e39ea7cb5",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        },
+        {
+          "path": "switch-model.sh",
+          "git_blob_sha": "5da3bb1bb55d400d83d7b14c7b95976b140c2bea",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        },
+        {
+          "path": "install.sh",
+          "git_blob_sha": "234e73b6bbe3b0d99e781bb411ea6441d04b272d",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        }
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "tests/test_hf_progress.py",
+          "git_blob_sha": "db8829e98975c85f495672a81e186b5f378a4c1a",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/test_switch_room.py",
+          "git_blob_sha": "5d34fffdadf0054e2d96abb5f50366416f89a5e4",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "tests/test_install_docker_room.py",
+          "git_blob_sha": "13b8af010443228a47731e3a99ebbfc14af7deb6",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "source_acceptance_refs": [
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+      ],
+      "variants": [
+        {
+          "variant_id": "ps-06-partial-current-not-stale",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Newest valid regular partial counted in legacy logical estimate; full valid blob wins over stale duplicate and malformed or unknown metadata not zero.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/test_hf_progress.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "tests/test_hf_progress.py",
+              "test_id": "WhatIsHere.test_the_live_partial_is_the_one_written_last",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_hf_progress.py",
+              "test_id": "WhatIsHere.test_a_whole_blob_wins_over_a_stale_partial",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_hf_progress.py",
+              "test_id": "WhatIsCounted.test_malformed_blob_metadata_is_not_a_size",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-06-h3-unrelated-and-alias",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "H3 actual preflight does not credit unrelated or duplicate alias/stale-final partial bytes; requirement floor and encoder demand retained.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/test_switch_room.py"
+          ],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "tests/test_switch_room.py",
+              "test_id": "TheH3ImageSwitchChecksForRoomToo.test_unrelated_blob_does_not_grant_room",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_switch_room.py",
+              "test_id": "TheH3ImageSwitchChecksForRoomToo.test_stale_partial_and_final_are_not_added",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_switch_room.py",
+              "test_id": "TheH3ImageSwitchChecksForRoomToo.test_aliases_are_credited_only_once",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_switch_room.py",
+              "test_id": "TheH3ImageSwitchChecksForRoomToo.test_valid_partial_and_encoder_budget_are_preserved",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-06-download-revision-subset",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Known revision metadata excludes other blobs and conflicting sizes; subset/allow pattern progress is not total cache or physical evidence.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/test_hf_progress.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "tests/test_hf_progress.py",
+              "test_id": "WhatIsHere.test_blobs_of_another_revision_are_not_this_ones",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_hf_progress.py",
+              "test_id": "WhatIsCounted.test_conflicting_sizes_are_not_silently_overwritten",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_hf_progress.py",
+              "test_id": "ItReportsAndNeverStandsInTheWay.test_allow_patterns_count_only_the_files_fetched",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-06-image-legacy-peak",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "boundary",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Legacy image present still needs container room; known existing peak and installer/switch requirement preserved, not exact compressed/unpacked proof.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "tests/test_install_docker_room.py"
+          ],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "tests/test_install_docker_room.py",
+              "test_id": "TheDockerRoomFollowsWhatThereIsToPull.test_a_first_pull_still_needs_the_room_for_the_image",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_install_docker_room.py",
+              "test_id": "TheDockerRoomFollowsWhatThereIsToPull.test_even_an_image_in_place_needs_the_containers_room",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "tests/test_install_docker_room.py",
+              "test_id": "TheRoomCoversAPullsPeak.test_each_lane_asks_for_its_peak_and_the_two_scripts_agree",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-06-compressed-unpacked-layer",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "boundary",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Actual layer compressed and unpacked peaks, concurrent unpack and shared layers account by correct FS without over-credit.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Exact Docker image/layer/FS footprint and actual concurrent preparation evidence absent P3/P5/P8.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Exact Docker image/layer/FS footprint and actual concurrent preparation evidence absent P3/P5/P8.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "ps-06-copy-staging-rewrite-rollback",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Copy staging plus rewrite growth plus retained old artifact and rollback peak accounted; no expected deletion or cleanup credit.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Actual writer/reader and peak scope absent; P3/P5/P8 exact plan.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Actual writer/reader and peak scope absent; P3/P5/P8 exact plan.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "ps-06-no-unsupported-credit",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Unknown physical allocation, partial writer, or unsupported reclaim never grants full prepare/reservation credit; actual FS demand revalidated.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing logical estimate not full admission/physical budget; P3 single authority.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Existing logical estimate not full admission/physical budget; P3 single authority.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+          ],
+          "representative_method_refs": []
+        }
+      ],
+      "cross_phase_risk_refs": [
+        "SA01-F13",
+        "SA01-F23",
+        "SA01-F24",
+        "SA02-F06",
+        "SA02-F07",
+        "SA02-F10"
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@
 # same iommu.passthrough=0 and the same nvidia_uvm settings, so those alone do not decide it.
 #
 # Prints one line. Exits 1 when nvidia-smi names HMM or None (the line says why), 0 otherwise: ATS,
-# and anything else (no nvidia-smi, a driver without the field, [N/A], no answer in time), where
+# and anything else (no nvidia-smi, multiple GPUs with no exact target, [N/A], no answer in time), where
 # the engine decides as it did before. QWEN38_PREFLIGHT_SMI and QWEN38_PREFLIGHT_SMI_TIMEOUT_S are
 # engine-preflight.sh's (the tests name another nvidia-smi).
 #
@@ -21,6 +21,12 @@ SMI="${QWEN38_PREFLIGHT_SMI:-nvidia-smi}"
 SMI_TIMEOUT_S="${QWEN38_PREFLIGHT_SMI_TIMEOUT_S:-10}"
 mode=""
 if out="$(timeout -k 2 "$SMI_TIMEOUT_S" "$SMI" --query-gpu=addressing_mode --format=csv,noheader 2>/dev/null)"; then
+  # This lane exposes all GPUs, but row order does not identify its execution device.
+  # Keep the legacy engine-decision fallback, not a positive ATS observation.
+  if [[ "$out" == *$'\n'* ]]; then
+    echo "addressing mode ambiguous: multiple GPU rows, the engine decides"
+    exit 0
+  fi
   mode="$(printf '%s\n' "$out" | head -1 | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
 fi
 case "$mode" in

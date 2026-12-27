@@ -84,3 +84,5 @@ P08-C03/C04 / R01-DELTA-02/03: IN-05/09/12/14/18: missing/empty/corrupt note와 
 
 ## 5R-2B4 구체 인계 (2026-12-18, 계획)
 [원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md): 기존 get/install/prepare/switch/renderer/dashboard/agent helper KEEP. P7 typed manifest/approval, read-only plan vs actual staged refs/config/installation, exact owner/digest/per-file receipt/partial reconcile; no forced clone reset/blind rerun/parallel P3 writer. 기존 no-boot/pending/choices 및 IN28 유지. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
+
+2026-12-27 [P2.3 소스 범위 처분/48 BLOCKED 원장](../../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): PS-05/06 및 PS/RL 협력. actual storage scope/quota/inodes, stage/rewrite/rollback peak 및 정확 owner, 실제 운영 승인 별도. 원본·참고 실제 caller 우선, 실제 기능/fixture/시험 아직 BLOCKED 또는 NOT_RUN, 권한/안전/기존 선행 착수 조건 불변.

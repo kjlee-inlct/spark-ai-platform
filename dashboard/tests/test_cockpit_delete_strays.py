@@ -91,6 +91,56 @@ class Delete(unittest.TestCase):
             body["status"], body["lines"], body["result"] = job.status, job.lines, job.result
         return code, body
 
+    def test_unknown_cache_scan_blocks_absence_and_deletion_offers(self):
+        from unittest.mock import patch
+        with patch.object(self.cp.rg, "scan_hf_cache", side_effect=PermissionError("fixture")):
+            reg = self.cp.registry_snapshot(max_age=0.0)
+        self.assertTrue(reg["cache_scan_incomplete"])
+        self.assertTrue(reg["partial"])
+        self.assertTrue(all(t["state"] == "unknown" for t in reg["targets"]))
+        recipe = {"engine": {"image": "img"}, "model": {"repo": DSPARK, "revision": self.pinned}, "drafter": {}}
+        self.assertIsNone(self.cp.recipe_presence(recipe, reg)["model"])
+        # Once scanned completely again, preserve the existing verdict.
+        recovered = self.cp.registry_snapshot(max_age=0.0)
+        self.assertFalse(recovered["cache_scan_incomplete"])
+        self.assertTrue(self.cp.recipe_presence(recipe, recovered)["model"])
+
+    def test_unobservable_hub_is_not_dropped_at_cache_discovery(self):
+        from unittest.mock import patch
+        original = Path.stat
+
+        def denied(path, *args, **kwargs):
+            if path == self.hub:
+                raise PermissionError("fixture")
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "stat", denied), patch.object(self.cp.rg, "scan_hf_cache", side_effect=PermissionError("fixture")):
+            reg = self.cp.registry_snapshot(max_age=0.0)
+        self.assertIn(self.cache, reg["caches"])
+        self.assertTrue(reg["cache_scan_incomplete"])
+
+    def test_unknown_repo_blocks_delete_preview_and_recipe_presence(self):
+        (self.repo / "blobs" / "broken").symlink_to(self.repo / "missing")
+        # The 27B drafter is a prepare dependency, not a switch target; use
+        # an actual target drafter to exercise the target-state combination.
+        draft = self.cp.rg.PIN_MODELS["LFM25_DRAFT_REV"]
+        draft_repo = fake_repo(self.hub, {"c" * 40: {"w.safetensors": b"x"}},
+                               name="models--" + draft.replace("/", "--"))
+        (draft_repo / "blobs" / "broken").symlink_to(draft_repo / "missing")
+        reg = self.cp.registry_snapshot(max_age=0.0)
+        model = next(m for m in reg["models"] if m["repo_id"] == DSPARK)
+        stray = next(r for r in model["revisions"] if r["rev"] == self.stray)
+        self.assertFalse(model["blob_scan_complete"])
+        self.assertTrue(reg["partial"])
+        self.assertIn("refused", stray["delete"])
+        self.assertIn("refused", self.cp.repo_delete_plan(self.cache, DSPARK, hub=False))
+        recipe = {"engine": {"image": "img"}, "model": {"repo": DSPARK, "revision": self.pinned}, "drafter": {}}
+        self.assertIsNone(self.cp.recipe_presence(recipe, reg)["model"])
+        affected = [t for t in reg["targets"] if self.cp.TARGET_DRAFT_PIN.get(t["target"]) == "LFM25_DRAFT_REV"]
+        self.assertTrue(affected)
+        self.assertTrue(all(t["state"] == "unknown" for t in affected))
+        self.assertTrue((self.repo / "snapshots" / self.stray).is_dir())
+
     def test_a_stray_revision_goes_with_only_its_own_blobs(self):
         code, body = self.act()
         self.assertEqual(code, 202, body)

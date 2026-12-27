@@ -165,7 +165,7 @@ def sandbox(model, *, grid=True, cached=(), free_gb=500, enabled=(), active=(), 
         esac
         exit 0
         """))
-    (bin_ / "df").write_text(f"#!/bin/sh\necho Avail; echo {free_gb}G\n")
+    (bin_ / "df").write_text(f"#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo {free_gb * 1073741824}; else echo {free_gb}G; fi\n")
     for f in ("sudo", "systemctl", "df"):
         (bin_ / f).chmod(0o755)
     return d, unit, grid

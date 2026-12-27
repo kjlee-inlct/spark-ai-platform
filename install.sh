@@ -2768,18 +2768,14 @@ fi
 # and then free space under $HOME says nothing (the error message used to send
 # people there while measuring here).
 mkdir -p "$HF_CACHE" 2>/dev/null || true
-# `|| true` inside: a df that fails (a path it cannot reach) under pipefail ended the
-# install at this line, and the "found unknown GiB" below never said why (found in review,
-# 2026-09-24).
-FREE_DISK_GB=$({ df -BG --output=avail "$HF_CACHE" 2>/dev/null || true; } | tail -1 | tr -dc '0-9')
 # Fresh installs need ~45 GiB for the 27B stack (checkpoints + caches) and ~180 GiB for
 # Flash-Next (its NVFP4 checkpoint alone is 136 GB), plus ~50 GiB for the flash lane's
 # PLE table where PLE_DIR lands; what the cache already holds comes off (below). These
-# checks count GiB, as df -BG does; docs/install.md's requirements give the same numbers in
+# checks count whole GiB, flooring available bytes; docs/install.md's requirements give the same numbers in
 # GB, rounded up (tests/test_docs_facts.py converts them): keep the two together.
 # The room a pull takes at its peak, counted for both of Docker's image stores: the classic one
 # keeps a layer's download until it is unpacked, the containerd one (the default of Docker 29
-# on a new install) keeps every download beside what it unpacked. In GiB as df -BG rounds them
+# on a new install) keeps every download beside what it unpacked. Demand in GiB, rounded
 # up: ceil(peak x 1.02) + 1. Measured from the registry and on the reference box: the 27B's image,
 # SGLang 1.0.0's since v1.61.0, is 38.5 GB unpacked and 16.8 GB to download for arm64, 51.6 GiB at
 # the peak (2026-12-03); the 48 asked here until then was v0.5.21's 33.7 GB and 14.8 GB, 45.1 GiB
@@ -2805,27 +2801,17 @@ if ckpt_cached "$HF_REPO_CACHE" "$MODEL_REV"; then
   if [ "$LANE" = 27b ] && [ -n "${DRAFT2_REPO:-}" ] \
      && ! ckpt_cached "$HF_CACHE/hub/models--${DRAFT2_REPO//\//--}" "${DRAFT2_REV:-main}"; then NEED_GB=10; fi
 else
-  HAVE_B="$({ du -s --apparent-size -B1 "$HF_REPO_CACHE/blobs" 2>/dev/null || true; } | cut -f1)"
+  HAVE_B="$(hf_repo_bytes "$HF_REPO_CACHE/blobs")"
   NEED_GB=$((NEED_GB - ${HAVE_B:-0} / 1073741824)); [ "$NEED_GB" -ge 10 ] || NEED_GB=10   # floor: never under the need
 fi
-PLE_OWN_DEV=""
+PLE_NEED_GB=0
 if [ "$LANE" = "flash" ] && [ "$UNITS_ONLY" -eq 0 ] && ! ls "$PLE_DIR"/ple_table_*.bin >/dev/null 2>&1; then
-  # The 47.7 GiB sparse backing file is written on every boot, in PLE_DIR; the space
-  # has to be there whether or not a previous boot left one behind, and on that disk:
-  # it was counted against HF_CACHE's, which says nothing when PLE_DIR is elsewhere.
-  PLE_PARENT="$PLE_DIR"; while [ ! -e "$PLE_PARENT" ]; do PLE_PARENT="$(dirname "$PLE_PARENT")"; done
-  if [ "$(stat -L -c %d "$PLE_PARENT")" = "$(stat -L -c %d "$HF_CACHE")" ]; then
-    NEED_GB=$((NEED_GB + 50))
-  else
-    PLE_OWN_DEV="$(stat -L -c %d "$PLE_PARENT")"
-    PLE_FREE_GB="$({ df -BG --output=avail "$PLE_PARENT" 2>/dev/null || true; } | tail -1 | tr -dc '0-9')"
-    [ -n "$PLE_FREE_GB" ] && [ "$PLE_FREE_GB" -ge 50 ] || die "Need ~50 GiB free under PLE_DIR=$PLE_DIR for the flash lane's PLE table (47.7 GiB, written at every boot); found ${PLE_FREE_GB:-unknown} GiB. Free some space or set PLE_DIR to another disk."
-  fi
+  # Preserve the existing first-install estimate; presence of a table is not
+  # proof of its physical allocation or of room to rewrite it.
+  PLE_NEED_GB=50
 fi
-# A lane installed on demand takes no room now: its first Load checks the room for what it
-# fetches (prepare-lane.sh, then its switch).
+# A lane installed on demand takes no room now: its first Load checks the room.
 [ "$UNITS_ONLY" -eq 0 ] || NEED_GB=0
-[ -n "$FREE_DISK_GB" ] && [ "$FREE_DISK_GB" -ge "$NEED_GB" ] || die "Need ~${NEED_GB} GiB free for the checkpoints and caches under $HF_CACHE; found ${FREE_DISK_GB:-unknown} GiB. Free some space or set HF_CACHE to another disk."
 # Docker from the Snap package, beside the NVIDIA Container Toolkit DGX OS installs on the host, fails to
 # start a container with the GPU (canonical/docker-snap#357). Step 3 found it only after the image was
 # pulled, and said the toolkit was missing (issue #58, 2026-10-21). Canonical's two ways round it remove
@@ -2835,8 +2821,6 @@ if SNAP_DOCKER="$(docker_snap_engine)" && host_nvidia_toolkit; then
   die "This box's Docker engine is the Snap package ($SNAP_DOCKER), and the NVIDIA Container Toolkit is installed on the host, as DGX OS installs it. Canonical documents that the Snap engine then fails to start containers with the GPU: https://github.com/canonical/docker-snap#nvidia-container-toolkit-compatibility
 The lanes run on DGX OS's own Docker CE. Nothing was changed. Make it the engine this account reaches, after moving what you keep from the Snap engine (its images and containers live under /var/snap/docker): sudo snap stop --disable docker, then sudo systemctl enable --now docker. Then run this again."
 fi
-DOCKER_ROOT=$(docker info --format '{{.DockerRootDir}}' 2>/dev/null || echo /var/lib/docker)
-DOCKER_FREE_GB=$({ df -BG --output=avail "$DOCKER_ROOT" 2>/dev/null || true; } | tail -1 | tr -dc '0-9')
 # What step 2 pulls, decided here because the room it needs depends on it.
 if [ "$LANE" = "flash" ]; then
   PULL_TARGET="$FLASH_IMAGE"
@@ -2850,21 +2834,23 @@ if docker image inspect "$PULL_TARGET" >/dev/null 2>&1; then
   DOCKER_NEED_GB=5; IMG_LABEL="container (its image is already here)"
 fi
 [ "$UNITS_ONLY" -eq 0 ] || DOCKER_NEED_GB=0
-[ "${DOCKER_FREE_GB:-0}" -ge "$DOCKER_NEED_GB" ] || die "Need ~${DOCKER_NEED_GB} GiB free on $DOCKER_ROOT for the $IMG_LABEL; found ${DOCKER_FREE_GB:-?} GiB (docker images live there, not under \$HOME)."
-# One disk for both, as on the reference box: the two needs add up there. Checked apart,
-# 45 GB free passed a first 27B install that needs 45 for the checkpoints and 40 for the
-# image on that same disk (found in review, 2026-09-24).
-HF_DEV="$(stat -L -c %d "$HF_CACHE" 2>/dev/null || true)"; DOCKER_DEV="$(stat -L -c %d "$DOCKER_ROOT" 2>/dev/null || true)"
-if [ -n "$HF_DEV" ] && [ "$HF_DEV" = "$DOCKER_DEV" ]; then
-  BOTH_GB=$((NEED_GB + DOCKER_NEED_GB))
-  [ "${FREE_DISK_GB:-0}" -ge "$BOTH_GB" ] || die "Need ~${BOTH_GB} GiB free on the disk that holds both $HF_CACHE and $DOCKER_ROOT (${NEED_GB} for the checkpoints and caches, ${DOCKER_NEED_GB} for the $IMG_LABEL); found ${FREE_DISK_GB:-unknown} GiB. Free some space, or set HF_CACHE to another disk."
+# Do not guess the Docker storage disk when its location cannot be observed.
+DOCKER_ROOT=""
+if [ "$DOCKER_NEED_GB" -gt 0 ]; then
+  DOCKER_ROOT="$(docker info --format '{{.DockerRootDir}}' 2>/dev/null)" \
+    && [[ "$DOCKER_ROOT" = /* && "$DOCKER_ROOT" != *$'\n'* && "$DOCKER_ROOT" != *'|'* ]] \
+    && [ -d "$DOCKER_ROOT" ] || die "unknown DockerRootDir: cannot check room for the $IMG_LABEL."
 fi
-# The PLE table and the image on one disk that is not the cache's (the cache on a disk of its
-# own): their needs add up there too. Checked apart, 60 GB free passed both (found in review,
-# 2026-10-15).
-if [ -n "$PLE_OWN_DEV" ] && [ "$PLE_OWN_DEV" = "$DOCKER_DEV" ]; then
-  PLE_BOTH_GB=$((50 + DOCKER_NEED_GB))
-  [ "${DOCKER_FREE_GB:-0}" -ge "$PLE_BOTH_GB" ] || die "Need ~${PLE_BOTH_GB} GiB free on the disk that holds both PLE_DIR=$PLE_DIR and $DOCKER_ROOT (50 for the flash lane's PLE table, ${DOCKER_NEED_GB} for the $IMG_LABEL); found ${DOCKER_FREE_GB:-unknown} GiB. Free some space or set PLE_DIR to another disk."
+# Every positive demand contributes on the device it lands on. The common
+# first-Load helper floors available bytes, retains the minimum and propagates UNKNOWN.
+room_per_disk --setup "HF_CACHE or PLE_DIR" \
+  "$HF_CACHE|$NEED_GB|checkpoints and caches" \
+  "$PLE_DIR|$PLE_NEED_GB|the flash lane's PLE table" \
+  "${DOCKER_ROOT:-/}|$DOCKER_NEED_GB|the $IMG_LABEL"
+# Informational display only, not an independent admission decision.
+FREE_DISK_GB=not-checked
+if [ "$NEED_GB" -gt 0 ]; then
+  FREE_DISK_GB="$(free_gb_at "$HF_CACHE")"; FREE_DISK_GB="${FREE_DISK_GB:-unknown}"
 fi
 # A secondary run shares the port with the lane its parent serves, which holds it by
 # design: the parent checked both ports, and owns the proxy.
@@ -2938,7 +2924,7 @@ fi
 # update that stopped on the way left the claude-local launcher and the cockpit naming files that had moved (v1.64.2)
 claude_local_repair
 cockpit_follows_clone
-echo "OK (aarch64, ${TOTAL_GIB} GiB of memory: a ${MEM_CLASS} GB box, ${FREE_DISK_GB} GiB free)"
+echo "OK (aarch64, ${TOTAL_GIB} GiB of memory: a ${MEM_CLASS} GB box, HF room: ${FREE_DISK_GB} GiB)"
 # What the image and video lanes build or run with, which DGX OS lacks: Python's headers, which
 # their first Load builds xatlas against, and ffmpeg, which the video pipeline refuses to start
 # without. Installed now, while this terminal can give sudo its password: the first Load runs from

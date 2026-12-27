@@ -122,6 +122,55 @@ class DeleteRepo(unittest.TestCase):
         rg.apply_repo_deletion(plan)
         self.assertTrue(b.exists())
 
+    def test_shared_sidecar_missing_visible_owner_is_not_reclaimable(self):
+        sha = "b" * 64
+        b = self.c.store(sha, b"x" * 100, ["m"])
+        repo = self.c.repo("m", {}, {"a.safetensors": sha})
+        self.c.repo("n", {}, {"a.safetensors": sha})
+        plan = rg.repo_deletion_plan(repo)
+        self.assertEqual((plan["bytes"], plan["shared"], plan["refs_rewrite"]), (0, [], {}))
+        self.assertTrue(b.exists())
+
+    def test_direct_snapshot_shared_alias_is_not_reclaimable(self):
+        sha = "b" * 64
+        b = self.c.store(sha, b"x" * 100, ["m"])
+        repo = self.c.repo("m", {}, {"a.safetensors": sha})
+        other = self.c.repo("n", {"config.json": b"{}"})
+        link(other / "snapshots" / REV / "direct.safetensors", b)
+        plan = rg.repo_deletion_plan(repo)
+        self.assertEqual((plan["bytes"], plan["shared"], plan["refs_rewrite"]), (0, [], {}))
+
+    def test_symlink_sidecar_is_preserved(self):
+        sha = "b" * 64
+        blob = self.c.store(sha, b"x", ["m"])
+        repo = self.c.repo("m", {}, {"a.safetensors": sha})
+        refs = Path(str(blob) + ".refs")
+        original = refs.with_suffix(".outside")
+        refs.rename(original)
+        refs.symlink_to(original)
+        plan = rg.repo_deletion_plan(repo)
+        self.assertEqual((plan["shared"], plan["refs_rewrite"]), ([], {}))
+
+    def test_unknown_direct_plan_and_hub_allocation(self):
+        from unittest.mock import patch
+        repo = self.c.repo("m", {"w.safetensors": b"x"})
+        original = Path.iterdir
+        def denied(path):
+            if path == repo / "blobs":
+                raise PermissionError("fixture")
+            return original(path)
+        with patch.object(Path, "iterdir", denied):
+            self.assertIn("refused", rg.repo_deletion_plan(repo))
+            errors = []
+            self.assertEqual(rg.hub_bytes(self.c.hub, errors=errors), {})
+            self.assertTrue(errors)
+
+    def test_hardlink_does_not_claim_reclaim_credit(self):
+        repo = self.c.repo("m", {"w.safetensors": b"x"})
+        blob = next((repo / "blobs").iterdir())
+        os.link(blob, self.root / "external")
+        self.assertEqual(rg.repo_deletion_plan(repo)["bytes"], 0)
+
     def test_part_another_lane_reads_is_kept_whole(self):
         files = {f"text_encoder/model-{i}.safetensors": bytes([i]) * 100 for i in range(3)}
         files.update({f"transformer/model-{i}.safetensors": bytes([10 + i]) * 1000 for i in range(4)})

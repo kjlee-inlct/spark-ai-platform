@@ -102,6 +102,18 @@ class Fetch(unittest.TestCase):
             "--model-path MiniMaxAI/MiniMax-H3 --model-variant fl2va\n")
         self.assertEqual(self.targets()["video"]["state"], "complete")
 
+    def test_invalid_named_ref_is_unknown_not_missing_or_pinned(self):
+        model = "MiniMaxAI/MiniMax-H3"
+        rev = self.pins["VIDEO_MODEL_PIN_REV"]
+        self.snap(model, rev, part="FL2VA/transformer")
+        repo = self.hub / "models--MiniMaxAI--MiniMax-H3"
+        (repo / "snapshots" / rev / "model_index.json").write_text("{}")
+        refs = repo / "refs"
+        refs.mkdir()
+        (refs / "main").write_text("../" + rev)
+        self.assertEqual(self.cp.served_snapshot("", model), ("unknown", None))
+        self.assertEqual(self.targets()["video"]["state"], "unknown")
+
     def test_a_nemotron_target_is_whole_with_its_drafter_whole_too(self):
         # the two Nemotron lanes load a drafter with the checkpoint, and their Download fetches the
         # two: Bolt's read "on disk" with its drafter missing (found on the reference box, 2026-10-15)

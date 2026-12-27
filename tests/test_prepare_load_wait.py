@@ -90,7 +90,7 @@ class Box:
             f'  info) echo "{t}/docker-root" ;;\n'
             '  image) exit 0 ;;    # the pin image is there\n'
             'esac\nexit 0\n')
-        (self.bin / "df").write_text('#!/bin/sh\necho Avail; echo 900G\n')
+        (self.bin / "df").write_text('#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo 966367641600; else echo 900G; fi\n')
         (self.bin / "nvidia-smi").write_text('#!/bin/sh\necho ATS\n')
         for n in ("docker", "df", "nvidia-smi"):
             (self.bin / n).chmod(0o755)

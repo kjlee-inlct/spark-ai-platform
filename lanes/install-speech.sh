@@ -171,9 +171,7 @@ done
 command -v ffmpeg >/dev/null || die "ffmpeg is missing: the speech lane reads audio of any format with it, and cuts long recordings into pieces. Fix: sudo apt-get install -y ffmpeg"
 # ensurepip, not just venv: a box without python3-venv makes a venv with no pip.
 python3 -c 'import venv, ensurepip' 2>/dev/null || die "python3-venv is missing (a venv made without it has no pip). Fix: sudo apt-get install -y python3-venv"
-existing(){ local p="$1"; while [ ! -e "$p" ]; do p="$(dirname "$p")"; done; printf '%s\n' "$p"; }
-free_gb(){ { df -BG --output=avail "$(existing "$1")" 2>/dev/null || true; } | tail -1 | tr -dc '0-9'; }
-FREE="$(free_gb "$LANE_DIR")"; WANT=$((MODELS_GB + RUNTIME_GB + 1))
+FREE="$(free_gb_at "$LANE_DIR")"; WANT=$((MODELS_GB + RUNTIME_GB + 1))
 [ "${FREE:-0}" -ge "$WANT" ] || die "${FREE:-?} GiB free under $LANE_DIR, this lane needs about $WANT GiB. Free some space, or point SPEECH_LANE_DIR at a bigger disk."
 # The ports must be ours or free: another service on them would answer the proof.
 for p in "$PORT" "$ASR_PORT"; do

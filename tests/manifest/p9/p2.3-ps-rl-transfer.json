@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.3_PS_RL_TRANSFER_INVENTORY_INDEX",
+  "state": "PROVISIONAL_TRANSFER_CHECK4_AUTHORITY_BLOCKED_CHECK5_FINAL_ACCEPTANCE_PENDING",
+  "source_repo": "kjlee-inlct/spark-ai-platform",
+  "source_commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+  "source_tree": "39a507de5bc3d577b96e2acc7a224f9f1ee5de7a",
+  "source_acceptance": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md",
+  "original_group_count": 13,
+  "transfer_variant_records": 77,
+  "counts": {
+    "p91": 43,
+    "p92": 34
+  },
+  "scope_counts": {
+    "original_patch_or_read_only": 29,
+    "blocked_new_feature_or_proof": 48
+  },
+  "conditional_route_reference_counts": {
+    "P9.3": 26,
+    "P9.4": 8,
+    "P9.5": 41
+  },
+  "counts_note": "Semantic inventory, not full test coverage, selectors or actual execution. Each variant has one primary P9.1/2 route; conditional real P9.3/4/5 references not duplicate variants or approval.",
+  "source_assets_and_golden_digests": {
+    "git_blob_sha": {
+      ".github/workflows/platform-ci.yml": "2abaf1b6773f029e08a557eaa13322d263cc9711",
+      "core/resources/collection.py": "6c45bd1db65a0104d78816aa864387537d0eed54",
+      "core/resources/ownership.py": "772b8f2fa699d20f8ff64f3930959c982593c224",
+      "dashboard/cockpit.py": "73e9a8d5d3e069337ce0866b845849925b88f82b",
+      "dashboard/lifecycle.py": "2961937f14f705d81efedcb80027a41c24d34a10",
+      "dashboard/registry.py": "18aa490595fb779b499d956a4e1372e7853600f7",
+      "dashboard/tests/test_registry.py": "677bf4f45f5a1283fc7b86a5ec5793960cc9f66e",
+      "dashboard/tests/test_registry_delete_repo.py": "c05ca09f029269f5927edbcf208eff54186f9eaf",
+      "dashboard/tests/test_registry_stale_incomplete.py": "433bc172991d8e636b56bead91ecfd44a52a437a",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-1-INPUT-REVIEW.md": "f0cb04fd566b7b610b77b195d83867c0a5b01871",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-B-PLE-SNAPSHOT-SCOPE.md": "896f9861343d08b377e0322fcd28b684b88839a5",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-C-PLE-WRITER-BOUNDARY.md": "3a52e48a9e833df651afd88ed6790c066973dc83",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md": "71218fecb70905512d783e9519a97287d782faed",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-ORIGINAL-PLE-PATCH.md": "598aad2f94b4127622937742d93d5f256073d62f",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-A-REGISTRY-DEVICE-INODE.md": "757c7812237331165ff405846237f11755812dbc",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-B-DISK-AVAILABILITY.md": "9499f7cb490c85c2dff200bad3c6656b5ca6ed90",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md": "8879ae77842f1ac9b35f624f768ee15a2ef09309",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D1-HF-CACHE-CREDIT.md": "d2c6cf36e02f147b118c59df33c43d48e3c2bf6c",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md": "210fa0ceda633386e4932d64f1b2e32c0a855a13",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2B2-MULTIMODAL-CREDIT.md": "c3440512674e09d9dc32b36eb66ccd578e3af207",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md": "a155c09f5fb0e0ba8310da34d4229509800a3b27",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md": "26b0eb4c8e180c788392e052122905e0819c7331",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md": "6dff05206b75e6ced00a7febdc161c2e39f3a474",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3C-PLE-SIZE-BOUNDARY.md": "06e8fecb96ce8f18af3fcb6a686ac01c2fd20f8a",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md": "a3f3c1f8c4b38fa2f4d81fc698721558899444b2",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md": "d16d9118f41a353015aae0c5d09fabd08c74858c",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md": "945949fd1ca3add36144ed0addf9c9432108d595",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md": "19b11c86ffe3add65305f81519a08774a82115fd",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md": "ad7fd4203417fecc1df5bdd18d0f781305738eea",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/PLE-STORAGE-CONTRACT.md": "5def79e43f9611831f3c321e79bf7c581cdb7c8f",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md": "655378cee171114ffc274f41eb94bf3aa6ce64a0",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md": "8709354e2353b8b12868c91b5609ef0d83e3f4e1",
+      "docs/spark-ai-platform/plans/P9-validation/P9.1-unit-contract/TRANSFER-LEDGER-CONTRACT.md": "69971709ccc229b08c8155bda8cf09a805de9bff",
+      "docs/spark-ai-platform/plans/P9-validation/TRANSFER-GROUPS-P1-P4.md": "535e645596fc65b5e368e131dce1a6ac7e86e9e7",
+      "install.sh": "234e73b6bbe3b0d99e781bb411ea6441d04b272d",
+      "lanes/engine-preflight.sh": "0c094bf43729ae76a727399c3b5fa450aec2233d",
+      "lanes/flash-ats-check.sh": "a0db003ffe032efd707f2474f303e0c668029b9e",
+      "lanes/hf-progress.py": "b56470175b4d14ab92b739d1e2e6f24eaf27b9e6",
+      "lanes/install-flash-local.sh": "720644174dbe13d8ce1a410b95c97c4c7559baa1",
+      "lanes/lanes.sh": "419b14aa4a039cf9966b7c3f5d6a894e39ea7cb5",
+      "lanes/ple-table.py": "16234899fe8008ae3247b7a9b32acab96e0d6111",
+      "switch-model.sh": "5da3bb1bb55d400d83d7b14c7b95976b140c2bea",
+      "systemd/qwen38-flash-launch.sh.template": "38440b0eabdeab14eb31db0ea190176063650d1f",
+      "tests/test_disk_checks_follow_symlinks.py": "a0927025bdf5a9057724a2b71621d3b7f4e6a7fe",
+      "tests/test_engine_preflight.py": "1254fbaab0b05cd3034989e4481d7a7c75f08f9f",
+      "tests/test_flash_ats_check.py": "c7bce947c6161ee269da9f90fbe7fe1633201569",
+      "tests/test_flash_local_stage.py": "2a2cce6ca636db1ccecd27c12f7f1efe136ba59f",
+      "tests/test_hf_progress.py": "db8829e98975c85f495672a81e186b5f378a4c1a",
+      "tests/test_install_disk_need.py": "48ff1ae6abcc3bb721d7562b7f9f8afb75f499de",
+      "tests/test_install_docker_room.py": "13b8af010443228a47731e3a99ebbfc14af7deb6",
+      "tests/test_ple_table.py": "b52cc7970575b94a27197af404958f150a77f148",
+      "tests/test_switch_room.py": "5d34fffdadf0054e2d96abb5f50366416f89a5e4",
+      "tests/test_vllm_lane_room.py": "057fef20b166de3ae712067128594889aea3999f",
+      "tests/unit/test_resource_freshness.py": "9c8bf0fe7ef7b4cbc50f7e5775178e82cac3d047",
+      "tests/unit/test_resource_ownership.py": "4b3c9923378e9cfe06c620f1f27ad8a32352b2bd",
+      "tools/platform_ci.py": "d70376796c8b69c838d841423cabec69c73e068c"
+    }
+  },
+  "historical_execution": {
+    "input_head": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+    "input_tree": "39a507de5bc3d577b96e2acc7a224f9f1ee5de7a",
+    "input_ci_run_id": 52030846912,
+    "input_ci_job_id": 160876685849,
+    "input_ci_result": "SUCCESS",
+    "representative_source_head": "4399f92e74d116f22c03b21c3927bc33530d13d7",
+    "representative_source_tree": "d93a23c50f5e93445feedd575b6510417643d766",
+    "representative_source_ci_run_id": 52030412223,
+    "representative_source_ci_job_id": 160875248205,
+    "representative_source_ci_result": "SUCCESS",
+    "scope": "REPRESENTATIVE_METHOD_ONLY",
+    "p9_result": "NOT_RUN",
+    "history_refs": [
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-2-D-PLE-CAPABILITY-AND-PIN.md",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-C1-DISK-CALLERS.md",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D2A-HF-FALLBACK-CREDIT.md",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md",
+      "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md"
+    ],
+    "historical_disposition": "D-P23-08 two and D-P23-10 three XFAIL cases historically preserved and narrow exact pin correction resolved them; not P9 PASS. Prior submitted CI failures retained in cited receipts."
+  },
+  "shards": [
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-01.json",
+      "group_ids": [
+        "PS-01"
+      ],
+      "variant_count": 6
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-02.json",
+      "group_ids": [
+        "PS-02"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-03.json",
+      "group_ids": [
+        "PS-03"
+      ],
+      "variant_count": 6
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-04.json",
+      "group_ids": [
+        "PS-04"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-05.json",
+      "group_ids": [
+        "PS-05"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-06.json",
+      "group_ids": [
+        "PS-06"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-07.json",
+      "group_ids": [
+        "PS-07"
+      ],
+      "variant_count": 7
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-08.json",
+      "group_ids": [
+        "PS-08"
+      ],
+      "variant_count": 5
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-01.json",
+      "group_ids": [
+        "RL-01"
+      ],
+      "variant_count": 5
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-02.json",
+      "group_ids": [
+        "RL-02"
+      ],
+      "variant_count": 5
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-03.json",
+      "group_ids": [
+        "RL-03"
+      ],
+      "variant_count": 6
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-04.json",
+      "group_ids": [
+        "RL-04"
+      ],
+      "variant_count": 5
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-05.json",
+      "group_ids": [
+        "RL-05"
+      ],
+      "variant_count": 4
+    }
+  ],
+  "inventory_receipt": {
+    "state": "LOCAL_STATIC_RECONCILIATION_PASS",
+    "validation_test": "tests/test_p23_transfer_manifest.py",
+    "methods_passed": 9,
+    "historical_blob_pins": 56,
+    "resolved_representative_methods": 67,
+    "conditional_p9_execution": "NOT_AUTHORIZED",
+    "p9_result": "NOT_RUN",
+    "cross_phase_additional_blob_pins": 5,
+    "cross_phase_risk_refs": 7
+  },
+  "local_representative_recheck": {
+    "input_source_commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+    "input_source_tree": "39a507de5bc3d577b96e2acc7a224f9f1ee5de7a",
+    "scope": "REPRESENTATIVE_METHOD_ONLY; workspace manifest/test changes, unchanged existing product/test bytes; not exact final PR CI",
+    "environment": {
+      "PYTHONPATH": "tests",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "python": "3.12"
+    },
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_flash_ats_check.TheCheck.test_ats_starts",
+      "test_flash_ats_check.TheCheck.test_hmm_and_none_are_refused_with_the_reason",
+      "test_flash_ats_check.TheCheck.test_multiple_devices_are_not_reported_as_the_first_device",
+      "test_flash_ats_check.TheCheck.test_what_nvidia_smi_does_not_name_leaves_the_engine_to_decide",
+      "test_flash_ats_check.TheCheck.test_an_nvidia_smi_that_does_not_answer_leaves_the_engine_to_decide_in_time",
+      "test_ple_table.TableFiles.test_a_cache_on_the_home_directorys_disk_is_read_in_place",
+      "test_ple_table.TableFiles.test_a_cache_on_another_disk_is_read_from_copies_in_the_home_directory",
+      "dashboard.tests.test_registry.WhatARevisionTakes.test_partial_logical_and_allocated_are_distinct",
+      "dashboard.tests.test_registry.WhatARevisionTakes.test_partial_alias_of_final_does_not_duplicate_allocated_bytes",
+      "dashboard.tests.test_registry.WhatARevisionTakes.test_unreadable_blob_is_not_a_complete_zero",
+      "test_ple_table.TableFiles.test_the_files_of_the_table_are_the_ones_its_tensors_are_in",
+      "test_ple_table.TableFiles.test_shared_store_retains_the_repository_blob_name_for_copy_and_mount",
+      "test_ple_table.TableFiles.test_missing_snapshot_link_is_not_rescued_by_an_existing_blob_name",
+      "test_flash_local_stage.TheHeadNotFetchedYetWaitsForTheLoad.test_pinned_in_place_copy_rejects_same_length_wrong_content",
+      "test_flash_local_stage.TheHeadNotFetchedYetWaitsForTheLoad.test_cached_wrong_replacement_pin_does_not_render_the_unit",
+      "test_flash_local_stage.TheHeadNotFetchedYetWaitsForTheLoad.test_cached_wrong_replacement_pin_does_not_stage_the_unit",
+      "test_flash_local_stage.TheHeadNotFetchedYetWaitsForTheLoad.test_replacement_target_must_be_a_selected_table_blob",
+      "test_flash_local_stage.TheHeadNotFetchedYetWaitsForTheLoad.test_shared_replacement_keeps_the_pinned_repository_name",
+      "test_ple_table.TableFiles.test_mounts_refuse_while_a_copy_is_missing",
+      "test_ple_table.TableFiles.test_an_empty_or_cut_copy_is_no_copy_to_mount",
+      "test_ple_table.TableFiles.test_index_rejects_absolute_and_parent_relative_shard_names",
+      "test_ple_table.TableFiles.test_snapshot_link_to_another_repository_is_not_a_table_blob",
+      "test_ple_table.TableFiles.test_index_symlink_outside_the_repository_is_refused",
+      "test_ple_table.TableFiles.test_repository_blob_cannot_point_outside_the_shared_store",
+      "test_ple_table.TableFiles.test_relocated_repository_and_repository_index_blob_are_supported",
+      "test_ple_table.TableFiles.test_copy_and_manifest_part_aliases_are_refused_before_writing",
+      "test_ple_table.TableFiles.test_open_owned_refuses_an_alias_even_without_the_slot_preflight",
+      "test_ple_table.TableFiles.test_open_slot_recheck_detects_a_replaced_name",
+      "test_flash_local_stage.TheStagedUnit.test_a_start_without_its_checkpoint_or_a_copy_stays_failed",
+      "test_flash_local_stage.TheStagedUnit.test_a_checkpoint_cut_short_or_a_copy_cut_short_stays_failed",
+      "test_install_disk_need.RootRoomBoundary.test_same_device_minimum",
+      "test_install_disk_need.RootRoomBoundary.test_unknown_is_sticky_and_sub_gib_is_not_rounded_up",
+      "test_disk_checks_follow_symlinks.TheDiskChecksFollowSymlinks.test_a_link_to_another_disk_is_on_that_disk",
+      "test_disk_checks_follow_symlinks.TheDiskChecksFollowSymlinks.test_shared_room_helper_groups_the_resolved_devices",
+      "test_switch_room.ASwitchChecksForRoom.test_sub_gib_is_not_rounded_up",
+      "test_switch_room.ASwitchChecksForRoom.test_negative_space_is_unknown",
+      "test_switch_room.ASwitchChecksForRoom.test_failed_df_output_is_unknown",
+      "test_switch_room.TheVideoSwitchChecksForRoomToo.test_missing_device_and_invalid_blob",
+      "dashboard.tests.test_registry.WhatARevisionTakes.test_repository_blob_identity_includes_device",
+      "dashboard.tests.test_registry.WhatARevisionTakes.test_two_names_on_one_device_and_inode_count_once",
+      "test_vllm_lane_room.SharedDiskRoom.test_failed_or_invalid_df_is_unknown",
+      "test_vllm_lane_room.SharedDiskRoom.test_sum_overflow_is_refused",
+      "test_hf_progress.WhatIsHere.test_the_live_partial_is_the_one_written_last",
+      "test_hf_progress.WhatIsHere.test_a_whole_blob_wins_over_a_stale_partial",
+      "test_hf_progress.WhatIsCounted.test_malformed_blob_metadata_is_not_a_size",
+      "test_switch_room.TheH3ImageSwitchChecksForRoomToo.test_unrelated_blob_does_not_grant_room",
+      "test_switch_room.TheH3ImageSwitchChecksForRoomToo.test_stale_partial_and_final_are_not_added",
+      "test_switch_room.TheH3ImageSwitchChecksForRoomToo.test_aliases_are_credited_only_once",
+      "test_switch_room.TheH3ImageSwitchChecksForRoomToo.test_valid_partial_and_encoder_budget_are_preserved",
+      "test_hf_progress.WhatIsHere.test_blobs_of_another_revision_are_not_this_ones",
+      "test_hf_progress.WhatIsCounted.test_conflicting_sizes_are_not_silently_overwritten",
+      "test_hf_progress.ItReportsAndNeverStandsInTheWay.test_allow_patterns_count_only_the_files_fetched",
+      "test_install_docker_room.TheDockerRoomFollowsWhatThereIsToPull.test_a_first_pull_still_needs_the_room_for_the_image",
+      "test_install_docker_room.TheDockerRoomFollowsWhatThereIsToPull.test_even_an_image_in_place_needs_the_containers_room",
+      "test_install_docker_room.TheRoomCoversAPullsPeak.test_each_lane_asks_for_its_peak_and_the_two_scripts_agree",
+      "dashboard.tests.test_registry.WhatADeleteRemoves.test_a_revision_a_ref_names_is_refused",
+      "dashboard.tests.test_registry.WhatADeleteRemoves.test_malformed_ref_and_walk_error_refuse",
+      "dashboard.tests.test_registry_delete_repo.DeleteRepo.test_shared_blob_goes_only_with_its_last_repository",
+      "dashboard.tests.test_registry_delete_repo.DeleteRepo.test_shared_sidecar_missing_visible_owner_is_not_reclaimable",
+      "dashboard.tests.test_registry_delete_repo.DeleteRepo.test_direct_snapshot_shared_alias_is_not_reclaimable",
+      "dashboard.tests.test_registry.WhatARevisionTakes.test_root_listing_failure_is_not_an_empty_cache",
+      "dashboard.tests.test_registry.WhatARevisionTakes.test_missing_blob_link_is_not_known_empty",
+      "dashboard.tests.test_registry_stale_incomplete.Downloads.test_a_whole_checkpoint_with_a_stale_leftover_is_here",
+      "dashboard.tests.test_registry_stale_incomplete.Downloads.test_a_cut_download_is_not_here_and_not_downloading",
+      "dashboard.tests.test_registry_stale_incomplete.Downloads.test_a_snapshot_folder_alone_is_not_a_checkpoint",
+      "test_ple_table.TableFiles.test_named_gives_the_same_line_while_the_copies_are_not_there",
+      "test_ple_table.TableFiles.test_room_is_said_before_any_download"
+    ],
+    "collected": 67,
+    "passed": 67,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "return_code": 0,
+    "p9_result": "NOT_RUN"
+  },
+  "cross_phase_trace": {
+    "risk_sources": [
+      {
+        "path": "docs/spark-ai-platform/plans/P2-resources/P2-PLAN-ACCEPTANCE.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "d1cfc70cec14f83e9a5a9301c467c516c91fd93f"
+      },
+      {
+        "path": "docs/spark-ai-platform/audits/P0.8-RISK-RIGHTS-HANDOFF.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "342c019e9518fc49fb53fdbc8b3249b64b7acac7"
+      },
+      {
+        "path": "docs/spark-ai-platform/audits/P0.8-BLOCKER-DISPOSITION.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "3101d3e8c4385f7750c7372eaef2498489ec2887"
+      }
+    ],
+    "dependency_sources": [
+      {
+        "path": "docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "3ff97017ea0d49134ba84ba3b3537bd5a199a53d"
+      },
+      {
+        "path": "docs/spark-ai-platform/plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "2967fcaa4d97e358f6ba75eb47af70d18d2a4ac2"
+      }
+    ],
+    "risk_to_group": {
+      "SA02-F02": [
+        "RL-01",
+        "RL-02",
+        "RL-05"
+      ],
+      "SA01-F13": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA01-F23": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA01-F24": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA02-F06": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA02-F07": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA02-F10": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ]
+    },
+    "state": "CROSS_PHASE_DEPENDENCY_BLOCKED_NO_AUTHORITY",
+    "authority_owner": [
+      "P3.1",
+      "P3.2",
+      "P5",
+      "P8"
+    ],
+    "note": "Existing risk ownership and actual effects stay with P3/P5/P8; linked risks are not closed. P2.3 Check 4 needs unresolved P2.2 consumer and P3.1 authority, while P3.1 requires P2 integrated and READY. P2.4 depends on P2.3. Explicit scope/sequence disposition required; no new branch, authority or implicit gate change."
+  },
+  "source_scope_disposition": {
+    "decision": "APPROVED_SOURCE_ONLY_LEGACY_PATCH_ACCEPTANCE_SEQUENCE",
+    "decision_input": "f0ddd2e13380cb5648121a39ec895784c7c15b09",
+    "decision_ref": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md",
+    "prior_cross_phase_trace": "Historical blocked sequence decision retained; only task acceptance ordering is disposed, not feature/authority readiness.",
+    "p22_hold": "D1-D5_HOLD_UNCHANGED",
+    "acceptance_scope": "ORIGINAL_PATCH_AND_READ_ONLY_BOUNDARIES_ONLY",
+    "groups": {
+      "PS-01": {
+        "blocked_variant_ids": [
+          "ps-01-exact-device-backend",
+          "ps-01-unknown-and-rc0-bypass",
+          "ps-01-stale-partial-identity",
+          "ps-01-non-ats-backend"
+        ],
+        "implementation_review_owner": "P3.3",
+        "cooperating_tasks": [
+          "P3.2"
+        ],
+        "resolution_gate": "exact device/backend/recipe capability at actual caller; unknown fail closed; P9.3 approved actual proof",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "PS-02": {
+        "blocked_variant_ids": [
+          "ps-02-sparse-rewrite-upper",
+          "ps-02-resident-bound",
+          "ps-02-no-double-ple",
+          "ps-02-pinned-host-uma"
+        ],
+        "implementation_review_owner": "P3.3",
+        "cooperating_tasks": [
+          "P5.1",
+          "P8.1"
+        ],
+        "resolution_gate": "P2.2 HOLD disposition before new consumer; same UMA/backing identity and peak allocation, real bounds P9.3/4/5",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "PS-03": {
+        "blocked_variant_ids": [
+          "ps-03-manifest-exact-chain",
+          "ps-03-corrupt-or-wrong-artifact"
+        ],
+        "implementation_review_owner": "P5.1",
+        "cooperating_tasks": [
+          "P3.2",
+          "P8.1"
+        ],
+        "resolution_gate": "immutable artifact provenance and actual prepare/mount recheck; P9.3/5 proof",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "PS-04": {
+        "blocked_variant_ids": [
+          "ps-04-approved-external-mount",
+          "ps-04-concurrent-reader-writer-toctou"
+        ],
+        "implementation_review_owner": "P5.1",
+        "cooperating_tasks": [
+          "P3.2",
+          "P8.1",
+          "P8.2"
+        ],
+        "resolution_gate": "exact external root/mount/reader identity, no mutation absent authority; P9.5 proof",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "PS-05": {
+        "blocked_variant_ids": [
+          "ps-05-mount-namespace-identity",
+          "ps-05-inode-quota-budget"
+        ],
+        "implementation_review_owner": "P8.1",
+        "cooperating_tasks": [
+          "P3.3",
+          "P5.1"
+        ],
+        "resolution_gate": "actual FS namespace/inode/quota scope and reader; P9.5 proof",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "PS-06": {
+        "blocked_variant_ids": [
+          "ps-06-compressed-unpacked-layer",
+          "ps-06-copy-staging-rewrite-rollback",
+          "ps-06-no-unsupported-credit"
+        ],
+        "implementation_review_owner": "P8.1",
+        "cooperating_tasks": [
+          "P5.1",
+          "P8.2",
+          "P3.3"
+        ],
+        "resolution_gate": "actual compressed/unpacked/staging/rewrite/rollback peak and no speculative credit; P9.5 proof",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "PS-07": {
+        "blocked_variant_ids": [
+          "ps-07-exact-content-reader-lock",
+          "ps-07-physical-extent-reclaim"
+        ],
+        "implementation_review_owner": "P5.1",
+        "cooperating_tasks": [
+          "P8.2",
+          "P3.2"
+        ],
+        "resolution_gate": "exact refs/readers/physical allocation ownership and authorized actual reclaim proof P9.5",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "PS-08": {
+        "blocked_variant_ids": [
+          "ps-08-read-only-full-assessment",
+          "ps-08-memory-disk-conjunction",
+          "ps-08-cancel-deadline-scope",
+          "ps-08-complete-reader-evidence"
+        ],
+        "implementation_review_owner": "P3.3",
+        "cooperating_tasks": [
+          "P3.1",
+          "P3.2",
+          "P5.1",
+          "P8.1"
+        ],
+        "resolution_gate": "P2.2 HOLD disposition and actual combined pure consumer; exact reader/manifest/mount; no authority before commit",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "RL-01": {
+        "blocked_variant_ids": [
+          "rl-01-stale-revision-cas",
+          "rl-01-owner-generation-plan-boot",
+          "rl-01-duplicate-key-replay",
+          "rl-01-all-domains-atomic-intent",
+          "rl-01-concurrent-admission"
+        ],
+        "implementation_review_owner": "P3.1",
+        "cooperating_tasks": [
+          "P3.3"
+        ],
+        "resolution_gate": "single durable writer, generation/fence, revision CAS/all-domain intent, exact concurrency and replay tests",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "RL-02": {
+        "blocked_variant_ids": [
+          "rl-02-pending-active",
+          "rl-02-pending-active-to-releasing",
+          "rl-02-blocked-held-timeout-crash-expiry",
+          "rl-02-reconcile-restart",
+          "rl-02-released-replay"
+        ],
+        "implementation_review_owner": "P3.1",
+        "cooperating_tasks": [
+          "P3.2",
+          "P3.4"
+        ],
+        "resolution_gate": "durable transition/reconciliation with liability held, no TTL auto-release or guessed effects",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "RL-03": {
+        "blocked_variant_ids": [
+          "rl-03-stable-distinct-window",
+          "rl-03-duplicate-reordered-stale",
+          "rl-03-exact-owned-absence",
+          "rl-03-pressure-residual-threshold",
+          "rl-03-boot-identity-revision",
+          "rl-03-cancel-timeout-revalidate"
+        ],
+        "implementation_review_owner": "P3.2",
+        "cooperating_tasks": [
+          "P3.1",
+          "P3.3"
+        ],
+        "resolution_gate": "actual owned release consumer, stable distinct samples and exact fresh absence; approved profile P9.3/4",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "RL-04": {
+        "blocked_variant_ids": [
+          "rl-04-memory-storage-independent",
+          "rl-04-persistent-artifact-transfer",
+          "rl-04-foreign-reader-lock",
+          "rl-04-actual-available-after-cleanup",
+          "rl-04-exact-receipt-idempotency"
+        ],
+        "implementation_review_owner": "P3.1",
+        "cooperating_tasks": [
+          "P3.2",
+          "P5.1",
+          "P8.2"
+        ],
+        "resolution_gate": "independent liability settlement, artifact ownership/ref transfer and authorized reobservation; P9.5 actual proof",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      },
+      "RL-05": {
+        "blocked_variant_ids": [
+          "rl-05-minimum-port-conjunction",
+          "rl-05-preflight-before-drain",
+          "rl-05-post-release-reestimate",
+          "rl-05-no-authority-bypass"
+        ],
+        "implementation_review_owner": "P3.2",
+        "cooperating_tasks": [
+          "P3.1",
+          "P3.3",
+          "P5.1",
+          "P8.1"
+        ],
+        "resolution_gate": "conditional feasibility before drain, actual fresh reassessment after exact release, no authority bypass",
+        "state": "BLOCKED",
+        "original_owner": "P2.3",
+        "p9_result": "NOT_RUN"
+      }
+    },
+    "ra_scope": {
+      "RA-01": {
+        "required_existing_source_review": "RO/P1 and separate existing storage input/legacy guard only",
+        "unimplemented_or_unauthorized_scope": "composed estimate+admission, exact PLE/UMA gate",
+        "followup_review_tasks": [
+          "P3.3",
+          "P5.1"
+        ],
+        "execution_result": "NOT_RUN"
+      },
+      "RA-02": {
+        "required_existing_source_review": "existing observation freshness/ownership and legacy ATS/artifact guards independently",
+        "unimplemented_or_unauthorized_scope": "combined exact capability/manifest/identity gate",
+        "followup_review_tasks": [
+          "P3.3",
+          "P5.1"
+        ],
+        "execution_result": "NOT_RUN"
+      },
+      "RA-03": {
+        "required_existing_source_review": "existing pressure/preflight and pool/floor guard only",
+        "unimplemented_or_unauthorized_scope": "pending/active liability and managed failed-start reconciliation",
+        "followup_review_tasks": [
+          "P3.1",
+          "P3.2"
+        ],
+        "execution_result": "NOT_RUN"
+      },
+      "RA-04": {
+        "required_existing_source_review": "evidence ledger rejection of claiming unavailable CAS only; no fake implementation",
+        "unimplemented_or_unauthorized_scope": "durable revision/atomic CAS/idempotency/concurrency",
+        "followup_review_tasks": [
+          "P3.1",
+          "P3.3"
+        ],
+        "execution_result": "NOT_RUN"
+      },
+      "RA-05": {
+        "required_existing_source_review": "existing preflight refusal/rc0 boundary only; no stable receipt claim",
+        "unimplemented_or_unauthorized_scope": "managed stop, distinct fresh release window, recheck and commit",
+        "followup_review_tasks": [
+          "P3.2",
+          "P3.1"
+        ],
+        "execution_result": "NOT_RUN"
+      },
+      "RA-06": {
+        "required_existing_source_review": "existing storage refs/device and unknown protection independently",
+        "unimplemented_or_unauthorized_scope": "independent actual liability settlement/reader/physical reclaim",
+        "followup_review_tasks": [
+          "P3.1",
+          "P5.1",
+          "P8.2"
+        ],
+        "execution_result": "NOT_RUN"
+      },
+      "RA-07": {
+        "required_existing_source_review": "existing diagnostic ownership and test-only no-effect boundary",
+        "unimplemented_or_unauthorized_scope": "actual cancellation/crash/reconciliation and exact generation receipt",
+        "followup_review_tasks": [
+          "P3.1",
+          "P3.2"
+        ],
+        "execution_result": "NOT_RUN"
+      },
+      "RA-08": {
+        "required_existing_source_review": "actual test evidence harness/manifest refusal tests required",
+        "unimplemented_or_unauthorized_scope": "no source scope expansion or result promotion from evidence",
+        "followup_review_tasks": [],
+        "execution_result": "NOT_RUN"
+      }
+    },
+    "new_authority_enabled": false,
+    "p9_result": "NOT_RUN"
+  }
+}

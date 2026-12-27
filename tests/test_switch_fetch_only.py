@@ -185,7 +185,7 @@ class Box:
         # a disk with room for the checkpoint, whatever this machine's has: the real df
         # answered here, and a 29 GB disk got the 45 GB refusal (found in a cloud review,
         # 2026-10-18); the room check has its own tests, in tests/test_switch_room.py
-        (self.bin / "df").write_text("#!/bin/sh\necho Avail; echo 500G\n")
+        (self.bin / "df").write_text("#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo 536870912000; else echo 500G; fi\n")
         # the GGUF fetcher answers as if its files were whole, and says how it was run; any other Python is the real one
         (self.bin / "python3").write_text('#!/bin/sh\nfor a in "$@"; do case "$a" in */gguf-fetch.py) '
                                           'printf "%s\\n" "$*" >> "$GGUF_LOG"; exit 0 ;; esac; done\n'

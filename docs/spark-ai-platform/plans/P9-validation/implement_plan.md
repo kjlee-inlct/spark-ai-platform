@@ -35,3 +35,7 @@ P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 
 5R-2B4 [상세 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 6/6 child, 47 고정 참조 중 45 일치/2 현재 delta. 원 572 qualified groups/35 child 및 P9 자체 134, 11 nested files manifest 필요. 기존 runners/CI 및 실제 승인 게이트 유지, 실제 TODO/NOT_RUN.
 
 2026-12-19 [P1.2 5D 이관](../P1-core/P1.2-engine-contract/TRANSFER-AND-CONSUMER-HANDOFF.md): EA12/110(93 P9.1/17 P9.2), 기존 P1.1 RC11/64 참조·불변. P1 누적 23 groups/174 variant records, 기존 원 572/35 및 P9 자체 134 불변. 128 representative minimum method/역사적 FAIL 보존. 실제 full collection와 P9 실행 NOT_RUN, 선행·승인 유지.
+
+2026-12-26 P2.3 [PS/RL 예비 인계](../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md): 13/13 기존 원 그룹 primary route 유지, variant manifest/authority 미확정, 5 XFAIL 및 BLOCKED 원 상태 유지. P9 TODO/NOT_RUN.
+
+2026-12-27 [P2.3 체크 5-A](../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) [PS/RL 인덱스](../../../../tests/manifest/p9/p2.3-ps-rl-transfer.json): 13/77 의미 변형(43 P9.1/34 P9.2, 29 TEST_DEFERRED/48 BLOCKED), 역사 56 blob/67 representative method refs; 정적 7+대표 67 PASS, exact CI 대기. 원 572 그룹 및 P9 자체 134 불변. 전체 P9 NOT_RUN, 실제 FS/reader 및 P2.2/P3 authority와 RL 차단 유지. P2.3 3/5, 체크 4/5 미완료.
