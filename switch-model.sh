@@ -1509,7 +1509,7 @@ if [ "$CHOICE" = "image-h3" ]; then
   # Room first, for the two at once, on the cache's disk: what the cache holds of the checkpoint
   # comes off its share, and the text encoder counts nothing when the folder the unit names, or
   # one of its partitions' copies of it, is whole (install-image-h3.sh, the same rule).
-  H3_HAVE_B="$({ du -s --apparent-size -B1 "$H3_MODEL_DIR/blobs" 2>/dev/null || true; } | cut -f1)"
+  H3_HAVE_B="$(hf_repo_bytes "$H3_MODEL_DIR/blobs")"
   H3_NEED=$((WEIGHTS_GB - ${H3_HAVE_B:-0} / 1073741824)); [ "$H3_NEED" -ge 10 ] || H3_NEED=10
   # whole: nothing comes (the floor refused it on a disk with less than 10 left, 2026-11-30)
   if ckpt_cached "$H3_MODEL_DIR" "$H3_REV" "$(ckpt_served "$H3_MODEL")"; then H3_NEED=1; fi
