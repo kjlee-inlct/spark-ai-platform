@@ -53,3 +53,6 @@ CURRENT.md records integration branch, active task branch (or NONE), PR number/s
 
 ## 구현 우선 검증 및 P9
 [구현·검증 정책](IMPLEMENTATION-VALIDATION-POLICY.md)에 따른 필수 최소 검사와 이관 기록을 종료 PR에 포함한다. 기존 exact head platform-ci/검토/권리/충돌/통합 CI 조건 유지. P1~P8 source DONE과 P9 검증/운영 인증 구분, P9 child는 기존 정상 Task 통합 절차를 사용하고 실제 장비/Release 승인 범위 확대 금지.
+
+## 세 프로젝트 융합 수용 (GOV-03)
+[필수 Phase 종료 수용 규약](PHASE-FUSION-ACCEPTANCE.md): Phase 마지막 수용 child의 종료 문서에서 융합 수용 판정을 별도로 기록하며, 통합 후 다음 의존 Phase READY를 재확인한다. 이미 통합된 종료 기록의 누락은 정상 tracked 정정 PR로 처리한다. 일반 PR 필수 CI 및 운영 승인 불변.

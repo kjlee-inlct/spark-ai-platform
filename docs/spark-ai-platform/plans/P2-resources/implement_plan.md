@@ -74,3 +74,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-20 [참고 코드 ADAPT 규약](../../workflow/REFERENCE-REUSE-STANDARD.md) 및 [P2 재평가](../../audits/P1-P2.2-SOURCE-REUSE-P2.md) 적용. 다음 child 착수 전 각 기능의 실제 Alzeo/R-02/R-03 구현·시험을 대조해 선택 원문/target/수정·제외 및 권리·검증 상태를 기록한다. 신규 독립 구현은 정당한 차이만, R-03 G7 차단 불변.
 
 2026-12-27 [P2.4 최종 source-only 수용 평가](P2.4-resource-acceptance/FINAL-EVALUATION.md): 4/4 child source acceptance, P2.4 5/5. 원 기능 목표의 미구현/실제 시험 두 항목은 의도적으로 미체크 및 후속 이관; P2.2 HOLD/88 BLOCKED와 147 TEST_DEFERRED, 전체 P9 NOT_RUN. P3 계획 보강 완료, 실제 통합/develop CI 및 READY 평가 뒤 첫 source review.
+
+## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
+[필수 Phase 종료 융합 수용 기준](../../workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.

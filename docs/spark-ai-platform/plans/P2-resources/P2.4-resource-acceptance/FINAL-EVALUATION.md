@@ -34,3 +34,8 @@ P3.1 계획 7 input blob 중 5 changed. P2 당초 예정 admission_ports/reserva
 ## Git / 마감
 
 마감 문서 local policy 문서/Task/경로 1,533개, 변경 문법 검사 27개 및 git diff --cached --check PASS. 현재 마감 PR은 아직 Draft/미통합. 최종 head의 exact CI/리뷰, Git base/head/no conflict 및 권리/범위 재검증 후 한국어 normal merge(이력/Alzeo baseline 보존, force/branch 삭제 금지), 이후 실제 develop SHA/tree/CI 확인 및 다음 P3.1 review gate 평가. 두 구현/이관 commit의 제목은 Task ID + 한국어로 기록했으나 workflow의 type(scope) conventional prefix를 적용하지 않았다. 이력 재작성 없이 이후 conventional 형식을 준수한다.
+
+## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
+[필수 Phase 종료 융합 수용 기준](../../../workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.
+
+[P1/P2 융합 수용 초기 재점검](../../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md) — 당시 소스 수용 범위 유지, 신규 융합 수용은 CHANGE_REQUIRED.

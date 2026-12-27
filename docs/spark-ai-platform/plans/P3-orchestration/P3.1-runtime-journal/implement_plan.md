@@ -73,3 +73,6 @@ P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/e
 2026-12-27 [P2.3 소스 범위 처분/48 BLOCKED 원장](../../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): RL-01/02/04 및 PS-08/RL-03/05 협력. 단일 durable CAS/settlement 및 P2.2 HOLD 실제 소비 검토, P2 전체 source-only 통합과 READY 후 착수. 원본·참고 실제 caller 우선, 실제 기능/fixture/시험 아직 BLOCKED 또는 NOT_RUN, 권한/안전/기존 선행 착수 조건 불변.
 
 2026-12-27 [P2 실제 입력 기반 P3 계획 평가·보강](../../P2-resources/P2.4-resource-acceptance/P3-READINESS-REVIEW.md): P3.1 7 source pins 중 5 CHANGED/2 SAME, 실제 P2 admission_ports/reservation/release 및 composed authority 미존재, D1~D5 HOLD. 예정 파일/추상 구조를 선행 구현 또는 신규 의무로 해석 금지. RL/RA actual 책임 유지; 해당 child 처음 실제 caller 및 R01~03 근거·최소 변경/권리/검증을 독립 판정하고 then READY, 기존 제품 운영 경로 보존. P2.4 실제 통합/develop CI 전 P3.1 착수 금지. 상세 구현 READY 아님.
+
+## GOV-03 선행 융합 재평가 (추가 게이트, 미완료)
+- [ ] [P1/P2 초기 재점검](../../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)의 당초 due 요구·실제 참조 코드/제품 caller·권리·시험·미달을 [융합 수용 규약](../../../workflow/PHASE-FUSION-ACCEPTANCE.md)에 따라 정식 재평가, 필요한 별도 정정/책임 배치와 해소 조건 기록. 영향받는 다음 제품 구현 READY 전에 관련 미달 해소 또는 승인된 책임 재배치 확인. 기존 P3.1 작업 이력·HOLD 및 독립 source review 보존.

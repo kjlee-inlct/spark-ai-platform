@@ -30,3 +30,6 @@ Phase의 전체 검증 목표는 원 조건을 보존하되 P1~P8의 종료는 S
 
 ## 원본 기반 Phase 실행 (2026-12-18)
 기존 Task ID/의존성/수용 조건은 유지한다. P1~P9는 Alzeo 기능 계승·개선·확장과 참고 기능 선별 통합 단계다. [자율 개발 3절](workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 검토 범위를 child 착수와 전환 평가에 적용한다. P0 재실행·완료 기록 변경·전 Engine 즉시 구현 불필요.
+
+## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
+[필수 Phase 종료 융합 수용 기준](workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.
