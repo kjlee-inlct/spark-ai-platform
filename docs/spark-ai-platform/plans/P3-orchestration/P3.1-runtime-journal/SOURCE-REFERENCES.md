@@ -44,3 +44,5 @@ LINKED_WITH_LIMITATIONS. 신규 journal/transition/queue/pin/fake harness는 IND
 2026-12-27 [2-A 진단 저널 caller](CHECK-2-A-LEGACY-JOURNAL.md): R01 append/load/event UI 및 audit installer 실제 소비 경계, 원 시험 blob 대조. R02/R03 차단/참고 판단 불변, D-P31-02 국소 수정 및 D-P31-03 후보만.
 
 2026-12-27 [2-B installer audit 소비자](CHECK-2-B-AUDIT-CONSUMER.md): R01 원본/실제 caller/fixture 비교 및 D-P31-03 재현, P1 exact provenance 갱신. R02/R03 채택·전역 authority 차단 불변.
+
+2026-12-27 [2-C](CHECK-2-C-JOURNAL-TAIL.md): R01 append_journal torn tail 경계 actual repro 및 기존 bounded reader/writer 최소 정정. R02/R03/권리 및 전역 durable authority 판정 불변.

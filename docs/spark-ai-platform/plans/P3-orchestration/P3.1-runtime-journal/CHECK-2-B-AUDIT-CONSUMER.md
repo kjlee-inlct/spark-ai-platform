@@ -24,3 +24,7 @@ install.sh는 P1 Legacy catalog/profile-golden 및 P2.2 HOLD 정책의 exact pro
 ## 3. 다음
 
 체크 2-B 제출 exact commit/CI 확인 후, 현재 writer의 진단/terminal evidence 경계(append I/O/rotation 및 실제 소비자, authority로 승격 금지)와 P2 HOLD/R03 해결 조건을 구체적으로 재평가한다. 체크 2~5 미체크, P3.2~3.5 미착수. 원본 호출자 권한을 이전하는 신규 독립 manager/database/lease를 앞서 작성하지 않는다.
+
+2026-12-27 exact clean head `b79a6b1821f4a7dead11f3e5c820b93f2f60497c` / tree `168e65553876264fdd60eeae40715b201e20f58a`, source parent 고정 및 source+receipt 한 번의 nonforce ref 반영 확인. P1 Runner SOURCE_ONLY 2/2 PASS, assertions 4, spy attempts 0, run 2236388c593546da840eda2378083257; syntax rc0. 이전 dirty rc2는 이력. [2-C](CHECK-2-C-JOURNAL-TAIL.md).
+
+2026-12-27 exact [CI 52113394776](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52113394776) SUCCESS policy 161141340692 36/36, 선택 2 SKIPPED. [2-C](CHECK-2-C-JOURNAL-TAIL.md) 별도 writer 경계 검토/보완.

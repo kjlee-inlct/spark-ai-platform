@@ -9,3 +9,7 @@
 2026-12-27 체크 1 exact head 33b410260ba5bba91217dff4af8f828b1402257c, CI 52111634277 policy 161135776990 36/36 SUCCESS, 선택 2 SKIPPED. remote SHA/PR Head/parent/tree 확인. [체크 2-A](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-A-LEGACY-JOURNAL.md) D-P31-02 신규 재현 2 ERROR → 복구 6/6 PASS, 필수 선택 54/54 PASS. D-P31-03 SOURCE_OBSERVED/REPRO_PENDING. 체크 2 미체크 1/5, exact 제출 CI 대기.
 
 2026-12-27 체크 2-A exact head ef2e342d0f628268366c813b3b8dc50d0a794aae, CI 52112421716 policy 161138273905 36/36 SUCCESS, 선택 2 SKIPPED. [체크 2-B](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-B-AUDIT-CONSUMER.md) D-P31-03 fake restart 2 subtests RED → installer 16 PASS, P1 exact source object f9db95dfb6c1ddd0679434a41b281c4d2dd35c61 및 pin/history 보존. Legacy 44+12, P1 integration 31, memory 26, P2 acceptance 13, policy 10/layout 8 PASS. P1 runner 작업 중 rc2 BLOCKED, clean exact 재확인. 체크 2 미체크 1/5, full authority/R03/P2 HOLD 유지.
+
+2026-12-27 2-B exact head b79a6b1821f4a7dead11f3e5c820b93f2f60497c source & receipt remote 동일/PR #18 Draft. P1 runner clean SOURCE_ONLY PASS 2/2, spy attempts 0 (2236388c593546da840eda2378083257). [2-C D-P31-04](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-C-JOURNAL-TAIL.md) torn tail → 새 정상 event/audit 기록 소실 실제 RED 2 FAIL, 수정 9/9 journal 및 기존 필수 57/57 PASS. full authority 미구현/차단, 체크 2 미체크 전체 1/5.
+
+2026-12-27 2-B exact CI 52113394776 SUCCESS policy 161141340692 36/36, 선택 2 SKIPPED. 2-C event ring/OneJobAtATime 7/7 PASS, 제출 CI 대기.

@@ -62,3 +62,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-27 [P3.1 2-A](P3.1-runtime-journal/CHECK-2-A-LEGACY-JOURNAL.md): 체크 1 exact CI SUCCESS(36/36), 기존 journal 진단 reader 보완, 체크 2 미완료 1/5 유지. D-P31-03 audit 소비자 재현 예정.
 
 2026-12-27 [P3.1 2-B](P3.1-runtime-journal/CHECK-2-B-AUDIT-CONSUMER.md): 2-A exact CI SUCCESS, 기존 installer audit reader 보완 및 pin 처분, 체크 2 미완료 1/5.
+
+2026-12-27 [P3.1 2-C](P3.1-runtime-journal/CHECK-2-C-JOURNAL-TAIL.md): 기존 journal writer torn tail 오류 보완, 2-B exact clean P1 runner PASS, 체크 2 미체크 1/5.

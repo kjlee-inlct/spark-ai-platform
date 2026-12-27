@@ -65,3 +65,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-27 D-P31-01 제출 CI 52111634277 SUCCESS 36/36, 선택 2 SKIPPED. [D-P31-02](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-A-LEGACY-JOURNAL.md) 기존 Cockpit 단계에 원본 journal bounded class 선택 추가(54 PASS 로컬), 게이트 단계 수 동일, 제출 CI 대기.
 
 2026-12-27 D-P31-02 exact CI 52112421716 SUCCESS 36/36, 선택 2 SKIPPED. [D-P31-03](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-B-AUDIT-CONSUMER.md) 기존 공통 디스크 및 준비 경계에 installer early-restart module 추가(16 PASS), P1 exact pin/historical regression 갱신, 36 단계 유지, 제출 CI 대기.
+
+2026-12-27 D-P31-03 exact CI 52113394776 SUCCESS 36/36, 선택 2 SKIPPED. [D-P31-04](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-C-JOURNAL-TAIL.md) 기존 Cockpit 단계 내 journal class 3 tests 보강, 명령/단계 수 36 불변, 로컬 57 PASS 및 추가 동시성 7 PASS. 제출 exact CI 대기.

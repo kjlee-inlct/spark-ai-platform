@@ -420,9 +420,22 @@ def append_journal(path: Path, entry: dict, bound: int):
                 os.replace(path, path.with_name(path.name + ".1"))
         except OSError:
             pass
+        # A process can have died in the middle of its last JSON line.
+        # Separate the next complete record so it is not lost with that tail.
+        # Reading is best effort too: a failed read must not prevent appending.
+        separator = ""
+        try:
+            with open(path, "rb") as f:
+                f.seek(0, os.SEEK_END)
+                if f.tell():
+                    f.seek(-1, os.SEEK_END)
+                    if f.read(1) != b"\n":
+                        separator = "\n"
+        except OSError:
+            pass
         try:
             with open(path, "a") as f:
-                f.write(line)
+                f.write(separator + line)
         except OSError:
             pass
 
