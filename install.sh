@@ -2561,14 +2561,19 @@ started, running = int(sys.argv[1]), {}
 for line in sys.stdin:
     try:
         e = json.loads(line)
-        if e.get("kind") not in ("job_start", "job_end") or time.mktime(time.strptime(e["ts"], "%Y-%m-%d %H:%M:%S")) < started:
+        if not isinstance(e, dict) or e.get("kind") not in ("job_start", "job_end"):
             continue
-    except (ValueError, KeyError, TypeError):
+        job_id = e.get("id")
+        if not isinstance(job_id, str) or not job_id or time.mktime(time.strptime(e["ts"], "%Y-%m-%d %H:%M:%S")) < started:
+            continue
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError):
         continue
     if e["kind"] == "job_start":
-        running[e.get("id")] = e.get("action", "a job")
+        action = e.get("action")
+        # A bad action label must not hide a known job (or break the summary).
+        running[job_id] = action if isinstance(action, str) and action else "a job"
     else:
-        running.pop(e.get("id"), None)
+        running.pop(job_id, None)
 print(", ".join(sorted(set(running.values()))))
 sys.exit(0 if running else 1)' "$started"
 }
