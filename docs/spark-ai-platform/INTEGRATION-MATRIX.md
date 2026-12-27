@@ -94,3 +94,6 @@ P0.6-5 DONE (ADR 설계 결정 범위): 입력 79dc365b641989690529f921fbfa1d48b
 
 ## 2026-12-18 구현 판단 연계
 기존 매트릭스는 계승/선별 후보의 기준이며 실제 구현은 [자율 개발 3절](workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)에서 원본 연결·신규 필요성·회귀를 판단한다. F/SA/R/C/D·권리/차단 보존.
+
+## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
+[필수 Phase 종료 융합 수용 기준](workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.

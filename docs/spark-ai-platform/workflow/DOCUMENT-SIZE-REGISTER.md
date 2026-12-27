@@ -138,3 +138,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-27 [체크 5-A](../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 기존 상세 파일 갱신, 13개 JSON shard로 의미 원장 분리, 기존 상위 장문 원장은 최신 짧은 링크 갱신.
 
 2026-12-27 P2.3 [수용 범위 처분](../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md), [최종 평가](../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 상세 분리 및 상위 요약 갱신, 기존 역사 증거 보존.
+
+2026-12-28 GOV-03: 신규 [융합 수용 규약](PHASE-FUSION-ACCEPTANCE.md)과 [P1/P2 초기 재점검](../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)에 상세 분리. 변경 기존 대형 문서 task.md 19,219 B, AUTONOMOUS-DEVELOPMENT.md 18,438 B는 정식 체크리스트/공통 평가 표에 짧은 링크만 추가, 안정 경로와 과거 원문 유지하며 별도 분할 검토 대상. 본 Task에서 기존 대형 문서 전체 재작성하지 않음.

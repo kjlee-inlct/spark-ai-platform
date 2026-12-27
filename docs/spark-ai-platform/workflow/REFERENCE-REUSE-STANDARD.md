@@ -61,3 +61,6 @@ Alzeo는 이미 운용 가능한 완성된 제품을 기반으로 하는 확장 
 - PR에는 변경 경로와 원본/참고 pin, 적용·제외 로직, 기존/신규 회귀 및 역호환, 다음 패치를 기록한다. 전체 제품 운영 인증은 별도이며 SOURCE_ONLY와 기존 G7/P9/Grant 정책은 유지한다. 참조 코드를 읽었다는 이유만으로 채택 또는 PASS가 아니다.
 
 현재 적용 근거: [P2.2/P2.3/P3 패치 계약 정합화](../plans/P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md).
+
+## 세 프로젝트 융합 수용 (GOV-03)
+[필수 Phase 종료 수용 규약](PHASE-FUSION-ACCEPTANCE.md): 참고 소스 분석·후보 기록만으로 실제 강점 융합을 선언하지 않는다. 당초 목표와 참조 원문, ADAPT/REUSE 근거, 실제 Alzeo 제품 caller 및 관련 회귀를 Phase 종료에 추적한다. 권리 차단·NEW 근거/기존 운용 호환 경계 유지.

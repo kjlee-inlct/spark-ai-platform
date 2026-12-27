@@ -21,3 +21,8 @@ Each task has a stable folder and implement_plan.md. 모든 신규/기존 Task �
 - [P9 — 집중 통합 검증 및 안정화](P9-validation/implement_plan.md) — 예약, -5.9에서 6 child 상세 계획. [구현·검증 정책](../workflow/IMPLEMENTATION-VALIDATION-POLICY.md).
 
 Use [template](TEMPLATE.md) for new tasks. Plans are not proof of execution. Update evidence and progress alongside changes.
+
+## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
+[필수 Phase 종료 융합 수용 기준](../workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.
+
+- [GOV-03 — 세 프로젝트 융합 목표 및 Phase 종료 수용](GOV-03-phase-fusion-acceptance/implement_plan.md)

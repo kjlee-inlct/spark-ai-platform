@@ -1,5 +1,7 @@
 # Agent handbook (tool-neutral)
 
+**Alzeo의 누적 패치 형태로 세 프로젝트의 장점을 융합한 플랫폼**이 최상위 제품 목표다. 원본 계승만으로 완료를 선언하지 말고, 모든 Phase 종료 및 다음 의존 Phase 착수 전 [세 프로젝트 융합 수용 규약](docs/spark-ai-platform/workflow/PHASE-FUSION-ACCEPTANCE.md)에 따라 당초 목표 대비 실제 참고 소스 활용·제품 caller 연결·기능 강점의 누적 달성·미달을 검증한다.
+
 ## Identity and purpose
 Repository: kjlee-inlct/spark-ai-platform; discover active branch from CURRENT and live refs/PRs; initial integration: develop; immutable Alzeo baseline: d4d82c196e378133670f1c8825537845974c0ce5. Independently governed repository and product evolved from Alzeo's existing code and functionality, not a greenfield replacement or continuation of OrcaRouter. Alzeo is the functional/source baseline; Spark Studio and Orchestration Stack are selective reference candidates subject to existing rights gates.
 

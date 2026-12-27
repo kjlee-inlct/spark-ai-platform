@@ -63,3 +63,8 @@ P9 [전체 추적](../../../tests/fixtures/p1/transfer_trace.json), [원 그룹 
 ## 체크 6 최종 소스 수용
 2026-12-19 체크 6: P2 계획 재평가 PASS(필요 보완 반영); P1/P1.4 산출물 DONE(4/4 child, 6/6, SOURCE_VERIFIED + TEST_DEFERRED). 평가 head `5fd77a54f5d93a8d65b44bc0d3ea7bd9bb224436`, CI [50477061027](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50477061027) SUCCESS, 31 integration + 기존 234+34 methods, HARNESS CLI 2/2; P1.4 최종 문서 head CI/검토·PR #13 merge 및 실제 develop push CI는 별도 gate. P2.1 조건부 READY, P9 NOT_RUN, CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED.
 [7 기준 및 P2 실제 계획 보완](../plans/P2-resources/P1-TO-P2-READINESS.md). 최종 리뷰에서는 평가 입력 이후 본 문서 변경만 허용하고 기존 제품/시험/원장·Alzeo 계승·권리/이전 FAIL 유지 여부를 점검한다. 통합 전 본 기록은 source 판정이며 실제 MERGED/CI SUCCESS를 예측하지 않는다.
+
+## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
+[필수 Phase 종료 융합 수용 기준](../workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.
+
+[P1/P2 융합 수용 초기 재점검](P1-P2-FUSION-ACCEPTANCE-REVIEW.md) — 당시 소스 수용 범위 유지, 신규 융합 수용은 CHANGE_REQUIRED.
