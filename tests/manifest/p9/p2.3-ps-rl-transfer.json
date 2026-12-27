@@ -201,11 +201,13 @@
   "inventory_receipt": {
     "state": "LOCAL_STATIC_RECONCILIATION_PASS",
     "validation_test": "tests/test_p23_transfer_manifest.py",
-    "methods_passed": 7,
+    "methods_passed": 8,
     "historical_blob_pins": 56,
     "resolved_representative_methods": 67,
     "conditional_p9_execution": "NOT_AUTHORIZED",
-    "p9_result": "NOT_RUN"
+    "p9_result": "NOT_RUN",
+    "cross_phase_additional_blob_pins": 5,
+    "cross_phase_risk_refs": 7
   },
   "local_representative_recheck": {
     "input_source_commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
@@ -296,5 +298,105 @@
     "skips": 0,
     "return_code": 0,
     "p9_result": "NOT_RUN"
+  },
+  "cross_phase_trace": {
+    "risk_sources": [
+      {
+        "path": "docs/spark-ai-platform/plans/P2-resources/P2-PLAN-ACCEPTANCE.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "d1cfc70cec14f83e9a5a9301c467c516c91fd93f"
+      },
+      {
+        "path": "docs/spark-ai-platform/audits/P0.8-RISK-RIGHTS-HANDOFF.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "342c019e9518fc49fb53fdbc8b3249b64b7acac7"
+      },
+      {
+        "path": "docs/spark-ai-platform/audits/P0.8-BLOCKER-DISPOSITION.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "3101d3e8c4385f7750c7372eaef2498489ec2887"
+      }
+    ],
+    "dependency_sources": [
+      {
+        "path": "docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "3ff97017ea0d49134ba84ba3b3537bd5a199a53d"
+      },
+      {
+        "path": "docs/spark-ai-platform/plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md",
+        "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+        "blob": "2967fcaa4d97e358f6ba75eb47af70d18d2a4ac2"
+      }
+    ],
+    "risk_to_group": {
+      "SA02-F02": [
+        "RL-01",
+        "RL-02",
+        "RL-05"
+      ],
+      "SA01-F13": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA01-F23": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA01-F24": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA02-F06": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA02-F07": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ],
+      "SA02-F10": [
+        "PS-04",
+        "PS-06",
+        "PS-07",
+        "PS-08",
+        "RL-02",
+        "RL-04",
+        "RL-05"
+      ]
+    },
+    "state": "CROSS_PHASE_DEPENDENCY_BLOCKED_NO_AUTHORITY",
+    "authority_owner": [
+      "P3.1",
+      "P3.2",
+      "P5",
+      "P8"
+    ],
+    "note": "Existing risk ownership and actual effects stay with P3/P5/P8; linked risks are not closed. P2.3 Check 4 needs unresolved P2.2 consumer and P3.1 authority, while P3.1 requires P2 integrated and READY. P2.4 depends on P2.3. Explicit scope/sequence disposition required; no new branch, authority or implicit gate change."
   }
 }

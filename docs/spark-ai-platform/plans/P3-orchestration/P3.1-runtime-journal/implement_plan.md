@@ -67,3 +67,5 @@ P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/e
 [원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). 기존 cockpit/lifecycle allowlist·PID/start marker는 읽기 증거, durable authority 아님. 하나의 writer/fence/intent/CAS, P2 pure transition consume, external observe-only·P1 exact member/owner. RJ12 및 기존 회귀 보존. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
 
 2026-12-20 인계(아직 TODO): [P2.2 누적 패치 계약 정합화](../../P2-resources/P2.2-memory-policy/CHECK-3-PATCH-CONTRACT-ALIGNMENT.md). 사용자의 Alzeo 누적 패치 목표에 따라 실제 caller/기존 기능·시험과 검증된 참고 코드 비교를 우선하고 이 계획의 기존 추상 타입/파일 후보를 독립 재개발 지시로 해석하지 않는다. 실제 차이만 기존 경로에 보강; 기존 ID/시험·안전·권리/의존성 유지. 실제 구현/브랜치 착수 금지.
+
+2026-12-27 선행 의존 재검토: [P2.3 체크 4 순환 의존](../../P2-resources/P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md#2026-12-27-착수-순환-의존-검토) CHANGE_REQUIRED/BLOCKED. P3.1 actual authority를 P2.3 체크 4가 요구하나 본 Task 선행 P2 전체 통합/READY 조건 미충족. 기존 단일 authority/소유권 및 수용 요구는 명시적 처분 전 유지, branch 미생성/TODO, P3 구현/실기/운영 미착수.

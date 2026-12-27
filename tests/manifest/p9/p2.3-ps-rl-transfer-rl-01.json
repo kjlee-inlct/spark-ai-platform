@@ -39,7 +39,8 @@
       "risk_refs": [
         "SA04-F02",
         "SA04-F09",
-        "SA05-F04"
+        "SA05-F04",
+        "SA02-F02"
       ],
       "rights_refs": [
         "R03 UNKNOWN",
@@ -264,6 +265,9 @@
           ],
           "representative_method_refs": []
         }
+      ],
+      "cross_phase_risk_refs": [
+        "SA02-F02"
       ]
     }
   ]

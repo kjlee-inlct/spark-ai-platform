@@ -239,6 +239,32 @@ class P23TransferManifestTests(unittest.TestCase):
         for ref in h["history_refs"]:
             self.assertIn(ref, pins)
 
+    def test_cross_phase_risk_and_dependency_trace(self):
+        x = self.index["cross_phase_trace"]
+        expected = {"SA02-F02": ["RL-01", "RL-02", "RL-05"]}
+        for key in ("SA01-F13", "SA01-F23", "SA01-F24", "SA02-F06", "SA02-F07", "SA02-F10"):
+            expected[key] = ["PS-04", "PS-06", "PS-07", "PS-08", "RL-02", "RL-04", "RL-05"]
+        self.assertEqual(x["risk_to_group"], expected)
+        self.assertEqual(x["state"], "CROSS_PHASE_DEPENDENCY_BLOCKED_NO_AUTHORITY")
+        self.assertEqual(x["authority_owner"], ["P3.1", "P3.2", "P5", "P8"])
+        refs = x["risk_sources"] + x["dependency_sources"]
+        self.assertEqual(len({r["path"] for r in refs}), 5)
+        for ref in refs:
+            self.assertEqual(ref["commit"], BASE)
+            self.assertEqual(git("rev-parse", f"{BASE}:{ref['path']}").decode().strip(), ref["blob"])
+        parent = git("show", f"{BASE}:{x['risk_sources'][0]['path']}").decode()
+        self.assertIn("SA02-F02 | RL-01/02/05", parent)
+        self.assertIn("SA01-F13/F23/F24, SA02-F06/F07/F10 | PS-04/06/07/08, RL-02/04/05", parent)
+        p24 = git("show", f"{BASE}:{x['dependency_sources'][0]['path']}").decode()
+        self.assertIn("선행 P2.3 SOURCE_VERIFIED/이관/실제 통합 CI", p24)
+        p3 = git("show", f"{BASE}:{x['dependency_sources'][1]['path']}").decode()
+        self.assertIn("선행 P2 전체 SOURCE_VERIFIED/이관/실제 통합 CI 및 P3 READY", p3)
+        for shard in self.shards.values():
+            group = shard["groups"][0]
+            refs = {key for key, ids in expected.items() if group["original_group_id"] in ids}
+            self.assertEqual(set(group.get("cross_phase_risk_refs", [])), refs)
+            self.assertTrue(refs <= set(group["risk_refs"]))
+
     def test_duplicate_json_rejected(self):
         with self.assertRaises(ValueError):
             json.loads('{"owner_task":"P2.3","owner_task":"P2.2"}', object_pairs_hook=reject_duplicates)

@@ -43,7 +43,13 @@
         "SA04-F08",
         "SA04-F10",
         "SA04-F14",
-        "SA04-F15"
+        "SA04-F15",
+        "SA01-F13",
+        "SA01-F23",
+        "SA01-F24",
+        "SA02-F06",
+        "SA02-F07",
+        "SA02-F10"
       ],
       "rights_refs": [
         "R03 UNKNOWN",
@@ -316,6 +322,14 @@
           ],
           "representative_method_refs": []
         }
+      ],
+      "cross_phase_risk_refs": [
+        "SA01-F13",
+        "SA01-F23",
+        "SA01-F24",
+        "SA02-F06",
+        "SA02-F07",
+        "SA02-F10"
       ]
     }
   ]
