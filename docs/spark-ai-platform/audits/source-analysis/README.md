@@ -112,3 +112,5 @@
 2026-12-19 P2.1 체크 1: [현재 head 소스·호출자·계승 판단](../../plans/P2-resources/P2.1-resource-observation/CHECK-1-INPUT-REVIEW.md), 입력 c44dac25e78e890cfeb86a728b7f71da36aad8eb. SA04-F01/02/03/06/09/11/15, SA05-F03/F04 기존 근거/위험 유지. 신규 typed observation 독립 합성 계층, 기존 실행/표시 기능 KEEP, 실제 권한/실기/시험 NOT_RUN.
 
 2026-12-20 P2.1 소스 수용: [최종 평가](../../plans/P2-resources/P2.1-resource-observation/FINAL-EVALUATION.md), 입력 `cdf24cd0d6a8466b87b42c7a87b015487e1e41ea`, CI 50505591647 SUCCESS. SA04-F01/02/03/06/09/11/15·SA05-F03/F04 연결, 기존 caller KEEP 및 신규 read-only 합성 typed observer/소유권 증거 확인. RO-01~08 80 variant TEST_DEFERRED, 기존 위험/권리/운영 미확인 원문 유지. P2.1 SOURCE_VERIFIED, 실제 P2.1 통합/GB10/운영 검증과 구분.
+
+2026-12-28 [P3.1 체크 2-E D-P31-05](../../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-E-ACTION-IDENTITY.md): 2-D exact CI 52114796433 SUCCESS 36/36; 기존 부팅 target 귀속/activation timestamp 재현 2 FAIL, 국소 수정 및 중간 InvocationID 회귀 정정 후 191+28+8 local PASS. 실제 P1/P2 caller 결합 부재, D1~D5 HOLD, durable authority BLOCKED, RJ05/11 진단 부분만. 다음 2-F marker/PID-start/preflight actual input. 제출 CI 대기, P3.1 1/5, PR #18 Draft.

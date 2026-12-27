@@ -1515,14 +1515,15 @@ class ABootLandsUnderTheCheckpointItBooted(Base):
         self.cp.unit_target = lambda unit: ({"model": "m", "target": self.target} if unit == self.U
                                             else {"model": None, "target": None})
 
-    def tick(self, active, sub, enter_s, logs, healthy, now):
+    def tick(self, active, sub, enter_s, logs, healthy, now, invocation=""):
         """One pass of the lifecycle tier at monotonic time `now`, the unit's activation at
         `enter_s`."""
         self.NOW = now
         with self.cp.STATE_LOCK:
             self.cp.STATE["engine_fast"] = {"data": {"healthy": healthy}}
         self.box({f"systemctl show {self.U}": f"ActiveState={active}\nSubState={sub}\n"
-                                              f"ActiveEnterTimestampMonotonic={int(enter_s * 1e6)}\n",
+                                              f"ActiveEnterTimestampMonotonic={int(enter_s * 1e6) if isinstance(enter_s, (int, float)) else enter_s or ''}\n"
+                                              f"InvocationID={invocation}\n",
                   "docker ps -q -f name=^qwen38-flash$": "c0ffee\n",
                   "docker logs --tail 300 qwen38-flash": logs,
                   "docker logs --since": logs})
@@ -1551,6 +1552,47 @@ class ABootLandsUnderTheCheckpointItBooted(Base):
 
     def test_a_boot_with_its_unit_unchanged_lands_under_it(self):
         self.assertEqual(self.restart_and_boot(False), {f"{self.U}:boot:flash-nvda": [260.0]})
+
+    def test_an_unknown_boot_target_is_not_replaced_by_the_next_configuration(self):
+        old, new = 89_200.0, 100_010.0
+        self.tick("active", "running", old, self.FIRED, True, now=100_000.0)
+        self.target = None
+        self.tick("deactivating", "stop-sigterm", old, self.FIRED, False, now=100_005.0)
+        self.assertIn(self.tick("active", "running", new, self.MILESTONES, False, now=100_210.0),
+                      self.cp.lc.TRANSITIONAL)
+        self.target = "flash-nvda"
+        self.assertEqual(self.tick("active", "running", new, self.FIRED, True, now=100_270.0), "ready")
+        self.assertEqual(self.boots(), {})
+        history = json.loads((self.tmp / self.cp.HISTORY_FILE_NAME).read_text())
+        self.assertEqual(history[self.U], [260.0])
+        self.assertIsNone(history[f"{self.U}:starts"][-1]["target"])
+        self.assertNotIn(f"{self.U}:pool:flash-nvda", history)
+
+    def test_a_missing_enter_read_does_not_relabel_the_same_activation(self):
+        old, new = 89_200.0, 100_010.0
+        self.tick("active", "running", old, self.FIRED, True, now=100_000.0)
+        self.target = "flash-nvda"
+        self.tick("deactivating", "stop-sigterm", old, self.FIRED, False, now=100_005.0)
+        self.assertIn(self.tick("active", "running", new, self.MILESTONES, False, now=100_210.0),
+                      self.cp.lc.TRANSITIONAL)
+        self.target = "flash"
+        for value, raw in ((None, ""), (0, "0"), ("bad", "bad"), ("9" * 21, "9" * 21)):
+            with self.subTest(enter=value):
+                self.tick("active", "running", value, self.MILESTONES, False, now=100_220.0)
+                self.assertEqual(self.cp.LIFE["enter"][self.U], raw)
+        self.assertEqual(self.tick("active", "running", new, self.FIRED, True, now=100_270.0), "ready")
+        self.assertEqual(self.boots(), {f"{self.U}:boot:flash-nvda": [260.0]})
+
+    def test_a_late_or_missing_invocation_id_does_not_replace_the_boot_target(self):
+        old, new = 89_200.0, 100_010.0
+        self.tick("active", "running", old, self.FIRED, True, now=100_000.0, invocation="old")
+        self.target = "flash-nvda"
+        self.tick("deactivating", "stop-sigterm", old, self.FIRED, False, now=100_005.0, invocation="old")
+        self.tick("active", "running", new, self.MILESTONES, False, now=100_210.0)
+        self.target = "flash"
+        self.tick("active", "running", new, self.MILESTONES, False, now=100_220.0, invocation="new")
+        self.assertEqual(self.tick("active", "running", new, self.FIRED, True, now=100_270.0), "ready")
+        self.assertEqual(self.boots(), {f"{self.U}:boot:flash-nvda": [260.0]})
 
 class AStopTimeoutIsNotACrash(Base):
     """A unit systemd killed because it did not stop in time ends "failed" with

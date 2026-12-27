@@ -42,3 +42,5 @@ P0.4-1 DONE / REVIEWED (합의 범위, 사용자 승인). 기존 실제 근거�
 2026-12-27 [P2.3 최종 소스 평가](../../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 및 [수용 범위/후속 책임](../../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): SA 해당 기존 source patch·관련 시험 검토 마감, 실제 mutation/권리/미구현 위험 BLOCKED/REVIEW 유지(P3/P5/P8). 기존 시험·위험 이력 보존.
 
 2026-12-27 [P3.1 체크 1 D-P31-01](../../plans/P3-orchestration/P3.1-runtime-journal/CHECK-1-INPUT-REVIEW.md): CD08 local gate snapshot/JOB_LOCK 경쟁 재현 및 기존 gate 수정; 독립 writer/RJ03 및 외부·UNKNOWN 경계 미해결, 기존 SA02 위험 미종결.
+
+2026-12-28 [P3.1 체크 2-E D-P31-05](../../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-E-ACTION-IDENTITY.md): 2-D exact CI 52114796433 SUCCESS 36/36; 기존 부팅 target 귀속/activation timestamp 재현 2 FAIL, 국소 수정 및 중간 InvocationID 회귀 정정 후 191+28+8 local PASS. 실제 P1/P2 caller 결합 부재, D1~D5 HOLD, durable authority BLOCKED, RJ05/11 진단 부분만. 다음 2-F marker/PID-start/preflight actual input. 제출 CI 대기, P3.1 1/5, PR #18 Draft.

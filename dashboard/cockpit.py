@@ -4441,12 +4441,24 @@ def collect_lifecycle():
         configured = unit_target(unit)
         target = configured.get("target")
         enter_now = d.get("ActiveEnterTimestampMonotonic", "0")
+        valid_enter = (len(enter_now) <= 20 and enter_now.isascii()
+                       and enter_now.isdecimal() and 0 < int(enter_now) < 2**64)
+        invocation = d.get("InvocationID", "")
         with LIFE_LOCK:
             booted_on = LIFE.setdefault("boot_target", {})
-            seen_enter = LIFE["enter"].get(unit)
-            if seen_enter is None or (enter_now != seen_enter and enter_now != "0"):
-                booted_on[unit] = target        # a new activation, or the first one this cockpit sees
-            booted = booted_on.get(unit) or target
+            prior_boot = booted_on.get(unit)
+            new_boot = valid_enter and (prior_boot is None or prior_boot[0] != enter_now
+                                       or (invocation and prior_boot[1] and invocation != prior_boot[1]))
+            if new_boot:
+                booted_on[unit] = (enter_now, invocation, target)
+            elif valid_enter and invocation and not prior_boot[1]:
+                # A later ID can identify the same timestamp, but cannot change its
+                # original target. A missing ID does not erase one already seen.
+                booted_on[unit] = (enter_now, invocation, prior_boot[2])
+            # A missing target at first observation stays unknown for this activation.
+            # A missing timestamp neither replaces the cached attribution nor proves it
+            # for this sample. LIFE.enter below still exposes the latest raw observation.
+            booted = booted_on[unit][2] if valid_enter else None
         boot = {"stage": None, "fired_up": False, "done": []}
         if is_image:
             st, boot, running = image_engine_state(
@@ -4705,7 +4717,7 @@ def collect_lifecycle():
                                     preflight=preflight_said(unit, d.get("InvocationID", "")))
         elapsed = None
         try:
-            mono_us = int(d.get("ActiveEnterTimestampMonotonic", "0"))
+            mono_us = int(enter_now) if valid_enter else 0
             if mono_us > 0 and active == "active":
                 elapsed = max(0.0, monotonic_now() - mono_us / 1e6)
         except ValueError:
@@ -4724,8 +4736,7 @@ def collect_lifecycle():
         with LIFE_LOCK:
             prev_enter = LIFE["enter"].get(unit)
             LIFE["enter"][unit] = enter_key
-            if prev_enter is not None and enter_key != prev_enter \
-                    and enter_key != "0":
+            if prev_enter is not None and new_boot:
                 LIFE["witnessed"][unit] = True
                 # a new life: nothing from the previous one may count against it
                 CANARY.update(fails=0, last_err="")
@@ -4734,8 +4745,8 @@ def collect_lifecycle():
                 READY_SINCE.pop(unit, None)
             witnessed = LIFE["witnessed"].get(unit, False)
         eta, usual = lc.eta_for(history, unit, booted), lc.boot_usual(history, unit, booted)
-        # this activation's own name: its InvocationID, its enter timestamp where systemd gave none
-        life = d.get("InvocationID") or (enter_key if enter_key != "0" else "")
+        # this activation's own name: its InvocationID, its valid enter timestamp where systemd gave none
+        life = d.get("InvocationID") or (enter_key if valid_enter else "")
         starting = st["state"] in lc.TRANSITIONAL and st["state"] != "stopping"
         watch = None
         if starting and active == "active" and elapsed is not None:

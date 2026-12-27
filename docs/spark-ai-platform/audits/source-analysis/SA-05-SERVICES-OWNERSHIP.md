@@ -239,3 +239,5 @@ SA05-F10 신규 후보 (REVIEW / OBSERVED_SOURCE): lanes.sh:533-540에서 pendin
 2026-12-27 [P2.3 최종 소스 평가](../../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 및 [수용 범위/후속 책임](../../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): SA 해당 기존 source patch·관련 시험 검토 마감, 실제 mutation/권리/미구현 위험 BLOCKED/REVIEW 유지(P3/P5/P8). 기존 시험·위험 이력 보존.
 
 2026-12-27 [P2.4 체크 4 source scope 마감](../../plans/P2-resources/P2.4-resource-acceptance/CHECK-4-P9-HANDOFF.md): F01/F02/F11, SA 기존 source boundary 및 evidence-only RA 검증, exact CI 52053352166 SUCCESS 36/36, 이관 13/13 local PASS. 원 31/220 + RA 8/15, actual 88 BLOCKED·147 TEST_DEFERRED, P9 NOT_RUN. 실제 authority/ownership/settlement/실기·권리 미승격, P3/P5/P8 책임 유지.
+
+2026-12-28 [P3.1 체크 2-E](../../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-E-ACTION-IDENTITY.md): 기존 action/identity/Resource consumer 경계; SA02 D-P31-05 진단 이력 정정, exact ownership/managed authority 및 P2 HOLD 불변, 다음 2-F producer-consumer.

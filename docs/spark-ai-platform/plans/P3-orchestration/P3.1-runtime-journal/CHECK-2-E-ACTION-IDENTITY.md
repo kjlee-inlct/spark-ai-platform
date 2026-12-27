@@ -1,0 +1,37 @@
+# P3.1 체크 2-E — 기존 Action/부팅 대상 이력 및 최소 Resource 소비 경계
+
+2026-12-28 KST / SOURCE_ONLY. 입력 `556aeae863bfae17c230abfa2c1b3dc164321fdb`, PR #18 Draft, [CI 52114796433](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52114796433) policy 161145802885 SUCCESS 36/36, 선택 2 SKIPPED. develop `4fb10dc7a777b7f33892d9266e8a72e372459cd5`, Alzeo baseline `d4d82c196e378133670f1c8825537845974c0ce5` 원격 유지. [2-D](CHECK-2-D-REFERENCE-READINESS.md).
+
+## 1. 실제 caller / 입력 (변경 전 판단)
+
+- R-01 A baseline의 `dashboard/cockpit.py` L4327–4335를 git show 직접 확인. 현 입력 blob `31b37097a99db5b50727e56b6f86f8b7a6fa138f`, L4438–4449/4722–4825: `collect_lifecycle` → `unit_target`(설정 파일에서 repo/target 추정) → activation timestamp, boot_target → note_ready/record_boot/record_pool. 이미 부팅 중 설정 변경과 실제 부팅의 이력을 분리하는 원본 기능이 있고, `dashboard/tests/test_cockpit_collectors.py::ABootLandsUnderTheCheckpointItBooted` baseline/현재 동일 blob `3e20850ded5b36fd8bce3b49890178a2006e5c73`이다. 기존 같은 activation의 known target 유지 및 신규 activation 전환을 시험한다. **REPAIR/REUSE**: 누락된 target 또는 activation 관측을 미래 설정값으로 메우지 않는 진단 이력 보완. 새 authority/저장 구조/실행 경로는 필요 없음.
+- R-01 B exact pin `56c3b64d7d5c8728bbc2ee8361f7553fef3658d4` 및 R-02 `6062680394b43e487a175c55c877350929fad2b6`는 이 Task의 [체크 1](CHECK-1-INPUT-REVIEW.md) 및 [2-D](CHECK-2-D-REFERENCE-READINESS.md)에서 직접 원문/시험 비교한 근거 재사용. R02 runners.py blob `23585a37785ffaaf291061fd02d0def14c40d9b0`/recovery.py와 tests/test_recovery.py: 로컬 run/endpoint/외부 등록과 failed/absent observation은 견고한 generation identity 아님. R03 `eb75d142ef493c19eaeecbba2f4056ee2d8b8ddd` guard-large-model.sh blob `531d51f4b07d970850c44b638f91d9332a16d0e0`, tests/test_large_model_guard.py blob `0f0d8ee9bb813353699d3679366e863e0445de59` 등 2-D의 exact 원문 및 시험: 해당 launch cidfile로 범위 제한, TTL/cleanup만으로 실제 반환 입증 불가. 기존 Task의 실제 원문 근거 재사용, 외부 ADAPT/복사/시험 실행 없음. 비교 기능은 관측 및 exact identity 경계에 한정, 원본 이력 결함 자체의 해결책은 R01의 기존 분리 로직 보완.
+- `start_action` L9220–9300 → closed action/params → lifecycle gates/JOB_LOCK → spec argv → Job/audit/thread, HTTP L10594, autoheal/zombie L4666/4691. `prepare`의 target_lane L5828–5874 및 switch는 legacy enum/argv; `recipes_snapshot` L9592–9633는 read-only 선언/설치 profile/cache presence/drift이고 model repo/revision 일치 표시일 뿐 실제 generation/owner/all-domain proposal 아님. 이 consumer에 권한을 새로 부여하지 않는다.
+- `core/contracts/recipe_provider.py::RecipeProvider` resolve/get_by_digest는 read-only; legacy provider 합성 fixture용. `core/resources/ownership.py::ProcessIdentity/ProcessRow`는 boot_id, PID start, namespace, container, service/cgroup 및 bound ExpectedIdentity를 요구. `core/resources/observation_ports.py`와 memory_estimate.py는 pure/synthetic 입출력. 기존 dashboard에는 core import 없음. admission_ports.py/reservation.py/release.py 미존재. 실제 validated Action → immutable digest → exact observed generation/owner → fresh all-domain proposal/CAS/settlement의 결합 없음. P2 D1–D5 HOLD 유지.
+
+## 2. 실제 결함 D-P31-05 후보 및 검증 방법
+
+현재 `booted_on.get(unit) or target`는 첫 관측에서 target=None이면 같은 activation 중 설정 파일에서 읽은 새 target으로 대체한다. 또 누락된 enter timestamp를 LIFE.enter에 기록하면 동일 timestamp가 돌아왔을 때 새 activation으로 판단하여 설정을 다시 캡처한다. 진단 history가 미래 설정을 부팅 target으로 잘못 분류할 수 있다. 기존 collector fixture의 mocked systemctl/dockerd/health만 사용해 재현하고 최소 증분 패치. unknown target은 unit-only history를 허용하되 target-specific history의 근거로 쓰지 않음. 현재 raw LIFE.enter는 autofit 등 기존 caller의 최신 관측이므로 stale 보관으로 바꾸지 않는다. 실제 identity/durable lease/RJ05/11 전체 수용과 분리한다.
+
+## 3. 국소 수정 및 실제 검증 (D-P31-05)
+
+- 기존 `ABootLandsUnderTheCheckpointItBooted`에 2개 재현: 기존 2 PASS, 신규 2 FAIL(실제 `flash` 부팅을 `flash-nvda`/반대 방향의 다른 설정 checkpoint series로 기록). 초기 fixture에서 stop 전환 누락으로 2 FAIL도 확인하고 기존 fixture와 같이 deactivating 전환을 명시하여 의미 재현을 분리하였다.
+- `collect_lifecycle` 내부의 기존 boot_target map만 (valid positive uint64 enter timestamp, InvocationID, 처음 관측 target) 튜플로 보존. unknown target은 같은 activation 내에서 유지, 누락/0/손상/범위 초과 시 해당 sample의 target/elapsed/fallback life는 unknown, 캐시와 raw LIFE.enter는 분리. 같은 timestamp가 복구되거나 나중에 ID가 관측되어도 target을 재귀속하지 않는다. 명백히 다른 timestamp 또는 양쪽 nonempty InvocationID가 달라지는 activation은 기존 재시작 semantics 유지. 실제 권한/owner 증거 아님. 기존 diagnostic generic boot/pool/starts 포맷 및 configuration/UX/API/launch 경로 유지. 원본 부팅 이력 로직 REPAIR, 신규 registry/DB/adapter 없음.
+- 중간 회귀 190 methods 중 1 FAIL(기존 WhatAStartLeavesBehind.test_a_start_that_serves_takes_the_trace_off_and_is_recorded: 동일 timestamp에서 다른 InvocationID가 새로운 run임을 반영하지 못함). InvocationID 비교 보완 후 해당 유지 시험 PASS. ID late/missing 및 invalid timestamp 변형 추가. 최종 cockpit blob `fce7aa082922534f94606ecc4dc0a6294d8dc584`, fixture blob `dd90e095010e7920a2a6daca46f666f942a5d0ac`.
+- `TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_cockpit_collectors.ABootLandsUnderTheCheckpointItBooted -v`: 5/5 rc0. 기존 2 + 신규 3 methods. 사용한 fixture는 temporary HOME, mocked run/health, 실제 Docker/GPU 없음. target별 boot/starts/pool과 raw enter 회귀.
+- `TZ=UTC PYTHONDONTWRITEBYTECODE=1 timeout 120s python3 -m unittest dashboard.tests.test_cockpit_collectors dashboard.tests.test_cockpit_boot_watch dashboard.tests.test_cockpit_one_engine_gate dashboard.tests.test_cockpit_jobs.ItsTwoJournalsAreBounded dashboard.tests.test_cockpit_gpu_clock.TheClockIsReadWithThePowerAndTheTemperature -q`: 191/191 rc0, 23.881s. 기존 platform-ci Cockpit GPU/UNKNOWN step에 5-method class 추가, 기존 검사/권한/trigger 유지.
+- `TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_cockpit_opencode_config dashboard.tests.test_lifecycle.PoolHistory dashboard.tests.test_lifecycle.PoolShortfall -q`: 28/28 rc0. `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract -p 'test_resource*.py' -q`: 8/8 rc0. 별도 실제 측정/운영/P9 NOT_RUN.
+- 이 기록은 RJ05/RJ11 및 SA02의 진단 회귀 일부만 검증한다. 현재 처음 정상 관측의 설정 target도 실제 container/generation/served revision 증명은 아니다. 라이브 restart/복원/리소스 settlement 또는 durable authority PASS로 집계하지 않음. 이전 39/235 상태 불변.
+
+## 4. 최소 소비 경계 판정 및 다음 작업
+
+| 실제 기존 경계 | 판단 | 관리모드 재개 조건 |
+|---|---|---|
+| HTTP/autoheal/zombie → start_action → Job/argv | KEEP. 기존 local enum/lock/audit 유지. 동일 argv나 process-local Job ID만으로 immutable recipe, idempotency 또는 fencing을 증명하지 못함 | actual control command와 P1 digest의 결합이 명확한 한정 caller, 변경 전/후 외부 executor receipt 및 형식 검증. managed intent의 effect 이전 atomic commit 요구. 기존 standalone에는 신규 manager 의존성 강제 금지. |
+| unit_target/recipes_snapshot/collect_lifecycle → history | REUSE/REPAIR. 설정/진단 target과 activation 관측만; health/설정 일치/InvocationID만으로 정확한 resource identity 부족 | 기존 PID-start/cgroup/container/run 관측의 동일 scope 및 source/freshness/coverage, boot_id/namespace/owner/generation 결합됨을 실제 경로로 확인. |
+| P1 RecipeProvider + P2 ownership/observation/memory types | PURE REUSE 후보, 실제 제품 연결은 HOLD; D1~D5 미해소 | 동일 exact generation과 scoped observation, immutable recipe/manifest/plan identity 및 memory+storage revision을 함께 검증하는 실제 caller, all-domain CAS/settlement 경계. 조건 부재 시 dispatch/credit 없음. |
+| P3/P8 기존 CLI/service/installer authority | 독립 managed writer/lease 없음; migration 승인 필요 | 단일 mutation authority와 legacy/external coexistence 경계 기록. 시스템 서비스 및 권한 변경은 별도 승인. |
+
+결론: 2-E의 실제 action/identity input review 및 국소 D-P31-05 정정 제출. P2 HOLD/actual authority/G7/복원 해소 아님. **P3.1 1/5 유지, 체크 2~5 미완료**, PR #18 Draft, merge 조건 미충족. 다음 2-F: 실제 `lanes/lanes.sh` marker/PID-start 및 `lanes/run.sh`/systemd preflight의 producer-consumer/실패 경계를 직접 검토하고 기존 path의 추가 국소 보완 가능 여부 및 최소 exact ownership input을 판정. 기존 소스 비교 재사용, 필요 시 관련 원문 새로 확인. 신규 authority/전체 target projection/독립 ledger 선작성 금지. 제출 exact CI 별도 확인 대기.
+
+제출 전 문서/Task/경로 1541개 PASS, layout 8/8, policy 10/10, develop 기준 Python/Shell/JSON 문법 검사 34개 rc0, staged diff-check PASS.
