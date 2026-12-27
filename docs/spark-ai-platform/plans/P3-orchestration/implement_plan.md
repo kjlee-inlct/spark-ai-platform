@@ -68,3 +68,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-27 [P3.1 2-D](P3.1-runtime-journal/CHECK-2-D-REFERENCE-READINESS.md): 2-C exact CI SUCCESS, R03 private 보존 원문 5/5 확인, G7/복원/공개 upstream 차단 및 P2 HOLD 유지. 다음 2-E actual action/identity/P2 contract.
 
 2026-12-28 [P3.1 체크 2-E D-P31-05](P3.1-runtime-journal/CHECK-2-E-ACTION-IDENTITY.md): 2-D exact CI 52114796433 SUCCESS 36/36; 기존 부팅 target 귀속/activation timestamp 재현 2 FAIL, 국소 수정 및 중간 InvocationID 회귀 정정 후 191+28+8 local PASS. 실제 P1/P2 caller 결합 부재, D1~D5 HOLD, durable authority BLOCKED, RJ05/11 진단 부분만. 다음 2-F marker/PID-start/preflight actual input. 제출 CI 대기, P3.1 1/5, PR #18 Draft.
+
+2026-12-28 [P3.1 체크 2-F D-P31-06](P3.1-runtime-journal/CHECK-2-F-MARKER-IDENTITY.md): 2-E exact CI 52182556826 SUCCESS 36/36; 기존 marker filename/body PID 불일치 및 손상 started/type 오류 재현(6 FAIL+2 ERROR), Cockpit reader 국소 수정, 9+4+10 local PASS. 기존 shell 충돌 검사 유지, 실제 authority/ownership/P2 HOLD 및 G7 불변. 제출 CI 대기, 1/5, 다음 2-G preflight actual query/UNKNOWN.

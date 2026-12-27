@@ -50,3 +50,5 @@ LINKED_WITH_LIMITATIONS. 신규 journal/transition/queue/pin/fake harness는 IND
 2026-12-27 [2-D](CHECK-2-D-REFERENCE-READINESS.md): R01 B 실제 3 path 및 R03 private 논리 mirror exact commit 5/5 source/tests blob 일치. 공개 upstream 404 및 LICENSE 404/G7/복원 UNKNOWN, 외부 ADOPT 불가; 실제 원문의 접근 제한만 부분 해소.
 
 2026-12-28 [P3.1 체크 2-E D-P31-05](CHECK-2-E-ACTION-IDENTITY.md): 2-D exact CI 52114796433 SUCCESS 36/36; 기존 부팅 target 귀속/activation timestamp 재현 2 FAIL, 국소 수정 및 중간 InvocationID 회귀 정정 후 191+28+8 local PASS. 실제 P1/P2 caller 결합 부재, D1~D5 HOLD, durable authority BLOCKED, RJ05/11 진단 부분만. 다음 2-F marker/PID-start/preflight actual input. 제출 CI 대기, P3.1 1/5, PR #18 Draft.
+
+2026-12-28 [P3.1 체크 2-F D-P31-06](CHECK-2-F-MARKER-IDENTITY.md): 2-E exact CI 52182556826 SUCCESS 36/36; 기존 marker filename/body PID 불일치 및 손상 started/type 오류 재현(6 FAIL+2 ERROR), Cockpit reader 국소 수정, 9+4+10 local PASS. 기존 shell 충돌 검사 유지, 실제 authority/ownership/P2 HOLD 및 G7 불변. 제출 CI 대기, 1/5, 다음 2-G preflight actual query/UNKNOWN.

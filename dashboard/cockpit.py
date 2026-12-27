@@ -235,11 +235,22 @@ def install_running():
     live = []
     for f in CONFIG_DIR.glob("install-running.*.json"):
         try:
-            mark = json.loads(f.read_text())
-            stat = (Path("/proc") / str(int(mark["pid"])) / "stat").read_text()
-            if stat[stat.rindex(")") + 2:].split()[19] == str(mark["start"]):
-                live.append({"started": int(mark["started"]), "to": mark.get("to")})
-        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            mark = json.loads(f.read_text(encoding="utf-8"))
+            if not isinstance(mark, dict):
+                continue
+            pid, started, start, to = mark.get("pid"), mark.get("started"), mark.get("start"), mark.get("to")
+            # Match run_mark's filename and types before looking at /proc. A
+            # damaged marker is not positive evidence of an installer running.
+            if (type(pid) is not int or not 0 < pid < 2**31
+                    or f.name != f"install-running.{pid}.json"
+                    or type(started) is not int or started <= 0
+                    or not isinstance(start, str)
+                    or (to is not None and not isinstance(to, str))):
+                continue
+            stat = (Path("/proc") / str(pid) / "stat").read_text()
+            if stat[stat.rindex(")") + 2:].split()[19] == start:
+                live.append({"started": started, "to": to})
+        except (OSError, ValueError, KeyError, IndexError, TypeError, RecursionError):
             continue
     return min(live, key=lambda r: r["started"]) if live else None
 
