@@ -157,3 +157,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-26 [정확 CI/체크 2 소스 수용](../../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md) 및 [3-E 실제 root/Video 소비 경계 RED](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md). SA 전체/실기 수용 미완료.
 
 2026-12-27 [3-E](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) D-P23-04 root/Video 공통 회계 보강 213 PASS 로컬, exact pin 처분/CI 대기. 추가 D-P23-04 H3 Image Switch unrelated apparent credit RED (3-F), 실제 quota·physical·authority BLOCKED. 소스 범위 수용 전.
+
+2026-12-27 [3-F](../../plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md): H3 Switch D-P23-04 unrelated/stale/alias credit 최소 보강, 127/127 PASS 로컬, exact Switch pin 및 원격 CI 대기. 실제 quota/physical/reader/authority/P9 미인증, P2.2 D1~D5 HOLD, 2/5 유지.

@@ -92,8 +92,8 @@ class LegacyCatalogTests(unittest.TestCase):
         for path, pin in (
             ("lanes/boxmem.py", "510af274be3da0048c212d9b0c6d81d41d958f26"),
             ("install.sh", "234e73b6bbe3b0d99e781bb411ea6441d04b272d"),
-            # 3-E: exact root/Video patch from c28e38eb0a298d7a69d1ccee364359d3e4616b4b.
-            ("switch-model.sh", "f78c767304644fabab1f904c009139cdcf626c7d"),
+            # 3-F: exact H3 credit patch from 33a3d5cb3a8fba81cad7d49d21b53616a5a3359e.
+            ("switch-model.sh", "5da3bb1bb55d400d83d7b14c7b95976b140c2bea"),
             ("dashboard/recipes.py", "8b76892e26c1f36a56c33ddb992df54b184cc5cb"),
         ):
             with self.subTest(path=path):

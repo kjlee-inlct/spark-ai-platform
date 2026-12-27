@@ -154,3 +154,5 @@ H=잠재적 고영향(데이터/권한/가용성/잘못된 mutation), M=제한�
 2026-12-26 [CI 51928825336 SUCCESS](../plans/P2-resources/P2.3-ple-storage/PIN-DISPOSITION-D-P23-08-10.md) D-P23-08/10 5 XFAIL 기존 증인 일반 PASS(좁은 source 범위). D-P23-04 잔여 [3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) root/Video actual RED, pin 처분 대기, exact quota/physical release/authority 미인증. 별도 신규 Phase/Task 생성 아님.
 
 2026-12-27 [3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) D-P23-04 root/Video 공통 회계 보강 213 PASS 로컬, exact pin 처분/CI 대기. 추가 D-P23-04 H3 Image Switch unrelated apparent credit RED (3-F), 실제 quota·physical·authority BLOCKED. 소스 범위 수용 전.
+
+2026-12-27 [3-F](../plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md): H3 Switch D-P23-04 unrelated/stale/alias credit 최소 보강, 127/127 PASS 로컬, exact Switch pin 및 원격 CI 대기. 실제 quota/physical/reader/authority/P9 미인증, P2.2 D1~D5 HOLD, 2/5 유지.

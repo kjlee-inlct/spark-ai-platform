@@ -99,6 +99,8 @@ class SourceReviewHoldTests(unittest.TestCase):
         switch_source = "cfb9b25f147e23eef226b1d3710fadb4c71a6a18"
         prior_receipt = "fcec43f08d143c2eea0cfaf2255c654e27c40fa2"
         source_3e = "c28e38eb0a298d7a69d1ccee364359d3e4616b4b"
+        receipt_3e = "565562e3f4fc2ded01d053179b36895aa84e0fa5"
+        source_3f = "33a3d5cb3a8fba81cad7d49d21b53616a5a3359e"
         profile = "tests/fixtures/p1/legacy/profile-pins.json"
         registry = "tests/fixtures/p1/legacy/lane-inventory.json"
         installer = "lanes/install-flash-local.sh"
@@ -143,7 +145,19 @@ class SourceReviewHoldTests(unittest.TestCase):
         self.assertEqual(blob(raw(switch_source, "switch-model.sh")), "de8614875cf897ff9fa8b84fd5981b9406627025")
         self.assertEqual(blob(raw(prior_receipt, "switch-model.sh")), "de8614875cf897ff9fa8b84fd5981b9406627025")
         self.assertEqual(blob(raw(source_3e, "switch-model.sh")), "f78c767304644fabab1f904c009139cdcf626c7d")
-        self.assertEqual(blob((root / "switch-model.sh").read_bytes()), "f78c767304644fabab1f904c009139cdcf626c7d")
+        previous = raw(receipt_3e, "switch-model.sh")
+        self.assertEqual(blob(previous), "f78c767304644fabab1f904c009139cdcf626c7d")
+        self.assertEqual(subprocess.check_output(
+            ["git", "rev-parse", source_3f + "^"], cwd=root
+        ).decode().strip(), receipt_3e)
+        self.assertEqual(subprocess.check_output(
+            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", source_3f], cwd=root
+        ).decode().splitlines(), ["switch-model.sh"])
+        self.assertEqual(blob(raw(source_3f, "switch-model.sh")), "5da3bb1bb55d400d83d7b14c7b95976b140c2bea")
+        self.assertEqual(blob((root / "switch-model.sh").read_bytes()), "5da3bb1bb55d400d83d7b14c7b95976b140c2bea")
+        for path in (profile, registry, *CI.P22_HELD_BLOBS):
+            self.assertEqual(raw(source_3f, path), raw(receipt_3e, path))
+            self.assertEqual((root / path).read_bytes(), raw(source_3f, path))
         self.assertEqual(subprocess.check_output(
             ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", source_3e], cwd=root
         ).decode().splitlines(), ["install.sh", "switch-model.sh"])

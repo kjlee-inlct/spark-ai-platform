@@ -7,6 +7,7 @@ cockpit's switch job timed out at 30 min, when a flash download alone takes abou
 the reference box's 89 MB/s (found in review, 2026-09-24). The switch's own lines run
 here against a fake cache and a df stub.
 """
+import os
 import pathlib
 import re
 import subprocess
@@ -139,34 +140,107 @@ H3_END = TEXT.index('nothing was changed). Free some space first, or point HF_HO
 H3_BLOCK = TEXT[H3_START:TEXT.index("\n", H3_END) + 1]
 
 
+def run_h3(free, *, whole=False, encoder=None, entries=(), aliases=(), raw_df=None,
+           alternate_home=False):
+    """Replay only the actual H3 admission block, with sparse tempdir fixtures."""
+    with tempfile.TemporaryDirectory(prefix="sw-h3-room-") as tmp:
+        d = pathlib.Path(tmp)
+        root = d / ("selected-hf" if alternate_home else "hf")
+        hub = root / "hub"
+        model = hub / "models--MiniMaxAI--MiniMax-H3-Image"
+        snap = model / "snapshots/abc123"
+        (snap / "transformer").mkdir(parents=True)
+        for f in ("model_index.json", "transformer/config.json"):
+            (snap / f).write_text("{}")
+        if whole:
+            (snap / "transformer/model.safetensors").write_text("w")
+        if encoder:
+            enc = hub / "models--MiniMaxAI--MiniMax-H3/snapshots/enc1" / encoder
+            enc.mkdir(parents=True)
+            (enc / "model.safetensors.index.json").write_text('{"weight_map": {"a": "1.safetensors"}}')
+            (enc / "1.safetensors").write_text("w")
+        blobs = model / "blobs"
+        blobs.mkdir()
+        for name, gib, mtime in entries:
+            with (blobs / name).open("wb") as f:
+                f.truncate(gib * 1024 ** 3)
+            os.utime(blobs / name, (mtime, mtime))
+        for name, source in aliases:
+            (blobs / name).hardlink_to(blobs / source)
+        # For an installed unit with another HF_HOME, the default cache must not
+        # supply either credit or free space. Fail the df stub on the wrong path.
+        response = raw_df if raw_df is not None else (
+            f'case "${{@: -1}}" in "{root}") echo Avail; echo {free * 1024 ** 3};; *) exit 1;; esac')
+        (d / "df").write_text("#!/bin/bash\n" + response + "\n")
+        (d / "df").chmod(0o755)
+        script = ('set -euo pipefail\ndie(){ echo "DIE: $*"; exit 1; }\n'
+                  f'HF_CACHE="{d}/hf"; H3_HF="{root if alternate_home else ""}"; H3_MODEL=MiniMaxAI/MiniMax-H3-Image; H3_REV=abc123; WEIGHTS_GB=64; ENCODER_GB=63\n'
+                  f'H3_MODEL_DIR="{model}"\n'
+                  f'IMAGE_H3_ENCODER_PIN=MiniMaxAI/MiniMax-H3; IMAGE_H3_ENCODER_PIN_REV=enc1\n. "{REPO}/lanes/lanes.sh"\n'
+                  + DLFREE + H3_BLOCK + 'echo "NEED=$H3_NEED"; echo ROOM-OK\n')
+        return subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30,
+                              env={"PATH": f"{d}:/usr/bin:/bin"})
+
+
 class TheH3ImageSwitchChecksForRoomToo(unittest.TestCase):
+    def assert_room(self, free, need, ok, **kwargs):
+        r = run_h3(free, **kwargs)
+        out = r.stdout + r.stderr
+        if ok:
+            self.assertEqual(r.returncode, 0, out)
+            self.assertIn("ROOM-OK", out)
+            self.assertIn(f"NEED={need}\n", out)
+        else:
+            self.assertNotEqual(r.returncode, 0, out)
+            self.assertIn("DIE: not enough room", out)
+            self.assertIn(f"about {need} GiB needed (nothing was changed)", out)
+            self.assertNotIn("ROOM-OK", out)
+
     def test_weights_already_whole_ask_for_nothing_but_their_small_files(self):
         # 10 until v1.59.1, with nothing to fetch (2026-11-30)
-        for whole, encoder, free, ok in ((True, True, 2, True), (True, False, 2, False), (False, True, 2, False)):
+        for whole, encoder, free, need, ok in (
+            (True, "text_encoder", 2, 1, True), (True, None, 2, 64, False),
+            (False, "text_encoder", 2, 64, False),
+        ):
             with self.subTest(whole=whole, encoder=encoder):
-                d = pathlib.Path(tempfile.mkdtemp(prefix="sw-room-"))
-                hub = d / "hf/hub"
-                snap = hub / "models--MiniMaxAI--MiniMax-H3-Image/snapshots/abc123"
-                (snap / "transformer").mkdir(parents=True)
-                for f in ("model_index.json", "transformer/config.json"):
-                    (snap / f).write_text("{}")
-                if whole:
-                    (snap / "transformer/model.safetensors").write_text("w")
-                if encoder:
-                    enc = hub / "models--MiniMaxAI--MiniMax-H3/snapshots/enc1/text_encoder"
-                    enc.mkdir(parents=True)
-                    (enc / "model.safetensors.index.json").write_text('{"weight_map": {"a": "1.safetensors"}}')
-                    (enc / "1.safetensors").write_text("w")
-                (d / "df").write_text(f"#!/bin/sh\necho Avail; if [ \"$1\" = -B1 ]; then echo {free * 1024 ** 3}; else echo {free}G; fi\n")
-                (d / "df").chmod(0o755)
-                script = ('set -euo pipefail\ndie(){ echo "DIE: $*"; exit 1; }\n'
-                          f'HF_CACHE="{d}/hf"; H3_HF=""; H3_MODEL=MiniMaxAI/MiniMax-H3-Image; H3_REV=abc123; WEIGHTS_GB=64; ENCODER_GB=63\n'
-                          f'H3_MODEL_DIR="{hub}/models--MiniMaxAI--MiniMax-H3-Image"\n'
-                          f'IMAGE_H3_ENCODER_PIN=MiniMaxAI/MiniMax-H3; IMAGE_H3_ENCODER_PIN_REV=enc1\n. "{REPO}/lanes/lanes.sh"\n'
-                          + DLFREE + H3_BLOCK + "echo ROOM-OK\n")
-                r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=30,
-                                   env={"PATH": f"{d}:/usr/bin:/bin"})
-                self.assertIn("ROOM-OK" if ok else "DIE: not enough room", r.stdout + r.stderr)
+                self.assert_room(free, need, ok, whole=whole, encoder=encoder)
+
+    def test_unrelated_blob_does_not_grant_room(self):
+        self.assert_room(10, 64, False, encoder="text_encoder",
+                         entries=(("unrelated", 64, 1),))
+        self.assert_room(64, 64, True, encoder="text_encoder",
+                         entries=(("unrelated", 64, 1),))
+
+    def test_stale_partial_and_final_are_not_added(self):
+        b = "a" * 64
+        for entries in (
+            ((b + ".11111111.incomplete", 54, 1), (b + ".22222222.incomplete", 4, 2)),
+            ((b, 4, 1), (b + ".incomplete", 54, 2)),
+        ):
+            with self.subTest(entries=entries):
+                self.assert_room(10, 60, False, encoder="text_encoder", entries=entries)
+
+    def test_aliases_are_credited_only_once(self):
+        b = "a" * 64
+        self.assert_room(10, 37, False, encoder="text_encoder",
+                         entries=((b, 27, 1),), aliases=(("b" * 64, b),))
+
+    def test_valid_partial_and_encoder_budget_are_preserved(self):
+        entries = (("a" * 64 + ".incomplete", 54, 1),)
+        for folder in ("text_encoder", "FL2VA/text_encoder", "Ref2VA/text_encoder"):
+            with self.subTest(folder=folder):
+                self.assert_room(10, 10, True, encoder=folder, entries=entries)
+                self.assert_room(9, 10, False, encoder=folder, entries=entries)
+        self.assert_room(72, 73, False, entries=entries)
+        self.assert_room(73, 73, True, entries=entries)
+        self.assert_room(127, 127, True)
+
+    def test_selected_hf_home_and_unknown_free_space(self):
+        self.assert_room(64, 64, True, encoder="text_encoder", alternate_home=True)
+        for raw in ("echo Avail; echo 1073741823",
+                    "echo Avail; echo -1", "echo Avail; echo 1073741824; exit 1"):
+            with self.subTest(raw=raw):
+                self.assert_room(1, 1, False, whole=True, encoder="text_encoder", raw_df=raw)
 
 
 class TheVideoSwitchChecksForRoomToo(unittest.TestCase):

@@ -26,3 +26,5 @@ D-P23-08/10 좁은 결함 해소 SOURCE_VERIFIED. 체크 2 기존 source patch �
 2026-12-27 후속 [3-E 한정 처분](CHECK-3-E-ROOT-VIDEO-ROOM.md): 기존 두 caller 처분과 별개인 root/Video exact source 객체 c28e38eb0a298d7a69d1ccee364359d3e4616b4b, fixture 두 provenance 갱신; 역사 및 3 합성 blob/HOLD 보존. 213 PASS 로컬, exact CI 대기. 다음 3-F H3 별도 잔여.
 
 2026-12-27 [3-E exact receipt](CHECK-3-E-ROOT-VIDEO-ROOM.md) CI 51979245304 SUCCESS, root/Video SOURCE_VERIFIED. 체크 3 전체/H3 3-F 및 authority/PS·RL 잔여, 2/5 유지.
+
+2026-12-27 [3-F](CHECK-3-F-H3-SWITCH-CREDIT.md): H3 Switch D-P23-04 unrelated/stale/alias credit 최소 보강, 127/127 PASS 로컬, exact Switch pin 및 원격 CI 대기. 실제 quota/physical/reader/authority/P9 미인증, P2.2 D1~D5 HOLD, 2/5 유지.
