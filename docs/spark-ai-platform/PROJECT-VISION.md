@@ -3,6 +3,8 @@
 Spark AI Platform은 Alzeo의 Git 이력을 계승하는 독립 GB10 추론 운영 플랫폼이다. 기존 OrcaRouter 등 별도 프로젝트의 후속 버전이 아니다.
 
 ## 목표
+**Alzeo의 누적 패치 형태로 세 프로젝트의 장점을 융합한 플랫폼**이 최상위 제품 목표다. Alzeo 강점 보존에 더해 Spark Studio와 Orchestration Stack의 유용한 강점을 실제 제품에 융합하여 최초 비교 9축 전체의 외곽선을 확대한다. 단순 재작성·참고 문서 작성·원본 기능만의 정리로 목표를 대체하지 않는다. [필수 Phase 종료 융합 수용 기준](workflow/PHASE-FUSION-ACCEPTANCE.md)을 적용한다.
+
 - Alzeo의 검증된 Lane, 설치·서비스 관리, Cockpit, API 보호, 모델/이미지 고정 방식을 보존한다.
 - 요청 기반 모델 선택, 자동 전환, 우선순위, admission, pinning, TTL을 단일 제어권 아래 구현한다.
 - Spark Studio의 레시피 생성, 커뮤니티 레시피, 벤치마크, Tool Eval, Agent Lab, Auto-Fix 및 성능 최적화 경험을 통합한다.

@@ -1,5 +1,7 @@
 # Agent entry point — Spark AI Platform
 
+**Alzeo의 누적 패치 형태로 세 프로젝트의 장점을 융합한 플랫폼**이 최상위 제품 목표다. 원본 계승만으로 완료를 선언하지 말고, 모든 Phase 종료 및 다음 의존 Phase 착수 전 [세 프로젝트 융합 수용 규약](docs/spark-ai-platform/workflow/PHASE-FUSION-ACCEPTANCE.md)에 따라 당초 목표 대비 실제 참고 소스 활용·제품 caller 연결·기능 강점의 누적 달성·미달을 검증한다.
+
 Applies to all agents and all paths in this repository unless a narrower instruction is compatible with these rules. Start here even in a new conversation with no history.
 
 1. Read [agent.md](agent.md), [rules.md](rules.md), [task.md](task.md) and [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md).

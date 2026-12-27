@@ -37,3 +37,6 @@
 | Flash-Next 자료 가치 | 4 | 3 | 5 |
 
 이 표는 [D-01](../decisions/BASE-PROJECT-SELECTION.md)의 별도 가중 선정표와 구분한다. 최초 첨부 8절의 P0/P1/P2 우선순위는 이전 OrcaRouter/Blazux 환경 관점의 평가로, 현재 독립 플랫폼의 Phase/Task 번호와 무관하다. 현 Task 순서 변경 없음.
+
+## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
+[필수 Phase 종료 융합 수용 기준](../../workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.

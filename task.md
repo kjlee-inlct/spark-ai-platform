@@ -12,6 +12,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | GOV-01 | Git governance and task routing | DONE | P0.1 | [plan](docs/spark-ai-platform/plans/GOV-01-git-governance/implement_plan.md) | `docs/git-workflow-policy` | #1 MERGED |
 | [x] | P0.2 | Source inventory and history parity | DONE | P0.1,GOV-01 | [plan](docs/spark-ai-platform/plans/P0.2-inventory/implement_plan.md) | `docs/p0.2-source-inventory` | #2 MERGED |
 | [x] | GOV-02 | Task closure consistency correction | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/GOV-02-task-closure/implement_plan.md) | `docs/gov-02-task-closure` | #4 MERGED |
+| [x] | GOV-03 | 세 프로젝트 융합 목표 및 Phase 수용 보강 | DONE | P2 | [plan](docs/spark-ai-platform/plans/GOV-03-phase-fusion-acceptance/implement_plan.md) | `docs/gov-03-phase-fusion-acceptance` | #19 MERGED |
 | [x] | P0.3 | CI and CPU baseline | DONE | P0.2,GOV-02 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | #3 MERGED |
 | [x] | P0.4 | Installer, ownership and security audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 MERGED |
 | [x] | P0.5 | External source and license audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | #6 MERGED |
@@ -130,3 +131,5 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 이전 Task 상세 이력 (원문 보존)
 [TASK-HISTORY-03](docs/spark-ai-platform/workflow/TASK-HISTORY-03.md) — 기존 P0.4 종료 및 분할 이력 원문 보존, 이전 01/02 연결 유지. [TASK-HISTORY-04](docs/spark-ai-platform/workflow/TASK-HISTORY-04.md) — P1~P6 계획 수용 요약 원문 보존; 실제 TODO 및 선행 게이트 유지.
+
+GOV-03: [필수 융합 수용](docs/spark-ai-platform/workflow/PHASE-FUSION-ACCEPTANCE.md), [P1/P2 초기 재점검](docs/spark-ai-platform/audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md) — P1/P2 기존 소스 DONE 보존, 신규 Phase 융합 CHANGE_REQUIRED. 정식 요구별 재평가/필요 정정 등록 후 영향받는 P3 실제 구현 READY 판정; 독립 검토 가능. 기존 HOLD/BLOCKED/권리/P9 유지.

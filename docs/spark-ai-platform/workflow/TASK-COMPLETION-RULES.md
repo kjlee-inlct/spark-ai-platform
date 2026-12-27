@@ -12,3 +12,5 @@ See [task branch and PR map](TASK-BRANCH-PR-MAP.md) for exact routing and propos
 
 소스 분석은 [파트별 통합 인덱스](../audits/source-analysis/README.md)와 문서 규약에 따라 영구 기록한다. 분석 문서 생성은 Task 완료를 뜻하지 않는다.
 
+## 세 프로젝트 융합 수용 (GOV-03)
+[필수 Phase 종료 수용 규약](PHASE-FUSION-ACCEPTANCE.md): 기존 Task DONE과 Phase 융합 PASS를 구분한다. 당초 계획의 due 기능 및 참고 강점의 실제 제품 연결이 미달/차단이면 융합 PASS 및 영향받는 다음 Phase READY 금지. 기존 완료/시험 이력은 보존하고 원 요구와 후속 해소 책임을 관리한다.
