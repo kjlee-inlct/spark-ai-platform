@@ -21,7 +21,9 @@ jobs:
       - name: 문서 및 경로 일관성
         run: python3 tools/platform_ci.py
       - name: 정책 검사 회귀시험
-        run: python3 tests/test_platform_ci.py
+        run: |
+          python3 tests/test_platform_ci.py
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_p23_transfer_manifest.py
       - name: 저장소 구조 및 링크 회귀시험
         run: python3 tests/test_layout.py
       - name: 인벤토리 검증기 회귀시험

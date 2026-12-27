@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "record_kind": "P2.3_PS_RL_TRANSFER_SHARD",
+  "source_commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+  "source_tree": "39a507de5bc3d577b96e2acc7a224f9f1ee5de7a",
+  "index_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json",
+  "groups": [
+    {
+      "owner_task": "P2.3",
+      "original_group_id": "PS-07",
+      "source_phase": "P2",
+      "spec_refs": [
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/implement_plan.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "8709354e2353b8b12868c91b5609ef0d83e3f4e1",
+          "repo": "kjlee-inlct/spark-ai-platform",
+          "line": 54
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/PLE-STORAGE-CONTRACT.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "5def79e43f9611831f3c321e79bf7c581cdb7c8f",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        },
+        {
+          "path": "docs/spark-ai-platform/plans/P9-validation/TRANSFER-GROUPS-P1-P4.md",
+          "commit": "2113b46e9c226565e14e9334daad1e6bc61caf83",
+          "blob": "535e645596fc65b5e368e131dce1a6ac7e86e9e7",
+          "repo": "kjlee-inlct/spark-ai-platform"
+        }
+      ],
+      "original_spec_row": "| PS-07 | HF refs/shared store/inode/content distinct, partial scan/lock/unknown owners, protected resources | 동일 content≠동일 allocation, unknown 보호 |",
+      "requirement_refs": [
+        "PS-07",
+        "PLE-STORAGE-CONTRACT",
+        "SOURCE_ONLY"
+      ],
+      "risk_refs": [
+        "SA04-F05",
+        "SA04-F13",
+        "SA04-F07",
+        "SA04-F08"
+      ],
+      "rights_refs": [
+        "R03 UNKNOWN",
+        "R09/B02/B03 G7 BLOCKED",
+        "No new external adoption"
+      ],
+      "implementation_source_refs": [
+        {
+          "path": "dashboard/registry.py",
+          "git_blob_sha": "18aa490595fb779b499d956a4e1372e7853600f7",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        },
+        {
+          "path": "dashboard/cockpit.py",
+          "git_blob_sha": "73e9a8d5d3e069337ce0866b845849925b88f82b",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        },
+        {
+          "path": "lanes/hf-progress.py",
+          "git_blob_sha": "b56470175b4d14ab92b739d1e2e6f24eaf27b9e6",
+          "scope": "EXISTING_SOURCE_NOT_NEW_AUTHORITY"
+        }
+      ],
+      "minimum_evidence_refs": [
+        {
+          "test_path": "dashboard/tests/test_registry.py",
+          "git_blob_sha": "677bf4f45f5a1283fc7b86a5ec5793960cc9f66e",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "dashboard/tests/test_registry_delete_repo.py",
+          "git_blob_sha": "c05ca09f029269f5927edbcf208eff54186f9eaf",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        },
+        {
+          "test_path": "dashboard/tests/test_registry_stale_incomplete.py",
+          "git_blob_sha": "433bc172991d8e636b56bead91ecfd44a52a437a",
+          "scope": "REPRESENTATIVE_METHOD_NOT_FULL_VARIANT"
+        }
+      ],
+      "source_acceptance_refs": [
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+        "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+      ],
+      "variants": [
+        {
+          "variant_id": "ps-07-named-ref-strict",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Ref named revision is protected; malformed named refs and walk errors refuse legacy plan, never imply absence.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "dashboard/tests/test_registry.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "dashboard/tests/test_registry.py",
+              "test_id": "WhatADeleteRemoves.test_a_revision_a_ref_names_is_refused",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry.py",
+              "test_id": "WhatADeleteRemoves.test_malformed_ref_and_walk_error_refuse",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-07-shared-store-owner",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Shared blob only eligible in legacy preview with last visible repository; missing owner or direct shared alias not reclaimable.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "dashboard/tests/test_registry_delete_repo.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "dashboard/tests/test_registry_delete_repo.py",
+              "test_id": "DeleteRepo.test_shared_blob_goes_only_with_its_last_repository",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry_delete_repo.py",
+              "test_id": "DeleteRepo.test_shared_sidecar_missing_visible_owner_is_not_reclaimable",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry_delete_repo.py",
+              "test_id": "DeleteRepo.test_direct_snapshot_shared_alias_is_not_reclaimable",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-07-distinct-file-identity",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Different device/inode not deduplicated merely by same key/content; one inode only counted once in observed legacy allocation.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "dashboard/tests/test_registry.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "dashboard/tests/test_registry.py",
+              "test_id": "WhatARevisionTakes.test_repository_blob_identity_includes_device",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry.py",
+              "test_id": "WhatARevisionTakes.test_two_names_on_one_device_and_inode_count_once",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-07-partial-scan-unknown",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Unreadable entry, root listing or broken blobs link is unknown/incomplete, not complete zero; missing directory semantics separate.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "dashboard/tests/test_registry.py"
+          ],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "dashboard/tests/test_registry.py",
+              "test_id": "WhatARevisionTakes.test_root_listing_failure_is_not_an_empty_cache",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry.py",
+              "test_id": "WhatARevisionTakes.test_unreadable_blob_is_not_a_complete_zero",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry.py",
+              "test_id": "WhatARevisionTakes.test_missing_blob_link_is_not_known_empty",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-07-stale-partial-versus-download",
+          "spec_revision": 1,
+          "level": "L2",
+          "category": "boundary",
+          "source_scope": "ORIGINAL_PATCH_OR_READ_ONLY",
+          "expected_assertion": "Whole checkpoint with stale leftover differs from partial download or snapshot directory alone; no whole from folder only.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [
+            "dashboard/tests/test_registry_stale_incomplete.py"
+          ],
+          "routes": [
+            "P9.1"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.1",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "P9_TO_RESOLVE",
+          "disposition": "TEST_DEFERRED",
+          "p9_result": "NOT_RUN",
+          "reason": "Existing legacy/read-only representative evidence; exact P9 variant fixture/selector and integrated source coverage not yet bound.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+          ],
+          "representative_method_refs": [
+            {
+              "test_path": "dashboard/tests/test_registry_stale_incomplete.py",
+              "test_id": "Downloads.test_a_whole_checkpoint_with_a_stale_leftover_is_here",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry_stale_incomplete.py",
+              "test_id": "Downloads.test_a_cut_download_is_not_here_and_not_downloading",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            },
+            {
+              "test_path": "dashboard/tests/test_registry_stale_incomplete.py",
+              "test_id": "Downloads.test_a_snapshot_folder_alone_is_not_a_checkpoint",
+              "scope": "REPRESENTATIVE_ONLY_NOT_P9_SELECTOR"
+            }
+          ]
+        },
+        {
+          "variant_id": "ps-07-exact-content-reader-lock",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "negative",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Off-hub/unknown content, open readers/writers or lock/ref identity ambiguity prevent ownership or cleanup credit.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P5/P3 exact reader/writer lock and digest/owner graph; existing preview not authorization.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P5/P3 exact reader/writer lock and digest/owner graph; existing preview not authorization.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+          ],
+          "representative_method_refs": []
+        },
+        {
+          "variant_id": "ps-07-physical-extent-reclaim",
+          "spec_revision": 1,
+          "level": "L3",
+          "category": "boundary",
+          "source_scope": "BLOCKED_NEW_FEATURE_OR_PROOF",
+          "expected_assertion": "Same content is not same physical extents; reclaim/authorized delete needs exact actual measured availability with full refs and identity.",
+          "expected_outcome": "Specified assertion and zero forbidden effect; historical evidence is not full variant PASS.",
+          "required_fixtures": [],
+          "fixture_identity_ref": "No independent exact fixture assigned; existing examples are references only.",
+          "representative_example_refs": [],
+          "routes": [
+            "P9.2"
+          ],
+          "conditional_routes": [
+            "P9.5"
+          ],
+          "due_stage": "P9.2",
+          "approval_scope": "SOURCE_ONLY synthetic CPU; no real engine/model/GPU/network/service/privilege or deletion outside owned synthetic tempdir. Conditional real stages require separate scoped approval.",
+          "timeout_seconds": 120,
+          "working_dir": ".",
+          "environment_allowlist": {
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "command_argv": null,
+          "selector_state": "BLOCKED_NO_SELECTOR",
+          "disposition": "BLOCKED",
+          "p9_result": "NOT_RUN",
+          "reason": "P3/P5/P8 authority and actual FS physical allocation proof.",
+          "prerequisites": [
+            "Exact integrated commit/tree; independent fixture, selector, scope and timeout review before any execution.",
+            "P3/P5/P8 authority and actual FS physical allocation proof.",
+            "Separate approved actual host/operation/evidence required for conditional stage; no real command assigned."
+          ],
+          "isolation": "Owned synthetic tempdir, fake reader/clock/authority only; external effects prohibited. 120 s is planned CPU per-case ceiling, not executed timeout evidence.",
+          "prior_result_receipt_refs": [
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3A-REGISTRY-PARTIAL-ALLOCATION.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B1-REGISTRY-UNKNOWN-CALLERS.md",
+            "docs/spark-ai-platform/plans/P2-resources/P2.3-ple-storage/CHECK-3-D3B2-REGISTRY-REFS-PLANS.md"
+          ],
+          "representative_method_refs": []
+        }
+      ]
+    }
+  ]
+}

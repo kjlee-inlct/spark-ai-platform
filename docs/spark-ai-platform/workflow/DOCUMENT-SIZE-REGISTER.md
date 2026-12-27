@@ -134,3 +134,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-27 [3-E](../plans/P2-resources/P2.3-ple-storage/CHECK-3-E-ROOT-VIDEO-ROOM.md) 기존 상세 문서 갱신 및 장문 원장 요약; H3 잔여는 3-F 상세로 다음 단계 분리 예정.
 
 2026-12-27 [3-F](../plans/P2-resources/P2.3-ple-storage/CHECK-3-F-H3-SWITCH-CREDIT.md) H3 상세를 별도 파일로 분리, 기존 원장의 최신 요약 및 관련 감사/계약 연결만 갱신.
+
+2026-12-27 [체크 5-A](../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 기존 상세 파일 갱신, 13개 JSON shard로 의미 원장 분리, 기존 상위 장문 원장은 최신 짧은 링크 갱신.

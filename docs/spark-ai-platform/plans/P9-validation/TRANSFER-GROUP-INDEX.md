@@ -61,3 +61,5 @@
 2026-12-19 P1.4 [LG-06 등록 및 전체 추적](../P1-core/P1.4-core-acceptance/implement_plan.md): [원장](../../../../tests/manifest/p9/p1.4-lg06-transfer.json), [정적 추적](../../../../tests/fixtures/p1/transfer_trace.json), 1/21(17/4) 신규, P1 누적 29/242(197/45), 기존 원장 불변. 검증 CI 대기, P9 NOT_RUN. 572/35 child 및 P9 자체 134 불변.
 
 2026-12-19 P1.4 체크 4 DONE: 29/242(197/45), 신규 6 static reconciliation methods 및 기존 필수 CI 50474776421 SUCCESS. [근거](../../evidence/P1.4/2026-12-19-MANIFEST-TRANSFER.md). 원 572/35/P9 자체 134 및 원 12 blob 불변, P9 NOT_RUN.
+
+2026-12-27 [P2.3 체크 5-A](../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) [PS/RL 인덱스](../../../../tests/manifest/p9/p2.3-ps-rl-transfer.json): 13/77 의미 변형(43 P9.1/34 P9.2, 29 TEST_DEFERRED/48 BLOCKED), 역사 56 blob/67 representative method refs; 정적 7+대표 67 PASS, exact CI 대기. 원 572 그룹 및 P9 자체 134 불변. 전체 P9 NOT_RUN, 실제 FS/reader 및 P2.2/P3 authority와 RL 차단 유지. P2.3 3/5, 체크 4/5 미완료.
