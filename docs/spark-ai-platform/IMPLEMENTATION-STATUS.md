@@ -2,7 +2,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 P3.1 IN_PROGRESS 1/5 / 체크 2-B exact CI 52113394776 SUCCESS(36/36), 체크 2-C D-P31-04 기존 journal writer torn tail 보완 제출, exact CI 대기. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD/R-03 UNKNOWN 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 실제 authority 경계 및 차단 해소 조건 재평가. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN.
+최신 P3.1 IN_PROGRESS 1/5 / 체크 2-C exact CI 52114035347 SUCCESS(36/36), 체크 2-D R-03 private 보존본 5/5 원문 재조회(제출 CI 대기), G7/복원/공개 upstream UNKNOWN 유지. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 체크 2-E 실제 action/identity 및 P2 최소 소비 계약 재평가. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -18,7 +18,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
 | P2.3 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. | [최종 평가](plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) |
 | P2.4 | P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. | [최종](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
-| P3.1 | P3.1 IN_PROGRESS 1/5 / 체크 2-B exact CI 52113394776 SUCCESS(36/36), 체크 2-C D-P31-04 기존 journal writer torn tail 보완 제출, exact CI 대기. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD/R-03 UNKNOWN 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 실제 authority 경계 및 차단 해소 조건 재평가. | [착수](plans/P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md) |
+| P3.1 | P3.1 IN_PROGRESS 1/5 / 체크 2-C exact CI 52114035347 SUCCESS(36/36), 체크 2-D R-03 private 보존본 5/5 원문 재조회(제출 CI 대기), G7/복원/공개 upstream UNKNOWN 유지. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 체크 2-E 실제 action/identity 및 P2 최소 소비 계약 재평가. | [착수](plans/P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md) |
 | P3.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 

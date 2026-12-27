@@ -1,6 +1,6 @@
 # P3.1 — Runtime Journal 및 단일 소유권
 
-상태 IN_PROGRESS 1/5 / SOURCE_ONLY. P3.1 IN_PROGRESS 1/5 / 체크 2-B exact CI 52113394776 SUCCESS(36/36), 체크 2-C D-P31-04 기존 journal writer torn tail 보완 제출, exact CI 대기. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD/R-03 UNKNOWN 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 실제 authority 경계 및 차단 해소 조건 재평가. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. [착수](START-CHECKPOINT.md). 역사 계획 입력은 아래 보존.
+상태 IN_PROGRESS 1/5 / SOURCE_ONLY. P3.1 IN_PROGRESS 1/5 / 체크 2-C exact CI 52114035347 SUCCESS(36/36), 체크 2-D R-03 private 보존본 5/5 원문 재조회(제출 CI 대기), G7/복원/공개 upstream UNKNOWN 유지. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 체크 2-E 실제 action/identity 및 P2 최소 소비 계약 재평가. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. [착수](START-CHECKPOINT.md). 역사 계획 입력은 아래 보존.
 
 역사: 상태 TODO / P0.8-5.3 부분 A 계획. 입력 9535dee3c270f2d364614fb591fb5a4bd7b6129f, PR #9 Draft, platform-ci 49688808426 SUCCESS(policy SUCCESS, probe/history SKIPPED). 선행 P2 전체 SOURCE_VERIFIED/이관/실제 통합 CI 및 P3 READY. 예약 branch feat/p3.1-runtime-journal, PR [P3.1] feat: Runtime Journal 및 소유권, base develop. 현재 실제 branch/제품/fixture/시험 NOT_RUN.
 ## 1. 목적 및 범위
@@ -32,7 +32,7 @@
 | 신규 | tests/unit/test_runtime_journal.py, test_runtime_ownership.py, test_runtime_leases.py, test_runtime_recovery.py; tests/contract/test_runtime_authority_contract.py; tests/fixtures/p3/journal/ |
 | 기존 확인 | dashboard/lifecycle.py, dashboard/cockpit.py, lanes/lanes.sh, lanes/run.sh, systemd templates, dashboard/registry.py 및 기존 관련 tests; layout 검사 필요한 root만 보강 |
 - [x] P2 실제 통합/CI/READY, F03/F04/F06, SA-02/05 및 CD01~12, rights, P1/P2 identity/type/proposal delta 대조. [체크 1](CHECK-1-INPUT-REVIEW.md): 제한 있는 source review 완료; full authority BLOCKED, D-P31-01 기존 local gate 보완.
-- [ ] Journal/event/identity/version 및 atomic store/replay, scoped durable intent + CAS + idempotent result 구현. [2-A](CHECK-2-A-LEGACY-JOURNAL.md), [2-B](CHECK-2-B-AUDIT-CONSUMER.md), [2-C](CHECK-2-C-JOURNAL-TAIL.md): 기존 진단 복구/installer 감사 reader/writer 보완 한정, full store/CAS BLOCKED.
+- [ ] Journal/event/identity/version 및 atomic store/replay, scoped durable intent + CAS + idempotent result 구현. [2-A](CHECK-2-A-LEGACY-JOURNAL.md), [2-B](CHECK-2-B-AUDIT-CONSUMER.md), [2-C](CHECK-2-C-JOURNAL-TAIL.md), [2-D](CHECK-2-D-REFERENCE-READINESS.md): 기존 진단 복구/installer 감사 reader/writer 보완, R03 보존 원문 확인; full store/CAS BLOCKED.
 - [ ] authority lock/fence/lease/ownership, P2 all-domain reservation/settlement atomic commit, request lease count/close gate, fake executor.
 - [ ] crash matrix/reconciliation, no auto retry, exact observation and unknown protection, migration/backup compatibility boundary.
 - [ ] 최소 필수 검사 및 원 시험 이관, SA 마감, 실제 evidence/권리/실패/상태 동일 PR 기록, exact CI/검토/통합/develop CI 확인 후 P3.2.

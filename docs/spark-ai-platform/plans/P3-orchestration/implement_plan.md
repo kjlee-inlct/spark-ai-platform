@@ -64,3 +64,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-27 [P3.1 2-B](P3.1-runtime-journal/CHECK-2-B-AUDIT-CONSUMER.md): 2-A exact CI SUCCESS, 기존 installer audit reader 보완 및 pin 처분, 체크 2 미완료 1/5.
 
 2026-12-27 [P3.1 2-C](P3.1-runtime-journal/CHECK-2-C-JOURNAL-TAIL.md): 기존 journal writer torn tail 오류 보완, 2-B exact clean P1 runner PASS, 체크 2 미체크 1/5.
+
+2026-12-27 [P3.1 2-D](P3.1-runtime-journal/CHECK-2-D-REFERENCE-READINESS.md): 2-C exact CI SUCCESS, R03 private 보존 원문 5/5 확인, G7/복원/공개 upstream 차단 및 P2 HOLD 유지. 다음 2-E actual action/identity/P2 contract.

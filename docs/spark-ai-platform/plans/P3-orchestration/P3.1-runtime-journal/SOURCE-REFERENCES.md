@@ -46,3 +46,5 @@ LINKED_WITH_LIMITATIONS. 신규 journal/transition/queue/pin/fake harness는 IND
 2026-12-27 [2-B installer audit 소비자](CHECK-2-B-AUDIT-CONSUMER.md): R01 원본/실제 caller/fixture 비교 및 D-P31-03 재현, P1 exact provenance 갱신. R02/R03 채택·전역 authority 차단 불변.
 
 2026-12-27 [2-C](CHECK-2-C-JOURNAL-TAIL.md): R01 append_journal torn tail 경계 actual repro 및 기존 bounded reader/writer 최소 정정. R02/R03/권리 및 전역 durable authority 판정 불변.
+
+2026-12-27 [2-D](CHECK-2-D-REFERENCE-READINESS.md): R01 B 실제 3 path 및 R03 private 논리 mirror exact commit 5/5 source/tests blob 일치. 공개 upstream 404 및 LICENSE 404/G7/복원 UNKNOWN, 외부 ADOPT 불가; 실제 원문의 접근 제한만 부분 해소.

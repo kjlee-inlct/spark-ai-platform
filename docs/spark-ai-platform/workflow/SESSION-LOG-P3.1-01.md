@@ -13,3 +13,5 @@
 2026-12-27 2-B exact head b79a6b1821f4a7dead11f3e5c820b93f2f60497c source & receipt remote 동일/PR #18 Draft. P1 runner clean SOURCE_ONLY PASS 2/2, spy attempts 0 (2236388c593546da840eda2378083257). [2-C D-P31-04](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-C-JOURNAL-TAIL.md) torn tail → 새 정상 event/audit 기록 소실 실제 RED 2 FAIL, 수정 9/9 journal 및 기존 필수 57/57 PASS. full authority 미구현/차단, 체크 2 미체크 전체 1/5.
 
 2026-12-27 2-B exact CI 52113394776 SUCCESS policy 161141340692 36/36, 선택 2 SKIPPED. 2-C event ring/OneJobAtATime 7/7 PASS, 제출 CI 대기.
+
+2026-12-27 2-C exact head 5f3d21458e67deafe0263b65adfcbd83cb63597b / CI 52114035347 policy 161143388904 36/36 SUCCESS, 선택 2 SKIPPED. [2-D](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-D-REFERENCE-READINESS.md): R03 운영자 보존본 exact 5/5 source/tests read 성공, R01 비교 pin 3 path 확인. 공개/G7/복원 UNKNOWN 및 P2 HOLD 유지. 2-E actual Cockpit action/identity/P2 최소 consumer 재평가. 1/5, 권리/실제 권한 변경 없음.

@@ -19,3 +19,5 @@ R01 Alzeo baseline `d4d82c196e378133670f1c8825537845974c0ce5:dashboard/cockpit.p
 ## 남은 경계
 
 P3.1 RJ-02/03/04/05/06/07/08/09/10/11/12의 actual fenced multiwriter, atomic store/intent/replay, exact P2 reservation/return, request lease 및 migration은 여전히 CHANGE_REQUIRED/BLOCKED. 본 2-C는 best-effort 진단 로그의 partial-write 이후 다음 record 경계만 확인; 전역 권한/operational READY 새 경로 금지. R03 원문·권리 및 P2 HOLD/actual proposal·settlement consumer 해소 조건 재평가. P3.1 1/5, 체크 2~5 미체크. 전체 CPU/P9/운영 NOT_RUN.
+
+2026-12-27 exact head `5f3d21458e67deafe0263b65adfcbd83cb63597b`, [CI 52114035347](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52114035347) SUCCESS policy 161143388904 36/36 / 선택 2 SKIPPED. 원격 SHA 및 PR Head 일치/구문 rc0. [2-D](CHECK-2-D-REFERENCE-READINESS.md) R03 보존 원문 5/5 접근 성공, 권리/복원 차단 불변.

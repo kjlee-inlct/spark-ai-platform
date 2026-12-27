@@ -49,7 +49,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 MERGED·CI SUCCESS; 5/5 SOURCE_VERIFIED/TEST_DEFERRED 원본 패치 한정, PR #15 MERGED/CI 50688314815 SUCCESS; 33 BLOCKED |
 | P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. |
 | P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. |
-| P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | P3.1 IN_PROGRESS 1/5 / 체크 2-B exact CI 52113394776 SUCCESS(36/36), 체크 2-C D-P31-04 기존 journal writer torn tail 보완 제출, exact CI 대기. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD/R-03 UNKNOWN 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 실제 authority 경계 및 차단 해소 조건 재평가. |
+| P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | P3.1 IN_PROGRESS 1/5 / 체크 2-C exact CI 52114035347 SUCCESS(36/36), 체크 2-D R-03 private 보존본 5/5 원문 재조회(제출 CI 대기), G7/복원/공개 upstream UNKNOWN 유지. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 체크 2-E 실제 action/identity 및 P2 최소 소비 계약 재평가. |
 | P3.2 | `feat/p3.2-lifecycle-manager` | [P3.2] feat: Lifecycle 및 모델 전환 | P3.1 |
 | P3.3 | `feat/p3.3-admission-queue` | [P3.3] feat: Admission 및 Queue | P3.2 |
 | P3.4 | `feat/p3.4-pin-ttl` | [P3.4] feat: Pin·Priority·TTL | P3.3 |
