@@ -1,6 +1,6 @@
 # P2.4 — Fake GB10 Resource Acceptance 및 P3 인계
 
-상태 DONE 5/5 (SOURCE_VERIFIED + TEST_DEFERRED, actual 통합 대기) SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), [체크 2 구현 및 local 대표 실행](CHECK-2-TRANSFER-HARNESS.md), 11/11 + 10/10 local PASS, 실제 RA/P9 NOT_RUN; 체크 3 exact CI 52053352166 SUCCESS, [체크 4](CHECK-4-P9-HANDOFF.md) 이관 등록 및 local 13/13 PASS, 체크 5 [최종 평가](FINAL-EVALUATION.md) 및 [P3 계획 보강](P3-READINESS-REVIEW.md) DONE; 최종 head CI·통합 대기.
+상태 DONE 5/5 (SOURCE_VERIFIED + TEST_DEFERRED, PR #17 MERGED/통합 CI SUCCESS) SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), [체크 2 구현 및 local 대표 실행](CHECK-2-TRANSFER-HARNESS.md), 11/11 + 10/10 local PASS, 실제 RA/P9 NOT_RUN; 체크 3 exact CI 52053352166 SUCCESS, [체크 4](CHECK-4-P9-HANDOFF.md) 이관 등록 및 local 13/13 PASS, 체크 5 [최종 평가](FINAL-EVALUATION.md) 및 [P3 계획 보강](P3-READINESS-REVIEW.md) DONE; 최종 head CI·통합 SUCCESS.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [전체 계획 수용](../P2-PLAN-ACCEPTANCE.md), [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2 정책](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [P2.3 PLE/저장소](../P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](../P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P1 수용](../../P1-core/P1-PLAN-ACCEPTANCE.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).
@@ -63,3 +63,5 @@ OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,
 2026-12-27 [체크 2 실제 구현](CHECK-2-TRANSFER-HARNESS.md) DONE. 체크 3 local 대표 11+10 PASS, exact CI/관련 회귀 검토 뒤 확정; 체크 4 P9 인계 및 SA 마감, 체크 5 P2/P3 평가 대기. 실제 RA/P9 NOT_RUN.
 
 2026-12-27 [최종 소스 평가](FINAL-EVALUATION.md) 체크 5 산출물 DONE/5/5, [P3 계획 보강](P3-READINESS-REVIEW.md). 실제 P2 scope 4/4 child source acceptance; exact 최종 PR head CI 및 통합 별도.
+
+2026-12-27 P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. [P3.1 착수](../../P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md).

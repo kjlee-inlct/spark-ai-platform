@@ -34,3 +34,5 @@ P3.1 계획 7 input blob 중 5 changed. P2 당초 예정 admission_ports/reserva
 ## Git / 마감
 
 마감 문서 local policy 문서/Task/경로 1,533개, 변경 문법 검사 27개 및 git diff --cached --check PASS. 현재 마감 PR은 아직 Draft/미통합. 최종 head의 exact CI/리뷰, Git base/head/no conflict 및 권리/범위 재검증 후 한국어 normal merge(이력/Alzeo baseline 보존, force/branch 삭제 금지), 이후 실제 develop SHA/tree/CI 확인 및 다음 P3.1 review gate 평가. 두 구현/이관 commit의 제목은 Task ID + 한국어로 기록했으나 workflow의 type(scope) conventional prefix를 적용하지 않았다. 이력 재작성 없이 이후 conventional 형식을 준수한다.
+
+2026-12-27 실제 통합 확인: P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. 두 부모 b902f06b606470790baea89dfb098b1800a8e927 / d23ff2d1736b820e96fbb891a7e6224589d18368 및 tree e8b72b6f29c0d5ca93940e6628e52b9ac6c5be23 exact. P3.1 첫 source review [착수](../../P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md).

@@ -48,8 +48,8 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P2.1 | `feat/p2.1-resource-observation` | [P2.1] feat: 자원 상태 관측 | Previous phase acceptance; READY (#13 통합 CI SUCCESS), DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED; PR #14 MERGED·통합 CI SUCCESS |
 | P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 MERGED·CI SUCCESS; 5/5 SOURCE_VERIFIED/TEST_DEFERRED 원본 패치 한정, PR #15 MERGED/CI 50688314815 SUCCESS; 33 BLOCKED |
 | P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. |
-| P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.4 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED (source 범위), 이관 exact CI 52053851795 SUCCESS(36/36), 39/235(147 TEST_DEFERRED/88 BLOCKED, P9 NOT_RUN), P3 계획 보강 완료. PR #17 최종 head CI/통합/develop CI 및 P3.1 첫 source review gate 대기. PR #17 Draft |
-| P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | Previous phase acceptance |
+| P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. |
+| P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | P3.1 IN_PROGRESS 0/5 / 첫 source review READY 조건 충족, 실제 구현 READY 아님. branch `feat/p3.1-runtime-journal`, Draft PR 생성 대기. 체크 1 actual caller·R01~03·F/SA/CD·HOLD·최소 port 및 변경/권리 근거 대조. |
 | P3.2 | `feat/p3.2-lifecycle-manager` | [P3.2] feat: Lifecycle 및 모델 전환 | P3.1 |
 | P3.3 | `feat/p3.3-admission-queue` | [P3.3] feat: Admission 및 Queue | P3.2 |
 | P3.4 | `feat/p3.4-pin-ttl` | [P3.4] feat: Pin·Priority·TTL | P3.3 |

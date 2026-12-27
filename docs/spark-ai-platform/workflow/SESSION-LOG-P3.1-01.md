@@ -1,0 +1,3 @@
+# P3.1 — 세션 기록 01
+
+2026-12-27 KST / SOURCE_ONLY. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. P3.1 IN_PROGRESS 0/5 / 첫 source review READY 조건 충족, 실제 구현 READY 아님. branch `feat/p3.1-runtime-journal`, Draft PR 생성 대기. 체크 1 actual caller·R01~03·F/SA/CD·HOLD·최소 port 및 변경/권리 근거 대조. [착수 체크포인트](../plans/P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md). P3.2~3.5 미착수, 제품/시험 NOT_RUN. 이전 [P2.4 세션](SESSION-LOG-P2.4-01.md).
