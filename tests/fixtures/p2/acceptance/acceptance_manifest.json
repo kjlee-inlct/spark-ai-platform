@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "SOURCE_ONLY",
+  "cases": [
+    {
+      "group_id": "RA-01",
+      "variant_id": "estimate-not-admission",
+      "fixture_id": "fake-gb10-ro-v1",
+      "requirement_ids": [
+        "F02",
+        "F11"
+      ],
+      "risk_ids": [
+        "SA-04",
+        "SA-05"
+      ],
+      "module_id": "p2-resource-ro",
+      "expected_status": "PASS",
+      "expected_assertions": 6
+    },
+    {
+      "group_id": "RA-02",
+      "variant_id": "scope-and-freshness",
+      "fixture_id": "fake-gb10-ro-v1",
+      "requirement_ids": [
+        "F02",
+        "F11"
+      ],
+      "risk_ids": [
+        "SA-04",
+        "SA-05"
+      ],
+      "module_id": "p2-resource-ro",
+      "expected_status": "PASS",
+      "expected_assertions": 6
+    },
+    {
+      "group_id": "RA-03",
+      "variant_id": "pressure-unknown-not-admission",
+      "fixture_id": "fake-gb10-ro-v1",
+      "requirement_ids": [
+        "F02",
+        "F11"
+      ],
+      "risk_ids": [
+        "SA-04",
+        "SA-05"
+      ],
+      "module_id": "p2-resource-ro",
+      "expected_status": "PASS",
+      "expected_assertions": 5
+    },
+    {
+      "group_id": "RA-06",
+      "variant_id": "separate-fs-ple-inputs",
+      "fixture_id": "fake-gb10-ro-v1",
+      "requirement_ids": [
+        "F02",
+        "F11"
+      ],
+      "risk_ids": [
+        "SA-04",
+        "SA-05"
+      ],
+      "module_id": "p2-resource-ro",
+      "expected_status": "PASS",
+      "expected_assertions": 5
+    },
+    {
+      "group_id": "RA-07",
+      "variant_id": "missing-authority-and-cancel",
+      "fixture_id": "fake-gb10-ro-v1",
+      "requirement_ids": [
+        "F02",
+        "F11"
+      ],
+      "risk_ids": [
+        "SA-04",
+        "SA-05"
+      ],
+      "module_id": "p2-resource-ro",
+      "expected_status": "PASS",
+      "expected_assertions": 5
+    }
+  ]
+}

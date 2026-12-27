@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "SOURCE_ONLY",
+  "fixture_id": "fake-gb10-ro-v1",
+  "host": "fake-host",
+  "boot": "fake-boot",
+  "clock_domain": "fake-clock",
+  "now_ns": 10,
+  "gpu": "GPU-12345678-1234-5678-9abc-123456789abc",
+  "raw": {
+    "mem": "MemTotal: 128 kB\nMemAvailable: 64 kB\nSwapTotal: 0 kB\nSwapFree: 0 kB\nCached: 1 kB\nDirty: 0 kB\n",
+    "device": "GPU-12345678-1234-5678-9abc-123456789abc,580.65.06,ATS,128,32,12.25,17.125,45.5,1000",
+    "fs": "root_scope=fs-root\nfs_id=fs-one\nmount_id=mount-one\nf_frsize=4096\nf_blocks=100\nf_bavail=25\nf_favail=0",
+    "ple": "path_ref=ple-root\nfile_id=ple-file\nexpected_manifest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nlogical_bytes=8192\nallocated_bytes=4096\nresident_bytes=1024",
+    "swap": "page_size=4096\npswpin=2\npswpout=0",
+    "gpu": ""
+  },
+  "expected": {
+    "available_bytes": 65536,
+    "fs_available_bytes": 102400,
+    "free_inodes": 0,
+    "device_total_bytes": 134217728,
+    "logical_bytes": 8192,
+    "allocated_bytes": 4096,
+    "resident_bytes": 1024,
+    "swap_in_bytes": 8192,
+    "ats_mode": "ATS",
+    "pressure": "UNKNOWN"
+  }
+}

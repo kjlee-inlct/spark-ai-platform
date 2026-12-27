@@ -47,8 +47,8 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P1.4 | `test/p1.4-core-acceptance` | [P1.4] test: Core 수용 시험 | P1.3; DONE 6/6 source, #13 MERGED |
 | P2.1 | `feat/p2.1-resource-observation` | [P2.1] feat: 자원 상태 관측 | Previous phase acceptance; READY (#13 통합 CI SUCCESS), DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED; PR #14 MERGED·통합 CI SUCCESS |
 | P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 MERGED·CI SUCCESS; 5/5 SOURCE_VERIFIED/TEST_DEFERRED 원본 패치 한정, PR #15 MERGED/CI 50688314815 SUCCESS; 33 BLOCKED |
-| P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.3 5/5 DONE (원본 누적 패치 SOURCE_VERIFIED + TEST_DEFERRED, 48 BLOCKED/29 TEST_DEFERRED, P2.2 D1~D5 HOLD 유지; PR #16 Draft·통합 확인 대기), CI 52043213471 SUCCESS, 42 기존 preflight+67 대표+9 정적 PASS. P9 NOT_RUN. [최종 평가](../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) |
-| P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.3 |
+| P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. |
+| P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.4 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED (source 범위), 이관 exact CI 52053851795 SUCCESS(36/36), 39/235(147 TEST_DEFERRED/88 BLOCKED, P9 NOT_RUN), P3 계획 보강 완료. PR #17 최종 head CI/통합/develop CI 및 P3.1 첫 source review gate 대기. PR #17 Draft |
 | P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | Previous phase acceptance |
 | P3.2 | `feat/p3.2-lifecycle-manager` | [P3.2] feat: Lifecycle 및 모델 전환 | P3.1 |
 | P3.3 | `feat/p3.3-admission-queue` | [P3.3] feat: Admission 및 Queue | P3.2 |

@@ -79,6 +79,8 @@ jobs:
         run: PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_proxy_floor_stop.FloorStop.test_meminfo_requires_a_single_bounded_kb_reading test_proxy_floor_stop.FloorStop.test_invalid_memory_cannot_end_the_existing_floor_episode test_proxy_floor_stop.FloorStop.test_memory_alone_refuses_nothing test_proxy_floor_stop.FloorStop.test_after_a_floor_stop_memory_under_the_floor_refuses_until_it_is_back test_proxy_floor_stop.FloorStop.test_a_floor_the_box_never_gets_back_over_ends_with_its_episode test_proxy_floor_stop.FloorStop.test_a_stop_meanwhile_keeps_its_episode -v
       - name: 원본 클라이언트 Context 자동 조정 회귀시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_oc_fit_limits.py
+      - name: P2 수용 원장 및 합성 관측 교차 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/integration -p 'test_p2*acceptance.py' -v
       - name: 원본 PLE 복사 경계 및 교체 pin 회귀시험
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ple_table.py

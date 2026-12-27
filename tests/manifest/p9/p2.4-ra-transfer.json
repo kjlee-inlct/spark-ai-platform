@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "owner": "P2.4",
+  "scope": "SOURCE_ONLY",
+  "source_commit": "62634ac60b74f650170face13f6c555f8a9ef4d8",
+  "source_tree": "b9c97c1201619e64c84820ca1bbcff0077ddd2fb",
+  "inventory": {
+    "path": "tests/fixtures/p2/acceptance/transfer_inventory.json",
+    "sha256": "sha256:56946ced171e6a5f6f0660f3f75f7c35205f51f2741a3534cbd1e1a0e735d128"
+  },
+  "inherited": {
+    "mode": "REFERENCE_ONLY",
+    "groups": 31,
+    "variants": 220,
+    "deferred": 139,
+    "blocked": 81,
+    "p9_result": "NOT_RUN"
+  },
+  "ra": {
+    "groups": 8,
+    "variants": 15,
+    "deferred": 8,
+    "blocked": 7,
+    "route_targets": [
+      {
+        "owner": "P2.4",
+        "group": "RA-01",
+        "variant": "ra-01-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-01",
+        "variant": "ra-01-actual-feature",
+        "route": "P9.2",
+        "disposition": "BLOCKED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-02",
+        "variant": "ra-02-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-02",
+        "variant": "ra-02-actual-feature",
+        "route": "P9.2",
+        "disposition": "BLOCKED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-03",
+        "variant": "ra-03-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-03",
+        "variant": "ra-03-actual-feature",
+        "route": "P9.2",
+        "disposition": "BLOCKED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-04",
+        "variant": "ra-04-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-04",
+        "variant": "ra-04-actual-feature",
+        "route": "P9.2",
+        "disposition": "BLOCKED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-05",
+        "variant": "ra-05-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-05",
+        "variant": "ra-05-actual-feature",
+        "route": "P9.2",
+        "disposition": "BLOCKED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-06",
+        "variant": "ra-06-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-06",
+        "variant": "ra-06-actual-feature",
+        "route": "P9.2",
+        "disposition": "BLOCKED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-07",
+        "variant": "ra-07-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-07",
+        "variant": "ra-07-actual-feature",
+        "route": "P9.2",
+        "disposition": "BLOCKED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-08",
+        "variant": "ra-08-source-boundary",
+        "route": "P9.1",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      },
+      {
+        "owner": "P2.4",
+        "group": "RA-08",
+        "variant": "ra-08-source-boundary",
+        "route": "P9.2",
+        "disposition": "TEST_DEFERRED",
+        "result": "NOT_RUN",
+        "command_argv": null,
+        "required_fixtures": []
+      }
+    ]
+  },
+  "source_representatives": {
+    "case_count": 5,
+    "assertion_count": 27,
+    "local_integration_methods": 11,
+    "local_legacy_methods": 10,
+    "p9_result": "NOT_RUN",
+    "pins": [
+      {
+        "path": "tests/fixtures/p2/acceptance/acceptance_manifest.json",
+        "sha256": "sha256:035626538b5dac1a1809737fa48a79eeaf00cb853dda4cc6466f30a1576baf8f"
+      },
+      {
+        "path": "tests/fixtures/p2/acceptance/fake_gb10.json",
+        "sha256": "sha256:044fc7d9a19959d3610f5a4ec06501c54dce810144884f50e3eb0d7db9fff339"
+      },
+      {
+        "path": "tests/p2_acceptance.py",
+        "sha256": "sha256:5cae4cd330ca8033133ddb6863f76d5edba037a8d554b809f43fcaa87ba1ec3e"
+      },
+      {
+        "path": "tests/p2_resource_cases.py",
+        "sha256": "sha256:f24a6c20738d4f76653b5319dc6b03232ade5748f2dc8f621448b3b74bd3fbc2"
+      },
+      {
+        "path": "tests/integration/test_p2_resource_acceptance.py",
+        "sha256": "sha256:5b0de369d9971b731971e8f6aa3256fd9bd75d835f5d1a68b8619bdb041d6162"
+      },
+      {
+        "path": "tests/integration/test_p2_evidence_acceptance.py",
+        "sha256": "sha256:bacc03d5dd64881569da2fe0c8303b9a34a4d5b23361d63644b5f5e95880c2ec"
+      }
+    ]
+  },
+  "actual_gates": [
+    {
+      "route": "P9.3",
+      "proof": "actual GB10 device/ATS/PLE/engine/ownership and verified release",
+      "approval": "SEPARATE_REQUIRED",
+      "result": "NOT_RUN"
+    },
+    {
+      "route": "P9.4",
+      "proof": "actual peak/pressure/stability/threshold calibration",
+      "approval": "SEPARATE_REQUIRED",
+      "result": "NOT_RUN"
+    },
+    {
+      "route": "P9.5",
+      "proof": "approved storage/install/recovery and restoration evidence",
+      "approval": "SEPARATE_REQUIRED",
+      "result": "NOT_RUN"
+    }
+  ],
+  "p9_result": "NOT_RUN"
+}

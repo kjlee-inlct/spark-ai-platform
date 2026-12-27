@@ -1,0 +1,2604 @@
+{
+  "schema_version": 1,
+  "scope": "SOURCE_ONLY",
+  "source_commit": "b902f06b606470790baea89dfb098b1800a8e927",
+  "source_tree": "83878af667941e7e4c2f985239b71dd94961c45d",
+  "indexes": [
+    {
+      "path": "tests/manifest/p9/p2.1-ro-transfer.json",
+      "sha256": "sha256:a12c4da08c5e5d18a53fcd9daf5e0026c66fc09fbbe781ad0922dd1a82a38fe4",
+      "groups": 8,
+      "variants": 80
+    },
+    {
+      "path": "tests/manifest/p9/p2.2-mp-transfer.json",
+      "sha256": "sha256:f988386215a187aed4c11b37e9945451513621f6de6261dc1d72d688eb424fe3",
+      "groups": 10,
+      "variants": 63
+    },
+    {
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer.json",
+      "sha256": "sha256:4542801a3913d19e2d4b4f99a7594cec9b0a6fe7298fed7e54be895532e9a85b",
+      "groups": 13,
+      "variants": 77
+    }
+  ],
+  "inherited_groups": [
+    {
+      "owner": "P2.1",
+      "group": "RO-01",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-01.json",
+      "sha256": "sha256:b2c7f072e4831253ec117d36a342fe92cc0d73aa40c3f95483d729242dfc369f",
+      "variants": [
+        {
+          "id": "meminfo-normal",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "meminfo-zero",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "meminfo-missing",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "meminfo-duplicate",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "meminfo-malformed",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "meminfo-overflow",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "meminfo-wrong-unit",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "swap-counter-reset",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "forced-class-not-availability",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.1",
+      "group": "RO-02",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-02.json",
+      "sha256": "sha256:11c507dbbfe743253abf23ce94fde12223e83a928ad0ef7ad177b24bcec5eee4",
+      "variants": [
+        {
+          "id": "smi-complete-empty",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-complete-nonempty",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-na",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-partial",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-timeout",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-denied",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-unsupported",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-invalid-pid",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "smi-duplicate",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "raw-util-no-heuristic",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.1",
+      "group": "RO-03",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-03.json",
+      "sha256": "sha256:c780da453430f71ce809ed786ae1d6adf88234b2a6387d7b4e2c2ec2238359db",
+      "variants": [
+        {
+          "id": "age-limit",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "age-limit-plus-one",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "future",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "inverted",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "reboot",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "domain-mismatch",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "wall-clock-jump",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "stale-cached-field",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.1",
+      "group": "RO-04",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-04.json",
+      "sha256": "sha256:8dabd4f7798c71bb54b5517483591229f21ed9adcc7fb82999f1be369a14f92d",
+      "variants": [
+        {
+          "id": "owner-exact",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "same-name",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "same-port",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "cgroup-substring",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "pid-reuse",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "different-boot",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "different-start",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "different-namespace",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "different-generation",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "proc-missing",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "proc-permission",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "competing-external",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "full-container-service",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.1",
+      "group": "RO-05",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-05.json",
+      "sha256": "sha256:218ba67baaba5f4d2590ea732bcf01e8c2be526ea26d58cb66d76afe266aa832",
+      "variants": [
+        {
+          "id": "cgroup-numeric",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "cgroup-max",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "cgroup-missing",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "cgroup-v1-unsupported",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "cgroup-overlap",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "cgroup-partial",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "cgroup-not-gpu-reserve",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.1",
+      "group": "RO-06",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-06.json",
+      "sha256": "sha256:a8ff58021d0d62fe7c5ad2c7de03f7a2171cb310c3483b677ffa44172a950d39",
+      "variants": [
+        {
+          "id": "fs-same-domain-roots",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "inode-missing",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "inode-zero",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "fs-unavailable",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ple-logical-allocated-resident",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ple-residency-unreported",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ats",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "hmm",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "none",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ats-unknown",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "driver-unsupported",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "gb10-class-override",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.1",
+      "group": "RO-07",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-07.json",
+      "sha256": "sha256:37c4ffb5c5af067bd2cc69363c2eb964b85c49062369ed4e3cf96d9240380dea",
+      "variants": [
+        {
+          "id": "collection-skew",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "collection-timeout",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "collection-cancel",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "collection-truncation",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mixed-collection-generation",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "source-failure",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "partial-empty",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "full-empty",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "source-spoofing",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "no-freshness-reset",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "missing-consumer-required-scope",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.1",
+      "group": "RO-08",
+      "path": "tests/manifest/p9/p2.1-ro-transfer-08.json",
+      "sha256": "sha256:2dbc1f3b25e01cca437b609f890e523b6fd30b834b74432893a3da1ea1583f2b",
+      "variants": [
+        {
+          "id": "estimate-observation-separation",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "consumer-identity-scope",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "fake-reader-clock-cancel",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "no-live-device",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "no-subprocess",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "no-network",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "no-secret",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "no-write-cleanup",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "legacy-files-unchanged",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "pressure-unknown",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-01",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-01.json",
+      "sha256": "sha256:cdb5c73e5e624c619b0439fe6e59f3ee2873d6923234a6ed231a3f66bd459f1f",
+      "variants": [
+        {
+          "id": "mp-01-exact-profile-key",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-01-wrong-engine-model-backend",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-01-wrong-quant-context",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-01-wrong-driver-flags-digest",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-01-fixed-profile-selection",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-01-unknown-profile-no-fallback",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-02",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-02.json",
+      "sha256": "sha256:6dba6c7ae70b0e76352d8cce682871276332f39821608b47cbe95d71dec00427",
+      "variants": [
+        {
+          "id": "mp-02-integer-units",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-02-page-rounding",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-02-overflow",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-02-full-attention-kv",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-02-unknown-dtype",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-02-capacity-vs-request",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-02-split-k-v",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-03",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-03.json",
+      "sha256": "sha256:e758790176fd1d593de087c20db56557d7542b3187e59f4c9d05f53100382762",
+      "variants": [
+        {
+          "id": "mp-03-hybrid-recurrent",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-03-moe-mla",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-03-sliding-window-ple",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-03-overlap-proof",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-03-lifetime-phase",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-03-missing-components",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-03-real-component-proof",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-04",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-04.json",
+      "sha256": "sha256:fded6e3fe92203289a37611e2039c9992b42a1924efe1ac1b4cb49a9ebcee2be",
+      "variants": [
+        {
+          "id": "mp-04-profiled-baseline",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-04-censored-peak",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-04-failed-observation",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-04-identity-mismatch",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-04-coverage-provenance",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-04-no-false-certification",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-05",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-05.json",
+      "sha256": "sha256:948733c9a1be3ae76c81321c57144c038bcf3799784d0e951862fa915c379c31",
+      "variants": [
+        {
+          "id": "mp-05-single-host-pool",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-memavailable-cgroup-scope",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-duplicate-pid",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-existing-pool-history",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-synthetic-reserve-overlap",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-pending-liability",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-external-charged",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-exact-bound",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-05-one-byte-short",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-06",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-06.json",
+      "sha256": "sha256:cc3ddca9dc78032ca7f8f6f79dbdd7955aaf70169e7e7046c50c7efe73a2c184",
+      "variants": [
+        {
+          "id": "mp-06-stale-partial",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-06-boot-domain-mismatch",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-06-unsupported-required",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-06-external-unknown-gpu",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-06-invalid-pressure-read",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-06-swap-reset",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-06-auto-pressure-owner",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-07",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-07.json",
+      "sha256": "sha256:ab8928b71eb5552aa747f01ebf0f69c4b8852cc72f39d415522ea9f7d7e949e3",
+      "variants": [
+        {
+          "id": "mp-07-revision-generation",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-07-snapshot-expiry",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-07-no-release-credit",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-07-start-intent-race",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-07-replay",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-08",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-08.json",
+      "sha256": "sha256:a1e724727f87e00d9085e8bbff6c3a34e5be3e17e26491c3da732593ca4a2fa9",
+      "variants": [
+        {
+          "id": "mp-08-original-knob-units",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-08-original-fit-rounding-range",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-08-stale-declaration",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-08-unsafe-fixed-override",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-08-no-auto-context-slots",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-08-approved-exception-scope",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-09",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-09.json",
+      "sha256": "sha256:1b1a69bc408538ec6496103eea10e7daa40f5bba3d7c0206a49558bcc253f8be",
+      "variants": [
+        {
+          "id": "mp-09-p1-estimate-scope",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-09-p2-readonly",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-09-pure-synthetic",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-09-proposal-not-lease",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-09-no-product-mutation",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.2",
+      "group": "MP-10",
+      "path": "tests/manifest/p9/p2.2-mp-transfer-10.json",
+      "sha256": "sha256:52b1d0aa12dbf888aa2b2724042f8a7230f5af99159f15e4ae110ee4511d6055",
+      "variants": [
+        {
+          "id": "mp-10-pressure-invalid-no-recovery",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-10-legacy-floor-reobserve",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-10-legacy-no-diff",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-10-observed-exceeds-estimate",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "mp-10-pressure-recommendation",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-01",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-01.json",
+      "sha256": "sha256:0986d5ccf07cdc542f9867dc5812f5ccb4df7052bdc2a8e2171dc6c616f6f336",
+      "variants": [
+        {
+          "id": "ps-01-legacy-ats-hmm-none",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-01-legacy-multiple-device",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-01-exact-device-backend",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-01-unknown-and-rc0-bypass",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-01-stale-partial-identity",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-01-non-ats-backend",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-02",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-02.json",
+      "sha256": "sha256:0236fbce6b37f03fdd3a39b8e8f0cd63e89d1a725c76869ca0d0800c98a174a1",
+      "variants": [
+        {
+          "id": "ps-02-in-place-or-copy",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-02-logical-allocated-observation",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-02-partial-alias-allocation",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-02-sparse-rewrite-upper",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-02-resident-bound",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-02-no-double-ple",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-02-pinned-host-uma",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-03",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-03.json",
+      "sha256": "sha256:62f7c805cc7d6b1da6171135af19f9761c203966a849a290a629e16d72e9a5dd",
+      "variants": [
+        {
+          "id": "ps-03-selected-index-mapping",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-03-same-size-wrong-hash",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-03-wrong-replacement-pin",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-03-truncated-copy",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-03-manifest-exact-chain",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-03-corrupt-or-wrong-artifact",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-04",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-04.json",
+      "sha256": "sha256:e38f708d417ae4ddcf0c687155940ecbc80abfca115a1ebc88da3deef9b02b35",
+      "variants": [
+        {
+          "id": "ps-04-relative-path-traversal",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-04-shared-store-mapping",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-04-hardlink-writer-alias",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-04-replaced-name-recheck",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-04-missing-target",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-04-approved-external-mount",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-04-concurrent-reader-writer-toctou",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-05",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-05.json",
+      "sha256": "sha256:3d694009a6cd5c6caaba057e1030171c49b8098432b2ba266fd7bdd4a8f276ec",
+      "variants": [
+        {
+          "id": "ps-05-same-device-minimum",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-05-separate-disk-and-links",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-05-byte-floor",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-05-device-inode-identity",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-05-overflow-invalid-byte",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-05-mount-namespace-identity",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-05-inode-quota-budget",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-06",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-06.json",
+      "sha256": "sha256:5dc194f36c188d898965691aca3aa97824b8f76475a0ba2e52d204f5e1ffe584",
+      "variants": [
+        {
+          "id": "ps-06-partial-current-not-stale",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-06-h3-unrelated-and-alias",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-06-download-revision-subset",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-06-image-legacy-peak",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-06-compressed-unpacked-layer",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-06-copy-staging-rewrite-rollback",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-06-no-unsupported-credit",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-07",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-07.json",
+      "sha256": "sha256:8d9fa070f1e63cb778ed6c09f68aea5c80a168113efaeb83b6a14a907f3fdc06",
+      "variants": [
+        {
+          "id": "ps-07-named-ref-strict",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-07-shared-store-owner",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-07-distinct-file-identity",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-07-partial-scan-unknown",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-07-stale-partial-versus-download",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-07-exact-content-reader-lock",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-07-physical-extent-reclaim",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "PS-08",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-ps-08.json",
+      "sha256": "sha256:f99715159d7a11c4d1ff9baa9ca157325d2deef62a43fc480b4605fa5490bba5",
+      "variants": [
+        {
+          "id": "ps-08-prepare-mount-guard",
+          "disposition": "TEST_DEFERRED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-08-read-only-full-assessment",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-08-memory-disk-conjunction",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-08-cancel-deadline-scope",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "ps-08-complete-reader-evidence",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "RL-01",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-01.json",
+      "sha256": "sha256:f8fbc7e12de3c5740715944a52ef3026c92f332443462f0a9f09582d848a7373",
+      "variants": [
+        {
+          "id": "rl-01-stale-revision-cas",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-01-owner-generation-plan-boot",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-01-duplicate-key-replay",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-01-all-domains-atomic-intent",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-01-concurrent-admission",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "RL-02",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-02.json",
+      "sha256": "sha256:4944824abcb128fbaab5e93cfa549a770cf3501a4fe8f7e7769d0c07a3889b04",
+      "variants": [
+        {
+          "id": "rl-02-pending-active",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-02-pending-active-to-releasing",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-02-blocked-held-timeout-crash-expiry",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-02-reconcile-restart",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-02-released-replay",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "RL-03",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-03.json",
+      "sha256": "sha256:937da08b60f6171b9f1439592edb8da93467d395111a71145fb5e6ed28b98c5e",
+      "variants": [
+        {
+          "id": "rl-03-stable-distinct-window",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-03-duplicate-reordered-stale",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-03-exact-owned-absence",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-03-pressure-residual-threshold",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-03-boot-identity-revision",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-03-cancel-timeout-revalidate",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "RL-04",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-04.json",
+      "sha256": "sha256:0a1c55894decc942dc9f5f6f6b1e0b89215b942510b7e9b37a332d6defaf6b17",
+      "variants": [
+        {
+          "id": "rl-04-memory-storage-independent",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-04-persistent-artifact-transfer",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-04-foreign-reader-lock",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-04-actual-available-after-cleanup",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-04-exact-receipt-idempotency",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "owner": "P2.3",
+      "group": "RL-05",
+      "path": "tests/manifest/p9/p2.3-ps-rl-transfer-rl-05.json",
+      "sha256": "sha256:17283ddd3c5ceb20738cb630dd6cae67354a47f4faabd05b8e94e166bc0dcc49",
+      "variants": [
+        {
+          "id": "rl-05-minimum-port-conjunction",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-05-preflight-before-drain",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-05-post-release-reestimate",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.2"
+          ],
+          "result": "NOT_RUN"
+        },
+        {
+          "id": "rl-05-no-authority-bypass",
+          "disposition": "BLOCKED",
+          "routes": [
+            "P9.1"
+          ],
+          "result": "NOT_RUN"
+        }
+      ]
+    }
+  ],
+  "ra_plan": {
+    "path": "docs/spark-ai-platform/plans/P2-resources/P2.4-resource-acceptance/implement_plan.md",
+    "sha256": "sha256:ef2fa6947e7271ac5a6201c2ff30db1f1c6c80ec6539ddd5de054eba1a22c254"
+  },
+  "ra_groups": [
+    {
+      "owner": "P2.4",
+      "group": "RA-01",
+      "original_spec_row": "| RA-01 | typed P1 estimate→fresh observation→Fixed/Adaptive/Profiled memory+PLE/storage→candidate; identity, single UMA 및 별도 FS domain, no actual approval | 정상 synthetic + memory eligible/disk blocked |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-01",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-01-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "RO/P1 and separate existing storage input/legacy guard only",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/integration",
+              "-p",
+              "test_p2_resource_acceptance.py",
+              "-v"
+            ]
+          ]
+        },
+        {
+          "id": "ra-01-actual-feature",
+          "source_scope": "ACTUAL_FEATURE_OR_PROOF_MISSING",
+          "expected_assertion": "composed estimate+admission, exact PLE/UMA gate",
+          "disposition": "BLOCKED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [],
+          "followup_review_tasks": [
+            "P3.3",
+            "P5.1"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "P2.4",
+      "group": "RA-02",
+      "original_spec_row": "| RA-02 | stale/partial/N/A/boot mismatch/unknown·external ownership/wrong ATS device/artifact mismatch; 다른 gate 성공으로 상쇄 금지 | stale required field, external/unknown, wrong artifact/ATS 차단 |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-02",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-02-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "existing observation freshness/ownership and legacy ATS/artifact guards independently",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/integration",
+              "-p",
+              "test_p2_resource_acceptance.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "test_flash_ats_check.TheCheck.test_hmm_and_none_are_refused_with_the_reason",
+              "test_flash_ats_check.TheCheck.test_what_nvidia_smi_does_not_name_leaves_the_engine_to_decide",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "test_ple_table.TableFiles.test_index_rejects_absolute_and_parent_relative_shard_names",
+              "-v"
+            ]
+          ]
+        },
+        {
+          "id": "ra-02-actual-feature",
+          "source_scope": "ACTUAL_FEATURE_OR_PROOF_MISSING",
+          "expected_assertion": "combined exact capability/manifest/identity gate",
+          "disposition": "BLOCKED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [],
+          "followup_review_tasks": [
+            "P3.3",
+            "P5.1"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "P2.4",
+      "group": "RA-03",
+      "original_spec_row": "| RA-03 | pending/active liability, one-byte short, pressure/swap/OOM/overshoot/driver refusal/failed start, no false READY/kill/retry | pressure 또는 OOM 후 held liability/no credit |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-03",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-03-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "existing pressure/preflight and pool/floor guard only",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/integration",
+              "-p",
+              "test_p2_resource_acceptance.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "test_engine_preflight.WhatBlocksAStart.test_unknown_memory_accounting_never_claims_release",
+              "test_engine_preflight.WhatBlocksAStart.test_duplicate_known_gpu_rows_cannot_credit_release_twice",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "test_proxy_floor_stop.FloorStop.test_invalid_memory_cannot_end_the_existing_floor_episode",
+              "-v"
+            ]
+          ]
+        },
+        {
+          "id": "ra-03-actual-feature",
+          "source_scope": "ACTUAL_FEATURE_OR_PROOF_MISSING",
+          "expected_assertion": "pending/active liability and managed failed-start reconciliation",
+          "disposition": "BLOCKED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [],
+          "followup_review_tasks": [
+            "P3.1",
+            "P3.2"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "P2.4",
+      "group": "RA-04",
+      "original_spec_row": "| RA-04 | competing proposals same revision, replay/expiry/cancel/owner/gen/plan mismatch, atomic CAS all domains, same idempotency replay | 하나만 synthetic commit, stale 거부, no double credit |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-04",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-04-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "evidence ledger rejection of claiming unavailable CAS only; no fake implementation",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/integration",
+              "-p",
+              "test_p2_evidence_acceptance.py",
+              "-v"
+            ]
+          ]
+        },
+        {
+          "id": "ra-04-actual-feature",
+          "source_scope": "ACTUAL_FEATURE_OR_PROOF_MISSING",
+          "expected_assertion": "durable revision/atomic CAS/idempotency/concurrency",
+          "disposition": "BLOCKED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [],
+          "followup_review_tasks": [
+            "P3.1",
+            "P3.3"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "P2.4",
+      "group": "RA-05",
+      "original_spec_row": "| RA-05 | conditional preflight before drain, stop rc0/timeout/duplicate/stale/partial/pressure spike, stable distinct samples, recheck revision/expiry 및 fresh target reassessment | duplicate/stale no release, timeout retains, stable synthetic 후 재평가 |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-05",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-05-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "existing preflight refusal/rc0 boundary only; no stable receipt claim",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "test_engine_preflight.WhatBlocksAStart.test_nothing_held_starts_at_once",
+              "test_engine_preflight.WhatBlocksAStart.test_a_driver_that_does_not_answer_is_refused",
+              "-v"
+            ]
+          ]
+        },
+        {
+          "id": "ra-05-actual-feature",
+          "source_scope": "ACTUAL_FEATURE_OR_PROOF_MISSING",
+          "expected_assertion": "managed stop, distinct fresh release window, recheck and commit",
+          "disposition": "BLOCKED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [],
+          "followup_review_tasks": [
+            "P3.2",
+            "P3.1"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "P2.4",
+      "group": "RA-06",
+      "original_spec_row": "| RA-06 | memory stable vs retained storage, persistent artifact transfer, shared inode/content/ref/reader/partial inventory, exact domain release | memory stable만으로 storage credit 금지 및 unknown ref 보호 |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-06",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-06-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "existing storage refs/device and unknown protection independently",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/integration",
+              "-p",
+              "test_p2_resource_acceptance.py",
+              "-v"
+            ],
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "dashboard.tests.test_registry.WhatARevisionTakes.test_repository_blob_identity_includes_device",
+              "dashboard.tests.test_registry.WhatARevisionTakes.test_unreadable_blob_is_not_a_complete_zero",
+              "-v"
+            ]
+          ]
+        },
+        {
+          "id": "ra-06-actual-feature",
+          "source_scope": "ACTUAL_FEATURE_OR_PROOF_MISSING",
+          "expected_assertion": "independent actual liability settlement/reader/physical reclaim",
+          "disposition": "BLOCKED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [],
+          "followup_review_tasks": [
+            "P3.1",
+            "P5.1",
+            "P8.2"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "P2.4",
+      "group": "RA-07",
+      "original_spec_row": "| RA-07 | cancel/ambiguous side effect/crash/reconciliation synthetic, changed generation/old receipt, fail-closed rollback, P3 minimum port without concrete import | wrong generation/receipt와 cancelled proposal 거부, spy=0 |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-07",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-07-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "existing diagnostic ownership and test-only no-effect boundary",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/integration",
+              "-p",
+              "test_p2_resource_acceptance.py",
+              "-v"
+            ]
+          ]
+        },
+        {
+          "id": "ra-07-actual-feature",
+          "source_scope": "ACTUAL_FEATURE_OR_PROOF_MISSING",
+          "expected_assertion": "actual cancellation/crash/reconciliation and exact generation receipt",
+          "disposition": "BLOCKED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [],
+          "followup_review_tasks": [
+            "P3.1",
+            "P3.2"
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "P2.4",
+      "group": "RA-08",
+      "original_spec_row": "| RA-08 | exact source/test/manifest/recipe/scope receipt, missing/duplicate/skip/fail/wrong SHA/synthetic-to-actual mismatch, non-empty suite, register ID+variant+destination | 누락/FAIL/identity mismatch 거부, no promotion 및 spies 0 |",
+      "scope_ref": "tests/manifest/p9/p2.3-ps-rl-transfer.json#source_scope_disposition.ra_scope.RA-08",
+      "requirement_refs": [
+        "F01",
+        "F02",
+        "F11"
+      ],
+      "risk_refs": [
+        "SA-04",
+        "SA-05"
+      ],
+      "rights_refs": [
+        "SOURCE_ONLY",
+        "G7",
+        "R03",
+        "B02"
+      ],
+      "variants": [
+        {
+          "id": "ra-08-source-boundary",
+          "source_scope": "SOURCE_BOUNDARY_ONLY",
+          "expected_assertion": "actual test evidence harness/manifest refusal tests required",
+          "disposition": "TEST_DEFERRED",
+          "owner": "P2.4",
+          "routes": [
+            "P9.1",
+            "P9.2"
+          ],
+          "p9_result": "NOT_RUN",
+          "command_argv": null,
+          "required_fixtures": [],
+          "representative_commands": [
+            [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests/integration",
+              "-p",
+              "test_p2_evidence_acceptance.py",
+              "-v"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "representative_environment": {
+    "PYTHONPATH": "tests",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "working_dir": ".",
+    "timeout_seconds": 120
+  },
+  "p9_result": "NOT_RUN"
+}
