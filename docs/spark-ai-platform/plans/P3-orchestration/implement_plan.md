@@ -60,3 +60,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-27 [P3.1 체크 1](P3.1-runtime-journal/CHECK-1-INPUT-REVIEW.md): SOURCE_REVIEWED_WITH_LIMITATIONS, 1/5. 입력 CI 52099867400 SUCCESS, 기존 local gate 결함만 독립 수정; durable authority 및 R-03/P2 HOLD 해소 전 전체 구현 금지.
 
 2026-12-27 [P3.1 2-A](P3.1-runtime-journal/CHECK-2-A-LEGACY-JOURNAL.md): 체크 1 exact CI SUCCESS(36/36), 기존 journal 진단 reader 보완, 체크 2 미완료 1/5 유지. D-P31-03 audit 소비자 재현 예정.
+
+2026-12-27 [P3.1 2-B](P3.1-runtime-journal/CHECK-2-B-AUDIT-CONSUMER.md): 2-A exact CI SUCCESS, 기존 installer audit reader 보완 및 pin 처분, 체크 2 미완료 1/5.

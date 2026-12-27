@@ -63,3 +63,5 @@ Task: GOV-01 / 사용자 지시 2026-12-11. 일반 개발 PR 통합과 전체 �
 2026-12-27 [P3.1 체크 1 D-P31-01](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-1-INPUT-REVIEW.md): 기존 Cockpit GPU 관측 시간 및 UNKNOWN 단계에 기존 one-engine gate suite 선택을 추가(최종 48 PASS, 동시성 6 PASS 로컬). 필수 36 단계 유지. 제출 exact CI 대기/선택 및 전체 검증 미승격.
 
 2026-12-27 D-P31-01 제출 CI 52111634277 SUCCESS 36/36, 선택 2 SKIPPED. [D-P31-02](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-A-LEGACY-JOURNAL.md) 기존 Cockpit 단계에 원본 journal bounded class 선택 추가(54 PASS 로컬), 게이트 단계 수 동일, 제출 CI 대기.
+
+2026-12-27 D-P31-02 exact CI 52112421716 SUCCESS 36/36, 선택 2 SKIPPED. [D-P31-03](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-B-AUDIT-CONSUMER.md) 기존 공통 디스크 및 준비 경계에 installer early-restart module 추가(16 PASS), P1 exact pin/historical regression 갱신, 36 단계 유지, 제출 CI 대기.

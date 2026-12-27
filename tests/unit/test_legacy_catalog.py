@@ -91,7 +91,8 @@ class LegacyCatalogTests(unittest.TestCase):
     def test_reference_blobs(self):
         for path, pin in (
             ("lanes/boxmem.py", "510af274be3da0048c212d9b0c6d81d41d958f26"),
-            ("install.sh", "234e73b6bbe3b0d99e781bb411ea6441d04b272d"),
+            # P3.1 D-P31-03: exact audit reader patch from f9db95dfb6c1ddd0679434a41b281c4d2dd35c61.
+            ("install.sh", "3b3c53edef940d256a9613796e747212547948e6"),
             # 3-F: exact H3 credit patch from 33a3d5cb3a8fba81cad7d49d21b53616a5a3359e.
             ("switch-model.sh", "5da3bb1bb55d400d83d7b14c7b95976b140c2bea"),
             ("dashboard/recipes.py", "8b76892e26c1f36a56c33ddb992df54b184cc5cb"),

@@ -259,6 +259,24 @@ class TheCockpit(unittest.TestCase):
                 self.assertEqual(calls, [], out)
                 self.assertIn("a job of its own now (delete_repo)", out)
 
+    def test_damaged_audit_rows_do_not_hide_a_known_running_job(self):
+        def rows(started):
+            at = subprocess.run(["env", "-u", "TZ", "date", "-d", f"@{started + 5}",
+                                 "+%Y-%m-%d %H:%M:%S"], capture_output=True,
+                                text=True, check=True).stdout.strip()
+            return [
+                {"kind": "job_start", "action": "delete_repo", "id": "a1", "ts": at},
+                None, [], 7,
+                {"kind": "job_end", "id": [], "ts": at},
+                {"kind": "job_end", "id": "a1", "ts": None},
+                {"kind": "job_start", "id": "b2", "action": [], "ts": at},
+            ]
+        for rotated in (False, True):
+            with self.subTest(rotated=rotated):
+                out, calls = self.run_it(audit=rows, rotated=rotated)
+                self.assertEqual(calls, [], out)
+                self.assertIn("a job of its own now (a job, delete_repo)", out)
+
     def test_nothing_else_restarts_it(self):
         for kw in ({"started_after": True}, {"names_this_clone": False}, {"active": False}, {"no_service": 1}):
             with self.subTest(**kw):

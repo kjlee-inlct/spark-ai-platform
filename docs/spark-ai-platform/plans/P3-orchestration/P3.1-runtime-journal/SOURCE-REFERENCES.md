@@ -42,3 +42,5 @@ LINKED_WITH_LIMITATIONS. 신규 journal/transition/queue/pin/fake harness는 IND
 2026-12-27 [실제 체크 1 원본/caller/시험 재대조](CHECK-1-INPUT-REVIEW.md): R-01 5 CHANGED/2 SAME, R-02 recovery/db/runners 및 tests 원문, R-03 2 path 404 UNKNOWN. D-P31-01 기존 local gate 최소 정정; 신규 외부 포팅 및 durable authority 미착수.
 
 2026-12-27 [2-A 진단 저널 caller](CHECK-2-A-LEGACY-JOURNAL.md): R01 append/load/event UI 및 audit installer 실제 소비 경계, 원 시험 blob 대조. R02/R03 차단/참고 판단 불변, D-P31-02 국소 수정 및 D-P31-03 후보만.
+
+2026-12-27 [2-B installer audit 소비자](CHECK-2-B-AUDIT-CONSUMER.md): R01 원본/실제 caller/fixture 비교 및 D-P31-03 재현, P1 exact provenance 갱신. R02/R03 채택·전역 authority 차단 불변.
