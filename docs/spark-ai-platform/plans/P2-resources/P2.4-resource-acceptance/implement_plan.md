@@ -1,6 +1,6 @@
 # P2.4 — Fake GB10 Resource Acceptance 및 P3 인계
 
-상태 IN_PROGRESS 1/5 SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, Draft PR 생성/번호 확인 대기. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), HARNESS/RA 구현 및 시험 NOT_RUN.
+상태 IN_PROGRESS 1/5 SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), HARNESS/RA 구현 및 시험 NOT_RUN.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [전체 계획 수용](../P2-PLAN-ACCEPTANCE.md), [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2 정책](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [P2.3 PLE/저장소](../P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](../P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P1 수용](../../P1-core/P1-PLAN-ACCEPTANCE.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).

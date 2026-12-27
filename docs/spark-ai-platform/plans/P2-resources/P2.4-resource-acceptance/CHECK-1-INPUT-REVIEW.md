@@ -44,3 +44,5 @@ P1 `tests/p1_acceptance.py` blob 8bf5e8d242b41c32dedb69fe1deb752616d6442f L41~21
 - `python3 tests/test_p23_transfer_manifest.py -q`: 9 PASS; P1 clean exact acceptance 2/2 run de18aeb1bf88418cbc2f6c8acbea5902 (4 assertions, 12 spies/0 attempts). 실제 P9 variant/RA 실행 아님.
 
 **체크 1 DONE (입력/source 및 기존 검증 증거 대조)**, 1/5. 다음 체크 2: 독립 expected 31 원 그룹/220 variant와 RA8 신규 항목 및 실제 기존 scope·BLOCKED 구분 원장, P1 helper 기반 test-only harness/fixtures 설계·작성 후 실제 관련 시험. P2.2 D1~D5 HOLD 및 P2.3 48 BLOCKED, 기존 MP33 BLOCKED 유지. P9 NOT_RUN, GB10 NOT_RUN, 운영 NOT_CERTIFIED. P3 READY는 현 Task 종료 및 통합 뒤 별도 판정. 이 Task의 최신 commit/PR/CI는 제출 실제 결과 확인 후 기록.
+
+2026-12-27 제출 확인: PR [#17](https://github.com/kjlee-inlct/spark-ai-platform/pull/17) Draft, head 5f5b857c62e7440aa392c7e303e749b1a54eeb75 / tree 2b698e2a48f38d816639c68e94e431b1a5d9bd81, 11/11 SHA exact·독립 fetch, base b902f06b606470790baea89dfb098b1800a8e927. 문서/Task/경로 1520 및 diff-check PASS. [CI 52051291408](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52051291408) 최초 queued 관측, 최신 receipt head CI 별도 확인. 1/5 input review, 다음 체크 2; P9/RA NOT_RUN.
