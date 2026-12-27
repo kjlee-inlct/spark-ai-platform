@@ -67,3 +67,5 @@
 2026-12-27 [P2.3 체크 5-B](../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 원장 cross_phase_trace; SA01/SA02 7개 risk 및 5 pin, P3/P5/P8 실제 책임·권한 순환 차단. 13/77 및 전체 원 그룹 수, P9 NOT_RUN 불변.
 
 2026-12-27 [P2.3 source 범위 처분](../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): 48 BLOCKED 원 ID/owner와 13 group actual 후속 책임/RA8 인계 보존; 기존 77 variant, 29 TEST_DEFERRED/48 BLOCKED 및 원 P9 NOT_RUN/원 572 group 불변. 시험 승인 아님.
+
+2026-12-27 P2.4 체크 2 [구현](../P2-resources/P2.4-resource-acceptance/CHECK-2-TRANSFER-HARNESS.md), [합성 인벤토리](../../../../tests/fixtures/p2/acceptance/transfer_inventory.json): 기존 31/220(139 TEST_DEFERRED/81 BLOCKED) reference-only, RA8/15 신규 의미 변형(8 TEST_DEFERRED/7 BLOCKED, RA-08 P9.1/2·나머지 P9.2), 모두 NOT_RUN. 원 572/35 및 P9 자체 134 불변. 고정 RO 5 case/27 assertions와 실제 P9 selector/receipt는 별개, 체크 4 actual 이관 확정 전.

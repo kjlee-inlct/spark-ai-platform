@@ -1,6 +1,6 @@
 # P2.4 — Fake GB10 Resource Acceptance 및 P3 인계
 
-상태 IN_PROGRESS 1/5 SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), HARNESS/RA 구현 및 시험 NOT_RUN.
+상태 IN_PROGRESS 2/5 SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), [체크 2 구현 및 local 대표 실행](CHECK-2-TRANSFER-HARNESS.md), 11/11 + 10/10 local PASS, 실제 RA/P9 NOT_RUN; 체크 3 exact CI 대기.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [전체 계획 수용](../P2-PLAN-ACCEPTANCE.md), [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2 정책](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [P2.3 PLE/저장소](../P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](../P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P1 수용](../../P1-core/P1-PLAN-ACCEPTANCE.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).
@@ -32,7 +32,7 @@ OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,
 
 ## 4. 구현 체크리스트 및 검증
 - [x] P2.1~2.3 실제 소스 수용/통합/CI/이관 및 P1 호환, F01/F02/F11/SA-04/05·권리·source delta 대조. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md): 31/220 원장 및 49+8+26+15+9+2 input 시험 PASS, RA/P9 NOT_RUN.
-- [ ] 31 원 그룹 + RA8의 ID/variant/파일/명령/기대/환경/위험/권리/목적지 manifest 및 harness/synthetic inputs 구현.
+- [x] 31 원 그룹 + RA8의 ID/variant/파일/명령/기대/환경/위험/권리/목적지 manifest 및 harness/synthetic inputs 구현. [체크 2](CHECK-2-TRANSFER-HARNESS.md): 31/220 원장 불변, RA8/15(8 TEST_DEFERRED/7 BLOCKED), 5 고정 합성 case/27 assertions, P9 NOT_RUN.
 - [ ] [승인된 RA 소스 범위](../P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md#ra-횡단-수용-경계)의 기존 제품 대표/RA-08 및 변경 관련 필수 안전/계약/회귀 실행. 미구현 원 RA 부분은 명시 BLOCKED/NOT_RUN, fake CAS로 제품 검증 주장 금지. 선행 최소 검사 증거 대조, 변경/불일치 시 관련 RO/MP/PS/RL/P1/legacy 재실행. 알려진 관련 FAIL/필수 누락 BLOCKED.
 - [ ] 전체 원 variant 및 Fake/CPU P9.1/2, 실제 P9.3/4/5 이관. 실제 결과 및 계획 분리, receipt 및 SA 마감.
 - [ ] P2 소스 수용 및 P3 평가/필요 보강을 동일 종료 PR에 기록; exact head CI/필수 검사/검토/권리/충돌 확인, non-force merge 및 develop SHA/CI/delta 확인 후 P3 READY일 때만 착수.
@@ -59,3 +59,5 @@ OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,
 2026-12-27 입력 재검토: [P2.3 체크 4 순환 의존](../P2.3-ple-storage/CHECK-4-RESERVATION-BOUNDARY.md#2026-12-27-착수-순환-의존-검토) CHANGE_REQUIRED/BLOCKED. [체크 5-B 원장](../P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 13/77, 7 SA 교차 위험, PS/RL 전체 NOT_RUN이며 실제 RL 등 48 BLOCKED. 현 P2.4 착수 수용 조건과 RA 필수 요구 불변, TODO; 명시적 순서/범위 처분 및 선행 통합 전 branch/구현 착수 금지.
 
 2026-12-27 [P2.3 명시 수용 처분](../P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): 48 BLOCKED의 원 ID/소유권 및 실제 책임, RA-01~08 수용 분리. 위 명세/원 합격 조건은 역사 및 목표로 유지. P2.4 실제 harness/기존 caller evidence 및 RA-08 검사 필수; P3 actual authority 및 P2.2 HOLD를 미리 구현하거나 미구현 RA PASS 금지. actual authority RA-04 등 원 요구는 BLOCKED/NOT_RUN, 후속 승인된 P3/P5/P8 검토 및 구현/시험. P2.4 실제 착수는 P2.3 소스 수용/merge/develop CI 성공 뒤, 현재 TODO. P3 READY 평가는 이 Task 마감에서 별도.
+
+2026-12-27 [체크 2 실제 구현](CHECK-2-TRANSFER-HARNESS.md) DONE. 체크 3 local 대표 11+10 PASS, exact CI/관련 회귀 검토 뒤 확정; 체크 4 P9 인계 및 SA 마감, 체크 5 P2/P3 평가 대기. 실제 RA/P9 NOT_RUN.

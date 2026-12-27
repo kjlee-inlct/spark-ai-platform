@@ -2,7 +2,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 P2.4 IN_PROGRESS 1/5 입력·원본·검증 근거 대조 DONE, 31/220 원장(139 TEST_DEFERRED/81 BLOCKED, P9 NOT_RUN), 다음 체크 2 test-only harness/RA8/원장 구현. P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지.
+최신 P2.4 IN_PROGRESS 2/5 [체크 2](plans/P2-resources/P2.4-resource-acceptance/CHECK-2-TRANSFER-HARNESS.md) test-only harness/원장 DONE(31/220 원장 불변, RA 8/15 등록: 8 TEST_DEFERRED/7 BLOCKED, P9 NOT_RUN). 신규 11/11 및 legacy 대표 10/10 local PASS, 체크 3 exact CI/관련 회귀 확인 대기. P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -13,11 +13,11 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
-| P2 | IN_PROGRESS 3/4 child DONE (P2.2 MERGED/CI SUCCESS; P2.3 MERGED/CI SUCCESS; P2.4 1/5) | [상위](plans/P2-resources/implement_plan.md) |
+| P2 | IN_PROGRESS 3/4 child DONE (P2.2 MERGED/CI SUCCESS; P2.3 MERGED/CI SUCCESS; P2.4 2/5) | [상위](plans/P2-resources/implement_plan.md) |
 | P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
 | P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
 | P2.3 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. | [최종 평가](plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) |
-| P2.4 | P2.4 IN_PROGRESS 1/5 입력·원본·검증 근거 대조 DONE, 31/220 원장(139 TEST_DEFERRED/81 BLOCKED, P9 NOT_RUN), 다음 체크 2 test-only harness/RA8/원장 구현. | [체크 1](plans/P2-resources/P2.4-resource-acceptance/CHECK-1-INPUT-REVIEW.md) |
+| P2.4 | P2.4 IN_PROGRESS 2/5 [체크 2](plans/P2-resources/P2.4-resource-acceptance/CHECK-2-TRANSFER-HARNESS.md) test-only harness/원장 DONE(31/220 원장 불변, RA 8/15 등록: 8 TEST_DEFERRED/7 BLOCKED, P9 NOT_RUN). 신규 11/11 및 legacy 대표 10/10 local PASS, 체크 3 exact CI/관련 회귀 확인 대기. | [체크 1](plans/P2-resources/P2.4-resource-acceptance/CHECK-1-INPUT-REVIEW.md) |
 | P3~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
