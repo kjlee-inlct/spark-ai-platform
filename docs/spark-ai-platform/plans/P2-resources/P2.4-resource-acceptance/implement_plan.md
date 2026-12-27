@@ -1,6 +1,6 @@
 # P2.4 — Fake GB10 Resource Acceptance 및 P3 인계
 
-상태 IN_PROGRESS 2/5 SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), [체크 2 구현 및 local 대표 실행](CHECK-2-TRANSFER-HARNESS.md), 11/11 + 10/10 local PASS, 실제 RA/P9 NOT_RUN; 체크 3 exact CI 대기.
+상태 IN_PROGRESS 4/5 SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), [체크 2 구현 및 local 대표 실행](CHECK-2-TRANSFER-HARNESS.md), 11/11 + 10/10 local PASS, 실제 RA/P9 NOT_RUN; 체크 3 exact CI 52053352166 SUCCESS, [체크 4](CHECK-4-P9-HANDOFF.md) 이관 등록 및 local 13/13 PASS, 체크 5 최종 P2/P3 평가/통합 대기.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [전체 계획 수용](../P2-PLAN-ACCEPTANCE.md), [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2 정책](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [P2.3 PLE/저장소](../P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](../P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P1 수용](../../P1-core/P1-PLAN-ACCEPTANCE.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).
@@ -33,8 +33,8 @@ OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,
 ## 4. 구현 체크리스트 및 검증
 - [x] P2.1~2.3 실제 소스 수용/통합/CI/이관 및 P1 호환, F01/F02/F11/SA-04/05·권리·source delta 대조. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md): 31/220 원장 및 49+8+26+15+9+2 input 시험 PASS, RA/P9 NOT_RUN.
 - [x] 31 원 그룹 + RA8의 ID/variant/파일/명령/기대/환경/위험/권리/목적지 manifest 및 harness/synthetic inputs 구현. [체크 2](CHECK-2-TRANSFER-HARNESS.md): 31/220 원장 불변, RA8/15(8 TEST_DEFERRED/7 BLOCKED), 5 고정 합성 case/27 assertions, P9 NOT_RUN.
-- [ ] [승인된 RA 소스 범위](../P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md#ra-횡단-수용-경계)의 기존 제품 대표/RA-08 및 변경 관련 필수 안전/계약/회귀 실행. 미구현 원 RA 부분은 명시 BLOCKED/NOT_RUN, fake CAS로 제품 검증 주장 금지. 선행 최소 검사 증거 대조, 변경/불일치 시 관련 RO/MP/PS/RL/P1/legacy 재실행. 알려진 관련 FAIL/필수 누락 BLOCKED.
-- [ ] 전체 원 variant 및 Fake/CPU P9.1/2, 실제 P9.3/4/5 이관. 실제 결과 및 계획 분리, receipt 및 SA 마감.
+- [x] [승인된 RA 소스 범위](../P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md#ra-횡단-수용-경계)의 기존 제품 대표/RA-08 및 변경 관련 필수 안전/계약/회귀 실행. 미구현 원 RA 부분은 명시 BLOCKED/NOT_RUN, fake CAS로 제품 검증 주장 금지. 선행 최소 검사 증거 대조, 변경/불일치 시 관련 RO/MP/PS/RL/P1/legacy 재실행. 알려진 관련 FAIL/필수 누락 BLOCKED. exact CI 52053352166 SUCCESS 36/36, [실행 근거](CHECK-2-TRANSFER-HARNESS.md).
+- [x] 전체 원 variant 및 Fake/CPU P9.1/2, 실제 P9.3/4/5 이관. 실제 결과 및 계획 분리, receipt 및 SA 마감. [체크 4](CHECK-4-P9-HANDOFF.md): 39 groups/235 의미 변형, RA 16 route targets, 13/13 local PASS, exact 이관 head CI는 마지막 통합 gate에서 확인.
 - [ ] P2 소스 수용 및 P3 평가/필요 보강을 동일 종료 PR에 기록; exact head CI/필수 검사/검토/권리/충돌 확인, non-force merge 및 develop SHA/CI/delta 확인 후 P3 READY일 때만 착수.
 
 예정 환경: isolated repo root, Python 3.12 stdlib, PYTHONDONTWRITEBYTECODE=1, injected readers/clock/views/tempdir, 각 명령 120s bound. 예정 명령:

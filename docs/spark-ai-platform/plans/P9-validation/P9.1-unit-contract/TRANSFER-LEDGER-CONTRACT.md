@@ -49,3 +49,5 @@ unittest discover 명령만으로 case timeout/격리/수집 완전성은 보장
 2026-12-27 [P2.3 체크 5-B](../../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) 교차 SA 위험 7개/추가 역사 pin 5 및 순환 의존 기록, 원 77 변형의 owner/state/NOT_RUN 및 source/selector/fixture 경계 불변. 권한 미구현은 BLOCKED, P9 시험만의 보류로 승격 금지.
 
 2026-12-27 [P2.3 source 범위 처분](../../P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): index source_scope_disposition는 실제 책임/해소 조건 추가이며 original group/owner/variant/state/selector/fixture/route/NOT_RUN 불변. 정적 9/9은 이관 증거만 검증.
+
+2026-12-27 [P2.4 RA 이관 인덱스](../../../../../tests/manifest/p9/p2.4-ra-transfer.json) 및 [인계](../../P2-resources/P2.4-resource-acceptance/CHECK-4-P9-HANDOFF.md). 기존 31/220 reference-only, RA 8/15 의미 변형, RA-08 P9.1/2 공통 요구를 각 route key로 분리(16 targets). 전체 P9 NOT_RUN, actual selector/fixture 미등록 및 실제 gate 별도 승인. 역사 source CI 52053352166 SUCCESS와 source-only 대표 5/27, local 13/13은 P9 PASS 아님.

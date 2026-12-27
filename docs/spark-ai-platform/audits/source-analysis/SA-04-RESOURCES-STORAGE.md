@@ -165,3 +165,5 @@ lanes/engine-preflight.sh e0087ccea2029c0754867fb1420b5a9ae82f1f67:35-48 default
 2026-12-27 [P2.3 체크 5-A](../../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) [PS/RL 인덱스](../../../../tests/manifest/p9/p2.3-ps-rl-transfer.json): 13/77 의미 변형(43 P9.1/34 P9.2, 29 TEST_DEFERRED/48 BLOCKED), 역사 56 blob/67 representative method refs; 정적 7+대표 67 PASS, exact CI 대기. 원 572 그룹 및 P9 자체 134 불변. 전체 P9 NOT_RUN, 실제 FS/reader 및 P2.2/P3 authority와 RL 차단 유지. P2.3 3/5, 체크 4/5 미완료.
 
 2026-12-27 [P2.3 최종 소스 평가](../../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 및 [수용 범위/후속 책임](../../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): SA 해당 기존 source patch·관련 시험 검토 마감, 실제 mutation/권리/미구현 위험 BLOCKED/REVIEW 유지(P3/P5/P8). 기존 시험·위험 이력 보존.
+
+2026-12-27 [P2.4 체크 4 source scope 마감](../../plans/P2-resources/P2.4-resource-acceptance/CHECK-4-P9-HANDOFF.md): F01/F02/F11, SA 기존 source boundary 및 evidence-only RA 검증, exact CI 52053352166 SUCCESS 36/36, 이관 13/13 local PASS. 원 31/220 + RA 8/15, actual 88 BLOCKED·147 TEST_DEFERRED, P9 NOT_RUN. 실제 authority/ownership/settlement/실기·권리 미승격, P3/P5/P8 책임 유지.

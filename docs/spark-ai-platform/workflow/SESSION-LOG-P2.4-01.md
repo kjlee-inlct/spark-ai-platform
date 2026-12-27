@@ -5,3 +5,5 @@
 PR #17 Draft 실제 생성, head 5f5b857c62e7440aa392c7e303e749b1a54eeb75 / CI 52051291408 최초 queued, 11/11 blob, base b902f06b606470790baea89dfb098b1800a8e927. 다음 최신 head/CI 확인 뒤 체크 2.
 
 2026-12-27 체크 2 [harness/원장 구현](../plans/P2-resources/P2.4-resource-acceptance/CHECK-2-TRANSFER-HARNESS.md) DONE, P2.4 2/5. 체크 1 exact CI 52051408542 SUCCESS(35/35, 선택 2 SKIPPED). 31/220 보존, RA8/15(8 TEST_DEFERRED/7 BLOCKED), source-only 5 case/27 assertions, 신규 11/11·legacy 10/10 local PASS. 신규 경량 CI 연결, exact CI 대기. 체크 3 추가 검토/회귀 및 체크 4/5 미완료; P9 NOT_RUN.
+
+2026-12-27 체크 3 exact source head 62634ac60b74f650170face13f6c555f8a9ef4d8 / CI 52053352166 SUCCESS(36/36, 2 SKIPPED), 체크 4 [P9/SA 인계](../plans/P2-resources/P2.4-resource-acceptance/CHECK-4-P9-HANDOFF.md) 로컬 이관 13/13 PASS, RA8/15 및 16 route targets, 39/235 총계(147 TEST_DEFERRED/88 BLOCKED). P2.4 4/5, 이관 head CI와 체크 5/P3 평가 별도. 실제 P9 NOT_RUN.
