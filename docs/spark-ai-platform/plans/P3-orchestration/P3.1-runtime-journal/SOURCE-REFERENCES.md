@@ -40,3 +40,5 @@ LINKED_WITH_LIMITATIONS. 신규 journal/transition/queue/pin/fake harness는 IND
 2026-12-17 P0.8-7 B3: [원본·분석 재검증 및 assertion 보충](../../P0.8-phase-closure/SOURCE-VERIFICATION-P3.md). 고정 blob/줄 확인, R-03 404 UNKNOWN 및 권리/시험 제한 유지. VERIFIED_WITH_LIMITATIONS, 실제 NOT_RUN.
 
 2026-12-27 [실제 체크 1 원본/caller/시험 재대조](CHECK-1-INPUT-REVIEW.md): R-01 5 CHANGED/2 SAME, R-02 recovery/db/runners 및 tests 원문, R-03 2 path 404 UNKNOWN. D-P31-01 기존 local gate 최소 정정; 신규 외부 포팅 및 durable authority 미착수.
+
+2026-12-27 [2-A 진단 저널 caller](CHECK-2-A-LEGACY-JOURNAL.md): R01 append/load/event UI 및 audit installer 실제 소비 경계, 원 시험 blob 대조. R02/R03 차단/참고 판단 불변, D-P31-02 국소 수정 및 D-P31-03 후보만.

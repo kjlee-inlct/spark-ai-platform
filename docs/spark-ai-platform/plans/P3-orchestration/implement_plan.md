@@ -58,3 +58,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-27 P3.1 IN_PROGRESS 0/5 / 첫 source review READY 조건 충족, 실제 구현 READY 아님. branch `feat/p3.1-runtime-journal`, PR #18 Draft, 착수 exact CI 52055101871 SUCCESS(36/36). 체크 1 actual caller·R01~03·F/SA/CD·HOLD·최소 port 및 변경/권리 근거 대조. [착수](P3.1-runtime-journal/START-CHECKPOINT.md).
 
 2026-12-27 [P3.1 체크 1](P3.1-runtime-journal/CHECK-1-INPUT-REVIEW.md): SOURCE_REVIEWED_WITH_LIMITATIONS, 1/5. 입력 CI 52099867400 SUCCESS, 기존 local gate 결함만 독립 수정; durable authority 및 R-03/P2 HOLD 해소 전 전체 구현 금지.
+
+2026-12-27 [P3.1 2-A](P3.1-runtime-journal/CHECK-2-A-LEGACY-JOURNAL.md): 체크 1 exact CI SUCCESS(36/36), 기존 journal 진단 reader 보완, 체크 2 미완료 1/5 유지. D-P31-03 audit 소비자 재현 예정.

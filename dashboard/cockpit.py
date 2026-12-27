@@ -436,19 +436,29 @@ def add_event(kind: str, msg: str):
 
 
 def load_events():
-    lines: list[str] = []
+    lines: list[bytes] = []
     for name in (EVENTS_FILE_NAME, EVENTS_FILE_NAME + ".1"):     # the one before, when this one has just begun
         try:
             if len(lines) < 100:
-                lines = (CONFIG_DIR / name).read_text().splitlines()[len(lines) - 100:] + lines
+                lines = (CONFIG_DIR / name).read_bytes().splitlines()[len(lines) - 100:] + lines
         except OSError:
             pass
     with EVENTS_LOCK:
         for ln in lines:
+            # A damaged line must not prevent the cockpit from starting or
+            # put an invalid event into the timeline. Keep the other lines.
             try:
-                EVENTS.append(json.loads(ln))
-            except json.JSONDecodeError:
-                pass
+                event = json.loads(ln.decode("utf-8"))
+                if not isinstance(event, dict):
+                    continue
+                ts = event.get("ts")
+                if (type(ts) not in (int, float) or not math.isfinite(ts)
+                        or not isinstance(event.get("kind"), str)
+                        or not isinstance(event.get("msg"), str)):
+                    continue
+            except (ValueError, OverflowError, RecursionError):
+                continue
+            EVENTS.append(event)
 
 
 def load_history() -> dict:

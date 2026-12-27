@@ -5,3 +5,5 @@
 2026-12-27 PR #18 OPEN Draft, mergeable, 착수 head 0dbb11746b84a6c00f608332b79fdb9fb435e85f / CI 52055101871 SUCCESS 36/36, 선택 2 SKIPPED. 최초 체크 0/5, 새로운 제품 변경 없음. 다음 exact head CI 확인 후 source-first review.
 
 2026-12-27 [체크 1](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-1-INPUT-REVIEW.md) 1/5 SOURCE_REVIEWED_WITH_LIMITATIONS. 입력 head 79719bb3385bd6073a2a8353ef82cd07d6a16ff5, CI 52099867400 SUCCESS 36/36, 선택 2 SKIPPED. D-P31-01 수정 전 2 FAIL, 수정 후 필수 선택 48/48 및 기존 동시성 6/6 PASS, local gate patch만; 제출 exact CI 대기. R-03 404/권리 G7, P2 HOLD 및 durable authority BLOCKED; 체크 2 기존 journal/caller 재평가. PR #18 Draft 유지.
+
+2026-12-27 체크 1 exact head 33b410260ba5bba91217dff4af8f828b1402257c, CI 52111634277 policy 161135776990 36/36 SUCCESS, 선택 2 SKIPPED. remote SHA/PR Head/parent/tree 확인. [체크 2-A](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-A-LEGACY-JOURNAL.md) D-P31-02 신규 재현 2 ERROR → 복구 6/6 PASS, 필수 선택 54/54 PASS. D-P31-03 SOURCE_OBSERVED/REPRO_PENDING. 체크 2 미체크 1/5, exact 제출 CI 대기.

@@ -461,6 +461,28 @@ class ItsTwoJournalsAreBounded(Base):
         self.assertLess(self.path.stat().st_size, 8000 + 200)
         self.assertLess(self.path.with_name(self.path.name + ".1").stat().st_size, 8000 + 200)
 
+    def test_damaged_utf8_keeps_the_other_events_at_restart(self):
+        def event(msg):
+            return (json.dumps({"ts": 1, "kind": "t", "msg": msg}) + "\n").encode()
+        self.path.with_name(self.path.name + ".1").write_bytes(
+            event("old") + b'{"msg":"\xff"}\n')
+        self.path.write_bytes(b'{"msg":"\xfe"}\n' + event("new"))
+        self.assertEqual(self.restarted(), ["old", "new"])
+
+    def test_invalid_event_rows_do_not_reach_the_timeline(self):
+        lines = [
+            {"ts": 1, "kind": "t", "msg": "before"},
+            None, [], 5, {"ts": 2, "kind": "kernel"},
+            {"ts": 2, "kind": [], "msg": "wrong kind"},
+            {"ts": 2, "kind": "kernel", "msg": 7},
+            {"ts": "now", "kind": "t", "msg": "wrong timestamp"},
+            {"ts": True, "kind": "t", "msg": "boolean timestamp"},
+            {"ts": float("inf"), "kind": "t", "msg": "infinite timestamp"},
+            {"ts": 3, "kind": "t", "msg": "after"},
+        ]
+        self.path.write_text("".join(json.dumps(row) + "\n" for row in lines) + "{torn\n")
+        self.assertEqual(self.restarted(), ["before", "after"])
+
     def test_a_turn_by_many_threads_at_once_loses_no_recent_event(self):
         import threading
         self.cp.EVENTS_BOUND = 20_000
