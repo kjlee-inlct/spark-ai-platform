@@ -1,6 +1,6 @@
 # P2 — GB10 resource manager
 
-Status: IN_PROGRESS (P2.1~2.3 DONE 5/5 source-only MERGED/CI SUCCESS; P2.4 IN_PROGRESS 4/5; 3/4 child DONE). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY.
+Status: SOURCE_VERIFIED + TEST_DEFERRED (4/4 child source acceptance DONE; P2.4 5/5 source-only, PR #17 최종 CI/통합 대기). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY.
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RO 및 정책/예약 핵심 단위·계약, P2.4 fake harness 자체 구현 및 최소 검증·이관. 전체 Fake GB10 및 통합 P9.1/2, 실제 P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -15,21 +15,21 @@ Implement resource observations and fail-closed GB10 policy.
 contracts/RESOURCE.md; memory/ATS and storage audits.
 
 ## Implementation checklist
-- [ ] P0.7-1 기능 추적 재검토 (F01/F02/F11): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P2.1 observation(F02/F11), P2.2 memory policy(F01/F02), P2.3 PLE/ATS/storage(F01/F02/F11), P2.4 Fake GB10 수용(세 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
-- [ ] [자원 비교](../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md)를 엔진별 memory/PLE/ATS 및 stale/pressure 시험과 대조한다.
-- [ ] 소스 분석 체크포인트 (SA-04, SA-05): 각 자원 정책 child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: GB10 관측, 메모리, 저장소.
-- [ ] Define observation freshness and ownership evidence.
-- [ ] Implement fixed/adaptive/profiled estimates, ATS/PLE and storage checks.
-- [ ] Test fake GB10 stale observations, memory pressure, release timeout and external workload.
-- [ ] Document real-device tests requiring approval.
+- [x] P0.7-1 기능 추적 재검토 (F01/F02/F11): [기능별 계약·시험·권리 근거](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [기술 선정·ADR](../../INTEGRATION-MATRIX.md), [권리 게이트](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)를 해당 child 착수 전 현재 SHA 기준 대조한다. 재검토 배치(예약 ID, 활성화 아님): P2.1 observation(F02/F11), P2.2 memory policy(F01/F02), P2.3 PLE/ATS/storage(F01/F02/F11), P2.4 Fake GB10 수용(세 기능 전체). Phase 수용 시 결과와 미확인/차단을 기록한다. 기존 권리/승인 조건 유지; P0.8에서 상세 실행 계획 확정.
+- [x] [자원 비교](../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md)를 엔진별 memory/PLE/ATS 및 stale/pressure 시험과 대조한다.
+- [x] 소스 분석 체크포인트 (SA-04, SA-05): 각 자원 정책 child Task 구현 전, [파트별 분석 인덱스](../../audits/source-analysis/README.md)의 기존 근거를 확인하고 필요한 소스만 검토하여 상세 문서에 누적한다. 범위: GB10 관측, 메모리, 저장소.
+- [x] Define observation freshness and ownership evidence. P2.1 source-only typed observation 및 diagnostic evidence; actual ownership authority 아님.
+- [ ] Implement fixed/adaptive/profiled estimates, ATS/PLE and storage checks. 원 목표의 미구현 actual 부분 D1~D5 HOLD 및 PS/RL BLOCKED; 기존 Alzeo source patch/관련 시험만 수용, 후속 소유 Task 명시.
+- [ ] Test fake GB10 stale observations, memory pressure, release timeout and external workload. 기존 RO/preflight/floor 대표 검증 PASS; 원 actual release/authority 시험 BLOCKED, 전체 P9 NOT_RUN.
+- [x] Document real-device tests requiring approval. [P9.3/4/5 이관](P2.4-resource-acceptance/CHECK-4-P9-HANDOFF.md), actual NOT_RUN.
 
-- [ ] 소스 분석 마감: 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
+- [x] 소스 분석 마감(source scope): 검증 후 신규 근거와 변경 영향을 상세 문서에 누적하고 인덱스를 갱신한다. 이전 분석, 실패 결과 및 원래 수용 조건을 보존한다.
 
 ## 예약 child 상세 계획 (P0.8-5.2 부분 A/B/C/D)
 - [x] [P2.1 Resource observation](P2.1-resource-observation/implement_plan.md) — DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED; PR #14 MERGED/CI SUCCESS.
 - [x] [P2.2 Memory policy](P2.2-memory-policy/implement_plan.md) — DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED, D1~D5 HOLD/33 BLOCKED, [최종 평가](P2.2-memory-policy/FINAL-EVALUATION.md), PR #15 MERGED·통합 CI SUCCESS.
 - [x] [P2.3 PLE/ATS/storage](P2.3-ple-storage/implement_plan.md) — P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. [최종 평가](P2.3-ple-storage/FINAL-EVALUATION.md).
-- [ ] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — P2.4 IN_PROGRESS 4/5 체크 3 exact CI 52053352166 SUCCESS(36/36), 체크 4 RA/P9/SA 이관 DONE(39/235, 147 TEST_DEFERRED/88 BLOCKED; P9 NOT_RUN, 13/13 local PASS). 다음 체크 5 P2/P3 최종 평가 및 exact 이관 head CI/통합. [체크 1](P2.4-resource-acceptance/CHECK-1-INPUT-REVIEW.md).
+- [x] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — 5/5 SOURCE_VERIFIED + TEST_DEFERRED, [최종 평가](P2.4-resource-acceptance/FINAL-EVALUATION.md), 이관 exact CI 52053851795 SUCCESS, PR #17 최종 CI/통합 별도.
 실제 수용 체크박스이며 계획 완료로 체크하지 않는다. P2.1 typed observation/ownership/freshness 및 RO-01~08 후보, P2.2 estimate/accounting, P2.3 storage/reservation/release, P2.4 전체 수용 및 P3 계획 평가. P1 ResourceEstimate와 actual/fake ResourceSnapshot 분리. P3 단일 mutation authority. P2.2 fixed/adaptive/profiled, single UMA pool, read-only reservation view 및 memory-only proposal. MP 10그룹 후보, 핵심 필수 검사 유지/전체 P9 이관. P2.3 artifact/FS/ATS 및 pure reservation/release, PS8/RL5 후보, P3 durable single authority, 최소 필수 검사/전체 P9 이관. P2.4 RA8, 31 원+8=39 그룹, fake harness 및 최소 검사/이관, P3 계획 평가. -5.2 DONE(계획 범위); 실제 P2/child TODO. 후속 -5.3/-5.9/-6/-7/-8 교차 검토 유지.
 
 ## Deliverables
@@ -72,3 +72,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-20 체크 1 DONE(정적 입력·계승·권리·계약 대조), 1/5, PR #15 Draft. 입력 head `013acf94ea75217e4cc47fa4a7a6e773bf6f45ab`, [CI 50506212284](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50506212284) SUCCESS. 신규 코드/시험 NOT_RUN; 다음 체크 2 typed policy/profile/demand 및 checked arithmetic/lifetime/overlap 구현(본 문서 head exact CI 확인 후). P9 NOT_RUN, 운영 NOT_CERTIFIED. [근거](P2.2-memory-policy/CHECK-1-INPUT-REVIEW.md).
 
 2026-12-20 [참고 코드 ADAPT 규약](../../workflow/REFERENCE-REUSE-STANDARD.md) 및 [P2 재평가](../../audits/P1-P2.2-SOURCE-REUSE-P2.md) 적용. 다음 child 착수 전 각 기능의 실제 Alzeo/R-02/R-03 구현·시험을 대조해 선택 원문/target/수정·제외 및 권리·검증 상태를 기록한다. 신규 독립 구현은 정당한 차이만, R-03 G7 차단 불변.
+
+2026-12-27 [P2.4 최종 source-only 수용 평가](P2.4-resource-acceptance/FINAL-EVALUATION.md): 4/4 child source acceptance, P2.4 5/5. 원 기능 목표의 미구현/실제 시험 두 항목은 의도적으로 미체크 및 후속 이관; P2.2 HOLD/88 BLOCKED와 147 TEST_DEFERRED, 전체 P9 NOT_RUN. P3 계획 보강 완료, 실제 통합/develop CI 및 READY 평가 뒤 첫 source review.

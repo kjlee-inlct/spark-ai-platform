@@ -52,3 +52,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 
 ### 5R-2B1 계획 재평가 (2026-12-18)
 [P3 Runtime 권한·Lifecycle·Admission 계승 및 Child 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md): 5/5 child 계획 검토, 22/22 원 근거 blob 동일. P2 실제 READY 선행, 기존 실행 경계 및 single writer, 원 52+10 그룹/권리 유지. 실제 구현 TODO.
+
+2026-12-27 [P2 실제 입력 기반 P3 계획 평가·보강](../P2-resources/P2.4-resource-acceptance/P3-READINESS-REVIEW.md): P3.1 7 source pins 중 5 CHANGED/2 SAME, 실제 P2 admission_ports/reservation/release 및 composed authority 미존재, D1~D5 HOLD. 예정 파일/추상 구조를 선행 구현 또는 신규 의무로 해석 금지. RL/RA actual 책임 유지; 해당 child 처음 실제 caller 및 R01~03 근거·최소 변경/권리/검증을 독립 판정하고 then READY, 기존 제품 운영 경로 보존. P2.4 실제 통합/develop CI 전 P3.1 착수 금지. 상세 구현 READY 아님.

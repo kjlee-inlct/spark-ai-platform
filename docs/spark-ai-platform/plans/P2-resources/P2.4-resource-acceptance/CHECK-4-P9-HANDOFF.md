@@ -26,3 +26,5 @@
 ## 실행
 
 `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/integration -p 'test_p2*acceptance.py' -q` 13/13 local PASS (기존 11 + 이관 2). 독립 historical pin 및 tree, 16 route targets, duplicate/wrong route/PASS promotion/re-registration/digest/approval/proof/selector 대입 거부. P2.4 exact 새 head CI 및 최종 P2/P3 평가 대기.
+
+2026-12-27 exact 이관 head `16744e3707597e39438046f01705eaffc9cb82a3` / [CI 52053851795](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52053851795) SUCCESS, policy 160950963994 36/36, 선택 2 SKIPPED. 신규 이관 검증 2 포함 경량 P2 수용 단계 및 기존 필수 단계 성공. [최종 소스 평가](FINAL-EVALUATION.md).
