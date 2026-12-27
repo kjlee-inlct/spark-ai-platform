@@ -9235,7 +9235,6 @@ def start_action(name: str, params: dict, origin: str = "ui", *, autofit_observa
             audit({"kind": "action_blocked", "action": name,
                    "params": clean, "reasons": reasons})
             return 409, {"error": "blocked", "reasons": reasons}
-        warnings = lc.warn_reasons(name, clean, states, proxy_port=PROXY_PORT)
     # one job at a time: the second click, the second tab, the autoheal, all wait
     if not JOB_LOCK.acquire(blocking=False):
         cur = JOBS.get(JOB_CURRENT["id"]) if JOB_CURRENT["id"] else None
@@ -9244,6 +9243,19 @@ def start_action(name: str, params: dict, origin: str = "ui", *, autofit_observa
                      "message": "another action is already running"
                                 + (f": {cur.action}" if cur else "") + "; wait for it to finish"}
     try:
+        # The previous job or the collector may have changed the observed state
+        # between the preliminary refusal and acquiring our job slot. Recheck
+        # with the slot held before constructing or publishing the next job.
+        if name in ("unit", "switch", "prepare"):
+            with LIFE_LOCK:
+                states = dict(LIFE.get("states", {}))
+            reasons = lc.blocked_reasons(name, clean, states)
+            if reasons:
+                audit({"kind": "action_blocked", "action": name,
+                       "params": clean, "reasons": reasons})
+                JOB_LOCK.release()
+                return 409, {"error": "blocked", "reasons": reasons}
+            warnings = lc.warn_reasons(name, clean, states, proxy_port=PROXY_PORT)
         argv = spec["argv"](clean) if spec["argv"] else None
         if origin == "autofit":
             if (name != "fit_opencode" or not autofit_observation

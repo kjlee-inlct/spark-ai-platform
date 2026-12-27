@@ -40,3 +40,5 @@ P0.4-1 DONE / REVIEWED (합의 범위, 사용자 승인). 기존 실제 근거�
 2026-12-27 [P2.3 체크 5-B](../../plans/P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md): 상위 P2 위험→PS/RL mapping 원장에 연결(7 ID). 실제 mutation/recovery P3/P5/P8 책임 및 BLOCKED 증명 미해소. 위험·권리 상태 변경 없음.
 
 2026-12-27 [P2.3 최종 소스 평가](../../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 및 [수용 범위/후속 책임](../../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md): SA 해당 기존 source patch·관련 시험 검토 마감, 실제 mutation/권리/미구현 위험 BLOCKED/REVIEW 유지(P3/P5/P8). 기존 시험·위험 이력 보존.
+
+2026-12-27 [P3.1 체크 1 D-P31-01](../../plans/P3-orchestration/P3.1-runtime-journal/CHECK-1-INPUT-REVIEW.md): CD08 local gate snapshot/JOB_LOCK 경쟁 재현 및 기존 gate 수정; 독립 writer/RJ03 및 외부·UNKNOWN 경계 미해결, 기존 SA02 위험 미종결.

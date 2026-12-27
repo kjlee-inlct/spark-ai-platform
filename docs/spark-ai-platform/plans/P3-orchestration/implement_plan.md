@@ -1,6 +1,6 @@
 # P3 — Runtime and orchestration
 
-Status: IN_PROGRESS (P3.1 0/5 source review; P3.2~3.5 TODO). Dependencies: P2 SOURCE_VERIFIED + TEST_DEFERRED, PR #17 MERGED/CI SUCCESS. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (P3.1 1/5 source review 및 D-P31-01 보완, full authority BLOCKED; P3.2~3.5 TODO). Dependencies: P2 SOURCE_VERIFIED + TEST_DEFERRED, PR #17 MERGED/CI SUCCESS. Scope: SOURCE_ONLY unless separate approval.
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. 핵심 ownership/lease/authority/rollback 실패 경계의 좁은 검사 필수, 전체 복구·경합 P9.1/2 및 actual P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -56,3 +56,5 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-27 [P2 실제 입력 기반 P3 계획 평가·보강](../P2-resources/P2.4-resource-acceptance/P3-READINESS-REVIEW.md): P3.1 7 source pins 중 5 CHANGED/2 SAME, 실제 P2 admission_ports/reservation/release 및 composed authority 미존재, D1~D5 HOLD. 예정 파일/추상 구조를 선행 구현 또는 신규 의무로 해석 금지. RL/RA actual 책임 유지; 해당 child 처음 실제 caller 및 R01~03 근거·최소 변경/권리/검증을 독립 판정하고 then READY, 기존 제품 운영 경로 보존. P2.4 실제 통합/develop CI 전 P3.1 착수 금지. 상세 구현 READY 아님.
 
 2026-12-27 P3.1 IN_PROGRESS 0/5 / 첫 source review READY 조건 충족, 실제 구현 READY 아님. branch `feat/p3.1-runtime-journal`, PR #18 Draft, 착수 exact CI 52055101871 SUCCESS(36/36). 체크 1 actual caller·R01~03·F/SA/CD·HOLD·최소 port 및 변경/권리 근거 대조. [착수](P3.1-runtime-journal/START-CHECKPOINT.md).
+
+2026-12-27 [P3.1 체크 1](P3.1-runtime-journal/CHECK-1-INPUT-REVIEW.md): SOURCE_REVIEWED_WITH_LIMITATIONS, 1/5. 입력 CI 52099867400 SUCCESS, 기존 local gate 결함만 독립 수정; durable authority 및 R-03/P2 HOLD 해소 전 전체 구현 금지.

@@ -2,7 +2,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 P3.1 IN_PROGRESS 0/5 / 첫 source review READY 조건 충족, 실제 구현 READY 아님. branch `feat/p3.1-runtime-journal`, PR #18 Draft, 착수 exact CI 52055101871 SUCCESS(36/36). 체크 1 actual caller·R01~03·F/SA/CD·HOLD·최소 port 및 변경/권리 근거 대조. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN.
+최신 P3.1 IN_PROGRESS 1/5 / 체크 1 SOURCE_REVIEWED_WITH_LIMITATIONS; durable authority CHANGE_REQUIRED/BLOCKED, D-P31-01 기존 local gate만 보완. branch `feat/p3.1-runtime-journal`, PR #18 Draft, 입력 CI 52099867400 SUCCESS(36/36), 제출 exact CI 대기. 체크 2 실제 기존 journal 소비 경계 및 P2 HOLD/R-03 차단 해소 조건 검토. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -18,7 +18,7 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
 | P2.3 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. | [최종 평가](plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) |
 | P2.4 | P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. | [최종](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
-| P3.1 | P3.1 IN_PROGRESS 0/5 / 첫 source review READY 조건 충족, 실제 구현 READY 아님. branch `feat/p3.1-runtime-journal`, PR #18 Draft, 착수 exact CI 52055101871 SUCCESS(36/36). 체크 1 actual caller·R01~03·F/SA/CD·HOLD·최소 port 및 변경/권리 근거 대조. | [착수](plans/P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md) |
+| P3.1 | P3.1 IN_PROGRESS 1/5 / 체크 1 SOURCE_REVIEWED_WITH_LIMITATIONS; durable authority CHANGE_REQUIRED/BLOCKED, D-P31-01 기존 local gate만 보완. branch `feat/p3.1-runtime-journal`, PR #18 Draft, 입력 CI 52099867400 SUCCESS(36/36), 제출 exact CI 대기. 체크 2 실제 기존 journal 소비 경계 및 P2 HOLD/R-03 차단 해소 조건 검토. | [착수](plans/P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md) |
 | P3.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
