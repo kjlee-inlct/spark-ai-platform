@@ -1,6 +1,6 @@
 # P2 — GB10 resource manager
 
-Status: IN_PROGRESS (P2.1/P2.2 DONE 5/5 MERGED/CI SUCCESS; P2.3 DONE 5/5 원본 패치 한정·PR #16 통합 대기; 3/4 child DONE). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY unless separate approval.
+Status: IN_PROGRESS (P2.1~2.3 DONE 5/5 source-only MERGED/CI SUCCESS; P2.4 IN_PROGRESS 1/5; 3/4 child DONE). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY.
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RO 및 정책/예약 핵심 단위·계약, P2.4 fake harness 자체 구현 및 최소 검증·이관. 전체 Fake GB10 및 통합 P9.1/2, 실제 P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -28,8 +28,8 @@ contracts/RESOURCE.md; memory/ATS and storage audits.
 ## 예약 child 상세 계획 (P0.8-5.2 부분 A/B/C/D)
 - [x] [P2.1 Resource observation](P2.1-resource-observation/implement_plan.md) — DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED; PR #14 MERGED/CI SUCCESS.
 - [x] [P2.2 Memory policy](P2.2-memory-policy/implement_plan.md) — DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED, D1~D5 HOLD/33 BLOCKED, [최종 평가](P2.2-memory-policy/FINAL-EVALUATION.md), PR #15 MERGED·통합 CI SUCCESS.
-- [x] [P2.3 PLE/ATS/storage](P2.3-ple-storage/implement_plan.md) — P2.3 5/5 DONE (원본 누적 패치 SOURCE_VERIFIED + TEST_DEFERRED, 48 BLOCKED/29 TEST_DEFERRED, P2.2 D1~D5 HOLD 유지; PR #16 Draft·통합 확인 대기), CI 52043213471 SUCCESS, 42 기존 preflight+67 대표+9 정적 PASS. P9 NOT_RUN. [최종 평가](P2.3-ple-storage/FINAL-EVALUATION.md), [수용 처분](P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md).
-- [ ] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — 계획 작성, 구현 TODO; P2.3 선행. [P2 계획 수용·추적](P2-PLAN-ACCEPTANCE.md).
+- [x] [P2.3 PLE/ATS/storage](P2.3-ple-storage/implement_plan.md) — P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. [최종 평가](P2.3-ple-storage/FINAL-EVALUATION.md).
+- [ ] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — P2.4 IN_PROGRESS 1/5 입력·원본·검증 근거 대조 DONE, 31/220 원장(139 TEST_DEFERRED/81 BLOCKED, P9 NOT_RUN), 다음 체크 2 test-only harness/RA8/원장 구현. [체크 1](P2.4-resource-acceptance/CHECK-1-INPUT-REVIEW.md).
 실제 수용 체크박스이며 계획 완료로 체크하지 않는다. P2.1 typed observation/ownership/freshness 및 RO-01~08 후보, P2.2 estimate/accounting, P2.3 storage/reservation/release, P2.4 전체 수용 및 P3 계획 평가. P1 ResourceEstimate와 actual/fake ResourceSnapshot 분리. P3 단일 mutation authority. P2.2 fixed/adaptive/profiled, single UMA pool, read-only reservation view 및 memory-only proposal. MP 10그룹 후보, 핵심 필수 검사 유지/전체 P9 이관. P2.3 artifact/FS/ATS 및 pure reservation/release, PS8/RL5 후보, P3 durable single authority, 최소 필수 검사/전체 P9 이관. P2.4 RA8, 31 원+8=39 그룹, fake harness 및 최소 검사/이관, P3 계획 평가. -5.2 DONE(계획 범위); 실제 P2/child TODO. 후속 -5.3/-5.9/-6/-7/-8 교차 검토 유지.
 
 ## Deliverables

@@ -1,6 +1,6 @@
 # P2.4 — Fake GB10 Resource Acceptance 및 P3 인계
 
-상태 TODO / P0.8-5.2 부분 D 계획. 입력 807ff3513d1dfe33b564258f61dd9d52018f1c26, PR #9 Draft, platform-ci 49683578464 SUCCESS(policy SUCCESS, p03-runner-probe/history-evidence SKIPPED). 선행 P2.3 SOURCE_VERIFIED/이관/실제 통합 CI 및 P2.1~2.2 동일 조건. 예약 branch `test/p2.4-resource-acceptance`, PR [P2.4] test: Fake GB10 수용 시험, base develop. 실제 branch/제품/fixture/시험 NOT_RUN.
+상태 IN_PROGRESS 1/5 SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, Draft PR 생성/번호 확인 대기. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), HARNESS/RA 구현 및 시험 NOT_RUN.
 
 ## 1. 목적·범위·입력
 [상위 P2](../implement_plan.md), [전체 계획 수용](../P2-PLAN-ACCEPTANCE.md), [P2.1 관측](../P2.1-resource-observation/OBSERVATION-CONTRACT.md), [P2.2 정책](../P2.2-memory-policy/MEMORY-POLICY-CONTRACT.md), [P2.3 PLE/저장소](../P2.3-ple-storage/PLE-STORAGE-CONTRACT.md), [예약/반환](../P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [RESOURCE](../../../contracts/RESOURCE.md), [RUNTIME](../../../contracts/RUNTIME.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P1 수용](../../P1-core/P1-PLAN-ACCEPTANCE.md), [C-04](../../../research/comparisons/RESOURCE-MANAGEMENT-COMPARISON.md), [SA-04](../../../audits/source-analysis/SA-04-RESOURCES-STORAGE.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md).
@@ -31,7 +31,7 @@ RO-01~08, MP-01~10, PS-01~08, RL-01~05 원 variant/합격 조건 유지. RA는 �
 OOM은 실제 고갈 유발 아닌 합성 실패 입력. 예 A=100 GiB,R=8,L=12,X=0→H=80, demand 76 eligible(다른 gate 충족 시); CUDA bound 65>C60이면 INSUFFICIENT. P2.3의 3 samples/1s gap/2s window/60s deadline은 합성 예시만. 실제 peak/threshold/coverage는 P9.3/4 승인 검증.
 
 ## 4. 구현 체크리스트 및 검증
-- [ ] P2.1~2.3 실제 소스 수용/통합/CI/이관 및 P1 호환, F01/F02/F11/SA-04/05·권리·source delta 대조.
+- [x] P2.1~2.3 실제 소스 수용/통합/CI/이관 및 P1 호환, F01/F02/F11/SA-04/05·권리·source delta 대조. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md): 31/220 원장 및 49+8+26+15+9+2 input 시험 PASS, RA/P9 NOT_RUN.
 - [ ] 31 원 그룹 + RA8의 ID/variant/파일/명령/기대/환경/위험/권리/목적지 manifest 및 harness/synthetic inputs 구현.
 - [ ] [승인된 RA 소스 범위](../P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md#ra-횡단-수용-경계)의 기존 제품 대표/RA-08 및 변경 관련 필수 안전/계약/회귀 실행. 미구현 원 RA 부분은 명시 BLOCKED/NOT_RUN, fake CAS로 제품 검증 주장 금지. 선행 최소 검사 증거 대조, 변경/불일치 시 관련 RO/MP/PS/RL/P1/legacy 재실행. 알려진 관련 FAIL/필수 누락 BLOCKED.
 - [ ] 전체 원 variant 및 Fake/CPU P9.1/2, 실제 P9.3/4/5 이관. 실제 결과 및 계획 분리, receipt 및 SA 마감.
