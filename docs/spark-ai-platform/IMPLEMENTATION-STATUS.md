@@ -1,3 +1,5 @@
+2026-12-28 P1.5 착수: develop 7392e2b26fab86177f0054b290cc093ee76ecbee 기준 `feat/p1.5-native-fusion` 생성, 0/5. [native reader 부분 정정](plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md): custom JSON 중복 키/NaN/Infinity 거부, 기존 float 보존 및 관련 시험·CI step 추가. 신규 제품 identity/caller는 아직 미완료. 이번 head CI 별도 확인, local/GB10 NOT_RUN. GOV-05 #21 MERGED·push CI SUCCESS, P3.1 #18 Draft 1/5·CI 52236980469 SUCCESS, 영향 READY 보류.
+
 2026-12-28 GOV-05 체크 5: [#18 P3 인계](plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), 5/5 문서 산출물 완료/PR 통합 전. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO, P3.1 독립 2-G 가능·영향 구현 READY 보류. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 2026-12-28 GOV-05 체크 4: [9축·정정 책임](plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md). P1/P2 8 child 중 source test asset 2 보존, 제품 due 6 CHANGE_REQUIRED·일부 BLOCKED. 신규 P1.5/P2.5/P2.6 TODO 계획·branch 예약 등록, ref/PR 미생성. 기존 P1/P2 source DONE 유지; Phase 융합 미달, P3 영향 READY 보류. 체크 2 CI 52203693645 SUCCESS, 체크 3 CI 최신 확인 필요, 이번 문서 head CI 별도. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.

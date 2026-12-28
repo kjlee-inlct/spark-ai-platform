@@ -507,6 +507,23 @@ class Presence(unittest.TestCase):
 
 
 class LoadCustom(unittest.TestCase):
+    def test_duplicate_keys_and_nonfinite_numbers_are_unreadable(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "duplicate.json").write_text('{"id":"first","id":"second"}')
+            (p / "nested.json").write_text('{"serve":{"mem_fraction":0.50,"mem_fraction":0.85}}')
+            (p / "nan.json").write_text('{"serve":{"mem_fraction":NaN}}')
+            (p / "infinity.json").write_text('{"serve":{"mem_fraction":Infinity}}')
+            native = good()
+            native["serve"]["mem_fraction"] = 0.85
+            (p / "valid-float.json").write_text(json.dumps(native))
+            items = {item["file"]: item for item in rc.load_custom(p)}
+            for filename in ("duplicate.json", "nested.json", "nan.json", "infinity.json"):
+                self.assertIsNone(items[filename]["recipe"], filename)
+                self.assertIn("unreadable JSON", items[filename]["errors"][0])
+            self.assertEqual(items["valid-float.json"]["errors"], [])
+            self.assertEqual(items["valid-float.json"]["recipe"]["serve"]["mem_fraction"], 0.85)
+
     def test_directory(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)

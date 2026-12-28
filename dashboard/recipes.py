@@ -518,6 +518,20 @@ def load_templates(repo_dir: Path) -> dict[str, str]:
     return {name: (repo_dir / "systemd" / name).read_text() for name in LANE_TEMPLATE.values()}
 
 
+def _unique_json_pairs(pairs: list[tuple[str, object]]) -> dict:
+    """Keep a native recipe's meaning unambiguous at every JSON object depth."""
+    out = {}
+    for name, value in pairs:
+        if name in out:
+            raise ValueError("duplicate JSON key")
+        out[name] = value
+    return out
+
+
+def _reject_json_constant(_value: str):
+    raise ValueError("non-finite JSON number")
+
+
 def load_custom(directory: Path) -> list[dict]:
     """[{file, recipe|None, errors}] for every *.json in the directory."""
     out = []
@@ -525,7 +539,8 @@ def load_custom(directory: Path) -> list[dict]:
         return out
     for f in sorted(directory.glob("*.json")):
         try:
-            rec = json.loads(f.read_text())
+            rec = json.loads(f.read_text(), object_pairs_hook=_unique_json_pairs,
+                             parse_constant=_reject_json_constant)
         except (OSError, ValueError) as e:
             out.append({"file": f.name, "recipe": None, "errors": [f"unreadable JSON: {e}"]})
             continue

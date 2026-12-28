@@ -1,6 +1,6 @@
 # P1.5 — 기존 Recipe·Engine·Lane 제품 소비 연결
 
-상태 TODO / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
+상태 IN_PROGRESS (0/5, 체크 1 부분 reader 정정) / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
 
 ## 범위
 - P1.1 RC-01~11: native reader의 immutable recipe identity/strict 검증·receipt를 안전한 읽기 경계에 연결한다.
@@ -17,3 +17,6 @@
 
 ## 수용 및 차단
 제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.
+## 착수·체크 1 부분 (2026-12-28 KST)
+
+[GOV-05의 실제 caller 평가와 native reader 정정](CHECK-1-NATIVE-READER.md). P3.1 #18 Draft가 선행 미달로 제품 구현 보류 중인 예외 상황에서 이 차단을 해소하는 P1.5 branch/PR을 develop에서 독립 착수한다. 중복 제품 권한·동일 파일 충돌은 사전 검토, 통합 전 최신 ref/CI/리뷰 확인. 이번 패치는 custom reader의 중복 키/NaN 거부와 정상 float 보존만; 첫 체크는 원본/참고 코드·제품 연결 전수 판단이 끝날 때까지 [ ] 유지. 정확 head CI 별도.

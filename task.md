@@ -12,7 +12,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | GOV-02 | Task closure consistency correction | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/GOV-02-task-closure/implement_plan.md) | `docs/gov-02-task-closure` | #4 MERGED |
 | [x] | GOV-03 | 세 프로젝트 융합 목표 및 Phase 수용 보강 | DONE | P2 | [plan](docs/spark-ai-platform/plans/GOV-03-phase-fusion-acceptance/implement_plan.md) | `docs/gov-03-phase-fusion-acceptance` | #19 MERGED |
 | [x] | GOV-04 | 전체 영구 문서 정합성 검토 및 정정 | DONE | GOV-03 | [plan](docs/spark-ai-platform/plans/GOV-04-document-audit/implement_plan.md) | `docs/gov-04-document-audit` | 문서 감사 #20 MERGED, PR/push CI 36/36 |
-| [x] | GOV-05 | P1/P2 원래 계획 대비 세 프로젝트 융합 정식 재평가 | DONE | GOV-04 | [plan](docs/spark-ai-platform/plans/GOV-05-p1-p2-fusion-review/implement_plan.md) | `docs/gov-05-p1-p2-fusion-review` | 5/5 문서 산출물, #21 통합 전; 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO |
+| [x] | GOV-05 | P1/P2 원래 계획 대비 세 프로젝트 융합 정식 재평가 | DONE | GOV-04 | [plan](docs/spark-ai-platform/plans/GOV-05-p1-p2-fusion-review/implement_plan.md) | `docs/gov-05-p1-p2-fusion-review` | 5/5 문서 평가, #21 MERGED·CI SUCCESS; 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO |
 | [x] | P0.3 | CI and CPU baseline | DONE | P0.2,GOV-02 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | #3 MERGED |
 | [x] | P0.4 | Installer, ownership and security audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 MERGED |
 | [x] | P0.5 | External source and license audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | #6 MERGED |
@@ -42,7 +42,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
-| [ ] | P1.5 | Native Recipe·Engine·Lane 실제 소비 연결 | TODO | GOV-05 | [plan](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/implement_plan.md) | `feat/p1.5-native-fusion` | Reserved; P1.1~1.3 융합 미달 |
+| [ ] | P1.5 | Native Recipe·Engine·Lane 실제 소비 연결 | IN_PROGRESS 0/5 | GOV-05 | [plan](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/implement_plan.md) | `feat/p1.5-native-fusion` | 착수 branch, native reader 부분 정정; P1.1~1.3 융합 미달 |
 | [ ] | P2.5 | Native 관측·메모리 정책 융합 정정 | TODO | P1.5 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.5-observation-memory-fusion/implement_plan.md) | `feat/p2.5-observation-memory-fusion` | Reserved; RO/MP·D1~D5 |
 | [ ] | P2.6 | Native PLE·ATS·저장공간 및 예약·반환 융합 정정 | TODO | P2.5 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.6-ple-reservation-fusion/implement_plan.md) | `feat/p2.6-ple-reservation-fusion` | Reserved; PS/RL·RA |
 
