@@ -1,5 +1,7 @@
 # Integration matrix — design candidates
 
+**최신 해석:** 아래 초기 설계 표 및 과거 기술 선정은 후보/역사. [참고 코드 규약](workflow/REFERENCE-REUSE-STANDARD.md)과 [융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md), [G1~G8](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md)이 우선하며 독립 구현은 강제가 아니다. 원래 선정과 권리/시험 조건 보존.
+
 | Feature | Reference | Target approach | Gate |
 |---|---|---|---|
 | Installer, pinned lanes | Alzeo | compatibility adapter, preserve existing scripts | P0/P1 |

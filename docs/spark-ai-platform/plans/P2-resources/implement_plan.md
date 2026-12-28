@@ -1,5 +1,7 @@
 # P2 — GB10 resource manager
 
+**GOV-04 원격 관측 기준:** PR #17 MERGED (4/4 child 소스 범위, 융합 CHANGE_REQUIRED). [CURRENT](../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 Status: SOURCE_VERIFIED + TEST_DEFERRED (4/4 child source acceptance DONE; P2.4 5/5 source-only, PR #17 최종 CI/통합 대기). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY.
 
 ## 구현 우선 수용 (2026-12-16)

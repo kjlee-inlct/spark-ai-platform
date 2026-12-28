@@ -1,5 +1,7 @@
 # P0.6 — Lane mapping and ADRs
 
+**GOV-04 원격 관측 기준:** PR #7 MERGED (7/7 설계 범위). [CURRENT](../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 Status: DONE (7/7; SOURCE_ONLY design acceptance; PR #7 integration pending final gate). Dependencies: P0.3,P0.4,P0.5. Scope: SOURCE_ONLY unless separate approval.
 
 ## Goal

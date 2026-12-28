@@ -85,3 +85,6 @@ Task 완료 판정과 task.md/계획/CURRENT/구현 상태/세션 로그/라우�
 [자율 개발 3절](AUTONOMOUS-DEVELOPMENT.md)의 실제 원본 연결점·기능별 재사용/중복·차이·신규 필요성·회귀를 기존 Task 계획 및 관련 SA/R/C/D/F에 누적한다. 기존 완료/권리/시험·분류 보존, 중복 문서 양산 금지. 단순 링크나 합성 시험으로 원본 기능 연결/운영 완료 처리 금지.
 
 [재사용 및 ADAPT 규약](REFERENCE-REUSE-STANDARD.md)의 원본 repo@SHA/path/blob/함수, target·수정/제외·권리·회귀 추적 표를 관련 기존 계획/SA/감사 기록에 보존한다. 신규 상세는 필요한 경우에만 분리하고 상위에는 링크와 최신 판정을 유지한다.
+
+## GOV-04 전체 정합성 감사 및 상태 원장
+[CURRENT](CURRENT.md)는 실제 원격 관측에 기반한 단일 최신 재개 커서, [task.md](../../../task.md)는 Task 상태 기준, 계획/로그는 해당 입력 SHA의 상세 근거다. 이전 CI 대기/계획/TODO 표는 역사로 표시하며 현재 상태와 경쟁하는 복제 요약을 만들지 않는다. [Phase 융합 수용](PHASE-FUSION-ACCEPTANCE.md) 적용 시 마지막 수용 child/상위 계획·F/권리·실제 caller 및 실패 이관을 연결한다. 문서 감사의 구조 전수 검사와 실제 기능/운영 검증은 구분. [GOV-04 감사](../audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md).

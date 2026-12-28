@@ -1,5 +1,7 @@
 # P3.1 — Runtime Journal 및 단일 소유권
 
+**GOV-04 원격 관측 기준:** 원격 #18 Draft 1/5, 2-F exact CI SUCCESS; 영향 구현 READY 보류. [CURRENT](../../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 상태 TODO / P0.8-5.3 부분 A 계획. 입력 9535dee3c270f2d364614fb591fb5a4bd7b6129f, PR #9 Draft, platform-ci 49688808426 SUCCESS(policy SUCCESS, probe/history SKIPPED). 선행 P2 전체 SOURCE_VERIFIED/이관/실제 통합 CI 및 P3 READY. 예약 branch feat/p3.1-runtime-journal, PR [P3.1] feat: Runtime Journal 및 소유권, base develop. 현재 실제 branch/제품/fixture/시험 NOT_RUN.
 
 ## 1. 목적 및 범위
@@ -76,3 +78,5 @@ P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/e
 
 ## GOV-03 선행 융합 재평가 (추가 게이트, 미완료)
 - [ ] [P1/P2 초기 재점검](../../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)의 당초 due 요구·실제 참조 코드/제품 caller·권리·시험·미달을 [융합 수용 규약](../../../workflow/PHASE-FUSION-ACCEPTANCE.md)에 따라 정식 재평가, 필요한 별도 정정/책임 배치와 해소 조건 기록. 영향받는 다음 제품 구현 READY 전에 관련 미달 해소 또는 승인된 책임 재배치 확인. 기존 P3.1 작업 이력·HOLD 및 독립 source review 보존.
+
+GOV-04 책임 보강: [GOV-05 정식 P1/P2 융합 재평가](../../GOV-05-p1-p2-fusion-review/implement_plan.md)에서 요구별 원장/처분을 담당한다. 기존 P3.1 보조 체크는 해당 결과 및 영향받는 구현 READY 확인에 유지한다. 독립 2-G 관측 검토 및 기존 #18 이력 보존.

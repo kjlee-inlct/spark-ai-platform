@@ -17,3 +17,5 @@ P2 최종 평가의 39그룹/235 variant(147 TEST_DEFERRED/88 BLOCKED; P9 NOT_RU
 - P1/P2의 원래 상위/child 계획 및 D-02·R/I/D 후보·SA 근거를 고정하고 위 규약에 따라 해당 due 요구 전체, 9축(후속 책임은 NOT_DUE), 실제 Alzeo 제품 caller·참고 repo@SHA/blob/function·시험/권리 및 기존 수용 범위를 대조한다. 필요한 정정은 기존 완료 이력을 훼손하지 않는 별도 tracked Task/PR으로 계획·권리·시험과 함께 등록한다. 원본에 없는 요구를 무조건 새 관리자로 만들지 않는다.
 - 기존 P3.1 Draft의 source review에서 위 격차에 의존하는 계약/책임을 확인한다. 미달/미확인 해소 또는 승인된 책임 재배치 전 영향받는 P3 실제 제품 구현의 READY를 선언하지 않는다. 독립적인 검토/정책 정정은 허용. 기존 HOLD/권리/운영 승인 및 P9 이관은 유지한다.
 - GOV-03은 평가 기준과 초기 재점검 문서의 마감만 담당하며, P1/P2 요구별 정식 재평가 및 기능 보완은 미완료. 기준 추가를 제품 융합 PASS로 표기하지 않는다.
+
+GOV-04 책임 확정: [GOV-05 정식 요구별 재평가 계획](../plans/GOV-05-p1-p2-fusion-review/implement_plan.md) TODO. 제품 보완은 해당 정식 평가/권리/필요 시 별도 추적 Task로 수행한다. 이 문서의 예비 판정·기존 source DONE은 유지.
