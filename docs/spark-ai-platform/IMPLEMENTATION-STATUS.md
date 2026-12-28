@@ -1,3 +1,5 @@
+2026-12-28 P1.5 #22 Draft 0/5: native custom reader 중복 키/NaN/Infinity 거부·실수 보존 및 원본 회귀, head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 필수 36/36 SUCCESS. 전체 RC/EA/LG 제품 연결 미달, P2.5/P2.6 및 P3 영향 READY 보류. local/GB10 NOT_RUN.
+
 2026-12-28 P1.5 착수: develop 7392e2b26fab86177f0054b290cc093ee76ecbee 기준 `feat/p1.5-native-fusion` 생성, 0/5. [native reader 부분 정정](plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md): custom JSON 중복 키/NaN/Infinity 거부, 기존 float 보존 및 관련 시험·CI step 추가. 신규 제품 identity/caller는 아직 미완료. 이번 head CI 별도 확인, local/GB10 NOT_RUN. GOV-05 #21 MERGED·push CI SUCCESS, P3.1 #18 Draft 1/5·CI 52236980469 SUCCESS, 영향 READY 보류.
 
 2026-12-28 GOV-05 체크 5: [#18 P3 인계](plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), 5/5 문서 산출물 완료/PR 통합 전. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO, P3.1 독립 2-G 가능·영향 구현 READY 보류. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.

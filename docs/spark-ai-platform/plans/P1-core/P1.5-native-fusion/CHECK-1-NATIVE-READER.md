@@ -15,3 +15,7 @@
 ## CI 정정 기록
 
 첫 head 93c2793b741f84b716ca8114e43708c4d92bab5c CI 52237984386은 Task 상태 형식 FAIL. 다음 head afb2cc20a1815a0f3c732ee323c3f176fe89063a CI 52238107203은 현재 dashboard/recipes.py blob 예상값 불일치로 Legacy 선언 시험 FAIL. 원 baseline 8b76892e26c1f36a56c33ddb992df54b184cc5cb를 이력에 보존하고, 현재 reader blob 9648bbbd4df1e2070b6a5506820b2f0a74b58167의 시험 기대값만 갱신. 새 head CI 재검증 전 PASS 금지.
+
+## 정확 head 검증
+
+현재 코드·시험 head `afbf50ad75a45a71f0cfa80e2b597b9af571d719` [CI 52238364335](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52238364335) policy 필수 36/36 SUCCESS(선택 2 SKIPPED). Native Recipe 회귀 및 Legacy 선언/Provider 단계 성공. 이는 native JSON 모호성만 검증하며 RC/EA/LG 제품 identity·adapter 연결 및 Phase 융합 PASS가 아니다. 본 검증 기록 문서 head의 CI는 별도 확인.

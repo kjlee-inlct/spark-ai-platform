@@ -49,3 +49,5 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 P1.5 첫 head 93c2793b741f84b716ca8114e43708c4d92bab5c CI 52237984386 policy FAIL: `task.md`의 상태 칸 `IN_PROGRESS 0/5`가 정확한 Task 상태 토큰이 아님. 상태를 `IN_PROGRESS`로 정정하고 0/5는 설명으로 이동. 새 head CI 확인 전 변경 관련 시험 PASS 금지.
 
 2026-12-28 P1.5 head afb2cc20a1815a0f3c732ee323c3f176fe89063a CI 52238107203 필수 Legacy 선언 시험 FAIL: 현재 native reader blob이 변경되었는데 예상값이 이전 것. 원본 pin 이력 유지, 현재 소스 기대값만 9648bbbd4df1e2070b6a5506820b2f0a74b58167로 정정. 새 head CI 확인.
+
+2026-12-28 P1.5 첫 제품 패치 검증: head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 policy 필수 36/36 SUCCESS, 선택 2 SKIPPED. Native Recipe/Legacy 선언/Provider 관련 step 성공. #22 Draft, 전체 0/5; RC/EA/LG 실제 제품 연결은 미완료. 새 문서 head CI 별도. 로컬/GB10 NOT_RUN.

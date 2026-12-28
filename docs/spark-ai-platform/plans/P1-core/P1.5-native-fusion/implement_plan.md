@@ -20,3 +20,7 @@
 ## 착수·체크 1 부분 (2026-12-28 KST)
 
 [GOV-05의 실제 caller 평가와 native reader 정정](CHECK-1-NATIVE-READER.md). P3.1 #18 Draft가 선행 미달로 제품 구현 보류 중인 예외 상황에서 이 차단을 해소하는 P1.5 branch/PR을 develop에서 독립 착수한다. 중복 제품 권한·동일 파일 충돌은 사전 검토, 통합 전 최신 ref/CI/리뷰 확인. 이번 패치는 custom reader의 중복 키/NaN 거부와 정상 float 보존만; 첫 체크는 원본/참고 코드·제품 연결 전수 판단이 끝날 때까지 [ ] 유지. 정확 head CI 별도.
+
+## 첫 제품 패치 검증 및 다음 범위 (2026-12-28 KST)
+
+#22 Draft의 코드/시험 head `afbf50ad75a45a71f0cfa80e2b597b9af571d719` [경량 CI 52238364335](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52238364335) policy 필수 36/36 SUCCESS, 선택 2 SKIPPED. Native Recipe 회귀 step 21, Legacy 선언 step 12, Provider step 13 SUCCESS. 원본 source pin 기록은 바꾸지 않고 실제 reader 현재 blob pin만 갱신했다. 로컬/GB10 NOT_RUN. 체크 1의 엔진/Lane source·caller·권리 검토가 남아 0/5 유지. 다음은 cockpit.py::recipes_snapshot L9557~9597의 실제 read-only 호출과 native float·신규 schema/manifest 정수/출처 경계를 제품 영향까지 대조한 뒤, 기존 Lane registry/engine health/metrics 소비를 분석한다.
