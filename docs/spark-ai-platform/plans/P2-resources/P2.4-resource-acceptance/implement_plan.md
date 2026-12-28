@@ -1,5 +1,7 @@
 # P2.4 — Fake GB10 Resource Acceptance 및 P3 인계
 
+**GOV-04 원격 관측 기준:** PR #17 MERGED (5/5 소스 범위, P9 NOT_RUN). [CURRENT](../../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 상태 DONE 5/5 (SOURCE_VERIFIED + TEST_DEFERRED, PR #17 MERGED/통합 CI SUCCESS) SOURCE_ONLY. 실제 P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. 예약 branch `test/p2.4-resource-acceptance` 생성, PR #17 Draft. [체크 1 실제 입력](CHECK-1-INPUT-REVIEW.md), [체크 2 구현 및 local 대표 실행](CHECK-2-TRANSFER-HARNESS.md), 11/11 + 10/10 local PASS, 실제 RA/P9 NOT_RUN; 체크 3 exact CI 52053352166 SUCCESS, [체크 4](CHECK-4-P9-HANDOFF.md) 이관 등록 및 local 13/13 PASS, 체크 5 [최종 평가](FINAL-EVALUATION.md) 및 [P3 계획 보강](P3-READINESS-REVIEW.md) DONE; 최종 head CI·통합 SUCCESS.
 
 ## 1. 목적·범위·입력

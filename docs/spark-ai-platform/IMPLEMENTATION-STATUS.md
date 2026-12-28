@@ -2,25 +2,30 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 P3.1 IN_PROGRESS 1/5 / 체크 2-E exact CI 52182556826 SUCCESS(36/36), 체크 2-F D-P31-06 기존 설치 marker 관측 정정(9+4+10 local PASS, 제출 CI 대기). G7/복원/공개 upstream UNKNOWN 유지. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 체크 2-G 기존 preflight 관측 실패·UNKNOWN 및 actual caller 결합. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN.
+최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 TODO. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
 | P0.1~P0.7 및 GOV | DONE, 기존 제한·실패 보존 | [선행 수용](audits/P0.8-BASELINE-ACCEPTANCE.md) |
 | P0.8 | DONE 16/16 / PR #9 MERGED / develop c2dec65c7f8aafb47badaa0d9eb4407be21effdd, push CI 50051010946 SUCCESS | [최종 평가](plans/P0.8-phase-closure/P0.8-FINAL-EVALUATION.md) |
-| P1 | DONE 4/4 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED | [상위](plans/P1-core/implement_plan.md) |
+| P1 | DONE 4/4 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED; 융합 CHANGE_REQUIRED | [상위](plans/P1-core/implement_plan.md) |
 | P1.1 | DONE 6/6, SOURCE_VERIFIED + TEST_DEFERRED; PR #10 MERGED | [착수 근거](plans/P1-core/P1.1-recipe-schema/START-READINESS.md) |
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
-| P2 | DONE 4/4 child source-only SOURCE_VERIFIED + TEST_DEFERRED; PR #17 MERGED/통합 CI SUCCESS | [상위](plans/P2-resources/implement_plan.md) |
+| P2 | DONE 4/4 child source-only SOURCE_VERIFIED + TEST_DEFERRED; PR #17 MERGED; 융합 CHANGE_REQUIRED | [상위](plans/P2-resources/implement_plan.md) |
 | P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
 | P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
 | P2.3 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. | [최종 평가](plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) |
-| P2.4 | P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. | [최종](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
-| P3.1 | P3.1 IN_PROGRESS 1/5 / 체크 2-E exact CI 52182556826 SUCCESS(36/36), 체크 2-F D-P31-06 기존 설치 marker 관측 정정(9+4+10 local PASS, 제출 CI 대기). G7/복원/공개 upstream UNKNOWN 유지. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 체크 2-G 기존 preflight 관측 실패·UNKNOWN 및 actual caller 결합. | [착수](plans/P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md) |
+| P2.4 | DONE 5/5 source-only, PR #17 MERGED/CI SUCCESS; 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN | [최종 평가](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
+| P3/P3.1 | 원격 #18 Draft 1/5, 미통합; actual durable authority BLOCKED, GOV-05 선행 게이트 | [계획](plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md) |
+| GOV-03 | 정책 DONE, #19 MERGED/CI SUCCESS | [융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md) |
+| GOV-04 | 문서 감사 DONE, #20 MERGED (PR CI 36/36) | [감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md) |
+| GOV-05 | TODO, 실제 원 요구/코드 융합 정식 재평가 | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
 | P3.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
+
+## 이전 시점의 관측 기록(역사, 현재 업무 아님)
 
 2026-12-19 최신: P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 head `3dabd44f1915f3802c4427c09845b5f2086f40b9` / [PR CI 50480457305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480457305) SUCCESS; develop `63c20c902e263d1190c127bb3590768b971745fa`, tree `cd740e817e6c65edf1fd340e0e1644928c4f2f43`, [push CI 50480555464](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50480555464) SUCCESS, policy job 155761491853. 실제 checkout/tree/base exact; 필수 검사·31 integration methods·HARNESS CLI 2/2 (4 assertions, 12 spy/0 attempts) SUCCESS. P2.1 READY/IN_PROGRESS 0/5, 신규 구현·관측·시험 NOT_RUN; P9 NOT_RUN, 전체 CPU SKIPPED_BY_POLICY, 운영 NOT_CERTIFIED. [전환 평가](plans/P2-resources/P1-TO-P2-READINESS.md).
 
@@ -60,4 +65,4 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 
 2026-12-28 GOV-03: [융합 수용 규약](workflow/PHASE-FUSION-ACCEPTANCE.md), [P1/P2 초기 재점검](audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md). 기존 P1/P2 소스 수용 DONE 및 PR 이력 보존; 융합 수용은 CHANGE_REQUIRED(정식 요구별 재평가 미완료). P3.1 #18 Draft / head b5bfe23836cee8c68bff5e0b6b0a07d1c522f7ac, CI 52183284187 SUCCESS, 선행 #17 통합. GOV-03 정책 산출물 DONE, PR 통합 별도. 영향을 받는 P3 구현 READY는 보완 책임·해소 조건 확인 이후; 실제 운영 NOT_CERTIFIED.
 
-2026-12-28 동기화 근거: GOV-03 PR #19 MERGED, head `85b74129b70d4933e5c0d915f5db5d747c9278f0` / [PR CI 52186659425](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52186659425) SUCCESS(36/36, 선택 2 SKIPPED), develop `fc073a65dca0e03c231d900e782096a30a7e209e` / tree `e19c9174d8530a89dfef56e566c64858cceeabeb` exact, [push CI 52187026457](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52187026457) 진행 중(관측 시점). 기존 #18 Draft head b5bfe23836cee8c68bff5e0b6b0a07d1c522f7ac / CI 52183284187 SUCCESS(36/36)에 정책 동기화 준비(2개 P2 문서 양쪽 이력 보존, 변경 Markdown only, local policy/layout/문서 PASS). 기존 P3.1 1/5 및 2-F 증거 유지, [P1/P2 융합 초기 재점검](audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md) CHANGE_REQUIRED; 기존 #18에서 정식 재평가 및 영향받는 제품 구현 READY 게이트 확인. 새 #18 head/CI는 원격에서 별도 확인.
+[활성 #18 동기화 이전 원문](IMPLEMENTATION-STATUS-HISTORY-GOV-03-P3.1.md) — 역사 기록; 최신 실행 위치가 아니다.

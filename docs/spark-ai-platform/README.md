@@ -2,7 +2,7 @@
 
 [원본·참고 코드 재사용·ADAPT 규약](workflow/REFERENCE-REUSE-STANDARD.md) — 확장 포함 모든 Task의 필수 개발 판단.
 
-상태: P0 DONE / P1.1~1.3 DONE·PR #10~12 MERGED / P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED/TEST_DEFERRED·PR #13 MERGED·통합 CI SUCCESS / P2.1 DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED·PR #14 MERGED·통합 CI SUCCESS / P2.2 IN_PROGRESS 2/5 (체크 3 원본 연결 CHANGE_REQUIRED) / P9 NOT_RUN·운영 NOT_CERTIFIED (2026-12-20). [P1 종료 평가](audits/P1-CLOSURE.md), [CURRENT](workflow/CURRENT.md) 및 실제 원격 PR 기준. 이전 P1.2 5R/5B-1 FAIL 및 수정 이력은 [P1.2 최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md)에 보존.
+최신 작업 상태는 [CURRENT](workflow/CURRENT.md), [정식 Task](../../task.md), [실제 구현 상태](IMPLEMENTATION-STATUS.md) 및 원격 PR을 기준으로 한다. P1/P2 소스 수용 이력과 융합 수용 CHANGE_REQUIRED를 구분한다. [전체 영구 문서 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md); 기존 상태 요약의 [고정 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/README.md) 보존.
 
 이 디렉터리는 Alzeo 기반 확장 프로젝트의 규범 문서다. Alzeo 기존 코드 및 기능이 개발 출발점이며 Spark Studio/Orchestration Stack은 선택적 참고·통합 대상이다. 루트 README와 기존 docs의 계승 자료, 기존 동작 및 저작권 고지를 보존한다. [원본 계승 우선 절차](workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](plans/P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)를 따른다. 원본 기능 설명은 신규 플랫폼 검증 완료를 뜻하지 않는다.
 
@@ -22,7 +22,7 @@
 | [Resource](contracts/RESOURCE.md), [Gateway](contracts/GATEWAY.md), [Orchestration](contracts/ORCHESTRATION.md) | 운영 계약 초안 |
 | [Integration matrix](INTEGRATION-MATRIX.md) | 원본 기능별 통합 계획 |
 
-규범 문서 간 충돌 시 운영 안전성 및 명시적 승인 경계가 우선한다. 변경 시 관련 계약·상태·인수인계를 같은 커밋에 갱신한다.
+규범 문서 간 충돌 시 운영 안전성 및 명시적 승인 경계가 우선한다. 최신 [권리 게이트](audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md), [패치 우선](workflow/REFERENCE-REUSE-STANDARD.md), [P9 이관 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md)이 초기 제안/역사 기록보다 우선한다. 기존 요구와 권리·실패를 삭제하거나 축소하지 않는다. 변경 시 관련 계약·상태·인수인계를 같은 커밋에 갱신한다.
 
 ## Agent-independent workflow
 Start at [AGENTS.md](../../AGENTS.md), [agent.md](../../agent.md), [rules.md](../../rules.md), [task.md](../../task.md), [CURRENT](workflow/CURRENT.md) and [implementation plans](plans/README.md). [Session log](workflow/SESSION-LOG.md) records evidence.

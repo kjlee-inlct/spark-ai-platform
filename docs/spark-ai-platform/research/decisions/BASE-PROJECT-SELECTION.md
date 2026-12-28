@@ -1,5 +1,7 @@
 # D-01 - Alzeo 기반 선정 근거
 
+**최신 실행 해석(GOV-04):** 아래 초기 제안/비교표는 HISTORICAL_REVIEW 또는 목표 설계 이력. [ADR-0001](../../adr/ADR-0001-ALZEO-BASE.md), [원본·참고 재사용](../../workflow/REFERENCE-REUSE-STANDARD.md), [Phase 융합 수용](../../workflow/PHASE-FUSION-ACCEPTANCE.md), [G1~G8](../../audits/EXTERNAL-SOURCE-AUDIT-P0.5-7.md), [P9 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md)이 우선한다. 독립 저장소는 Alzeo 누적 패치 기반이며 greenfield 또는 F04/R09 독립 구현 강제를 뜻하지 않는다. 참조 원문/권리/실제 caller를 우선; R-03 G7 차단 유지. 초기 P8 실기/운영 수용 표현은 P8 준비와 별도 승인 P9 실제 실행으로 구분한다. 원래 F/Task/시험/표는 보존.
+
 - 상태: ACTIVE (초기 비교 기록 복원; 외부 소스 재감사 미완료)
 - 관련 Task: P0.6
 - 복원 기준: 2026-12-12, 최초 프로젝트 선정 대화의 보존된 분석 기록. 정확한 당시 외부 revision/줄 범위가 없는 내용은 HISTORICAL_REVIEW로 한정한다. 신규 실행 시험 NOT_RUN, 운영 NOT_CERTIFIED.

@@ -10,19 +10,19 @@
 
 ## 2. 9축 누적 평가 (전 Phase 공통)
 
-[최초 정성 비교 C-02](../research/comparisons/FEATURE-COMPARISON.md)의 원 점수는 HISTORICAL_REVIEW이며 객관적 측정·현재 지원 점수·5점 달성 의무가 아니다. 아래는 기존 [통합 매트릭스](../INTEGRATION-MATRIX.md) 및 로드맵을 따라 검토할 축/강점/책임 Phase의 안내이다. 개별 기능의 책임/수용 기준은 고정된 D-02, 계약, 원 계획·승인된 변경이 우선한다. 새 Phase나 기능 범위를 자동 추가하지 않는다.
+[최초 정성 비교 C-02](../research/comparisons/FEATURE-COMPARISON.md)의 원 점수는 HISTORICAL_REVIEW이며 객관적 측정·현재 지원 점수·5점 달성 의무가 아니다. 아래는 기존 [통합 매트릭스](../INTEGRATION-MATRIX.md) 및 로드맵을 따라 검토할 축/강점/책임 Phase의 안내이다. 개별 기능의 책임/수용 기준은 고정된 D-02, 계약, 원 계획·승인된 변경이 우선한다. 새 Phase나 기능 범위를 자동 추가하지 않는다. 축의 F ID는 [D-02](../research/decisions/FEATURE-ADOPTION-MATRIX.md)의 관련 추적 안내이며 1:N 대응, due는 실제 원 요구가 기준이다. P9는 전체 축을 재검증하고 P0는 계획·보존/권리만 수용한다.
 
 | 축 | 주된 원본 강점 및 융합 방향 | 기존 책임 Phase (검토 연결) |
 |---|---|---|
-| 자동 전환 | Orchestration 요청 기반 전환·admission·queue·pin·TTL + Alzeo 단일 native lifecycle | P3/P4 |
-| API 통합 | Orchestration routing + Alzeo native API 보호·일관된 endpoint | P4 |
-| 레시피 | Studio Forge/registry + Orchestration SparkRun 등 참조 + Alzeo Lane/pin | P1/P5 |
-| 오류 분석 | Studio doctor/Auto-Fix + Alzeo 진단·안전한 복구 | P2/P6/P7/P8 |
-| 최적화 | Studio 벤치/optimizer + Orchestration adaptive 정책 및 Alzeo 실제 조건 | P2/P6 |
-| GB10 운영 | Alzeo preflight/ATS/PLE/Lane + 참조 자원·orchestration 보강 | P1/P2/P3/P8 |
-| 재현성 | Alzeo pin/설치·증거 + recipe digest/registry/동일 workload | P1/P5/P6/P8 |
-| 보안 | Alzeo auth/소유권/보호 + 안전한 격리·실행·gateway | P0/P3/P4/P6/P7/P8 |
-| Flash-Next | Alzeo 기존 Lane/모델 pin/ATS·PLE와 관련 참조 성능·지원 | P1/P2/P6/P8 |
+| 자동 전환 (F03/F04/F06) | Orchestration 요청 기반 전환·admission·queue·pin·TTL + Alzeo 단일 native lifecycle | P3/P4 |
+| API 통합 (F05/F06) | Orchestration routing + Alzeo native API 보호·일관된 endpoint | P4 |
+| 레시피 (F01/F07) | Studio Forge/registry + Orchestration SparkRun 등 참조 + Alzeo Lane/pin | P1/P5 |
+| 오류 분석 (F03/F09/F10/F11) | Studio doctor/Auto-Fix + Alzeo 진단·안전한 복구 | P2/P6/P7/P8 |
+| 최적화 (F02/F08/F09) | Studio 벤치/optimizer + Orchestration adaptive 정책 및 Alzeo 실제 조건 | P2/P6 |
+| GB10 운영 (F01/F02/F03/F04/F11/F12) | Alzeo preflight/ATS/PLE/Lane + 참조 자원·orchestration 보강 | P1/P2/P3/P8 |
+| 재현성 (F01/F07/F08/F12) | Alzeo pin/설치·증거 + recipe digest/registry/동일 workload | P1/P5/P6/P8 |
+| 보안 (F03/F04/F05/F09/F10/F11/F12) | Alzeo auth/소유권/보호 + 안전한 격리·실행·gateway | P0/P3/P4/P6/P7/P8 |
+| Flash-Next (F01/F02/F08) | Alzeo 기존 Lane/모델 pin/ATS·PLE와 관련 참조 성능·지원 | P1/P2/P6/P8 |
 
 P0는 계획·기준선·권리/채택 추적의 수용, P1~P8은 해당 계획의 실제 제품 소스 기능 수용 및 범위에 맞는 필수 최소 검증, P9는 전체 축의 통합 실제 시험·성능·실기·운영 수용(별도 승인)으로 구분한다. 매 Phase에 9축 전부 구현/실기 시험을 요구하지 않는다. 해당 Phase에서 예정된 도입과 이전 Phase 보존 여부를 평가하고 아직 예정되지 않은 축은 NOT_DUE로 표시한다.
 

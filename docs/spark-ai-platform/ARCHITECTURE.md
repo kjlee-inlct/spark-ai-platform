@@ -1,5 +1,7 @@
 # Target architecture (proposal, not implemented)
 
+설계 목표 그림은 책임 및 호환 경계이며 패키지/새 관리자를 그대로 구축하라는 지시가 아니다. [Alzeo 누적 패치 및 참조 코드 우선](workflow/REFERENCE-REUSE-STANDARD.md), [세 프로젝트 융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md), [ADR-0001](adr/ADR-0001-ALZEO-BASE.md) 및 실제 caller/권리/기존 회귀가 적용된다. 원래 목표 기능의 차이는 제거하지 않는다.
+
 ```text
 Clients / SDKs / OpenWebUI / Pi
              |

@@ -1,5 +1,7 @@
 # P2.3 — PLE·ATS·Storage 및 예약/반환 계약
 
+**GOV-04 원격 관측 기준:** PR #16 MERGED (5/5 원본 패치 범위, PS/RL 48 BLOCKED). [CURRENT](../../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 상태 DONE 5/5 (원본 누적 패치 SOURCE_VERIFIED + TEST_DEFERRED, 48 BLOCKED; PR #16 통합 확인 대기) (SOURCE_ONLY, [체크 1 원문 비교](CHECK-1-INPUT-REVIEW.md)); 기존 P0.8-5.2 부분 C 계획. 입력 fea588cb464715d84bc16ccf06b8de503136545e / platform-ci 49682165571 SUCCESS. 선행 P2.2 SOURCE_VERIFIED/이관 기록/실제 통합 CI, P2.1 관측 계약. 예약 branch feat/p2.3-ple-storage, PR [P2.3] feat: PLE·ATS·저장 공간, base develop. PR #16 Draft 실제 생성; 체크 1 완료, 제품/fixture/실기 NOT_RUN. 체크 2-A [원본 PLE 경로·교체 pin 최소 패치](CHECK-2-ORIGINAL-PLE-PATCH.md) 46/46 PASS; [체크 2-B snapshot/shared scope](CHECK-2-B-PLE-SNAPSHOT-SCOPE.md) 56/56 PASS; [2-C writer](CHECK-2-C-PLE-WRITER-BOUNDARY.md) 62/62 PASS; [2-D ATS·pin·관측](CHECK-2-D-PLE-CAPABILITY-AND-PIN.md) 141 PASS/2 XFAIL, D-P23-08 caller 복구 이력; 신규 처분은 아래 참조, 체크 1~5 원본 소스 한정 수용 완료, [범위 처분](SOURCE-SCOPE-DISPOSITION.md) 및 [최종 평가](FINAL-EVALUATION.md), CI 실패/원복 근거 2-D 정정 참조.
 
 ## 1. 목적·범위·입력

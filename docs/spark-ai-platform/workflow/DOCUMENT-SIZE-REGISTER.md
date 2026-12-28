@@ -140,3 +140,5 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-27 P2.3 [수용 범위 처분](../plans/P2-resources/P2.3-ple-storage/SOURCE-SCOPE-DISPOSITION.md), [최종 평가](../plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) 상세 분리 및 상위 요약 갱신, 기존 역사 증거 보존.
 
 2026-12-28 GOV-03: 신규 [융합 수용 규약](PHASE-FUSION-ACCEPTANCE.md)과 [P1/P2 초기 재점검](../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)에 상세 분리. 변경 기존 대형 문서 task.md 19,219 B, AUTONOMOUS-DEVELOPMENT.md 18,438 B는 정식 체크리스트/공통 평가 표에 짧은 링크만 추가, 안정 경로와 과거 원문 유지하며 별도 분할 검토 대상. 본 Task에서 기존 대형 문서 전체 재작성하지 않음.
+
+2026-12-28 GOV-04 전수 조사: 입력 P3.1 플랫폼/Agent Markdown 584개 중 16 KiB 이상 34개, 32 KiB 이상 1개(RISK-REGISTER 40,405 B). 88 stable rows/헤더 유지, [상세 이력](../audits/RISK-REGISTER-HISTORY-01.md) 분리 및 exact 재결합 확인. 기존 대형 ID/이력/계약 문서에 대해 단계적 검토 유지; 16 KiB 이상은 검토 기준, 무조건 분할/삭제 아님. [감사](../audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md).

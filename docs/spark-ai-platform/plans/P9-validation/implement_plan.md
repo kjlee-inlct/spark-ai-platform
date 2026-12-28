@@ -39,3 +39,6 @@ P1~P8에서 보존·이관한 모든 원 시험 조건을 최종 통합 HEAD에 
 2026-12-26 P2.3 [PS/RL 예비 인계](../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md): 13/13 기존 원 그룹 primary route 유지, variant manifest/authority 미확정, 5 XFAIL 및 BLOCKED 원 상태 유지. P9 TODO/NOT_RUN.
 
 2026-12-27 [P2.3 체크 5-A](../P2-resources/P2.3-ple-storage/CHECK-5-PS-RL-TRANSFER.md) [PS/RL 인덱스](../../../../tests/manifest/p9/p2.3-ps-rl-transfer.json): 13/77 의미 변형(43 P9.1/34 P9.2, 29 TEST_DEFERRED/48 BLOCKED), 역사 56 blob/67 representative method refs; 정적 7+대표 67 PASS, exact CI 대기. 원 572 그룹 및 P9 자체 134 불변. 전체 P9 NOT_RUN, 실제 FS/reader 및 P2.2/P3 authority와 RL 차단 유지. P2.3 3/5, 체크 4/5 미완료.
+
+## Phase 융합 수용 직접 연결 (GOV-04)
+마지막 수용 P9.6에서 [필수 융합 수용](../../workflow/PHASE-FUSION-ACCEPTANCE.md)을 적용한다. 당초 due 요구별 원본/참조 소스·실제 제품 caller·권리/검증·차이와 9축 누적 판정, 미달의 책임·해소 조건을 기존 종료 기록에 추가한다. 해당 Phase의 기존 계획·체크·시험 ID 및 P9/별도 승인 유지. 원래 후속 Phase 요구는 NOT_DUE로 구분하며 일반 Task Merge와 융합 PASS를 분리한다. 이 문서 연결 자체로 실제 수용/READY 아님.
