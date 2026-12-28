@@ -1,8 +1,12 @@
+2026-12-28 GOV-05 체크 5: [#18 P3 인계](plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), 5/5 문서 산출물 완료/PR 통합 전. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO, P3.1 독립 2-G 가능·영향 구현 READY 보류. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
+2026-12-28 GOV-05 체크 4: [9축·정정 책임](plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md). P1/P2 8 child 중 source test asset 2 보존, 제품 due 6 CHANGE_REQUIRED·일부 BLOCKED. 신규 P1.5/P2.5/P2.6 TODO 계획·branch 예약 등록, ref/PR 미생성. 기존 P1/P2 source DONE 유지; Phase 융합 미달, P3 영향 READY 보류. 체크 2 CI 52203693645 SUCCESS, 체크 3 CI 최신 확인 필요, 이번 문서 head CI 별도. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
 # Implementation status — 최신 요약
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 TODO. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
+최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 체크 3/5 진행. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -20,8 +24,8 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P2.4 | DONE 5/5 source-only, PR #17 MERGED/CI SUCCESS; 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN | [최종 평가](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
 | P3/P3.1 | 원격 #18 Draft 1/5, 미통합; actual durable authority BLOCKED, GOV-05 선행 게이트 | [계획](plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md) |
 | GOV-03 | 정책 DONE, #19 MERGED/CI SUCCESS | [융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md) |
-| GOV-04 | 문서 감사 DONE(실제 통합 확인 별도) | [감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md) |
-| GOV-05 | TODO, 실제 원 요구/코드 융합 정식 재평가 | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
+| GOV-04 | 문서 감사 DONE, #20 MERGED (PR/push CI 36/36) | [감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md) |
+| GOV-05 | IN_PROGRESS 3/5; P1/P2 due CHANGE_REQUIRED·부분 BLOCKED, 9축/정정 책임 판정 미완료 | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
 | P3.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
