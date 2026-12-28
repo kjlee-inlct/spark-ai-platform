@@ -45,3 +45,5 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 GOV-05 CI 결함 정정: 체크 4 head efb102494016783f293349429e00e037f0de4b29 CI 52235128689 및 체크 5 head 10f3ebe6b55a2a59cc201aae0f49a9ebd126dfd9 CI 52235360086의 필수 '문서 및 경로 일관성' FAIL. 원인은 task.md 신규 P1.5 의존성을 Task ID가 아닌 `GOV-05 통합`으로 기록한 것. `GOV-05`로 바로잡음. 최종 head CI 재검증 전 PASS 금지.
 
 2026-12-28 P1.5 착수: GOV-05 #21 MERGED(develop 7392e2b26fab86177f0054b290cc093ee76ecbee, PR CI 52235490316/push 52235839164 SUCCESS). #18 Draft 독립 source review만 계속 허용, P1.5→P2.5→P2.6이 P3 의존 구현의 선행. 예외적으로 차단 해소용 P1.5 branch를 병행 생성, 동일 파일/권한 충돌 사전 검토. [첫 native reader 패치](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md)와 회귀/CI step 제출, 0/5 유지. 이번 head CI/local 시험 별도, 실제 GB10 NOT_RUN.
+
+2026-12-28 P1.5 첫 head 93c2793b741f84b716ca8114e43708c4d92bab5c CI 52237984386 policy FAIL: `task.md`의 상태 칸 `IN_PROGRESS 0/5`가 정확한 Task 상태 토큰이 아님. 상태를 `IN_PROGRESS`로 정정하고 0/5는 설명으로 이동. 새 head CI 확인 전 변경 관련 시험 PASS 금지.

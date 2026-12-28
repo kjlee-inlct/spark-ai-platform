@@ -1,6 +1,6 @@
 # P1.5 착수 — P1/P2 융합 보완
 
-2026-12-28 KST: GOV-05 #21 MERGED, develop `7392e2b26fab86177f0054b290cc093ee76ecbee` / PR CI 52235490316 SUCCESS 36/36 / push CI 52235839164 SUCCESS. 현재 `feat/p1.5-native-fusion` (develop에서 생성), P1.5 0/5. [native reader 정정](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md)은 custom JSON 모호성만 해소하는 첫 제품 패치이며 RC/EA/LG 제품 연결은 미완료, 이번 head CI 별도 확인. 다음 native 레시피 형식/identity·manifest 경계와 실제 caller 비교. #18 P3.1 Draft head `2b26b2fcfeef1ad6c701792f725d0aeb08b33587` / CI 52236980469 SUCCESS 37/37, 1/5; 영향 제품 구현 READY 보류, 독립 검토 가능. P1.5→P2.5→P2.6 수용 뒤 P3.1 의존 구현 재판정. R-03 G7, P2 D1~D5 HOLD, 39/235·P9 NOT_RUN/운영 NOT_CERTIFIED 유지.
+2026-12-28 KST: GOV-05 #21 MERGED, develop `7392e2b26fab86177f0054b290cc093ee76ecbee` / PR CI 52235490316 SUCCESS 36/36 / push CI 52235839164 SUCCESS. 현재 `feat/p1.5-native-fusion` (develop에서 생성), P1.5 0/5. [native reader 정정](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md)은 custom JSON 모호성만 해소하는 첫 제품 패치이며 RC/EA/LG 제품 연결은 미완료, 첫 head 93c2793b741f84b716ca8114e43708c4d92bab5c CI 52237984386 Task 상태 형식 FAIL, 새 head 재검증 전 PASS 금지. 다음 native 레시피 형식/identity·manifest 경계와 실제 caller 비교. #18 P3.1 Draft head `2b26b2fcfeef1ad6c701792f725d0aeb08b33587` / CI 52236980469 SUCCESS 37/37, 1/5; 영향 제품 구현 READY 보류, 독립 검토 가능. P1.5→P2.5→P2.6 수용 뒤 P3.1 의존 구현 재판정. R-03 G7, P2 D1~D5 HOLD, 39/235·P9 NOT_RUN/운영 NOT_CERTIFIED 유지.
 
 # 현재 작업 재개 위치
 
