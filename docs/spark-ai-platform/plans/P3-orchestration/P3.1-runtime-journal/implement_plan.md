@@ -85,3 +85,7 @@ P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/e
 - [ ] [P1/P2 초기 재점검](../../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)의 당초 due 요구·실제 참조 코드/제품 caller·권리·시험·미달을 [융합 수용 규약](../../../workflow/PHASE-FUSION-ACCEPTANCE.md)에 따라 정식 재평가, 필요한 별도 정정/책임 배치와 해소 조건 기록. 영향받는 다음 제품 구현 READY 전에 관련 미달 해소 또는 승인된 책임 재배치 확인. 기존 P3.1 작업 이력·HOLD 및 독립 source review 보존.
 
 GOV-04 책임 보강: [GOV-05 정식 P1/P2 융합 재평가](../../GOV-05-p1-p2-fusion-review/implement_plan.md)에서 요구별 원장/처분을 담당한다. 기존 P3.1 보조 체크는 해당 결과 및 영향받는 구현 READY 확인에 유지한다. 독립 2-G 관측 검토 및 기존 #18 이력 보존.
+
+## 체크 2-G 수동 GPU 관측 실패 차단 (2026-12-28 KST)
+
+[실제 caller 및 D-P31-07](CHECK-2-G-PREFLIGHT-UNKNOWN.md): systemd preflight의 fail-closed guard와 달리 manual `run.sh`의 nvidia-smi rc 무시는 빈 관측으로 시작 허용. 국소 fail-closed/timeout 및 fake smi·docker 관련 회귀 추가, 경량 CI에 시험 등록. P1/P2 실제 소비/authority 융합은 계속 BLOCKED; 체크 2 전체 및 Task 1/5 유지. 이번 head CI 별도 확인.

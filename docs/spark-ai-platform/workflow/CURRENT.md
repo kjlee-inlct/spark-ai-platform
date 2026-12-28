@@ -1,6 +1,6 @@
 # P3.1 재개 — GOV-05 통합 인계
 
-2026-12-28 KST: GOV-05 [#21](https://github.com/kjlee-inlct/spark-ai-platform/pull/21) MERGED, develop `7392e2b26fab86177f0054b290cc093ee76ecbee`, 최종 PR head `4935845b9e533163dc7a83bf8aae13cf182e4554` / [CI 52235490316](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52235490316) SUCCESS 36/36. develop push CI 52235839164 완료 결과는 원격 확인. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, [P1.5/P2.5/P2.6 정정](../plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md) TODO. #18 Draft P3.1 1/5, 다음 **독립 2-G 기존 preflight 실패/UNKNOWN·actual caller 검토**. 영향 durable authority/예약 구현 READY 보류. 이 branch의 동기화 merge head 및 CI는 제출 후 원격 확인.
+2026-12-28 KST: GOV-05 [#21](https://github.com/kjlee-inlct/spark-ai-platform/pull/21) MERGED, develop `7392e2b26fab86177f0054b290cc093ee76ecbee`, 최종 PR head `4935845b9e533163dc7a83bf8aae13cf182e4554` / [CI 52235490316](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52235490316) SUCCESS 36/36. develop push CI 52235839164 완료 결과는 원격 확인. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, [P1.5/P2.5/P2.6 정정](../plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md) TODO. #18 Draft P3.1 1/5, 독립 2-G의 [D-P31-07 수동 GPU 조회 실패 차단](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-G-PREFLIGHT-UNKNOWN.md) 제출, 정확 head CI 확인 후 다음 독립 source review. 영향 durable authority/예약 구현 READY 보류. 이 branch의 동기화 merge head 및 CI는 제출 후 원격 확인.
 
 # 현재 작업 재개 위치
 

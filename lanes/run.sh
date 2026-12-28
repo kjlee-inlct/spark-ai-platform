@@ -129,7 +129,7 @@ done
 if ss -tlnH 2>/dev/null | awk '{print $4}' | grep -q ":$PORT\$"; then
   die "port $PORT is already in use (ss -tlnp | grep :$PORT). Free it or run: PORT=<other> ./lanes/run.sh"
 fi
-GPU_APPS="$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null || true)"
+GPU_APPS="$(timeout -k 2 10 nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null)" || die "the GPU process query failed or timed out; refusing to start without a reliable GPU observation"
 [ -z "$GPU_APPS" ] || die "the GPU is busy. This config needs the machine to itself (unified memory):
 $GPU_APPS"
 

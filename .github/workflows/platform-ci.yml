@@ -73,6 +73,8 @@ jobs:
         run: |
           TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_run_mark.py TheCockpit
           TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_cockpit_boot_watch dashboard.tests.test_cockpit_collectors.ABootLandsUnderTheCheckpointItBooted dashboard.tests.test_cockpit_gpu_clock.TheClockIsReadWithThePowerAndTheTemperature dashboard.tests.test_cockpit_one_engine_gate dashboard.tests.test_cockpit_jobs.ItsTwoJournalsAreBounded -v
+      - name: 수동 Lane GPU 관측 실패 차단 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_run_engine_bind.py -v
       - name: 원본 기동 전 GPU 회수 검사 회귀시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_engine_preflight.py -k WhatBlocksAStart -k TheEngineOfALaneBeside -k TheCockpitReadsWhatItWrites -v
       - name: 원본 Proxy Pool 및 Window 관측 경계 회귀시험
