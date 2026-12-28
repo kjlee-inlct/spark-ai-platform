@@ -75,6 +75,14 @@ class TheEngineBind(unittest.TestCase):
         self.assertEqual(self.host_of(argv), "127.0.0.1")
         self.assertIn("127.0.0.1:30000, with no proxy in front", r.stdout)
 
+    def test_gpu_query_failure_never_starts_a_container(self):
+        (self.bin / "nvidia-smi").write_text("#!/bin/sh\nexit 9\n")
+        r, argv = self.run_sh()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("GPU process query failed or timed out", r.stdout + r.stderr)
+        self.assertEqual(argv, [])
+        self.assertNotIn("Starting in the foreground", r.stdout)
+
     def test_engine_bind_opens_it(self):
         r, argv = self.run_sh(ENGINE_BIND="0.0.0.0")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

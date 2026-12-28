@@ -235,11 +235,22 @@ def install_running():
     live = []
     for f in CONFIG_DIR.glob("install-running.*.json"):
         try:
-            mark = json.loads(f.read_text())
-            stat = (Path("/proc") / str(int(mark["pid"])) / "stat").read_text()
-            if stat[stat.rindex(")") + 2:].split()[19] == str(mark["start"]):
-                live.append({"started": int(mark["started"]), "to": mark.get("to")})
-        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            mark = json.loads(f.read_text(encoding="utf-8"))
+            if not isinstance(mark, dict):
+                continue
+            pid, started, start, to = mark.get("pid"), mark.get("started"), mark.get("start"), mark.get("to")
+            # Match run_mark's filename and types before looking at /proc. A
+            # damaged marker is not positive evidence of an installer running.
+            if (type(pid) is not int or not 0 < pid < 2**31
+                    or f.name != f"install-running.{pid}.json"
+                    or type(started) is not int or started <= 0
+                    or not isinstance(start, str)
+                    or (to is not None and not isinstance(to, str))):
+                continue
+            stat = (Path("/proc") / str(pid) / "stat").read_text()
+            if stat[stat.rindex(")") + 2:].split()[19] == start:
+                live.append({"started": started, "to": to})
+        except (OSError, ValueError, KeyError, IndexError, TypeError, RecursionError):
             continue
     return min(live, key=lambda r: r["started"]) if live else None
 
@@ -420,9 +431,22 @@ def append_journal(path: Path, entry: dict, bound: int):
                 os.replace(path, path.with_name(path.name + ".1"))
         except OSError:
             pass
+        # A process can have died in the middle of its last JSON line.
+        # Separate the next complete record so it is not lost with that tail.
+        # Reading is best effort too: a failed read must not prevent appending.
+        separator = ""
+        try:
+            with open(path, "rb") as f:
+                f.seek(0, os.SEEK_END)
+                if f.tell():
+                    f.seek(-1, os.SEEK_END)
+                    if f.read(1) != b"\n":
+                        separator = "\n"
+        except OSError:
+            pass
         try:
             with open(path, "a") as f:
-                f.write(line)
+                f.write(separator + line)
         except OSError:
             pass
 
@@ -436,19 +460,29 @@ def add_event(kind: str, msg: str):
 
 
 def load_events():
-    lines: list[str] = []
+    lines: list[bytes] = []
     for name in (EVENTS_FILE_NAME, EVENTS_FILE_NAME + ".1"):     # the one before, when this one has just begun
         try:
             if len(lines) < 100:
-                lines = (CONFIG_DIR / name).read_text().splitlines()[len(lines) - 100:] + lines
+                lines = (CONFIG_DIR / name).read_bytes().splitlines()[len(lines) - 100:] + lines
         except OSError:
             pass
     with EVENTS_LOCK:
         for ln in lines:
+            # A damaged line must not prevent the cockpit from starting or
+            # put an invalid event into the timeline. Keep the other lines.
             try:
-                EVENTS.append(json.loads(ln))
-            except json.JSONDecodeError:
-                pass
+                event = json.loads(ln.decode("utf-8"))
+                if not isinstance(event, dict):
+                    continue
+                ts = event.get("ts")
+                if (type(ts) not in (int, float) or not math.isfinite(ts)
+                        or not isinstance(event.get("kind"), str)
+                        or not isinstance(event.get("msg"), str)):
+                    continue
+            except (ValueError, OverflowError, RecursionError):
+                continue
+            EVENTS.append(event)
 
 
 def load_history() -> dict:
@@ -4418,12 +4452,24 @@ def collect_lifecycle():
         configured = unit_target(unit)
         target = configured.get("target")
         enter_now = d.get("ActiveEnterTimestampMonotonic", "0")
+        valid_enter = (len(enter_now) <= 20 and enter_now.isascii()
+                       and enter_now.isdecimal() and 0 < int(enter_now) < 2**64)
+        invocation = d.get("InvocationID", "")
         with LIFE_LOCK:
             booted_on = LIFE.setdefault("boot_target", {})
-            seen_enter = LIFE["enter"].get(unit)
-            if seen_enter is None or (enter_now != seen_enter and enter_now != "0"):
-                booted_on[unit] = target        # a new activation, or the first one this cockpit sees
-            booted = booted_on.get(unit) or target
+            prior_boot = booted_on.get(unit)
+            new_boot = valid_enter and (prior_boot is None or prior_boot[0] != enter_now
+                                       or (invocation and prior_boot[1] and invocation != prior_boot[1]))
+            if new_boot:
+                booted_on[unit] = (enter_now, invocation, target)
+            elif valid_enter and invocation and not prior_boot[1]:
+                # A later ID can identify the same timestamp, but cannot change its
+                # original target. A missing ID does not erase one already seen.
+                booted_on[unit] = (enter_now, invocation, prior_boot[2])
+            # A missing target at first observation stays unknown for this activation.
+            # A missing timestamp neither replaces the cached attribution nor proves it
+            # for this sample. LIFE.enter below still exposes the latest raw observation.
+            booted = booted_on[unit][2] if valid_enter else None
         boot = {"stage": None, "fired_up": False, "done": []}
         if is_image:
             st, boot, running = image_engine_state(
@@ -4682,7 +4728,7 @@ def collect_lifecycle():
                                     preflight=preflight_said(unit, d.get("InvocationID", "")))
         elapsed = None
         try:
-            mono_us = int(d.get("ActiveEnterTimestampMonotonic", "0"))
+            mono_us = int(enter_now) if valid_enter else 0
             if mono_us > 0 and active == "active":
                 elapsed = max(0.0, monotonic_now() - mono_us / 1e6)
         except ValueError:
@@ -4701,8 +4747,7 @@ def collect_lifecycle():
         with LIFE_LOCK:
             prev_enter = LIFE["enter"].get(unit)
             LIFE["enter"][unit] = enter_key
-            if prev_enter is not None and enter_key != prev_enter \
-                    and enter_key != "0":
+            if prev_enter is not None and new_boot:
                 LIFE["witnessed"][unit] = True
                 # a new life: nothing from the previous one may count against it
                 CANARY.update(fails=0, last_err="")
@@ -4711,8 +4756,8 @@ def collect_lifecycle():
                 READY_SINCE.pop(unit, None)
             witnessed = LIFE["witnessed"].get(unit, False)
         eta, usual = lc.eta_for(history, unit, booted), lc.boot_usual(history, unit, booted)
-        # this activation's own name: its InvocationID, its enter timestamp where systemd gave none
-        life = d.get("InvocationID") or (enter_key if enter_key != "0" else "")
+        # this activation's own name: its InvocationID, its valid enter timestamp where systemd gave none
+        life = d.get("InvocationID") or (enter_key if valid_enter else "")
         starting = st["state"] in lc.TRANSITIONAL and st["state"] != "stopping"
         watch = None
         if starting and active == "active" and elapsed is not None:
@@ -9235,7 +9280,6 @@ def start_action(name: str, params: dict, origin: str = "ui", *, autofit_observa
             audit({"kind": "action_blocked", "action": name,
                    "params": clean, "reasons": reasons})
             return 409, {"error": "blocked", "reasons": reasons}
-        warnings = lc.warn_reasons(name, clean, states, proxy_port=PROXY_PORT)
     # one job at a time: the second click, the second tab, the autoheal, all wait
     if not JOB_LOCK.acquire(blocking=False):
         cur = JOBS.get(JOB_CURRENT["id"]) if JOB_CURRENT["id"] else None
@@ -9244,6 +9288,19 @@ def start_action(name: str, params: dict, origin: str = "ui", *, autofit_observa
                      "message": "another action is already running"
                                 + (f": {cur.action}" if cur else "") + "; wait for it to finish"}
     try:
+        # The previous job or the collector may have changed the observed state
+        # between the preliminary refusal and acquiring our job slot. Recheck
+        # with the slot held before constructing or publishing the next job.
+        if name in ("unit", "switch", "prepare"):
+            with LIFE_LOCK:
+                states = dict(LIFE.get("states", {}))
+            reasons = lc.blocked_reasons(name, clean, states)
+            if reasons:
+                audit({"kind": "action_blocked", "action": name,
+                       "params": clean, "reasons": reasons})
+                JOB_LOCK.release()
+                return 409, {"error": "blocked", "reasons": reasons}
+            warnings = lc.warn_reasons(name, clean, states, proxy_port=PROXY_PORT)
         argv = spec["argv"](clean) if spec["argv"] else None
         if origin == "autofit":
             if (name != "fit_opencode" or not autofit_observation

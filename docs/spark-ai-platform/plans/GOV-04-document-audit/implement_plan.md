@@ -10,3 +10,5 @@
 수용: 구조 검사 및 직접 검토한 활성 규범/계획과 현재 원격 상태 정합, 기존 원문/위험·권리·보류·실패 유지, 제품 diff 0. 전 외부 링크의 네트워크 접속 확인·개별 역사 검증 재실행·P1/P2 실제 기능 정식 재평가·P9/실기/운영 인증은 본 Task 아님. 필요 시 정상 revert PR.
 
 로컬 근거: [감사 검증](../../audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), 문서/경로 1543 PASS, 정책 10/10, layout 8/8, diff-check PASS, 위험/원문 재결합 및 63/63 Task/계획/index/map 일치. 변경 Markdown만.
+
+2026-12-28 GOV-04 PR #20 MERGED: head cb496709ed9feb5e641a385794f5c39e7041117a / [PR CI 52196901606](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52196901606) SUCCESS (policy 36/36, 선택 2 SKIPPED), develop d0b1391aabd830c91482d37587d340a46cd484ad / tree b14d5c8916c1d1be2ff7986b2393a5fc72cbefb9 exact, [push CI 52197308187](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52197308187) 진행 중(기록 시점). 기존 #18 head 1ed8fe57bbc6fa4ee6d6205084402b23911e89ca / CI 52187210532 SUCCESS(36/36) 기반으로 10개 Markdown 충돌을 양쪽 원문/정정 보존하여 해소. 제품 diff 0, 로컬 문서/정책·레이아웃 PASS. P3.1 기존 1/5, 2-F 증거 및 독립 2-G 후보 유지. GOV-05 정식 재평가 TODO, 영향 구현 READY 보류. 본 동기화 head 및 CI는 실제 원격 확인.

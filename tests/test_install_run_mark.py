@@ -198,6 +198,29 @@ class TheCockpit(unittest.TestCase):
         (self.cfg / "install-running.14.json").write_text(json.dumps([1, 2]))
         self.assertIsNone(self.cp.install_running())
 
+    def test_marker_filename_must_match_the_body_pid(self):
+        pid = os.getpid()
+        self.mark(pid, start_of(pid))
+        (self.cfg / f"install-running.{pid}.json").rename(self.cfg / f"install-running.{pid + 1}.json")
+        self.assertIsNone(self.cp.install_running())
+
+    def test_marker_pid_and_started_are_not_coerced(self):
+        pid = os.getpid()
+        f = self.cfg / f"install-running.{pid}.json"
+        for invalid in ({"pid": str(pid)}, {"pid": float(pid)}, {"started": True},
+                        {"started": float("inf")}, {"started": -1}, {"to": []}):
+            with self.subTest(invalid=invalid):
+                f.write_text(json.dumps({"pid": pid, "start": start_of(pid), "started": 1,
+                                         "to": "v9.8.7", **invalid}))
+                self.assertIsNone(self.cp.install_running())
+
+    def test_bad_utf8_and_nonfinite_marker_do_not_hide_the_live_one(self):
+        me, parent = os.getpid(), os.getppid()
+        self.mark(me, start_of(me))
+        self.mark(parent, start_of(parent), started=float("inf"))
+        (self.cfg / "install-running.12.json").write_bytes(b"\xff")
+        self.assertEqual(self.cp.install_running(), {"started": 1761040000, "to": "v9.8.7"})
+
     def test_of_two_runs_the_one_that_started_first(self):
         """Two live marks: this process's and its parent's, whatever their names sort to."""
         me, parent = os.getpid(), os.getppid()

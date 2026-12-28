@@ -101,6 +101,8 @@ class SourceReviewHoldTests(unittest.TestCase):
         source_3e = "c28e38eb0a298d7a69d1ccee364359d3e4616b4b"
         receipt_3e = "565562e3f4fc2ded01d053179b36895aa84e0fa5"
         source_3f = "33a3d5cb3a8fba81cad7d49d21b53616a5a3359e"
+        source_p31 = "f9db95dfb6c1ddd0679434a41b281c4d2dd35c61"
+        parent_p31 = "ef2e342d0f628268366c813b3b8dc50d0a794aae"
         profile = "tests/fixtures/p1/legacy/profile-pins.json"
         registry = "tests/fixtures/p1/legacy/lane-inventory.json"
         installer = "lanes/install-flash-local.sh"
@@ -130,18 +132,33 @@ class SourceReviewHoldTests(unittest.TestCase):
                 self.assertEqual(item["blob"], "392533e641cc49e04a7970b43ee2d03f89946a2a")
                 item["blob"] = "234e73b6bbe3b0d99e781bb411ea6441d04b272d"
             self.assertEqual(blob(raw(source_3e, item["path"])), item["blob"])
+        root_receipt = json.loads(raw(receipt_3e, profile))
+        self.assertEqual(root_receipt, expected)
+        self.assertEqual(sum(a["blob"] != b["blob"] for a, b in zip(historic, root_receipt)), 1)
+        self.assertEqual(blob(raw(receipt_3e, profile)), "52970ab4ab79d2528cfc7a2b60286ee21c5242f7")
+        self.assertEqual(raw(parent_p31, profile), raw(receipt_3e, profile))
+        for item in expected:
+            item["source_sha"] = source_p31
+            if item["path"] == "install.sh":
+                self.assertEqual(item["blob"], "234e73b6bbe3b0d99e781bb411ea6441d04b272d")
+                item["blob"] = "3b3c53edef940d256a9613796e747212547948e6"
+            self.assertEqual(blob(raw(source_p31, item["path"])), item["blob"])
             self.assertEqual(blob((root / item["path"]).read_bytes()), item["blob"])
         current = json.loads((root / profile).read_bytes())
         self.assertEqual(current, expected)
-        self.assertEqual(sum(a["blob"] != b["blob"] for a, b in zip(historic, current)), 1)
+        self.assertEqual(sum(a["blob"] != b["blob"] for a, b in zip(root_receipt, current)), 1)
         self.assertEqual(CI.P22_HELD_BLOBS[profile], blob((root / profile).read_bytes()))
         inventory = json.loads(raw(old_head, registry))
         inventory["source_sha"] = new_source
         self.assertEqual(json.loads(raw(prior_receipt, registry)), inventory)
         self.assertEqual(blob(raw(new_source, "lanes/lane_registry.py")), inventory["source_blob"])
         inventory["source_sha"] = source_3e
-        self.assertEqual(json.loads((root / registry).read_bytes()), inventory)
+        self.assertEqual(json.loads(raw(receipt_3e, registry)), inventory)
+        self.assertEqual(raw(parent_p31, registry), raw(receipt_3e, registry))
         self.assertEqual(blob(raw(source_3e, "lanes/lane_registry.py")), inventory["source_blob"])
+        inventory["source_sha"] = source_p31
+        self.assertEqual(json.loads((root / registry).read_bytes()), inventory)
+        self.assertEqual(blob(raw(source_p31, "lanes/lane_registry.py")), inventory["source_blob"])
         self.assertEqual(blob(raw(switch_source, "switch-model.sh")), "de8614875cf897ff9fa8b84fd5981b9406627025")
         self.assertEqual(blob(raw(prior_receipt, "switch-model.sh")), "de8614875cf897ff9fa8b84fd5981b9406627025")
         self.assertEqual(blob(raw(source_3e, "switch-model.sh")), "f78c767304644fabab1f904c009139cdcf626c7d")
@@ -157,7 +174,15 @@ class SourceReviewHoldTests(unittest.TestCase):
         self.assertEqual(blob((root / "switch-model.sh").read_bytes()), "5da3bb1bb55d400d83d7b14c7b95976b140c2bea")
         for path in (profile, registry, *CI.P22_HELD_BLOBS):
             self.assertEqual(raw(source_3f, path), raw(receipt_3e, path))
-            self.assertEqual((root / path).read_bytes(), raw(source_3f, path))
+            self.assertEqual(raw(source_p31, path), raw(source_3f, path))
+            if path not in (profile, registry):
+                self.assertEqual((root / path).read_bytes(), raw(source_3f, path))
+        self.assertEqual(subprocess.check_output(
+            ["git", "rev-parse", source_p31 + "^"], cwd=root
+        ).decode().strip(), parent_p31)
+        self.assertEqual(subprocess.check_output(
+            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", source_p31], cwd=root
+        ).decode().splitlines(), ["install.sh"])
         self.assertEqual(subprocess.check_output(
             ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", source_3e], cwd=root
         ).decode().splitlines(), ["install.sh", "switch-model.sh"])

@@ -70,7 +70,11 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_lifecycle.ParseBootLog dashboard.tests.test_lifecycle.KolibriBootLog dashboard.tests.test_lifecycle.NemotronBootLog dashboard.tests.test_lifecycle.FlashLocalBootLog dashboard.tests.test_lifecycle.LlamaCppBootLog dashboard.tests.test_lifecycle.ImageBootLog dashboard.tests.test_lifecycle.ImageH3BootLog dashboard.tests.test_lifecycle.VideoBootLog dashboard.tests.test_lifecycle.PoolHistory dashboard.tests.test_lifecycle.PoolShortfall dashboard.tests.test_lifecycle.MemFloor dashboard.tests.test_cockpit_opencode_config -v
 
       - name: 원본 Cockpit GPU 관측 시간 및 UNKNOWN 회귀시험
-        run: TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_cockpit_boot_watch dashboard.tests.test_cockpit_gpu_clock.TheClockIsReadWithThePowerAndTheTemperature -v
+        run: |
+          TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_run_mark.py TheCockpit
+          TZ=UTC PYTHONDONTWRITEBYTECODE=1 python3 -m unittest dashboard.tests.test_cockpit_boot_watch dashboard.tests.test_cockpit_collectors.ABootLandsUnderTheCheckpointItBooted dashboard.tests.test_cockpit_gpu_clock.TheClockIsReadWithThePowerAndTheTemperature dashboard.tests.test_cockpit_one_engine_gate dashboard.tests.test_cockpit_jobs.ItsTwoJournalsAreBounded -v
+      - name: 수동 Lane GPU 관측 실패 차단 회귀시험
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_run_engine_bind.py -v
       - name: 원본 기동 전 GPU 회수 검사 회귀시험
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_engine_preflight.py -k WhatBlocksAStart -k TheEngineOfALaneBeside -k TheCockpitReadsWhatItWrites -v
       - name: 원본 Proxy Pool 및 Window 관측 경계 회귀시험
@@ -100,6 +104,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_docker_room.py
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_disk_need.py
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_small_fixes.py ADfThatFailsSaysSo OneDiskForBoth
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_follows_the_clone_early.py
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_switch_room.py
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_disk_checks_follow_symlinks.py
           PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ckpt_fetch.py

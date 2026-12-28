@@ -11,4 +11,6 @@
 
 로컬 검증 (격리 checkout, Python 3, 2026-12-28): `python3 tools/platform_ci.py` 문서/Task/경로 검사, `python3 tests/test_platform_ci.py` 10/10 PASS, `python3 tests/test_layout.py` 8/8 PASS, `git diff --cached --check` PASS (각 exit 0). 변경 전체 Markdown, 제품 코드·기존 체크/원 시험 의미 불변. 전체 CPU/실기/운영 NOT_RUN. 최종 원격 CI는 별도 관측.
 
+2026-12-28 실제 통합: GOV-03 PR #19 MERGED, head `85b74129b70d4933e5c0d915f5db5d747c9278f0` / [PR CI 52186659425](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52186659425) SUCCESS(36/36, 선택 2 SKIPPED), develop `fc073a65dca0e03c231d900e782096a30a7e209e` / tree `e19c9174d8530a89dfef56e566c64858cceeabeb` exact, [push CI 52187026457](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52187026457) 진행 중(관측 시점). P3.1 기존 Draft에 두 문서 충돌을 양쪽 이력 보존으로 해소해 non-force 동기화. 실제 동기화 head와 CI 별도 확인.
+
 GOV-04 관측: PR #19 MERGED, develop fc073a65dca0e03c231d900e782096a30a7e209e / push CI 52187026457 SUCCESS(36/36), #19 PR CI 52186659425 SUCCESS(36/36). #18 동기화 1ed8fe57bbc6fa4ee6d6205084402b23911e89ca / CI 52187210532 SUCCESS(36/36). [GOV-05 예정 정식 평가](../GOV-05-p1-p2-fusion-review/implement_plan.md) 분리.

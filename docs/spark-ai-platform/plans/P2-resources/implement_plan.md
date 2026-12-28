@@ -2,7 +2,7 @@
 
 **GOV-04 원격 관측 기준:** PR #17 MERGED (4/4 child 소스 범위, 융합 CHANGE_REQUIRED). [CURRENT](../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
 
-Status: SOURCE_VERIFIED + TEST_DEFERRED (4/4 child source acceptance DONE; P2.4 5/5 source-only, PR #17 최종 CI/통합 대기). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY.
+Status: SOURCE_VERIFIED + TEST_DEFERRED (4/4 child source acceptance DONE; P2.4 5/5 source-only, PR #17 MERGED/통합 CI SUCCESS). Dependencies: P1 MERGED/통합 CI SUCCESS. Scope: SOURCE_ONLY.
 
 ## 구현 우선 수용 (2026-12-16)
 [구현·검증 정책](../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [P9](../P9-validation/implement_plan.md). 아래 원 시험 명세/합격 조건은 보존하며 개발 중에는 소스 구현/필수 최소 핵심 관련 검사·CI·검토 및 이관 기록으로 SOURCE_VERIFIED를 판정한다. RO 및 정책/예약 핵심 단위·계약, P2.4 fake harness 자체 구현 및 최소 검증·이관. 전체 Fake GB10 및 통합 P9.1/2, 실제 P9.3. 마지막 child의 전체 시험 실행 요구는 P9로 이관(시험 자산 구현 유지). DONE은 소스 수용 범위, 상세 시험 TEST_DEFERRED/NOT_RUN, 기존 FAIL·권리·승인 보존. P9에서 실제 결과를 확인하며 다음 Phase는 실제 소스 통합/CI 및 READY 이후.
@@ -31,7 +31,7 @@ contracts/RESOURCE.md; memory/ATS and storage audits.
 - [x] [P2.1 Resource observation](P2.1-resource-observation/implement_plan.md) — DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED; PR #14 MERGED/CI SUCCESS.
 - [x] [P2.2 Memory policy](P2.2-memory-policy/implement_plan.md) — DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED, D1~D5 HOLD/33 BLOCKED, [최종 평가](P2.2-memory-policy/FINAL-EVALUATION.md), PR #15 MERGED·통합 CI SUCCESS.
 - [x] [P2.3 PLE/ATS/storage](P2.3-ple-storage/implement_plan.md) — P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. [최종 평가](P2.3-ple-storage/FINAL-EVALUATION.md).
-- [x] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — 5/5 SOURCE_VERIFIED + TEST_DEFERRED, [최종 평가](P2.4-resource-acceptance/FINAL-EVALUATION.md), 이관 exact CI 52053851795 SUCCESS, PR #17 최종 CI/통합 별도.
+- [x] [P2.4 Fake GB10 acceptance](P2.4-resource-acceptance/implement_plan.md) — 5/5 SOURCE_VERIFIED + TEST_DEFERRED, [최종 평가](P2.4-resource-acceptance/FINAL-EVALUATION.md), 이관 exact CI 52053851795 SUCCESS, PR #17 MERGED/통합 CI SUCCESS.
 실제 수용 체크박스이며 계획 완료로 체크하지 않는다. P2.1 typed observation/ownership/freshness 및 RO-01~08 후보, P2.2 estimate/accounting, P2.3 storage/reservation/release, P2.4 전체 수용 및 P3 계획 평가. P1 ResourceEstimate와 actual/fake ResourceSnapshot 분리. P3 단일 mutation authority. P2.2 fixed/adaptive/profiled, single UMA pool, read-only reservation view 및 memory-only proposal. MP 10그룹 후보, 핵심 필수 검사 유지/전체 P9 이관. P2.3 artifact/FS/ATS 및 pure reservation/release, PS8/RL5 후보, P3 durable single authority, 최소 필수 검사/전체 P9 이관. P2.4 RA8, 31 원+8=39 그룹, fake harness 및 최소 검사/이관, P3 계획 평가. -5.2 DONE(계획 범위); 실제 P2/child TODO. 후속 -5.3/-5.9/-6/-7/-8 교차 검토 유지.
 
 ## Deliverables
@@ -76,6 +76,8 @@ Start at first unchecked item after dependency verification. Update [master chec
 2026-12-20 [참고 코드 ADAPT 규약](../../workflow/REFERENCE-REUSE-STANDARD.md) 및 [P2 재평가](../../audits/P1-P2.2-SOURCE-REUSE-P2.md) 적용. 다음 child 착수 전 각 기능의 실제 Alzeo/R-02/R-03 구현·시험을 대조해 선택 원문/target/수정·제외 및 권리·검증 상태를 기록한다. 신규 독립 구현은 정당한 차이만, R-03 G7 차단 불변.
 
 2026-12-27 [P2.4 최종 source-only 수용 평가](P2.4-resource-acceptance/FINAL-EVALUATION.md): 4/4 child source acceptance, P2.4 5/5. 원 기능 목표의 미구현/실제 시험 두 항목은 의도적으로 미체크 및 후속 이관; P2.2 HOLD/88 BLOCKED와 147 TEST_DEFERRED, 전체 P9 NOT_RUN. P3 계획 보강 완료, 실제 통합/develop CI 및 READY 평가 뒤 첫 source review.
+
+2026-12-27 P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. [P3.1 착수](../P3-orchestration/P3.1-runtime-journal/START-CHECKPOINT.md).
 
 ## 세 프로젝트 융합 수용 (2026-12-28, GOV-03)
 [필수 Phase 종료 융합 수용 기준](../../workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 최초 비교 9축의 강점 외곽선 확장을 목표로 당초 Phase 요구 대비 실제 원본/참조 코드 활용·제품 연결·보존/증분·검증 및 미달을 별도 판정한다. 정성 비교 점수·계획·기존 소스 수용을 실제 융합 PASS로 간주하지 않는다. P1/P2 기존 종료·시험 이력 유지.

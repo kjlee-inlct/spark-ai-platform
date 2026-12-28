@@ -24,6 +24,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'tests'))
 from layout import where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
@@ -460,6 +461,63 @@ class ItsTwoJournalsAreBounded(Base):
                 self.assertEqual(self.restarted(), want, f"after {n} events")
         self.assertLess(self.path.stat().st_size, 8000 + 200)
         self.assertLess(self.path.with_name(self.path.name + ".1").stat().st_size, 8000 + 200)
+
+    def test_damaged_utf8_keeps_the_other_events_at_restart(self):
+        def event(msg):
+            return (json.dumps({"ts": 1, "kind": "t", "msg": msg}) + "\n").encode()
+        self.path.with_name(self.path.name + ".1").write_bytes(
+            event("old") + b'{"msg":"\xff"}\n')
+        self.path.write_bytes(b'{"msg":"\xfe"}\n' + event("new"))
+        self.assertEqual(self.restarted(), ["old", "new"])
+
+    def test_invalid_event_rows_do_not_reach_the_timeline(self):
+        lines = [
+            {"ts": 1, "kind": "t", "msg": "before"},
+            None, [], 5, {"ts": 2, "kind": "kernel"},
+            {"ts": 2, "kind": [], "msg": "wrong kind"},
+            {"ts": 2, "kind": "kernel", "msg": 7},
+            {"ts": "now", "kind": "t", "msg": "wrong timestamp"},
+            {"ts": True, "kind": "t", "msg": "boolean timestamp"},
+            {"ts": float("inf"), "kind": "t", "msg": "infinite timestamp"},
+            {"ts": 3, "kind": "t", "msg": "after"},
+        ]
+        self.path.write_text("".join(json.dumps(row) + "\n" for row in lines) + "{torn\n")
+        self.assertEqual(self.restarted(), ["before", "after"])
+
+    def test_append_after_a_torn_event_keeps_the_new_event(self):
+        self.cp.add_event("t", "before")
+        with self.path.open("ab") as f:
+            f.write(b'{"ts":1,"kind":"t","msg":"torn')
+        self.cp.add_event("t", "after")
+        self.assertEqual(self.restarted(), ["before", "after"])
+
+    def test_append_after_a_torn_audit_record_keeps_the_new_record(self):
+        log = Path(self.cp.AUDIT_LOG)
+        log.unlink(missing_ok=True)
+        self.cp.audit({"kind": "job_end", "id": "before"})
+        with log.open("ab") as f:
+            f.write(b'{"kind":"job_start","id":"torn')
+        self.cp.audit({"kind": "job_start", "id": "after", "action": "smoke"})
+        ids = []
+        for line in log.read_text().splitlines():
+            try:
+                ids.append(json.loads(line)["id"])
+            except json.JSONDecodeError:
+                pass
+        self.assertEqual(ids, ["before", "after"])
+
+    def test_append_still_works_when_the_tail_cannot_be_read(self):
+        self.cp.add_event("t", "before")
+        real_open = open
+
+        def write_only(path, mode, *args, **kwargs):
+            if path == self.path and mode == "rb":
+                raise PermissionError("tail cannot be read")
+            return real_open(path, mode, *args, **kwargs)
+
+        with patch("builtins.open", side_effect=write_only):
+            self.cp.add_event("t", "after")
+        self.assertEqual(self.restarted(), ["before", "after"])
 
     def test_a_turn_by_many_threads_at_once_loses_no_recent_event(self):
         import threading

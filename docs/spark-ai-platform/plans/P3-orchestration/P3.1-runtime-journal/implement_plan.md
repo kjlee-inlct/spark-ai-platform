@@ -1,9 +1,14 @@
+# GOV-05 통합 선행 인계 (2026-12-28 KST)
+
+[정식 융합 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md) 및 [#18 인계](../../GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md): P1/P2 source DONE 유지, Phase 융합 CHANGE_REQUIRED·부분 BLOCKED. P1.5/P2.5/P2.6 별도 TODO. 이 P3.1은 Draft 1/5, 다음 독립 2-G 기존 preflight 실패/UNKNOWN과 실제 caller 검토만 재개 가능; 실제 durable authority/예약·CAS 의존 제품 구현 READY 보류. develop GOV-05 merge 7392e2b26fab86177f0054b290cc093ee76ecbee, PR CI 52235490316 SUCCESS. #18 동기화 head/CI와 develop push CI 결과는 별도 조회. 아래 종전 상세 계획·수용 이력 보존.
+
 # P3.1 — Runtime Journal 및 단일 소유권
 
 **GOV-04 원격 관측 기준:** 원격 #18 Draft 1/5, 2-F exact CI SUCCESS; 영향 구현 READY 보류. [CURRENT](../../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
 
-상태 TODO / P0.8-5.3 부분 A 계획. 입력 9535dee3c270f2d364614fb591fb5a4bd7b6129f, PR #9 Draft, platform-ci 49688808426 SUCCESS(policy SUCCESS, probe/history SKIPPED). 선행 P2 전체 SOURCE_VERIFIED/이관/실제 통합 CI 및 P3 READY. 예약 branch feat/p3.1-runtime-journal, PR [P3.1] feat: Runtime Journal 및 소유권, base develop. 현재 실제 branch/제품/fixture/시험 NOT_RUN.
+상태 IN_PROGRESS 1/5 / SOURCE_ONLY. P3.1 IN_PROGRESS 1/5 / 체크 2-E exact CI 52182556826 SUCCESS(36/36), 체크 2-F D-P31-06 기존 설치 marker 관측 정정(9+4+10 local PASS, 제출 CI 대기). G7/복원/공개 upstream UNKNOWN 유지. durable authority CHANGE_REQUIRED/BLOCKED, P2 HOLD 유지. branch `feat/p3.1-runtime-journal`, PR #18 Draft. 다음 체크 2-G 기존 preflight 관측 실패·UNKNOWN 및 actual caller 결합. P2.4 DONE 5/5, P2 4/4 child source-only DONE, PR #17 MERGED, develop 4fb10dc7a777b7f33892d9266e8a72e372459cd5 / 최종 PR CI 52054374275 및 push CI 52054664297 SUCCESS(각 36/36, 선택 2 SKIPPED). 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN. [착수](START-CHECKPOINT.md). 역사 계획 입력은 아래 보존.
 
+역사: 상태 TODO / P0.8-5.3 부분 A 계획. 입력 9535dee3c270f2d364614fb591fb5a4bd7b6129f, PR #9 Draft, platform-ci 49688808426 SUCCESS(policy SUCCESS, probe/history SKIPPED). 선행 P2 전체 SOURCE_VERIFIED/이관/실제 통합 CI 및 P3 READY. 예약 branch feat/p3.1-runtime-journal, PR [P3.1] feat: Runtime Journal 및 소유권, base develop. 현재 실제 branch/제품/fixture/시험 NOT_RUN.
 ## 1. 목적 및 범위
 [상위 P3](../implement_plan.md), [RUNTIME](../../../contracts/RUNTIME.md), [ORCHESTRATION](../../../contracts/ORCHESTRATION.md), [ADR-0002](../../../adr/ADR-0002-SINGLE-RUNTIME-AUTHORITY.md), [P2 수용](../../P2-resources/P2-PLAN-ACCEPTANCE.md), [예약/반환](../../P2-resources/P2.3-ple-storage/RESERVATION-RELEASE-CONTRACT.md), [교차 의존](../../P0.8-phase-closure/CROSS-PHASE-BOUNDARIES.md), [SA-02](../../../audits/source-analysis/SA-02-LIFECYCLE-CLEANUP.md), [SA-05](../../../audits/source-analysis/SA-05-SERVICES-OWNERSHIP.md), [CD01~12](../../../audits/LANE-CONTRACT-MAP-P0.6-4-AUTHORITY.md), [C-05](../../../research/comparisons/ORCHESTRATION-COMPARISON.md).
 목표: 단일 Runtime authority, durable journal/identity/lease/idempotency/reservation CAS, restart reconciliation 및 제한된 executor 계약. P3.2가 P3.3 concrete 없이 사용할 최소 포트 및 P4 request lease 계약 제공. 비목표: 실제 launch/stop/drain/rollback orchestration(P3.2), queue/pin/TTL 정책(P3.3/4), 실제 broker 권한/서비스 전환(P8 승인), 실제 GB10/운영 인증(P9), 신규 외부 코드/의존성 채택. P1/P2 타입 및 immutable Recipe Provider 소비, 기존 legacy 실행은 변경하지 않는다.
@@ -32,8 +37,8 @@
 | 확장/확인 | P1 core/contracts 및 RecipeProvider, P2 core/resources/admission_ports.py, reservation.py, release.py; 실제 구현 경로 대조 |
 | 신규 | tests/unit/test_runtime_journal.py, test_runtime_ownership.py, test_runtime_leases.py, test_runtime_recovery.py; tests/contract/test_runtime_authority_contract.py; tests/fixtures/p3/journal/ |
 | 기존 확인 | dashboard/lifecycle.py, dashboard/cockpit.py, lanes/lanes.sh, lanes/run.sh, systemd templates, dashboard/registry.py 및 기존 관련 tests; layout 검사 필요한 root만 보강 |
-- [ ] P2 실제 통합/CI/READY, F03/F04/F06, SA-02/05 및 CD01~12, rights, P1/P2 identity/type/proposal delta 대조.
-- [ ] Journal/event/identity/version 및 atomic store/replay, scoped durable intent + CAS + idempotent result 구현.
+- [x] P2 실제 통합/CI/READY, F03/F04/F06, SA-02/05 및 CD01~12, rights, P1/P2 identity/type/proposal delta 대조. [체크 1](CHECK-1-INPUT-REVIEW.md): 제한 있는 source review 완료; full authority BLOCKED, D-P31-01 기존 local gate 보완.
+- [ ] Journal/event/identity/version 및 atomic store/replay, scoped durable intent + CAS + idempotent result 구현. [2-A](CHECK-2-A-LEGACY-JOURNAL.md), [2-B](CHECK-2-B-AUDIT-CONSUMER.md), [2-C](CHECK-2-C-JOURNAL-TAIL.md), [2-D](CHECK-2-D-REFERENCE-READINESS.md), [2-E](CHECK-2-E-ACTION-IDENTITY.md), [2-F](CHECK-2-F-MARKER-IDENTITY.md): 기존 진단 복구/installer 감사 reader/writer 보완, R03 보존 원문 확인; full store/CAS BLOCKED.
 - [ ] authority lock/fence/lease/ownership, P2 all-domain reservation/settlement atomic commit, request lease count/close gate, fake executor.
 - [ ] crash matrix/reconciliation, no auto retry, exact observation and unknown protection, migration/backup compatibility boundary.
 - [ ] 최소 필수 검사 및 원 시험 이관, SA 마감, 실제 evidence/권리/실패/상태 동일 PR 기록, exact CI/검토/통합/develop CI 확인 후 P3.2.
@@ -80,3 +85,7 @@ P08-C02/C03 / R01-DELTA-01/02: RJ-05/06/10: declared port fallback 및 missing/e
 - [ ] [P1/P2 초기 재점검](../../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)의 당초 due 요구·실제 참조 코드/제품 caller·권리·시험·미달을 [융합 수용 규약](../../../workflow/PHASE-FUSION-ACCEPTANCE.md)에 따라 정식 재평가, 필요한 별도 정정/책임 배치와 해소 조건 기록. 영향받는 다음 제품 구현 READY 전에 관련 미달 해소 또는 승인된 책임 재배치 확인. 기존 P3.1 작업 이력·HOLD 및 독립 source review 보존.
 
 GOV-04 책임 보강: [GOV-05 정식 P1/P2 융합 재평가](../../GOV-05-p1-p2-fusion-review/implement_plan.md)에서 요구별 원장/처분을 담당한다. 기존 P3.1 보조 체크는 해당 결과 및 영향받는 구현 READY 확인에 유지한다. 독립 2-G 관측 검토 및 기존 #18 이력 보존.
+
+## 체크 2-G 수동 GPU 관측 실패 차단 (2026-12-28 KST)
+
+[실제 caller 및 D-P31-07](CHECK-2-G-PREFLIGHT-UNKNOWN.md): systemd preflight의 fail-closed guard와 달리 manual `run.sh`의 nvidia-smi rc 무시는 빈 관측으로 시작 허용. 국소 fail-closed/timeout 및 fake smi·docker 관련 회귀 추가, 경량 CI에 시험 등록. P1/P2 실제 소비/authority 융합은 계속 BLOCKED; 체크 2 전체 및 Task 1/5 유지. 이번 head CI 별도 확인.

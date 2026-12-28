@@ -12,7 +12,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | GOV-02 | Task closure consistency correction | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/GOV-02-task-closure/implement_plan.md) | `docs/gov-02-task-closure` | #4 MERGED |
 | [x] | GOV-03 | 세 프로젝트 융합 목표 및 Phase 수용 보강 | DONE | P2 | [plan](docs/spark-ai-platform/plans/GOV-03-phase-fusion-acceptance/implement_plan.md) | `docs/gov-03-phase-fusion-acceptance` | #19 MERGED |
 | [x] | GOV-04 | 전체 영구 문서 정합성 검토 및 정정 | DONE | GOV-03 | [plan](docs/spark-ai-platform/plans/GOV-04-document-audit/implement_plan.md) | `docs/gov-04-document-audit` | 문서 감사 #20 MERGED, PR/push CI 36/36 |
-| [x] | GOV-05 | P1/P2 원래 계획 대비 세 프로젝트 융합 정식 재평가 | DONE | GOV-04 | [plan](docs/spark-ai-platform/plans/GOV-05-p1-p2-fusion-review/implement_plan.md) | `docs/gov-05-p1-p2-fusion-review` | 5/5 문서 산출물, #21 통합 전; 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO |
+| [x] | GOV-05 | P1/P2 원래 계획 대비 세 프로젝트 융합 정식 재평가 | DONE | GOV-04 | [plan](docs/spark-ai-platform/plans/GOV-05-p1-p2-fusion-review/implement_plan.md) | `docs/gov-05-p1-p2-fusion-review` | 5/5 문서 재평가, #21 MERGED·최종 PR CI SUCCESS; 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO |
 | [x] | P0.3 | CI and CPU baseline | DONE | P0.2,GOV-02 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | #3 MERGED |
 | [x] | P0.4 | Installer, ownership and security audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 MERGED |
 | [x] | P0.5 | External source and license audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | #6 MERGED |
@@ -21,7 +21,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.8 | Phase 0 closure and P1–P9 execution planning | DONE | P0.7 | [plan](docs/spark-ai-platform/plans/P0.8-phase-closure/implement_plan.md) | `docs/p0.8-phase-closure` | PR #9 MERGED; DONE 16/16 |
 | [x] | P1 | Recipe and engine adapters | DONE | P0.8 | [plan](docs/spark-ai-platform/plans/P1-core/implement_plan.md) | `feat/p1-core` | 4/4 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED; 융합 CHANGE_REQUIRED |
 | [x] | P2 | GB10 resource manager | DONE | P1 | [plan](docs/spark-ai-platform/plans/P2-resources/implement_plan.md) | `feat/p2-resources` | 4/4 child source DONE; #17 MERGED/CI SUCCESS; 융합 CHANGE_REQUIRED, HOLD/BLOCKED/P9 유지 |
-| [ ] | P3 | Runtime and orchestration | IN_PROGRESS | P2 | [plan](docs/spark-ai-platform/plans/P3-orchestration/implement_plan.md) | `feat/p3-orchestration` | P3.1 #18 Draft 1/5(원격 관측, 미통합); 의존 제품 구현 READY 보류 |
+| [ ] | P3 | Runtime and orchestration | IN_PROGRESS | P2 | [plan](docs/spark-ai-platform/plans/P3-orchestration/implement_plan.md) | `feat/p3-orchestration` | P3.1 #18 Draft 1/5(동기화 제출, 미통합); 의존 제품 구현 READY 보류 |
 | [ ] | P4 | Gateway and protocols | TODO | P3 | [plan](docs/spark-ai-platform/plans/P4-gateway/implement_plan.md) | `feat/p4-gateway` | Umbrella; child PRs planned |
 | [ ] | P5 | Registry and Forge | TODO | P4 | [plan](docs/spark-ai-platform/plans/P5-registry/implement_plan.md) | `feat/p5-registry` | Umbrella; child PRs planned |
 | [ ] | P6 | Benchmark and AI Lab | TODO | P5 | [plan](docs/spark-ai-platform/plans/P6-lab/implement_plan.md) | `feat/p6-lab` | Umbrella; child PRs planned |

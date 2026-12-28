@@ -18,6 +18,7 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 HERE = Path(__file__).resolve()
 DASH = HERE.parents[1]
@@ -103,6 +104,62 @@ class NeverTwoEngines(unittest.TestCase):
     def test_the_refusal_is_audited(self):
         self.act("unit", {"verb": "start", "unit": FLASH}, {SGLANG: "ready"})
         self.assertEqual(self.audit_kinds()[-1], "action_blocked")
+
+    def act_with_state_at_lock(self, name, params, before, after):
+        """Deterministically publish a newer collector state on successful acquisition."""
+        lock = self.cp.JOB_LOCK
+        wrapped = Mock(wraps=lock)
+
+        def acquire(*args, **kwargs):
+            acquired = lock.acquire(*args, **kwargs)
+            if acquired:
+                with self.cp.LIFE_LOCK:
+                    self.cp.LIFE["states"] = dict(after)
+            return acquired
+
+        wrapped.acquire.side_effect = acquire
+        with patch.object(self.cp, "JOB_LOCK", wrapped):
+            result = self.act(name, params, before)
+            self.wait_idle()
+        return result
+
+    def test_new_blocking_state_before_dispatch_is_refused(self):
+        st, out, jobs = self.act_with_state_at_lock(
+            "unit", {"verb": "start", "unit": SGLANG},
+            {FLASH: "stopped", SGLANG: "stopped"},
+            {FLASH: "ready", SGLANG: "stopped"},
+        )
+        self.assertEqual(st, 409, out)
+        self.assertEqual(out.get("error"), "blocked")
+        self.assertTrue(any(FLASH in r for r in out.get("reasons", [])), out)
+        self.assertEqual(jobs, set())
+        self.assertEqual(self.audit_kinds()[-1], "action_blocked")
+        st, out, jobs = self.act("unit", {"verb": "stop", "unit": FLASH}, {FLASH: "ready"})
+        self.assertEqual(st, 202, out)
+        self.assertEqual(len(jobs), 1)
+        self.wait_idle()
+
+    def test_switch_and_prepare_recheck_a_new_transition(self):
+        for name in ("switch", "prepare"):
+            with self.subTest(action=name):
+                st, out, jobs = self.act_with_state_at_lock(
+                    name, {"target": "flash"},
+                    {SGLANG: "stopped"}, {SGLANG: "loading-weights"},
+                )
+                self.assertEqual(st, 409, out)
+                self.assertEqual(out.get("error"), "blocked")
+                self.assertTrue(any(SGLANG in r for r in out.get("reasons", [])), out)
+                self.assertEqual(jobs, set())
+                self.assertEqual(self.audit_kinds()[-1], "action_blocked")
+
+    def test_warning_uses_state_at_dispatch(self):
+        st, out, jobs = self.act_with_state_at_lock(
+            "unit", {"verb": "stop", "unit": FLASH},
+            {FLASH: "stopped"}, {FLASH: "ready"},
+        )
+        self.assertEqual(st, 202, out)
+        self.assertEqual(len(jobs), 1)
+        self.assertTrue(any("clients on" in w for w in out["warnings"]), out)
 
     def test_nothing_running_lets_it_through(self):
         st, out, jobs = self.act("unit", {"verb": "start", "unit": SGLANG}, {FLASH: "stopped", IMAGE: "stopped"})

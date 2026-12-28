@@ -7,3 +7,5 @@
 5. [계획 인덱스](plans/README.md), [상태](IMPLEMENTATION-STATUS.md), [세션 로그](workflow/SESSION-LOG.md), [문서 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md). 독립적인 승인 범위의 업무는 지속하고, 차단 및 해소 조건을 영구 문서에 기록한다.
 
 이전 develop 인계 원문: [SESSION-HANDOFF-HISTORY-GOV-03.md](SESSION-HANDOFF-HISTORY-GOV-03.md)(byte exact). 이전 #18 인계 원문은 [고정 SHA](https://github.com/kjlee-inlct/spark-ai-platform/blob/1ed8fe57bbc6fa4ee6d6205084402b23911e89ca/docs/spark-ai-platform/SESSION-HANDOFF-PROMPT.md)에서 확인. 이전 날짜의 계획/CI 대기/체크포인트를 현재 상태로 해석하지 않는다.
+
+[활성 #18 동기화 이전 원문](SESSION-HANDOFF-PROMPT-HISTORY-GOV-03-P3.1.md) — 역사 기록; 최신 실행 위치가 아니다.

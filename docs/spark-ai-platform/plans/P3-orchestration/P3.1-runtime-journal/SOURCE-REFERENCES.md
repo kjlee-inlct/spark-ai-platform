@@ -38,3 +38,17 @@ R09 G1/G7/G6 및 B02 G1/G7/G8, G7 허가 원문/권리자·제3자 범위 미확
 LINKED_WITH_LIMITATIONS. 신규 journal/transition/queue/pin/fake harness는 INDEPENDENT/N/A 동일 upstream 구현; 기존 원본은 요구·회귀·차이 근거. -7 전수 의미·줄/variant·권리 재검증. 실제 SOURCE_VERIFIED/READY/운영 승인 없음.
 
 2026-12-17 P0.8-7 B3: [원본·분석 재검증 및 assertion 보충](../../P0.8-phase-closure/SOURCE-VERIFICATION-P3.md). 고정 blob/줄 확인, R-03 404 UNKNOWN 및 권리/시험 제한 유지. VERIFIED_WITH_LIMITATIONS, 실제 NOT_RUN.
+
+2026-12-27 [실제 체크 1 원본/caller/시험 재대조](CHECK-1-INPUT-REVIEW.md): R-01 5 CHANGED/2 SAME, R-02 recovery/db/runners 및 tests 원문, R-03 2 path 404 UNKNOWN. D-P31-01 기존 local gate 최소 정정; 신규 외부 포팅 및 durable authority 미착수.
+
+2026-12-27 [2-A 진단 저널 caller](CHECK-2-A-LEGACY-JOURNAL.md): R01 append/load/event UI 및 audit installer 실제 소비 경계, 원 시험 blob 대조. R02/R03 차단/참고 판단 불변, D-P31-02 국소 수정 및 D-P31-03 후보만.
+
+2026-12-27 [2-B installer audit 소비자](CHECK-2-B-AUDIT-CONSUMER.md): R01 원본/실제 caller/fixture 비교 및 D-P31-03 재현, P1 exact provenance 갱신. R02/R03 채택·전역 authority 차단 불변.
+
+2026-12-27 [2-C](CHECK-2-C-JOURNAL-TAIL.md): R01 append_journal torn tail 경계 actual repro 및 기존 bounded reader/writer 최소 정정. R02/R03/권리 및 전역 durable authority 판정 불변.
+
+2026-12-27 [2-D](CHECK-2-D-REFERENCE-READINESS.md): R01 B 실제 3 path 및 R03 private 논리 mirror exact commit 5/5 source/tests blob 일치. 공개 upstream 404 및 LICENSE 404/G7/복원 UNKNOWN, 외부 ADOPT 불가; 실제 원문의 접근 제한만 부분 해소.
+
+2026-12-28 [P3.1 체크 2-E D-P31-05](CHECK-2-E-ACTION-IDENTITY.md): 2-D exact CI 52114796433 SUCCESS 36/36; 기존 부팅 target 귀속/activation timestamp 재현 2 FAIL, 국소 수정 및 중간 InvocationID 회귀 정정 후 191+28+8 local PASS. 실제 P1/P2 caller 결합 부재, D1~D5 HOLD, durable authority BLOCKED, RJ05/11 진단 부분만. 다음 2-F marker/PID-start/preflight actual input. 제출 CI 대기, P3.1 1/5, PR #18 Draft.
+
+2026-12-28 [P3.1 체크 2-F D-P31-06](CHECK-2-F-MARKER-IDENTITY.md): 2-E exact CI 52182556826 SUCCESS 36/36; 기존 marker filename/body PID 불일치 및 손상 started/type 오류 재현(6 FAIL+2 ERROR), Cockpit reader 국소 수정, 9+4+10 local PASS. 기존 shell 충돌 검사 유지, 실제 authority/ownership/P2 HOLD 및 G7 불변. 제출 CI 대기, 1/5, 다음 2-G preflight actual query/UNKNOWN.

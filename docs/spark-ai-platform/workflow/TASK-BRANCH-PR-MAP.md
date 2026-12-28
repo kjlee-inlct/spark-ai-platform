@@ -20,7 +20,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | GOV-02 | `docs/gov-02-task-closure` | [GOV-02] docs: Task 종료 정합성 정정 | P0.2 | #4 MERGED |
 | GOV-03 | `docs/gov-03-phase-fusion-acceptance` | [GOV-03] docs: 세 프로젝트 융합 목표 및 Phase 수용 기준 보강 | P2 | PR #19 MERGED |
 | GOV-04 | `docs/gov-04-document-audit` | [GOV-04] docs: 전체 영구 문서 정합성 검토 및 정정 | GOV-03 | 문서 감사 #20 MERGED, PR/push CI 36/36 |
-| GOV-05 | `docs/gov-05-p1-p2-fusion-review` | [GOV-05] docs: P1/P2 원래 계획 대비 융합 정식 재평가 | GOV-04 | 5/5 문서 산출물 완료·#21 통합 전, 정정 Task 3개 등록, 독립 source review 예외 유지 |
+| GOV-05 | `docs/gov-05-p1-p2-fusion-review` | [GOV-05] docs: P1/P2 원래 계획 대비 융합 정식 재평가 | GOV-04 | 5/5 문서 완료·#21 MERGED, 정정 Task 3개 등록, 독립 source review 예외 유지 |
 | P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2,GOV-02 | PR #3 MERGED |
 | P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | DONE / PR #5 MERGED |
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |

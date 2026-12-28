@@ -43,3 +43,9 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 GOV-05 체크 5: [P3 인계](../plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), #18 head/base/CI 재조회, 독립 2-G 가능/영향 제품 READY 보류. 5/5 문서 산출물, #21 최종 CI/통합 별도 확인. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. P1.5/P2.5/P2.6 예약, 신규 시험 NOT_RUN.
 
 2026-12-28 GOV-05 CI 결함 정정: 체크 4 head efb102494016783f293349429e00e037f0de4b29 CI 52235128689 및 체크 5 head 10f3ebe6b55a2a59cc201aae0f49a9ebd126dfd9 CI 52235360086의 필수 '문서 및 경로 일관성' FAIL. 원인은 task.md 신규 P1.5 의존성을 Task ID가 아닌 `GOV-05 통합`으로 기록한 것. `GOV-05`로 바로잡음. 최종 head CI 재검증 전 PASS 금지.
+
+2026-12-28 GOV-05 #21 MERGED: 최종 head 4935845b9e533163dc7a83bf8aae13cf182e4554, CI 52235490316 policy 36/36 SUCCESS(선택 2 SKIPPED), merge/develop 7392e2b26fab86177f0054b290cc093ee76ecbee 확인. push CI 52235839164 결과 원격 확인. #18 Draft 1/5에서 독립 2-G 재개, 영향 제품 READY 보류; 이전 #18 로그 [P3.1-01](SESSION-LOG-P3.1-01.md) 보존. P1.5/P2.5/P2.6 순차 정정 TODO.
+
+2026-12-28 P3.1 체크 2-G D-P31-07: [preflight 실제 caller](../plans/P3-orchestration/P3.1-runtime-journal/CHECK-2-G-PREFLIGHT-UNKNOWN.md) 검토, manual `run.sh`의 nvidia-smi 실패 무시를 fail-closed/timeout으로 정정. fake smi 실패시 docker 미실행 회귀와 경량 CI step 추가. 이 편집의 local 시험 NOT_RUN, 새 #18 head CI 별도 확인. P3.1 1/5, durable authority READY 보류.
+
+2026-12-28 P3.1 2-G 검증: develop push CI 52235839164 SUCCESS, #18 동기화 head 5317e4b9a932b394f73c26720f9799cdf0b30915 CI 52236092446 SUCCESS. 코드·시험 head 025a4be12e54b6093ec0c7a08c970d4d3795fa1d CI 52236457042 필수 37/37 SUCCESS, 수동 Lane 검사 step 24 SUCCESS, 선택 2 SKIPPED. 본 문서 head CI 별도. local/GB10 NOT_RUN, P3.1 1/5 및 선행 게이트 유지.
