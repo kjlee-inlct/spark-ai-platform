@@ -1,8 +1,8 @@
 # GOV-05 — P1/P2 원래 계획 대비 실제 융합 정식 재평가
 
-상태 TODO (착수 준비, 0/5) / SOURCE_ONLY / 2026-12-28. 선행 GOV-04 실제 통합/필수 CI. 기존 [초기 재점검](../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)의 후속 책임이며 이전 P1/P2 소스 수용/시험 및 #18 기존 작업을 폐기하지 않는다. 준비 branch `docs/gov-05-p1-p2-fusion-review`, Draft PR로 착수 준비 기록; 실제 요구별 평가 전에는 0/5 유지. 이 Task는 감사/정정 후보 및 필요한 후속 구현 Task 지정용이며 신규 제품 코드·권리·운영 변경 승인 아님.
+상태 IN_PROGRESS (체크 1 완료, 1/5) / SOURCE_ONLY / 2026-12-28. 선행 GOV-04 실제 통합/필수 CI. 기존 [초기 재점검](../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)의 후속 책임이며 이전 P1/P2 소스 수용/시험 및 #18 기존 작업을 폐기하지 않는다. 준비 branch `docs/gov-05-p1-p2-fusion-review`, Draft PR로 착수 준비 기록; 실제 요구별 평가 전에는 0/5 유지. 이 Task는 감사/정정 후보 및 필요한 후속 구현 Task 지정용이며 신규 제품 코드·권리·운영 변경 승인 아님.
 
-- [ ] 최초 P0.8 계획 및 P1/P2 원 상위/child 요구·F01/F02/F07/F11, 원 판정/변경 승인과 세 원본의 pin/기존 시험을 고정. due 및 NOT_DUE 분리, 원래 요구 분모와 변경 이력 유지.
+- [x] 최초 P0.8 계획 및 P1/P2 원 상위/child 요구·F01/F02/F07/F11, 원 판정/변경 승인과 세 원본의 pin/기존 시험을 고정. due 및 NOT_DUE 분리, 원래 요구 분모와 변경 이력 유지. [체크 1 원장](CHECK-1-ORIGINAL-REQUIREMENTS.md).
 - [ ] P1 전 due 요구별 R-01 실제 Alzeo 기능 및 R-02/R-03 참조 코드/시험/ADAPT 의사결정, develop 실제 caller/호환 경로·최소 검증 대조. 미확인은 UNKNOWN, 변경 필요/차단은 구분.
 - [ ] P2 전 due 요구별 동일 평가; D1~D5 HOLD, PS/RL, 39/235(147 TEST_DEFERRED/88 BLOCKED) 이관 및 actual caller/권리/의존성 명시. 기존 미실행은 PASS 금지.
 - [ ] [융합 규약](../../workflow/PHASE-FUSION-ACCEPTANCE.md)의 9축 누적 표/요구별 판정, 정식 Phase 판정 및 부족한 기능의 책임·정정 Task/검증/승인 조건 등록. 미구현 기능을 완료로 해석하거나 DUE 요구를 임의 삭제·이관하지 않는다.
@@ -18,3 +18,7 @@ P1/P2 정식 재평가를 P3 독립 소스 검토와 분리하여 추적한다. 
 - 최초 P0.8 수용 #9 merge `c2dec65c7f8aafb47badaa0d9eb4407be21effdd`에 존재하는 [Phase 원 목표](https://github.com/kjlee-inlct/spark-ai-platform/blob/c2dec65c7f8aafb47badaa0d9eb4407be21effdd/docs/spark-ai-platform/plans/P0.8-phase-closure/PHASE-GOALS-AND-ACCEPTANCE.md), [P1 원 계획](https://github.com/kjlee-inlct/spark-ai-platform/tree/c2dec65c7f8aafb47badaa0d9eb4407be21effdd/docs/spark-ai-platform/plans/P1-core), [P2 원 계획](https://github.com/kjlee-inlct/spark-ai-platform/tree/c2dec65c7f8aafb47badaa0d9eb4407be21effdd/docs/spark-ai-platform/plans/P2-resources) 및 [P0.8 원본 추적](../P0.8-phase-closure/SOURCE-TRACE-INDEX.md).
 - [R-01 Alzeo](../../research/repositories/ALZEO-ANALYSIS.md), [R-02 Spark Studio](../../research/repositories/SPARK-STUDIO-ANALYSIS.md), [R-03 Orchestration Stack](../../research/repositories/ORCHESTRATION-STACK-ANALYSIS.md), [D-02](../../research/decisions/FEATURE-ADOPTION-MATRIX.md), [초기 재점검](../../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md). 원본 pin/권리 및 원 요구별 증거 대조는 체크 1에서 수행; 원 요구 분모와 판정 아직 미확정.
 - 판정: SOURCE_ONLY 문서 재평가 착수 가능; 실제 융합 판정은 기존 CHANGE_REQUIRED 유지. 본 준비는 코드/권리/운영 변경이나 첫 체크 완료가 아니다. 다음 세션은 체크 1부터 전수 원장 작성.
+
+## 체크 1 완료 및 체크 2 재개 (2026-12-28 KST)
+
+[원 요구·출처 원장](CHECK-1-ORIGINAL-REQUIREMENTS.md): P0.8 종료 고정 commit의 P1/P2 8 child, 29/39 시험 그룹, F01/F02/F03/F07/F11의 해당 slice, 세 원본 pin/path/blob·권리/시험 한계, 정책 변경·HOLD·이관 이력을 고정했다. 제품/기능 평가 0건; 정식 융합 CHANGE_REQUIRED, P3 영향 구현 READY 보류. 다음은 체크 2 P1 네 행부터 원본 실제 함수·시험, develop native caller, R-02/R-03 참조 선택과 관련 검증을 대조한다. R-03 G7/복원 UNKNOWN과 P2 D1~D5/PS·RL 차단, P9 NOT_RUN 유지. 이 문서 제출 head의 CI는 별도 확인한다.
