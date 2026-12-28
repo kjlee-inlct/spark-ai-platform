@@ -47,3 +47,6 @@ OA groups augment, not replace 52 originals. Full P9.1/2 all variants; P9.3 sepa
 
 ### 5R-2B1 구체 인계 (계획, 기존 TODO 유지)
 [원본 계승·최소 보강 및 회귀](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md). 원 52+10 및 P1/P2 이관 유지. legacy boundary, durable ambiguity/ownership/lease/abort/member/TTL, no bypass 대표 회귀 및 P4 consume 계약 READY 평가. 시험/권리/실패 보존. 실제 착수 직전 선행 통합/CI/READY 및 source delta 대조.
+
+## Phase 융합 수용 직접 연결 (GOV-04)
+기존 마지막 종료 평가 체크에 [필수 융합 수용](../../../workflow/PHASE-FUSION-ACCEPTANCE.md)을 적용한다. 당초 due 요구별 원본/참조 소스·실제 제품 caller·권리/검증·차이와 9축 누적 판정, 미달의 책임·해소 조건을 기존 종료 기록에 추가한다. 해당 Phase의 기존 계획·체크·시험 ID 및 P9/별도 승인 유지. 원래 후속 Phase 요구는 NOT_DUE로 구분하며 일반 Task Merge와 융합 PASS를 분리한다. 이 문서 연결 자체로 실제 수용/READY 아님.

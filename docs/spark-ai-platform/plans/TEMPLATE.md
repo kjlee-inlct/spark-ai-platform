@@ -61,3 +61,6 @@ Follow [문서 규약](../workflow/DOCUMENTATION-STANDARD.md) and standing Git d
 - [ ] [자율 개발 3절](../workflow/AUTONOMOUS-DEVELOPMENT.md)의 원본/참고 actual source·caller/시험·권리, 기존 동작과 차이를 대조하고 기능별 재사용 판단과 READY/CHANGE_REQUIRED/BLOCKED 기록.
 - [ ] KEEP/REUSE/REFACTOR/EXTEND/ADAPT/ADOPT/NEW/DEFER/REJECT/BLOCKED/UNKNOWN 및 이유; NEW/추상화 대안, 기존 수정·신규 파일, 실제 연결점/소비자, 권리·안전·호환/rollback·기존 회귀/신규 시험/P9.
 - [ ] 수용에서 실제 diff/기존 기능 보존·중복 책임·연결 및 관련 시험/정확 CI 확인. 기존 완료/실패/원 시험 보존.
+
+## Phase 융합 종료 평가 (필수)
+[규약](../workflow/PHASE-FUSION-ACCEPTANCE.md) 적용. 마지막 수용 child의 기존 마감 체크에서 원 due 요구·F/축·원본 pin/caller·실제 선택/권리·제품 호출/필수 검증·미달·다음 의존 READY를 명시. 일반 Task 소스 수용/Phase 융합/P9/운영 인증 분리. 계획과 실제 상태의 차이는 [CURRENT](../workflow/CURRENT.md)와 Task에 반영한다.

@@ -18,7 +18,9 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | GOV-01 | `docs/git-workflow-policy` | [GOV-01] docs: Git 개발 정책 및 Task 경로 정의 | P0.1 | PR #1 MERGED (observed); existing branch exception |
 | P0.2 | `docs/p0.2-source-inventory` | [P0.2] docs: 소스 인벤토리 및 이력 일치 검증 | GOV-01,P0.1 | PR #2 MERGED |
 | GOV-02 | `docs/gov-02-task-closure` | [GOV-02] docs: Task 종료 정합성 정정 | P0.2 | #4 MERGED |
-| GOV-03 | `docs/gov-03-phase-fusion-acceptance` | [GOV-03] docs: 세 프로젝트 융합 목표 및 Phase 수용 기준 보강 | P2 | 정책 정정; 원격 PR/통합 별도 확인 |
+| GOV-03 | `docs/gov-03-phase-fusion-acceptance` | [GOV-03] docs: 세 프로젝트 융합 목표 및 Phase 수용 기준 보강 | P2 | PR #19 MERGED |
+| GOV-04 | `docs/gov-04-document-audit` | [GOV-04] docs: 전체 영구 문서 정합성 검토 및 정정 | GOV-03 | 문서 산출물; 원격 통합 확인 |
+| GOV-05 | `docs/gov-05-p1-p2-fusion-review` | [GOV-05] docs: P1/P2 원래 계획 대비 융합 정식 재평가 | GOV-04 | 예약; 독립 source review 예외 유지 |
 | P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2,GOV-02 | PR #3 MERGED |
 | P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | DONE / PR #5 MERGED |
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
@@ -26,8 +28,8 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | P0.7 | `docs/p0.7-p1-scope` | [P0.7] docs: P1 범위 및 수용 조건 확정 | P0.6 | DONE 7/7 / PR #8 MERGED |
 | P0.8 | `docs/p0.8-phase-closure` | [P0.8] docs: Phase 0 종합 점검 및 후속 구현 계획 | P0.7 | PR #9 MERGED / DONE 16/16 |
 | P1 | `feat/p1-core` | [P1] feat: Recipe 및 엔진 Adapter | P0.8 | DONE 4/4 source; #13 MERGED |
-| P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | IN_PROGRESS umbrella |
-| P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | PLANNED umbrella |
+| P2 | `feat/p2-resources` | [P2] feat: GB10 자원 관리자 | P1 | 4/4 source DONE, #17 MERGED; 융합 CHANGE_REQUIRED |
+| P3 | `feat/p3-orchestration` | [P3] feat: Runtime 및 오케스트레이션 | P2 | P3.1 #18 Draft 1/5(원격 관측); 실제 authority BLOCKED |
 | P4 | `feat/p4-gateway` | [P4] feat: Gateway 및 프로토콜 | P3 | PLANNED umbrella |
 | P5 | `feat/p5-registry` | [P5] feat: Registry 및 Forge | P4 | PLANNED umbrella |
 | P6 | `feat/p6-lab` | [P6] feat: Benchmark 및 AI Lab | P5 | PLANNED umbrella |
@@ -49,8 +51,8 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P2.1 | `feat/p2.1-resource-observation` | [P2.1] feat: 자원 상태 관측 | Previous phase acceptance; READY (#13 통합 CI SUCCESS), DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED; PR #14 MERGED·통합 CI SUCCESS |
 | P2.2 | `feat/p2.2-memory-policy` | [P2.2] feat: 메모리 정책 | P2.1 MERGED·CI SUCCESS; 5/5 SOURCE_VERIFIED/TEST_DEFERRED 원본 패치 한정, PR #15 MERGED/CI 50688314815 SUCCESS; 33 BLOCKED |
 | P2.3 | `feat/p2.3-ple-storage` | [P2.3] feat: PLE·ATS·저장 공간 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. |
-| P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.4 DONE 5/5 SOURCE_VERIFIED + TEST_DEFERRED (source 범위), 이관 exact CI 52053851795 SUCCESS(36/36), 39/235(147 TEST_DEFERRED/88 BLOCKED, P9 NOT_RUN), P3 계획 보강 완료. PR #17 최종 head CI/통합/develop CI 및 P3.1 첫 source review gate 대기. PR #17 Draft |
-| P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | Previous phase acceptance |
+| P2.4 | `test/p2.4-resource-acceptance` | [P2.4] test: Fake GB10 수용 시험 | P2.3; DONE 5/5 source-only, #17 MERGED/CI SUCCESS; 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN |
+| P3.1 | `feat/p3.1-runtime-journal` | [P3.1] feat: Runtime Journal 및 소유권 | Previous phase acceptance; #18 Draft 1/5, GOV-05 융합 재평가 후 영향 구현 READY |
 | P3.2 | `feat/p3.2-lifecycle-manager` | [P3.2] feat: Lifecycle 및 모델 전환 | P3.1 |
 | P3.3 | `feat/p3.3-admission-queue` | [P3.3] feat: Admission 및 Queue | P3.2 |
 | P3.4 | `feat/p3.4-pin-ttl` | [P3.4] feat: Pin·Priority·TTL | P3.3 |

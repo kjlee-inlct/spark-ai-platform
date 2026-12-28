@@ -62,3 +62,6 @@ FV24는 원 572 및 이전 P9 자체 110 그룹과 별도. 전체 P9 자체 계�
 
 ## 5R-2B4 구체 인계 (2026-12-18, 계획)
 [원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P9-VALIDATION.md): 현재 workflow delta(Recipe/Engine/cross contract 3 steps)와 original pins preserved. Exact candidate/evidence/CI/rights, all 572 plus 134 own groups + supplements final dispositions, no false PASS/waiver/unchecked self SHA. FV24, actual final and separate main/tag/deploy approval. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
+
+## Phase 융합 수용 직접 연결 (GOV-04)
+기존 마지막 종료 평가 체크에 [필수 융합 수용](../../../workflow/PHASE-FUSION-ACCEPTANCE.md)을 적용한다. 당초 due 요구별 원본/참조 소스·실제 제품 caller·권리/검증·차이와 9축 누적 판정, 미달의 책임·해소 조건을 기존 종료 기록에 추가한다. 해당 Phase의 기존 계획·체크·시험 ID 및 P9/별도 승인 유지. 원래 후속 Phase 요구는 NOT_DUE로 구분하며 일반 Task Merge와 융합 PASS를 분리한다. 이 문서 연결 자체로 실제 수용/READY 아님.

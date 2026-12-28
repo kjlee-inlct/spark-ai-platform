@@ -1,5 +1,7 @@
 # P1.2 — Engine 계약 및 독립 합성 Fixture
 
+**GOV-04 원격 관측 기준:** PR #11 MERGED (6/6 소스 범위). [CURRENT](../../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 상태 DONE 6/6 / SOURCE_VERIFIED + TEST_DEFERRED / PR #11 통합 전. [최종 평가·merge 근거](FINAL-EVALUATION.md), [이전 상태 원문](PLAN-HISTORY-03.md), [착수](START-READINESS.md). SOURCE_ONLY. 예약 branch feat/p1.2-engine-contract, base develop. 종료 문서 exact CI/검토·충돌 및 실제 develop push CI 확인 전 P1.3 착수 금지.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — 두 fixture distinct validator/plan 대표 정상(EA-03/05), wrong family/extension(EA-11), owner/generation/health mismatch(EA-06/07/08/09), EA-12 side effect 및 변경 관련 필수 안전 검증. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.

@@ -50,3 +50,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 [자율 개발 3절](../../workflow/AUTONOMOUS-DEVELOPMENT.md) 및 [5R](../P1-core/P1.2-engine-contract/SOURCE-FIRST-REASSESSMENT.md)의 Phase별 요구를 child 착수 및 전환 평가에 적용. 검토 범위: 기존 Cockpit/CLI/Handler/auth 및 Studio UI; 기존 UX/API/단일 제어권·관련 회귀. 실제 고정 원본/참고 소스·caller/시험, 재사용/최소 변경·NEW 이유, 권리/안전/호환·회귀 기록. 현재 재검토 요구 등록이며 개별 child 평가/코드 변경/READY 아님. 기존 ID/의존/체크박스/수용 조건 불변.
 
 5R-2B3 [상세 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B3-P7-COCKPIT.md): 4/4 child, project 19/19 참조 일치. 기존 Cockpit/auth/relay/CLI/UX 재사용, typed same control API/권한·P3 authoritative journey, P6 read-only receipts와 P8 manifest. 원 90 그룹/권리/의존 유지; 실제 TODO/NOT_RUN.
+
+## Phase 융합 수용 직접 연결 (GOV-04)
+마지막 수용 P7.4에서 [필수 융합 수용](../../workflow/PHASE-FUSION-ACCEPTANCE.md)을 적용한다. 당초 due 요구별 원본/참조 소스·실제 제품 caller·권리/검증·차이와 9축 누적 판정, 미달의 책임·해소 조건을 기존 종료 기록에 추가한다. 해당 Phase의 기존 계획·체크·시험 ID 및 P9/별도 승인 유지. 원래 후속 Phase 요구는 NOT_DUE로 구분하며 일반 Task Merge와 융합 PASS를 분리한다. 이 문서 연결 자체로 실제 수용/READY 아님.

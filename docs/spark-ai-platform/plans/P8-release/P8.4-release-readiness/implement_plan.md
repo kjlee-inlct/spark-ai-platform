@@ -55,3 +55,6 @@ P08-C04 / R01-DELTA-03/04: RA-02/03/05/06/09/13: 2.4.3→2.5.1 source/binary/arm
 
 ## 5R-2B4 구체 인계 (2026-12-18, 계획)
 [원본 계승 검토](../../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B4-P8-RELEASE.md): 기존 CI/pin/notice/installed receipt와 현재 platform-ci/test_layout 변경 참조 보존·차이 대조. 후보 manifest/SBOM/rights/actual installed identity/backup/evidence, OpenCode 2.4.3 vs 2.5.1. RA18, 94 총 그룹, no main/tag/deploy or pin-watch dispatch; P9.6 separate approval. 실제 TODO, 선행·원 체크박스·수용 조건 불변.
+
+## Phase 융합 수용 직접 연결 (GOV-04)
+기존 마지막 종료 평가 체크에 [필수 융합 수용](../../../workflow/PHASE-FUSION-ACCEPTANCE.md)을 적용한다. 당초 due 요구별 원본/참조 소스·실제 제품 caller·권리/검증·차이와 9축 누적 판정, 미달의 책임·해소 조건을 기존 종료 기록에 추가한다. 해당 Phase의 기존 계획·체크·시험 ID 및 P9/별도 승인 유지. 원래 후속 Phase 요구는 NOT_DUE로 구분하며 일반 Task Merge와 융합 PASS를 분리한다. 이 문서 연결 자체로 실제 수용/READY 아님.

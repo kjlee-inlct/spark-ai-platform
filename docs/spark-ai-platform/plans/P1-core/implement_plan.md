@@ -1,5 +1,7 @@
 # P1 — Recipe and engine adapters
 
+**GOV-04 원격 관측 기준:** PR #13 MERGED (4/4 소스 범위, 융합 CHANGE_REQUIRED). [CURRENT](../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 Status: DONE (4/4 child SOURCE_VERIFIED + TEST_DEFERRED; PR #13 최종 통합 gate 별도). Dependencies: P0.8 MERGED, READY. Scope: SOURCE_ONLY unless separate approval. [착수 근거](P1.1-recipe-schema/START-READINESS.md).
 
 최신 사용자 지시 후속 [P1 누적 패치 재점검](../../audits/P1-PATCH-REASSESSMENT.md): 4/4 점검, 31개 신규 Python 원본 제품 caller 미연결·원본 기존 실행 소스 변경 없음, 404/404 관련 시험 PASS. 합성 계약 제품화 DEFER, 원본 기능 우선; 기존 종료 이력 보존. 다음 P2.1 실제 경계 재점검.

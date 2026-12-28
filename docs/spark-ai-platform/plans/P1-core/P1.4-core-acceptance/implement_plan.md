@@ -1,5 +1,7 @@
 # P1.4 — Core Acceptance 및 Phase 전환
 
+**GOV-04 원격 관측 기준:** PR #13 MERGED (6/6 소스 범위). [CURRENT](../../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 상태 DONE 6/6 / 체크 1~6 SOURCE_VERIFIED + TEST_DEFERRED (PR #13 최종 통합 gate 별도), 운영 수용 NOT_RUN. [착수 근거](START-READINESS.md). Parent P1; P1.3 수용·통합 및 P0.8 종료/READY 선행. SOURCE_ONLY. 입력 32b30a0daff9f1a521240a16e2666ab4ea91eed2, PR #9 Draft, platform-ci 49660125768 SUCCESS. 예약 branch test/p1.4-core-acceptance, PR 제목 [P1.4] test: Core 수용 시험, base develop, 선행 P1.1~1.3 PR/SHA/CI 착수 시 확인. 실제 branch 생성, PR #13 Draft; 선행 P1.3 MERGED·통합 CI SUCCESS.
 
 2026-12-16 [구현·검증 정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md) 적용: 필수 최소 검사 후보 — harness empty/missing/duplicate/failed/skip 및 LG-06 identity mismatch의 핵심 검사, 양 family 최소 계약 smoke 및 no-side-effect, 29 그룹 ID/variant manifest 정적 완전성. 전체 원 명세/명령/합격 조건은 P9.1/2로 이관하며 기존 필수 CI 및 실제 변경 관련 안전 시험 유지. 아래 전체 variant PASS는 P9 판정 기준. 실제 child SOURCE_VERIFIED + 명시 TEST_DEFERRED register, 원 FAIL/권리/승인 보존. P9 상세 계획 -5.9; 실제 실행 NOT_RUN.

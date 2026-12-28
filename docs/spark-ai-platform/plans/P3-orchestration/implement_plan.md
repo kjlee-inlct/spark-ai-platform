@@ -1,5 +1,7 @@
 # P3 — Runtime and orchestration
 
+**GOV-04 원격 관측 기준:** 원격 #18 Draft P3.1 1/5, P3.2~3.5 TODO; 미통합/actual authority BLOCKED. [CURRENT](../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
+
 Status: TODO. Dependencies: P2. Scope: SOURCE_ONLY unless separate approval.
 
 ## 구현 우선 수용 (2026-12-16)
@@ -54,3 +56,6 @@ Start at first unchecked item after dependency verification. Update [master chec
 [P3 Runtime 권한·Lifecycle·Admission 계승 및 Child 검토](../P1-core/P1.2-engine-contract/SOURCE-FIRST-5R2B1-P3-RUNTIME.md): 5/5 child 계획 검토, 22/22 원 근거 blob 동일. P2 실제 READY 선행, 기존 실행 경계 및 single writer, 원 52+10 그룹/권리 유지. 실제 구현 TODO.
 
 2026-12-27 [P2 실제 입력 기반 P3 계획 평가·보강](../P2-resources/P2.4-resource-acceptance/P3-READINESS-REVIEW.md): P3.1 7 source pins 중 5 CHANGED/2 SAME, 실제 P2 admission_ports/reservation/release 및 composed authority 미존재, D1~D5 HOLD. 예정 파일/추상 구조를 선행 구현 또는 신규 의무로 해석 금지. RL/RA actual 책임 유지; 해당 child 처음 실제 caller 및 R01~03 근거·최소 변경/권리/검증을 독립 판정하고 then READY, 기존 제품 운영 경로 보존. P2.4 실제 통합/develop CI 전 P3.1 착수 금지. 상세 구현 READY 아님.
+
+## Phase 융합 수용 직접 연결 (GOV-04)
+마지막 수용 P3.5에서 [필수 융합 수용](../../workflow/PHASE-FUSION-ACCEPTANCE.md)을 적용한다. 당초 due 요구별 원본/참조 소스·실제 제품 caller·권리/검증·차이와 9축 누적 판정, 미달의 책임·해소 조건을 기존 종료 기록에 추가한다. 해당 Phase의 기존 계획·체크·시험 ID 및 P9/별도 승인 유지. 원래 후속 Phase 요구는 NOT_DUE로 구분하며 일반 Task Merge와 융합 PASS를 분리한다. 이 문서 연결 자체로 실제 수용/READY 아님.

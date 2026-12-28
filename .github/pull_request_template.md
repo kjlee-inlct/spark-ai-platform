@@ -23,3 +23,7 @@
 - [ ] 필요한 라이선스 및 출처 검토
 - [ ] 차단 검토 의견 해결
 - [ ] 상시 위임 범위 및 필수 Merge 게이트 확인
+
+## Phase 종료인 경우 (다른 Task는 N/A 사유)
+- [ ] [세 프로젝트 융합 수용](../docs/spark-ai-platform/workflow/PHASE-FUSION-ACCEPTANCE.md)에 따라 원 due 요구 및 실제 참조 소스/제품 caller/권리/시험·9축 누적 판정과 미달/후속 책임 기록
+- [ ] SOURCE_VERIFIED/TEST_DEFERRED, Phase 융합, P9/운영 수용과 다음 의존 READY를 별개로 기록
