@@ -1,3 +1,5 @@
+2026-12-28 P3.1 체크 2-G D-P31-07: manual run.sh의 nvidia-smi 실패/timeout 기동 차단, fake smi·docker 회귀와 CI step 추가. 코드 head 025a4be12e54b6093ec0c7a08c970d4d3795fa1d [CI 52236457042](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52236457042) SUCCESS 37/37. P3.1 1/5, P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, durable authority READY 보류. local/GB10 NOT_RUN.
+
 2026-12-28 GOV-05 통합: PR #21 최종 head 4935845b9e533163dc7a83bf8aae13cf182e4554 CI 52235490316 SUCCESS 36/36, develop 7392e2b26fab86177f0054b290cc093ee76ecbee. push CI 52235839164 결과 별도 확인. P3.1 #18 동기화 및 독립 2-G 재개, 영향 구현 READY 보류. [P3.1 이전 작업 이력](IMPLEMENTATION-STATUS-HISTORY-GOV-03-P3.1.md)과 GOV-05 9축 정식 판정 모두 유지. P9/GB10 NOT_RUN.
 
 2026-12-28 GOV-05 체크 5: [#18 P3 인계](plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), 5/5 문서 산출물 완료/PR 통합 전. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO, P3.1 독립 2-G 가능·영향 구현 READY 보류. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
