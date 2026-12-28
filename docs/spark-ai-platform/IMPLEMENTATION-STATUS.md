@@ -1,8 +1,14 @@
+2026-12-28 GOV-05 통합: PR #21 최종 head 4935845b9e533163dc7a83bf8aae13cf182e4554 CI 52235490316 SUCCESS 36/36, develop 7392e2b26fab86177f0054b290cc093ee76ecbee. push CI 52235839164 결과 별도 확인. P3.1 #18 동기화 및 독립 2-G 재개, 영향 구현 READY 보류. [P3.1 이전 작업 이력](IMPLEMENTATION-STATUS-HISTORY-GOV-03-P3.1.md)과 GOV-05 9축 정식 판정 모두 유지. P9/GB10 NOT_RUN.
+
+2026-12-28 GOV-05 체크 5: [#18 P3 인계](plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), 5/5 문서 산출물 완료/PR 통합 전. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO, P3.1 독립 2-G 가능·영향 구현 READY 보류. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
+2026-12-28 GOV-05 체크 4: [9축·정정 책임](plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md). P1/P2 8 child 중 source test asset 2 보존, 제품 due 6 CHANGE_REQUIRED·일부 BLOCKED. 신규 P1.5/P2.5/P2.6 TODO 계획·branch 예약 등록, ref/PR 미생성. 기존 P1/P2 source DONE 유지; Phase 융합 미달, P3 영향 READY 보류. 체크 2 CI 52203693645 SUCCESS, 체크 3 CI 최신 확인 필요, 이번 문서 head CI 별도. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
 # Implementation status — 최신 요약
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 TODO. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
+최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 체크 3/5 진행. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -20,8 +26,8 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P2.4 | DONE 5/5 source-only, PR #17 MERGED/CI SUCCESS; 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN | [최종 평가](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
 | P3/P3.1 | 원격 #18 Draft 1/5, 미통합; actual durable authority BLOCKED, GOV-05 선행 게이트 | [계획](plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md) |
 | GOV-03 | 정책 DONE, #19 MERGED/CI SUCCESS | [융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md) |
-| GOV-04 | 문서 감사 DONE, #20 MERGED (PR CI 36/36) | [감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md) |
-| GOV-05 | TODO, 실제 원 요구/코드 융합 정식 재평가 | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
+| GOV-04 | 문서 감사 DONE, #20 MERGED (PR/push CI 36/36) | [감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md) |
+| GOV-05 | IN_PROGRESS 3/5; P1/P2 due CHANGE_REQUIRED·부분 BLOCKED, 9축/정정 책임 판정 미완료 | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
 | P3.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 
@@ -64,5 +70,3 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 2026-12-20 체크 2 부분 A 제출: 체크 1 head `e0d9aa433ed4e0bc41ec71d64839bd916a7e9902`, [CI 50507916535](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/50507916535) SUCCESS. 새 immutable synthetic MemoryPolicy/ProfileKey 및 checked integer arithmetic, MP-01/02/08 일부 7/7 로컬 PASS, P2.1 관련 unit 49/49 + contract 7/7 PASS. 공식 1/5 유지, 부분 A exact CI 확인 후 component lifetime/overlap·demand bounds 구현. P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED. [근거](plans/P2-resources/P2.2-memory-policy/CHECK-2-ARITHMETIC-IDENTITY.md).
 
 2026-12-28 GOV-03: [융합 수용 규약](workflow/PHASE-FUSION-ACCEPTANCE.md), [P1/P2 초기 재점검](audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md). 기존 P1/P2 소스 수용 DONE 및 PR 이력 보존; 융합 수용은 CHANGE_REQUIRED(정식 요구별 재평가 미완료). P3.1 #18 Draft / head b5bfe23836cee8c68bff5e0b6b0a07d1c522f7ac, CI 52183284187 SUCCESS, 선행 #17 통합. GOV-03 정책 산출물 DONE, PR 통합 별도. 영향을 받는 P3 구현 READY는 보완 책임·해소 조건 확인 이후; 실제 운영 NOT_CERTIFIED.
-
-[활성 #18 동기화 이전 원문](IMPLEMENTATION-STATUS-HISTORY-GOV-03-P3.1.md) — 역사 기록; 최신 실행 위치가 아니다.

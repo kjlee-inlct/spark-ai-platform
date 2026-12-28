@@ -1,3 +1,7 @@
+# GOV-05 통합 선행 인계 (2026-12-28 KST)
+
+[정식 융합 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md) 및 [#18 인계](../../GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md): P1/P2 source DONE 유지, Phase 융합 CHANGE_REQUIRED·부분 BLOCKED. P1.5/P2.5/P2.6 별도 TODO. 이 P3.1은 Draft 1/5, 다음 독립 2-G 기존 preflight 실패/UNKNOWN과 실제 caller 검토만 재개 가능; 실제 durable authority/예약·CAS 의존 제품 구현 READY 보류. develop GOV-05 merge 7392e2b26fab86177f0054b290cc093ee76ecbee, PR CI 52235490316 SUCCESS. #18 동기화 head/CI와 develop push CI 결과는 별도 조회. 아래 종전 상세 계획·수용 이력 보존.
+
 # P3.1 — Runtime Journal 및 단일 소유권
 
 **GOV-04 원격 관측 기준:** 원격 #18 Draft 1/5, 2-F exact CI SUCCESS; 영향 구현 READY 보류. [CURRENT](../../../workflow/CURRENT.md) 및 실제 PR이 최신 상태 기준이며 아래 기존 입력/통합 대기·TODO 등은 당시 기록이다. 이전 수용·시험 및 기능 차단 이력 보존.
