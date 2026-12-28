@@ -41,3 +41,5 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 GOV-05 체크 4: [8 child·9축 정식 판정](../plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md): 6 제품 due CHANGE_REQUIRED·부분 BLOCKED, 2 test asset source 수용만. P1/P2 융합 CHANGE_REQUIRED. P1.5/P2.5/P2.6 TODO 계획/branch 예약을 task/map에 등록, branch/PR 미생성. 체크 2 CI 52203693645 SUCCESS, 체크 3 CI 최신 확인 필요. 다음 #18 P3.1 선행 게이트/2-G 독립 검토와 본 PR 완결, 새 head CI. 신규 제품·GB10 시험 NOT_RUN, SOURCE_ONLY.
 
 2026-12-28 GOV-05 체크 5: [P3 인계](../plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), #18 head/base/CI 재조회, 독립 2-G 가능/영향 제품 READY 보류. 5/5 문서 산출물, #21 최종 CI/통합 별도 확인. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. P1.5/P2.5/P2.6 예약, 신규 시험 NOT_RUN.
+
+2026-12-28 GOV-05 CI 결함 정정: 체크 4 head efb102494016783f293349429e00e037f0de4b29 CI 52235128689 및 체크 5 head 10f3ebe6b55a2a59cc201aae0f49a9ebd126dfd9 CI 52235360086의 필수 '문서 및 경로 일관성' FAIL. 원인은 task.md 신규 P1.5 의존성을 Task ID가 아닌 `GOV-05 통합`으로 기록한 것. `GOV-05`로 바로잡음. 최종 head CI 재검증 전 PASS 금지.
