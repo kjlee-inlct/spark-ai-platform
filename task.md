@@ -11,8 +11,8 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 | [x] | P0.2 | Source inventory and history parity | DONE | P0.1,GOV-01 | [plan](docs/spark-ai-platform/plans/P0.2-inventory/implement_plan.md) | `docs/p0.2-source-inventory` | #2 MERGED |
 | [x] | GOV-02 | Task closure consistency correction | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/GOV-02-task-closure/implement_plan.md) | `docs/gov-02-task-closure` | #4 MERGED |
 | [x] | GOV-03 | 세 프로젝트 융합 목표 및 Phase 수용 보강 | DONE | P2 | [plan](docs/spark-ai-platform/plans/GOV-03-phase-fusion-acceptance/implement_plan.md) | `docs/gov-03-phase-fusion-acceptance` | #19 MERGED |
-| [x] | GOV-04 | 전체 영구 문서 정합성 검토 및 정정 | DONE | GOV-03 | [plan](docs/spark-ai-platform/plans/GOV-04-document-audit/implement_plan.md) | `docs/gov-04-document-audit` | 문서 산출물, PR 통합 별도 확인 |
-| [ ] | GOV-05 | P1/P2 원래 계획 대비 세 프로젝트 융합 정식 재평가 | TODO | GOV-04 | [plan](docs/spark-ai-platform/plans/GOV-05-p1-p2-fusion-review/implement_plan.md) | `docs/gov-05-p1-p2-fusion-review` | 예약; 영향받는 P3 제품 구현 READY 전 필수 |
+| [x] | GOV-04 | 전체 영구 문서 정합성 검토 및 정정 | DONE | GOV-03 | [plan](docs/spark-ai-platform/plans/GOV-04-document-audit/implement_plan.md) | `docs/gov-04-document-audit` | 문서 감사 #20 MERGED, PR/push CI 36/36 |
+| [ ] | GOV-05 | P1/P2 원래 계획 대비 세 프로젝트 융합 정식 재평가 | TODO | GOV-04 | [plan](docs/spark-ai-platform/plans/GOV-05-p1-p2-fusion-review/implement_plan.md) | `docs/gov-05-p1-p2-fusion-review` | 착수 준비 0/5; 영향받는 P3 제품 구현 READY 전 필수 |
 | [x] | P0.3 | CI and CPU baseline | DONE | P0.2,GOV-02 | [plan](docs/spark-ai-platform/plans/P0.3-ci-baseline/implement_plan.md) | `test/p0.3-ci-baseline` | #3 MERGED |
 | [x] | P0.4 | Installer, ownership and security audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.4-safety-audit/implement_plan.md) | `docs/p0.4-safety-audit` | #5 MERGED |
 | [x] | P0.5 | External source and license audit | DONE | P0.2 | [plan](docs/spark-ai-platform/plans/P0.5-provenance/implement_plan.md) | `docs/p0.5-source-provenance` | #6 MERGED |
