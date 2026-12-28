@@ -20,7 +20,7 @@ Canonical planned branch names and PR routing. Status and dependencies are autho
 | GOV-02 | `docs/gov-02-task-closure` | [GOV-02] docs: Task 종료 정합성 정정 | P0.2 | #4 MERGED |
 | GOV-03 | `docs/gov-03-phase-fusion-acceptance` | [GOV-03] docs: 세 프로젝트 융합 목표 및 Phase 수용 기준 보강 | P2 | PR #19 MERGED |
 | GOV-04 | `docs/gov-04-document-audit` | [GOV-04] docs: 전체 영구 문서 정합성 검토 및 정정 | GOV-03 | 문서 감사 #20 MERGED, PR/push CI 36/36 |
-| GOV-05 | `docs/gov-05-p1-p2-fusion-review` | [GOV-05] docs: P1/P2 원래 계획 대비 융합 정식 재평가 | GOV-04 | 착수 준비 0/5, 독립 source review 예외 유지 |
+| GOV-05 | `docs/gov-05-p1-p2-fusion-review` | [GOV-05] docs: P1/P2 원래 계획 대비 융합 정식 재평가 | GOV-04 | 체크 4/5, 정정 Task 3개 등록, 독립 source review 예외 유지 |
 | P0.3 | `test/p0.3-ci-baseline` | [P0.3] test: CI 및 CPU 기준선 검증 | P0.2,GOV-02 | PR #3 MERGED |
 | P0.4 | `docs/p0.4-safety-audit` | [P0.4] docs: 설치·실행·보안 감사 | P0.2 | DONE / PR #5 MERGED |
 | P0.5 | `docs/p0.5-source-provenance` | [P0.5] docs: 외부 소스 및 라이선스 감사 | P0.2 | DONE / PR #6 MERGED |
@@ -87,6 +87,16 @@ These are initial names and sequential dependencies within each phase; prior pha
 | P9.6 | `docs/p9.6-release-acceptance` | [P9.6] docs: 최종 검증 및 릴리스 수용 | P9.5 |
 
 [P0.8 부분별 라우팅 이력 02](TASK-BRANCH-PR-MAP-HISTORY-02.md) — -5.5~5.8 상세 이력 원문 및 이전 이력 01 연결 유지.
+
+## GOV-05 융합 정정 예약 (등록, 선행 전 branch/PR 미생성)
+
+| ID | Branch | PR title | Prerequisites | Scope |
+|---|---|---|---|---|
+| P1.5 | `feat/p1.5-native-fusion` | [P1.5] feat: 기존 Recipe·Engine·Lane 제품 소비 연결 | GOV-05 통합 | RC/EA/LG P1.1~1.3 정정 |
+| P2.5 | `feat/p2.5-observation-memory-fusion` | [P2.5] feat: 관측·메모리 정책의 원본 제품 연결 | P1.5 | RO/MP, D1~D5 HOLD 해소 |
+| P2.6 | `feat/p2.6-ple-reservation-fusion` | [P2.6] feat: PLE·ATS 및 예약·반환 제품 연결 | P2.5 | PS/RL·RA 및 실제 원장 유지 |
+
+이 행은 제품 기능 완료나 승인된 범위 이동이 아니다. [GOV-05 정식 판정](../plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)의 원 요구 분모/권리/검증을 Task마다 유지한다.
 
 ## PR tracking record
 

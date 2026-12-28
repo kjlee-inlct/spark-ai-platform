@@ -1,0 +1,19 @@
+# P1.5 — 기존 Recipe·Engine·Lane 제품 소비 연결
+
+상태 TODO / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
+
+## 범위
+- P1.1 RC-01~11: native reader의 immutable recipe identity/strict 검증·receipt를 안전한 읽기 경계에 연결한다.
+- P1.2 EA-01~12: 기존 Lane registry/launcher/health/metrics의 소비자에 typed adapter를 좁게 연결하고 중복 제어자를 만들지 않는다.
+- P1.3 LG-01~05: 실제 alias/provider와 관측 producer의 연결, 22/29/8 선언 및 기본값 보존을 확인한다.
+- P1.4 harness는 기존 source 수용 자산으로 유지하며 새 제품 관련 시험과 원본 회귀를 추가한다.
+
+## 체크리스트
+- [ ] 최신 기준선·원본 함수/시험·실제 caller 및 권리 재확인, 최소 diff/비중복 설계
+- [ ] P1.1 실제 native recipe/identity 연결과 실패·기본값 회귀
+- [ ] P1.2 engine/Lane·health·metrics 제품 연결과 기존 family 회귀
+- [ ] P1.3 provider/관측 producer 연결, alias BLOCKED 해소 및 제품 시험
+- [ ] 원 요구별 실제 제품 수용·관련 필수 시험/CI/리뷰, P2.5 인계
+
+## 수용 및 차단
+제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.
