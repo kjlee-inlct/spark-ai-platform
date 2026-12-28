@@ -47,3 +47,5 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 P1.5 착수: GOV-05 #21 MERGED(develop 7392e2b26fab86177f0054b290cc093ee76ecbee, PR CI 52235490316/push 52235839164 SUCCESS). #18 Draft 독립 source review만 계속 허용, P1.5→P2.5→P2.6이 P3 의존 구현의 선행. 예외적으로 차단 해소용 P1.5 branch를 병행 생성, 동일 파일/권한 충돌 사전 검토. [첫 native reader 패치](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md)와 회귀/CI step 제출, 0/5 유지. 이번 head CI/local 시험 별도, 실제 GB10 NOT_RUN.
 
 2026-12-28 P1.5 첫 head 93c2793b741f84b716ca8114e43708c4d92bab5c CI 52237984386 policy FAIL: `task.md`의 상태 칸 `IN_PROGRESS 0/5`가 정확한 Task 상태 토큰이 아님. 상태를 `IN_PROGRESS`로 정정하고 0/5는 설명으로 이동. 새 head CI 확인 전 변경 관련 시험 PASS 금지.
+
+2026-12-28 P1.5 head afb2cc20a1815a0f3c732ee323c3f176fe89063a CI 52238107203 필수 Legacy 선언 시험 FAIL: 현재 native reader blob이 변경되었는데 예상값이 이전 것. 원본 pin 이력 유지, 현재 소스 기대값만 9648bbbd4df1e2070b6a5506820b2f0a74b58167로 정정. 새 head CI 확인.

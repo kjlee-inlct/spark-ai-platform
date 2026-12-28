@@ -94,7 +94,8 @@ class LegacyCatalogTests(unittest.TestCase):
             ("install.sh", "234e73b6bbe3b0d99e781bb411ea6441d04b272d"),
             # 3-F: exact H3 credit patch from 33a3d5cb3a8fba81cad7d49d21b53616a5a3359e.
             ("switch-model.sh", "5da3bb1bb55d400d83d7b14c7b95976b140c2bea"),
-            ("dashboard/recipes.py", "8b76892e26c1f36a56c33ddb992df54b184cc5cb"),
+            # Historical reader blob 8b76892e26c1f36a56c33ddb992df54b184cc5cb is preserved.
+            ("dashboard/recipes.py", "9648bbbd4df1e2070b6a5506820b2f0a74b58167"),
         ):
             with self.subTest(path=path):
                 self.assertEqual(blob((ROOT / path).read_bytes()), pin)
