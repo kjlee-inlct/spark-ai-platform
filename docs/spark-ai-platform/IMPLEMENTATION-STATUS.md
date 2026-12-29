@@ -1,3 +1,6 @@
+2026-12-30 P1.5 #22 Draft: 제품 head `8f8b09c4c9506259d9a5e035da027cab9f23685b` [CI 52558235471](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52558235471) policy 필수 37/37 SUCCESS(원본 Registry 단계 포함), 선택 2 SKIPPED. byte manifest/owner/actual alias 미완료, P1.5 체크 2/3/4 [ ]·1/5. 본 증거 head CI 별도 확인.
+P2.5→P2.6→#18 영향 구현 보류.
+
 2026-12-30 P1.5 #22 Draft 1/5: 원본 Registry index의 외부 shard 경로 오인을 차단하고 bounded UTF-8 index 읽기·오류 격리. Registry 73/73, Cockpit UNKNOWN 국소 11/11 로컬 PASS, 새 head CI 별도. byte identity/owner/provider 미완료. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-29 P1.5 #22 Draft 1/5: 정정 head `fe7d2c815b47924f03930b3397ae2e4dd83f9cab` [CI 52503493745](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52503493745) policy 필수 37/37 SUCCESS(원본 Recipe 및 Legacy source pin 단계 포함), 선택 history/probe 2 SKIPPED. 직전 52503137874 FAIL 이력 유지. 전체 CPU/GB10/운영 NOT_RUN; native 파일 오류 격리 부분 검증만, P1.5 체크 2/3/4 [ ] 및 1/5 유지. 이 증거 문서 head CI 별도 확인.

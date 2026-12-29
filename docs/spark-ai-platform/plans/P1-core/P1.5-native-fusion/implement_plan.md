@@ -78,3 +78,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 체크 2 Registry 부분 정정 (2026-12-30 KST)
 
 [실제 index shard 경로](CHECK-2-IDENTITY-BOUNDARY.md)의 외부 경로 오인을 막고 1 MiB/UTF-8/재귀 오류 경계를 추가. 기존 Registry 73/73 및 Cockpit UNKNOWN 국소 11/11 로컬 PASS, 신규 head CI 별도. byte manifest/owner/actual alias 미연결, 체크 2 [ ]·전체 1/5 유지.
+
+## Registry 제품 head CI 확인
+
+제품 head `8f8b09c4c9506259d9a5e035da027cab9f23685b` [CI 52558235471](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52558235471) policy 필수 37/37 SUCCESS(원본 Registry 단계 포함), 선택 2 SKIPPED. byte manifest/owner/actual alias 미완료, P1.5 체크 2/3/4 [ ]·1/5. 본 증거 head CI 별도 확인.

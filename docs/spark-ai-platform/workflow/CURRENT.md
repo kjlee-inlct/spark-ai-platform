@@ -1,3 +1,8 @@
+# P1.5 Registry 경로 정정 CI 확인
+
+2026-12-30 P1.5 #22 Draft: 제품 head `8f8b09c4c9506259d9a5e035da027cab9f23685b` [CI 52558235471](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52558235471) policy 필수 37/37 SUCCESS(원본 Registry 단계 포함), 선택 2 SKIPPED. byte manifest/owner/actual alias 미완료, P1.5 체크 2/3/4 [ ]·1/5. 본 증거 head CI 별도 확인.
+P2.5→P2.6→#18 영향 구현 보류.
+
 # P1.5 Registry index 경로 부분 정정
 
 2026-12-30 KST: #22 Draft 1/5, 입력 head `15a54d875b5a636c840624a8edf434333a9abe3f` [CI 52504174851](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52504174851) 필수 37/37 SUCCESS·선택 2 SKIPPED. 원본 Registry의 shard 경로 외부 참조와 과대/무효 index 오류를 완료 판정에서 제외. Registry 73/73, Cockpit UNKNOWN 국소 11/11 로컬 PASS, [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 새 head CI 별도. 전체 artifact byte proof/owner/actual alias 및 typed health·metrics 미완료; P2.5→P2.6→#18 영향 구현 보류.
