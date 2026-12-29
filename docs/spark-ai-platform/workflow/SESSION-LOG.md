@@ -1,5 +1,8 @@
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22: 초기 Engine 시험 구문 FAIL CI 52437529020 정정, head 0cb858218e786af6232429b0957fa547de772246 [CI 52437752974](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437752974) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 체크 3 부분 검증, 전체 1/5; 증거 문서 head CI 별도.
+
+
 2026-12-29 P1.5 #22 CI 52437529020 FAIL: 신규 Cockpit 시험 줄 연장 구문 오류. 코드/시험 정정 후 신규 head 필수 CI를 다시 확인한다. FAIL 이력은 [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md)에 보존.
 
 

@@ -17,3 +17,5 @@
 ## 제출 실패 및 정정
 
 초기 head `d7c2d90fa1214b531be40d8dd2c07bc1e15daf87` [CI 52437529020](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437529020) FAIL: 신규 Cockpit caller 시험의 `with` 줄에 백슬래시가 중복돼 SyntaxError. `runs_pin`의 검증 PASS가 아님. Python 3.12의 괄호 context-manager 구문으로 정정하고 신규 CI 확인 전 체크 3 [ ] 유지.
+
+정정 head `0cb858218e786af6232429b0957fa547de772246` [CI 52437752974](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437752974) 필수 policy 37/37 SUCCESS(신규 Engine/Cockpit 회귀 포함), 선택 2 SKIPPED. 부분 기능의 source 검증만, 실제 Engine/GPU/운영 NOT_RUN. 체크 3 [ ] 유지.

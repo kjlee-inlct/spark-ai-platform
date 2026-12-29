@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: Engine pin 정정 head 0cb858218e786af6232429b0957fa547de772246 CI 52437752974 필수 37/37 SUCCESS, 선택 2 SKIPPED. 초기 CI 52437529020 시험 구문 FAIL 기록 유지. [원본 Engine/Cockpit 제품 판정](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) 부분 source 검증, identity/provider/typed health·metrics 미완료, P2.5/P2.6·P3 영향 READY 보류. 증거 문서 head CI 별도.
+
 2026-12-29 P1.5 #22: Engine pin 첫 head d7c2d90fa1214b531be40d8dd2c07bc1e15daf87 CI 52437529020 FAIL(신규 Cockpit 시험 SyntaxError). 괄호 context manager로 수정 후 정확 head CI 필요. 1/5, 체크 2/3 미완료, Merge 차단.
 
 2026-12-29 P1.5 #22 Draft 1/5: [원본 Engine pin 판정](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) substring 오인 방지와 실제 Cockpit caller 회귀 추가. 직전 문서 head db5ec63e4c39bee152ed1b78e68c2bac602b340a CI 52426289401 36/36 SUCCESS; 신규 head CI 별도. 전체 identity/alias·typed adapter health/metrics 미완료, 체크 2/3 [ ], P2.5/P2.6·P3 의존 READY 보류.
