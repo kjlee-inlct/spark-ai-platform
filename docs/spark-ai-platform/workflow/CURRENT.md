@@ -1,3 +1,7 @@
+# P1.5 vLLM load 제품 CI 확인
+
+2026-12-30 KST #22 Draft 1/5: 제품 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 실제 load의 필수 gauge 누락/비유한 입력을 UNKNOWN으로 격리; 정상 원본 fixture 유지. 본 증거 head CI 별도, 체크 2/3/4 [ ] 및 P2.5→P2.6→#18 영향 구현 보류. 다음 native artifact owner/byte identity 및 typed health/metrics·실제 alias/producer를 원 요구별 검토. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 # P1.5 vLLM 필수 load gauge 누락 경계
 
 2026-12-30 KST #22 Draft 1/5: 첫 metrics 제품 head `ebf020f26b0562f8277c9a80b30514b23c51dce8` [CI 52626871768](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52626871768) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 성공 HTTP 응답의 필수 load gauge 누락을 Kolibri/Nemotron에서 `UNKNOWN`으로 처리하는 후속 source/시험. Engine/Cockpit 8/8·Kolibri/Nemotron 30/30 로컬 PASS, 신규 head CI 별도. byte owner/identity·typed adapter·실제 provider/producer 미완료, P2.5→P2.6→#18 영향 구현 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).

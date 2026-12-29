@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22: 후속 제품 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 증거 head CI 별도, 체크 2/3/4 [ ]·1/5. GPU/운영 NOT_RUN.
+
 2026-12-30 P1.5 #22: 제품 head `ebf020f26b0562f8277c9a80b30514b23c51dce8` [CI 52626871768](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52626871768) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 이후 R-01 vLLM load의 필수 gauge 누락을 UNKNOWN으로 격리, 관련 8/8·30/30 로컬 PASS, 새 head CI 대기. 체크 2/3/4 [ ]·1/5, GPU/운영 NOT_RUN.
 
 2026-12-30 P1.5 #22 Draft 1/5: R-01 vLLM metrics parser의 비유한/음수·분수 count/KV 사용률 오류를 실제 load의 실패 경계로 전달. Engine/Cockpit 7/7, Kolibri/Nemotron 29/29 로컬 PASS, 신규 CI 대기. 체크 2/3/4 [ ], P2.5/P2.6/#18 영향 READY 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
