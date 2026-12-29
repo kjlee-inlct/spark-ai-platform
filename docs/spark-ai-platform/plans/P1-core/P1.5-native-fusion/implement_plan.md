@@ -48,3 +48,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## Cockpit caller 패치 검증 (2026-12-29 KST)
 
 제품 caller head `9bac78904d84164bf12e341eeb5a8aef5e41fcff` [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) policy 36/36 SUCCESS, 선택 2 SKIPPED. 기존 Recipe 필수 step에서 native validator·실제 Cockpit snapshot 회귀를 실행, diff 검토에서 유효 Recipe와 UI 오류 행 처리 보존 및 무효 자료 격리 확인. 새로운 영구 증거 head CI 별도 확인. 체크 2의 immutable manifest/receipt·actual alias는 미완료, P1.5 1/5.
+
+## 체크 3 독립 원본 Engine pin 결함 정정 (2026-12-29 KST)
+
+[원본 `runs_pin`과 실제 Cockpit caller](CHECK-3-ENGINE-PIN-BOUNDARY.md)의 부분 문자열 false positive를 정확 참조 비교로 수정하고 관련 원본·제품 caller 회귀를 필수 경량 CI에 추가한다. P1.2 health/metrics/typed adapter 연결을 완료한 것이 아니므로 체크 3 [ ], 체크 2 artifact identity [ ], 전체 1/5 유지. 직전 문서 head `db5ec63e4c39bee152ed1b78e68c2bac602b340a` [CI 52426289401](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52426289401) 필수 36/36 SUCCESS; 신규 head CI 별도 확인.

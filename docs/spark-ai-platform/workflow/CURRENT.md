@@ -1,3 +1,7 @@
+# P1.5 체크 2 미완료·체크 3 독립 Engine pin 정정
+
+2026-12-29 KST: #22 Draft 1/5, 이전 문서 head `db5ec63e4c39bee152ed1b78e68c2bac602b340a` CI 52426289401 필수 36/36 SUCCESS. [원본 Engine pin 제품 판정](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md)의 substring false positive 정정 및 실제 `engine_table` 회귀를 진행, 새 head CI 별도. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) byte manifest/identity 및 체크 3 health/metrics/adapter 미완료, 체크박스 그대로. P2.5→P2.6→#18 P3.1 의존 구현 READY 보류.
+
 # P1.5 체크 2 — Cockpit 제품 caller 검증
 
 2026-12-29 KST: #22 Draft 1/5. 제품 caller head `9bac78904d84164bf12e341eeb5a8aef5e41fcff` [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) 필수 36/36 SUCCESS, 선택 2 SKIPPED. 원본 Recipe 숫자 경계 및 Cockpit invalid 응답 격리, 정상 float 회귀. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 전체 artifact manifest/identity/actual alias 미완료. 본 증거 head CI 별도. P2.5→P2.6→#18 P3.1 의존 구현 READY 보류.

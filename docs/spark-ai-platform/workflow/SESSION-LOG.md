@@ -1,5 +1,8 @@
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22: 원본 `engines.py::runs_pin`의 digest substring 판정을 정확 image ref 비교로 보완, `cockpit.py::engine_table` 제품 caller 관련 회귀 포함. 이전 문서 head db5ec63e4c39bee152ed1b78e68c2bac602b340a CI 52426289401 36/36 SUCCESS, 신규 head CI 별도. P1.5 1/5, 체크 2/3 미완료, P9/GB10 NOT_RUN.
+
+
 2026-12-29 P1.5 #22: Cockpit 제품 caller head 9bac78904d84164bf12e341eeb5a8aef5e41fcff [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) 필수 36/36 SUCCESS, 선택 2 SKIPPED. 실제 snapshot strict JSON·정상 float 시험 포함. 체크 2와 전체 1/5 유지, manifest/alias/engine health/metrics 미완료. 신규 증거 head CI 별도, P9/GB10 NOT_RUN.
 
 

@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: [원본 Engine pin 판정](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) substring 오인 방지와 실제 Cockpit caller 회귀 추가. 직전 문서 head db5ec63e4c39bee152ed1b78e68c2bac602b340a CI 52426289401 36/36 SUCCESS; 신규 head CI 별도. 전체 identity/alias·typed adapter health/metrics 미완료, 체크 2/3 [ ], P2.5/P2.6·P3 의존 READY 보류.
+
 2026-12-29 P1.5 #22 Draft 1/5: Cockpit 제품 caller head 9bac78904d84164bf12e341eeb5a8aef5e41fcff CI 52425859979 필수 36/36 SUCCESS, 선택 2 SKIPPED. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) native 숫자·invalid 응답 격리까지 제품 연결, 전체 artifact identity/actual alias와 EA/LG 미완료. 새 증거 head CI 별도. P2.5/P2.6 및 P3 의존 READY 보류, 로컬/GB10 NOT_RUN.
 
 2026-12-29 P1.5 #22 Draft 1/5: 실제 `dashboard/cockpit.py::recipes_snapshot`의 invalid custom/builtin 응답에서 `Infinity`와 불완전 객체 재노출을 방지하고 정상 float·오류 행을 보존하는 관련 시험을 기존 경량 CI step에 추가. 직전 문서 head ff7f2be91d511f0d28d0b140918c133439aac5bc CI 52425081193 필수 36/36 SUCCESS, 선택 2 SKIPPED; 신규 head CI 별도. RC immutable identity/actual alias·EA/LG 미완료, P2.5/P2.6·P3 의존 READY 보류.

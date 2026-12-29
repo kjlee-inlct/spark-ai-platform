@@ -1,0 +1,15 @@
+# P1.5 체크 3 부분 — 원본 Engine pin 제품 판정 정정
+
+2026-12-29 KST / SOURCE_ONLY / P1.5 전체 1/5. 입력 #22 head `db5ec63e4c39bee152ed1b78e68c2bac602b340a`, develop `7392e2b26fab86177f0054b290cc093ee76ecbee`; [체크 1 원본·참고 source/권리](CHECK-1-NATIVE-READER.md), [체크 2 identity 입력](CHECK-2-IDENTITY-BOUNDARY.md).
+
+## 실제 원본 및 소비자
+
+- R-01 Alzeo 계승 `dashboard/engines.py::runs_pin` 기존 blob `c5350b68f5d2102b1e9faa10d7126a862c3a6746`: `digest in image`의 부분 문자열만으로 `pinned=True` 판정했다. 이미지의 저장소명이 달라지거나 digest 뒤에 접미사가 붙어도 True가 되어 해당 pin의 engine version으로 표시될 수 있었다.
+- `lanes/engine-inputs.py::inputs` blob `c3a6c4b6889e4ca5281122efe0bb713f2a6f9ad1`은 unit/drop-in/launcher의 이미지 참조를 문자열로 관측한다. 실제 caller `dashboard/cockpit.py::engine_table` blob `afc29cb8f03c209dfbc44027208c92a6fbcf811a`이 이 참조를 `runs_pin`에 전달하여 페이지의 `pinned`에 사용한다.
+- `dashboard/tests/test_engines.py::WhetherAUnitRunsThePin` 기존 blob `834771d18807c223fa73e3805cbe9917f1d122af`의 원본 pin·moving tag·installer build tag 의미를 유지한다. [세 프로젝트 융합 판정](../../GOV-05-p1-p2-fusion-review/CHECK-2-P1-PRODUCT-CALLERS.md)과 R-02/R-03의 권리·복원 경계는 그대로다. 이번은 R-01 기존 함수를 EXTEND하는 결함 정정이며 제3자 코드 이식/NEW manager 없음.
+
+## 최소 diff 및 회귀
+
+`image == e["pin"]` 또는 기존 installer 소유 `unit_image/tag`와의 정확한 일치만 수용한다. 다른 저장소의 동일 digest, 접미사·접두사가 붙은 문자열을 False로 판정한다. `runs_pin`의 입력 없음과 wheel pin은 기존대로 None; 실제 container image inspect나 모델 artifact bytes 검증을 수행한 것은 아니다. 관련 시험은 기존 `WhetherAUnitRunsThePin`과 실제 `engine_table`의 잘못된 repo 참조를 검증하며 경량 CI에 추가한다.
+
+이 변경은 native Engine pin의 표시 정확도에 한정한다. P1.2 typed adapter의 health/metrics/launcher 실제 소비, P1.3 provider·관측 producer, P1.1 전체 identity는 미완료다. 체크 3 [ ] 및 전체 1/5 유지. 새 head CI/검토 별도 확인, 실제 GB10·운영 NOT_RUN.

@@ -92,6 +92,16 @@ class WhetherAUnitRunsThePin(unittest.TestCase):
         self.assertIsNone(EN.runs_pin("qwen38-sglang.service", []))
         self.assertIsNone(EN.runs_pin("qwen38-image.service", ["anything"]))
 
+    def test_digest_substring_or_other_repository_is_not_the_pinned_engine(self):
+        unit = "qwen38-sglang.service"
+        pin = EN.ENGINES[unit]["pin"]
+        digest = pin.split("@sha256:", 1)[1]
+        for wrong in ("elsewhere/sglang@sha256:" + digest,
+                      pin + "-suffix", "prefix-" + pin):
+            with self.subTest(wrong=wrong):
+                self.assertIs(EN.runs_pin(unit, [wrong]), False)
+        self.assertIs(EN.runs_pin(unit, [pin]), True)
+
     def test_the_tag_of_a_build_is_the_one_its_installer_gives_it(self):
         # the installers name the image they build on the pin (LOCAL_IMAGE, cut at 52 characters): the table's tag is
         # that name, read back from their variables, or every box would read "another image" after a pin moved

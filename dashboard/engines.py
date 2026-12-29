@@ -167,6 +167,8 @@ def runs_pin(unit: str, images) -> "bool | None":
     # a pin by its full digest only: the TensorFold lanes' placeholder, before their image is published, is none
     if not re.search(r"@sha256:[0-9a-f]{64}$", e["pin"]) or not images:
         return None
-    digest = e["pin"].split("@sha256:", 1)[1]
-    # or its moving tag, which install.sh itself offers when the digest cannot be pulled (IMAGE=lmsysorg/sglang:v1.0.0)
-    return any(digest in image or image in (e.get("unit_image"), e.get("tag")) for image in images)
+    # The repository and digest must match as a complete image reference.
+    # A digest substring in another name (or with a suffix) is not this pin.
+    # Keep the two exact installer-owned tag alternatives.
+    return any(image == e["pin"] or image in (e.get("unit_image"), e.get("tag"))
+               for image in images)

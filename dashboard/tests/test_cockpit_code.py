@@ -114,6 +114,20 @@ class Fingerprint(unittest.TestCase):
         for m in sorted(own):
             self.assertIn(f"{m}.py", self.ck.CODE_FILES, m)
 
+    def test_engine_table_refuses_another_repository_with_the_same_digest(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        with tempfile.TemporaryDirectory(prefix="engine-pin-") as directory:
+            unit = Path(directory) / "qwen38-sglang.service"
+            unit.write_text("ExecStart=/usr/bin/docker run elsewhere/sglang@sha256:" +
+                            self.ck.en.ENGINES[unit.name]["pin"].split("@sha256:", 1)[1] + "\\n")
+            wrong = "elsewhere/sglang@sha256:" + self.ck.en.ENGINES[unit.name]["pin"].split("@sha256:", 1)[1]
+            reader = SimpleNamespace(inputs=lambda *args, **kwargs: ([], [wrong], []))
+            with mock.patch.object(self.ck, "UNIT_DIR", Path(directory)), \\
+                 mock.patch.object(self.ck, "_engine_inputs", return_value=reader):
+                row = self.ck.engine_table()[unit.name]
+        self.assertIs(row["pinned"], False)
+
     def test_the_page_gets_each_lanes_engine_from_its_collector(self):
         # the page names each lane's engine from engine_table, read every 30 s (the config's copy, read
         # once, missed a lane installed on its own afterwards: code review of v1.45.0)
