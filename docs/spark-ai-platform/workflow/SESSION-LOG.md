@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: R-01 vLLM metrics parser의 비유한/음수·분수 count/KV 사용률 오류를 실제 load의 실패 경계로 전달. Engine/Cockpit 7/7, Kolibri/Nemotron 29/29 로컬 PASS, 신규 CI 대기. 체크 2/3/4 [ ], P2.5/P2.6/#18 영향 READY 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-30 P1.5 #22: 제품 head `533d7c846ca93210ca59044dc80833b68b2e382b` [CI 52615810288](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52615810288) 필수 37/37 SUCCESS·선택 2 SKIPPED. 체크 2/3/4 [ ], 전체 1/5. 이 증거 문서 head CI 별도 확인, GB10/전체 CPU NOT_RUN.
 
 2026-12-30 P1.5 #22 Draft 1/5: R-01 HF weight/index 링크의 자기 repo blob 경유 범위를 원본 Registry와 Cockpit UNKNOWN 소비에 연결. 공유 blob 정상 경로 유지. Registry 75/75·Recipe 49/49·Cockpit 4/4 로컬 PASS, 경량 CI 신규 head 확인 필요. byte hash/owner/actual alias 미연결, 체크 2/3/4 [ ], P2.5/P2.6/#18 영향 READY 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

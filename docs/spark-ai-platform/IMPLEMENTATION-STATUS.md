@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: 원본 vLLM metrics overflow/비유한·범위 오류를 실패로 전달해 가짜 0 요청/KV 여유를 방지. Engine/Cockpit 7/7·Kolibri/Nemotron 29/29 로컬 PASS, 신규 head CI 별도. [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md). identity/typed adapter/provider 미완료.
+
 2026-12-30 P1.5 #22 Draft 1/5: 제품 head `533d7c846ca93210ca59044dc80833b68b2e382b` [CI 52615810288](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52615810288) 필수 37/37 SUCCESS, 선택 2 SKIPPED. HF weight 링크 범위 관측은 실제 owner/byte manifest가 아니며 체크 2/3/4 [ ], 본 문서 head CI 별도.
 
 2026-12-30 P1.5 #22 Draft 1/5: HF snapshot weight/index symlink의 repo blob 경유 범위 관측을 Registry와 Cockpit 보유 응답에 연결. 외부 링크는 UNKNOWN, 정상 shared blob 구조 보존. Registry 75/75, Recipe 49/49, Cockpit 관련 4/4 로컬 PASS, 신규 head CI 별도. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). byte hash/실제 owner/actual alias 미완료, 체크 2/3/4 [ ].

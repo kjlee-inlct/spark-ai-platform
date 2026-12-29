@@ -1,3 +1,7 @@
+# P1.5 vLLM metrics 입력 경계 진행
+
+2026-12-30 KST #22 Draft 1/5: 원본 `vllm_metrics_facts`의 overflow/nonfinite·음수·분수 요청 수 및 KV 사용률 오류를 기존 실패 경계로 전달. 실제 Kolibri HTTP load 포함 Engine/Cockpit 7/7, Kolibri/Nemotron 29/29, 문서 경로/정책 로컬 PASS; 신규 head CI 별도. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md). 체크 2 identity/owner, 체크 3 typed adapter/health/metrics, 체크 4 실제 provider/producer 미완료. P2.5→P2.6→#18 영향 구현 보류.
+
 # P1.5 HF weight 링크 제품 CI 확인
 
 2026-12-30 KST #22 Draft 1/5: 제품 head `533d7c846ca93210ca59044dc80833b68b2e382b` [CI 52615810288](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52615810288) policy 필수 37/37 SUCCESS(Registry/Recipe 포함), 선택 2 SKIPPED. 경로 범위 관측만이며 byte hash/owner/actual alias 미완료, 체크 2/3/4 [ ]. 본 증거 head CI 별도 확인, P2.5→P2.6→#18 영향 구현 보류.

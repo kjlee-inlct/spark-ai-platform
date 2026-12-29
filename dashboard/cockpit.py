@@ -998,15 +998,31 @@ def vllm_metrics_facts(text: str) -> dict:
     out = {"running": 0, "waiting": 0, "usage": 0.0, "pool": 0, "spec_accepted": 0.0, "spec_drafts": 0.0,
            "gen": None, "queries": None, "finished": None, "preempted": None}
     for name, labels, value in _VLLM_GAUGE.findall(text or ""):
+        if name not in {"vllm:num_requests_running", "vllm:num_requests_waiting", "vllm:kv_cache_usage_perc",
+                        "vllm:cache_config_info", "vllm:spec_decode_num_accepted_tokens_total",
+                        "vllm:spec_decode_num_drafts_total", "vllm:generation_tokens_total",
+                        "vllm:prefix_cache_queries_total", "vllm:request_success_total",
+                        "vllm:num_preemptions_total"}:
+            continue
         try:
             v = float(value)
         except ValueError:
             continue
+        # A syntactically numeric Prometheus sample can overflow to infinity
+        # (1e309). Do not turn an invalid load reading into zero/available KV.
+        if not math.isfinite(v) or v < 0:
+            raise ValueError("invalid vLLM metric")
         if name == "vllm:num_requests_running":
+            if not v.is_integer():
+                raise ValueError("invalid vLLM request count")
             out["running"] += int(v)
         elif name == "vllm:num_requests_waiting":
+            if not v.is_integer():
+                raise ValueError("invalid vLLM request count")
             out["waiting"] += int(v)
         elif name == "vllm:kv_cache_usage_perc":
+            if v > 1:
+                raise ValueError("invalid vLLM KV usage")
             out["usage"] = v
         elif name == "vllm:cache_config_info":
             m = re.search(r'kv_cache_size_tokens="(\d+)"', labels or "")
@@ -1024,6 +1040,10 @@ def vllm_metrics_facts(text: str) -> dict:
             out["finished"] = (out["finished"] or 0.0) + v
         elif name == "vllm:num_preemptions_total":
             out["preempted"] = (out["preempted"] or 0.0) + v
+    if any(not math.isfinite(out[key]) for key in
+           ("spec_accepted", "spec_drafts", "gen", "queries", "finished", "preempted")
+           if out[key] is not None):
+        raise ValueError("invalid vLLM metric total")
     return out
 
 

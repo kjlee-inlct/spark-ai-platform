@@ -25,3 +25,9 @@
 `dashboard/cockpit.py::engine_table`의 `_engine_inputs()` 로드가 예외를 내면 원본은 `en.page_table()`을 즉시 반환해 모든 행에서 `pinned/window` 키가 누락됐다. 반면 정상 경로의 미설치·읽기 실패는 두 필드를 `None`으로 반환하고 `collect_engine_table`이 이를 제품 응답으로 보낸다. R-01 원본 `engine_table`을 EXTEND하여 reader 실패 시 각 행에 `pinned=None`, `window=None`을 넣는다. 기존 engine label/pin과 정상 읽기 경로를 유지하며 새 권한/관리자/실행기를 만들지 않는다. 관련 실제 `collect_engine_table` 예외 회귀를 기존 Engine/Cockpit 경량 CI 단계에 추가했다. 로컬 해당 5 methods PASS; 새 head CI 별도 확인, 전체 CPU/실기 NOT_RUN. 이는 UNKNOWN 응답 형식 정정이며 typed health/metrics adapter를 구현한 것이 아니다. 체크 3 [ ], 전체 1/5 유지.
 
 제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 원본 Cockpit 응답 형식과 실제 collector 예외 회귀 필수 단계 성공. GB10/운영 NOT_RUN, 체크 3 [ ] 유지.
+
+## vLLM metrics 입력 실패 경계 (2026-12-30 KST)
+
+R-01 `dashboard/cockpit.py::vllm_metrics_facts/kolibri_load/nemotron_load`의 현재 제품 경로를 EXTEND한다. `1e309`는 `_VLLM_GAUGE`를 통과한 뒤 `float` 무한대가 되며, 요청 수의 `int` 변환 또는 KV 사용량·pool 계산에서 실패할 수 있었다. 원본의 llama.cpp/TensorFold parser는 이미 비유한 수를 제외하지만 vLLM 경로에는 해당 처리가 없었다. 관측된 R-02/R-03 코드의 관련 안전한 대체 parser를 채택한 것은 아니며, R-03 G7/원문 복원 차단을 유지한다. 현재 원본 함수/실제 HTTP 소비를 최소 변경한다.
+
+인식하는 vLLM load/counter 표본에 한해 비유한 수·음수, 분수 요청 수 및 1 초과 KV 사용률을 오류로 거부하고, 합산 counter가 overflow하면 오류를 반환한다. 알 수 없는 metric의 음수값은 기존처럼 무시한다. 제품 `collect_engine_fast`의 기존 실패 경계가 잘못된 load를 `None`으로 취급하므로 0 요청·KV 여유라는 합성 정상값을 만들지 않는다. 정상 fixture의 float gauge와 로컬 HTTP 조회 경로는 유지한다. 관련 Engine/Cockpit 필수 단계에 부정 시험 2개 추가, 로컬 해당 7/7 및 Kolibri/Nemotron 29/29 PASS; 새 제품 head CI 별도 확인. 이는 typed adapter/identity·실제 health/metrics producer의 P1.2 전체 연결이 아니다. 체크 3 [ ], P1.5 1/5, GPU/운영 NOT_RUN.

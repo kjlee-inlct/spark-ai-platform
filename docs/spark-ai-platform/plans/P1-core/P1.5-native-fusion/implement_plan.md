@@ -88,3 +88,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 [경로 관측 근거](CHECK-2-IDENTITY-BOUNDARY.md)에 따라 원본 Registry가 snapshot의 weight/index symlink를 자기 저장소 blob 경유로 읽는지 확인한다. repo blob이 허브 공유 저장소를 가리키는 정상 구조를 보존한다. 범위 밖은 `complete=False`, Cockpit Recipe/target 응답은 `UNKNOWN`; 원본 `snapshot_complete` 자체의 fetch 존재 판정은 유지한다. 기존 삭제/fetch/운영 권한 변경 없음. Registry 75/75, Recipe 49/49, Cockpit 관련 4/4 로컬 PASS; 신규 head CI 확인 전. `weight_link_scope_complete`는 byte hash·소유권 증거가 아니므로 체크 2 [ ], 전체 1/5. 다음은 실제 native artifact inventory와 trusted owner/byte reader, float 의미 보존 및 actual alias의 명시적 BLOCKED 해소.
 
 제품 head `533d7c846ca93210ca59044dc80833b68b2e382b` [CI 52615810288](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52615810288) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 증거 기록 head CI 별도. 체크 2/3/4 [ ], 1/5.
+
+## 체크 3 native vLLM metrics 부분 보완
+
+[원본 Engine/Cockpit 경계](CHECK-3-ENGINE-PIN-BOUNDARY.md): `vllm_metrics_facts`가 숫자 구문 `1e309`를 무한대로 수용하던 결함을 원본 함수와 기존 `collect_engine_fast` UNKNOWN 경계에서 정정한다. 인식한 표본의 finite/nonnegative, 요청 수 정수, KV 사용률 0..1, counter 합계 유한성 검증. 정상 Kolibri/Nemotron 경로 유지. Engine/Cockpit 7/7 및 관련 Kolibri/Nemotron 29/29 로컬 PASS, 신규 head CI 별도. P1.1 byte owner/identity와 P1.2 typed adapter·P1.3 실제 alias/producer 미완료, 체크 2/3/4 [ ]·1/5 유지.
