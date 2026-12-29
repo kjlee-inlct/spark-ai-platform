@@ -1,3 +1,7 @@
+# P1.5 체크 2 — 원본 artifact 입력 범위
+
+2026-12-29 KST: #22 Draft 1/5. 숫자 validator patch head `54047efc87f030a8df7d0e507aca727e7f87881f` [CI 52424568824](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52424568824) 필수 36/36 SUCCESS, 선택 2 SKIPPED. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md)에 원본 ckpt-fetch/GGUF/PLE의 subset·writer·scope 차이를 기록. 전체 artifact byte manifest·float 정밀도 정책과 실제 alias 제품 연결 미완료, 체크 2 [ ]. 본 문서 head CI 별도. P2.5/P2.6 및 #18 P3.1 의존 구현 READY 보류.
+
 # P1.5 체크 2 — native 숫자 경계 보완
 
 2026-12-29 KST: #22 Draft 1/5, 직전 head `a629c464a4960ff357e741b7ebb6e741d97a44b2` [CI 52423670418](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52423670418) 필수 SUCCESS 36/36. 원본 `dashboard/recipes.py::validate`의 정수 flag/비유한 float 누락을 원본 caller에서 보완하고 관련 시험 추가; 이번 새 head CI 별도 확인. [체크 2 입력 경계](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md)의 artifact manifest/float 정밀도/alias 연결 미완료, 체크 2 [ ]. P2.5→P2.6→P3.1 의존 구현 READY 보류.

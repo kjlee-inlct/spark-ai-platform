@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: 숫자 경계 head 54047efc87f030a8df7d0e507aca727e7f87881f CI 52424568824 필수 36/36 SUCCESS, 선택 2 SKIPPED. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md)의 ckpt-fetch/GGUF/PLE source scope 조사: subset/부분 해시·writer 경로를 전체 immutable manifest로 승격 금지. 새 문서 head CI 별도. P1.1 identity·P1.3 실제 alias 미연결, P2.5/P2.6·P3 의존 READY 보류, 로컬/GB10 NOT_RUN.
+
 2026-12-29 P1.5 #22 Draft 1/5: native JSON `1e309` infinity 및 정수 flag 소수 입력이 기존 validator 범위를 통과하던 결함을 원본 `dashboard/recipes.py`에서 정정, 기존 `Validate/LoadCustom` 관련 회귀 추가. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 부분 작업으로 manifest/identity/실제 alias 미연결, 새 head CI 별도 확인. 직전 head a629c464a4960ff357e741b7ebb6e741d97a44b2 CI 52423670418 SUCCESS 36/36. P2.5/P2.6·P3 의존 READY 보류, 로컬/GB10 NOT_RUN.
 
 2026-12-29 P1.5 #22 Draft 1/5: [체크 1 caller/권리·비중복 경계](plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md) 완료. native reader 부분 패치 head 834c4dfcb7813c600562f2b7eee6b05b97333348 CI 52239135780 36/36 SUCCESS, 선택 2 SKIPPED. RC/EA/LG 제품 융합 CHANGE_REQUIRED, 다음 체크 2 identity/artifact. 본 문서 head CI 별도, P2.5/P2.6·P3 의존 READY 보류.

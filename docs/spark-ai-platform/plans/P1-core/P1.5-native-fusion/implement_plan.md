@@ -36,3 +36,7 @@ Native recipe/Cockpit/engine/Lane 실제 caller와 신규 pure 계약의 분리�
 ## 체크 2 추가 원본 입력 검증 (2026-12-29 KST)
 
 Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/boolean과 float flag의 비유한 값을 거부한다. `json.loads`는 표준 상수 외에도 `1e309`를 Python infinity로 파싱하므로 기존 `load_custom`의 `parse_constant`만으로는 거부하지 못했다. 기본 `mem_fraction` 실수와 native/default·Context 모드는 유지하며 기존 `recipes_snapshot` consumer의 사용자 Recipe 오류 행으로 보고한다. 관련 `Validate`/`LoadCustom` 회귀를 기존 platform-ci 단계에서 실행한다. 이번 patch는 별도 immutable manifest/receipt 또는 alias READY를 부여하지 않으며 체크 2 [ ] / 전체 1/5. 새 head CI 별도 확인.
+
+## 숫자 경계 제품 패치 검증
+
+#22 head `54047efc87f030a8df7d0e507aca727e7f87881f`의 [platform-ci 52424568824](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52424568824) 필수 policy 36/36 SUCCESS, 선택 history/probe 2 SKIPPED. 원본 `Validate/LoadCustom` 변경 관련 시험이 필수 Recipe 단계에서 실행됨. 정적 diff 검토에서 원본 float 기본값과 custom error 반환을 유지하고 비유한 수·정수형 flag 분기만 거부함을 확인. 로컬/실기/전체 CPU NOT_RUN. 체크 2의 전체 immutable identity/manifest와 실제 alias 연결은 [ ] 유지, 최종 수용 전 제품 시험·리뷰 지속.

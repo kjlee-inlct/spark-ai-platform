@@ -21,3 +21,13 @@
 ## 실제 native 숫자 경계 보완
 
 `dashboard/recipes.py::validate`는 JSON `1e309`가 파싱 후 infinity가 되어 범위 비교를 통과할 수 있었고, 정수 flag에도 소수가 통과했다. 기존 `load_custom`은 syntax constant `NaN/Infinity`만 unreadable JSON으로 거부했다. 원본 validator를 EXTEND하여 `serve`의 int flag는 정확한 int, float flag는 유한한 float만 수용하도록 하고 `dashboard/tests/test_recipes.py::Validate/LoadCustom`에서 원본 기본값 및 두 부정 경로를 검사한다. `1e309` 파일은 JSON 구문 오류가 아닌 native validation errors로 남는다. `recipes_snapshot`의 기존 custom error 처리 경로는 보존. 본 변경은 Model artifact byte manifest를 만들지 않으며 체크 2 완료/identity READY가 아니다. R-01 원본 reader를 좁게 보완한 것이고 R-02/R-03 코드를 복사하지 않았다. 새 head CI 확인 필요.
+
+## 원본 artifact reader 조사 및 검증 범위
+
+| 경로 및 현 blob | 실제 기능 | P1.1 identity 입력 판정 |
+|---|---|---|
+| `lanes/ckpt-fetch.py::complete/whole_here` `6957ed17441f56130f67264ba8b6cf454dffa7aa` | allow subset의 index shard 존재와 single weight를 확인, `--sha256 PATH=...`는 지정한 파일만 해시 확인하고 필요 시 다운로드하는 writer 경로 | subset 존재 판정이며 전체 recipe 구성요소의 byte manifest 아님. Identity 생성 위해 writer 호출 금지. |
+| `lanes/gguf-fetch.py::spec/whole` `ddf50023085d5a270d2e76b249ca6f20309dcf83` | GGUF 선택 파일의 PATH=digest:size pin 및 캐시 blob 크기 검사, fetch가 파일을 생성 | 선택된 GGUF의 pin 후보. `whole`의 크기만으로 bytes 재검증 증거가 아님. |
+| `lanes/ple-table.py::snapshot_blob/table_files` `16234899fe8008ae3247b7a9b32acab96e0d6111` | PLE 테이블의 저장소·snapshot·blob symlink scope를 검사하고 index가 지명한 n-gram shard만 반환 | 범위가 PLE 부분 집합이며 shared store의 물리 파일명도 다른 경우가 있다. 단일 모델 전체 manifest로 일반화하지 않음. |
+
+사용할 수 있는 원본 경계는 유지하고, 전체 모델·토크나이저·draft·PLE의 byte 검증 상태와 owner/allow subset/해시 출처를 구분하는 read-only 소비 설계가 필요하다. `ckpt-fetch.py`의 다운로드나 `ple-table.py`의 copy 동작을 read-only Recipe 조회에 끌어오지 않는다. R-03 G7 미해소 범위는 계속 BLOCKED. 숫자 경계 head `54047efc87f030a8df7d0e507aca727e7f87881f` CI 52424568824 필수 36/36 SUCCESS, 선택 2 SKIPPED. 이 증거 기록 head CI는 별도 확인한다.

@@ -42,7 +42,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
-| [ ] | P1.5 | Native Recipe·Engine·Lane 실제 소비 연결 | IN_PROGRESS | GOV-05 | [plan](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/implement_plan.md) | `feat/p1.5-native-fusion` | Draft #22 1/5, native reader 부분 정정·입력 경계; 직전 head CI 52423670418 SUCCESS, 새 head CI 확인 필요; P1.1~1.3 융합 미달 |
+| [ ] | P1.5 | Native Recipe·Engine·Lane 실제 소비 연결 | IN_PROGRESS | GOV-05 | [plan](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/implement_plan.md) | `feat/p1.5-native-fusion` | Draft #22 1/5, native reader 부분 정정·입력 경계; 숫자 경계 head 54047efc87f030a8df7d0e507aca727e7f87881f CI 52424568824 SUCCESS 36/36, 새 문서 head CI 확인 필요; P1.1~1.3 융합 미달 |
 | [ ] | P2.5 | Native 관측·메모리 정책 융합 정정 | TODO | P1.5 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.5-observation-memory-fusion/implement_plan.md) | `feat/p2.5-observation-memory-fusion` | Reserved; RO/MP·D1~D5 |
 | [ ] | P2.6 | Native PLE·ATS·저장공간 및 예약·반환 융합 정정 | TODO | P2.5 | [plan](docs/spark-ai-platform/plans/P2-resources/P2.6-ple-reservation-fusion/implement_plan.md) | `feat/p2.6-ple-reservation-fusion` | Reserved; PS/RL·RA |
 

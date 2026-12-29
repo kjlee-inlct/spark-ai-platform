@@ -1,5 +1,8 @@
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22: 숫자 경계 head 54047efc87f030a8df7d0e507aca727e7f87881f [CI 52424568824](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52424568824) 필수 36/36 SUCCESS·선택 2 SKIPPED. 원본 ckpt-fetch/GGUF/PLE read/write 및 subset 범위 확인을 체크 2에 축적. manifest/actual alias 미완료, 1/5 Draft 유지, 문서 head CI 별도. P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
+
 2026-12-29 P1.5 #22 체크 2 부분: 원본 `dashboard/recipes.py`의 숫자 flag 검증을 강화하고 기존 `dashboard/tests/test_recipes.py`의 필수 CI 선택 class에 실패·기본값 회귀를 추가했다. 이전 head a629c464a4960ff357e741b7ebb6e741d97a44b2 CI 52423670418 SUCCESS; 이번 변경 head CI 별도 확인. 체크 2 identity 입력과 manifest·actual alias 미완료, 전체 1/5, #22 Draft 유지. 로컬/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 
