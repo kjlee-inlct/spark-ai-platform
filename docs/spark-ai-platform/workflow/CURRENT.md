@@ -1,3 +1,7 @@
+# P1.5 vLLM 필수 load gauge 누락 경계
+
+2026-12-30 KST #22 Draft 1/5: 첫 metrics 제품 head `ebf020f26b0562f8277c9a80b30514b23c51dce8` [CI 52626871768](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52626871768) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 성공 HTTP 응답의 필수 load gauge 누락을 Kolibri/Nemotron에서 `UNKNOWN`으로 처리하는 후속 source/시험. Engine/Cockpit 8/8·Kolibri/Nemotron 30/30 로컬 PASS, 신규 head CI 별도. byte owner/identity·typed adapter·실제 provider/producer 미완료, P2.5→P2.6→#18 영향 구현 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 # P1.5 vLLM metrics 입력 경계 진행
 
 2026-12-30 KST #22 Draft 1/5: 원본 `vllm_metrics_facts`의 overflow/nonfinite·음수·분수 요청 수 및 KV 사용률 오류를 기존 실패 경계로 전달. 실제 Kolibri HTTP load 포함 Engine/Cockpit 7/7, Kolibri/Nemotron 29/29, 문서 경로/정책 로컬 PASS; 신규 head CI 별도. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md). 체크 2 identity/owner, 체크 3 typed adapter/health/metrics, 체크 4 실제 provider/producer 미완료. P2.5→P2.6→#18 영향 구현 보류.

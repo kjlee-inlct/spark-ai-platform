@@ -92,3 +92,5 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 체크 3 native vLLM metrics 부분 보완
 
 [원본 Engine/Cockpit 경계](CHECK-3-ENGINE-PIN-BOUNDARY.md): `vllm_metrics_facts`가 숫자 구문 `1e309`를 무한대로 수용하던 결함을 원본 함수와 기존 `collect_engine_fast` UNKNOWN 경계에서 정정한다. 인식한 표본의 finite/nonnegative, 요청 수 정수, KV 사용률 0..1, counter 합계 유한성 검증. 정상 Kolibri/Nemotron 경로 유지. Engine/Cockpit 7/7 및 관련 Kolibri/Nemotron 29/29 로컬 PASS, 신규 head CI 별도. P1.1 byte owner/identity와 P1.2 typed adapter·P1.3 실제 alias/producer 미완료, 체크 2/3/4 [ ]·1/5 유지.
+
+첫 제품 head `ebf020f26b0562f8277c9a80b30514b23c51dce8` [CI 52626871768](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52626871768) 필수 37/37 SUCCESS·선택 2 SKIPPED. 후속 원본 load 경로의 누락 gauge를 `require_load`로 거부하고, 기존 부분 parser 소비·정상 fixture 보존. Engine/Cockpit 8/8·Kolibri/Nemotron 30/30 로컬 PASS, 신규 head CI 별도. 체크 3 [ ]·전체 1/5 유지.

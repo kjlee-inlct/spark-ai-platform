@@ -152,6 +152,29 @@ class ItsMetrics(Base):
             self.serving(None)
             Engine.metrics = previous
 
+    def test_load_requires_each_native_gauge_before_claiming_zero(self):
+        complete = (
+            'vllm:num_requests_running{engine="0"} 0.0\n',
+            'vllm:num_requests_waiting{engine="0"} 0.0\n',
+            'vllm:kv_cache_usage_perc{engine="0"} 0.0\n',
+            'vllm:cache_config_info{kv_cache_size_tokens="1949253"} 1.0\n',
+        )
+        previous = Engine.metrics
+        try:
+            Engine.metrics = "".join(complete)
+            self.assertEqual(self.ck.kolibri_load()[0]["num_tokens"], 1949253)
+            for missing in range(len(complete)):
+                with self.subTest(missing=missing):
+                    Engine.metrics = "".join(line for i, line in enumerate(complete) if i != missing)
+                    with self.assertRaises(ValueError):
+                        self.ck.kolibri_load()
+                    with self.assertRaises(ValueError):
+                        self.ck.nemotron_load()
+            # Native parser remains usable for partial panel/counter reads.
+            self.assertEqual(self.ck.vllm_metrics_facts(complete[0])["running"], 0)
+        finally:
+            Engine.metrics = previous
+
     def test_the_load_takes_the_shape_the_page_reads(self):
         rows = self.ck.kolibri_load()
         self.assertEqual(rows, [{"dp_rank": 0, "num_reqs": 0, "num_waiting_reqs": 0, "num_tokens": 1949253,

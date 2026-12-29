@@ -988,7 +988,7 @@ KOLIBRI_CANNOT = {
 }
 
 
-def vllm_metrics_facts(text: str) -> dict:
+def vllm_metrics_facts(text: str, *, require_load: bool = False) -> dict:
     """What the cockpit reads off vLLM's /metrics: requests running and waiting, the share of
     the KV cache in use, and the cache's size in tokens (cache_config_info's label). And four
     counters for a prompt being computed (lc.prompt_progress): the tokens generated, which stand
@@ -997,6 +997,7 @@ def vllm_metrics_facts(text: str) -> dict:
     say whether a jump of the prompts admitted is one request's."""
     out = {"running": 0, "waiting": 0, "usage": 0.0, "pool": 0, "spec_accepted": 0.0, "spec_drafts": 0.0,
            "gen": None, "queries": None, "finished": None, "preempted": None}
+    seen_load = set()
     for name, labels, value in _VLLM_GAUGE.findall(text or ""):
         if name not in {"vllm:num_requests_running", "vllm:num_requests_waiting", "vllm:kv_cache_usage_perc",
                         "vllm:cache_config_info", "vllm:spec_decode_num_accepted_tokens_total",
@@ -1016,17 +1017,22 @@ def vllm_metrics_facts(text: str) -> dict:
             if not v.is_integer():
                 raise ValueError("invalid vLLM request count")
             out["running"] += int(v)
+            seen_load.add("running")
         elif name == "vllm:num_requests_waiting":
             if not v.is_integer():
                 raise ValueError("invalid vLLM request count")
             out["waiting"] += int(v)
+            seen_load.add("waiting")
         elif name == "vllm:kv_cache_usage_perc":
             if v > 1:
                 raise ValueError("invalid vLLM KV usage")
             out["usage"] = v
+            seen_load.add("usage")
         elif name == "vllm:cache_config_info":
             m = re.search(r'kv_cache_size_tokens="(\d+)"', labels or "")
             out["pool"] = int(m.group(1)) if m else 0
+            if m:
+                seen_load.add("pool")
         # a drafter's counters (the Nemotron lane's LiLiCorr; Kolibri has none, both stay 0)
         elif name == "vllm:spec_decode_num_accepted_tokens_total":
             out["spec_accepted"] += v
@@ -1044,13 +1050,15 @@ def vllm_metrics_facts(text: str) -> dict:
            ("spec_accepted", "spec_drafts", "gen", "queries", "finished", "preempted")
            if out[key] is not None):
         raise ValueError("invalid vLLM metric total")
+    if require_load and seen_load != {"running", "waiting", "usage", "pool"}:
+        raise ValueError("incomplete vLLM load metrics")
     return out
 
 
 def kolibri_load(timeout: float = 3.0):
     """The Kolibri lane's load in the /get_load shape the rest of the cockpit reads."""
     with urllib.request.urlopen(ENGINE_BASE + "/metrics", timeout=timeout) as r:
-        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"))
+        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"), require_load=True)
     used = int(f["usage"] * f["pool"])
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": f["pool"], "num_used_tokens": used, "num_pending_tokens": f["pool"] - used,
@@ -1260,7 +1268,7 @@ def spec_accept_len(accepted: float, drafts: float, now: float) -> float | None:
 def nemotron_load(timeout: float = 3.0):
     """The Nemotron lane's load in the /get_load shape, with its drafter's acceptance."""
     with urllib.request.urlopen(ENGINE_BASE + "/metrics", timeout=timeout) as r:
-        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"))
+        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"), require_load=True)
     used = int(f["usage"] * f["pool"])
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": f["pool"], "num_used_tokens": used, "num_pending_tokens": f["pool"] - used,
