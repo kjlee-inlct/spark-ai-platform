@@ -201,14 +201,24 @@ def snapshot_complete(snap: Path, allow=None, *, strict=False) -> bool:
         return gguf_complete(snap, allow)
     for idx in indexes:
         try:
-            shards = set(json.loads(idx.read_text())["weight_map"].values())
+            # An index is an untrusted declaration of local shard names, not
+            # permission to search arbitrary paths outside its snapshot.
+            with idx.open("rb") as source:
+                raw = source.read(1024 * 1024 + 1)
+            if len(raw) > 1024 * 1024:
+                return False
+            shards = set(json.loads(raw.decode("utf-8"))["weight_map"].values())
         except OSError:
             if strict:
                 raise
             return False
-        except (ValueError, KeyError, TypeError, AttributeError):
+        except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError):
             return False
-        if not shards or not all((idx.parent / s).exists() for s in shards):
+        if (not shards or any(type(s) is not str or not s or s.startswith("/")
+                              or "\\" in s or "\x00" in s
+                              or any(part in ("", ".", "..") for part in s.split("/"))
+                              for s in shards)
+                or not all((idx.parent / s).exists() for s in shards)):
             return False
     return not component_missing(snap, allow)
 

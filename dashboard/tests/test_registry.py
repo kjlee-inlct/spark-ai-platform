@@ -247,6 +247,21 @@ class CompleteForWhatTheLaneServes(unittest.TestCase):
         self.assertTrue(rg.snapshot_complete(s, ["FL2VA/*", "model_index.json"]))
         self.assertFalse(rg.snapshot_complete(s, ["Ref2VA/*", "model_index.json"]))
 
+    def test_index_cannot_count_an_outside_or_oversize_shard_declaration(self):
+        s = self.snap({"FL2VA": True})
+        idx = s / "FL2VA" / "transformer" / "model.safetensors.index.json"
+        outside = self.root / "outside.safetensors"
+        outside.write_text("w")
+        for shard in ("../../../outside.safetensors", "/tmp/outside.safetensors",
+                      "../2.safetensors", "bad\\name.safetensors", 42):
+            with self.subTest(shard=shard):
+                idx.write_text(self.json.dumps({"weight_map": {"a": shard}}))
+                self.assertFalse(rg.snapshot_complete(s))
+        idx.write_bytes(b" " * (1024 * 1024 + 1))
+        self.assertFalse(rg.snapshot_complete(s))
+        idx.write_bytes(b"\xff")
+        self.assertFalse(rg.snapshot_complete(s))
+
     def test_the_same_answer_as_ckpt_fetch(self):
         cf = self.ckpt_fetch()
         for parts in ({"FL2VA": True}, {"FL2VA": False}, {"FL2VA": True, "Ref2VA": False}):
@@ -498,14 +513,14 @@ class WhatARevisionTakes(unittest.TestCase):
         repo = fake_repo(self.root, {"a" * 40: {"model.safetensors.index.json": b'{"weight_map":{"x":"w.safetensors"}}',
                                                 "w.safetensors": b"x"}})
         idx = repo / "snapshots" / ("a" * 40) / "model.safetensors.index.json"
-        original = Path.read_text
+        original = Path.open
 
         def denied(path, *args, **kwargs):
             if path == idx:
                 raise PermissionError("fixture")
             return original(path, *args, **kwargs)
 
-        with patch.object(Path, "read_text", denied):
+        with patch.object(Path, "open", denied):
             (m,) = rg.scan_hf_cache(self.root)
         self.assertFalse(m["snapshot_scan_complete"])
         self.assertFalse(m["revisions"][0]["complete"])

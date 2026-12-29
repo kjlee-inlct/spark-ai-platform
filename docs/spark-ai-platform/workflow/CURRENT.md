@@ -1,3 +1,7 @@
+# P1.5 Registry index 경로 부분 정정
+
+2026-12-30 KST: #22 Draft 1/5, 입력 head `15a54d875b5a636c840624a8edf434333a9abe3f` [CI 52504174851](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52504174851) 필수 37/37 SUCCESS·선택 2 SKIPPED. 원본 Registry의 shard 경로 외부 참조와 과대/무효 index 오류를 완료 판정에서 제외. Registry 73/73, Cockpit UNKNOWN 국소 11/11 로컬 PASS, [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 새 head CI 별도. 전체 artifact byte proof/owner/actual alias 및 typed health·metrics 미완료; P2.5→P2.6→#18 영향 구현 보류.
+
 # P1.5 custom Recipe 패치 CI 확인
 
 2026-12-29 KST: #22 Draft 1/5. 정정 head `fe7d2c815b47924f03930b3397ae2e4dd83f9cab` [CI 52503493745](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52503493745) policy 필수 37/37 SUCCESS(원본 Recipe 및 Legacy source pin 단계 포함), 선택 history/probe 2 SKIPPED. 직전 52503137874 FAIL 이력 유지. 전체 CPU/GB10/운영 NOT_RUN; native 파일 오류 격리 부분 검증만, P1.5 체크 2/3/4 [ ] 및 1/5 유지. 이 증거 문서 head CI 별도 확인.

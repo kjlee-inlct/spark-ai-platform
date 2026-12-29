@@ -51,3 +51,9 @@ R-01 원본 `dashboard/recipes.py::load_custom/validate` (입력 blob `5a331f41b
 ## 정정 제품 head CI 확인
 
 정정 head `fe7d2c815b47924f03930b3397ae2e4dd83f9cab` [CI 52503493745](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52503493745) policy 필수 37/37 SUCCESS(원본 Recipe 및 Legacy source pin 단계 포함), 선택 history/probe 2 SKIPPED. 직전 52503137874 FAIL 이력 유지. 전체 CPU/GB10/운영 NOT_RUN; native 파일 오류 격리 부분 검증만, P1.5 체크 2/3/4 [ ] 및 1/5 유지. 이 증거 문서 head CI 별도 확인.
+
+## 원본 Registry index 경로 경계 (2026-12-30 KST)
+
+R-01 `dashboard/registry.py::snapshot_complete` 입력 blob `18aa490595fb779b499d956a4e1372e7853600f7`: index `weight_map`의 shard 값을 `idx.parent / s`로 바로 결합해 `../` 또는 절대 경로의 외부 파일도 존재로 인정할 수 있었다. 기존 단일 Registry/실제 `cockpit.py::registry_snapshot` 소비를 유지하며, index 읽기를 1 MiB+1 byte로 제한하고 UTF-8/재귀 오류는 `False`, shard는 비어 있지 않은 상대 POSIX 경로이며 `.`/`..`/빈 요소/역슬래시/NUL이 없을 때만 수용한다. 기존 HF snapshot의 정상 shard와 `strict=True` 읽기 실패 OSError 전파는 유지한다. 관련 Registry 73/73 및 실제 Cockpit UNKNOWN 국소 11/11 로컬 PASS, CI 별도. R-02/R-03 코드 이식 없음.
+
+이 판정은 index가 지명한 파일의 **존재**에 한정한다. HF snapshot 링크의 실제 owner, 전체 구성요소 inventory, byte size/hash, provenance와 trust/receipt는 확인하지 않는다. 따라서 `complete=True`를 P1.1 `ArtifactCheck`나 actual RecipeProvider READY로 승격하지 않는다. 체크 2 [ ], P1.5 1/5. 실기/운영 NOT_RUN.
