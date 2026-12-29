@@ -1,3 +1,7 @@
+# P1.5 체크 2 — native 숫자 경계 보완
+
+2026-12-29 KST: #22 Draft 1/5, 직전 head `a629c464a4960ff357e741b7ebb6e741d97a44b2` [CI 52423670418](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52423670418) 필수 SUCCESS 36/36. 원본 `dashboard/recipes.py::validate`의 정수 flag/비유한 float 누락을 원본 caller에서 보완하고 관련 시험 추가; 이번 새 head CI 별도 확인. [체크 2 입력 경계](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md)의 artifact manifest/float 정밀도/alias 연결 미완료, 체크 2 [ ]. P2.5→P2.6→P3.1 의존 구현 READY 보류.
+
 # P1.5 체크 2 입력 재개
 
 2026-12-29 KST: [identity 입력 경계](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 부분 분석. 현재 #22 Draft 1/5; 체크 1 head d4e42d3d4cf608dbc90fd0cd7789ac8b41717e09 CI 52239135780 36/36 SUCCESS. native Recipe/engine-inputs fingerprint/registry partial cache를 canonical artifact manifest로 오인하지 않는다. 다음 실제 artifact byte inventory/권한 소유 경로와 native float 정책 검토. 이 문서 head CI 별도 확인. P2.5/P2.6/P3 의존 구현 READY 보류.

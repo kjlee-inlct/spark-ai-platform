@@ -17,3 +17,7 @@
 4. R-02 후보는 고정 원문·시험 및 G1/G2/G6, R-03은 G7/정확 소스 복원 후에만 ADAPT 검토. 현재 실제 제품 코드/시험 변경은 체크 1 reader 패치뿐. 이 문서는 체크 2 완료가 아니다.
 
 이번 관측은 정적 소스 검토이며 새 artifact byte scan/운영/GB10 시험 NOT_RUN. 앞선 native reader patch는 [CI 52239135780](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52239135780) 36/36 SUCCESS, 이 문서 head의 CI는 별도 확인.
+
+## 실제 native 숫자 경계 보완
+
+`dashboard/recipes.py::validate`는 JSON `1e309`가 파싱 후 infinity가 되어 범위 비교를 통과할 수 있었고, 정수 flag에도 소수가 통과했다. 기존 `load_custom`은 syntax constant `NaN/Infinity`만 unreadable JSON으로 거부했다. 원본 validator를 EXTEND하여 `serve`의 int flag는 정확한 int, float flag는 유한한 float만 수용하도록 하고 `dashboard/tests/test_recipes.py::Validate/LoadCustom`에서 원본 기본값 및 두 부정 경로를 검사한다. `1e309` 파일은 JSON 구문 오류가 아닌 native validation errors로 남는다. `recipes_snapshot`의 기존 custom error 처리 경로는 보존. 본 변경은 Model artifact byte manifest를 만들지 않으며 체크 2 완료/identity READY가 아니다. R-01 원본 reader를 좁게 보완한 것이고 R-02/R-03 코드를 복사하지 않았다. 새 head CI 확인 필요.

@@ -12,6 +12,7 @@ filesystem except the two explicit loaders at the bottom.
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -415,8 +416,10 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
                         errs.append(f"serve.{k}: a plain path, no whitespace or shell metacharacters")
                 elif v not in rng:
                     errs.append(f"serve.{k}: one of {list(rng)}")
-            elif isinstance(v, bool) or not isinstance(v, (int, float)):
-                errs.append(f"serve.{k}: number expected")
+            elif typ is int and type(v) is not int:
+                errs.append(f"serve.{k}: integer expected")
+            elif typ is float and (type(v) is not float or not math.isfinite(v)):
+                errs.append(f"serve.{k}: finite number expected")
             elif not rng[0] <= v <= rng[1]:
                 errs.append(f"serve.{k}: {rng[0]} to {rng[1]}")
         # No context_length is a native window: a native unit carries no --context-length

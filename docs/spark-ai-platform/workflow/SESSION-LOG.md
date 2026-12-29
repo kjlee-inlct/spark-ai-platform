@@ -1,5 +1,8 @@
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22 체크 2 부분: 원본 `dashboard/recipes.py`의 숫자 flag 검증을 강화하고 기존 `dashboard/tests/test_recipes.py`의 필수 CI 선택 class에 실패·기본값 회귀를 추가했다. 이전 head a629c464a4960ff357e741b7ebb6e741d97a44b2 CI 52423670418 SUCCESS; 이번 변경 head CI 별도 확인. 체크 2 identity 입력과 manifest·actual alias 미완료, 전체 1/5, #22 Draft 유지. 로컬/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
+
+
 최신 재개는 [CURRENT](CURRENT.md). GOV-04 [감사](../audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 [후속 계획](../plans/GOV-05-p1-p2-fusion-review/implement_plan.md). 현재 활성 #18의 제품 로그는 [고정 원격 로그](https://github.com/kjlee-inlct/spark-ai-platform/blob/1ed8fe57bbc6fa4ee6d6205084402b23911e89ca/docs/spark-ai-platform/workflow/SESSION-LOG-P3.1-01.md) (draft 브랜치, 통합 미완료). 아래 입력 develop 관측은 날짜별 역사이며 최신 상태가 아니다.
 
 상태 ACTIVE. [CURRENT](CURRENT.md), [문서 규약](DOCUMENTATION-STANDARD.md). 기존 기록은 변경하지 않고 Task별 상세 로그에 누적한다.

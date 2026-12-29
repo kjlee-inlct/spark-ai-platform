@@ -281,6 +281,17 @@ class Validate(unittest.TestCase):
         self.check(lambda r: r.update(env={"X": "a b"}), "without whitespace")
         self.check(lambda r: r.update(env="X=1"), "env:")
 
+    def test_numeric_flags_reject_fractional_integer_and_nonfinite_float(self):
+        for bad in (262144.5, True, "262144"):
+            self.check(lambda r: r["serve"].update(context_length=bad),
+                       "serve.context_length: integer expected")
+        for bad in (float("nan"), float("inf"), -float("inf")):
+            self.check(lambda r: r["serve"].update(mem_fraction=bad),
+                       "serve.mem_fraction: finite number expected")
+        self.assertEqual(rc.validate(good()), [])
+        for rid in rc.BUILTIN_IDS:
+            self.assertEqual(rc.validate(rc.builtin(rid, ASSIGNS, TEMPLATES)), [], rid)
+
     def test_not_a_dict(self):
         self.assertEqual(rc.validate([]), ["recipe must be an object"])
 
@@ -523,6 +534,17 @@ class LoadCustom(unittest.TestCase):
                 self.assertIn("unreadable JSON", items[filename]["errors"][0])
             self.assertEqual(items["valid-float.json"]["errors"], [])
             self.assertEqual(items["valid-float.json"]["recipe"]["serve"]["mem_fraction"], 0.85)
+
+    def test_finite_json_exponent_and_wrong_integer_flag_are_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "overflow.json").write_text(json.dumps(good()).replace(
+                '"mem_fraction": 0.81', '"mem_fraction": 1e309'))
+            (p / "fractional-int.json").write_text(json.dumps(good()).replace(
+                '"context_length": 262144', '"context_length": 262144.5'))
+            items = {item["file"]: item for item in rc.load_custom(p)}
+            self.assertIn("finite number expected", items["overflow.json"]["errors"][0])
+            self.assertIn("integer expected", items["fractional-int.json"]["errors"][0])
 
     def test_directory(self):
         with tempfile.TemporaryDirectory() as d:

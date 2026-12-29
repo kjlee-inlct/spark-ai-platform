@@ -32,3 +32,7 @@ Native recipe/Cockpit/engine/Lane 실제 caller와 신규 pure 계약의 분리�
 ## 체크 2 진행 중 — identity 입력 경계 (2026-12-29 KST)
 
 [실제 native source 대비 schema/manifest 차이](CHECK-2-IDENTITY-BOUNDARY.md). engine-inputs fingerprint는 restart 입력 증거, registry cache scan은 partial presence, 원 계약은 전체 artifact byte manifest와 정수 option 정책; 이들을 동등 digest로 쓰지 않는다. 현재 1/5, 체크 2 [ ] 유지. 다음 실제 source-backed artifact inventory/owner와 native float 보존 경계 확인 후 제품 연결. R-03 G7 BLOCKED 및 P2/P3 게이트 유지.
+
+## 체크 2 추가 원본 입력 검증 (2026-12-29 KST)
+
+Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/boolean과 float flag의 비유한 값을 거부한다. `json.loads`는 표준 상수 외에도 `1e309`를 Python infinity로 파싱하므로 기존 `load_custom`의 `parse_constant`만으로는 거부하지 못했다. 기본 `mem_fraction` 실수와 native/default·Context 모드는 유지하며 기존 `recipes_snapshot` consumer의 사용자 Recipe 오류 행으로 보고한다. 관련 `Validate`/`LoadCustom` 회귀를 기존 platform-ci 단계에서 실행한다. 이번 patch는 별도 immutable manifest/receipt 또는 alias READY를 부여하지 않으며 체크 2 [ ] / 전체 1/5. 새 head CI 별도 확인.
