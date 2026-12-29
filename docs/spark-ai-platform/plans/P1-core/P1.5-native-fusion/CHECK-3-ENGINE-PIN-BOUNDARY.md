@@ -23,3 +23,5 @@
 ## 원본 Cockpit Engine 입력 reader 실패 경계 (2026-12-29 KST)
 
 `dashboard/cockpit.py::engine_table`의 `_engine_inputs()` 로드가 예외를 내면 원본은 `en.page_table()`을 즉시 반환해 모든 행에서 `pinned/window` 키가 누락됐다. 반면 정상 경로의 미설치·읽기 실패는 두 필드를 `None`으로 반환하고 `collect_engine_table`이 이를 제품 응답으로 보낸다. R-01 원본 `engine_table`을 EXTEND하여 reader 실패 시 각 행에 `pinned=None`, `window=None`을 넣는다. 기존 engine label/pin과 정상 읽기 경로를 유지하며 새 권한/관리자/실행기를 만들지 않는다. 관련 실제 `collect_engine_table` 예외 회귀를 기존 Engine/Cockpit 경량 CI 단계에 추가했다. 로컬 해당 5 methods PASS; 새 head CI 별도 확인, 전체 CPU/실기 NOT_RUN. 이는 UNKNOWN 응답 형식 정정이며 typed health/metrics adapter를 구현한 것이 아니다. 체크 3 [ ], 전체 1/5 유지.
+
+제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 원본 Cockpit 응답 형식과 실제 collector 예외 회귀 필수 단계 성공. GB10/운영 NOT_RUN, 체크 3 [ ] 유지.

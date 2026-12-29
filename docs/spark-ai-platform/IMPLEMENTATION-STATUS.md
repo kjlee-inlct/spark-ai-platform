@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Engine UNKNOWN 제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 실제 Cockpit collector 회귀 포함. 체크 2/3/4 [ ] 및 전체 1/5, P2.5/P2.6/#18 영향 READY 보류. 이 검증 기록의 head CI 별도.
+
 2026-12-29 P1.5 #22 Draft 1/5: 원본 Cockpit Engine 입력 reader 로드 실패 시 응답 행의 `pinned/window` 누락을 `None` UNKNOWN으로 정정. 실제 `collect_engine_table` 회귀 포함 로컬 5/5 PASS, 신규 head CI 별도. identity/typed health·metrics/provider 미완료, P2.5/P2.6·P3 영향 READY 보류. [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
 
 2026-12-29 P1.5 #22 Draft 1/5: Engine pin 정정 head 0cb858218e786af6232429b0957fa547de772246 CI 52437752974 필수 37/37 SUCCESS, 선택 2 SKIPPED. 초기 CI 52437529020 시험 구문 FAIL 기록 유지. [원본 Engine/Cockpit 제품 판정](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) 부분 source 검증, identity/provider/typed health·metrics 미완료, P2.5/P2.6·P3 영향 READY 보류. 증거 문서 head CI 별도.

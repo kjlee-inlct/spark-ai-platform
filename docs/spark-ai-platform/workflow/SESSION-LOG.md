@@ -2,6 +2,10 @@
 
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22 Engine UNKNOWN 제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 실제 Cockpit collector 회귀 포함. 체크 2/3/4 [ ] 및 전체 1/5, P2.5/P2.6/#18 영향 READY 보류. 이 검증 기록의 head CI 별도.
+
+
+
 2026-12-29 P1.5 #22: 초기 Engine 시험 구문 FAIL CI 52437529020 정정, head 0cb858218e786af6232429b0957fa547de772246 [CI 52437752974](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437752974) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 체크 3 부분 검증, 전체 1/5; 증거 문서 head CI 별도.
 
 
