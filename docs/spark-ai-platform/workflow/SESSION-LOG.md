@@ -1,5 +1,8 @@
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22 CI 52437529020 FAIL: 신규 Cockpit 시험 줄 연장 구문 오류. 코드/시험 정정 후 신규 head 필수 CI를 다시 확인한다. FAIL 이력은 [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md)에 보존.
+
+
 2026-12-29 P1.5 #22: 원본 `engines.py::runs_pin`의 digest substring 판정을 정확 image ref 비교로 보완, `cockpit.py::engine_table` 제품 caller 관련 회귀 포함. 이전 문서 head db5ec63e4c39bee152ed1b78e68c2bac602b340a CI 52426289401 36/36 SUCCESS, 신규 head CI 별도. P1.5 1/5, 체크 2/3 미완료, P9/GB10 NOT_RUN.
 
 

@@ -123,8 +123,8 @@ class Fingerprint(unittest.TestCase):
                             self.ck.en.ENGINES[unit.name]["pin"].split("@sha256:", 1)[1] + "\\n")
             wrong = "elsewhere/sglang@sha256:" + self.ck.en.ENGINES[unit.name]["pin"].split("@sha256:", 1)[1]
             reader = SimpleNamespace(inputs=lambda *args, **kwargs: ([], [wrong], []))
-            with mock.patch.object(self.ck, "UNIT_DIR", Path(directory)), \\
-                 mock.patch.object(self.ck, "_engine_inputs", return_value=reader):
+            with (mock.patch.object(self.ck, "UNIT_DIR", Path(directory)),
+                  mock.patch.object(self.ck, "_engine_inputs", return_value=reader)):
                 row = self.ck.engine_table()[unit.name]
         self.assertIs(row["pinned"], False)
 

@@ -13,3 +13,7 @@
 `image == e["pin"]` 또는 기존 installer 소유 `unit_image/tag`와의 정확한 일치만 수용한다. 다른 저장소의 동일 digest, 접미사·접두사가 붙은 문자열을 False로 판정한다. `runs_pin`의 입력 없음과 wheel pin은 기존대로 None; 실제 container image inspect나 모델 artifact bytes 검증을 수행한 것은 아니다. 관련 시험은 기존 `WhetherAUnitRunsThePin`과 실제 `engine_table`의 잘못된 repo 참조를 검증하며 경량 CI에 추가한다.
 
 이 변경은 native Engine pin의 표시 정확도에 한정한다. P1.2 typed adapter의 health/metrics/launcher 실제 소비, P1.3 provider·관측 producer, P1.1 전체 identity는 미완료다. 체크 3 [ ] 및 전체 1/5 유지. 새 head CI/검토 별도 확인, 실제 GB10·운영 NOT_RUN.
+
+## 제출 실패 및 정정
+
+초기 head `d7c2d90fa1214b531be40d8dd2c07bc1e15daf87` [CI 52437529020](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437529020) FAIL: 신규 Cockpit caller 시험의 `with` 줄에 백슬래시가 중복돼 SyntaxError. `runs_pin`의 검증 PASS가 아님. Python 3.12의 괄호 context-manager 구문으로 정정하고 신규 CI 확인 전 체크 3 [ ] 유지.

@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22: Engine pin 첫 head d7c2d90fa1214b531be40d8dd2c07bc1e15daf87 CI 52437529020 FAIL(신규 Cockpit 시험 SyntaxError). 괄호 context manager로 수정 후 정확 head CI 필요. 1/5, 체크 2/3 미완료, Merge 차단.
+
 2026-12-29 P1.5 #22 Draft 1/5: [원본 Engine pin 판정](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) substring 오인 방지와 실제 Cockpit caller 회귀 추가. 직전 문서 head db5ec63e4c39bee152ed1b78e68c2bac602b340a CI 52426289401 36/36 SUCCESS; 신규 head CI 별도. 전체 identity/alias·typed adapter health/metrics 미완료, 체크 2/3 [ ], P2.5/P2.6·P3 의존 READY 보류.
 
 2026-12-29 P1.5 #22 Draft 1/5: Cockpit 제품 caller head 9bac78904d84164bf12e341eeb5a8aef5e41fcff CI 52425859979 필수 36/36 SUCCESS, 선택 2 SKIPPED. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) native 숫자·invalid 응답 격리까지 제품 연결, 전체 artifact identity/actual alias와 EA/LG 미완료. 새 증거 head CI 별도. P2.5/P2.6 및 P3 의존 READY 보류, 로컬/GB10 NOT_RUN.

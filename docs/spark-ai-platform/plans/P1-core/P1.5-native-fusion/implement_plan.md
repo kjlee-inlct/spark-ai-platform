@@ -52,3 +52,5 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 체크 3 독립 원본 Engine pin 결함 정정 (2026-12-29 KST)
 
 [원본 `runs_pin`과 실제 Cockpit caller](CHECK-3-ENGINE-PIN-BOUNDARY.md)의 부분 문자열 false positive를 정확 참조 비교로 수정하고 관련 원본·제품 caller 회귀를 필수 경량 CI에 추가한다. P1.2 health/metrics/typed adapter 연결을 완료한 것이 아니므로 체크 3 [ ], 체크 2 artifact identity [ ], 전체 1/5 유지. 직전 문서 head `db5ec63e4c39bee152ed1b78e68c2bac602b340a` [CI 52426289401](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52426289401) 필수 36/36 SUCCESS; 신규 head CI 별도 확인.
+
+제출 CI 52437529020 FAIL: 신규 `test_cockpit_code.py`의 줄 연장 백슬래시 중복으로 SyntaxError. 제품 판정 결과 아님; 괄호로 묶은 context manager 구문으로 정정하고 정확한 새 head CI를 다시 확인한다. FAIL 이력 보존.
