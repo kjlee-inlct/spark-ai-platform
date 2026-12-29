@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: [체크 1 caller/권리·비중복 경계](plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md) 완료. native reader 부분 패치 head 834c4dfcb7813c600562f2b7eee6b05b97333348 CI 52239135780 36/36 SUCCESS, 선택 2 SKIPPED. RC/EA/LG 제품 융합 CHANGE_REQUIRED, 다음 체크 2 identity/artifact. 본 문서 head CI 별도, P2.5/P2.6·P3 의존 READY 보류.
+
 2026-12-28 P1.5 #22 Draft 0/5: native custom reader 중복 키/NaN/Infinity 거부·실수 보존 및 원본 회귀, head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 필수 36/36 SUCCESS. 전체 RC/EA/LG 제품 연결 미달, P2.5/P2.6 및 P3 영향 READY 보류. local/GB10 NOT_RUN.
 
 2026-12-28 P1.5 착수: develop 7392e2b26fab86177f0054b290cc093ee76ecbee 기준 `feat/p1.5-native-fusion` 생성, 0/5. [native reader 부분 정정](plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md): custom JSON 중복 키/NaN/Infinity 거부, 기존 float 보존 및 관련 시험·CI step 추가. 신규 제품 identity/caller는 아직 미완료. 이번 head CI 별도 확인, local/GB10 NOT_RUN. GOV-05 #21 MERGED·push CI SUCCESS, P3.1 #18 Draft 1/5·CI 52236980469 SUCCESS, 영향 READY 보류.

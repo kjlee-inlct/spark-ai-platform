@@ -1,6 +1,10 @@
+# P1.5 체크 2 재개
+
+2026-12-29 KST: [체크 1 source/caller 경계](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md) 완료, 1/5. #22 Draft head 834c4dfcb7813c600562f2b7eee6b05b97333348, [CI 52239135780](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52239135780) 필수 36/36 SUCCESS(선택 2 SKIPPED). 다음 체크 2: native Recipe의 모델 artifact/원본 pin과 계약/정수 정책을 실제 reader에 안전하게 연결·검증. P2.5/P2.6 및 #18 의존 구현 READY 보류. 신규 문서 head CI 별도.
+
 # P1.5 착수 — P1/P2 융합 보완
 
-2026-12-28 KST: GOV-05 #21 MERGED, develop `7392e2b26fab86177f0054b290cc093ee76ecbee` / PR CI 52235490316 SUCCESS 36/36 / push CI 52235839164 SUCCESS. 현재 `feat/p1.5-native-fusion` [#22 Draft](https://github.com/kjlee-inlct/spark-ai-platform/pull/22), P1.5 0/5. [native reader 정정](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md)은 custom JSON 모호성만 해소하는 첫 제품 패치이며 RC/EA/LG 제품 연결은 미완료, CI 52237984386 Task 상태 형식 FAIL 정정, CI 52238107203 현재 reader blob pin 불일치 정정 후, 코드 head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 필수 36/36 SUCCESS. 본 문서 head CI 별도 확인. 다음 native 레시피 형식/identity·manifest 경계와 실제 caller 비교. #18 P3.1 Draft head `2b26b2fcfeef1ad6c701792f725d0aeb08b33587` / CI 52236980469 SUCCESS 37/37, 1/5; 영향 제품 구현 READY 보류, 독립 검토 가능. P1.5→P2.5→P2.6 수용 뒤 P3.1 의존 구현 재판정. R-03 G7, P2 D1~D5 HOLD, 39/235·P9 NOT_RUN/운영 NOT_CERTIFIED 유지.
+2026-12-28 KST: GOV-05 #21 MERGED, develop `7392e2b26fab86177f0054b290cc093ee76ecbee` / PR CI 52235490316 SUCCESS 36/36 / push CI 52235839164 SUCCESS. 현재 `feat/p1.5-native-fusion` [#22 Draft](https://github.com/kjlee-inlct/spark-ai-platform/pull/22), P1.5 1/5. [native reader 정정](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md)은 custom JSON 모호성만 해소하는 첫 제품 패치이며 RC/EA/LG 제품 연결은 미완료, CI 52237984386 Task 상태 형식 FAIL 정정, CI 52238107203 현재 reader blob pin 불일치 정정 후, 코드 head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 필수 36/36 SUCCESS. 본 문서 head CI 별도 확인. 다음 native 레시피 형식/identity·manifest 경계와 실제 caller 비교. #18 P3.1 Draft head `2b26b2fcfeef1ad6c701792f725d0aeb08b33587` / CI 52236980469 SUCCESS 37/37, 1/5; 영향 제품 구현 READY 보류, 독립 검토 가능. P1.5→P2.5→P2.6 수용 뒤 P3.1 의존 구현 재판정. R-03 G7, P2 D1~D5 HOLD, 39/235·P9 NOT_RUN/운영 NOT_CERTIFIED 유지.
 
 # 현재 작업 재개 위치
 

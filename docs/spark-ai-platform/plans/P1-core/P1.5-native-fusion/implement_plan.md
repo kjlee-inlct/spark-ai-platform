@@ -1,6 +1,6 @@
 # P1.5 — 기존 Recipe·Engine·Lane 제품 소비 연결
 
-상태 IN_PROGRESS (0/5, 체크 1 부분 reader 정정) / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
+상태 IN_PROGRESS (1/5, 체크 1 source/caller 경계 완료) / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
 
 ## 범위
 - P1.1 RC-01~11: native reader의 immutable recipe identity/strict 검증·receipt를 안전한 읽기 경계에 연결한다.
@@ -9,7 +9,7 @@
 - P1.4 harness는 기존 source 수용 자산으로 유지하며 새 제품 관련 시험과 원본 회귀를 추가한다.
 
 ## 체크리스트
-- [ ] 최신 기준선·원본 함수/시험·실제 caller 및 권리 재확인, 최소 diff/비중복 설계
+- [x] 최신 기준선·원본 함수/시험·실제 caller 및 권리 재확인, 최소 diff/비중복 설계. [체크 1](CHECK-1-NATIVE-READER.md), R-03 G7 차단 명시.
 - [ ] P1.1 실제 native recipe/identity 연결과 실패·기본값 회귀
 - [ ] P1.2 engine/Lane·health·metrics 제품 연결과 기존 family 회귀
 - [ ] P1.3 provider/관측 producer 연결, alias BLOCKED 해소 및 제품 시험
@@ -24,3 +24,7 @@
 ## 첫 제품 패치 검증 및 다음 범위 (2026-12-28 KST)
 
 #22 Draft의 코드/시험 head `afbf50ad75a45a71f0cfa80e2b597b9af571d719` [경량 CI 52238364335](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52238364335) policy 필수 36/36 SUCCESS, 선택 2 SKIPPED. Native Recipe 회귀 step 21, Legacy 선언 step 12, Provider step 13 SUCCESS. 원본 source pin 기록은 바꾸지 않고 실제 reader 현재 blob pin만 갱신했다. 로컬/GB10 NOT_RUN. 체크 1의 엔진/Lane source·caller·권리 검토가 남아 0/5 유지. 다음은 cockpit.py::recipes_snapshot L9557~9597의 실제 read-only 호출과 native float·신규 schema/manifest 정수/출처 경계를 제품 영향까지 대조한 뒤, 기존 Lane registry/engine health/metrics 소비를 분석한다.
+
+## 체크 1 마감 및 체크 2 재개 (2026-12-29 KST)
+
+Native recipe/Cockpit/engine/Lane 실제 caller와 신규 pure 계약의 분리를 [체크 1](CHECK-1-NATIVE-READER.md)에 고정. reader 부분 패치의 head 834c4dfcb7813c600562f2b7eee6b05b97333348 [CI 52239135780](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52239135780) SUCCESS 36/36, 선택 2 SKIPPED. 기존 float/기본값 보존, RC/EA/LG 융합은 CHANGE_REQUIRED. 다음 체크 2에서 native 원 recipe의 artifact/정수 정책과 실제 input source를 read-only로 연결·검증; 근거 없는 synthetic promotion 금지. 이 문서 head CI 별도 확인.

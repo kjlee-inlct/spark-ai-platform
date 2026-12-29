@@ -92,7 +92,7 @@ These are initial names and sequential dependencies within each phase; prior pha
 
 | ID | Branch | PR title | Prerequisites | Scope |
 |---|---|---|---|---|
-| P1.5 | `feat/p1.5-native-fusion` | [P1.5] feat: 기존 Recipe·Engine·Lane 제품 소비 연결 | GOV-05 통합 | Draft #22 IN_PROGRESS 0/5, 첫 native reader CI SUCCESS; #18은 의존 제품 보류·독립 검토만, 차단 해소 예외 병행 |
+| P1.5 | `feat/p1.5-native-fusion` | [P1.5] feat: 기존 Recipe·Engine·Lane 제품 소비 연결 | GOV-05 통합 | Draft #22 IN_PROGRESS 1/5, native reader 및 caller 조사 CI SUCCESS; #18은 의존 제품 보류·독립 검토만, 차단 해소 예외 병행 |
 | P2.5 | `feat/p2.5-observation-memory-fusion` | [P2.5] feat: 관측·메모리 정책의 원본 제품 연결 | P1.5 | RO/MP, D1~D5 HOLD 해소 |
 | P2.6 | `feat/p2.6-ple-reservation-fusion` | [P2.6] feat: PLE·ATS 및 예약·반환 제품 연결 | P2.5 | PS/RL·RA 및 실제 원장 유지 |
 

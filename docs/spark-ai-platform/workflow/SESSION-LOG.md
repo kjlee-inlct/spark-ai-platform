@@ -51,3 +51,5 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 P1.5 head afb2cc20a1815a0f3c732ee323c3f176fe89063a CI 52238107203 필수 Legacy 선언 시험 FAIL: 현재 native reader blob이 변경되었는데 예상값이 이전 것. 원본 pin 이력 유지, 현재 소스 기대값만 9648bbbd4df1e2070b6a5506820b2f0a74b58167로 정정. 새 head CI 확인.
 
 2026-12-28 P1.5 첫 제품 패치 검증: head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 policy 필수 36/36 SUCCESS, 선택 2 SKIPPED. Native Recipe/Legacy 선언/Provider 관련 step 성공. #22 Draft, 전체 0/5; RC/EA/LG 실제 제품 연결은 미완료. 새 문서 head CI 별도. 로컬/GB10 NOT_RUN.
+
+2026-12-29 P1.5 체크 1 완료: native recipe, cockpit 실제 caller 및 engines/Lane native 경계와 신규 pure 계약의 형식·권리 차이를 기록. head 834c4dfcb7813c600562f2b7eee6b05b97333348 CI 52239135780 필수 36/36 SUCCESS. 1/5, 다음 체크 2 실제 recipe/manifest/identity read-only 연결; P2.5/P2.6/P3 READY 보류. 본 문서 head CI 별도.
