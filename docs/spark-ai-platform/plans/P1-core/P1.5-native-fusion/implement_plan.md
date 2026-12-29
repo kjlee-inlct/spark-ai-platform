@@ -28,3 +28,7 @@
 ## 체크 1 마감 및 체크 2 재개 (2026-12-29 KST)
 
 Native recipe/Cockpit/engine/Lane 실제 caller와 신규 pure 계약의 분리를 [체크 1](CHECK-1-NATIVE-READER.md)에 고정. reader 부분 패치의 head 834c4dfcb7813c600562f2b7eee6b05b97333348 [CI 52239135780](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52239135780) SUCCESS 36/36, 선택 2 SKIPPED. 기존 float/기본값 보존, RC/EA/LG 융합은 CHANGE_REQUIRED. 다음 체크 2에서 native 원 recipe의 artifact/정수 정책과 실제 input source를 read-only로 연결·검증; 근거 없는 synthetic promotion 금지. 이 문서 head CI 별도 확인.
+
+## 체크 2 진행 중 — identity 입력 경계 (2026-12-29 KST)
+
+[실제 native source 대비 schema/manifest 차이](CHECK-2-IDENTITY-BOUNDARY.md). engine-inputs fingerprint는 restart 입력 증거, registry cache scan은 partial presence, 원 계약은 전체 artifact byte manifest와 정수 option 정책; 이들을 동등 digest로 쓰지 않는다. 현재 1/5, 체크 2 [ ] 유지. 다음 실제 source-backed artifact inventory/owner와 native float 보존 경계 확인 후 제품 연결. R-03 G7 BLOCKED 및 P2/P3 게이트 유지.

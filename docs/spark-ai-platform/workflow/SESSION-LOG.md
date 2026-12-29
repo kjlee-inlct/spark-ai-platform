@@ -53,3 +53,5 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 P1.5 첫 제품 패치 검증: head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 policy 필수 36/36 SUCCESS, 선택 2 SKIPPED. Native Recipe/Legacy 선언/Provider 관련 step 성공. #22 Draft, 전체 0/5; RC/EA/LG 실제 제품 연결은 미완료. 새 문서 head CI 별도. 로컬/GB10 NOT_RUN.
 
 2026-12-29 P1.5 체크 1 완료: native recipe, cockpit 실제 caller 및 engines/Lane native 경계와 신규 pure 계약의 형식·권리 차이를 기록. head 834c4dfcb7813c600562f2b7eee6b05b97333348 CI 52239135780 필수 36/36 SUCCESS. 1/5, 다음 체크 2 실제 recipe/manifest/identity read-only 연결; P2.5/P2.6/P3 READY 보류. 본 문서 head CI 별도.
+
+2026-12-29 P1.5 체크 2 부분: [native identity 입력 경계](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 기록. 실제 Reader/engine-inputs fingerprint/registry cache presence와 계약 manifest/float 차이를 분리, synthetic fixture의 실제 alias 승격 금지. 1/5 유지, 제품 identity 아직 BLOCKED. 신규 코드/시험 없음, 문서 head CI 별도.

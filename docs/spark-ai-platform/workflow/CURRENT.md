@@ -1,3 +1,7 @@
+# P1.5 체크 2 입력 재개
+
+2026-12-29 KST: [identity 입력 경계](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 부분 분석. 현재 #22 Draft 1/5; 체크 1 head d4e42d3d4cf608dbc90fd0cd7789ac8b41717e09 CI 52239135780 36/36 SUCCESS. native Recipe/engine-inputs fingerprint/registry partial cache를 canonical artifact manifest로 오인하지 않는다. 다음 실제 artifact byte inventory/권한 소유 경로와 native float 정책 검토. 이 문서 head CI 별도 확인. P2.5/P2.6/P3 의존 구현 READY 보류.
+
 # P1.5 체크 2 재개
 
 2026-12-29 KST: [체크 1 source/caller 경계](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md) 완료, 1/5. #22 Draft head 834c4dfcb7813c600562f2b7eee6b05b97333348, [CI 52239135780](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52239135780) 필수 36/36 SUCCESS(선택 2 SKIPPED). 다음 체크 2: native Recipe의 모델 artifact/원본 pin과 계약/정수 정책을 실제 reader에 안전하게 연결·검증. P2.5/P2.6 및 #18 의존 구현 READY 보류. 신규 문서 head CI 별도.

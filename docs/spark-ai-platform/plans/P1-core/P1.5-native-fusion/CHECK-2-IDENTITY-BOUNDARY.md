@@ -1,0 +1,19 @@
+# P1.5 체크 2 부분 — native Recipe와 immutable identity의 입력 경계
+
+2026-12-29 KST / SOURCE_ONLY / P1.5 전체 1/5. 입력 #22 head `d4e42d3d4cf608dbc90fd0cd7789ac8b41717e09`, develop `7392e2b26fab86177f0054b290cc093ee76ecbee`. [체크 1](CHECK-1-NATIVE-READER.md), [원 RC/EA/LG 판정](../../GOV-05-p1-p2-fusion-review/CHECK-2-P1-PRODUCT-CALLERS.md).
+
+| 실제 source-backed 입력 | 현 P1 순수 계약의 요구 | 현재 연결 판정 |
+|---|---|---|
+| `dashboard/recipes.py::builtin/load_custom`의 `id/lane/engine.image/model.repo+revision/serve/env`; `serve.mem_fraction` 등은 float, optional/default가 native unit/template 의미를 따른다. `cockpit.py::recipes_snapshot` L9557~9597 및 GET L10309의 실제 reader. | `core/contracts/recipe.py::_body`는 schema/canonical version, recipe revision/trust/provenance, artifact list, orchestration/verification plan/extension을 모두 요구한다. `_settings`는 caller allowlist와 integer/boolean/enum/ref option, `_model`은 artifact path/size/SHA256/revision을 요구한다. | **BLOCKED for full identity**. Native reader의 정상 실수를 0/정수로 치환하거나 수집되지 않은 manifest/receipt/capability를 합성하면 기존 사용값·identity를 왜곡한다. Reader의 중복 키/NaN 보호만 제품 연결 확인. |
+| `lanes/engine-inputs.py::fingerprint` blob `c3a6c4b6889e4ca5281122efe0bb713f2a6f9ad1` L63~132: unit/drop-in, config/env 참조, 지정 config.json, Docker image ID의 내용 fingerprint. unreadable은 문자열 `unreadable`, image inspection 실패는 `absent`; install의 재기동 판단용. | Immutable model manifest의 모든 구성요소 role/path/size/sha256 및 bytes 검증과 canonical Recipe digest. | fingerprint는 실행 입력 변경 감지이며 artifact manifest/Recipe digest가 아니다. 이를 `ValidatedRecipe.digest`나 READY/보유 메모리 credit으로 사용하지 않는다. |
+| `dashboard/registry.py::parse_pins/scan_hf_cache` blob `18aa490595fb779b499d956a4e1372e7853600f7` L125~129/312~430: cache revision·파일 존재 및 partial scan 정보. | immutable provenance, 각 artifact bytes/size/hash 및 세부 format complete proof. | repo/rev/partial 관측은 출처 후보. 불완전 scan을 안정 manifest로 승격 금지. 관련 byte evidence와 단일 owner reader 설계 필요. |
+| `core/compatibility/legacy_provider.py::resolve/select` blob `ff951d1872ca77e14ec204f26084515095b1963b` L81~124: fixture alias만 OK, 실제 alias와 synthetic=False는 ACTUAL_RECIPE_UNVERIFIED BLOCKED. | 실제 native alias의 trusted product RecipeProvider, 정확 digest/profile/source proof. | synthetic fixture를 실제 alias에 붙여 우회 금지. 실제 source 읽기·policy/권리/검증을 소유한 read-only composition root가 선행. |
+
+## 다음 구현 경계
+
+1. 현재 native recipe/API/port/installer/기본값을 기준으로 하나의 source of truth를 정한다. Reader/registry/engine-inputs의 서로 다른 의미를 identity로 혼합하지 않는다.
+2. 실제 선택된 repo@immutable revision의 artifact inventory 및 verified byte hashes를 **소유자·scope·partial/failure 상태와 함께** 공급하는 기존 R-01 경로가 있는지 좁게 조사한다. 없다면 새 reader를 P1.5 설계·검증으로 추가하되 P2 저장 공간/PLE writer 또는 P5 registry 권한을 만들지 않는다.
+3. native float 옵션의 계약 표현(정밀도·단위·기본값)과 기존 family flags를 원본/참고 시험으로 검증한 후, 승인된 계약 확장 또는 정확한 별도 read-only 변환을 선택한다. 값 손실/unknown은 BLOCKED. 그 다음 `LegacyRecipeProvider`의 실제 alias를 안전하게 수용하고 native consumer로 결합한다.
+4. R-02 후보는 고정 원문·시험 및 G1/G2/G6, R-03은 G7/정확 소스 복원 후에만 ADAPT 검토. 현재 실제 제품 코드/시험 변경은 체크 1 reader 패치뿐. 이 문서는 체크 2 완료가 아니다.
+
+이번 관측은 정적 소스 검토이며 새 artifact byte scan/운영/GB10 시험 NOT_RUN. 앞선 native reader patch는 [CI 52239135780](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52239135780) 36/36 SUCCESS, 이 문서 head의 CI는 별도 확인.
