@@ -43,3 +43,7 @@ Caller patch head `9bac78904d84164bf12e341eeb5a8aef5e41fcff`의 [CI 52425859979]
 R-01 원본 `dashboard/recipes.py::load_custom/validate` (입력 blob `5a331f41b24a5b44489d6e096993d2eeb970b14b`)을 EXTEND한다. 기존 reader는 파일 전체를 제한 없이 읽고 `UnicodeDecodeError`와 과도한 JSON 중첩을 격리하지 못해 `dashboard/cockpit.py::recipes_snapshot`의 조회 전체가 실패할 수 있었다. 한 파일당 1 MiB+1 byte까지만 읽고 초과를 거부하며, 문자열/escaped quote 안을 제외한 컨테이너 깊이를 64로 제한한다. UTF-8 오류·재귀 오류를 해당 파일의 `unreadable JSON` 행으로 반환한다. Drafter `steps/draft_tokens`는 Python `bool`이 `int`로 통과하던 경계를 정확한 정수형으로 제한한다. 기존 float·built-in 기본값과 정상 custom JSON은 유지한다. R-02/R-03 코드를 이식하거나 새 관리자·manifest·실제 alias 권한을 만들지 않는다.
 
 관련 기존 경량 Recipe 단계 48 methods 로컬 PASS(원본 Recipe 선언·27B/Flash 및 실제 Cockpit snapshot 포함). 첫 국소 13건 시험은 깊은 배열이 decoder에서 허용되어 1 FAIL; 파싱 전 깊이 검사 추가 후 13/13 및 단계 전체 48/48 PASS. 정책/CI head는 별도 확인. 전체 artifact byte manifest·trust/provenance/actual provider 미연결이므로 체크 2 [ ], P1.5 1/5. GB10·운영 NOT_RUN.
+
+## 제출 CI current source pin 정정
+
+제출 head `cc889e6790a4bd791338b4a213d033bf512ef7e2` [CI 52503137874](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52503137874) 필수 FAIL: Legacy Lane 선언 호환 단계의 `test_reference_blobs`가 변경된 `dashboard/recipes.py`의 이전 current blob `5a331f41b24a5b44489d6e096993d2eeb970b14b`를 기대했다. 원본 역사 blob `8b76892e26c1f36a56c33ddb992df54b184cc5cb`은 보존하고, current exact pin만 실제 새 blob `87b42719d78d93d93dda550a242fdfd7e08d43e2`로 갱신. 정책/fixture를 제거하거나 실패를 PASS로 재분류하지 않는다. 정정 후 Legacy 44/44, Recipe 48/48 로컬 PASS; 새 head CI 별도 확인.

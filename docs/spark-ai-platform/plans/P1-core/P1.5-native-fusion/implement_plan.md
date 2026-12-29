@@ -66,3 +66,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 체크 2 native custom 입력 부분 정정
 
 [원본 custom 파일 경계](CHECK-2-IDENTITY-BOUNDARY.md): UTF-8·크기·깊이 실패는 개별 오류 행, drafter 정수 flag bool 거부. 실제 Cockpit caller 포함 기존 필수 Recipe 48/48 로컬 PASS; 첫 깊이 시험 FAIL 후 정정. 새 head CI 별도. 전체 identity/manifest·alias 미완료로 체크 2 [ ], 전체 1/5.
+
+## 제출 CI current source pin 정정
+
+제출 head `cc889e6790a4bd791338b4a213d033bf512ef7e2` [CI 52503137874](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52503137874) 필수 FAIL: Legacy Lane 선언 호환 단계의 `test_reference_blobs`가 변경된 `dashboard/recipes.py`의 이전 current blob `5a331f41b24a5b44489d6e096993d2eeb970b14b`를 기대했다. 원본 역사 blob `8b76892e26c1f36a56c33ddb992df54b184cc5cb`은 보존하고, current exact pin만 실제 새 blob `87b42719d78d93d93dda550a242fdfd7e08d43e2`로 갱신. 정책/fixture를 제거하거나 실패를 PASS로 재분류하지 않는다. 정정 후 Legacy 44/44, Recipe 48/48 로컬 PASS; 새 head CI 별도 확인.

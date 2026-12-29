@@ -1,3 +1,8 @@
+# P1.5 native reader current pin CI 정정
+
+2026-12-29 P1.5 #22: 제출 head `cc889e6790a4bd791338b4a213d033bf512ef7e2` [CI 52503137874](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52503137874) 필수 FAIL: Legacy Lane 선언 호환 단계의 `test_reference_blobs`가 변경된 `dashboard/recipes.py`의 이전 current blob `5a331f41b24a5b44489d6e096993d2eeb970b14b`를 기대했다. 원본 역사 blob `8b76892e26c1f36a56c33ddb992df54b184cc5cb`은 보존하고, current exact pin만 실제 새 blob `87b42719d78d93d93dda550a242fdfd7e08d43e2`로 갱신. 정책/fixture를 제거하거나 실패를 PASS로 재분류하지 않는다. 정정 후 Legacy 44/44, Recipe 48/48 로컬 PASS; 새 head CI 별도 확인.
+체크 2/3/4 [ ], 전체 1/5 및 P2.5→P2.6→#18 영향 보류.
+
 # P1.5 native custom 입력 부분 정정
 
 2026-12-29 KST: #22 Draft 1/5, 입력 head `c8043a237f4c7237def2455d12fcfbe8c479ae00` [CI 52487945996](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52487945996) 필수 37/37 SUCCESS·선택 2 SKIPPED. 원본 `load_custom/validate`의 파일 크기·중첩·UTF-8 오류 격리와 drafter bool 정수 경계, 실제 Cockpit 조회 회귀. 관련 필수 Recipe 48/48 로컬 PASS; 첫 국소 깊이 시험 FAIL을 정정. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 새 head CI 별도. identity/manifest/alias 및 health·metrics 미완료, P2.5→P2.6→#18 영향 구현 보류.
