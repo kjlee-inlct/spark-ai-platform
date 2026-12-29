@@ -45,6 +45,14 @@ class RecipeSnapshot(unittest.TestCase):
         for path in (self.tmp / "config" / "recipes").glob("*.json"):
             path.unlink()
 
+    def test_out_of_scope_weight_link_makes_native_presence_unknown(self):
+        recipe = {"model": {"repo": "o/m"}}
+        registry = {"models": [{"repo_id": "o/m", "revisions": [
+            {"rev": "a" * 40, "scan_complete": True,
+             "weight_link_scope_complete": False}]}]}
+        with mock.patch.object(self.cp.rp, "presence", return_value={"model": True, "drafter": None}):
+            self.assertIsNone(self.cp.recipe_presence(recipe, registry)["model"])
+
     def snapshot(self):
         with (mock.patch.object(self.cp, "INSTALLED_INVOCATION", {}),
               mock.patch.object(self.cp, "registry_snapshot",

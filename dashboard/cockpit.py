@@ -9551,7 +9551,8 @@ def recipe_presence(recipe: dict, registry: dict) -> dict:
     result = rp.presence(recipe, registry)
     unknown = {m["repo_id"] for m in registry.get("models", [])
                if m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False
-               or any(r.get("scan_complete") is False for r in m.get("revisions", []))}
+               or any(r.get("scan_complete") is False or r.get("weight_link_scope_complete") is False
+                      for r in m.get("revisions", []))}
     for key in ("model", "drafter"):
         repo = recipe.get(key, {}).get("repo")
         if registry.get("cache_scan_incomplete") or repo in unknown:
@@ -9677,9 +9678,10 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                 cache_scan_incomplete = True
                 partial.append(f"cache scan incomplete: {d}")
         for m in models:
-            if m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False:
+            if (m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False
+                    or any(r.get("weight_link_scope_complete") is False for r in m.get("revisions", []))):
                 unknown_repos.add(m["repo_id"])
-                partial.append(f"cache observation incomplete: {m['repo_id']}")
+                partial.append(f"cache observation or weight link scope incomplete: {m['repo_id']}")
         # What the models view's delete would free for each stray revision, or why it keeps
         # it (an installed unit or launcher names it, or a ref does): job_delete_strays acts
         # on exactly this, scanned again.

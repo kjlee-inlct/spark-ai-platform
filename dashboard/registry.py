@@ -328,6 +328,8 @@ def scan_hf_cache(root: Path) -> list[dict]:
     counts blocks (st_blocks * 512) across both sets once per repository; it isn't
     exclusive extent ownership or reclaimable space. blob_scan_complete reports
     whether the blob entries were observable, not revision or cache completeness.
+    weight_link_scope_complete only checks the immediate snapshot-to-repo blob
+    hop and its resolved storage location; it is not byte/owner verification.
     A revision counts its linked blobs once, even if several files link one blob.
     """
     out = []
@@ -397,6 +399,7 @@ def scan_hf_cache(root: Path) -> list[dict]:
         for rd in revisions:
             size, mine = 0, set()
             observed = True
+            weight_link_scope_complete = True
 
             def missed(_error):
                 nonlocal observed
@@ -411,8 +414,12 @@ def scan_hf_cache(root: Path) -> list[dict]:
                         if any((Path(base) / dn).is_symlink() for dn in dirs):
                             observed = False
                         for fn in files:
+                            entry = Path(base) / fn
+                            if (fn.endswith((".safetensors", ".gguf", ".safetensors.index.json"))
+                                    and entry.is_symlink() and not _weight_link_scoped(entry, d)):
+                                weight_link_scope_complete = False
                             try:
-                                st = (Path(base) / fn).stat()
+                                st = entry.stat()
                             except OSError:
                                 observed = False
                                 continue
@@ -423,11 +430,13 @@ def scan_hf_cache(root: Path) -> list[dict]:
                             if key not in mine:
                                 mine.add(key)
                                 size += st.st_size
-                complete = observed and snapshot_complete(rd, strict=True)
+                complete = observed and weight_link_scope_complete and snapshot_complete(rd, strict=True)
             except OSError:
                 observed = complete = False
             snapshot_scan_complete &= observed
-            revs.append({"rev": rd.name, "bytes": size, "complete": complete, "scan_complete": observed})
+            revs.append({"rev": rd.name, "bytes": size, "complete": complete,
+                         "scan_complete": observed,
+                         "weight_link_scope_complete": weight_link_scope_complete})
         out.append({"repo_id": repo_id, "disk_bytes": disk,
                     "incomplete": incomplete, "active": active, "revisions": revs,
                     "partial_bytes": partial_bytes, "allocated_bytes": allocated_bytes,
@@ -437,6 +446,24 @@ def scan_hf_cache(root: Path) -> list[dict]:
 
 
 REV_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def _weight_link_scoped(link: Path, repo: Path) -> bool:
+    """A normal HF snapshot link first names this repo's blob entry.
+
+    The entry may itself link to the hub shared store. This metadata-only check
+    deliberately makes no ownership, content, or race-free byte claim.
+    """
+    try:
+        own = repo / "blobs"
+        hop = _hop(link)
+        if own.is_symlink() or hop is None or Path(hop).parent != own:
+            return False
+        real = Path(hop).resolve(strict=True)
+        shared = repo.parent / "blobs"
+        return real.parent == own or real.parent.parent == shared
+    except (OSError, RuntimeError):
+        return False
 
 
 def _entries(folder: Path) -> list[Path]:

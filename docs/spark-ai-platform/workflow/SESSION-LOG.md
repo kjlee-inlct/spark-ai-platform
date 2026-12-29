@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: R-01 HF weight/index 링크의 자기 repo blob 경유 범위를 원본 Registry와 Cockpit UNKNOWN 소비에 연결. 공유 blob 정상 경로 유지. Registry 75/75·Recipe 49/49·Cockpit 4/4 로컬 PASS, 경량 CI 신규 head 확인 필요. byte hash/owner/actual alias 미연결, 체크 2/3/4 [ ], P2.5/P2.6/#18 영향 READY 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-29 P1.5 #22 Draft 1/5: 입력 head 25ce12c97eb33fd388542b133af97bd35092620a CI 52438256091 37/37 SUCCESS. 원본 `dashboard/cockpit.py::engine_table`의 `_engine_inputs()` 예외 시 행 누락을 UNKNOWN 두 필드로 정정, 실제 `collect_engine_table` 관련 5 methods 로컬 PASS. 기존 경량 CI 단계에 회귀 추가. 새 head CI 대기; 전체 CPU/GB10 NOT_RUN, P1.5 체크 2/3/4 [ ], P2.5/P2.6 및 P3.1 영향 READY 보류.
 
 # Durable session log — 인덱스

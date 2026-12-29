@@ -338,6 +338,32 @@ class WhatARevisionTakes(unittest.TestCase):
         self.root = Path(tempfile.mkdtemp(prefix="registry-size-"))
         self.addCleanup(__import__("shutil").rmtree, self.root, True)
 
+    def test_weight_link_scope_rejects_external_blob_without_claiming_bytes(self):
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x"}})
+        snap = repo / "snapshots" / ("a" * 40)
+        link = snap / "w.safetensors"
+        outside = self.root / "foreign.safetensors"
+        outside.write_bytes(b"x")
+        link.unlink()
+        link.symlink_to(outside)
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(m["revisions"][0]["scan_complete"])
+        self.assertFalse(m["revisions"][0]["weight_link_scope_complete"])
+        self.assertFalse(m["revisions"][0]["complete"])
+        self.assertTrue(rg.snapshot_complete(snap), "presence alone still has its original meaning")
+
+    def test_weight_link_scope_accepts_shared_store_through_repo_blob(self):
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x"}})
+        blob = next((repo / "blobs").iterdir())
+        shared = self.root / "blobs" / "ab" / "digest"
+        shared.parent.mkdir(parents=True)
+        shared.write_bytes(b"x")
+        blob.unlink()
+        blob.symlink_to(shared)
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(m["revisions"][0]["weight_link_scope_complete"])
+        self.assertTrue(m["revisions"][0]["complete"])
+
     def test_two_files_on_one_blob_take_it_once(self):
         import os
         repo = fake_repo(self.root, {"a" * 40: {"part1.safetensors": b"x" * 100, "config.json": b"{}"}})

@@ -1,3 +1,7 @@
+# P1.5 HF weight 링크 범위 제품 관측
+
+2026-12-30 KST #22 Draft 1/5: 원본 Registry의 HF snapshot → 자기 repo blob → 공유 blob 경로를 관측하고, 외부 weight/index 링크는 `complete=False`, Cockpit Recipe/target은 `UNKNOWN`. 기존 fetch 존재 의미와 운영 권한 유지. Registry 75/75, Recipe 49/49, Cockpit 관련 4/4 로컬 PASS; 신규 head CI 별도 확인. byte hash/실제 owner/actual alias 미완료, 체크 2/3/4 [ ], P2.5→P2.6→#18 영향 구현 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 # P1.5 Registry 경로 정정 CI 확인
 
 2026-12-30 P1.5 #22 Draft: 제품 head `8f8b09c4c9506259d9a5e035da027cab9f23685b` [CI 52558235471](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52558235471) policy 필수 37/37 SUCCESS(원본 Registry 단계 포함), 선택 2 SKIPPED. byte manifest/owner/actual alias 미완료, P1.5 체크 2/3/4 [ ]·1/5. 본 증거 head CI 별도 확인.

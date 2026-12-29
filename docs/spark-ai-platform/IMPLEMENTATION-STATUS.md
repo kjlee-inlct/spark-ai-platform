@@ -1,3 +1,6 @@
+2026-12-30 P1.5 #22 Draft 1/5: HF snapshot weight/index symlink의 repo blob 경유 범위 관측을 Registry와 Cockpit 보유 응답에 연결. 외부 링크는 UNKNOWN, 정상 shared blob 구조 보존. Registry 75/75, Recipe 49/49, Cockpit 관련 4/4 로컬 PASS, 신규 head CI 별도. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). byte hash/실제 owner/actual alias 미완료, 체크 2/3/4 [ ].
+P2.5→P2.6→#18 영향 구현 보류.
+
 2026-12-30 P1.5 #22 Draft: 제품 head `8f8b09c4c9506259d9a5e035da027cab9f23685b` [CI 52558235471](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52558235471) policy 필수 37/37 SUCCESS(원본 Registry 단계 포함), 선택 2 SKIPPED. byte manifest/owner/actual alias 미완료, P1.5 체크 2/3/4 [ ]·1/5. 본 증거 head CI 별도 확인.
 P2.5→P2.6→#18 영향 구현 보류.
 
