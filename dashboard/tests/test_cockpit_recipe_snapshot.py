@@ -93,6 +93,18 @@ class RecipeSnapshot(unittest.TestCase):
             self.assertIsNone(row["drift"])
             self.assertIn("finite number expected", row["errors"][0])
 
+    def test_invalid_utf8_and_oversize_custom_do_not_fail_snapshot(self):
+        folder = self.tmp / "config" / "recipes"
+        (folder / "invalid-utf8.json").write_bytes(b"\xff")
+        (folder / "oversize.json").write_bytes(b" " * (self.cp.rp.MAX_CUSTOM_BYTES + 1))
+        (folder / "deep.json").write_text("[" * 2000 + "0" + "]" * 2000)
+        data = self.snapshot()
+        json.dumps(data, allow_nan=False)
+        rows = {r["file"]: r for r in data["custom"]}
+        for name in ("invalid-utf8.json", "oversize.json", "deep.json"):
+            self.assertIsNone(rows[name]["recipe"])
+            self.assertTrue(rows[name]["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()

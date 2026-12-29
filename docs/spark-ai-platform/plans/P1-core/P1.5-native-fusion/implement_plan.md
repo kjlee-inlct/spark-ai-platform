@@ -62,3 +62,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 [Engine 입력 reader 실패 시 원본 Cockpit 행](CHECK-3-ENGINE-PIN-BOUNDARY.md)을 `pinned/window=None`으로 일관되게 반환하고 실제 `collect_engine_table` 회귀를 필수 경량 단계에 추가했다. 로컬 관련 5/5 PASS, 제출 head CI 별도 확인. Recipe identity 및 health/metrics typed adapter·provider는 미완료; 체크 2/3/4 [ ], 전체 1/5 유지.
 
 제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED; 기존 필수 Engine/Cockpit 단계의 신규 collector 시험 통과. 본 기록 head CI 별도. 체크 2/3/4 미완료, 1/5 유지.
+
+## 체크 2 native custom 입력 부분 정정
+
+[원본 custom 파일 경계](CHECK-2-IDENTITY-BOUNDARY.md): UTF-8·크기·깊이 실패는 개별 오류 행, drafter 정수 flag bool 거부. 실제 Cockpit caller 포함 기존 필수 Recipe 48/48 로컬 PASS; 첫 깊이 시험 FAIL 후 정정. 새 head CI 별도. 전체 identity/manifest·alias 미완료로 체크 2 [ ], 전체 1/5.

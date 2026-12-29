@@ -1,3 +1,7 @@
+# P1.5 native custom 입력 부분 정정
+
+2026-12-29 KST: #22 Draft 1/5, 입력 head `c8043a237f4c7237def2455d12fcfbe8c479ae00` [CI 52487945996](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52487945996) 필수 37/37 SUCCESS·선택 2 SKIPPED. 원본 `load_custom/validate`의 파일 크기·중첩·UTF-8 오류 격리와 drafter bool 정수 경계, 실제 Cockpit 조회 회귀. 관련 필수 Recipe 48/48 로컬 PASS; 첫 국소 깊이 시험 FAIL을 정정. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 새 head CI 별도. identity/manifest/alias 및 health·metrics 미완료, P2.5→P2.6→#18 영향 구현 보류.
+
 # P1.5 Engine UNKNOWN 패치 CI 확인
 
 2026-12-29 P1.5 #22 Engine UNKNOWN 제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 실제 Cockpit collector 회귀 포함. 체크 2/3/4 [ ] 및 전체 1/5, P2.5/P2.6/#18 영향 READY 보류. 이 검증 기록의 head CI 별도.

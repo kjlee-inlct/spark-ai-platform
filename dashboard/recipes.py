@@ -63,6 +63,8 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
 REPO_RE = re.compile(r"^[A-Za-z0-9][\w.-]*/[\w.-]+$")
 IMAGE_RE = re.compile(r"^[a-z0-9][a-z0-9._/-]*(:[A-Za-z0-9._-]+|@sha256:[0-9a-f]{64})$")
 ENV_KEY_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
+MAX_CUSTOM_BYTES = 1024 * 1024
+MAX_CUSTOM_DEPTH = 64
 
 # VAR="literal", VAR=literal or VAR="${VAR:-default}" (trailing comment allowed)
 ASSIGN_RE = re.compile(
@@ -395,7 +397,7 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
             errs.append(f"drafter.repo: {algo} uses the model's own head, no repo")
         for k in ("steps", "draft_tokens"):
             v = dr.get(k)
-            if v is not None and (not isinstance(v, int) or not 1 <= v <= 16):
+            if v is not None and (type(v) is not int or not 1 <= v <= 16):
                 errs.append(f"drafter.{k}: integer 1 to 16")
     serve = recipe.get("serve")
     if not isinstance(serve, dict) or not serve:
@@ -535,6 +537,28 @@ def _reject_json_constant(_value: str):
     raise ValueError("non-finite JSON number")
 
 
+def _check_custom_depth(text: str) -> None:
+    """Bound nested JSON containers before the decoder builds a recipe object."""
+    depth = 0
+    quoted = escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            if depth > MAX_CUSTOM_DEPTH:
+                raise ValueError("recipe exceeds depth limit")
+        elif char in "]}":
+            depth -= 1
+
+
 def load_custom(directory: Path) -> list[dict]:
     """[{file, recipe|None, errors}] for every *.json in the directory."""
     out = []
@@ -542,9 +566,15 @@ def load_custom(directory: Path) -> list[dict]:
         return out
     for f in sorted(directory.glob("*.json")):
         try:
-            rec = json.loads(f.read_text(), object_pairs_hook=_unique_json_pairs,
+            with f.open("rb") as source:
+                raw = source.read(MAX_CUSTOM_BYTES + 1)
+            if len(raw) > MAX_CUSTOM_BYTES:
+                raise ValueError("recipe exceeds size limit")
+            text = raw.decode("utf-8")
+            _check_custom_depth(text)
+            rec = json.loads(text, object_pairs_hook=_unique_json_pairs,
                              parse_constant=_reject_json_constant)
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, UnicodeError, RecursionError) as e:
             out.append({"file": f.name, "recipe": None, "errors": [f"unreadable JSON: {e}"]})
             continue
         errs = validate(rec, reserved_ids=BUILTIN_IDS)

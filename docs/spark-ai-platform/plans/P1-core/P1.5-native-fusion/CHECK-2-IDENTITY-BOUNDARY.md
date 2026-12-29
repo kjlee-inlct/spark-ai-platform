@@ -37,3 +37,9 @@
 `load_custom`의 syntax 실패는 `recipe=None`이었지만, 유효하지 않은 JSON `1e309`는 구문 성공 후 `errors`와 함께 원본 `recipe`를 돌려주었다. 기존 `recipes_snapshot`의 invalid custom 분기는 그 원본을 응답에 넣어 Python 기본 JSON serializer에서 비표준 `Infinity`를 노출할 수 있었다. 원본 Cockpit caller를 EXTEND하여 invalid custom은 파일명/오류만, invalid builtin은 고정 id/lane/builtin과 오류만 반환하도록 한다. 정상 Recipe 경로와 UI의 invalid 표시(`dashboard/static/js/ops.js::recipeRow`)는 유지한다. 제품 시험은 real `recipes_snapshot`을 호출하고 직렬화 `allow_nan=False`와 정상 float를 확인한다. 본격 RC immutable digest/byte receipt 및 실제 alias 부여와는 별개; 체크 2 [ ] 유지. 변경 head CI 확인 필요.
 
 Caller patch head `9bac78904d84164bf12e341eeb5a8aef5e41fcff`의 [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) 필수 36/36 SUCCESS, 선택 2 SKIPPED. `RecipeSnapshot` 두 methods가 원본 Recipe 필수 step에 포함되었다. 정상 float 및 invalid custom/builtin의 오류 행과 `allow_nan=False` 직렬화 검사. 실제 모델 artifact byte 시험, GB10/운영 NOT_RUN.
+
+## Native custom 파일 경계 보완 (2026-12-29 KST)
+
+R-01 원본 `dashboard/recipes.py::load_custom/validate` (입력 blob `5a331f41b24a5b44489d6e096993d2eeb970b14b`)을 EXTEND한다. 기존 reader는 파일 전체를 제한 없이 읽고 `UnicodeDecodeError`와 과도한 JSON 중첩을 격리하지 못해 `dashboard/cockpit.py::recipes_snapshot`의 조회 전체가 실패할 수 있었다. 한 파일당 1 MiB+1 byte까지만 읽고 초과를 거부하며, 문자열/escaped quote 안을 제외한 컨테이너 깊이를 64로 제한한다. UTF-8 오류·재귀 오류를 해당 파일의 `unreadable JSON` 행으로 반환한다. Drafter `steps/draft_tokens`는 Python `bool`이 `int`로 통과하던 경계를 정확한 정수형으로 제한한다. 기존 float·built-in 기본값과 정상 custom JSON은 유지한다. R-02/R-03 코드를 이식하거나 새 관리자·manifest·실제 alias 권한을 만들지 않는다.
+
+관련 기존 경량 Recipe 단계 48 methods 로컬 PASS(원본 Recipe 선언·27B/Flash 및 실제 Cockpit snapshot 포함). 첫 국소 13건 시험은 깊은 배열이 decoder에서 허용되어 1 FAIL; 파싱 전 깊이 검사 추가 후 13/13 및 단계 전체 48/48 PASS. 정책/CI head는 별도 확인. 전체 artifact byte manifest·trust/provenance/actual provider 미연결이므로 체크 2 [ ], P1.5 1/5. GB10·운영 NOT_RUN.

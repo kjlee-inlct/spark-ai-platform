@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: R-01 native custom reader의 크기·깊이·UTF-8 오류 격리 및 drafter 정수 bool 거부, 실제 Cockpit 조회 회귀. 기존 필수 Recipe 48/48 로컬 PASS(첫 깊이 시험 FAIL 정정), 새 head CI 별도. 전체 identity/provider/typed health·metrics 미완료. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-29 P1.5 #22 Engine UNKNOWN 제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 실제 Cockpit collector 회귀 포함. 체크 2/3/4 [ ] 및 전체 1/5, P2.5/P2.6/#18 영향 READY 보류. 이 검증 기록의 head CI 별도.
 
 2026-12-29 P1.5 #22 Draft 1/5: 원본 Cockpit Engine 입력 reader 로드 실패 시 응답 행의 `pinned/window` 누락을 `None` UNKNOWN으로 정정. 실제 `collect_engine_table` 회귀 포함 로컬 5/5 PASS, 신규 head CI 별도. identity/typed health·metrics/provider 미완료, P2.5/P2.6·P3 영향 READY 보류. [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).

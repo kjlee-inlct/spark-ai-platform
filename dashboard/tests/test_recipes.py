@@ -292,6 +292,11 @@ class Validate(unittest.TestCase):
         for rid in rc.BUILTIN_IDS:
             self.assertEqual(rc.validate(rc.builtin(rid, ASSIGNS, TEMPLATES)), [], rid)
 
+    def test_drafter_integer_flags_reject_boolean(self):
+        for key in ("steps", "draft_tokens"):
+            self.check(lambda r: r["drafter"].update({key: True}),
+                       f"drafter.{key}: integer 1 to 16")
+
     def test_not_a_dict(self):
         self.assertEqual(rc.validate([]), ["recipe must be an object"])
 
@@ -518,6 +523,21 @@ class Presence(unittest.TestCase):
 
 
 class LoadCustom(unittest.TestCase):
+    def test_unreadable_utf8_deep_and_oversize_files_are_isolated(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "invalid-utf8.json").write_bytes(b"\xff")
+            (p / "deep.json").write_text("[" * 2000 + "0" + "]" * 2000)
+            (p / "oversize.json").write_bytes(b" " * (rc.MAX_CUSTOM_BYTES + 1))
+            valid = good()
+            valid["validation"] = {"note": 'an escaped " quote ' + "{" * 70}
+            (p / "good.json").write_text(json.dumps(valid))
+            items = {item["file"]: item for item in rc.load_custom(p)}
+            for name in ("invalid-utf8.json", "deep.json", "oversize.json"):
+                self.assertIsNone(items[name]["recipe"], name)
+                self.assertIn("unreadable JSON", items[name]["errors"][0])
+            self.assertEqual(items["good.json"]["errors"], [])
+
     def test_duplicate_keys_and_nonfinite_numbers_are_unreadable(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)

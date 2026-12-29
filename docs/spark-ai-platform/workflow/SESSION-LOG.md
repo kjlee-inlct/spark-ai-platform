@@ -2,6 +2,8 @@
 
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22: 입력 head c8043a237f4c7237def2455d12fcfbe8c479ae00 CI 52487945996 필수 37/37 SUCCESS. 원본 custom Recipe read 제한/깊이·UTF-8 오류 격리와 drafter bool 거부, 실제 Cockpit 48/48 로컬 PASS. 첫 13건 중 깊이 1 FAIL 후 사전 검사로 정정·재실행 PASS. 새 head CI 대기; 체크 2/3/4 [ ], 1/5, GB10/전체 CPU NOT_RUN.
+
 2026-12-29 P1.5 #22 Engine UNKNOWN 제품 패치 head `3df35d59326c6e969af2f989d0da08c18e35e1d2` [CI 52443532900](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52443532900) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 실제 Cockpit collector 회귀 포함. 체크 2/3/4 [ ] 및 전체 1/5, P2.5/P2.6/#18 영향 READY 보류. 이 검증 기록의 head CI 별도.
 
 
