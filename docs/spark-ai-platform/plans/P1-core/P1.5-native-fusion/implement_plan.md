@@ -40,3 +40,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 숫자 경계 제품 패치 검증
 
 #22 head `54047efc87f030a8df7d0e507aca727e7f87881f`의 [platform-ci 52424568824](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52424568824) 필수 policy 36/36 SUCCESS, 선택 history/probe 2 SKIPPED. 원본 `Validate/LoadCustom` 변경 관련 시험이 필수 Recipe 단계에서 실행됨. 정적 diff 검토에서 원본 float 기본값과 custom error 반환을 유지하고 비유한 수·정수형 flag 분기만 거부함을 확인. 로컬/실기/전체 CPU NOT_RUN. 체크 2의 전체 immutable identity/manifest와 실제 alias 연결은 [ ] 유지, 최종 수용 전 제품 시험·리뷰 지속.
+
+## 체크 2 제품 caller 입력 격리
+
+`dashboard/cockpit.py::recipes_snapshot`에서 유효하지 않은 custom JSON 객체는 `file/errors`만 노출하고 `recipe=None`으로 반환한다. 유효하지 않은 built-in installer/template Recipe도 기존 `rp.validate`로 검사한 뒤 id/lane만 표시하는 invalid 행으로 제한한다. JSON 지수 `1e309` 또는 잘못된 숫자 타입을 UI/응답에서 원본 객체로 재노출하지 않는다. 정상 custom float, built-in 기본값, 기존 `recipeRow` 오류 행을 유지한다. `dashboard/tests/test_cockpit_recipe_snapshot.py::RecipeSnapshot`의 실제 Cockpit 호출 및 `json.dumps(..., allow_nan=False)` 회귀를 기존 필수 원본 Recipe step에 추가. 이번 head CI 별도; 체크 2 identity/manifest/alias 전수 미완료, 전체 1/5 유지.

@@ -1,5 +1,8 @@
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22 체크 2 부분: `recipes_snapshot`의 invalid custom/builtin 응답 경계 수정과 실제 Cockpit caller의 strict JSON 회귀를 추가. 이전 head ff7f2be91d511f0d28d0b140918c133439aac5bc CI 52425081193 필수 36/36 SUCCESS; 이번 head CI 별도. 1/5 Draft, 전체 manifest/actual alias/Engine-Lane 연결 미완료, P9/GB10 NOT_RUN.
+
+
 2026-12-29 P1.5 #22: 숫자 경계 head 54047efc87f030a8df7d0e507aca727e7f87881f [CI 52424568824](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52424568824) 필수 36/36 SUCCESS·선택 2 SKIPPED. 원본 ckpt-fetch/GGUF/PLE read/write 및 subset 범위 확인을 체크 2에 축적. manifest/actual alias 미완료, 1/5 Draft 유지, 문서 head CI 별도. P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 

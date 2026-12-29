@@ -31,3 +31,7 @@
 | `lanes/ple-table.py::snapshot_blob/table_files` `16234899fe8008ae3247b7a9b32acab96e0d6111` | PLE 테이블의 저장소·snapshot·blob symlink scope를 검사하고 index가 지명한 n-gram shard만 반환 | 범위가 PLE 부분 집합이며 shared store의 물리 파일명도 다른 경우가 있다. 단일 모델 전체 manifest로 일반화하지 않음. |
 
 사용할 수 있는 원본 경계는 유지하고, 전체 모델·토크나이저·draft·PLE의 byte 검증 상태와 owner/allow subset/해시 출처를 구분하는 read-only 소비 설계가 필요하다. `ckpt-fetch.py`의 다운로드나 `ple-table.py`의 copy 동작을 read-only Recipe 조회에 끌어오지 않는다. R-03 G7 미해소 범위는 계속 BLOCKED. 숫자 경계 head `54047efc87f030a8df7d0e507aca727e7f87881f` CI 52424568824 필수 36/36 SUCCESS, 선택 2 SKIPPED. 이 증거 기록 head CI는 별도 확인한다.
+
+## Cockpit 제품 소비 경계 추가 정정
+
+`load_custom`의 syntax 실패는 `recipe=None`이었지만, 유효하지 않은 JSON `1e309`는 구문 성공 후 `errors`와 함께 원본 `recipe`를 돌려주었다. 기존 `recipes_snapshot`의 invalid custom 분기는 그 원본을 응답에 넣어 Python 기본 JSON serializer에서 비표준 `Infinity`를 노출할 수 있었다. 원본 Cockpit caller를 EXTEND하여 invalid custom은 파일명/오류만, invalid builtin은 고정 id/lane/builtin과 오류만 반환하도록 한다. 정상 Recipe 경로와 UI의 invalid 표시(`dashboard/static/js/ops.js::recipeRow`)는 유지한다. 제품 시험은 real `recipes_snapshot`을 호출하고 직렬화 `allow_nan=False`와 정상 float를 확인한다. 본격 RC immutable digest/byte receipt 및 실제 alias 부여와는 별개; 체크 2 [ ] 유지. 변경 head CI 확인 필요.

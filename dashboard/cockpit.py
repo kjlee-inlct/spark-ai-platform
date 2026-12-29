@@ -9572,6 +9572,13 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
         reg = registry_snapshot()
 
         def enrich(rec):
+            # Built-ins come from the installer/template too; malformed values are
+            # displayed as errors, never exposed as an invalid JSON number.
+            if rec["builtin"]:
+                errors = rp.validate(rec)
+                if errors:
+                    return {"recipe": {"id": rec["id"], "lane": rec["lane"], "builtin": True},
+                            "errors": errors, "presence": None, "drift": None, "installed": False}
             inst = installed.get(rec["lane"])
             return {"recipe": rec, "presence": recipe_presence(rec, reg),
                     "drift": rp.drift(rec, inst) if inst else None,
@@ -9590,7 +9597,9 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
             if item["recipe"] and not item["errors"]:
                 row.update(enrich(item["recipe"]))
             else:
-                row["recipe"] = item["recipe"]
+                # An invalid file may contain 1e309 (parsed as infinity) or a
+                # malformed structure. The file and errors are enough for the UI.
+                row["recipe"] = None
             custom.append(row)
         data = {"builtin": builtin, "custom": custom, "installed": installed,
                 "custom_dir": str(CONFIG_DIR / "recipes"), "ts": time.time()}

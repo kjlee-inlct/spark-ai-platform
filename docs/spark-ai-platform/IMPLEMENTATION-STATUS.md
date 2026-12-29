@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: 실제 `dashboard/cockpit.py::recipes_snapshot`의 invalid custom/builtin 응답에서 `Infinity`와 불완전 객체 재노출을 방지하고 정상 float·오류 행을 보존하는 관련 시험을 기존 경량 CI step에 추가. 직전 문서 head ff7f2be91d511f0d28d0b140918c133439aac5bc CI 52425081193 필수 36/36 SUCCESS, 선택 2 SKIPPED; 신규 head CI 별도. RC immutable identity/actual alias·EA/LG 미완료, P2.5/P2.6·P3 의존 READY 보류.
+
 2026-12-29 P1.5 #22 Draft 1/5: 숫자 경계 head 54047efc87f030a8df7d0e507aca727e7f87881f CI 52424568824 필수 36/36 SUCCESS, 선택 2 SKIPPED. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md)의 ckpt-fetch/GGUF/PLE source scope 조사: subset/부분 해시·writer 경로를 전체 immutable manifest로 승격 금지. 새 문서 head CI 별도. P1.1 identity·P1.3 실제 alias 미연결, P2.5/P2.6·P3 의존 READY 보류, 로컬/GB10 NOT_RUN.
 
 2026-12-29 P1.5 #22 Draft 1/5: native JSON `1e309` infinity 및 정수 flag 소수 입력이 기존 validator 범위를 통과하던 결함을 원본 `dashboard/recipes.py`에서 정정, 기존 `Validate/LoadCustom` 관련 회귀 추가. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 부분 작업으로 manifest/identity/실제 alias 미연결, 새 head CI 별도 확인. 직전 head a629c464a4960ff357e741b7ebb6e741d97a44b2 CI 52423670418 SUCCESS 36/36. P2.5/P2.6·P3 의존 READY 보류, 로컬/GB10 NOT_RUN.

@@ -1,0 +1,98 @@
+"""Native Cockpit Recipe snapshot: invalid input never becomes a JSON authority."""
+import importlib.util
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+HERE = Path(__file__).resolve()
+DASH = HERE.parents[1]
+REPO = HERE.parents[2]
+ENV_BEFORE = dict(os.environ)
+
+
+class RecipeSnapshot(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="cockpit-recipes-"))
+        (cls.tmp / "config" / "recipes").mkdir(parents=True)
+        (cls.tmp / "config" / "api-key").write_text("test-only\n")
+        os.environ.update(
+            HOME=str(cls.tmp), COCKPIT_DRY_RUN="1",
+            COCKPIT_CONFIG_DIR=str(cls.tmp / "config"), COCKPIT_REPO_DIR=str(REPO),
+            COCKPIT_SYSTEMD_DIR=str(cls.tmp / "units"), COCKPIT_PORT="0",
+            COCKPIT_AGENT_PORT="0", COCKPIT_AUTOHEAL="0",
+        )
+        (cls.tmp / "units").mkdir()
+        sys.path.insert(0, str(DASH))
+        spec = importlib.util.spec_from_file_location("cockpit_recipe_snapshot_under_test",
+                                                       DASH / "cockpit.py")
+        cls.cp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.cp)
+
+    @classmethod
+    def tearDownClass(cls):
+        os.environ.clear()
+        os.environ.update(ENV_BEFORE)
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def setUp(self):
+        self.cp.RECIPES_CACHE.update(ts=0.0, data=None)
+        for path in (self.tmp / "config" / "recipes").glob("*.json"):
+            path.unlink()
+
+    def snapshot(self):
+        with (mock.patch.object(self.cp, "INSTALLED_INVOCATION", {}),
+              mock.patch.object(self.cp, "registry_snapshot",
+                                return_value={"images": [], "models": [], "managed_repos": []}),
+              mock.patch.object(self.cp, "box_info", return_value={"cls": "128"}),
+              mock.patch.object(self.cp, "recipe_presence",
+                                return_value={"image": False, "model": False,
+                                              "drafter": None, "downloading": False})):
+            return self.cp.recipes_snapshot(max_age=0.0)
+
+    def test_invalid_custom_numeric_values_are_errors_not_json_payload(self):
+        rp = self.cp.rp
+        assigns = rp.parse_assignments((REPO / "install.sh").read_text())
+        native = rp.builtin("flash", assigns, rp.load_templates(REPO))
+        native["id"] = "custom-flash"
+        native["serve"]["mem_fraction"] = 0.85
+        folder = self.tmp / "config" / "recipes"
+        (folder / "valid.json").write_text(json.dumps(native))
+        (folder / "overflow.json").write_text(json.dumps(native).replace(
+            '"mem_fraction": 0.85', '"mem_fraction": 1e309'))
+        bad = dict(native)
+        bad["serve"] = {**native["serve"], "context_length": 262144.5}
+        (folder / "fractional.json").write_text(json.dumps(bad))
+        data = self.snapshot()
+        json.dumps(data, allow_nan=False)
+        rows = {r["file"]: r for r in data["custom"]}
+        self.assertEqual(rows["valid.json"]["errors"], [])
+        self.assertEqual(rows["valid.json"]["recipe"]["serve"]["mem_fraction"], 0.85)
+        for name in ("overflow.json", "fractional.json"):
+            self.assertIsNone(rows[name]["recipe"])
+            self.assertTrue(rows[name]["errors"])
+
+    def test_invalid_builtin_is_visible_without_nonfinite_payload(self):
+        original = self.cp.rp.parse_assignments
+        with mock.patch.object(self.cp.rp, "parse_assignments",
+                               side_effect=lambda text: {**original(text),
+                                                         "FLASH_MEM_FRACTION": "nan"}):
+            data = self.snapshot()
+        json.dumps(data, allow_nan=False)
+        invalid = [row for row in data["builtin"] if row.get("errors")]
+        self.assertTrue(invalid)
+        self.assertTrue(any(row["recipe"]["id"] == "flash" for row in invalid))
+        for row in invalid:
+            self.assertEqual(set(row["recipe"]), {"id", "lane", "builtin"})
+            self.assertFalse(row["installed"])
+            self.assertIsNone(row["drift"])
+            self.assertIn("finite number expected", row["errors"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()
