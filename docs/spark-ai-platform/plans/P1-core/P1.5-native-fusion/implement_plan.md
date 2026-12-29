@@ -56,3 +56,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 제출 CI 52437529020 FAIL: 신규 `test_cockpit_code.py`의 줄 연장 백슬래시 중복으로 SyntaxError. 제품 판정 결과 아님; 괄호로 묶은 context manager 구문으로 정정하고 정확한 새 head CI를 다시 확인한다. FAIL 이력 보존.
 
 정정 head `0cb858218e786af6232429b0957fa547de772246` [CI 52437752974](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437752974) 필수 policy 37/37 SUCCESS, 선택 2 SKIPPED. 신규 Engine/Cockpit 단계의 exact image 판정 및 실제 caller 회귀 통과. 기존 FAIL 이력 유지; 체크 3 전체 health/metrics·typed adapter, 체크 2 identity는 미완료. 이 증거 문서 head CI 별도 확인.
+
+## 체크 3 독립 UNKNOWN 응답 정정
+
+[Engine 입력 reader 실패 시 원본 Cockpit 행](CHECK-3-ENGINE-PIN-BOUNDARY.md)을 `pinned/window=None`으로 일관되게 반환하고 실제 `collect_engine_table` 회귀를 필수 경량 단계에 추가했다. 로컬 관련 5/5 PASS, 제출 head CI 별도 확인. Recipe identity 및 health/metrics typed adapter·provider는 미완료; 체크 2/3/4 [ ], 전체 1/5 유지.

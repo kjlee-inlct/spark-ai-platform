@@ -128,6 +128,16 @@ class Fingerprint(unittest.TestCase):
                 row = self.ck.engine_table()[unit.name]
         self.assertIs(row["pinned"], False)
 
+    def test_engine_table_keeps_unknown_rows_when_input_reader_fails(self):
+        from unittest import mock
+        with mock.patch.object(self.ck, "_engine_inputs", side_effect=OSError("unavailable")):
+            table = self.ck.collect_engine_table()["table"]
+        self.assertEqual(set(table), set(self.ck.en.page_table()))
+        for row in table.values():
+            self.assertIsNone(row["pinned"])
+            self.assertIsNone(row["window"])
+        self.assertEqual(table["qwen38-sglang.service"]["label"], "SGLang 1.0.0")
+
     def test_the_page_gets_each_lanes_engine_from_its_collector(self):
         # the page names each lane's engine from engine_table, read every 30 s (the config's copy, read
         # once, missed a lane installed on its own afterwards: code review of v1.45.0)

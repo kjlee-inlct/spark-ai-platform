@@ -19,3 +19,7 @@
 초기 head `d7c2d90fa1214b531be40d8dd2c07bc1e15daf87` [CI 52437529020](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437529020) FAIL: 신규 Cockpit caller 시험의 `with` 줄에 백슬래시가 중복돼 SyntaxError. `runs_pin`의 검증 PASS가 아님. Python 3.12의 괄호 context-manager 구문으로 정정하고 신규 CI 확인 전 체크 3 [ ] 유지.
 
 정정 head `0cb858218e786af6232429b0957fa547de772246` [CI 52437752974](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437752974) 필수 policy 37/37 SUCCESS(신규 Engine/Cockpit 회귀 포함), 선택 2 SKIPPED. 부분 기능의 source 검증만, 실제 Engine/GPU/운영 NOT_RUN. 체크 3 [ ] 유지.
+
+## 원본 Cockpit Engine 입력 reader 실패 경계 (2026-12-29 KST)
+
+`dashboard/cockpit.py::engine_table`의 `_engine_inputs()` 로드가 예외를 내면 원본은 `en.page_table()`을 즉시 반환해 모든 행에서 `pinned/window` 키가 누락됐다. 반면 정상 경로의 미설치·읽기 실패는 두 필드를 `None`으로 반환하고 `collect_engine_table`이 이를 제품 응답으로 보낸다. R-01 원본 `engine_table`을 EXTEND하여 reader 실패 시 각 행에 `pinned=None`, `window=None`을 넣는다. 기존 engine label/pin과 정상 읽기 경로를 유지하며 새 권한/관리자/실행기를 만들지 않는다. 관련 실제 `collect_engine_table` 예외 회귀를 기존 Engine/Cockpit 경량 CI 단계에 추가했다. 로컬 해당 5 methods PASS; 새 head CI 별도 확인, 전체 CPU/실기 NOT_RUN. 이는 UNKNOWN 응답 형식 정정이며 typed health/metrics adapter를 구현한 것이 아니다. 체크 3 [ ], 전체 1/5 유지.

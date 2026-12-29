@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: 입력 head 25ce12c97eb33fd388542b133af97bd35092620a CI 52438256091 37/37 SUCCESS. 원본 `dashboard/cockpit.py::engine_table`의 `_engine_inputs()` 예외 시 행 누락을 UNKNOWN 두 필드로 정정, 실제 `collect_engine_table` 관련 5 methods 로컬 PASS. 기존 경량 CI 단계에 회귀 추가. 새 head CI 대기; 전체 CPU/GB10 NOT_RUN, P1.5 체크 2/3/4 [ ], P2.5/P2.6 및 P3.1 영향 READY 보류.
+
 # Durable session log — 인덱스
 
 2026-12-29 P1.5 #22: 초기 Engine 시험 구문 FAIL CI 52437529020 정정, head 0cb858218e786af6232429b0957fa547de772246 [CI 52437752974](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437752974) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 체크 3 부분 검증, 전체 1/5; 증거 문서 head CI 별도.

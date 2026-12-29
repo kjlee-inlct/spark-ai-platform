@@ -1,3 +1,5 @@
+2026-12-29 P1.5 #22 Draft 1/5: 원본 Cockpit Engine 입력 reader 로드 실패 시 응답 행의 `pinned/window` 누락을 `None` UNKNOWN으로 정정. 실제 `collect_engine_table` 회귀 포함 로컬 5/5 PASS, 신규 head CI 별도. identity/typed health·metrics/provider 미완료, P2.5/P2.6·P3 영향 READY 보류. [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-29 P1.5 #22 Draft 1/5: Engine pin 정정 head 0cb858218e786af6232429b0957fa547de772246 CI 52437752974 필수 37/37 SUCCESS, 선택 2 SKIPPED. 초기 CI 52437529020 시험 구문 FAIL 기록 유지. [원본 Engine/Cockpit 제품 판정](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) 부분 source 검증, identity/provider/typed health·metrics 미완료, P2.5/P2.6·P3 영향 READY 보류. 증거 문서 head CI 별도.
 
 2026-12-29 P1.5 #22: Engine pin 첫 head d7c2d90fa1214b531be40d8dd2c07bc1e15daf87 CI 52437529020 FAIL(신규 Cockpit 시험 SyntaxError). 괄호 context manager로 수정 후 정확 head CI 필요. 1/5, 체크 2/3 미완료, Merge 차단.
@@ -26,7 +28,7 @@
 
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 체크 3/5 진행. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
+최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 #21 MERGED; P1.5 #22 Draft 1/5. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -37,15 +39,17 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
+| P1.5 | IN_PROGRESS 1/5, #22 Draft; identity/typed health·metrics/provider 미완료 | [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) |
 | P2 | DONE 4/4 child source-only SOURCE_VERIFIED + TEST_DEFERRED; PR #17 MERGED; 융합 CHANGE_REQUIRED | [상위](plans/P2-resources/implement_plan.md) |
 | P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
 | P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
 | P2.3 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. | [최종 평가](plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) |
 | P2.4 | DONE 5/5 source-only, PR #17 MERGED/CI SUCCESS; 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN | [최종 평가](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
-| P3/P3.1 | 원격 #18 Draft 1/5, 미통합; actual durable authority BLOCKED, GOV-05 선행 게이트 | [계획](plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md) |
+| P2.5/P2.6 | TODO, P1.5 의존 READY 보류 | [Task](../../task.md) |
+| P3/P3.1 | 원격 #18 Draft 1/5, 미통합; actual durable authority BLOCKED, P1.5/P2.5/P2.6 선행 게이트 | [계획](plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md) |
 | GOV-03 | 정책 DONE, #19 MERGED/CI SUCCESS | [융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md) |
 | GOV-04 | 문서 감사 DONE, #20 MERGED (PR/push CI 36/36) | [감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md) |
-| GOV-05 | IN_PROGRESS 3/5; P1/P2 due CHANGE_REQUIRED·부분 BLOCKED, 9축/정정 책임 판정 미완료 | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
+| GOV-05 | DONE 5/5; #21 MERGED, P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
 | P3.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 

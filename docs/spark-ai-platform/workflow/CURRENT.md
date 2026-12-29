@@ -1,3 +1,7 @@
+# P1.5 Engine 입력 UNKNOWN 응답 정정
+
+2026-12-29 KST: #22 Draft 1/5, 입력 head `25ce12c97eb33fd388542b133af97bd35092620a` [CI 52438256091](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52438256091) 필수 37/37 SUCCESS·선택 2 SKIPPED. 원본 `collect_engine_table`에서 reader 로드 실패 시 `pinned/window` 누락을 UNKNOWN `None`으로 정정하고 로컬 관련 5/5 PASS. [체크 3 근거](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md), 새 head CI 별도 확인. P1.5 체크 2/3/4 미완료, P2.5→P2.6→#18 P3.1 영향 구현 보류.
+
 # P1.5 Engine pin 정정 검증, 체크 2/3 진행
 
 2026-12-29 KST: #22 Draft 1/5. Engine pin 정정 head `0cb858218e786af6232429b0957fa547de772246` [CI 52437752974](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52437752974) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 첫 CI 52437529020 시험 구문 FAIL 및 정정 근거는 [체크 3 부분](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md)에 보존. 새 증거 문서 head CI 별도. 체크 2 immutable identity 및 체크 3 typed adapter/health/metrics, 체크 4 provider/관측 producer 미완료. P2.5→P2.6→#18 P3.1 영향 구현 READY 보류.

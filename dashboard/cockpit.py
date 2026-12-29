@@ -5423,6 +5423,11 @@ def engine_table() -> dict:
     try:
         ei = _engine_inputs()
     except Exception:  # noqa: BLE001
+        # The reader is an observation dependency. Keep the page's row shape
+        # and explicitly report unknown instead of omitting the pin verdict.
+        for row in table.values():
+            row["window"] = None
+            row["pinned"] = None
         return table
     hf = str(Path.home() / ".cache/huggingface")
     for unit, row in table.items():
