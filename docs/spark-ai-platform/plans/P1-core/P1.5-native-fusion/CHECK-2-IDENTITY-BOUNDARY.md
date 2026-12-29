@@ -35,3 +35,5 @@
 ## Cockpit 제품 소비 경계 추가 정정
 
 `load_custom`의 syntax 실패는 `recipe=None`이었지만, 유효하지 않은 JSON `1e309`는 구문 성공 후 `errors`와 함께 원본 `recipe`를 돌려주었다. 기존 `recipes_snapshot`의 invalid custom 분기는 그 원본을 응답에 넣어 Python 기본 JSON serializer에서 비표준 `Infinity`를 노출할 수 있었다. 원본 Cockpit caller를 EXTEND하여 invalid custom은 파일명/오류만, invalid builtin은 고정 id/lane/builtin과 오류만 반환하도록 한다. 정상 Recipe 경로와 UI의 invalid 표시(`dashboard/static/js/ops.js::recipeRow`)는 유지한다. 제품 시험은 real `recipes_snapshot`을 호출하고 직렬화 `allow_nan=False`와 정상 float를 확인한다. 본격 RC immutable digest/byte receipt 및 실제 alias 부여와는 별개; 체크 2 [ ] 유지. 변경 head CI 확인 필요.
+
+Caller patch head `9bac78904d84164bf12e341eeb5a8aef5e41fcff`의 [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) 필수 36/36 SUCCESS, 선택 2 SKIPPED. `RecipeSnapshot` 두 methods가 원본 Recipe 필수 step에 포함되었다. 정상 float 및 invalid custom/builtin의 오류 행과 `allow_nan=False` 직렬화 검사. 실제 모델 artifact byte 시험, GB10/운영 NOT_RUN.

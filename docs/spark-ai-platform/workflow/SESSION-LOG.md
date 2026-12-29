@@ -1,5 +1,8 @@
 # Durable session log — 인덱스
 
+2026-12-29 P1.5 #22: Cockpit 제품 caller head 9bac78904d84164bf12e341eeb5a8aef5e41fcff [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) 필수 36/36 SUCCESS, 선택 2 SKIPPED. 실제 snapshot strict JSON·정상 float 시험 포함. 체크 2와 전체 1/5 유지, manifest/alias/engine health/metrics 미완료. 신규 증거 head CI 별도, P9/GB10 NOT_RUN.
+
+
 2026-12-29 P1.5 #22 체크 2 부분: `recipes_snapshot`의 invalid custom/builtin 응답 경계 수정과 실제 Cockpit caller의 strict JSON 회귀를 추가. 이전 head ff7f2be91d511f0d28d0b140918c133439aac5bc CI 52425081193 필수 36/36 SUCCESS; 이번 head CI 별도. 1/5 Draft, 전체 manifest/actual alias/Engine-Lane 연결 미완료, P9/GB10 NOT_RUN.
 
 

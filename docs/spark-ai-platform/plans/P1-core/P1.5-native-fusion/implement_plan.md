@@ -44,3 +44,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 체크 2 제품 caller 입력 격리
 
 `dashboard/cockpit.py::recipes_snapshot`에서 유효하지 않은 custom JSON 객체는 `file/errors`만 노출하고 `recipe=None`으로 반환한다. 유효하지 않은 built-in installer/template Recipe도 기존 `rp.validate`로 검사한 뒤 id/lane만 표시하는 invalid 행으로 제한한다. JSON 지수 `1e309` 또는 잘못된 숫자 타입을 UI/응답에서 원본 객체로 재노출하지 않는다. 정상 custom float, built-in 기본값, 기존 `recipeRow` 오류 행을 유지한다. `dashboard/tests/test_cockpit_recipe_snapshot.py::RecipeSnapshot`의 실제 Cockpit 호출 및 `json.dumps(..., allow_nan=False)` 회귀를 기존 필수 원본 Recipe step에 추가. 이번 head CI 별도; 체크 2 identity/manifest/alias 전수 미완료, 전체 1/5 유지.
+
+## Cockpit caller 패치 검증 (2026-12-29 KST)
+
+제품 caller head `9bac78904d84164bf12e341eeb5a8aef5e41fcff` [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) policy 36/36 SUCCESS, 선택 2 SKIPPED. 기존 Recipe 필수 step에서 native validator·실제 Cockpit snapshot 회귀를 실행, diff 검토에서 유효 Recipe와 UI 오류 행 처리 보존 및 무효 자료 격리 확인. 새로운 영구 증거 head CI 별도 확인. 체크 2의 immutable manifest/receipt·actual alias는 미완료, P1.5 1/5.

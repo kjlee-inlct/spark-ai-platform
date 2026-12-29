@@ -1,3 +1,7 @@
+# P1.5 체크 2 — Cockpit 제품 caller 검증
+
+2026-12-29 KST: #22 Draft 1/5. 제품 caller head `9bac78904d84164bf12e341eeb5a8aef5e41fcff` [CI 52425859979](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425859979) 필수 36/36 SUCCESS, 선택 2 SKIPPED. 원본 Recipe 숫자 경계 및 Cockpit invalid 응답 격리, 정상 float 회귀. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 전체 artifact manifest/identity/actual alias 미완료. 본 증거 head CI 별도. P2.5→P2.6→#18 P3.1 의존 구현 READY 보류.
+
 # P1.5 체크 2 — Cockpit 제품 오류 행 정정
 
 2026-12-29 KST: #22 Draft 1/5, 이전 문서 head `ff7f2be91d511f0d28d0b140918c133439aac5bc` [CI 52425081193](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52425081193) 필수 36/36 SUCCESS·선택 2 SKIPPED. `recipes_snapshot`의 invalid custom/builtin 응답에서 비유한 원본 필드를 제거하고 실제 Cockpit 호출·strict JSON 회귀를 추가. 이번 head CI 별도 확인. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) identity/manifest/alias 미완료; P2.5/P2.6/#18 P3.1 의존 구현 READY 보류.
