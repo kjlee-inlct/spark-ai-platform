@@ -564,7 +564,12 @@ def engine_load(timeout: float = 3.0):
                 or r["num_running_reqs"] < 0 or r["num_waiting_reqs"] < 0):
             raise ValueError("invalid SGLang request counts")
         running, waiting = r["num_running_reqs"], r["num_waiting_reqs"]
-        total, used = int(r.get("num_total_tokens") or 0), int(r.get("num_used_tokens") or 0)
+        if (type(r.get("num_total_tokens")) is not int
+                or type(r.get("num_used_tokens")) is not int
+                or r["num_total_tokens"] < 0
+                or not 0 <= r["num_used_tokens"] <= r["num_total_tokens"]):
+            raise ValueError("invalid SGLang token counts")
+        total, used = r["num_total_tokens"], r["num_used_tokens"]
         rows.append({"dp_rank": r.get("dp_rank", 0), "num_reqs": running + waiting,
                      "num_waiting_reqs": waiting, "num_tokens": total, "num_used_tokens": used,
                      "num_pending_tokens": total - used})

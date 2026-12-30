@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft: 실제 SGLang `/v1/loads`의 pool 토큰 총량/사용량 경계 정정. HTTP 7종 부정 경로·정상 route 6/6, collector/metrics 187/187·기타 family 53/53·정책/경로 18/18 로컬 PASS, 신규 head CI 별도. 체크 2/3/4 [ ]·P1.5 1/5, P2.5→P2.6→#18 보류. 직전 증거 e7bcd5d135d61eee52d736f861f12245347984fb CI 52758033976 필수 37/37 SUCCESS. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft: 제품 head `ffc55a028f6ce28a4ee0a22db7b9f1686dcef826` [CI 52757359326](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52757359326) 필수 37/37 SUCCESS(원본 Engine/Cockpit 소비 경계 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ], P1.5 1/5 유지.
 
 2026-12-30 P1.5 #22 Draft: R-01 SGLang 실제 `/v1/loads` HTTP 응답의 누락·타입 변환을 UNKNOWN 경계로 전달. Engine route 5/5, Cockpit/metrics 186/186·기타 family 53/53 및 정책/경로 18/18 로컬 PASS; 신규 head CI 별도. 체크 2/3/4 [ ]·1/5 유지, P2.5→P2.6→#18 보류. 직전 증거 head a91b87a94b097bc5c2df2b3ae5e8999af49121f3 CI 52724246567 필수 37/37 SUCCESS. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).

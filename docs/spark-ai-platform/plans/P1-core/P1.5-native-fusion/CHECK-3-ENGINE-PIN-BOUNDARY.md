@@ -59,3 +59,9 @@ R-01 원본 `dashboard/cockpit.py` blob `92fd7bad1c340ef8f7dc9b9e9d88f93c8d4daff
 실제 loopback HTTP fixture로 누락·`null`·문자열·소수·음수·boolean 응답 및 직전 healthy 잔존 거부를 시험했다. Engine route 5/5, Cockpit collector/metrics 186/186, 타 native family/transcribe 53/53, 문서·정책 18/18·인벤토리·diff 로컬 PASS. 원본 Engine 필수 CI 단계에 해당 부정 시험을 추가했다. 신규 head CI 별도, 전체 CPU·GB10·운영 NOT_RUN. 요청 수 타입 정정은 typed adapter/health/metrics의 세대·owner 증거가 아니며 byte manifest와 실제 provider/producer 미완료; 체크 2/3/4 [ ], P1.5 1/5 유지. 직전 증거 head `a91b87a94b097bc5c2df2b3ae5e8999af49121f3` [CI 52724246567](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52724246567) 필수 37/37 SUCCESS·선택 2 SKIPPED.
 
 제품 head `ffc55a028f6ce28a4ee0a22db7b9f1686dcef826` [CI 52757359326](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52757359326) 필수 37/37 SUCCESS(원본 Engine/Cockpit 소비 경계 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ], P1.5 1/5 유지.
+
+## SGLang 현재 load route의 토큰 수 관측 경계 (2026-12-30 KST)
+
+R-01 원본 `dashboard/cockpit.py::engine_load`의 현재 `/v1/loads?include=core` route는 요청 수를 검증한 뒤에도 `num_total_tokens`·`num_used_tokens`를 `int(value or 0)`으로 변환했다. 실제 `collect_engine_fast`/Cockpit UI는 이 행의 `num_pending_tokens=total-used`를 소비한다. 누락·null·문자열·소수·boolean·음수 또는 used>total을 정상 pool로 만들지 않도록 현재 route의 두 토큰 수를 정확한 비음수 정수로 요구하고 사용량 상한을 확인한다. 정상 27B/Flash shape와 404 시 원본 `/get_load` fallback은 그대로 둔다. 실패는 기존 UNKNOWN/healthy false로 격리. R-02/R-03 코드 포팅 없음, G7 차단 유지. R-01 실제 caller EXTEND이며 새로운 실행 권한 없음.
+
+Loopback HTTP의 부정 응답 7종 및 정상 route 회귀 6/6, Cockpit/metrics 187/187, 기타 native family 53/53, 정책/경로 18/18·인벤토리·diff 로컬 PASS. 부정 경로를 필수 Engine CI 단계에 추가. 신규 head CI 별도, 전체 CPU·GB10·운영 NOT_RUN. byte owner/manifest, typed adapter 및 실제 provider/producer가 없으므로 체크 2/3/4 [ ]·P1.5 1/5 유지. 직전 증거 head `e7bcd5d135d61eee52d736f861f12245347984fb` [CI 52758033976](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52758033976) 필수 37/37 SUCCESS·선택 2 SKIPPED.

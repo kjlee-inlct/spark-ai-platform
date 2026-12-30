@@ -1,3 +1,7 @@
+# P1.5 SGLang 토큰 용량 현재 route 경계
+
+2026-12-30 KST #22 Draft 1/5: R-01 실제 `/v1/loads`의 토큰 총량/사용량 누락·무효·used>total을 UNKNOWN으로 격리. Cockpit/metrics 187/187, 기타 family 53/53·정책/경로 18/18 로컬 PASS, 신규 head CI 별도. 체크 2/3/4 [ ], P2.5→P2.6→#18 보류. 직전 증거 head e7bcd5d135d61eee52d736f861f12245347984fb [CI 52758033976](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52758033976) 필수 37/37 SUCCESS. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft: 제품 head `ffc55a028f6ce28a4ee0a22db7b9f1686dcef826` [CI 52757359326](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52757359326) 필수 37/37 SUCCESS(원본 Engine/Cockpit 소비 경계 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ], P1.5 1/5 유지.
 
 # P1.5 SGLang 현재 load route 요청 수 경계

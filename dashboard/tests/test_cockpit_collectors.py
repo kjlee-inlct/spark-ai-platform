@@ -1818,6 +1818,33 @@ class TheEngineIsAskedItsCurrentRoutes(Base):
             self.cp.HEALTH.clear()
             self.cp.HEALTH.update(previous)
 
+    def test_the_current_route_rejects_untrusted_token_capacity(self):
+        row = {"dp_rank": 0, "num_running_reqs": 1, "num_waiting_reqs": 0,
+               "num_total_tokens": 500, "num_used_tokens": 400}
+        self.engine({"/v1/loads?include=core"}, load_reply={"loads": [row]})
+        previous = dict(self.cp.HEALTH)
+        try:
+            for patch in ({"drop": "num_total_tokens"}, {"num_used_tokens": None},
+                          {"num_total_tokens": "500"}, {"num_used_tokens": 0.5},
+                          {"num_total_tokens": False}, {"num_total_tokens": -1},
+                          {"num_used_tokens": 501}):
+                with self.subTest(patch=patch):
+                    sample = dict(row, **{k: v for k, v in patch.items() if k != "drop"})
+                    if "drop" in patch:
+                        sample.pop(patch["drop"])
+                    row.clear()
+                    row.update(sample)
+                    self.cp.HEALTH.update(ok=True, ts=time.time())
+                    out = self.cp.collect_engine_fast()
+                    self.assertIsNone(out["load"])
+                    self.assertFalse(out["healthy"])
+                    row.clear()
+                    row.update({"dp_rank": 0, "num_running_reqs": 1, "num_waiting_reqs": 0,
+                                "num_total_tokens": 500, "num_used_tokens": 400})
+        finally:
+            self.cp.HEALTH.clear()
+            self.cp.HEALTH.update(previous)
+
     def test_a_port_with_no_engine_is_asked_the_new_route_again(self):
         self.engine({"/get_load"})
         self.cp.engine_load()
