@@ -102,6 +102,38 @@ class Fetch(unittest.TestCase):
             "--model-path MiniMaxAI/MiniMax-H3 --model-variant fl2va\n")
         self.assertEqual(self.targets()["video"]["state"], "complete")
 
+    def test_selected_weight_link_outside_cache_is_unknown(self):
+        model = "RadixArk/Qwen3.8-27B-NVFP4"
+        rev = self.pins["STOCK_REV"]
+        self.snap(model, rev)
+        snap = self.hub / "models--RadixArk--Qwen3.8-27B-NVFP4" / "snapshots" / rev
+        outside = self.tmp / "foreign.safetensors"
+        outside.write_text("w")
+        (snap / "1.safetensors").unlink()
+        (snap / "1.safetensors").symlink_to(outside)
+        self.assertTrue(self.cp.rg.snapshot_complete(snap), "presence cannot prove link scope")
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
+        self.assertEqual(self.targets()["stock"]["state"], "unknown")
+
+    def test_unselected_video_partition_does_not_change_selected_scope(self):
+        model = "MiniMaxAI/MiniMax-H3"
+        rev = self.pins["VIDEO_MODEL_PIN_REV"]
+        self.snap(model, rev, part="FL2VA/transformer")
+        self.snap(model, rev, part="Ref2VA/transformer")
+        snap = self.hub / "models--MiniMaxAI--MiniMax-H3" / "snapshots" / rev
+        (snap / "model_index.json").write_text("{}")
+        outside = self.tmp / "foreign.safetensors"
+        outside.write_text("w")
+        foreign = snap / "Ref2VA/transformer/1.safetensors"
+        foreign.unlink()
+        foreign.symlink_to(outside)
+        allow = ["FL2VA/*", "model_index.json"]
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model, allow), ("complete", snap))
+        selected = snap / "FL2VA/transformer/1.safetensors"
+        selected.unlink()
+        selected.symlink_to(outside)
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model, allow), ("unknown", None))
+
     def test_invalid_named_ref_is_unknown_not_missing_or_pinned(self):
         model = "MiniMaxAI/MiniMax-H3"
         rev = self.pins["VIDEO_MODEL_PIN_REV"]

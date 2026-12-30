@@ -5269,6 +5269,8 @@ def served_snapshot(text: str, model: str, allow=None, rev: str | None = None):
         if snap.is_dir():
             where = snap
             if rg.snapshot_complete(snap, allow):
+                if not rg.weight_links_scoped(snap, allow):
+                    return "unknown", None
                 return "complete", snap
             state = "incomplete"
     return state, where

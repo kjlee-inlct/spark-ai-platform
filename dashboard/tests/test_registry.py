@@ -364,6 +364,16 @@ class WhatARevisionTakes(unittest.TestCase):
         self.assertTrue(m["revisions"][0]["weight_link_scope_complete"])
         self.assertTrue(m["revisions"][0]["complete"])
 
+    def test_weight_link_scope_accepts_whole_repository_relocation(self):
+        moved_hub = self.root / "other-disk"
+        moved_hub.mkdir()
+        moved = fake_repo(moved_hub, {"a" * 40: {"w.safetensors": b"x"}})
+        logical = self.root / moved.name
+        logical.symlink_to(moved, target_is_directory=True)
+        (model,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(model["revisions"][0]["weight_link_scope_complete"])
+        self.assertTrue(rg.weight_links_scoped(logical / "snapshots" / ("a" * 40)))
+
     def test_two_files_on_one_blob_take_it_once(self):
         import os
         repo = fake_repo(self.root, {"a" * 40: {"part1.safetensors": b"x" * 100, "config.json": b"{}"}})

@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: Cockpit 선택 snapshot의 외부 weight/index 링크를 UNKNOWN으로 격리, 미선택 비디오 파티션·repo relocation 유지. Registry/Fetch 94/94 로컬 PASS, 새 CI 대기. byte owner/manifest·typed adapter·actual provider 미완료, 체크 2/3/4 [ ]. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft 1/5: 후속 제품 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 실제 vLLM load gauge 누락은 UNKNOWN; typed adapter/byte owner/provider 미완료, 체크 2/3/4 [ ], 증거 head CI 별도.
 
 2026-12-30 P1.5 #22 Draft 1/5: 제품 head `ebf020f26b0562f8277c9a80b30514b23c51dce8` CI 52626871768 필수 37/37 SUCCESS·선택 2 SKIPPED. 실제 vLLM load의 필수 gauge 누락을 UNKNOWN으로 전달하는 후속 원본 호출자 변경, 로컬 Engine/Cockpit 8/8·Kolibri/Nemotron 30/30 PASS, 신규 head CI 별도. [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md). 체크 2/3/4 [ ].

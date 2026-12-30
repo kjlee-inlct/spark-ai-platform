@@ -95,4 +95,8 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 
 첫 제품 head `ebf020f26b0562f8277c9a80b30514b23c51dce8` [CI 52626871768](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52626871768) 필수 37/37 SUCCESS·선택 2 SKIPPED. 후속 원본 load 경로의 누락 gauge를 `require_load`로 거부하고, 기존 부분 parser 소비·정상 fixture 보존. Engine/Cockpit 8/8·Kolibri/Nemotron 30/30 로컬 PASS, 신규 head CI 별도. 체크 3 [ ]·전체 1/5 유지.
 
+## 체크 2 실제 선택 snapshot 판정 부분 정정
+
+[원본 Registry와 Cockpit 경계](CHECK-2-IDENTITY-BOUNDARY.md): `served_snapshot`의 독립 완료 경로에도 선택된 weight/index symlink의 자기 blob 경유 검사를 적용한다. 선택하지 않은 비디오 파티션과 전체 저장소 relocation은 기존 유효 경로로 보존. Registry/Fetch 관련 94/94 로컬 PASS, 정책·경로·인벤토리 PASS, 신규 head CI 별도. 이 판정은 bytes/owner/manifest 증명이 아니므로 체크 2/3/4 [ ], 전체 1/5 및 P2.5→P2.6→#18 영향 보류.
+
 후속 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 문서 head CI 별도. actual byte/owner/alias 및 typed adapter/health·metrics 전체 수용 미달, P2.5→P2.6→#18 영향 구현 보류.

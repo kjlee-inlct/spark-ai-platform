@@ -460,10 +460,40 @@ def _weight_link_scoped(link: Path, repo: Path) -> bool:
         if own.is_symlink() or hop is None or Path(hop).parent != own:
             return False
         real = Path(hop).resolve(strict=True)
-        shared = repo.parent / "blobs"
-        return real.parent == own or real.parent.parent == shared
+        # An entire repository may be a link to another disk. The first hop
+        # remains the cache's own logical blob, while its final path moves.
+        own_real = repo.resolve(strict=True) / "blobs"
+        shared = (repo.parent / "blobs").resolve()
+        return real.parent == own_real or real.parent.parent == shared
     except (OSError, RuntimeError):
         return False
+
+
+def weight_links_scoped(snap: Path, allow=None) -> bool:
+    """Read-only weight/index link scope for a selected native snapshot.
+
+    Presence, ownership and byte verification remain separate. A partial walk
+    cannot certify scope; a caller should report UNKNOWN rather than complete.
+    """
+    if snap.is_symlink() or not snap.is_dir():
+        return False
+    observed = True
+
+    def missed(_error):
+        nonlocal observed
+        observed = False
+
+    for base, dirs, files in os.walk(snap, onerror=missed):
+        if any((Path(base) / name).is_symlink() for name in dirs):
+            return False
+        for name in files:
+            if not name.endswith((".safetensors", ".gguf", ".safetensors.index.json")):
+                continue
+            entry = Path(base) / name
+            if (allowed(entry.relative_to(snap).as_posix(), allow) and entry.is_symlink()
+                    and not _weight_link_scoped(entry, snap.parent.parent)):
+                return False
+    return observed
 
 
 def _entries(folder: Path) -> list[Path]:

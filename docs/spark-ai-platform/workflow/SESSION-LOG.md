@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: 실제 served_snapshot의 외부 weight/index symlink 완료 오판을 UNKNOWN으로 정정. 선택 파티션·전체 repo relocation 회귀 및 Registry/Fetch 94/94, 정책/경로/인벤토리 PASS. 새 head CI 확인 필요; byte owner/manifest·typed adapter/actual alias 미완료. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-30 P1.5 #22: 후속 제품 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 증거 head CI 별도, 체크 2/3/4 [ ]·1/5. GPU/운영 NOT_RUN.
 
 2026-12-30 P1.5 #22: 제품 head `ebf020f26b0562f8277c9a80b30514b23c51dce8` [CI 52626871768](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52626871768) 필수 37/37 SUCCESS, 선택 2 SKIPPED. 이후 R-01 vLLM load의 필수 gauge 누락을 UNKNOWN으로 격리, 관련 8/8·30/30 로컬 PASS, 새 head CI 대기. 체크 2/3/4 [ ]·1/5, GPU/운영 NOT_RUN.
