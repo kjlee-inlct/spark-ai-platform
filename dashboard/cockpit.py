@@ -6015,6 +6015,9 @@ def _read_once() -> dict:
         why.setdefault(rg.PIN_MODELS[var], []).append(f"{var} not found")
     files = {t: (rg.pinned_paths(texts.get(script, ""), prefix) if isinstance(prefix, str)
                  else rg.pinned_files(texts.get(script, ""), prefix)) for t, (script, prefix) in TARGET_FILES.items()}
+    declared = {t: rg.declared_file_pins(texts.get(script, ""),
+                 tuple(f"{prefix}{i}" for i in range(1, len(files[t]) + 1)) if isinstance(prefix, str) else prefix)
+                for t, (script, prefix) in TARGET_FILES.items()}
     for t, paths in files.items():
         # every file of a target pinned by its own variables found too (pinned_files leaves one not found out)
         named = TARGET_FILES[t][1]
@@ -6023,10 +6026,12 @@ def _read_once() -> dict:
             missed.append(said)
             why.setdefault(rg.PIN_MODELS[TARGET_PIN[t]], []).append(said)
             targets.add(t)
+            declared[t] = []
     if not rg.VIDEO_ALLOW_RE.search(texts.get("switch-model.sh", "")):
         missed.append("the video lane's patterns not found in switch-model.sh")
         targets.add("video")
-    return {"pins": pins, "texts": texts, "files": files, "missed": missed, "why": why, "targets": targets,
+    return {"pins": pins, "texts": texts, "files": files, "declared": declared,
+            "missed": missed, "why": why, "targets": targets,
             "pins_lost": bool(lost) or unread}
 
 
@@ -9844,11 +9849,13 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
             allow = rg.video_allow(switch_text, variant or "fl2va") if t == "video" else (
                 rg.image_h3_allow(read["texts"].get("lanes/install-image-h3.sh", "")) if t == "image-h3" else None)
             files = read["files"].get(t)
+            expected = read.get("declared", {}).get(t, [])
             dvar = TARGET_DRAFT_PIN.get(t)
             if not rev or (dvar and not pins.get(dvar)) or t in read["targets"]:
                 # its pin, its draft's, the parts its installer pins or the video lane's patterns, not read: not
                 # "absent", which offers a Download of what may be on the disk
                 targets.append({"target": t, "repo": repo, "rev": rev, "state": "unknown",
+                                "declared_artifacts": expected, "bytes_verified": False,
                                 "installed": target_unit(t).exists()})
                 continue
             state = ckpt_state(t, repo, rev, files or allow, files)
@@ -9867,6 +9874,7 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                 elif not (t == "image-h3" and dstate == "complete"):
                     state = state if state == dstate or (files is not None and state == "absent") else "incomplete"
             targets.append({"target": t, "repo": repo, "rev": rev, "state": state,
+                            "declared_artifacts": expected, "bytes_verified": False,
                             "installed": target_unit(t).exists()})
         data = {"pins": pins, "managed_repos": sorted(set(rg.PIN_MODELS.values())), "caches": caches,
                 "targets": targets,

@@ -138,3 +138,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 [원본 Registry 및 실제 Cockpit caller](CHECK-2-IDENTITY-BOUNDARY.md): 외부 index symlink는 JSON 파싱 전에 범위 밖으로 격리. Registry/Fetch 98/98, 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte owner/manifest·typed adapter·실제 provider/producer 미완료이므로 체크 2/3/4 [ ]·1/5 유지.
 
 제품 head `8d8bb6b568f22f59847dab09505ffbe0ad8f95f3` [CI 52775897456](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52775897456) 필수 37/37 SUCCESS(Registry 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
+
+## 체크 2 원본 GGUF pin 선언의 조회 연결
+
+[선택 installer 선언 및 실제 Registry caller](CHECK-2-IDENTITY-BOUNDARY.md): 세 GGUF target의 SHA256/크기 기대값만 `declared_artifacts`, `bytes_verified=False`로 노출. Registry/Fetch/transcribe 120/120, 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte owner/실제 검증·전체 manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]·P1.5 1/5 유지.

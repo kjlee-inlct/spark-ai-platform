@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft: R-01 installer 선택 GGUF 기대 pin을 실제 Registry target 조회에 미검증 상태로 연결. 첫 transcribe fixture 단독 ERROR는 실제 Registry Fetch fixture로 이동 후 3/3 PASS; 관련 120/120, 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. 체크 2/3/4 [ ]·1/5, P2.5→P2.6→#18 보류. 직전 증거 cc27b897bba949b950c6295465888977c2e83bf3 CI 52776638738 필수 37/37 SUCCESS. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft: 제품 head `8d8bb6b568f22f59847dab09505ffbe0ad8f95f3` [CI 52775897456](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52775897456) 필수 37/37 SUCCESS(Registry 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
 
 2026-12-30 P1.5 #22 Draft: 선택 외부 index symlink의 JSON 사전 읽기 차단, 원본 Registry/실제 Cockpit 소비를 함께 정정. Spy 2/2·Registry/Fetch 98/98·정책/경로 18/18 로컬 PASS, 신규 head CI 별도. 체크 2/3/4 [ ]·1/5, P2.5→P2.6→#18 보류. 직전 증거 a2dc7492c275373571f5378c9606a4b14a5c7081 CI 52769495323 필수 37/37 SUCCESS. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

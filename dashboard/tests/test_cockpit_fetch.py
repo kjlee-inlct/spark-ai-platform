@@ -81,6 +81,13 @@ class Fetch(unittest.TestCase):
     def test_every_switch_target_is_listed_once(self):
         self.assertEqual(sorted(self.targets()), sorted(self.cp.ACTIONS["switch"]["params"]["target"]))
 
+    def test_transcribe_declares_expected_bytes_without_claiming_verified_artifacts(self):
+        row = self.targets()["transcribe"]
+        declared = self.cp._read_once()["declared"]["transcribe"]
+        self.assertEqual(row["declared_artifacts"], declared)
+        self.assertEqual(len(declared), 2)
+        self.assertIs(row["bytes_verified"], False)
+
     def test_whole_begun_or_absent_and_whether_its_lane_is_installed(self):
         self.snap("RadixArk/Qwen3.8-27B-NVFP4", self.pins["STOCK_REV"])
         self.snap("Aleph-Alpha/Kolibri-1", self.pins["KOLIBRI_FP8_REV"], whole=False)

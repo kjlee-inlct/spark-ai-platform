@@ -259,6 +259,9 @@ class ItsUnit(Base):
         read = self.ck._read_once()
         self.assertEqual(read["files"]["transcribe"], FILES)
         self.assertNotIn("transcribe", read["targets"])
+        declared = read["declared"]["transcribe"]
+        self.assertEqual([item["path"] for item in declared], FILES)
+        self.assertTrue(all(len(item["sha256"]) == 64 and item["size_bytes"] > 0 for item in declared))
 
     def test_it_is_prepared_once_the_image_its_unit_names_is_here(self):
         img = "ghcr.io/ggml-org/llama.cpp@sha256:" + "0" * 64

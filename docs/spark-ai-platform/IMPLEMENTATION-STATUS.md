@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft 1/5: 원본 선택 GGUF installer 기대 SHA256/크기 선언을 실제 Registry target에 미검증으로 연결. 관련 120/120·정책/경로 18/18 로컬 PASS, 신규 head CI 별도. 실제 byte/owner/전체 manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. 직전 증거 cc27b897bba949b950c6295465888977c2e83bf3 CI 52776638738 필수 37/37 SUCCESS. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft: 제품 head `8d8bb6b568f22f59847dab09505ffbe0ad8f95f3` [CI 52775897456](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52775897456) 필수 37/37 SUCCESS(Registry 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
 
 2026-12-30 P1.5 #22 Draft 1/5: 외부 index 링크를 읽기 전에 R-01 Cockpit/Registry에서 범위 밖으로 격리. Registry/Fetch 98/98 및 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. 직전 증거 a2dc7492c275373571f5378c9606a4b14a5c7081 CI 52769495323 필수 37/37 SUCCESS. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

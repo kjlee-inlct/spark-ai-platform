@@ -38,6 +38,17 @@ class DockerImages(unittest.TestCase):
         self.assertEqual([r["ref"] for r in rows], [digest])
         self.assertTrue(rows[0]["engine"])
 
+    def test_installer_file_pins_are_declarations_not_byte_evidence(self):
+        sha = "a" * 64
+        text = f'FILE="model.gguf={sha}:123"\nPROJECTOR="mmproj.gguf={sha}:4"\n'
+        self.assertEqual(rg.declared_file_pins(text, ("FILE", "PROJECTOR")), [
+            {"path": "model.gguf", "sha256": sha, "size_bytes": 123},
+            {"path": "mmproj.gguf", "sha256": sha, "size_bytes": 4}])
+        for bad in (text.replace(":123", ":0"), text + f'FILE="model.gguf={sha}:123"\n',
+                    text.replace("PROJECTOR", "MISSING"), text.replace("model.gguf", "../model.gguf")):
+            with self.subTest(bad=bad):
+                self.assertEqual(rg.declared_file_pins(bad, ("FILE", "PROJECTOR")), [])
+
     def test_untagged_and_undigested_rows_are_dropped(self):
         rows = rg.parse_docker_images([
             "<none>:<none> 30.3GB aaaaaaaaaaaa",          # untagged, tag pass

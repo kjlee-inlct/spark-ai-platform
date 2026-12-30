@@ -307,6 +307,28 @@ def pinned_files(installer_text: str, names) -> list[str]:
     return out
 
 
+def declared_file_pins(installer_text: str, names) -> list[dict]:
+    """Expected bytes from exact installer variables, never observed bytes.
+
+    A missing or malformed declaration returns no partial manifest. The
+    caller keeps its existing UNKNOWN target boundary for absent paths.
+    """
+    out = []
+    for name in names:
+        matches = re.findall(rf'^{re.escape(name)}="([^"=]+)=([0-9a-f]{{64}}):([0-9]{{1,20}})"$',
+                             installer_text or "", re.M)
+        if len(matches) != 1:
+            return []
+        path, sha, size = matches[0]
+        n = int(size)
+        if not path or path.startswith("/") or "\\" in path or "\x00" in path \
+                or any(part in ("", ".", "..") for part in path.split("/")) \
+                or n <= 0 or n > (1 << 63) - 1:
+            return []
+        out.append({"path": path, "sha256": sha, "size_bytes": n})
+    return out if len({item["path"] for item in out}) == len(out) else []
+
+
 VIDEO_ALLOW_RE = re.compile(r'if \[ "\$VID_VARIANT" = "fl2va" \]; then VID_ALLOW="([^"]+)"\s*else VID_ALLOW="([^"]+)"')
 
 
