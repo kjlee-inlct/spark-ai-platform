@@ -100,6 +100,7 @@ jobs:
             dashboard.tests.test_cockpit_fetch.Fetch.test_index_named_nonstandard_shard_link_outside_cache_is_unknown \
             dashboard.tests.test_cockpit_fetch.Fetch.test_outside_index_is_rejected_before_its_json_is_read \
             dashboard.tests.test_cockpit_fetch.Fetch.test_transcribe_declares_expected_bytes_without_claiming_verified_artifacts \
+            dashboard.tests.test_cockpit_fetch.Fetch.test_ambiguous_installer_pin_keeps_the_actual_target_unknown \
             dashboard.tests.test_cockpit_fetch.Fetch.test_unselected_video_partition_does_not_change_selected_scope -q
       - name: 원본 공통 디스크 가용량 및 준비 경계 회귀시험
         run: |

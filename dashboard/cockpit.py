@@ -6021,8 +6021,11 @@ def _read_once() -> dict:
     for t, paths in files.items():
         # every file of a target pinned by its own variables found too (pinned_files leaves one not found out)
         named = TARGET_FILES[t][1]
-        if not (paths and rg.splits_whole(paths)) or (not isinstance(named, str) and len(paths) != len(named)):
-            said = f"{t}'s parts not all found in {TARGET_FILES[t][0]}"
+        if (not (paths and rg.splits_whole(paths))
+                or (not isinstance(named, str) and len(paths) != len(named))
+                or len(declared[t]) != len(paths)
+                or any(pin["path"] != path for pin, path in zip(declared[t], paths))):
+            said = f"{t}'s parts or declarations not all found in {TARGET_FILES[t][0]}"
             missed.append(said)
             why.setdefault(rg.PIN_MODELS[TARGET_PIN[t]], []).append(said)
             targets.add(t)

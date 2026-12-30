@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft: 입력 `0383480b70326b2851d25d962f6043041516e2d7` CI 52851470609 필수 37/37 SUCCESS. Registry reader 정정만으로 실제 Cockpit target이 UNKNOWN이 되지 않는 누락 발견, 선택 선언/경로 불일치를 `missed/targets`로 전파하고 실제 target 회귀를 필수 Registry CI에 추가. 관련 100/100·정책 10/10·경로 8/8 로컬 PASS, 새 head CI 전. byte identity/owner·typed adapter/provider 미완료, 체크 2/3/4 [ ]·1/5. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-31 P1.5 #22 Draft: 제품 head `ec6cf02cec0ec5b65c8ad3cdf2003caac9d60d5e` CI 52850742320 필수 37/37 SUCCESS·선택 2 SKIPPED. 선택 GGUF 변수의 무효 재할당 충돌을 원본 Registry reader/부정 회귀로 정정. 관련 로컬 99/99·정책 10/10·경로 8/8 PASS, 전체 CPU·GB10 NOT_RUN. 체크 2/3/4 [ ]·1/5, 전체 byte identity/owner·typed adapter/provider 미완료. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-31 P1.5 #22 Draft: 제품 head `6f3c750daf2e0fe4198c9668239ef1c3d4975790` [CI 52792448828](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52792448828) 필수 37/37 SUCCESS(Registry 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.

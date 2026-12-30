@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft 1/5: 무효 선택 GGUF 선언의 첫 유효 경로 사용을 실제 Cockpit target에서 `unknown`으로 정정, 로컬 관련 100/100·정책 10/10·경로 8/8 PASS. 새 head CI 확인 전, byte/owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-31 P1.5 #22 Draft 1/5: 선택 GGUF installer 선언의 무효 재할당 충돌을 Registry reader에서 격리하고 부정 회귀 추가. 제품 `ec6cf02cec0ec5b65c8ad3cdf2003caac9d60d5e` CI 52850742320 필수 37/37 SUCCESS·선택 2 SKIPPED; byte/owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-31 P1.5 #22 Draft: 제품 head `6f3c750daf2e0fe4198c9668239ef1c3d4975790` [CI 52792448828](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52792448828) 필수 37/37 SUCCESS(Registry 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.

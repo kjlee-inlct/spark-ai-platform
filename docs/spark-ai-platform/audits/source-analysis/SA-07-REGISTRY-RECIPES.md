@@ -2,6 +2,8 @@
 
 ## 2026-12-31 P1.5 — 선택 GGUF 선언 충돌 (범위 한정 SOURCE_REVIEWED)
 
+후속 입력 #22 `0383480b70326b2851d25d962f6043041516e2d7`: `dashboard/cockpit.py::_read_once` L6015–6038에서 `pinned_paths/pinned_files`의 첫 유효 경로와 `declared_file_pins`의 빈 선언이 불일치해도 target을 UNKNOWN에 넣지 않는 실제 caller 누락을 확인했다. 선택 target만 선언 개수/경로 일치 여부를 검사하여 `missed/why/targets`로 격리하고 실제 `registry_snapshot`에서 `unknown`을 검증한다. 읽기 전용, 원본 fetch·기본 target 불변; 전체 byte/owner identity 미인증. [체크 2 근거](../../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 입력 #22 `65f2aae8c42f75ccd78d89439411a457536884de`, `dashboard/registry.py` blob `224501a51c6addeab30a0b71f900001107ea1353` L307–332의 `declared_file_pins`와 `dashboard/cockpit.py` blob `f9b0d69b34b334c221e692152d7256bae643b641` L6000–6065/9840–9880을 재검토했다. `_read_once`가 installer text의 선택 GGUF 선언을 target별로 만들고, `registry_snapshot`이 `declared_artifacts`/`bytes_verified=False`로 조회한다. 기존 정규식은 유효 형식만 세어 같은 변수에 무효 재할당이 있으면 첫 유효 pin을 선언으로 오인할 수 있다. `registry.py`의 기존 순수 reader만 확장해 모든 단순 할당 수를 먼저 확인한다. 입력 충돌은 빈 선언, 정상 단일 할당은 기존 출력. 파일 내용·소유자·alias는 읽거나 인증하지 않는다. [체크 2 상세·시험](../../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 이전 역사적 blob/판정은 아래 그대로 보존한다.
 
 상태: REVIEWED (P0.6-2 Registry·Recipe identity/설정/관측 경계) / SOURCE_ONLY. 관련 Task: P0.2, P0.6, P5.

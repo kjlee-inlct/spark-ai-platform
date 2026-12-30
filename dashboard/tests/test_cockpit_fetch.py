@@ -88,6 +88,26 @@ class Fetch(unittest.TestCase):
         self.assertEqual(len(declared), 2)
         self.assertIs(row["bytes_verified"], False)
 
+    def test_ambiguous_installer_pin_keeps_the_actual_target_unknown(self):
+        original = Path.read_text
+
+        def altered(path, *args, **kwargs):
+            text = original(path, *args, **kwargs)
+            if path == REPO / "lanes/install-transcribe.sh":
+                return text + '\nTRANSCRIBE_FILE="reassigned.gguf=bad"\n'
+            return text
+
+        with patch.object(Path, "read_text", altered):
+            read = self.cp._read_once()
+        self.assertEqual(read["declared"]["transcribe"], [])
+        self.assertIn("transcribe", read["targets"])
+        self.assertNotIn("flash-unsloth", read["targets"])
+        with patch.object(self.cp, "read_pins", return_value=read):
+            row = self.targets()["transcribe"]
+        self.assertEqual(row["state"], "unknown")
+        self.assertEqual(row["declared_artifacts"], [])
+        self.assertIs(row["bytes_verified"], False)
+
     def test_whole_begun_or_absent_and_whether_its_lane_is_installed(self):
         self.snap("RadixArk/Qwen3.8-27B-NVFP4", self.pins["STOCK_REV"])
         self.snap("Aleph-Alpha/Kolibri-1", self.pins["KOLIBRI_FP8_REV"], whole=False)

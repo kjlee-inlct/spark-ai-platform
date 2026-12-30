@@ -148,3 +148,5 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 체크 2 진행 — GGUF 선언 재할당 충돌
 
 기존 `declared_file_pins`는 무효 재할당을 세지 않아 이전 유효 SHA/크기를 기대 선언으로 노출할 수 있었다. 원본 Registry reader의 단순 할당 개수를 먼저 확인하는 작은 정정과 앞·뒤/들여쓴 무효 재할당 회귀를 [체크 2](CHECK-2-IDENTITY-BOUNDARY.md)에 기록했다. 선택 선언만의 정정이며 전체 byte manifest/owner와 실제 alias·typed adapter는 미완료. 체크 2/3/4 [ ], P1.5 1/5 Draft 및 P2.5→P2.6→#18 영향 보류. 제품 head `ec6cf02cec0ec5b65c8ad3cdf2003caac9d60d5e` CI 52850742320 필수 37/37 SUCCESS·선택 2 SKIPPED; 본 근거 head CI 별도 확인.
+
+후속 제품 caller 검토에서 `declared=[]`이어도 `pinned_files`의 첫 유효 경로로 target 상태가 진행함을 확인했다. 선택 선언·경로 불일치를 기존 `_read_once`의 `missed/why/targets`에 전파하고 실제 Registry 응답 UNKNOWN을 기존 필수 시험에 추가했다. [체크 2 후속](CHECK-2-IDENTITY-BOUNDARY.md); 관련 로컬 100/100·정책 10/10·경로 8/8 PASS, 신규 head CI 확인 전. 체크 2/3/4 [ ]·1/5 및 의존 보류 유지.

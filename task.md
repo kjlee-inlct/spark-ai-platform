@@ -40,7 +40,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
-P1.5 체크 2 진행(2026-12-31): 선택 GGUF 변수에 무효 재할당이 있으면 앞선 유효 기대 pin을 노출하지 않도록 원본 reader/회귀 정정. 제품 `ec6cf02cec0ec5b65c8ad3cdf2003caac9d60d5e` CI 52850742320 필수 37/37 SUCCESS. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 전체 byte manifest/owner 및 체크 2/3/4 [ ]·1/5 유지.
+P1.5 체크 2 진행(2026-12-31): 선택 GGUF 무효 재할당은 기대 pin뿐 아니라 실제 Cockpit target 상태에서도 UNKNOWN으로 격리. 입력 제품 `ec6cf02cec0ec5b65c8ad3cdf2003caac9d60d5e` CI 52850742320 필수 37/37 SUCCESS, 후속 제품 head CI 확인 전. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 전체 byte manifest/owner 및 체크 2/3/4 [ ]·1/5 유지.
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
