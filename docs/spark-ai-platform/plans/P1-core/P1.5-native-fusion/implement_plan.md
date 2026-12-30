@@ -144,3 +144,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 [선택 installer 선언 및 실제 Registry caller](CHECK-2-IDENTITY-BOUNDARY.md): 세 GGUF target의 SHA256/크기 기대값만 `declared_artifacts`, `bytes_verified=False`로 노출. Registry/Fetch/transcribe 120/120, 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte owner/실제 검증·전체 manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]·P1.5 1/5 유지.
 
 제품 head `6f3c750daf2e0fe4198c9668239ef1c3d4975790` [CI 52792448828](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52792448828) 필수 37/37 SUCCESS(Registry 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
+
+## 체크 2 진행 — GGUF 선언 재할당 충돌
+
+기존 `declared_file_pins`는 무효 재할당을 세지 않아 이전 유효 SHA/크기를 기대 선언으로 노출할 수 있었다. 원본 Registry reader의 단순 할당 개수를 먼저 확인하는 작은 정정과 앞·뒤/들여쓴 무효 재할당 회귀를 [체크 2](CHECK-2-IDENTITY-BOUNDARY.md)에 기록했다. 선택 선언만의 정정이며 전체 byte manifest/owner와 실제 alias·typed adapter는 미완료. 체크 2/3/4 [ ], P1.5 1/5 Draft 및 P2.5→P2.6→#18 영향 보류. 입력 head `65f2aae8c42f75ccd78d89439411a457536884de` CI 52793193569 SUCCESS; 새 head CI 별도 확인.

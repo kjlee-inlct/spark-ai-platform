@@ -1,5 +1,9 @@
 # SA-07 - Registry·Recipe·모델 설정
 
+## 2026-12-31 P1.5 — 선택 GGUF 선언 충돌 (범위 한정 SOURCE_REVIEWED)
+
+입력 #22 `65f2aae8c42f75ccd78d89439411a457536884de`, `dashboard/registry.py` blob `224501a51c6addeab30a0b71f900001107ea1353` L307–332의 `declared_file_pins`와 `dashboard/cockpit.py` blob `f9b0d69b34b334c221e692152d7256bae643b641` L6000–6065/9840–9880을 재검토했다. `_read_once`가 installer text의 선택 GGUF 선언을 target별로 만들고, `registry_snapshot`이 `declared_artifacts`/`bytes_verified=False`로 조회한다. 기존 정규식은 유효 형식만 세어 같은 변수에 무효 재할당이 있으면 첫 유효 pin을 선언으로 오인할 수 있다. `registry.py`의 기존 순수 reader만 확장해 모든 단순 할당 수를 먼저 확인한다. 입력 충돌은 빈 선언, 정상 단일 할당은 기존 출력. 파일 내용·소유자·alias는 읽거나 인증하지 않는다. [체크 2 상세·시험](../../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 이전 역사적 blob/판정은 아래 그대로 보존한다.
+
 상태: REVIEWED (P0.6-2 Registry·Recipe identity/설정/관측 경계) / SOURCE_ONLY. 관련 Task: P0.2, P0.6, P5.
 기준 분류 SHA: 2f1b2d61dba52d9a06060b902ff6f730deae79d3. 실제 소스 검토 SHA: 1697db7ba218203686830191ecfe8c1795986d15.
 [통합 인덱스](README.md) | [소스 인벤토리](../SOURCE-INVENTORY.md)

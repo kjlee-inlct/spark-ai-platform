@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft 1/5: 입력 head `65f2aae8c42f75ccd78d89439411a457536884de` [CI 52793193569](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52793193569) SUCCESS. 선택 GGUF 선언의 무효 재할당이 유효 pin으로 오인되는 원본 reader 결함을 정정하고 부정 회귀를 추가했다. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md); 새 head CI 확인 전. 전체 byte/owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ] 및 P2.5→P2.6→#18 의존 구현 보류. 다음은 실제 artifact byte inventory/소유자와 native float 의미·alias 연결.
+
 2026-12-31 P1.5 #22 Draft: 제품 head `6f3c750daf2e0fe4198c9668239ef1c3d4975790` [CI 52792448828](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52792448828) 필수 37/37 SUCCESS(Registry 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
 
 # P1.5 선택 GGUF 기대 pin 조회 연결

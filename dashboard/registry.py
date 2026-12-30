@@ -315,11 +315,16 @@ def declared_file_pins(installer_text: str, names) -> list[dict]:
     """
     out = []
     for name in names:
-        matches = re.findall(rf'^{re.escape(name)}="([^"=]+)=([0-9a-f]{{64}}):([0-9]{{1,20}})"$',
-                             installer_text or "", re.M)
-        if len(matches) != 1:
+        # Count every assignment, including malformed ones. A later shell
+        # assignment can replace a valid pin; matching only well-formed rows
+        # would silently report the stale first declaration as authoritative.
+        assignments = re.findall(rf'^[ \t]*{re.escape(name)}=(.*)$', installer_text or "", re.M)
+        if len(assignments) != 1:
             return []
-        path, sha, size = matches[0]
+        match = re.fullmatch(r'"([^"=]+)=([0-9a-f]{64}):([0-9]{1,20})"', assignments[0])
+        if match is None:
+            return []
+        path, sha, size = match.groups()
         n = int(size)
         if not path or path.startswith("/") or "\\" in path or "\x00" in path \
                 or any(part in ("", ".", "..") for part in path.split("/")) \

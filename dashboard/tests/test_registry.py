@@ -45,6 +45,9 @@ class DockerImages(unittest.TestCase):
             {"path": "model.gguf", "sha256": sha, "size_bytes": 123},
             {"path": "mmproj.gguf", "sha256": sha, "size_bytes": 4}])
         for bad in (text.replace(":123", ":0"), text + f'FILE="model.gguf={sha}:123"\n',
+                    text + 'FILE="unverified.gguf=bad"\n',
+                    'FILE="unverified.gguf=bad"\n' + text,
+                    text + '  FILE=unverified.gguf\n',
                     text.replace("PROJECTOR", "MISSING"), text.replace("model.gguf", "../model.gguf")):
             with self.subTest(bad=bad):
                 self.assertEqual(rg.declared_file_pins(bad, ("FILE", "PROJECTOR")), [])
