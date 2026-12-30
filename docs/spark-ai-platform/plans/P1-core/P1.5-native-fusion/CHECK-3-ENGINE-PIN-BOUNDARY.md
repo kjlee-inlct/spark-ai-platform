@@ -43,3 +43,9 @@ R-01 `dashboard/cockpit.py::engine_load/collect_engine_fast`의 실제 제품 ca
 실제 Cockpit collector 132/132, Kolibri/Nemotron family 69/69 및 정책 10/10·경로 8/8 로컬 PASS; 빈·누락·문자열·음수 행의 직전 healthy 상태 격리 시험을 원본 Engine 필수 CI 단계에 추가했다. 신규 head CI 별도. 이는 typed health/metrics 계약·generation/owner 증거가 아니므로 체크 3 [ ], P1.5 1/5, 실제 GB10·운영 NOT_RUN.
 
 제품 head `fcf0674f1a962c0c6fef6efda1176281f6c5e869` [CI 52690390305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52690390305) policy 필수 37/37 SUCCESS·선택 2 SKIPPED. 실제 Cockpit caller 시험이 필수 Engine 단계에 포함됐다. 본 증거 head CI 별도 확인.
+
+## llama.cpp·TensorFold 실제 load의 필수 gauge 경계 (2026-12-30 KST)
+
+R-01 원본 `dashboard/cockpit.py::llamacpp_metrics_facts/llamacpp_load`와 `tensorfold_metrics_facts/tensorfold_load`는 `/metrics`가 비어 있거나 한 요청 수 gauge가 없을 때도 0 요청 load 행을 생성했다. 실제 `collect_engine_fast`의 최근 HEALTH와 결합되면 관측 실패가 정상 유휴 상태처럼 보일 수 있다. 기존 vLLM `require_load`와 같은 방식으로 **실제 load 호출에만** running/waiting gauge 양쪽의 존재, 유한·비음수·정수 값을 요구한다. 기존 부분 metrics parser와 transcribe·engine panel의 표시 용도는 보존하고, 정상 llama.cpp/TensorFold fixture도 유지한다. R-02/R-03 코드 이식 없이 원본 caller를 EXTEND하며 실제 Engine 실행·새 manager·권한 변화 없음.
+
+실제 HTTP fixture의 부정 경로 2건을 필수 Engine CI 단계에 추가했다. llama.cpp/TensorFold/transcribe 통합 53/53 PASS, Engine metrics/Cockpit collector 185/185 PASS, 정책·문서·경로·인벤토리 검사 PASS. 첫 묶음 실행은 53/53 PASS였으나 백그라운드 job의 `release unlocked lock` 예외가 별도로 출력됐다. `dashboard/tests/test_transcribe_cockpit.py::ATextActionIsRefusedWhileItServes`의 teardown이 실행 중인 자기 job의 lock을 선해제하던 시험 결함이었다. 해당 시험에서 job 종료를 기다리고 lock 소유를 검사하도록 수정, 같은 53건 묶음 2회 연속 PASS·예외 없음. 전체 CPU/실기 NOT_RUN, 새 head CI 별도; typed adapter·owner/identity 및 체크 2/3/4 미완료, P1.5 1/5 유지.

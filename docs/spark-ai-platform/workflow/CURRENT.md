@@ -1,3 +1,7 @@
+# P1.5 llama.cpp·TensorFold 실제 load 경계
+
+2026-12-30 KST #22 Draft 1/5: R-01 두 native family의 실제 load에서 누락·무효 요청 수 gauge를 UNKNOWN으로 격리하고 부분 parser 보존. HTTP fixture 통합 53/53, metrics/collector 185/185 로컬 PASS. 묶음 시험 중 발견된 transcribe teardown lock 선해제를 수정 후 53건 2회 PASS·백그라운드 예외 없음. 신규 head CI 별도, byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]; P2.5→P2.6→#18 영향 구현 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 # P1.5 Engine 빈 load 제품 CI 확인
 
 2026-12-30 KST #22 Draft 1/5: 제품 head `fcf0674f1a962c0c6fef6efda1176281f6c5e869` [CI 52690390305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52690390305) 필수 37/37 SUCCESS·선택 2 SKIPPED. 빈·무효 load의 직전 healthy 잔존 정정, 본 증거 head CI 별도. 전체 native artifact owner/byte manifest·typed adapter/actual provider 미완료, 체크 2/3/4 [ ], P2.5→P2.6→#18 영향 구현 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).

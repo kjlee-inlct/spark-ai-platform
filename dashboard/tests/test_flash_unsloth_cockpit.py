@@ -18,6 +18,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 DASH = HERE.parents[1]
@@ -214,6 +215,18 @@ class ItsEnginePanel(Base):
         self.assertAlmostEqual(load["gen_tokens"], 1_234_570)
         # no pool and no prompt progress: llama-server publishes neither
         self.assertEqual((load["num_tokens"], load["prefix_queries"], load["finished"]), (0, None, None))
+
+    def test_actual_load_requires_valid_request_gauges(self):
+        self.assertEqual(self.ck.llamacpp_metrics_facts("")["running"], 0,
+                         "partial panel reads keep their existing meaning")
+        samples = ("", "llamacpp:requests_processing 0\n",
+                   "llamacpp:requests_processing 0\nllamacpp:requests_deferred -1\n",
+                   "llamacpp:requests_processing 0.5\nllamacpp:requests_deferred 0\n",
+                   "llamacpp:requests_processing 1e309\nllamacpp:requests_deferred 0\n")
+        for sample in samples:
+            with self.subTest(sample=sample), patch.object(sys.modules[__name__], "METRICS", sample):
+                with self.assertRaises(ValueError):
+                    self.ck.llamacpp_load(timeout=3)
 
 
 class WhatItDraftsWith(Base):

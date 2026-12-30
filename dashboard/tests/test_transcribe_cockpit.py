@@ -16,6 +16,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -305,11 +306,7 @@ class ATextActionIsRefusedWhileItServes(Base):
     def tearDown(self):
         with self.ck.LIFE_LOCK:
             self.ck.LIFE["states"] = {}
-        if self.ck.JOB_LOCK.locked():
-            try:
-                self.ck.JOB_LOCK.release()
-            except RuntimeError:
-                pass
+        self.assertFalse(self.ck.JOB_LOCK.locked(), "the test must wait for its own job")
 
     def test_smoke_flush_and_abort_are_refused_with_the_reason(self):
         for name in ("smoke", "flush_cache", "abort_all"):
@@ -326,6 +323,12 @@ class ATextActionIsRefusedWhileItServes(Base):
             self.ck.LIFE["states"] = {}
         code, out = self.ck.start_action("smoke", {})
         self.assertEqual(code, 202, out)
+        job = self.ck.JOBS[out["job"]]
+        deadline = time.monotonic() + 3
+        while job.status == "running" and time.monotonic() < deadline:
+            time.sleep(0.01)
+        self.assertEqual(job.status, "done")
+        self.assertFalse(self.ck.JOB_LOCK.locked())
 
 
 class ItsContainerIsInTheUnitsTable(Base):

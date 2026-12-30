@@ -151,6 +151,18 @@ class TheirFacts(Base):
         load = self.ck.tensorfold_load(3)[0]
         self.assertEqual((load["num_reqs"], load["num_waiting_reqs"]), (3, 1))
 
+    def test_actual_load_requires_valid_request_gauges(self):
+        self.assertEqual(self.ck.tensorfold_metrics_facts("")["running"], 0,
+                         "partial panel reads keep their existing meaning")
+        samples = ("", "tensorfold:requests_running 0\n",
+                   "tensorfold:requests_running 0\ntensorfold:requests_waiting -1\n",
+                   "tensorfold:requests_running 0.5\ntensorfold:requests_waiting 0\n",
+                   "tensorfold:requests_running 1e309\ntensorfold:requests_waiting 0\n")
+        for sample in samples:
+            with self.subTest(sample=sample), patch.object(sys.modules[__name__], "METRICS", sample):
+                with self.assertRaises(ValueError):
+                    self.ck.tensorfold_load(timeout=3)
+
     def test_its_engine_panel_reads_its_window_pool_lanes_and_version(self):
         info = self.ck.tensorfold_engine_info()
         i = info["info"]

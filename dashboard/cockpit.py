@@ -1503,34 +1503,47 @@ def llamacpp_metrics_text(timeout: float) -> str:
         return r.read(2_000_000).decode("utf-8", "replace")
 
 
-def llamacpp_metrics_facts(text: str) -> dict:
+def llamacpp_metrics_facts(text: str, *, require_load: bool = False) -> dict:
     """What the cockpit reads off llama-server's /metrics: the requests it serves and defers, its draft's verification
     steps and the draft tokens it accepted, and the tokens it generated (each answer's, counted when it is done)."""
     out = {"running": 0, "waiting": 0, "spec_accepted": 0.0, "spec_drafts": 0.0, "gen": None}
+    seen_load = set()
     for name, _labels, value in _LLAMACPP_SAMPLE.findall(text or ""):
         try:
             v = float(value)
         except ValueError:
+            if require_load and name in ("llamacpp:requests_processing", "llamacpp:requests_deferred"):
+                raise ValueError("invalid llama.cpp load metric")
             continue
         if v != v or v in (float("inf"), float("-inf")):
+            if require_load and name in ("llamacpp:requests_processing", "llamacpp:requests_deferred"):
+                raise ValueError("invalid llama.cpp load metric")
             continue
         if name == "llamacpp:requests_processing":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid llama.cpp request count")
             out["running"] = int(v)
+            seen_load.add("running")
         elif name == "llamacpp:requests_deferred":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid llama.cpp request count")
             out["waiting"] = int(v)
+            seen_load.add("waiting")
         elif name == "llamacpp:spec_decode_num_accepted_tokens_total":
             out["spec_accepted"] = v
         elif name == "llamacpp:spec_decode_num_drafts_total":
             out["spec_drafts"] = v
         elif name == "llamacpp:tokens_predicted_total":
             out["gen"] = v
+    if require_load and seen_load != {"running", "waiting"}:
+        raise ValueError("incomplete llama.cpp load metrics")
     return out
 
 
 def llamacpp_load(timeout: float = 3.0):
     """A llama.cpp lane's load in the /get_load shape the rest of the cockpit reads, with its draft's acceptance. No
     pool and no prompt progress: llama-server publishes neither (no KV cache gauge, no count of the prompts admitted)."""
-    f = llamacpp_metrics_facts(llamacpp_metrics_text(timeout))
+    f = llamacpp_metrics_facts(llamacpp_metrics_text(timeout), require_load=True)
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": 0, "num_used_tokens": 0, "num_pending_tokens": 0,
              "accept_len": spec_accept_len(f["spec_accepted"], f["spec_drafts"], time.time()),
@@ -1636,7 +1649,7 @@ def tensorfold_metrics_text(timeout: float) -> str:
         return r.read(2_000_000).decode("utf-8", "replace")
 
 
-def tensorfold_metrics_facts(text: str) -> dict:
+def tensorfold_metrics_facts(text: str, *, require_load: bool = False) -> dict:
     """What the cockpit reads off TensorFold's /metrics: the requests it runs and holds, its draft's tokens kept and
     the decode rounds they were checked in (each round keeps those and one token of its own, so 1 + kept / rounds is the
     mean length a round accepts, as a vLLM lane's drafts give it), the tokens it generated, the prompt tokens it read and
@@ -1644,6 +1657,7 @@ def tensorfold_metrics_facts(text: str) -> dict:
     out = {"running": 0, "waiting": 0, "spec_accepted": 0.0, "spec_drafts": 0.0, "gen": None, "prompt": None,
            "cached": None, "lanes": None, "pool": None}
     counts = {"lanes": [], "pool": []}
+    seen_load = set()
     for name, labels, value in _TENSORFOLD_SAMPLE.findall(text or ""):
         # These two native gauges are counts, not approximate float telemetry.
         if name == "tensorfold:lanes" and not labels:
@@ -1655,13 +1669,23 @@ def tensorfold_metrics_facts(text: str) -> dict:
         try:
             v = float(value)
         except ValueError:
+            if require_load and name in ("tensorfold:requests_running", "tensorfold:requests_waiting"):
+                raise ValueError("invalid TensorFold load metric")
             continue
         if v != v or v in (float("inf"), float("-inf")):
+            if require_load and name in ("tensorfold:requests_running", "tensorfold:requests_waiting"):
+                raise ValueError("invalid TensorFold load metric")
             continue
         if name == "tensorfold:requests_running":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid TensorFold request count")
             out["running"] = int(v)
+            seen_load.add("running")
         elif name == "tensorfold:requests_waiting":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid TensorFold request count")
             out["waiting"] = int(v)
+            seen_load.add("waiting")
         elif name == "tensorfold:spec_decode_num_accepted_tokens_total":
             out["spec_accepted"] = v
         elif name == "tensorfold:decode_rounds_total":
@@ -1676,13 +1700,15 @@ def tensorfold_metrics_facts(text: str) -> dict:
         if len(values) == 1 and values[0] is not None:
             if key != "lanes" or values[0] <= 4096:
                 out[key] = values[0]
+    if require_load and seen_load != {"running", "waiting"}:
+        raise ValueError("incomplete TensorFold load metrics")
     return out
 
 
 def tensorfold_load(timeout: float = 3.0):
     """A TensorFold lane's load in the /get_load shape the rest of the cockpit reads, with its draft's acceptance (the
     mean length a decode round accepts). No pool use and no prompt progress: TensorFold publishes neither in that shape."""
-    f = tensorfold_metrics_facts(tensorfold_metrics_text(timeout))
+    f = tensorfold_metrics_facts(tensorfold_metrics_text(timeout), require_load=True)
     accept = spec_accept_len(f["spec_accepted"], f["spec_drafts"], time.time())
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": 0, "num_used_tokens": 0, "num_pending_tokens": 0,

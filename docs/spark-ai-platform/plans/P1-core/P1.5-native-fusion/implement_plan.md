@@ -113,4 +113,8 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 
 제품 head `fcf0674f1a962c0c6fef6efda1176281f6c5e869` [CI 52690390305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52690390305) 필수 37/37 SUCCESS·선택 2 SKIPPED. 증거 문서 head CI 별도, 체크 2/3/4 [ ]·1/5 유지.
 
+## 체크 3 native family load 경계 확장
+
+[원본 Engine/Cockpit 실제 caller](CHECK-3-ENGINE-PIN-BOUNDARY.md): llama.cpp/TensorFold의 실제 load에서 두 요청 수 gauge 누락·무효를 UNKNOWN으로 전달, 부분 panel parser 보존. HTTP fixture 통합 53/53 및 metrics/collector 185/185 로컬 PASS. transcribe 시험의 백그라운드 lock 선해제 결함을 수정하고 53건 묶음 2회 재실행 예외 없음. 신규 head CI 별도. typed adapter/전체 owner·byte manifest/actual alias 미완료, 체크 2/3/4 [ ]·1/5 유지.
+
 후속 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 문서 head CI 별도. actual byte/owner/alias 및 typed adapter/health·metrics 전체 수용 미달, P2.5→P2.6→#18 영향 구현 보류.

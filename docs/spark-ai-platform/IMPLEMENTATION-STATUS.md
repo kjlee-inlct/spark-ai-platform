@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: R-01 llama.cpp·TensorFold 실제 HTTP load의 필수 gauge 누락·무효를 UNKNOWN으로 격리, 부분 parser 보존. 관련 53/53(2회)·185/185 로컬 PASS, transcribe 시험 lock 선해제 경합 정정. 신규 head CI 별도; byte owner/manifest·typed adapter/actual provider 미완료, 체크 2/3/4 [ ], P2.5→P2.6→#18 영향 보류. [근거](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft 1/5: Engine 빈 load 제품 head `fcf0674f1a962c0c6fef6efda1176281f6c5e869` [CI 52690390305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52690390305) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도, native byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ].
 
 2026-12-30 P1.5 #22 Draft 1/5: 원본 Cockpit Engine 빈·무효 load 응답은 직전 healthy 재사용 대신 UNKNOWN. collector 132/132·Kolibri/Nemotron 69/69·정책/경로 로컬 PASS, 새 CI 대기. 전체 native byte owner/manifest 부재 및 typed adapter/provider 미완료, 체크 2/3/4 [ ]. [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
