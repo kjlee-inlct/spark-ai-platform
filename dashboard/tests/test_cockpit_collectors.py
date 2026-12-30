@@ -1734,7 +1734,7 @@ class TheEngineIsAskedItsCurrentRoutes(Base):
     It asks /v1/loads?include=core and /server_info, keeps handing the rest of the cockpit
     and the page the /get_load shape, and falls back only on an engine that answers 404."""
 
-    def engine(self, routes):
+    def engine(self, routes, *, load_reply=None):
         import http.server
         import threading
         seen = []
@@ -1742,7 +1742,7 @@ class TheEngineIsAskedItsCurrentRoutes(Base):
                            "num_total_tokens": 500, "num_used_tokens": 400}]}
         legacy = [{"dp_rank": 0, "num_reqs": 7, "num_waiting_reqs": 0, "num_tokens": 9,
                    "num_pending_tokens": 0, "ts_tic": 1.0}]
-        answers = {"/v1/loads?include=core": load, "/get_load": legacy,
+        answers = {"/v1/loads?include=core": load if load_reply is None else load_reply, "/get_load": legacy,
                    "/server_info": {"max_total_num_tokens": 900000},
                    "/get_server_info": {"max_total_num_tokens": 800000}}
 
@@ -1790,6 +1790,33 @@ class TheEngineIsAskedItsCurrentRoutes(Base):
         out = self.cp.collect_engine_fast()
         self.assertTrue(out["healthy"], out)
         self.assertEqual(out["load"][0]["num_reqs"], 3)
+
+    def test_the_current_route_rejects_missing_or_coerced_request_counts(self):
+        row = {"dp_rank": 0, "num_running_reqs": 0, "num_waiting_reqs": 0,
+               "num_total_tokens": 500, "num_used_tokens": 400}
+        self.engine({"/v1/loads?include=core"}, load_reply={"loads": [row]})
+        previous = dict(self.cp.HEALTH)
+        try:
+            for patch in ({"num_running_reqs": None}, {"drop": "num_waiting_reqs"},
+                          {"num_waiting_reqs": "0"},
+                          {"num_running_reqs": False}, {"num_waiting_reqs": 0.5},
+                          {"num_running_reqs": -1}):
+                with self.subTest(patch=patch):
+                    sample = dict(row, **{k: v for k, v in patch.items() if k != "drop"})
+                    if "drop" in patch:
+                        sample.pop(patch["drop"])
+                    row.clear()
+                    row.update(sample)
+                    self.cp.HEALTH.update(ok=True, ts=time.time())
+                    out = self.cp.collect_engine_fast()
+                    self.assertIsNone(out["load"])
+                    self.assertFalse(out["healthy"])
+                    row.clear()
+                    row.update({"dp_rank": 0, "num_running_reqs": 0, "num_waiting_reqs": 0,
+                                "num_total_tokens": 500, "num_used_tokens": 400})
+        finally:
+            self.cp.HEALTH.clear()
+            self.cp.HEALTH.update(previous)
 
     def test_a_port_with_no_engine_is_asked_the_new_route_again(self):
         self.engine({"/get_load"})

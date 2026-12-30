@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: SGLang 현재 HTTP load의 손실성 요청 수 변환을 제거, 무효 행 UNKNOWN 및 직전 healthy 격리. 관련 186/186·53/53, 정책/경로 18/18 로컬 PASS. 신규 head CI 별도; 체크 2/3/4 [ ], P2.5/P2.6/#18 보류. 직전 증거 head a91b87a94b097bc5c2df2b3ae5e8999af49121f3 CI 52724246567 필수 37/37 SUCCESS. [근거](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft: 제품 head `54dd842aa18ad2d9a6293c2d62b3b77d2fd58b29` [CI 52723577733](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52723577733) 필수 37/37 SUCCESS(Engine 소비 경계 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; P1.5 체크 2/3/4 [ ]·1/5 유지.
 
 2026-12-30 P1.5 #22 Draft 1/5: R-01 llama.cpp·TensorFold 실제 HTTP load의 필수 gauge 누락·무효를 UNKNOWN으로 격리, 부분 parser 보존. 관련 53/53(2회)·185/185 로컬 PASS, transcribe 시험 lock 선해제 경합 정정. 신규 head CI 별도; byte owner/manifest·typed adapter/actual provider 미완료, 체크 2/3/4 [ ], P2.5→P2.6→#18 영향 보류. [근거](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).

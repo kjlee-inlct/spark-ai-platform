@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft: R-01 SGLang 실제 `/v1/loads` HTTP 응답의 누락·타입 변환을 UNKNOWN 경계로 전달. Engine route 5/5, Cockpit/metrics 186/186·기타 family 53/53 및 정책/경로 18/18 로컬 PASS; 신규 head CI 별도. 체크 2/3/4 [ ]·1/5 유지, P2.5→P2.6→#18 보류. 직전 증거 head a91b87a94b097bc5c2df2b3ae5e8999af49121f3 CI 52724246567 필수 37/37 SUCCESS. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft: 제품 head `54dd842aa18ad2d9a6293c2d62b3b77d2fd58b29` [CI 52723577733](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52723577733) 필수 37/37 SUCCESS(Engine 소비 경계 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; P1.5 체크 2/3/4 [ ]·1/5 유지.
 
 2026-12-30 P1.5 #22 Draft 1/5: 원본 llama.cpp·TensorFold 실제 load 필수 요청 gauge 검증, 빈·무효 HTTP 응답 UNKNOWN. 통합 53/53(2회), metrics/collector 185/185 로컬 PASS. 첫 묶음 53/53 출력의 백그라운드 lock 선해제 예외는 transcribe 시험 fixture 정정 후 재실행에서 사라짐. 신규 head CI 별도, 체크 2/3/4 [ ], P2.5/P2.6/#18 의존 구현 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).

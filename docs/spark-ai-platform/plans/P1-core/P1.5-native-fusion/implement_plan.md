@@ -120,3 +120,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 후속 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 문서 head CI 별도. actual byte/owner/alias 및 typed adapter/health·metrics 전체 수용 미달, P2.5→P2.6→#18 영향 구현 보류.
 
 제품 head `54dd842aa18ad2d9a6293c2d62b3b77d2fd58b29` [CI 52723577733](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52723577733) 필수 37/37 SUCCESS(Engine 소비 경계 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; P1.5 체크 2/3/4 [ ]·1/5 유지.
+
+## 체크 3 SGLang 요청 수 현재 route 소비 경계
+
+[실제 R-01 caller와 시험](CHECK-3-ENGINE-PIN-BOUNDARY.md): `/v1/loads?include=core` 요청 수의 손실성 정수 변환을 제거해 무효·누락 행을 UNKNOWN으로 전달. `/get_load` fallback 및 정상 route 보존. Cockpit/metrics 186/186, 기타 family 53/53, 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte identity·typed adapter·실제 provider/producer 미완료로 체크 2/3/4 [ ]·1/5 유지; P2.5→P2.6→#18 의존 구현 보류.

@@ -557,7 +557,13 @@ def engine_load(timeout: float = 3.0):
         return d
     rows = []
     for r in (d or {}).get("loads") or []:
-        running, waiting = int(r.get("num_running_reqs") or 0), int(r.get("num_waiting_reqs") or 0)
+        # A missing or coerced count is not evidence that a serving engine is
+        # idle. The collector must see the failed read and clear stale health.
+        if (type(r) is not dict or type(r.get("num_running_reqs")) is not int
+                or type(r.get("num_waiting_reqs")) is not int
+                or r["num_running_reqs"] < 0 or r["num_waiting_reqs"] < 0):
+            raise ValueError("invalid SGLang request counts")
+        running, waiting = r["num_running_reqs"], r["num_waiting_reqs"]
         total, used = int(r.get("num_total_tokens") or 0), int(r.get("num_used_tokens") or 0)
         rows.append({"dp_rank": r.get("dp_rank", 0), "num_reqs": running + waiting,
                      "num_waiting_reqs": waiting, "num_tokens": total, "num_used_tokens": used,
