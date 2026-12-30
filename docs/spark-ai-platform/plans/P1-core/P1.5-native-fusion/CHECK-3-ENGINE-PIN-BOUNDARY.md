@@ -41,3 +41,5 @@ R-01 `dashboard/cockpit.py::vllm_metrics_facts/kolibri_load/nemotron_load`의 �
 R-01 `dashboard/cockpit.py::engine_load/collect_engine_fast`의 실제 제품 caller는 HTTP가 성공해도 `/v1/loads`의 `loads=[]`를 빈 목록으로 받을 수 있다. 기존 collector는 `load is not None`인 빈 목록을 건강한 유휴 Engine의 후보로 취급해 최근 `HEALTH.ok=True`를 30초 동안 유지하거나 `/health`를 조회할 수 있었다. 이전 P1.5의 vLLM gauge 누락 처리와 동일한 관측 경계에서 원본 collector를 EXTEND한다. 첫 load 행이 없는 경우, dict가 아닌 경우, 요청 수·대기 수가 정확한 비음수 int가 아닌 경우는 `load=None`, `healthy=False`로 처리한다. 정상 SGLang/vLLM/llama.cpp/TensorFold 목록과 부하/카나리 기존 동작은 유지한다. 새로운 Engine adapter 또는 실행 권한은 만들지 않는다. R-02/R-03 포팅 없음, G7 차단 유지.
 
 실제 Cockpit collector 132/132, Kolibri/Nemotron family 69/69 및 정책 10/10·경로 8/8 로컬 PASS; 빈·누락·문자열·음수 행의 직전 healthy 상태 격리 시험을 원본 Engine 필수 CI 단계에 추가했다. 신규 head CI 별도. 이는 typed health/metrics 계약·generation/owner 증거가 아니므로 체크 3 [ ], P1.5 1/5, 실제 GB10·운영 NOT_RUN.
+
+제품 head `fcf0674f1a962c0c6fef6efda1176281f6c5e869` [CI 52690390305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52690390305) policy 필수 37/37 SUCCESS·선택 2 SKIPPED. 실제 Cockpit caller 시험이 필수 Engine 단계에 포함됐다. 본 증거 head CI 별도 확인.

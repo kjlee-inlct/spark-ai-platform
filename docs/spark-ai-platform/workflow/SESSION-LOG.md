@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22: Engine 빈 load 제품 head `fcf0674f1a962c0c6fef6efda1176281f6c5e869` [CI 52690390305](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52690390305) policy 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도, 체크 2/3/4 [ ]·1/5. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft 1/5: `collect_engine_fast`의 빈/무효 load로 인한 healthy 잔존을 수정, 실제 collector 132/132·family 69/69 로컬 PASS. R-01 gguf/ckpt-fetch pin은 부분 artifact에만 적용되므로 전체 byte identity 미완료. 새 CI 대기, 체크 2/3/4 [ ], P2.5→P2.6→#18 영향 구현 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
 
 2026-12-30 P1.5 #22: index 지명 shard 제품 head `7c19452d02e179fac6f3d22e6e4a79044856e0cd` [CI 52671442463](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52671442463) 필수 37/37 SUCCESS·선택 2 SKIPPED. 국소 FAIL 두 번 정정 기록은 [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 본 증거 head CI 별도; byte owner/manifest/actual alias 미완료, 1/5.
