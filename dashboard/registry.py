@@ -183,6 +183,28 @@ def allowed(rel: str, allow) -> bool:
     return not allow or any(fnmatch.fnmatchcase(rel, p + "*" if p.endswith("/") else p) for p in allow)
 
 
+def _index_shards(idx: Path, *, strict=False) -> set[str] | None:
+    """Read bounded, relative shard names from an untrusted HF weight index."""
+    try:
+        with idx.open("rb") as source:
+            raw = source.read(1024 * 1024 + 1)
+        if len(raw) > 1024 * 1024:
+            return None
+        shards = set(json.loads(raw.decode("utf-8"))["weight_map"].values())
+    except OSError:
+        if strict:
+            raise
+        return None
+    except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError):
+        return None
+    if (not shards or any(type(s) is not str or not s or s.startswith("/")
+                          or "\\" in s or "\x00" in s
+                          or any(part in ("", ".", "..") for part in s.split("/"))
+                          for s in shards)):
+        return None
+    return shards
+
+
 def snapshot_complete(snap: Path, allow=None, *, strict=False) -> bool:
     """Every weight file each of the snapshot's indexes names is in it (a file appears there
     only once its blob is whole): the root index of a checkpoint, or one per component in a
@@ -200,25 +222,10 @@ def snapshot_complete(snap: Path, allow=None, *, strict=False) -> bool:
             return not component_missing(snap, allow)
         return gguf_complete(snap, allow)
     for idx in indexes:
-        try:
-            # An index is an untrusted declaration of local shard names, not
-            # permission to search arbitrary paths outside its snapshot.
-            with idx.open("rb") as source:
-                raw = source.read(1024 * 1024 + 1)
-            if len(raw) > 1024 * 1024:
-                return False
-            shards = set(json.loads(raw.decode("utf-8"))["weight_map"].values())
-        except OSError:
-            if strict:
-                raise
-            return False
-        except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError):
-            return False
-        if (not shards or any(type(s) is not str or not s or s.startswith("/")
-                              or "\\" in s or "\x00" in s
-                              or any(part in ("", ".", "..") for part in s.split("/"))
-                              for s in shards)
-                or not all((idx.parent / s).exists() for s in shards)):
+        # An index declares local shard names, not permission to search
+        # arbitrary paths outside its snapshot.
+        shards = _index_shards(idx, strict=strict)
+        if shards is None or not all((idx.parent / s).exists() for s in shards):
             return False
     return not component_missing(snap, allow)
 
@@ -418,6 +425,13 @@ def scan_hf_cache(root: Path) -> list[dict]:
                             if (fn.endswith((".safetensors", ".gguf", ".safetensors.index.json"))
                                     and entry.is_symlink() and not _weight_link_scoped(entry, d)):
                                 weight_link_scope_complete = False
+                            if fn.endswith(".safetensors.index.json"):
+                                shards = _index_shards(entry, strict=True)
+                                if shards is None or any(
+                                        (entry.parent / shard).is_symlink()
+                                        and not _weight_link_scoped(entry.parent / shard, d)
+                                        for shard in shards):
+                                    weight_link_scope_complete = False
                             try:
                                 st = entry.stat()
                             except OSError:
@@ -487,12 +501,20 @@ def weight_links_scoped(snap: Path, allow=None) -> bool:
         if any((Path(base) / name).is_symlink() for name in dirs):
             return False
         for name in files:
-            if not name.endswith((".safetensors", ".gguf", ".safetensors.index.json")):
-                continue
             entry = Path(base) / name
-            if (allowed(entry.relative_to(snap).as_posix(), allow) and entry.is_symlink()
-                    and not _weight_link_scoped(entry, snap.parent.parent)):
-                return False
+            if not allowed(entry.relative_to(snap).as_posix(), allow):
+                continue
+            if name.endswith((".safetensors", ".gguf", ".safetensors.index.json")):
+                if entry.is_symlink() and not _weight_link_scoped(entry, snap.parent.parent):
+                    return False
+            if name.endswith(".safetensors.index.json"):
+                shards = _index_shards(entry)
+                if shards is None:
+                    return False
+                for shard in shards:
+                    target = entry.parent / shard
+                    if target.is_symlink() and not _weight_link_scoped(target, snap.parent.parent):
+                        return False
     return observed
 
 

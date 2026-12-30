@@ -115,6 +115,19 @@ class Fetch(unittest.TestCase):
         self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
         self.assertEqual(self.targets()["stock"]["state"], "unknown")
 
+    def test_index_named_nonstandard_shard_link_outside_cache_is_unknown(self):
+        model = "RadixArk/Qwen3.8-27B-NVFP4"
+        rev = self.pins["STOCK_REV"]
+        self.snap(model, rev)
+        snap = self.hub / "models--RadixArk--Qwen3.8-27B-NVFP4" / "snapshots" / rev
+        (snap / "model.safetensors.index.json").write_text('{"weight_map":{"a":"shard.bin"}}')
+        outside = self.tmp / "foreign.bin"
+        outside.write_text("w")
+        (snap / "shard.bin").symlink_to(outside)
+        self.assertTrue(self.cp.rg.snapshot_complete(snap), "index shard exists")
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
+        self.assertEqual(self.targets()["stock"]["state"], "unknown")
+
     def test_unselected_video_partition_does_not_change_selected_scope(self):
         model = "MiniMaxAI/MiniMax-H3"
         rev = self.pins["VIDEO_MODEL_PIN_REV"]

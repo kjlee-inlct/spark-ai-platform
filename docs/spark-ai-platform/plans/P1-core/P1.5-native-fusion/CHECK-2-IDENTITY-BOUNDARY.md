@@ -77,3 +77,9 @@ R-01 `scan_hf_cache`의 snapshot 파일 존재·크기 관측은 외부로 향�
 `dashboard.tests.test_registry` 및 관련 stale/delete, `dashboard.tests.test_cockpit_fetch` 94/94 로컬 PASS; 정책/문서 10/10, 경로 8/8, 인벤토리·diff 검사 PASS. 새 회귀 2건을 원본 Registry 필수 CI 단계에 추가했다. 제출 head CI는 별도 확인한다. 메타데이터 경로 범위만 관측하며 owner/byte manifest·provenance·TOCTOU·실제 alias는 미완료. 체크 2 [ ], P1.5 1/5; R-03 G7과 실제 운영·GB10 별도 차단/NOT_RUN.
 
 제품 head `4ff57170f3c43f22f939192a568edb043f1e985c` [CI 52669673395](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52669673395) policy 필수 37/37 SUCCESS, 선택 2 SKIPPED. 정확 head의 Registry 필수 단계에 선택 링크/비디오 partition 회귀가 포함됐다. 이 증거 문서 head CI는 별도 확인한다.
+
+## Index가 지명한 비표준 확장자 shard의 링크 범위 (2026-12-30 KST)
+
+R-01 원본 `dashboard/registry.py::snapshot_complete/scan_hf_cache`와 실제 `cockpit.py::served_snapshot/registry_snapshot`의 제품 소비를 비교했다. 앞선 `.safetensors`/`.gguf` 확장자 검사만으로는 유효한 safetensors index의 `weight_map`이 지명한 `shard.bin` symlink가 외부를 가리킬 때도 `complete`가 가능했다. 기존 1 MiB·상대 경로 index reader를 `_index_shards`로 공용화하고, 선택 index의 **모든 지명 shard**를 확장자와 관계없이 자기 repo blob 경유 범위로 검사한다. Registry의 독립 revision 판정과 Cockpit의 선택 snapshot 판정 양쪽에 반영한다. 원본 unreadable index의 scan failure/UNKNOWN, 일반 자기 blob symlink·선택 파티션·저장소 relocation, fetch 존재 의미를 보존한다. R-02/R-03 코드 이식 없음, R-03 G7 차단 유지.
+
+첫 Registry/Fetch 95건은 1 FAIL: Cockpit은 UNKNOWN이지만 Registry target이 complete. Registry 경로 정정 후 기존 unreadable index 시험 1 FAIL: scope 결과의 단락 평가로 strict read 오류가 scan failure로 전파되지 않음. `_index_shards(..., strict=True)`로 기존 관측 오류를 복구해 Registry/Fetch 96/96 로컬 PASS. 원본 checkpoint whole 8/8, Legacy 22/22, 정책 10/10, 경로 8/8, 인벤토리·diff PASS. 신규 제품 head CI 별도. 범위 관측이며 실제 bytes/hash, owner/provenance, immutable manifest/receipt/alias는 아직 검증하지 않음. 체크 2 [ ], P1.5 1/5, GPU/운영 NOT_RUN.

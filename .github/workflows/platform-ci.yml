@@ -97,6 +97,7 @@ jobs:
             dashboard.tests.test_cockpit_delete_strays.Delete.test_unobservable_hub_is_not_dropped_at_cache_discovery \
             dashboard.tests.test_cockpit_fetch.Fetch.test_invalid_named_ref_is_unknown_not_missing_or_pinned \
             dashboard.tests.test_cockpit_fetch.Fetch.test_selected_weight_link_outside_cache_is_unknown \
+            dashboard.tests.test_cockpit_fetch.Fetch.test_index_named_nonstandard_shard_link_outside_cache_is_unknown \
             dashboard.tests.test_cockpit_fetch.Fetch.test_unselected_video_partition_does_not_change_selected_scope -q
       - name: 원본 공통 디스크 가용량 및 준비 경계 회귀시험
         run: |

@@ -374,6 +374,18 @@ class WhatARevisionTakes(unittest.TestCase):
         self.assertTrue(model["revisions"][0]["weight_link_scope_complete"])
         self.assertTrue(rg.weight_links_scoped(logical / "snapshots" / ("a" * 40)))
 
+    def test_index_named_nonstandard_shard_through_own_blob_is_scoped(self):
+        rev = "a" * 40
+        repo = fake_repo(self.root, {rev: {
+            "model.safetensors.index.json": b'{"weight_map":{"a":"shard.bin"}}',
+            "shard.bin": b"x",
+        }})
+        snap = repo / "snapshots" / rev
+        (model,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(model["revisions"][0]["weight_link_scope_complete"])
+        self.assertTrue(model["revisions"][0]["complete"])
+        self.assertTrue(rg.weight_links_scoped(snap))
+
     def test_two_files_on_one_blob_take_it_once(self):
         import os
         repo = fake_repo(self.root, {"a" * 40: {"part1.safetensors": b"x" * 100, "config.json": b"{}"}})

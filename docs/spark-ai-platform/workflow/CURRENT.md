@@ -1,3 +1,7 @@
+# P1.5 index 지명 shard 범위 보완
+
+2026-12-30 KST #22 Draft 1/5: 원본 safetensors index의 비표준 확장자 shard symlink까지 실제 Registry/Cockpit 판정에 포함. 외부 `shard.bin` 링크의 `complete` 오판과 unreadable index 회귀 실패를 정정했다. Registry/Fetch 96/96, checkpoint 8/8, Legacy 22/22 및 정책·경로·인벤토리 로컬 PASS; 신규 head CI 별도. byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ], P2.5→P2.6→#18 영향 구현 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 # P1.5 선택 링크 제품 CI 확인
 
 2026-12-30 KST #22 Draft 1/5: 제품 head `4ff57170f3c43f22f939192a568edb043f1e985c` [CI 52669673395](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52669673395) 필수 37/37 SUCCESS·선택 2 SKIPPED. 선택 snapshot의 외부 weight/index 링크 UNKNOWN 및 정상 비디오·repo relocation 회귀. 본 증거 head CI 별도; byte owner/manifest·typed adapter/actual provider 미완료, 체크 2/3/4 [ ]. P2.5→P2.6→#18 영향 구현 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
