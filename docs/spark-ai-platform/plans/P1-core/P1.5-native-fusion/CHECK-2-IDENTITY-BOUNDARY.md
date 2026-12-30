@@ -75,3 +75,5 @@ R-01 `scan_hf_cache`의 snapshot 파일 존재·크기 관측은 외부로 향�
 `dashboard/cockpit.py::served_snapshot`은 앞선 Registry revision 검사와 독립적으로 `rg.snapshot_complete`만 호출하여 외부 가중치 symlink의 존재를 `complete`로 표시할 수 있었다. R-01 원본 Registry의 저장소 blob 경유 규칙을 선택된 snapshot에도 읽기 전용으로 적용한다. 선택된 weight/index 링크가 자기 저장소 blob을 거치지 않으면 `unknown`; `FL2VA`가 선택됐을 때 `Ref2VA`의 링크는 해당 선택의 판정을 바꾸지 않는다. 원본 `lanes/ple-table.py::snapshot_blob`처럼 저장소 디렉터리 전체가 다른 디스크로 옮겨져 symlink가 된 경우에는 논리적 자기 blob 첫 hop과 실제 옮겨진 자기 blob을 모두 확인해 허용한다. 기존 `snapshot_complete`의 fetch 존재 의미와 다운로드·삭제·실행 권한은 유지한다.
 
 `dashboard.tests.test_registry` 및 관련 stale/delete, `dashboard.tests.test_cockpit_fetch` 94/94 로컬 PASS; 정책/문서 10/10, 경로 8/8, 인벤토리·diff 검사 PASS. 새 회귀 2건을 원본 Registry 필수 CI 단계에 추가했다. 제출 head CI는 별도 확인한다. 메타데이터 경로 범위만 관측하며 owner/byte manifest·provenance·TOCTOU·실제 alias는 미완료. 체크 2 [ ], P1.5 1/5; R-03 G7과 실제 운영·GB10 별도 차단/NOT_RUN.
+
+제품 head `4ff57170f3c43f22f939192a568edb043f1e985c` [CI 52669673395](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52669673395) policy 필수 37/37 SUCCESS, 선택 2 SKIPPED. 정확 head의 Registry 필수 단계에 선택 링크/비디오 partition 회귀가 포함됐다. 이 증거 문서 head CI는 별도 확인한다.

@@ -1,3 +1,7 @@
+# P1.5 선택 링크 제품 CI 확인
+
+2026-12-30 KST #22 Draft 1/5: 제품 head `4ff57170f3c43f22f939192a568edb043f1e985c` [CI 52669673395](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52669673395) 필수 37/37 SUCCESS·선택 2 SKIPPED. 선택 snapshot의 외부 weight/index 링크 UNKNOWN 및 정상 비디오·repo relocation 회귀. 본 증거 head CI 별도; byte owner/manifest·typed adapter/actual provider 미완료, 체크 2/3/4 [ ]. P2.5→P2.6→#18 영향 구현 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 # P1.5 실제 snapshot 링크 범위 정정
 
 2026-12-30 KST #22 Draft 1/5: 원본 `served_snapshot`의 독립 `complete` 경로를 선택된 HF weight/index 링크의 자기 blob 범위와 맞췄다. 비디오 미선택 파티션·저장소 relocation 유지. Registry/Fetch 관련 94/94 로컬 PASS, 필수 CI 신규 head 확인 필요. owner/byte manifest/actual alias 및 typed adapter/producer 미완료, 체크 2/3/4 [ ]; P2.5→P2.6→#18 영향 구현 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

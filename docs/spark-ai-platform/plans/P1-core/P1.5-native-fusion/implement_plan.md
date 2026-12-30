@@ -99,4 +99,6 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 
 [원본 Registry와 Cockpit 경계](CHECK-2-IDENTITY-BOUNDARY.md): `served_snapshot`의 독립 완료 경로에도 선택된 weight/index symlink의 자기 blob 경유 검사를 적용한다. 선택하지 않은 비디오 파티션과 전체 저장소 relocation은 기존 유효 경로로 보존. Registry/Fetch 관련 94/94 로컬 PASS, 정책·경로·인벤토리 PASS, 신규 head CI 별도. 이 판정은 bytes/owner/manifest 증명이 아니므로 체크 2/3/4 [ ], 전체 1/5 및 P2.5→P2.6→#18 영향 보류.
 
+제품 head `4ff57170f3c43f22f939192a568edb043f1e985c` [CI 52669673395](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52669673395) 필수 policy 37/37 SUCCESS·선택 2 SKIPPED. 제품 코드/시험은 그대로, 본 증거 head의 CI는 별도 확인한다. 체크 2/3/4 [ ], 1/5 유지.
+
 후속 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 문서 head CI 별도. actual byte/owner/alias 및 typed adapter/health·metrics 전체 수용 미달, P2.5→P2.6→#18 영향 구현 보류.
