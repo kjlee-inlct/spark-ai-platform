@@ -1,3 +1,7 @@
+# P1.5 빈 Engine load 관측 정정
+
+2026-12-30 KST #22 Draft 1/5: R-01 `collect_engine_fast`의 빈·무효 load 행이 직전 healthy를 유지하지 않도록 UNKNOWN 처리. 실제 Cockpit collector 132/132, Kolibri/Nemotron 69/69 및 정책·경로 로컬 PASS, 신규 head CI 별도. 원본 GGUF/ckpt-fetch pin은 선택 artifact 한정으로 전체 native byte manifest/owner가 없어 체크 2 [ ]; typed adapter/실제 provider·producer 미완료로 체크 3/4 [ ], P2.5→P2.6→#18 영향 구현 보류. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
+
 # P1.5 index shard 제품 CI 확인
 
 2026-12-30 KST #22 Draft 1/5: 제품 head `7c19452d02e179fac6f3d22e6e4a79044856e0cd` [CI 52671442463](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52671442463) 필수 37/37 SUCCESS·선택 2 SKIPPED. 비표준 shard 외부 링크와 unreadable index 회귀 정정. 본 증거 head CI 별도; byte owner/manifest·typed adapter·actual provider 미완료, 체크 2/3/4 [ ], P2.5→P2.6→#18 영향 구현 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

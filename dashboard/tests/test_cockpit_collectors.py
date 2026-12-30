@@ -1683,6 +1683,21 @@ class TheCanaryIsSaidInflightToThePage(Base):
         out = self.cp.collect_engine_fast()
         self.assertFalse(out["canary_inflight"], out)
 
+    def test_empty_or_invalid_load_cannot_keep_previous_health(self):
+        previous = dict(self.cp.HEALTH)
+        try:
+            for load in ([], [{}], [{"num_reqs": "0", "num_waiting_reqs": 0}],
+                         [{"num_reqs": -1, "num_waiting_reqs": 0}]):
+                with self.subTest(load=load):
+                    self.cp.HEALTH.update(ok=True, ts=time.time())
+                    self.cp.engine_load = lambda timeout=3.0: load
+                    out = self.cp.collect_engine_fast()
+                    self.assertIsNone(out["load"])
+                    self.assertFalse(out["healthy"])
+        finally:
+            self.cp.HEALTH.clear()
+            self.cp.HEALTH.update(previous)
+
     def test_a_canary_begun_over_a_minute_ago_is_over(self):
         # its request gives up at 25 s: a begin older than a minute is a lost end, not a flight
         with self.cp.METRICS_LOCK:

@@ -2206,6 +2206,13 @@ def collect_engine_fast():
                 load = kolibri_load(timeout=3)
             except Exception:  # noqa: BLE001
                 load = None
+    # A successful HTTP response with no usable row is not a healthy idle
+    # engine. Preserve the prior liveness evidence only for a real load row.
+    if (type(load) is not list or not load or type(load[0]) is not dict
+            or type(load[0].get("num_reqs")) is not int
+            or type(load[0].get("num_waiting_reqs")) is not int
+            or load[0]["num_reqs"] < 0 or load[0]["num_waiting_reqs"] < 0):
+        load = None
     now = time.time()
     num_reqs, waiting = 0, 0
     try:

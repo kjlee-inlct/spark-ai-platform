@@ -107,4 +107,8 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 
 제품 head `7c19452d02e179fac6f3d22e6e4a79044856e0cd` [CI 52671442463](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52671442463) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ], P1.5 1/5 유지.
 
+## 체크 2 출처 재평가·체크 3 독립 관측 정정
+
+[실제 byte 출처](CHECK-2-IDENTITY-BOUNDARY.md)는 선택 파일 pin/크기 관측에 한정하며 전체 trusted manifest가 없어 체크 2 [ ] 유지. 독립적으로 [원본 Cockpit load caller](CHECK-3-ENGINE-PIN-BOUNDARY.md)의 빈·무효 행이 직전 healthy 상태를 유지하던 결함을 수정하고 실제 collector 132/132·family 69/69·정책/경로 PASS. 신규 제품 head CI 별도. 체크 3 typed adapter와 체크 4 provider/producer는 미완료, 전체 1/5 및 P2.5→P2.6→#18 영향 보류.
+
 후속 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 문서 head CI 별도. actual byte/owner/alias 및 typed adapter/health·metrics 전체 수용 미달, P2.5→P2.6→#18 영향 구현 보류.

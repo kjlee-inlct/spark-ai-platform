@@ -85,3 +85,7 @@ R-01 원본 `dashboard/registry.py::snapshot_complete/scan_hf_cache`와 실제 `
 첫 Registry/Fetch 95건은 1 FAIL: Cockpit은 UNKNOWN이지만 Registry target이 complete. Registry 경로 정정 후 기존 unreadable index 시험 1 FAIL: scope 결과의 단락 평가로 strict read 오류가 scan failure로 전파되지 않음. `_index_shards(..., strict=True)`로 기존 관측 오류를 복구해 Registry/Fetch 96/96 로컬 PASS. 원본 checkpoint whole 8/8, Legacy 22/22, 정책 10/10, 경로 8/8, 인벤토리·diff PASS. 신규 제품 head CI 별도. 범위 관측이며 실제 bytes/hash, owner/provenance, immutable manifest/receipt/alias는 아직 검증하지 않음. 체크 2 [ ], P1.5 1/5, GPU/운영 NOT_RUN.
 
 제품 head `7c19452d02e179fac6f3d22e6e4a79044856e0cd` [CI 52671442463](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52671442463) policy 필수 37/37 SUCCESS·선택 2 SKIPPED. 원본 Registry 필수 단계의 신규 `.bin` index 참조 시험 포함. 이 증거 head CI 별도 확인.
+
+## 실제 byte 출처 재확인
+
+R-01 `lanes/gguf-fetch.py::spec/fetch_one`은 선택 GGUF의 SHA256:크기 pin을 갖지만 `whole()`은 저장된 blob의 크기만 관측한다. `lanes/ckpt-fetch.py::check_sha256`도 호출자가 지정한 PATH별 pin에 한정한다. `lanes/ple-table.py::snapshot_blob/table_files`는 PLE 부분 집합의 경로·blob 범위이며 전체 모델/토크나이저/draft의 byte manifest가 아니다. 따라서 현재 native 27B/Flash Recipe 전체에 대한 신뢰된 owner·inventory·hash 출처와 실제 alias 증거가 아직 없다. 부분 pin/캐시 존재를 `ArtifactCheck` 또는 READY로 승격하지 않는다. 다음 구현은 선택 구성요소 전체의 source-backed manifest, bounded no-follow reader, owner·변조/재검사 경계를 확인한 후 실제 consumer에 연결한다. 코드/시험을 이 근거만으로 완료 처리하지 않으며 체크 2 [ ] 유지.
