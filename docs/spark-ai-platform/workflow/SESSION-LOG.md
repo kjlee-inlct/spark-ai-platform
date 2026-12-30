@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22: index 지명 shard 제품 head `7c19452d02e179fac6f3d22e6e4a79044856e0cd` [CI 52671442463](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52671442463) 필수 37/37 SUCCESS·선택 2 SKIPPED. 국소 FAIL 두 번 정정 기록은 [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 본 증거 head CI 별도; byte owner/manifest/actual alias 미완료, 1/5.
+
 2026-12-30 P1.5 #22 Draft 1/5: index가 지명한 shard.bin 외부 symlink의 Registry/Cockpit 완료 오판을 정정. 첫 target 판정 1 FAIL 및 strict unreadable scan 1 FAIL 후 수정, 관련 96/96·checkpoint 8/8·Legacy 22/22·정책/경로/인벤토리 PASS. 신규 head CI 대기; byte owner/manifest·actual alias/typed adapter 미완료. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-30 P1.5 #22: 선택 링크 제품 head `4ff57170f3c43f22f939192a568edb043f1e985c` [CI 52669673395](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52669673395) policy 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도, byte owner/manifest·typed adapter/actual alias 미완료, 체크 2/3/4 [ ], P1.5 1/5.

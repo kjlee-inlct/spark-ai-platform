@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft 1/5: index shard 제품 head `7c19452d02e179fac6f3d22e6e4a79044856e0cd` [CI 52671442463](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52671442463) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도, byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ].
+
 2026-12-30 P1.5 #22 Draft 1/5: 원본 index의 비표준 shard 외부 symlink를 Registry/Cockpit UNKNOWN 판정에 포함. 국소 FAIL 2건 정정 후 Registry/Fetch 96/96, checkpoint 8/8, Legacy 22/22 및 정책·경로·인벤토리 PASS. 새 CI 대기, byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [체크 2](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-30 P1.5 #22 Draft 1/5: 제품 head `4ff57170f3c43f22f939192a568edb043f1e985c` [CI 52669673395](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52669673395) 필수 37/37 SUCCESS·선택 2 SKIPPED. Cockpit 선택 snapshot 링크 경계, 본 증거 head CI 별도. byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ].

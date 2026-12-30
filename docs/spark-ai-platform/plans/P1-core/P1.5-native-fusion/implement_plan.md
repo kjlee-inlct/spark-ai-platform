@@ -105,4 +105,6 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 
 [실제 원본 reader/caller와 회귀](CHECK-2-IDENTITY-BOUNDARY.md)에 따라 index의 `weight_map`이 지명한 비표준 확장자 shard도 Registry와 Cockpit의 링크 범위 판정에 포함한다. 첫 두 국소 FAIL을 수정·재실행하여 Registry/Fetch 96/96, checkpoint whole 8/8, Legacy 22/22, 정책·경로·인벤토리 PASS. 신규 head CI 별도; byte owner/manifest·actual alias 미완료로 체크 2/3/4 [ ], 전체 1/5 유지. 다음 단계는 신뢰 가능한 source-backed inventory·byte reader와 native float 의미 손실 없는 변환 판정.
 
+제품 head `7c19452d02e179fac6f3d22e6e4a79044856e0cd` [CI 52671442463](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52671442463) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ], P1.5 1/5 유지.
+
 후속 head `fddcff21685eae9ebf49cf169538b24047ea67ee` [CI 52627828080](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52627828080) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 문서 head CI 별도. actual byte/owner/alias 및 typed adapter/health·metrics 전체 수용 미달, P2.5→P2.6→#18 영향 구현 보류.
