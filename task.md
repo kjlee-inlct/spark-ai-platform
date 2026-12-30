@@ -40,7 +40,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
-P1.5 체크 2 진행(2026-12-31): 선택 GGUF 무효 재할당의 실제 target UNKNOWN 정정은 제품 `77a5ccbdf277bf77b0287041421f690e07f78f31` CI 52854523388 필수 37/37 SUCCESS. 후속 Hub Delete 조회의 작은 파일 관측 hash와 이름만 비교 분리·외부 링크 무읽기 회귀 로컬 112/112 PASS, 새 head CI 전. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 전체 byte manifest/owner 및 체크 2/3/4 [ ]·1/5 유지.
+P1.5 체크 2 진행(2026-12-31): 선택 GGUF 무효 재할당의 실제 target UNKNOWN 정정은 제품 `77a5ccbdf277bf77b0287041421f690e07f78f31` CI 52854523388 필수 37/37 SUCCESS. 후속 Hub Delete 조회의 작은 파일 관측 hash와 이름만 비교 분리·외부 링크 무읽기 회귀 로컬 112/112 PASS, 제품 `03850e879fa1ab09c0a2ac63d1b3628113fcc802` CI 52862147856 필수 37/37 SUCCESS·선택 2 SKIPPED. 증거 head CI 별도 확인. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 전체 byte manifest/owner 및 체크 2/3/4 [ ]·1/5 유지.
 
 | Done | ID | Task | State | Dependencies | Implementation plan | Reserved branch | PR |
 |---|---|---|---|---|---|---|---|
