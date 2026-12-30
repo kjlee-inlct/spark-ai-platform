@@ -942,6 +942,10 @@ INSTALLER_REWRITES = ("config.json", "hf_quant_config.json")
 # tool cached under another name than its git id (NVIDIA Sync's launcher names them by sha256: the disk cleanup of
 # 2026-11-16 read them "different" until their content was hashed). A larger one is not read: it stays unverified.
 HASH_MAX = 64 * 2**20
+# A named blob in the Hub cache is presence evidence, not proof that its
+# current bytes still match its name. Hash only small named files on this
+# on-demand Delete preview; large weights remain explicitly name-only.
+NAMED_BYTE_VERIFY_MAX = 1 << 20
 
 
 def _hashes(path) -> tuple[str, str]:
@@ -960,14 +964,18 @@ def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:
     """Whether the Hub serves every file of a cached revision as it is here, from the revision's file list with its
     blob ids and LFS sha256 (GET /api/models/<repo>/revision/<rev>?blobs=true): what deleting it loses.
 
-    A linked file is the same when the name of the blob it reaches is the Hub's sha256 or git id at the same size, or
-    its content hashes to one of them. A file written in the snapshot (no link) is "rewritten here" when the Hub has a
+    A linked file is the same when its observed content hashes to the Hub's sha256 or git id, or a larger scoped blob's
+    name and size match. A file written in the snapshot (no link) is "rewritten here" when the Hub has a
     file of that name and its content differs: the installers rewrite a few configs (YaRN's config.json, keeping the
     original as config.json.pre-yarn, which is compared under the original name; the fp8 KV declaration of
     hf_quant_config.json) and write them again from the Hub's. {"same", "rewritten": [...], "differs": [...],
-    "absent": [...], "unverified": [...], "identical": bool}."""
+    "absent": [...], "unverified": [...], "identical": bool}. observed_hash_matches
+    records bounded content comparisons; name_only records larger linked files
+    accepted by blob name and size alone. Neither is an immutable receipt or
+    a complete model manifest, and the path may change after observation."""
     up = {s.get("rfilename"): s for s in siblings if isinstance(s, dict)}
-    out = {"same": 0, "rewritten": [], "differs": [], "absent": [], "unverified": []}
+    out = {"same": 0, "rewritten": [], "differs": [], "absent": [], "unverified": [],
+           "observed_hash_matches": [], "name_only": []}
     for base, _dirs, files in os.walk(snap):
         for fn in sorted(files):
             p = Path(base) / fn
@@ -984,17 +992,31 @@ def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:
             except OSError:
                 out["differs"].append(rel)                  # a link to nothing: what it named is gone here
                 continue
+            # The Hub's file list cannot authorize reading an arbitrary linked
+            # path. A normal snapshot link first enters its own repository's
+            # blobs, possibly continuing into the Hub's shared blob store.
+            if p.is_symlink() and not _weight_link_scoped(p, snap.parent.parent):
+                out["unverified"].append(rel)
+                continue
             # the repository blob's name, or the shared store's blob it links to, named otherwise (snac_24khz's
             # repository blob is the Hub's sha256, its shared blob another hash)
             names = {os.path.basename(os.path.realpath(p)), os.path.basename(_hop(p) or "")}
             if p.is_symlink() and names & ids and usize in (None, size):
-                out["same"] += 1
-                continue
+                if size > min(NAMED_BYTE_VERIFY_MAX, HASH_MAX):
+                    out["same"] += 1
+                    out["name_only"].append(rel)
+                    continue
             if size > HASH_MAX:
                 out["unverified"].append(rel)
                 continue
-            if set(_hashes(p)) & ids:
+            try:
+                matched = bool(set(_hashes(p)) & ids)
+            except OSError:
+                out["differs"].append(rel)
+                continue
+            if matched:
                 out["same"] += 1
+                out["observed_hash_matches"].append(rel)
             elif not p.is_symlink() and rel in INSTALLER_REWRITES:
                 out["rewritten"].append(rel)
             else:

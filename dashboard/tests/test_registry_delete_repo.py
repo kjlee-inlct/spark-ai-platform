@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[1]))
@@ -311,6 +312,26 @@ class UpstreamVerdict(unittest.TestCase):
         self.linked("config.json", c)
         v = rg.upstream_verdict(self.snap, [self.sib("model.safetensors", w), self.sib("config.json", c, lfs=False)])
         self.assertEqual((v["same"], v["identical"]), (2, True))
+        self.assertEqual(v["observed_hash_matches"], ["config.json", "model.safetensors"])
+        self.assertEqual(v["name_only"], [])
+
+    def test_a_small_named_blob_with_changed_bytes_is_not_identical(self):
+        original = b"a" * 24
+        wrong = b"b" * len(original)
+        self.linked("model.safetensors", wrong, name=self.hashes(original)[1])
+        v = rg.upstream_verdict(self.snap, [self.sib("model.safetensors", original)])
+        self.assertEqual((v["same"], v["differs"], v["identical"]),
+                         (0, ["model.safetensors"], False))
+        self.assertEqual((v["observed_hash_matches"], v["name_only"]), ([], []))
+
+    def test_external_named_link_is_not_read_or_certified(self):
+        data = b"foreign"
+        foreign = self.root / "outside" / self.hashes(data)[1]
+        write(foreign, data)
+        link(self.snap / "model.safetensors", foreign)
+        with patch.object(rg, "_hashes", side_effect=AssertionError("external bytes read")):
+            v = rg.upstream_verdict(self.snap, [self.sib("model.safetensors", data)])
+        self.assertEqual((v["unverified"], v["identical"]), (["model.safetensors"], False))
 
     def test_configs_the_installers_rewrite(self):
         orig, patched = b'{"rope": null}', b'{"rope": "yarn"}'
@@ -361,7 +382,9 @@ class UpstreamVerdict(unittest.TestCase):
         link(self.snap / "w.bin", self.blobs / sha)
         old, rg.HASH_MAX = rg.HASH_MAX, 10                   # by its names alone, not by its content
         self.addCleanup(setattr, rg, "HASH_MAX", old)
-        self.assertTrue(rg.upstream_verdict(self.snap, [self.sib("w.bin", data)])["identical"])
+        v = rg.upstream_verdict(self.snap, [self.sib("w.bin", data)])
+        self.assertTrue(v["identical"])
+        self.assertEqual((v["name_only"], v["observed_hash_matches"]), (["w.bin"], []))
 
 
 

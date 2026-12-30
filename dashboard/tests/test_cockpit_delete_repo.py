@@ -14,6 +14,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 DASH = HERE.parents[1]
@@ -120,6 +121,24 @@ class DeleteRepo(unittest.TestCase):
         self.assertEqual(body["result"]["bytes"], want, body)
         self.assertFalse(self.repo.exists())
         self.assertTrue(any(f"deleted {DSPARK}" in ln for ln in body["lines"]), body["lines"])
+
+    def test_delete_preview_separates_observed_bytes_from_blob_names(self):
+        observed = self.cp.repo_delete_plan(self.cache, DSPARK)["revisions"][0]
+        self.assertEqual(observed["observed_hash_matches"], sorted(self.files))
+        self.assertEqual(observed["name_only"], [])
+        snap = self.repo / "snapshots" / self.rev
+        for name, data in self.files.items():
+            blob = self.repo / "blobs" / hashlib.sha256(data).hexdigest()
+            (self.repo / "blobs" / f"{self.rev[:4]}-{name}").rename(blob)
+            (snap / name).unlink()
+            (snap / name).symlink_to(os.path.relpath(blob, snap))
+        with patch.object(self.cp.rg, "NAMED_BYTE_VERIFY_MAX", 1):
+            plan = self.cp.repo_delete_plan(self.cache, DSPARK)
+        self.assertTrue(plan["identical"])
+        revision = plan["revisions"][0]
+        self.assertEqual(revision["observed_hash_matches"], [])
+        self.assertEqual(revision["name_only"], sorted(self.files))
+        self.assertTrue(self.repo.exists(), "the preview must not delete the repository")
 
     def test_a_repository_the_hub_serves_otherwise_needs_the_loss_confirmed(self):
         self.hub_files[DSPARK] = [sibling("config.json", b"{}"), sibling("w.safetensors", b"z" * 10)]

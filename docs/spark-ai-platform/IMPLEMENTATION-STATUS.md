@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft 1/5: Hub Delete 조회의 작은 blob 관측 hash/대형 이름만 확인 판정을 분리하고 외부 링크 읽기 차단. 관련 112/112 로컬 PASS, 신규 head CI 전. 전체 manifest/owner·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-31 P1.5 #22 Draft 1/5: 무효 선택 GGUF 선언의 첫 유효 경로 사용을 실제 Cockpit target에서 `unknown`으로 정정, 로컬 관련 100/100·정책 10/10·경로 8/8 PASS. 제품 `77a5ccbdf277bf77b0287041421f690e07f78f31` CI 52854523388 필수 37/37 SUCCESS·선택 2 SKIPPED. byte/owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-31 P1.5 #22 Draft 1/5: 선택 GGUF installer 선언의 무효 재할당 충돌을 Registry reader에서 격리하고 부정 회귀 추가. 제품 `ec6cf02cec0ec5b65c8ad3cdf2003caac9d60d5e` CI 52850742320 필수 37/37 SUCCESS·선택 2 SKIPPED; byte/owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

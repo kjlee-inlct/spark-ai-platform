@@ -1,5 +1,9 @@
 # SA-07 - Registry·Recipe·모델 설정
 
+## 2026-12-31 P1.5 — 원본 Hub 비교의 byte 관측 경계
+
+입력 `91fc55ec8121770e997a0563d13f5a897b2ed7f8`: `dashboard/registry.py` blob `a06488152549f7f171b0d2dc51c39465ef747394` L942–1004 `_hashes/upstream_verdict`, `dashboard/cockpit.py` blob `4533b2aa73e73e9202b999a454e1cf21f894a753` L8560–8615 `hub_verdict/repo_delete_plan` SOURCE_REVIEWED. 원본 Delete 조회는 이름·크기 일치 링크를 내용 hash 없이 `same/identical`로 판정했다. 작은 scoped blob에 한한 관측 해시와 큰 링크의 `name_only`를 구분하고 외부 링크 bytes를 읽지 않도록 보강했다. 요청 시점 조회/네트워크 Hub 메타데이터는 소유자·전체 manifest·안정적 Recipe 증명 아님. [체크 2 근거](../../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md). 앞선 분석과 권리/실기 차단 유지.
+
 ## 2026-12-31 P1.5 — 선택 GGUF 선언 충돌 (범위 한정 SOURCE_REVIEWED)
 
 후속 입력 #22 `0383480b70326b2851d25d962f6043041516e2d7`: `dashboard/cockpit.py::_read_once` L6015–6038에서 `pinned_paths/pinned_files`의 첫 유효 경로와 `declared_file_pins`의 빈 선언이 불일치해도 target을 UNKNOWN에 넣지 않는 실제 caller 누락을 확인했다. 선택 target만 선언 개수/경로 일치 여부를 검사하여 `missed/why/targets`로 격리하고 실제 `registry_snapshot`에서 `unknown`을 검증한다. 읽기 전용, 원본 fetch·기본 target 불변; 전체 byte/owner identity 미인증. [체크 2 근거](../../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft 1/5: 입력 `91fc55ec8121770e997a0563d13f5a897b2ed7f8` CI 52855180798 SUCCESS. 원본 Hub Delete 비교가 이름·크기만으로 `identical` 처리하던 경계를 관측 hash/이름만 비교로 분리, 범위 밖 링크 무읽기 회귀. 관련 112/112·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 전. 전체 byte/owner/manifest·typed adapter/provider 미완료. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-31 P1.5 #22 Draft: 제품 `77a5ccbdf277bf77b0287041421f690e07f78f31` CI 52854523388 필수 37/37 SUCCESS·선택 2 SKIPPED. Registry reader 정정만으로 실제 Cockpit target이 UNKNOWN이 되지 않는 누락을 `missed/targets`와 실제 caller 회귀로 정정. 관련 100/100·정책 10/10·경로 8/8 로컬 PASS. byte identity/owner·typed adapter/provider 미완료, 체크 2/3/4 [ ]·1/5. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-31 P1.5 #22 Draft: 제품 head `ec6cf02cec0ec5b65c8ad3cdf2003caac9d60d5e` CI 52850742320 필수 37/37 SUCCESS·선택 2 SKIPPED. 선택 GGUF 변수의 무효 재할당 충돌을 원본 Registry reader/부정 회귀로 정정. 관련 로컬 99/99·정책 10/10·경로 8/8 PASS, 전체 CPU·GB10 NOT_RUN. 체크 2/3/4 [ ]·1/5, 전체 byte identity/owner·typed adapter/provider 미완료. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
