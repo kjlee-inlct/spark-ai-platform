@@ -1,3 +1,5 @@
+2026-12-30 P1.5 #22 Draft: 제품 head `501a40cc9b2d8c1c207779b1b4da3e3f3ff71063` [CI 52768805218](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52768805218) 필수 37/37 SUCCESS(Engine 소비 경계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
+
 # P1.5 SGLang 토큰 용량 현재 route 경계
 
 2026-12-30 KST #22 Draft 1/5: R-01 실제 `/v1/loads`의 토큰 총량/사용량 누락·무효·used>total을 UNKNOWN으로 격리. Cockpit/metrics 187/187, 기타 family 53/53·정책/경로 18/18 로컬 PASS, 신규 head CI 별도. 체크 2/3/4 [ ], P2.5→P2.6→#18 보류. 직전 증거 head e7bcd5d135d61eee52d736f861f12245347984fb [CI 52758033976](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52758033976) 필수 37/37 SUCCESS. [체크 3](../plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md).
