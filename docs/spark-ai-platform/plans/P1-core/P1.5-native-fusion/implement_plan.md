@@ -124,3 +124,5 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 ## 체크 3 SGLang 요청 수 현재 route 소비 경계
 
 [실제 R-01 caller와 시험](CHECK-3-ENGINE-PIN-BOUNDARY.md): `/v1/loads?include=core` 요청 수의 손실성 정수 변환을 제거해 무효·누락 행을 UNKNOWN으로 전달. `/get_load` fallback 및 정상 route 보존. Cockpit/metrics 186/186, 기타 family 53/53, 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte identity·typed adapter·실제 provider/producer 미완료로 체크 2/3/4 [ ]·1/5 유지; P2.5→P2.6→#18 의존 구현 보류.
+
+제품 head `ffc55a028f6ce28a4ee0a22db7b9f1686dcef826` [CI 52757359326](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52757359326) 필수 37/37 SUCCESS(원본 Engine/Cockpit 소비 경계 단계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ], P1.5 1/5 유지.
