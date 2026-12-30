@@ -1,3 +1,7 @@
+# P1.5 선택 index 링크의 선행 범위 판정
+
+2026-12-30 KST #22 Draft 1/5: R-01 선택 snapshot/Registry에서 외부 index symlink의 내용 읽기 전 UNKNOWN 격리. Registry/Fetch 98/98 및 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ], P2.5→P2.6→#18 의존 구현 보류. 직전 증거 head a2dc7492c275373571f5378c9606a4b14a5c7081 [CI 52769495323](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52769495323) 필수 37/37 SUCCESS. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+
 2026-12-30 P1.5 #22 Draft: 제품 head `501a40cc9b2d8c1c207779b1b4da3e3f3ff71063` [CI 52768805218](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52768805218) 필수 37/37 SUCCESS(Engine 소비 경계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
 
 # P1.5 SGLang 토큰 용량 현재 route 경계

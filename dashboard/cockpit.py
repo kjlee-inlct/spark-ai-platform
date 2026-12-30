@@ -5312,6 +5312,12 @@ def served_snapshot(text: str, model: str, allow=None, rev: str | None = None):
         snap = repo_dir / "snapshots" / r
         if snap.is_dir():
             where = snap
+            # Check index links before snapshot_complete opens their JSON. An
+            # outside index is not a source of trusted shard declarations.
+            for idx in snap.rglob("*.safetensors.index.json"):
+                if rg.allowed(idx.relative_to(snap).as_posix(), allow) and idx.is_symlink() \
+                        and not rg._weight_link_scoped(idx, repo_dir):
+                    return "unknown", None
             if rg.snapshot_complete(snap, allow):
                 if not rg.weight_links_scoped(snap, allow):
                     return "unknown", None

@@ -89,3 +89,9 @@ R-01 원본 `dashboard/registry.py::snapshot_complete/scan_hf_cache`와 실제 `
 ## 실제 byte 출처 재확인
 
 R-01 `lanes/gguf-fetch.py::spec/fetch_one`은 선택 GGUF의 SHA256:크기 pin을 갖지만 `whole()`은 저장된 blob의 크기만 관측한다. `lanes/ckpt-fetch.py::check_sha256`도 호출자가 지정한 PATH별 pin에 한정한다. `lanes/ple-table.py::snapshot_blob/table_files`는 PLE 부분 집합의 경로·blob 범위이며 전체 모델/토크나이저/draft의 byte manifest가 아니다. 따라서 현재 native 27B/Flash Recipe 전체에 대한 신뢰된 owner·inventory·hash 출처와 실제 alias 증거가 아직 없다. 부분 pin/캐시 존재를 `ArtifactCheck` 또는 READY로 승격하지 않는다. 다음 구현은 선택 구성요소 전체의 source-backed manifest, bounded no-follow reader, owner·변조/재검사 경계를 확인한 후 실제 consumer에 연결한다. 코드/시험을 이 근거만으로 완료 처리하지 않으며 체크 2 [ ] 유지.
+
+## 선택 index 외부 링크의 선행 내용 조회 차단 (2026-12-30 KST)
+
+R-01 `dashboard/cockpit.py::served_snapshot`은 `rg.snapshot_complete`로 index JSON을 읽은 뒤에야 `rg.weight_links_scoped`로 외부 링크를 UNKNOWN 처리했다. `dashboard/registry.py::scan_hf_cache`도 범위 밖 index symlink를 확인하고서 `_index_shards`를 호출했다. 기존 R-01 `_weight_link_scoped` 판정을 재사용해 선택된 외부 index 링크는 Cockpit에서 JSON 조회 전에 UNKNOWN으로, Registry에서는 scope 실패로 표시한 뒤 shard 파싱을 건너뛴다. 정상 자기 repo blob 링크와 선택 파티션·index 없는 경로, 원본 fetch의 `snapshot_complete` 존재 의미 및 실행/다운로드 권한은 유지한다. R-02/R-03 코드 이식 없음, G7 차단 유지.
+
+실제 외부 index를 가리키는 symlink와 JSON parser 호출 금지 spy 2/2, Registry/Fetch 98/98, 정책/경로 18/18·인벤토리·diff 로컬 PASS. 관련 Cockpit 부정 시험을 기존 필수 Registry CI 단계에 추가했다. byte hash/owner·TOCTOU 및 전체 artifact manifest를 검증한 것은 아니며 체크 2 [ ], P1.5 1/5. 신규 head CI 별도, 전체 CPU·GB10·운영 NOT_RUN. 직전 증거 head `a2dc7492c275373571f5378c9606a4b14a5c7081` [CI 52769495323](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52769495323) 필수 37/37 SUCCESS·선택 2 SKIPPED.

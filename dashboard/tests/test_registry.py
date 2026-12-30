@@ -19,6 +19,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'tests'))
 from layout import where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
@@ -351,6 +352,21 @@ class WhatARevisionTakes(unittest.TestCase):
         self.assertFalse(m["revisions"][0]["weight_link_scope_complete"])
         self.assertFalse(m["revisions"][0]["complete"])
         self.assertTrue(rg.snapshot_complete(snap), "presence alone still has its original meaning")
+
+    def test_outside_index_is_not_parsed_during_inventory(self):
+        repo = fake_repo(self.root, {"a" * 40: {
+            "model.safetensors.index.json": b'{"weight_map":{"a":"w.safetensors"}}',
+            "w.safetensors": b"x",
+        }})
+        idx = repo / "snapshots" / ("a" * 40) / "model.safetensors.index.json"
+        outside = self.root / "foreign.index.json"
+        outside.write_text('{"weight_map":{"a":"w.safetensors"}}')
+        idx.unlink()
+        idx.symlink_to(outside)
+        with patch.object(rg, "_index_shards", side_effect=AssertionError("external index read")):
+            (model,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(model["revisions"][0]["weight_link_scope_complete"])
+        self.assertFalse(model["revisions"][0]["complete"])
 
     def test_weight_link_scope_accepts_shared_store_through_repo_blob(self):
         repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x"}})

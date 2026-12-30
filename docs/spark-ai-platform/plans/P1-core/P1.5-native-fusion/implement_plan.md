@@ -132,3 +132,7 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 [원본 현재 load route와 실제 Cockpit 소비](CHECK-3-ENGINE-PIN-BOUNDARY.md): 손실성 정수 변환으로 누락·무효 토큰 총량/사용량을 정상 pool로 오인하지 않도록 정정. 기존 정상/404 fallback 보존. Cockpit/metrics 187/187·기타 family 53/53 및 정책/경로 18/18 로컬 PASS; 신규 head CI 별도. 전체 owner/byte manifest·typed adapter·실제 provider/producer 미완료, 체크 2/3/4 [ ]·P1.5 1/5 및 P2.5→P2.6→#18 의존 구현 보류.
 
 제품 head `501a40cc9b2d8c1c207779b1b4da3e3f3ff71063` [CI 52768805218](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52768805218) 필수 37/37 SUCCESS(Engine 소비 경계 포함)·선택 2 SKIPPED. 본 증거 head CI 별도; 체크 2/3/4 [ ]·P1.5 1/5 유지.
+
+## 체크 2 선택 index 사전 범위 판정
+
+[원본 Registry 및 실제 Cockpit caller](CHECK-2-IDENTITY-BOUNDARY.md): 외부 index symlink는 JSON 파싱 전에 범위 밖으로 격리. Registry/Fetch 98/98, 정책/경로 18/18 로컬 PASS, 신규 head CI 별도. byte owner/manifest·typed adapter·실제 provider/producer 미완료이므로 체크 2/3/4 [ ]·1/5 유지.

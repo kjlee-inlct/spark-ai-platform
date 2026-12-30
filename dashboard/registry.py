@@ -426,12 +426,15 @@ def scan_hf_cache(root: Path) -> list[dict]:
                                     and entry.is_symlink() and not _weight_link_scoped(entry, d)):
                                 weight_link_scope_complete = False
                             if fn.endswith(".safetensors.index.json"):
-                                shards = _index_shards(entry, strict=True)
-                                if shards is None or any(
-                                        (entry.parent / shard).is_symlink()
-                                        and not _weight_link_scoped(entry.parent / shard, d)
-                                        for shard in shards):
-                                    weight_link_scope_complete = False
+                                # Never parse an index whose link already
+                                # points outside this repository's blob scope.
+                                if not (entry.is_symlink() and not _weight_link_scoped(entry, d)):
+                                    shards = _index_shards(entry, strict=True)
+                                    if shards is None or any(
+                                            (entry.parent / shard).is_symlink()
+                                            and not _weight_link_scoped(entry.parent / shard, d)
+                                            for shard in shards):
+                                        weight_link_scope_complete = False
                             try:
                                 st = entry.stat()
                             except OSError:

@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'tests'))
 from layout import mirror, mkfile, where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
@@ -127,6 +128,19 @@ class Fetch(unittest.TestCase):
         self.assertTrue(self.cp.rg.snapshot_complete(snap), "index shard exists")
         self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
         self.assertEqual(self.targets()["stock"]["state"], "unknown")
+
+    def test_outside_index_is_rejected_before_its_json_is_read(self):
+        model = "RadixArk/Qwen3.8-27B-NVFP4"
+        rev = self.pins["STOCK_REV"]
+        self.snap(model, rev)
+        snap = self.hub / "models--RadixArk--Qwen3.8-27B-NVFP4" / "snapshots" / rev
+        outside = self.tmp / "foreign.index.json"
+        outside.write_text('{"weight_map":{"a":"1.safetensors"}}')
+        idx = snap / "model.safetensors.index.json"
+        idx.unlink()
+        idx.symlink_to(outside)
+        with patch.object(self.cp.rg, "snapshot_complete", side_effect=AssertionError("external index read")):
+            self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
 
     def test_unselected_video_partition_does_not_change_selected_scope(self):
         model = "MiniMaxAI/MiniMax-H3"
