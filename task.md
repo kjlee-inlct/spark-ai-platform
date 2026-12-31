@@ -40,6 +40,8 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
+P1.5 체크 2(2026-12-31): Hub 출처 목록 누락·중복·무효 경로/크기를 Cockpit Delete 조회에서 오류로 격리. 관련 67/67 로컬 PASS·CI 대기. 실제 전체 목록 보증/bytes/alias 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 P1.5 체크 2(2026-12-31): 선택 byte 조회는 선언 전체를 읽기 전에 검증한다. 뒤쪽 무효 pin의 부분 관측·byte 읽기를 차단, Registry/Fetch 113/113 로컬 PASS·신규 CI 대기. 전체 artifact 출처·alias는 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 P1.5 체크 2(2026-12-31): 사용자 결정에 따라 HF blob 소유자 증명은 필수에서 제외. 경로·byte/전체 artifact 출처·운영 권한은 유지. native float→bounded decimal string 계약·원본 Cockpit 조회 연결, 로컬 Recipe 59/59·원본 50/50·Legacy 22/22 PASS, CI 대기. 전체 목록/alias·체크 2/3/4 [ ]·1/5. [계획](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/implement_plan.md).

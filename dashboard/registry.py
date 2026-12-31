@@ -1166,6 +1166,27 @@ def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:
     return out
 
 
+def hub_file_list_usable(siblings: object) -> bool:
+    """Reject ambiguous Hub metadata before using names as source evidence.
+
+    This checks only the response shape; it does not prove the API supplied
+    every artifact of a native Recipe or authorize a byte/identity claim.
+    """
+    if type(siblings) is not list or not siblings:
+        return False
+    names = set()
+    for item in siblings:
+        if not isinstance(item, dict):
+            return False
+        name, size = item.get("rfilename"), item.get("size")
+        if (type(name) is not str or not name or name.startswith("/") or "\\" in name or "\x00" in name
+                or any(part in ("", ".", "..") for part in name.split("/"))
+                or name in names or type(size) is not int or size < 0):
+            return False
+        names.add(name)
+    return True
+
+
 def classify(models: list[dict], pins: dict[str, str]) -> list[dict]:
     """Mark every cached revision pinned (by which var) or stray."""
     # the first variable that pins a revision names it: two may pin one (MiniMax-H3's commit, the video lane's checkpoint

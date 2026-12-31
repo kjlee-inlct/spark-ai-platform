@@ -31,3 +31,7 @@ R-01 `dashboard/registry.py::declared_file_pins`와 Cockpit `_read_once`의 안�
 ## 선언 집합의 원자적 입력 검사 (2026-12-31 KST)
 
 R-01 `dashboard/registry.py::observe_declared_bytes`는 뒤쪽 pin의 경로·SHA256·크기가 무효여도 앞쪽 pin의 byte를 먼저 읽고 관측 행을 부분 반환했다. 선언 전체를 먼저 검사하도록 정정하여 무효 집합은 파일을 읽지 않고 `files=[]`, `all_declared_match=False`로 반환한다. 뒤쪽 경로 이탈·해시 오류·boolean 크기 회귀는 실제 읽기 호출 금지 spy로 검증했다. Registry/Fetch 관련 113/113, 정책 10/10·경로 8/8 로컬 PASS; 신규 head CI 별도 확인. 선택 installer 선언만 다루며 전체 artifact 목록·출처 및 실제 alias는 미완료, 체크 2/3/4 [ ]·P1.5 1/5 Draft 유지.
+
+## Hub 파일 목록의 출처 입력 경계 (2026-12-31 KST)
+
+R-01 `dashboard/cockpit.py::hub_verdict`는 `siblings` 누락·빈 목록을 `[]`로 바꾸고, `registry.upstream_verdict`는 중복 파일명을 마지막 행으로 덮었다. 기존 Delete 미리보기의 출처 비교를 시작하기 전에 목록 형식, 비어 있지 않음, 상대 경로, 중복, 정수 크기를 검사한다. 부정 입력은 기존 `error` 응답으로 격리하며 정상 Hub 파일 목록의 판정은 유지한다. 실제 Cockpit/Registry Delete 67/67·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 별도 확인. 이것은 응답 모양의 선검사일 뿐 API의 전체 목록 보증이나 native Recipe artifact manifest·SHA256 출처/alias 권한이 아니다. 체크 2/3/4 [ ]·1/5 Draft 유지.

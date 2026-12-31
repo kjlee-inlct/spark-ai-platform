@@ -8568,7 +8568,10 @@ def hub_verdict(repo_id: str, snap: Path) -> dict:
                           404: "the Hub no longer has this revision"}.get(e.code, f"the Hub answered {e.code}")}
     except Exception as e:  # noqa: BLE001
         return {"error": f"the Hub could not be asked: {str(e)[:80]}"}
-    return rg.upstream_verdict(snap, j.get("siblings") or [])
+    siblings = j.get("siblings") if isinstance(j, dict) else None
+    if not rg.hub_file_list_usable(siblings):
+        return {"error": "the Hub file list is incomplete or ambiguous"}
+    return rg.upstream_verdict(snap, siblings)
 
 
 def repo_delete_plan(cache: str, repo_id: str, hub: bool = True) -> dict:

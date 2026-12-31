@@ -609,6 +609,20 @@ class DeleteRepo(unittest.TestCase):
         self.assertEqual(len(plan["revisions"]), 4, plan)
         self.assertLess(time.time() - t0, 1.2, "four revisions asked one after the other")
 
+    def test_ambiguous_hub_file_list_is_not_used_as_source_evidence(self):
+        good = sibling("w.safetensors", self.files["w.safetensors"])
+        snap = self.repo / "snapshots" / self.rev
+        for response in ({}, {"siblings": []}, {"siblings": [good, good]},
+                         {"siblings": [{**good, "rfilename": "../outside"}]},
+                         {"siblings": [{**good, "size": True}]},
+                         {"siblings": "not a list"}):
+            with self.subTest(response=response):
+                self.cp._get_json = lambda *_args, **_kwargs: response
+                verdict = self.cp.hub_verdict(DSPARK, snap)
+                self.assertEqual(verdict, {"error": "the Hub file list is incomplete or ambiguous"})
+        self.cp._get_json = lambda *_args, **_kwargs: {"siblings": self.hub_files[DSPARK]}
+        self.assertTrue(self.cp.hub_verdict(DSPARK, snap)["identical"])
+
     def test_what_another_project_keeps_has_no_delete(self):
         keep = self.tmp / "config" / "library-keep"
         keep.write_text(f"{DSPARK}  # side, brouillon de side-vlm\n# a comment line\n\n")
