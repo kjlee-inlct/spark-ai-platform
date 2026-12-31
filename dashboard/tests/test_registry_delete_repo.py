@@ -358,6 +358,53 @@ class UpstreamVerdict(unittest.TestCase):
         result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
                                                        "size_bytes": len(data)}])
         self.assertTrue(result["all_declared_match"])
+        self.assertEqual(result["files"][0]["storage_scope"], "shared_blob")
+        self.assertEqual(result["files"][0]["owner_refs"], "unknown")
+        refs = Path(str(shared) + ".refs")
+        refs.write_text(f"models--o--m/blobs/{sha}\n")
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertEqual(result["files"][0]["owner_refs"], "consistent")
+        another = self.root / "models--o--other" / "blobs" / sha
+        link(another, shared)
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertTrue(result["all_declared_match"], "owner uncertainty must not falsify observed bytes")
+        self.assertEqual(result["files"][0]["owner_refs"], "unknown")
+
+    def test_shared_refs_sidecar_is_bounded_and_never_follows_a_link(self):
+        refs = self.root / "blob.refs"
+        refs.write_bytes(b"x" * ((1 << 20) + 1))
+        self.assertIsNone(rg._refs_lines(refs))
+        refs.unlink()
+        foreign = self.root / "foreign-refs"
+        foreign.write_text("models--o--m/blobs/sha\n")
+        refs.symlink_to(foreign)
+        with patch.object(Path, "read_text", side_effect=AssertionError("external sidecar read")):
+            self.assertIsNone(rg._refs_lines(refs))
+
+    def test_shared_owner_graph_changing_during_observation_is_unknown(self):
+        data = b"weight"
+        sha = self.hashes(data)[1]
+        shared = self.root / "blobs" / sha[:2] / sha
+        write(shared, data)
+        blob = self.blobs / sha
+        link(blob, shared)
+        link(self.snap / "model.gguf", blob)
+        foreign = self.root / "outside" / sha
+        write(foreign, data)
+
+        def changed(*args):
+            blob.unlink()
+            link(blob, foreign)
+            return True
+
+        with patch.object(rg, "_shared_owner_refs_consistent", side_effect=changed):
+            result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                           "size_bytes": len(data)}])
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual(result["files"][0]["owner_refs"], "unknown")
+        self.assertEqual(result["files"][0]["status"], "unknown")
 
     def test_declared_byte_reader_allows_a_relocated_repository(self):
         data = b"relocated weight"
@@ -380,7 +427,8 @@ class UpstreamVerdict(unittest.TestCase):
         pin = {"path": "model.gguf", "sha256": self.hashes(data)[1], "size_bytes": len(data)}
         with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("foreign bytes read")):
             result = rg.observe_declared_bytes(self.snap, [pin])
-        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown"}])
+        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown",
+                                           "storage_scope": "unknown", "owner_refs": "unknown"}])
         self.assertFalse(result["all_declared_match"])
         self.assertEqual(rg.observe_declared_bytes(self.snap, [{**pin, "path": "../model.gguf"}])["files"], [])
         self.assertEqual(rg.observe_declared_bytes(self.snap, [{**pin, "size_bytes": True}])["files"], [])
@@ -395,7 +443,8 @@ class UpstreamVerdict(unittest.TestCase):
         pin = {"path": "model.gguf", "sha256": sha, "size_bytes": len(data)}
         with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("foreign bytes read")):
             result = rg.observe_declared_bytes(self.snap, [pin])
-        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown"}])
+        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown",
+                                           "storage_scope": "unknown", "owner_refs": "unknown"}])
 
     def test_configs_the_installers_rewrite(self):
         orig, patched = b'{"rope": null}', b'{"rope": "yarn"}'

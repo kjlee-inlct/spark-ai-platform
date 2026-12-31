@@ -126,22 +126,6 @@ R-01 `dashboard/registry.py::pinned_paths/pinned_files`와 `dashboard/cockpit.py
 
 제품 head `77a5ccbdf277bf77b0287041421f690e07f78f31` [CI 52854523388](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52854523388) 필수 policy 37/37 SUCCESS(신규 실제 target 회귀 포함), 선택 2 SKIPPED. PR #22 Draft/mergeable, 차단 리뷰 없음. 체크 2/3/4와 전체 융합 수용은 미완료이므로 Merge 보류; 본 증거 문서 head CI 별도 확인.
 
-## 원본 Hub 비교의 관측 byte와 이름 판정 분리 (2026-12-31 KST)
+## byte·owner 관측 상세 분할
 
-입력 #22 `91fc55ec8121770e997a0563d13f5a897b2ed7f8`, R-01 `dashboard/registry.py::upstream_verdict/_hashes` 현재 blob은 이 입력의 `dashboard/registry.py`(`a06488152549f7f171b0d2dc51c39465ef747394`) L942–1004, 실제 `dashboard/cockpit.py::hub_verdict/repo_delete_plan` blob `4533b2aa73e73e9202b999a454e1cf21f894a753` L8560–8615. 기존 Delete 미리보기의 Hub 비교는 blob 파일명과 크기가 일치하면 실제 bytes를 읽지 않고 `same/identical`로 판정한다. 원본 `gguf-fetch.py::whole`도 캐시 재사용 시 크기 판정이고, 새 Recipe 전체 manifest/owner가 아니다.
-
-기존 Registry reader를 EXTEND해 **1 MiB 이하의 이름 일치 파일**은 기존 `_hashes`로 Git blob oid/SHA256를 실제 비교하고, 일치 경로를 `observed_hash_matches`로 따로 노출한다. 이름만 확인한 큰 링크는 `name_only`로 남기고 기존 Delete 판정 `same/identical`의 의미는 보존한다. 저장소 자체 blob 또는 기존 허용된 공유 blob을 경유하지 않는 symlink는 내용 읽기 없이 `unverified`, `identical=False`로 격리한다. 작은 파일의 같은 길이 내용 변조와 외부 symlink의 무읽기, 정상 공유 blob·대형 이름만 비교, 실제 `repo_delete_plan` 응답의 두 종류를 기존 시험에 추가했다. 필수 Registry CI 단계에 실제 Cockpit caller 회귀를 하나 더 등록한다. R-02 후보 권리 G1/G2/G6 및 R-03 G7 차단은 그대로이며 외부 코드 이식 없음.
-
-이는 요청 시점의 파일 경로·Hub 파일 목록에 대한 **부분 관측**이다. `name_only` 및 이전 `identical`은 실제 byte proof가 아니고 `observed_hash_matches`도 TOCTOU/권한 있는 owner/전체 snapshot manifest 또는 Recipe digest의 지속 증거가 아니다. `complete`·실제 alias·READY로 승격하지 않는다. P1.5 체크 2/3/4 [ ], 1/5 Draft, P2.5→P2.6→#18 의존 구현 보류 및 전체 CPU/GB10/운영 NOT_RUN. 신규 head CI 확인 필요.
-
-검증(로컬 Python 3.12, SOURCE_ONLY): `python3 -m unittest dashboard.tests.test_registry_delete_repo dashboard.tests.test_cockpit_delete_repo dashboard.tests.test_registry dashboard.tests.test_registry_stale_incomplete -q` 112/112 PASS(exit 0), `python3 tests/test_platform_ci.py` 10/10 PASS, `python3 tests/test_layout.py` 8/8 PASS, `python3 tools/platform_ci.py` 문서/Task/경로 PASS, `python3 tools/platform_ci.py --syntax --base origin/develop` exit 0 및 `git diff --check` PASS. 첫 신규 Cockpit fixture는 해시명 없는 blob이라 `observed_hash_matches`가 정상 반환돼 예상 `name_only=[]`와 달랐고, 실제 해시명 blob으로 고친 뒤 전체 재실행했다. 외부 링크 무읽기 시험은 `_hashes` spy로 확인.
-
-제품 `03850e879fa1ab09c0a2ac63d1b3628113fcc802` [CI 52862147856](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52862147856): PR #22 필수 policy 37/37 SUCCESS(Registry·실제 Cockpit caller 회귀 포함), 선택 history-evidence·p03-runner-probe 2 SKIPPED. 체크 2/3/4 [ ]·P1.5 1/5 Draft 유지; 이 증거 head CI는 별도로 확인한다.
-
-## 선택 선언의 명시적 byte 관측 (2026-12-31 KST)
-
-R-01 `dashboard/registry.py::declared_file_pins`와 Cockpit `_read_once`의 안정 선언을 입력으로 `observe_declared_bytes`를 EXTEND하고 `observe_target_declared_bytes`를 명시적 caller로 추가했다. snapshot의 중첩 디렉터리·repo blob·공유 blob은 no-follow FD로 열고 SHA256를 streaming 비교한다. 외부 1·2차 링크는 읽지 않고 UNKNOWN, 크기/내용 불일치는 mismatch. 자동 Registry/Library 요청에서는 호출하지 않아 대형 GGUF를 매번 해시하지 않는다. 정상/변조/공유/외부 링크와 실제 Cockpit caller 회귀 110/110 로컬 PASS, 정책 10/10·경로 8/8 PASS, 새 head CI 대기.
-
-반환 `scope=declared_only`, `all_declared_match`는 선택 installer 선언 파일의 **호출 시점 byte 일치**만 의미한다. 전체 native Recipe inventory·권한 있는 owner·provenance/receipt·TOCTOU 및 실제 alias/READY는 미검증. 체크 2/3/4 [ ]·1/5 유지; R-03 G7 차단 및 SOURCE_ONLY.
-
-명시 실행: `python3 tools/observe_declared_bytes.py transcribe --cache <Registry의 cache 경로>`; JSON의 `match/mismatch/unknown`과 exit 0/2를 반환한다. 임시 캐시의 실제 CLI 정상·변조 회귀를 필수 Registry 단계에 추가.
+[원본 Hub 이름/byte 판정, 선택 선언의 명시적 byte 조회 및 공유 blob owner 링크 관측](CHECK-2-BYTE-OWNER-OBSERVATION.md)에 입력 blob `f6659f4f1b3d482b7c884a291aff3f2690d016bf` L129–끝의 원문과 이번 후속 기록을 보존한다. 체크 2 [ ]·P1.5 1/5 유지.

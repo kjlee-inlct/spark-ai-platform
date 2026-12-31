@@ -713,12 +713,20 @@ def _hop(link: Path) -> str | None:
 
 
 def _refs_lines(refs: Path) -> list[str] | None:
-    """Read only a regular, single-link sidecar with canonical relative owners."""
+    """Bounded, no-follow read of a single-link sidecar's canonical owners."""
     try:
-        st = refs.lstat()
-        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
-            return None
-        lines = [ln.strip() for ln in refs.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        fd = os.open(refs, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        with os.fdopen(fd, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > (1 << 20):
+                return None
+            raw = stream.read((1 << 20) + 1)
+            after = os.fstat(stream.fileno())
+            if (len(raw) > (1 << 20) or len(raw) != before.st_size or
+                    (before.st_dev, before.st_ino, before.st_mtime_ns, before.st_ctime_ns) !=
+                    (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_ctime_ns)):
+                return None
+        lines = [ln.strip() for ln in raw.decode("utf-8").splitlines() if ln.strip()]
         for ln in lines:
             parts = Path(ln).parts
             if (len(parts) != 3 or not parts[0].startswith(("models--", "datasets--", "spaces--"))
@@ -727,6 +735,23 @@ def _refs_lines(refs: Path) -> list[str] | None:
         return lines if len(set(lines)) == len(lines) else None
     except (OSError, UnicodeDecodeError):
         return None
+
+
+def _shared_owner_refs_consistent(repo: Path, shared_blob: Path, own_blob_name: str) -> bool:
+    """Only an observed .refs/visible-link agreement, not immutable provenance."""
+    try:
+        real = shared_blob  # the caller already opened this scoped store entry without following it
+        st = real.lstat()
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            return False
+        refs = _refs_lines(Path(str(real) + ".refs"))
+        owner = f"{repo.name}/blobs/{own_blob_name}"
+        if not refs or owner not in refs:
+            return False
+        store = os.path.normpath(os.path.realpath(repo.parent / "blobs"))
+        return set(refs) == _visible_shared_owners(repo.parent, store).get(str(real), set())
+    except (OSError, ValueError, RuntimeError):
+        return False
 
 
 def _visible_shared_owners(hub: Path, store: str) -> dict:
@@ -993,7 +1018,7 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
                 or not isinstance(expected, str) or re.fullmatch(r"[0-9a-f]{64}", expected) is None
                 or type(size) is not int or not 0 < size <= (1 << 63) - 1):
             return result  # never return a partial success for invalid declarations
-        row = {"path": rel, "status": "unknown"}
+        row = {"path": rel, "status": "unknown", "storage_scope": "unknown", "owner_refs": "unknown"}
         result["files"].append(row)
         try:
             with ExitStack() as stack:
@@ -1006,8 +1031,10 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
                 name = parts[-1]
                 entry = os.stat(name, dir_fd=parent, follow_symlinks=False)
                 watched = [(parent, name, signature(entry))]
+                storage_scope, shared_target, blob_name = "unknown", None, None
                 if stat.S_ISREG(entry.st_mode):
                     fd = os.open(name, file_flags, dir_fd=parent)
+                    storage_scope = "snapshot_file"
                 elif stat.S_ISLNK(entry.st_mode):
                     hop = os.path.normpath(os.path.join(str(snap), *parts[:-1],
                                                          os.readlink(name, dir_fd=parent)))
@@ -1022,6 +1049,7 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
                     watched.append((with_own, blob, signature(blob_entry)))
                     if stat.S_ISREG(blob_entry.st_mode):
                         fd = os.open(blob, file_flags, dir_fd=with_own)
+                        storage_scope = "repository_blob"
                     elif stat.S_ISLNK(blob_entry.st_mode):
                         shared_logical = repo.parent / "blobs"
                         shared = shared_logical.resolve(strict=True)
@@ -1036,6 +1064,8 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
                         shared_entry = os.stat(target.name, dir_fd=shard_fd, follow_symlinks=False)
                         watched.append((shard_fd, target.name, signature(shared_entry)))
                         fd = os.open(target.name, file_flags, dir_fd=shard_fd)
+                        storage_scope, shared_target, blob_name = (
+                            "shared_blob", shared / target.parent.name / target.name, blob)
                     else:
                         raise OSError("blob entry is not a regular file or scoped link")
                 else:
@@ -1053,6 +1083,13 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
                     signature(os.stat(n, dir_fd=d, follow_symlinks=False)) == sig for d, n, sig in watched)
                 if stable:
                     row["status"] = "match" if digest.hexdigest() == expected else "mismatch"
+                    row["storage_scope"] = storage_scope
+                    if storage_scope == "shared_blob" and row["status"] == "match":
+                        row["owner_refs"] = ("consistent" if _shared_owner_refs_consistent(repo, shared_target, blob_name)
+                                             else "unknown")
+                        if not all(signature(os.stat(n, dir_fd=d, follow_symlinks=False)) == sig
+                                   for d, n, sig in watched):
+                            row.update(status="unknown", storage_scope="unknown", owner_refs="unknown")
         except (OSError, RuntimeError, ValueError):
             pass  # unreadable, moving or unscoped entries are unknown, never absent/verified
     result["all_declared_match"] = len(result["files"]) == len(declarations) and all(
