@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft 1/5: Hub revision 응답의 모든 파일·크기·digest 종류를 `source_listing`으로 읽기 전용 노출. 원격 전용 파일과 Git SHA1은 SHA256 검증과 분리. Cockpit/Registry Delete 68/68 로컬 PASS, 새 CI 대기. native 복수 구성요소 전체 선택·bytes/alias 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 2026-12-31 P1.5 #22 Draft 1/5: Hub 파일 목록의 누락·중복·무효 경로/크기를 원본 Cockpit Delete 출처 조회에서 오류로 격리. 관련 67/67·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 대기. API 목록 전체성·artifact bytes/alias는 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2026-12-31 P1.5 #22 Draft 1/5: 선택 pin byte reader의 전체 선언 선검증으로 무효 후속 pin의 부분 관측과 읽기를 차단. 관련 113/113·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 대기. 직전 제품 head `4d848a97e00e8c4178d9c92c9a1a28862ee3fd03` CI 52903478785 필수 37/37 SUCCESS·선택 2 SKIPPED. 전체 artifact/source·actual alias·typed adapter 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).

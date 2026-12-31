@@ -1187,6 +1187,31 @@ def hub_file_list_usable(siblings: object) -> bool:
     return True
 
 
+def hub_source_listing(siblings: list[dict]) -> dict:
+    """Describe the API response's file scope, without claiming local bytes.
+
+    Git blob ids are SHA1 and cannot be substituted for a SHA256 artifact pin.
+    The Hub response itself is not proof that native selection or auxiliary
+    repositories are all represented here.
+    """
+    files = []
+    for item in sorted(siblings, key=lambda s: s["rfilename"]):
+        lfs = item.get("lfs")
+        sha256 = lfs.get("sha256") if isinstance(lfs, dict) else None
+        if (type(sha256) is str and re.fullmatch(r"[0-9a-f]{64}", sha256)
+                and type(lfs.get("size")) is int and lfs["size"] == item["size"]):
+            digest_kind, digest = "sha256", sha256
+        else:
+            blob = item.get("blobId")
+            digest_kind, digest = (("git_blob_sha1", blob) if type(blob) is str
+                                   and re.fullmatch(r"[0-9a-f]{40}", blob) else ("unknown", None))
+        files.append({"path": item["rfilename"], "size_bytes": item["size"],
+                      "digest_kind": digest_kind, "digest": digest})
+    return {"scope": "hub_revision_response", "files": files,
+            "sha256_pins_available": all(f["digest_kind"] == "sha256" for f in files),
+            "bytes_verified": False}
+
+
 def classify(models: list[dict], pins: dict[str, str]) -> list[dict]:
     """Mark every cached revision pinned (by which var) or stray."""
     # the first variable that pins a revision names it: two may pin one (MiniMax-H3's commit, the video lane's checkpoint

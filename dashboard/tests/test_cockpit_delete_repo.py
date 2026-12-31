@@ -623,6 +623,24 @@ class DeleteRepo(unittest.TestCase):
         self.cp._get_json = lambda *_args, **_kwargs: {"siblings": self.hub_files[DSPARK]}
         self.assertTrue(self.cp.hub_verdict(DSPARK, snap)["identical"])
 
+    def test_hub_response_listing_keeps_digest_scope_and_remote_only_files(self):
+        snap = self.repo / "snapshots" / self.rev
+        extra = sibling("tokenizer.json", b"remote only")
+        extra.pop("lfs")
+        self.cp._get_json = lambda *_args, **_kwargs: {
+            "siblings": [*self.hub_files[DSPARK], extra]}
+        verdict = self.cp.hub_verdict(DSPARK, snap)
+        listing = verdict["source_listing"]
+        self.assertEqual(listing["scope"], "hub_revision_response")
+        self.assertFalse(listing["bytes_verified"])
+        self.assertFalse(listing["sha256_pins_available"])
+        rows = {f["path"]: f for f in listing["files"]}
+        self.assertEqual(rows["tokenizer.json"], {
+            "path": "tokenizer.json", "size_bytes": len(b"remote only"),
+            "digest_kind": "git_blob_sha1", "digest": extra["blobId"]})
+        self.assertEqual(rows["w.safetensors"]["digest_kind"], "sha256")
+        self.assertTrue(verdict["identical"], "remote-only files do not change the old Delete comparison")
+
     def test_what_another_project_keeps_has_no_delete(self):
         keep = self.tmp / "config" / "library-keep"
         keep.write_text(f"{DSPARK}  # side, brouillon de side-vlm\n# a comment line\n\n")

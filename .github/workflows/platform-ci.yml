@@ -97,6 +97,7 @@ jobs:
             dashboard.tests.test_cockpit_delete_strays.Delete.test_unobservable_hub_is_not_dropped_at_cache_discovery \
             dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_delete_preview_separates_observed_bytes_from_blob_names \
             dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_ambiguous_hub_file_list_is_not_used_as_source_evidence \
+            dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_hub_response_listing_keeps_digest_scope_and_remote_only_files \
             dashboard.tests.test_cockpit_fetch.Fetch.test_invalid_named_ref_is_unknown_not_missing_or_pinned \
             dashboard.tests.test_cockpit_fetch.Fetch.test_selected_weight_link_outside_cache_is_unknown \
             dashboard.tests.test_cockpit_fetch.Fetch.test_index_named_nonstandard_shard_link_outside_cache_is_unknown \

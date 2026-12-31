@@ -8571,7 +8571,8 @@ def hub_verdict(repo_id: str, snap: Path) -> dict:
     siblings = j.get("siblings") if isinstance(j, dict) else None
     if not rg.hub_file_list_usable(siblings):
         return {"error": "the Hub file list is incomplete or ambiguous"}
-    return rg.upstream_verdict(snap, siblings)
+    return {**rg.upstream_verdict(snap, siblings),
+            "source_listing": rg.hub_source_listing(siblings)}
 
 
 def repo_delete_plan(cache: str, repo_id: str, hub: bool = True) -> dict:

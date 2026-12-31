@@ -35,3 +35,5 @@ R-01 `dashboard/registry.py::observe_declared_bytes`는 뒤쪽 pin의 경로·SH
 ## Hub 파일 목록의 출처 입력 경계 (2026-12-31 KST)
 
 R-01 `dashboard/cockpit.py::hub_verdict`는 `siblings` 누락·빈 목록을 `[]`로 바꾸고, `registry.upstream_verdict`는 중복 파일명을 마지막 행으로 덮었다. 기존 Delete 미리보기의 출처 비교를 시작하기 전에 목록 형식, 비어 있지 않음, 상대 경로, 중복, 정수 크기를 검사한다. 부정 입력은 기존 `error` 응답으로 격리하며 정상 Hub 파일 목록의 판정은 유지한다. 실제 Cockpit/Registry Delete 67/67·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 별도 확인. 이것은 응답 모양의 선검사일 뿐 API의 전체 목록 보증이나 native Recipe artifact manifest·SHA256 출처/alias 권한이 아니다. 체크 2/3/4 [ ]·1/5 Draft 유지.
+
+후속 읽기 전용 `source_listing`은 유효한 Hub revision 응답의 파일명·크기·digest 종류를 모두 표시한다. LFS SHA256와 크기가 일치하는 행만 `sha256`, Git blob ID는 `git_blob_sha1`, 나머지는 `unknown`이다. 원격에 있으나 로컬 snapshot에 없는 tokenizer도 목록에 남기고 기존 Delete `identical` 의미는 바꾸지 않는다. 관련 Cockpit/Registry Delete 68/68 로컬 PASS, 필수 Registry CI에 시험 추가·신규 head CI 대기. `scope=hub_revision_response`, `bytes_verified=False`이며 응답의 전체성, native Recipe가 선택하는 모델·tokenizer·draft·PLE의 합집합, 실제 로컬 bytes/identity와 alias는 아직 미검증이다. 체크 2/3/4 [ ]·1/5 Draft 유지.

@@ -23,6 +23,8 @@
 
 Hub 출처 파일 목록의 누락·중복·무효 경로/크기를 실제 Cockpit Delete 미리보기에서 오류로 격리했다. 관련 67/67 로컬 PASS, 신규 head CI 대기. 이는 목록의 완전성 보증이 아니며 전체 artifact 출처·identity/alias는 계속 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
+후속 `source_listing`으로 Hub 응답의 모든 파일과 SHA256/Git SHA1 구분·미검증 상태를 표시한다. 원격 전용 파일도 보이지만 native 복수 구성요소의 완전한 선택 목록은 아직 미확정. 관련 68/68 로컬 PASS, 신규 CI 대기. 체크 2/3/4 [ ]·1/5 유지. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 ## 수용 및 차단
 제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.
 ## 착수·체크 1 부분 (2026-12-28 KST)
