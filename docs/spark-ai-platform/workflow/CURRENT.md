@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22 Draft 1/5: 선택 pin byte reader의 전체 선언 선검증으로 무효 후속 pin의 부분 관측과 읽기를 차단. 관련 113/113·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 대기. 직전 제품 head `4d848a97e00e8c4178d9c92c9a1a28862ee3fd03` CI 52903478785 필수 37/37 SUCCESS·선택 2 SKIPPED. 전체 artifact/source·actual alias·typed adapter 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 2026-12-31 P1.5 #22 Draft 1/5: 사용자 결정으로 HF blob owner 증명은 체크 2 필수에서 제외(선택 관측 유지). 원본 float `mem_fraction`의 왕복 십진 문자열을 신뢰된 정책 범위로 검증하는 계약과 Cockpit 읽기 응답을 연결. Recipe 단위 59/59·원본 50/50·Legacy 22/22 로컬 PASS, 신규 CI 대기. 완전한 artifact/source 범위와 actual alias·typed adapter는 미완료, 체크 2/3/4 [ ]·P2.5→P2.6→#18 보류. [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md).
 
 2026-12-31 P1.5 #22 Draft 1/5: 선택 blob byte 관측에 공유 저장소 `.refs`와 현재 보이는 owner 링크 비교를 추가. 일치하면 `owner_refs=consistent`, 누락·불일치·이동은 UNKNOWN. 관련 112/112·삭제 31/31·정책 10/10·경로 8/8 로컬 PASS, 새 CI 대기. 전체 artifact/신뢰된 owner·float/alias는 미완료, 체크 2/3/4 [ ]·P2.5→P2.6→#18 보류. [체크 2](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

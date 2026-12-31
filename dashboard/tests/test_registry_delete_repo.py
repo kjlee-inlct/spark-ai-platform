@@ -348,6 +348,19 @@ class UpstreamVerdict(unittest.TestCase):
         self.assertFalse(result["all_declared_match"])
         self.assertEqual([r["status"] for r in result["files"]], ["mismatch", "match"])
 
+    def test_invalid_later_declaration_prevents_any_byte_read_or_partial_rows(self):
+        data = b"selected weight"
+        self.linked("model.gguf", data)
+        pin = {"path": "model.gguf", "sha256": self.hashes(data)[1],
+               "size_bytes": len(data)}
+        with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("bytes read")):
+            for invalid in ({**pin, "path": "../outside"},
+                            {**pin, "sha256": "invalid"},
+                            {**pin, "size_bytes": True}):
+                result = rg.observe_declared_bytes(self.snap, [pin, invalid])
+                self.assertEqual(result, {"scope": "declared_only", "all_declared_match": False,
+                                          "files": []})
+
     def test_declared_byte_reader_allows_the_scoped_shared_blob(self):
         data = b"shared weight"
         sha = self.hashes(data)[1]

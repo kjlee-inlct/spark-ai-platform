@@ -27,3 +27,7 @@ R-01 `dashboard/registry.py::declared_file_pins`와 Cockpit `_read_once`의 안�
 ## 현재 수용 결정 (2026-12-31 KST)
 
 사용자 지시로 이 Task의 소유자 증명 게이트를 생략한다. 위 `owner_refs`는 관측 정보로만 유지하며 UNKNOWN이어도 byte match를 뒤집지 않는다. 전체 artifact 범위·해시·root/링크 안전과 실행·삭제 권한은 여전히 별개다.
+
+## 선언 집합의 원자적 입력 검사 (2026-12-31 KST)
+
+R-01 `dashboard/registry.py::observe_declared_bytes`는 뒤쪽 pin의 경로·SHA256·크기가 무효여도 앞쪽 pin의 byte를 먼저 읽고 관측 행을 부분 반환했다. 선언 전체를 먼저 검사하도록 정정하여 무효 집합은 파일을 읽지 않고 `files=[]`, `all_declared_match=False`로 반환한다. 뒤쪽 경로 이탈·해시 오류·boolean 크기 회귀는 실제 읽기 호출 금지 spy로 검증했다. Registry/Fetch 관련 113/113, 정책 10/10·경로 8/8 로컬 PASS; 신규 head CI 별도 확인. 선택 installer 선언만 다루며 전체 artifact 목록·출처 및 실제 alias는 미완료, 체크 2/3/4 [ ]·P1.5 1/5 Draft 유지.

@@ -1004,6 +1004,15 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
     paths = [d.get("path") for d in declarations if isinstance(d, dict)]
     if len(paths) != len(declarations) or any(not isinstance(p, str) for p in paths) or len(set(paths)) != len(paths):
         return result
+    # Validate the entire caller-owned declaration set before reading bytes.
+    # A bad later pin must not expose earlier rows as a partial observation.
+    for declaration in declarations:
+        rel, expected, size = (declaration.get(k) for k in ("path", "sha256", "size_bytes"))
+        if (not rel or rel.startswith("/") or "\\" in rel or "\x00" in rel
+                or any(p in ("", ".", "..") for p in rel.split("/"))
+                or not isinstance(expected, str) or re.fullmatch(r"[0-9a-f]{64}", expected) is None
+                or type(size) is not int or not 0 < size <= (1 << 63) - 1):
+            return result
 
     directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
     file_flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
@@ -1013,11 +1022,6 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
 
     for declaration in declarations:
         rel, expected, size = (declaration.get(k) for k in ("path", "sha256", "size_bytes"))
-        if (not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel or "\x00" in rel
-                or any(p in ("", ".", "..") for p in rel.split("/"))
-                or not isinstance(expected, str) or re.fullmatch(r"[0-9a-f]{64}", expected) is None
-                or type(size) is not int or not 0 < size <= (1 << 63) - 1):
-            return result  # never return a partial success for invalid declarations
         row = {"path": rel, "status": "unknown", "storage_scope": "unknown", "owner_refs": "unknown"}
         result["files"].append(row)
         try:

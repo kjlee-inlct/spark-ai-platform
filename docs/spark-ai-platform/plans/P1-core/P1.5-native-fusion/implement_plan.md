@@ -19,6 +19,8 @@
 
 사용자 결정에 따라 P1.5의 HF cache blob `.refs`/가시 링크에 대한 **소유자 증명은 수용 필수 조건에서 제외**한다. 기존 관측 코드는 선택 정보로 유지하며 `owner_refs=unknown`만으로 byte match를 실패 처리하지 않는다. 실제 선택 artifact의 완전한 목록·고정 revision·크기/SHA256, 출처·범위·부분/실패 상태, native 값/alias의 정확한 연결은 여전히 필요하다. 로컬 경로의 허용 root·symlink 범위, 삭제·실행 자원 권한과 원본 R-03 G7은 이 생략 대상이 아니다. 선행 문서의 owner 요구는 역사 기록으로 보존하고 이 Task 수용에 한해 본 결정이 우선한다. [체크 2](CHECK-2-IDENTITY-BOUNDARY.md).
 
+뒤쪽 무효 pin으로 앞쪽 byte 관측 행이 부분 반환되던 입력 경계를 정정했다. 전체 선언을 읽기 전에 검사하며 관련 113/113 로컬 PASS, 신규 head CI 대기. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md). 체크 2/3/4 [ ]·1/5 유지.
+
 ## 수용 및 차단
 제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.
 ## 착수·체크 1 부분 (2026-12-28 KST)
