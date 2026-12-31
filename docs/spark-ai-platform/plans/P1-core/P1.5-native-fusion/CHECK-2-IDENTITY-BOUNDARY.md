@@ -140,6 +140,8 @@ R-01 `dashboard/registry.py::pinned_paths/pinned_files`와 `dashboard/cockpit.py
 
 ## 선택 선언의 명시적 byte 관측 (2026-12-31 KST)
 
-R-01 `dashboard/registry.py::declared_file_pins`와 Cockpit `_read_once`의 안정 선언을 입력으로 `observe_declared_bytes`를 EXTEND하고 `observe_target_declared_bytes`를 명시적 caller로 추가했다. snapshot의 중첩 디렉터리·repo blob·공유 blob은 no-follow FD로 열고 SHA256를 streaming 비교한다. 외부 1·2차 링크는 읽지 않고 UNKNOWN, 크기/내용 불일치는 mismatch. 자동 Registry/Library 요청에서는 호출하지 않아 대형 GGUF를 매번 해시하지 않는다. 정상/변조/공유/외부 링크와 실제 Cockpit caller 회귀 109/109 로컬 PASS, 정책 10/10·경로 8/8 PASS, 새 head CI 대기.
+R-01 `dashboard/registry.py::declared_file_pins`와 Cockpit `_read_once`의 안정 선언을 입력으로 `observe_declared_bytes`를 EXTEND하고 `observe_target_declared_bytes`를 명시적 caller로 추가했다. snapshot의 중첩 디렉터리·repo blob·공유 blob은 no-follow FD로 열고 SHA256를 streaming 비교한다. 외부 1·2차 링크는 읽지 않고 UNKNOWN, 크기/내용 불일치는 mismatch. 자동 Registry/Library 요청에서는 호출하지 않아 대형 GGUF를 매번 해시하지 않는다. 정상/변조/공유/외부 링크와 실제 Cockpit caller 회귀 110/110 로컬 PASS, 정책 10/10·경로 8/8 PASS, 새 head CI 대기.
 
 반환 `scope=declared_only`, `all_declared_match`는 선택 installer 선언 파일의 **호출 시점 byte 일치**만 의미한다. 전체 native Recipe inventory·권한 있는 owner·provenance/receipt·TOCTOU 및 실제 alias/READY는 미검증. 체크 2/3/4 [ ]·1/5 유지; R-03 G7 차단 및 SOURCE_ONLY.
+
+명시 실행: `python3 tools/observe_declared_bytes.py transcribe --cache <Registry의 cache 경로>`; JSON의 `match/mismatch/unknown`과 exit 0/2를 반환한다. 임시 캐시의 실제 CLI 정상·변조 회귀를 필수 Registry 단계에 추가.

@@ -5,8 +5,11 @@ is installed; and the action that fetches it, switch-model.sh <target> --fetch, 
 nothing else. The target list is the switch's own."""
 import importlib.util
 import hashlib
+import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -118,6 +121,43 @@ class Fetch(unittest.TestCase):
             blobs.joinpath(declarations[0]["sha256"]).write_bytes(b"other")
             self.assertFalse(self.cp.observe_target_declared_bytes(target, cache)["all_declared_match"])
         self.assertIs(self.targets()[target]["bytes_verified"], False)
+
+    def test_explicit_byte_cli_reads_selected_cache_without_starting_cockpit(self):
+        source = self.tmp / "cli-source"
+        for rel in self.cp.rg.PIN_FILES:
+            path = source / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((REPO / rel).read_bytes())
+        script = source / "lanes/install-transcribe.sh"
+        text = script.read_text()
+        declarations = []
+        for var, path, data in (("TRANSCRIBE_FILE", "selected/model.gguf", b"model"),
+                                ("TRANSCRIBE_MMPROJ", "selected/projector.gguf", b"projector")):
+            sha = hashlib.sha256(data).hexdigest()
+            text, count = re.subn(rf'^{var}=.*$', f'{var}="{path}={sha}:{len(data)}"', text, flags=re.M)
+            self.assertEqual(count, 1)
+            repo_id = self.cp.rg.PIN_MODELS[self.cp.TARGET_PIN["transcribe"]]
+            rev = self.pins[self.cp.TARGET_PIN["transcribe"]]
+            snap = self.hub / ("models--" + repo_id.replace("/", "--")) / "snapshots" / rev
+            blob = snap.parent.parent / "blobs" / sha
+            blob.parent.mkdir(parents=True, exist_ok=True)
+            blob.write_bytes(data)
+            link = snap / path
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(os.path.relpath(blob, link.parent))
+            declarations.append(blob)
+        script.write_text(text)
+        env = {**os.environ, "COCKPIT_REPO_DIR": str(source), "COCKPIT_DRY_RUN": "1",
+               "COCKPIT_SYSTEMD_DIR": str(self.units)}
+        cmd = [sys.executable, str(REPO / "tools/observe_declared_bytes.py"), "transcribe",
+               "--cache", str(self.hub.parent)]
+        ok = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(ok.returncode, 0, ok.stderr + ok.stdout)
+        self.assertTrue(json.loads(ok.stdout)["all_declared_match"])
+        declarations[0].write_bytes(b"other")
+        bad = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(bad.returncode, 2, bad.stderr + bad.stdout)
+        self.assertFalse(json.loads(bad.stdout)["all_declared_match"])
 
     def test_ambiguous_installer_pin_keeps_the_actual_target_unknown(self):
         original = Path.read_text

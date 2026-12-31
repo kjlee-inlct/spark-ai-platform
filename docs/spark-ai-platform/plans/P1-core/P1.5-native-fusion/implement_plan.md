@@ -153,4 +153,4 @@ Native `dashboard/recipes.py::validate`에서 정수 serving flag의 소수/bool
 
 다음 원본 제품 경계: [체크 2 Hub 비교](CHECK-2-IDENTITY-BOUNDARY.md)에서 기존 `registry.upstream_verdict`의 이름/크기 판정과 실제 bytes 관측을 분리한다. 작은 scoped 파일의 hash가 기대와 다르면 `differs`, 큰 이름 일치 blob은 기존 Delete `identical` 의미를 보존하되 `name_only`로 표시한다. 외부 링크 내용은 읽지 않는다. 실제 Cockpit 미리보기/원본 Registry 회귀를 필수 단계에 포함, 관련 112/112·정책 10/10·경로 8/8 로컬 PASS. 제품 `03850e879fa1ab09c0a2ac63d1b3628113fcc802` [CI 52862147856](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/52862147856) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도 확인. 전체 소유자/byte manifest 및 체크 2/3/4 [ ], 1/5 Draft·의존 보류 유지.
 
-명시적 선택 pin byte 조회를 기존 Registry·Cockpit 제품 경로에 추가했다. 자동 조회에서 대형 모델 해시를 수행하지 않으며 전체 inventory/owner·float/alias는 미완료. [체크 2](CHECK-2-IDENTITY-BOUNDARY.md), 관련 109/109 로컬 PASS·CI 대기. 체크 2/3/4 [ ]·1/5 유지.
+명시적 선택 pin byte 조회를 기존 Registry·Cockpit 제품 경로에 추가했다. 자동 조회에서 대형 모델 해시를 수행하지 않으며 전체 inventory/owner·float/alias는 미완료. [체크 2](CHECK-2-IDENTITY-BOUNDARY.md), 관련 110/110 로컬 PASS·CI 대기. 체크 2/3/4 [ ]·1/5 유지.
