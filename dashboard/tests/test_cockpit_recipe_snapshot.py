@@ -81,9 +81,11 @@ class RecipeSnapshot(unittest.TestCase):
         rows = {r["file"]: r for r in data["custom"]}
         self.assertEqual(rows["valid.json"]["errors"], [])
         self.assertEqual(rows["valid.json"]["recipe"]["serve"]["mem_fraction"], 0.85)
+        self.assertEqual(rows["valid.json"]["native_decimal_options"], {"--mem-fraction-static": "0.85"})
         for name in ("overflow.json", "fractional.json"):
             self.assertIsNone(rows[name]["recipe"])
             self.assertTrue(rows[name]["errors"])
+            self.assertNotIn("native_decimal_options", rows[name])
 
     def test_invalid_builtin_is_visible_without_nonfinite_payload(self):
         original = self.cp.rp.parse_assignments
@@ -97,6 +99,7 @@ class RecipeSnapshot(unittest.TestCase):
         self.assertTrue(any(row["recipe"]["id"] == "flash" for row in invalid))
         for row in invalid:
             self.assertEqual(set(row["recipe"]), {"id", "lane", "builtin"})
+            self.assertNotIn("native_decimal_options", row)
             self.assertFalse(row["installed"])
             self.assertIsNone(row["drift"])
             self.assertIn("finite number expected", row["errors"][0])

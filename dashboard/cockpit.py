@@ -9674,7 +9674,8 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                     return {"recipe": {"id": rec["id"], "lane": rec["lane"], "builtin": True},
                             "errors": errors, "presence": None, "drift": None, "installed": False}
             inst = installed.get(rec["lane"])
-            return {"recipe": rec, "presence": recipe_presence(rec, reg),
+            return {"recipe": rec, "native_decimal_options": rp.contract_decimal_options(rec),
+                    "presence": recipe_presence(rec, reg),
                     "drift": rp.drift(rec, inst) if inst else None,
                     "installed": bool(inst) and inst["model"].get("revision") == rec["model"]["revision"]
                     and inst["model"].get("repo") == rec["model"]["repo"]}

@@ -9,6 +9,10 @@
 | `dashboard/registry.py::parse_pins/scan_hf_cache` blob `18aa490595fb779b499d956a4e1372e7853600f7` L125~129/312~430: cache revision·파일 존재 및 partial scan 정보. | immutable provenance, 각 artifact bytes/size/hash 및 세부 format complete proof. | repo/rev/partial 관측은 출처 후보. 불완전 scan을 안정 manifest로 승격 금지. 관련 byte evidence와 단일 owner reader 설계 필요. |
 | `core/compatibility/legacy_provider.py::resolve/select` blob `ff951d1872ca77e14ec204f26084515095b1963b` L81~124: fixture alias만 OK, 실제 alias와 synthetic=False는 ACTUAL_RECIPE_UNVERIFIED BLOCKED. | 실제 native alias의 trusted product RecipeProvider, 정확 digest/profile/source proof. | synthetic fixture를 실제 alias에 붙여 우회 금지. 실제 source 읽기·policy/권리/검증을 소유한 read-only composition root가 선행. |
 
+## 현재 수용 경계 — owner proof 생략 (2026-12-31 KST)
+
+P1.5의 공유 blob 소유자 증명은 사용자 지시에 따라 필수에서 제외. 아래의 과거 owner 요구는 당시 기록으로 보존한다. 선택 파일의 실제 byte/hash·완전한 source-backed artifact 범위, revision·scope·실패 처리 및 native float/alias는 여전히 미완료; `owner_refs` 관측은 선택 정보다. root/링크 안전, 삭제·운영 권한은 유지한다.
+
 ## 다음 구현 경계
 
 1. 현재 native recipe/API/port/installer/기본값을 기준으로 하나의 source of truth를 정한다. Reader/registry/engine-inputs의 서로 다른 의미를 identity로 혼합하지 않는다.

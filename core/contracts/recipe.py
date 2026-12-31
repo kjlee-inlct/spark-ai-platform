@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from decimal import Decimal
 from dataclasses import dataclass, field
 from types import MappingProxyType
 from enum import StrEnum
@@ -19,6 +20,7 @@ MAX_NODES = 100_000
 MAX_STRING = 65_536
 INT_MIN = -(2**63)
 INT_MAX = 2**63 - 1
+DECIMAL_TEXT = re.compile(r"(?:0|[1-9][0-9]*)(?:\.[0-9]*[1-9])?")
 
 
 @dataclass(frozen=True, slots=True)
@@ -195,13 +197,22 @@ class SchemaRecipe:
 @dataclass(frozen=True, slots=True)
 class ValueRule:
     """Trusted policy rule for a typed option/env value, never raw passthrough."""
-    kind: str  # integer, boolean, enum, reference
+    kind: str  # integer, boolean, enum, reference, bounded decimal string
     choices: tuple[str, ...] = ()
     minimum: int = 0
     maximum: int = INT_MAX
+    decimal_minimum: str | None = None
+    decimal_maximum: str | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "choices", tuple(self.choices))
+        if self.kind == "decimal":
+            bounds = (self.decimal_minimum, self.decimal_maximum)
+            if (any(type(s) is not str or len(s) > 32 or DECIMAL_TEXT.fullmatch(s) is None for s in bounds)
+                    or Decimal(bounds[0]) > Decimal(bounds[1])):
+                raise ValueError("decimal policy requires canonical, ordered bounds")
+        elif self.decimal_minimum is not None or self.decimal_maximum is not None:
+            raise ValueError("decimal bounds require a decimal rule")
 
 
 @dataclass(frozen=True, slots=True)
@@ -426,6 +437,13 @@ def _rule(rules, family, name, path):
 def _typed_value(value, rule, path, *, env=False):
     if rule.kind == "integer":
         _int(value, path, rule.minimum, rule.maximum)
+    elif rule.kind == "decimal" and not env:
+        # v1 JSON stays integer-only. A caller-owned rule accepts a canonical
+        # decimal string for native flags without quantizing or parsing a float.
+        if type(value) is not str or len(value) > 32 or DECIMAL_TEXT.fullmatch(value) is None:
+            _bad("DECIMAL_FORMAT", path)
+        if not Decimal(rule.decimal_minimum) <= Decimal(value) <= Decimal(rule.decimal_maximum):
+            _bad("DECIMAL_RANGE", path)
     elif rule.kind == "boolean":
         _bool(value, path)
     elif rule.kind == "enum":

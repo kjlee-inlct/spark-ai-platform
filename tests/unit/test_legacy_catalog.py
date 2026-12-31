@@ -95,7 +95,8 @@ class LegacyCatalogTests(unittest.TestCase):
             # 3-F: exact H3 credit patch from 33a3d5cb3a8fba81cad7d49d21b53616a5a3359e.
             ("switch-model.sh", "5da3bb1bb55d400d83d7b14c7b95976b140c2bea"),
             # Historical reader blob 8b76892e26c1f36a56c33ddb992df54b184cc5cb is preserved.
-            ("dashboard/recipes.py", "87b42719d78d93d93dda550a242fdfd7e08d43e2"),
+            # Previous current reader 87b42719d78d93d93dda550a242fdfd7e08d43e2 remains in Git history.
+            ("dashboard/recipes.py", "e2223cfa0614a2008f21653a1a32696d2cabb8e8"),
         ):
             with self.subTest(path=path):
                 self.assertEqual(blob((ROOT / path).read_bytes()), pin)

@@ -292,6 +292,17 @@ class Validate(unittest.TestCase):
         for rid in rc.BUILTIN_IDS:
             self.assertEqual(rc.validate(rc.builtin(rid, ASSIGNS, TEMPLATES)), [], rid)
 
+    def test_native_fraction_is_exported_as_a_roundtrip_decimal_not_an_integer_scale(self):
+        for value in (0.3, 0.81, 0.95):
+            recipe = good()
+            recipe["serve"]["mem_fraction"] = value
+            self.assertEqual(rc.validate(recipe), [])
+            text = rc.contract_decimal_options(recipe)["--mem-fraction-static"]
+            self.assertEqual(text, repr(value))
+            self.assertEqual(float(text), value)
+        recipe["serve"]["mem_fraction"] = float("nan")
+        self.assertEqual(rc.contract_decimal_options(recipe), {})
+
     def test_drafter_integer_flags_reject_boolean(self):
         for key in ("steps", "draft_tokens"):
             self.check(lambda r: r["drafter"].update({key: True}),

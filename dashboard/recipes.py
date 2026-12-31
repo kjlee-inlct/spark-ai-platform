@@ -448,6 +448,30 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
     return errs
 
 
+def contract_decimal_options(recipe: dict) -> dict[str, str]:
+    """Read-only representation of native float flags for an explicit policy.
+
+    repr(float) round-trips the native value without a fabricated integer
+    scale. This is not a validated Recipe, artifact manifest or launch argv.
+    """
+    serve = recipe.get("serve") if isinstance(recipe, dict) else None
+    if not isinstance(serve, dict):
+        return {}
+    out = {}
+    for key, (flag, typ, bounds) in FLAGS.items():
+        if typ is not float or key not in serve:
+            continue
+        value = serve[key]
+        if (type(value) is not float or not math.isfinite(value)
+                or not bounds[0] <= value <= bounds[1]):
+            return {}
+        text = repr(value)
+        if re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]*[1-9])?", text) is None:
+            return {}
+        out[flag] = text
+    return out
+
+
 def drift(recipe: dict, installed: dict) -> list[dict]:
     """Where the installed invocation differs from the recipe, key by key.
     Placeholder values (__X__) on either side are skipped, never reported."""

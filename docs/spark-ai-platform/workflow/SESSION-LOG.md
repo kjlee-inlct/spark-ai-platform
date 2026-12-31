@@ -1,3 +1,5 @@
+2026-12-31 P1.5 #22: 사용자 지시의 소유자 증명 생략을 체크 2 수용 경계로 기록(경로·byte/전체 source·운영 권한 유지). core의 bounded decimal string policy와 실제 native `mem_fraction` float 변환/조회 연결. Recipe 59/59·원본 50/50·Legacy 22/22 로컬 PASS, CI 대기. 체크 2/3/4 [ ]·1/5. [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md).
+
 2026-12-31 P1.5 #22: 원본 .refs reader를 1 MiB·no-follow로 제한하고 공유 blob의 sidecar/가시 owner 그래프 일치만 별도 표시. 파일 이동 경합·누락 owner는 UNKNOWN, byte match와 독립. 관련 112/112·삭제 31/31 로컬 PASS, CI 대기. 체크 2/3/4 [ ]·1/5. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-31 P1.5 #22: 기존 선언에서 선택된 파일의 byte 검증을 명시적 streaming 함수로 추가. 자기 repo blob 및 허브 공유 blob 외 링크는 무읽기 UNKNOWN, 크기/해시 불일치는 mismatch. Cockpit caller와 관련 110/110 로컬 PASS, CI 대기. 전체 owner/manifest 및 체크 2/3/4 [ ]·1/5 유지. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

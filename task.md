@@ -40,6 +40,8 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
+P1.5 체크 2(2026-12-31): 사용자 결정에 따라 HF blob 소유자 증명은 필수에서 제외. 경로·byte/전체 artifact 출처·운영 권한은 유지. native float→bounded decimal string 계약·원본 Cockpit 조회 연결, 로컬 Recipe 59/59·원본 50/50·Legacy 22/22 PASS, CI 대기. 전체 목록/alias·체크 2/3/4 [ ]·1/5. [계획](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/implement_plan.md).
+
 P1.5 체크 2 진행(2026-12-31): 공유 blob의 bounded no-follow .refs와 가시 owner 링크 대조. 관련 112/112·삭제 31/31 로컬 PASS, CI 대기. 전체 artifact/권한 있는 owner·체크 2/3/4 [ ]·1/5 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 P1.5 체크 2 진행(2026-12-31): 선택 installer pin의 명시적 no-follow byte 검증과 Cockpit caller 추가, 관련 110/110 로컬 PASS·CI 대기. 일반 Registry 조회와 READY 불변; 전체 artifact owner/manifest·체크 2/3/4 [ ]·1/5 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

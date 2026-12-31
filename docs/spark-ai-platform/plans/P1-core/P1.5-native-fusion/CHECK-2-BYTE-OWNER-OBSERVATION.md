@@ -23,3 +23,7 @@ R-01 `dashboard/registry.py::declared_file_pins`와 Cockpit `_read_once`의 안�
 명시 실행: `python3 tools/observe_declared_bytes.py transcribe --cache <Registry의 cache 경로>`; JSON의 `match/mismatch/unknown`과 exit 0/2를 반환한다. 임시 캐시의 실제 CLI 정상·변조 회귀를 필수 Registry 단계에 추가.
 
 공유 blob의 `.refs`는 원본 삭제 계획의 가시 링크 그래프와 대조하고 1 MiB·no-follow로 읽는다. 일치만 `owner_refs=consistent`; 누락·불일치·경합은 UNKNOWN. 이는 관측된 저장 경로 관계이며 권한 있는 소유자/전체 manifest 증명은 아니다. 관련 112/112·삭제 31/31 로컬 PASS, CI 대기.
+
+## 현재 수용 결정 (2026-12-31 KST)
+
+사용자 지시로 이 Task의 소유자 증명 게이트를 생략한다. 위 `owner_refs`는 관측 정보로만 유지하며 UNKNOWN이어도 byte match를 뒤집지 않는다. 전체 artifact 범위·해시·root/링크 안전과 실행·삭제 권한은 여전히 별개다.
