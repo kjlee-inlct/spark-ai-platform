@@ -333,6 +333,70 @@ class UpstreamVerdict(unittest.TestCase):
             v = rg.upstream_verdict(self.snap, [self.sib("model.safetensors", data)])
         self.assertEqual((v["unverified"], v["identical"]), (["model.safetensors"], False))
 
+    def test_declared_byte_reader_matches_only_the_selected_pins(self):
+        a, b = b"first weight", b"second weight"
+        self.linked("selected/one.gguf", a)
+        self.linked("selected/two.gguf", b)
+        pins = [{"path": path, "sha256": self.hashes(data)[1], "size_bytes": len(data)}
+                for path, data in (("selected/one.gguf", a), ("selected/two.gguf", b))]
+        result = rg.observe_declared_bytes(self.snap, pins)
+        self.assertEqual(result["scope"], "declared_only")
+        self.assertTrue(result["all_declared_match"])
+        self.assertEqual([r["status"] for r in result["files"]], ["match", "match"])
+        write(self.blobs / self.hashes(a)[1], b"wrong weight")
+        result = rg.observe_declared_bytes(self.snap, pins)
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual([r["status"] for r in result["files"]], ["mismatch", "match"])
+
+    def test_declared_byte_reader_allows_the_scoped_shared_blob(self):
+        data = b"shared weight"
+        sha = self.hashes(data)[1]
+        shared = self.root / "blobs" / sha[:2] / sha
+        write(shared, data)
+        link(self.blobs / sha, shared)
+        link(self.snap / "model.gguf", self.blobs / sha)
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertTrue(result["all_declared_match"])
+
+    def test_declared_byte_reader_allows_a_relocated_repository(self):
+        data = b"relocated weight"
+        sha = self.hashes(data)[1]
+        self.linked("model.gguf", data)
+        repo = self.snap.parent.parent
+        moved = self.root / "moved" / repo.name
+        moved.parent.mkdir()
+        repo.rename(moved)
+        repo.symlink_to(moved, target_is_directory=True)
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertTrue(result["all_declared_match"])
+
+    def test_declared_byte_reader_never_opens_external_link_or_unsafe_path(self):
+        data = b"outside"
+        foreign = self.root / "outside" / self.hashes(data)[1]
+        write(foreign, data)
+        link(self.snap / "model.gguf", foreign)
+        pin = {"path": "model.gguf", "sha256": self.hashes(data)[1], "size_bytes": len(data)}
+        with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("foreign bytes read")):
+            result = rg.observe_declared_bytes(self.snap, [pin])
+        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown"}])
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual(rg.observe_declared_bytes(self.snap, [{**pin, "path": "../model.gguf"}])["files"], [])
+        self.assertEqual(rg.observe_declared_bytes(self.snap, [{**pin, "size_bytes": True}])["files"], [])
+
+    def test_declared_byte_reader_rejects_external_second_hop(self):
+        data = b"foreign shared blob"
+        sha = self.hashes(data)[1]
+        foreign = self.root / "outside" / sha
+        write(foreign, data)
+        link(self.blobs / sha, foreign)
+        link(self.snap / "model.gguf", self.blobs / sha)
+        pin = {"path": "model.gguf", "sha256": sha, "size_bytes": len(data)}
+        with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("foreign bytes read")):
+            result = rg.observe_declared_bytes(self.snap, [pin])
+        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown"}])
+
     def test_configs_the_installers_rewrite(self):
         orig, patched = b'{"rope": null}', b'{"rope": "yarn"}'
         self.written("config.json", patched)

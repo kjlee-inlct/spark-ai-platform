@@ -4,6 +4,7 @@ caches the lanes read (whole for what the lane serves, begun, or absent) and whe
 is installed; and the action that fetches it, switch-model.sh <target> --fetch, which changes
 nothing else. The target list is the switch's own."""
 import importlib.util
+import hashlib
 import os
 import shutil
 import sys
@@ -87,6 +88,36 @@ class Fetch(unittest.TestCase):
         self.assertEqual(row["declared_artifacts"], declared)
         self.assertEqual(len(declared), 2)
         self.assertIs(row["bytes_verified"], False)
+
+    def test_explicit_target_byte_observation_does_not_promote_registry_state(self):
+        target = "transcribe"
+        rev = self.pins[self.cp.TARGET_PIN[target]]
+        repo = self.cp.rg.PIN_MODELS[self.cp.TARGET_PIN[target]]
+        snap = self.hub / ("models--" + repo.replace("/", "--")) / "snapshots" / rev
+        blobs = snap.parent.parent / "blobs"
+        declarations = []
+        for path, data in (("selected/model.gguf", b"model"), ("selected/projector.gguf", b"projector")):
+            sha = hashlib.sha256(data).hexdigest()
+            blob = blobs / sha
+            blob.parent.mkdir(parents=True, exist_ok=True)
+            blob.write_bytes(data)
+            link = snap / path
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(os.path.relpath(blob, link.parent))
+            declarations.append({"path": path, "sha256": sha, "size_bytes": len(data)})
+        read = self.cp._read_once()
+        read["missed"] = []
+        read["targets"].discard(target)
+        read["files"][target] = [d["path"] for d in declarations]
+        read["declared"][target] = declarations
+        cache = str(self.hub.parent)
+        with patch.object(self.cp, "read_pins", return_value=read), \
+                patch.object(self.cp, "lane_caches", return_value=[cache]):
+            observed = self.cp.observe_target_declared_bytes(target, cache)
+            self.assertTrue(observed["all_declared_match"])
+            blobs.joinpath(declarations[0]["sha256"]).write_bytes(b"other")
+            self.assertFalse(self.cp.observe_target_declared_bytes(target, cache)["all_declared_match"])
+        self.assertIs(self.targets()[target]["bytes_verified"], False)
 
     def test_ambiguous_installer_pin_keeps_the_actual_target_unknown(self):
         original = Path.read_text

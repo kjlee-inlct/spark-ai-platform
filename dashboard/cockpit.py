@@ -9743,6 +9743,28 @@ def video_variant():
     return m.group(1) if m else None
 
 
+def observe_target_declared_bytes(target: str, cache: str) -> dict:
+    """Explicit read-only verification of installer pins for one selected cache.
+
+    This may stream large weights and is intentionally separate from the
+    cached Registry/Library request. A matching subset cannot certify the
+    whole native Recipe, its owner, or a future Load.
+    """
+    unknown = {"scope": "declared_only", "all_declared_match": False, "files": []}
+    if target not in TARGET_FILES or cache not in lane_caches(include_unknown=True):
+        return unknown
+    read = read_pins()
+    if read["missed"] or target in read["targets"]:
+        return unknown
+    expected = read["declared"].get(target, [])
+    repo = rg.PIN_MODELS[TARGET_PIN[target]]
+    rev = read["pins"].get(TARGET_PIN[target])
+    if not rev or not expected or len(expected) != len(read["files"].get(target, [])):
+        return unknown
+    snap = Path(cache) / "hub" / ("models--" + repo.replace("/", "--")) / "snapshots" / rev
+    return rg.observe_declared_bytes(snap, expected)
+
+
 def registry_snapshot(max_age: float = 300.0) -> dict:
     """Local registry, cached; the scan is metadata-only but not free."""
     with REGISTRY_LOCK:

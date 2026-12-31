@@ -7,11 +7,13 @@ inode so a multi-revision model is not double-counted.
 from __future__ import annotations
 
 import fnmatch
+import hashlib
 import json
 import os
 import re
 import stat
 import time
+from contextlib import ExitStack
 from pathlib import Path
 
 # Which pin variable serves which checkpoint (kept in lockstep with
@@ -958,6 +960,104 @@ def _hashes(path) -> tuple[str, str]:
             g.update(chunk)
             s.update(chunk)
     return g.hexdigest(), s.hexdigest()
+
+
+def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
+    """Explicit, streaming read of *declared* pins; never a complete Recipe manifest.
+
+    Directory and blob entries are opened without following their last link.
+    A snapshot link must first name this repository's blob entry, whose only
+    permitted further link is into this hub's shared blob store. No cache scan
+    calls this potentially expensive reader automatically.
+    """
+    snap = Path(snap)
+    result = {"scope": "declared_only", "all_declared_match": False, "files": []}
+    repo = snap.parent.parent
+    if (snap.parent.name != "snapshots" or not REV_RE.fullmatch(snap.name)
+            or not repo.name.startswith("models--") or not declarations):
+        return result
+    paths = [d.get("path") for d in declarations if isinstance(d, dict)]
+    if len(paths) != len(declarations) or any(not isinstance(p, str) for p in paths) or len(set(paths)) != len(paths):
+        return result
+
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    file_flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
+
+    def signature(st):
+        return (st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+    for declaration in declarations:
+        rel, expected, size = (declaration.get(k) for k in ("path", "sha256", "size_bytes"))
+        if (not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel or "\x00" in rel
+                or any(p in ("", ".", "..") for p in rel.split("/"))
+                or not isinstance(expected, str) or re.fullmatch(r"[0-9a-f]{64}", expected) is None
+                or type(size) is not int or not 0 < size <= (1 << 63) - 1):
+            return result  # never return a partial success for invalid declarations
+        row = {"path": rel, "status": "unknown"}
+        result["files"].append(row)
+        try:
+            with ExitStack() as stack:
+                parent = os.open(snap, directory_flags)
+                stack.callback(os.close, parent)
+                parts = rel.split("/")
+                for part in parts[:-1]:
+                    parent = os.open(part, directory_flags, dir_fd=parent)
+                    stack.callback(os.close, parent)
+                name = parts[-1]
+                entry = os.stat(name, dir_fd=parent, follow_symlinks=False)
+                watched = [(parent, name, signature(entry))]
+                if stat.S_ISREG(entry.st_mode):
+                    fd = os.open(name, file_flags, dir_fd=parent)
+                elif stat.S_ISLNK(entry.st_mode):
+                    hop = os.path.normpath(os.path.join(str(snap), *parts[:-1],
+                                                         os.readlink(name, dir_fd=parent)))
+                    own = repo / "blobs"
+                    own_real = repo.resolve(strict=True) / "blobs"
+                    if Path(hop).parent not in (own, own_real) or own.is_symlink():
+                        raise OSError("snapshot link outside repository blobs")
+                    with_own = os.open(own_real, directory_flags)
+                    stack.callback(os.close, with_own)
+                    blob = os.path.basename(hop)
+                    blob_entry = os.stat(blob, dir_fd=with_own, follow_symlinks=False)
+                    watched.append((with_own, blob, signature(blob_entry)))
+                    if stat.S_ISREG(blob_entry.st_mode):
+                        fd = os.open(blob, file_flags, dir_fd=with_own)
+                    elif stat.S_ISLNK(blob_entry.st_mode):
+                        shared_logical = repo.parent / "blobs"
+                        shared = shared_logical.resolve(strict=True)
+                        target = Path(os.path.normpath(os.path.join(str(own_real),
+                                    os.readlink(blob, dir_fd=with_own))))
+                        if target.parent.parent not in (shared_logical, shared):
+                            raise OSError("repository blob link outside shared store")
+                        shared_fd = os.open(shared, directory_flags)
+                        stack.callback(os.close, shared_fd)
+                        shard_fd = os.open(target.parent.name, directory_flags, dir_fd=shared_fd)
+                        stack.callback(os.close, shard_fd)
+                        shared_entry = os.stat(target.name, dir_fd=shard_fd, follow_symlinks=False)
+                        watched.append((shard_fd, target.name, signature(shared_entry)))
+                        fd = os.open(target.name, file_flags, dir_fd=shard_fd)
+                    else:
+                        raise OSError("blob entry is not a regular file or scoped link")
+                else:
+                    raise OSError("snapshot entry is not a regular file or scoped link")
+                stack.callback(os.close, fd)
+                before = os.fstat(fd)
+                if not stat.S_ISREG(before.st_mode) or before.st_size != size:
+                    row["status"] = "mismatch"
+                    continue
+                digest = hashlib.sha256()
+                with os.fdopen(os.dup(fd), "rb") as stream:
+                    for chunk in iter(lambda: stream.read(1 << 20), b""):
+                        digest.update(chunk)
+                stable = signature(before) == signature(os.fstat(fd)) and all(
+                    signature(os.stat(n, dir_fd=d, follow_symlinks=False)) == sig for d, n, sig in watched)
+                if stable:
+                    row["status"] = "match" if digest.hexdigest() == expected else "mismatch"
+        except (OSError, RuntimeError, ValueError):
+            pass  # unreadable, moving or unscoped entries are unknown, never absent/verified
+    result["all_declared_match"] = len(result["files"]) == len(declarations) and all(
+        row["status"] == "match" for row in result["files"])
+    return result
 
 
 def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:

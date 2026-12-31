@@ -1,4 +1,4 @@
-2026-12-31 P1.5 #22 Draft 1/5: Hub Delete 조회의 작은 blob 관측 hash/대형 이름만 확인 판정을 분리하고 외부 링크 읽기 차단. 관련 112/112 로컬 PASS, 제품 `03850e879fa1ab09c0a2ac63d1b3628113fcc802` CI 52862147856 필수 37/37 SUCCESS·선택 2 SKIPPED. 증거 head CI 별도 확인. 전체 manifest/owner·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
+2026-12-31 P1.5 #22 Draft 1/5: 선택 pin의 명시적 no-follow byte 조회·Cockpit caller 추가, 관련 109/109 로컬 PASS·CI 대기. 일반 Registry와 READY 불변, 전체 artifact owner/manifest·typed adapter/provider 및 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
 2026-12-31 P1.5 #22 Draft 1/5: 무효 선택 GGUF 선언의 첫 유효 경로 사용을 실제 Cockpit target에서 `unknown`으로 정정, 로컬 관련 100/100·정책 10/10·경로 8/8 PASS. 제품 `77a5ccbdf277bf77b0287041421f690e07f78f31` CI 52854523388 필수 37/37 SUCCESS·선택 2 SKIPPED. byte/owner/manifest·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).
 
