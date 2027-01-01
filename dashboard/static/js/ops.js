@@ -515,6 +515,13 @@ function recipeRow(tb, row){
   const p = row.presence || {}, cc = tr.insertCell();
   [['image', p.image], ['model', p.model], ['drafter', p.drafter]].forEach(([k, v]) => cc.append(tag(v === true ? k : v === false ? k + ' missing' : k + ' n/a', v === false ? 'err' : ''), ' '));
   if (p.downloading) cc.append(tag('downloading', 'warn'));
+  const laneCache = row.lane_cache_presence;
+  if (laneCache && laneCache.caches && laneCache.caches.length) {
+    [['lane model', laneCache.model], ['lane drafter', laneCache.drafter]].forEach(([k, v]) => {
+      if (k === 'lane drafter' && (!r.drafter || r.drafter.algorithm !== 'DFLASH')) return;
+      cc.append(' ', tag(v === true ? k : v === false ? k + ' missing' : k + ' n/a', v === false ? 'err' : ''));
+    });
+  }
   const cd = tr.insertCell();
   if (row.drift == null) cd.append(tag('lane not installed'));
   else if (!row.drift.length) cd.append(tag('matches', 'cool'));

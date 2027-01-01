@@ -1,5 +1,7 @@
 # CURRENT — 최신 재개 위치
 
+2027-01-02 P1.5 #22 Draft 1/5: 설치된 Lane의 unit/launcher가 지정한 cache만의 Recipe 보유 metadata를 on-box 합산과 별도 API/화면에 표시. 관련 195/195 로컬 PASS, 신규 head CI 대기. 원본 선택 파일 전체/bytes·actual alias 미완료, 체크 2/3/4 [ ], P8/P9 실행 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 2027-01-02 P1.5 #22 Draft 1/5: 복수 cache의 동일 repo/revision 보유 판정을 순서 독립으로 정정. Recipe/Cockpit/Registry 149/149 로컬 PASS, 제품 `facdeec64ebeff56da9eb5218397fe2bcc84556d` [CI 53158954963](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53158954963) 필수 37/37 SUCCESS·선택 2 SKIPPED. 이 증거 head CI 별도 확인. 특정 Lane cache·파일 bytes/alias 미완료, 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2027-01-01 P1.5 #22 Draft 1/5: Native Recipe repo/revision 전체 일치와 Cockpit invalid 출처 격리. 제품 `a5351f95` CI 53125551718 Legacy current pin FAIL, 정정 `541f403d` CI 53151247933 필수 37/37 SUCCESS·선택 2 SKIPPED. [근거 CI](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 artifact/bytes·alias 및 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).

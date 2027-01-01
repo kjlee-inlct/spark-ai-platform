@@ -3647,6 +3647,24 @@ class TheOtherBoxOfAPairIsShownInNow(unittest.TestCase):
         self.assertEqual(r["elements"], 2 * len(r["rows"]), "a dt and a dd per row, nothing else")
 
 
+class RecipeCacheScope(unittest.TestCase):
+    def test_on_box_and_installed_lane_cache_are_distinct_on_the_page(self):
+        result = run(self, r"""
+        const tb = $('rcp-table').tBodies[0]; clear(tb);
+        recipeRow(tb, {recipe: {id: 'flash', lane: 'flash', builtin: true,
+                               engine: {image: 'example/image:latest'},
+                               model: {repo: 'owner/model', revision: 'a'.repeat(40)},
+                               drafter: {algorithm: 'NEXTN'}, serve: {}},
+                       installed: false, drift: [],
+                       presence: {image: true, model: true, drafter: null},
+                       lane_cache_presence: {caches: ['/lane/cache'], model: false, drafter: null}});
+        report({disk: tb.rows[0].cells[5].textContent});
+        """)
+        self.assertIn("model", result["disk"])
+        self.assertIn("lane model missing", result["disk"])
+        self.assertNotIn("lane drafter", result["disk"])
+
+
 class EachLaneSaysItsEngine(unittest.TestCase):
     """Decided on 2026-11-07: the engine each lane runs, and its version, said everywhere a lane is: the
     spine's capsule, the rack's bays, the Lanes cards and the Library's recipes. The page named none of them."""

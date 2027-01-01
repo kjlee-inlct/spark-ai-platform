@@ -69,6 +69,73 @@ class RecipeSnapshot(unittest.TestCase):
                 state = self.cp.recipe_presence(native, {"images": [], "models": models})
                 self.assertIs(state["model"], True)
 
+    def test_installed_lane_cache_presence_is_distinct_from_on_box_presence(self):
+        rp = self.cp.rp
+        native = rp.builtin("flash", rp.parse_assignments((REPO / "install.sh").read_text()),
+                            rp.load_templates(REPO))
+        repo, rev = native["model"]["repo"], native["model"]["revision"]
+        cache_a, cache_b = str(self.tmp / "cache-a"), str(self.tmp / "cache-b")
+        registry = {"images": [], "caches": [cache_a, cache_b], "managed_repos": [repo],
+                    "models": [{"repo_id": repo, "cache": cache_a,
+                                "revisions": [{"rev": rev, "complete": False}]},
+                               {"repo_id": repo, "cache": cache_b,
+                                "revisions": [{"rev": rev, "complete": True}]}]}
+        lane_text = self.tmp / "installed-flash.sh"
+        with (mock.patch.object(self.cp, "INSTALLED_INVOCATION", {"flash": lane_text}),
+              mock.patch.object(self.cp, "registry_snapshot", return_value=registry),
+              mock.patch.object(self.cp, "box_info", return_value={"cls": "128"})):
+            for path, expected in ((cache_a, False), (cache_b, True)):
+                with self.subTest(path=path):
+                    lane_text.write_text(f"-v {path}:/root/.cache/huggingface --model-path {repo}")
+                    self.cp.RECIPES_CACHE.update(ts=0.0, data=None)
+                    row = next(item for item in self.cp.recipes_snapshot(max_age=0.0)["builtin"]
+                               if item["recipe"]["id"] == "flash")
+                    self.assertIs(row["presence"]["model"], True)
+                    scoped = row["lane_cache_presence"]
+                    self.assertEqual(scoped["caches"], [path])
+                    self.assertIs(scoped["model"], expected)
+                    self.assertFalse(scoped["bytes_verified"])
+                    self.assertFalse(scoped["artifact_selection_complete"])
+            registry["cache_scan_incomplete"] = True
+            self.cp.RECIPES_CACHE.update(ts=0.0, data=None)
+            row = next(item for item in self.cp.recipes_snapshot(max_age=0.0)["builtin"]
+                       if item["recipe"]["id"] == "flash")
+            self.assertIsNone(row["lane_cache_presence"]["model"])
+
+    def test_unobserved_or_uninstalled_lane_cache_is_unknown(self):
+        native = self.cp.rp.builtin(
+            "flash", self.cp.rp.parse_assignments((REPO / "install.sh").read_text()),
+            self.cp.rp.load_templates(REPO))
+        registry = {"caches": [str(self.tmp / "cache-a")], "models": [],
+                    "managed_repos": [native["model"]["repo"]]}
+        unknown = self.cp.recipe_lane_cache_presence(native, registry, None)
+        self.assertIsNone(unknown["model"])
+        self.assertEqual(unknown["caches"], [])
+        missing_scan = self.cp.recipe_lane_cache_presence(
+            native, registry, f"-v {self.tmp / 'cache-b'}:/root/.cache/huggingface")
+        self.assertIsNone(missing_scan["model"])
+        observed_empty = self.cp.recipe_lane_cache_presence(
+            native, registry, f"-v {self.tmp / 'cache-a'}:/root/.cache/huggingface")
+        self.assertIs(observed_empty["model"], False)
+
+    def test_dflash_drafter_in_other_cache_is_not_in_the_installed_lane(self):
+        rp = self.cp.rp
+        native = rp.builtin("stock", rp.parse_assignments((REPO / "install.sh").read_text()),
+                            rp.load_templates(REPO))
+        cache_a, cache_b = str(self.tmp / "cache-a"), str(self.tmp / "cache-b")
+        model, drafter = native["model"], native["drafter"]
+        registry = {"caches": [cache_a, cache_b],
+                    "managed_repos": [model["repo"], drafter["repo"]],
+                    "models": [{"repo_id": model["repo"], "cache": cache_a,
+                                "revisions": [{"rev": model["revision"], "complete": True}]},
+                               {"repo_id": drafter["repo"], "cache": cache_b,
+                                "revisions": [{"rev": drafter["revision"], "complete": True}]}]}
+        self.assertIs(self.cp.recipe_presence(native, registry)["drafter"], True)
+        lane = self.cp.recipe_lane_cache_presence(
+            native, registry, f"-v {cache_a}:/root/.cache/huggingface")
+        self.assertIs(lane["model"], True)
+        self.assertIs(lane["drafter"], False)
+
     def snapshot(self):
         with (mock.patch.object(self.cp, "INSTALLED_INVOCATION", {}),
               mock.patch.object(self.cp, "registry_snapshot",
