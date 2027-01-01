@@ -1,3 +1,5 @@
+2027-01-02 P1.5 #22 Draft 1/5: 복수 cache의 동일 repo/revision 존재 관측을 원본 Recipe 및 실제 Cockpit caller에서 순서 독립으로 정정. 첫 국소 실패는 빈 관리 repo 키 누락을 수정하여 재실행, 149/149 로컬 PASS. 제품 `facdeec64ebeff56da9eb5218397fe2bcc84556d` [CI 53158954963](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53158954963) 필수 37/37 SUCCESS·선택 2 SKIPPED. 문서 head CI 별도; 체크 2/3/4 [ ], 실제 모델 실행 P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 2026-12-31 P1.5 #22: 사용자 지시의 소유자 증명 생략을 체크 2 수용 경계로 기록(경로·byte/전체 source·운영 권한 유지). core의 bounded decimal string policy와 실제 native `mem_fraction` float 변환/조회 연결. Recipe 59/59·원본 50/50·Legacy 22/22 로컬 PASS, CI 대기. 체크 2/3/4 [ ]·1/5. [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md).
 
 2026-12-31 P1.5 #22: 원본 .refs reader를 1 MiB·no-follow로 제한하고 공유 blob의 sidecar/가시 owner 그래프 일치만 별도 표시. 파일 이동 경합·누락 owner는 UNKNOWN, byte match와 독립. 관련 112/112·삭제 31/31 로컬 PASS, CI 대기. 체크 2/3/4 [ ]·1/5. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md).

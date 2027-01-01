@@ -1,6 +1,6 @@
 # CURRENT — 최신 재개 위치
 
-2027-01-02 P1.5 #22 Draft 1/5: 복수 cache의 동일 repo/revision 보유 판정을 순서 독립으로 정정. Recipe/Cockpit/Registry 149/149 로컬 PASS, 새 head CI 대기. 특정 Lane cache·파일 bytes/alias 미완료, 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+2027-01-02 P1.5 #22 Draft 1/5: 복수 cache의 동일 repo/revision 보유 판정을 순서 독립으로 정정. Recipe/Cockpit/Registry 149/149 로컬 PASS, 제품 `facdeec64ebeff56da9eb5218397fe2bcc84556d` [CI 53158954963](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53158954963) 필수 37/37 SUCCESS·선택 2 SKIPPED. 이 증거 head CI 별도 확인. 특정 Lane cache·파일 bytes/alias 미완료, 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2027-01-01 P1.5 #22 Draft 1/5: Native Recipe repo/revision 전체 일치와 Cockpit invalid 출처 격리. 제품 `a5351f95` CI 53125551718 Legacy current pin FAIL, 정정 `541f403d` CI 53151247933 필수 37/37 SUCCESS·선택 2 SKIPPED. [근거 CI](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 artifact/bytes·alias 및 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
@@ -14,7 +14,7 @@
 
 ## 현재 판정과 다음 작업
 
-P1.5 `feat/p1.5-native-fusion` [#22 Draft](https://github.com/kjlee-inlct/spark-ai-platform/pull/22), 직전 검증 문서 head `596a3cb261404a49ce464bbedb6a7a00b18be676` [CI 53110633398](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53110633398) 필수 37/37 SUCCESS·선택 2 SKIPPED. 체크 1만 [x], 체크 2/3/4 및 최종 수용 [ ]; 원본 제품 선택 artifact 전체/identity·typed Engine/Lane·alias/provider/producer를 이어서 구현한다. P2.5→P2.6→P3.1 의존 구현 READY 보류. 실제 실행 필요 검증은 [P8/P9 인계](../plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md) NOT_RUN, R-03 G7 BLOCKED, 운영 NOT_CERTIFIED. 상세 체크는 [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md)과 [Task](../../../task.md).
+P1.5 `feat/p1.5-native-fusion` [#22 Draft](https://github.com/kjlee-inlct/spark-ai-platform/pull/22), 최신 제품 head `facdeec64ebeff56da9eb5218397fe2bcc84556d` [CI 53158954963](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53158954963) 필수 37/37 SUCCESS·선택 2 SKIPPED. 체크 1만 [x], 체크 2/3/4 및 최종 수용 [ ]; 원본 제품 선택 artifact 전체/identity·typed Engine/Lane·alias/provider/producer를 이어서 구현한다. P2.5→P2.6→P3.1 의존 구현 READY 보류. 실제 실행 필요 검증은 [P8/P9 인계](../plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md) NOT_RUN, R-03 G7 BLOCKED, 운영 NOT_CERTIFIED. 상세 체크는 [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md)과 [Task](../../../task.md).
 
 ## 과거 관측 원문
 
