@@ -1,6 +1,6 @@
 # CURRENT — 최신 재개 위치
 
-2027-01-02 P1.5 #22 Draft 1/5: 원본 `cache_dirs`의 전체 주석 행을 실제 Lane cache로 읽던 오판 정정. 초기 국소 2 FAIL 후 관련 200/200, 정책/경로 18/18 로컬 PASS, 신규 head CI 대기. artifact byte identity/alias·체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+2027-01-02 P1.5 #22 Draft 1/5: 원본 `cache_dirs`의 전체 주석 행을 실제 Lane cache로 읽던 오판 정정. 초기 국소 2 FAIL 후 관련 200/200, 정책/경로 18/18 로컬 PASS, 제품 `826425c7434520d39b82c61ff5649fcdaf69febd` [CI 53212606807](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53212606807) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도. artifact byte identity/alias·체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2027-01-02 P1.5 #22 Draft 1/5: 설치된 Lane cache 분리 제품 head `a9b58d91312a915435e7f673bb42a8e79bff9940` [CI 53166319384](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166319384) 필수 37/37 SUCCESS·선택 2 SKIPPED, 원격 byte 일치. 앞선 `f95c28c5`의 업로드 손상 [CI 53166153742](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166153742) 필수 FAIL을 보존. 본 증거 head CI 별도, 체크 2/3/4 [ ]·1/5 유지. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 

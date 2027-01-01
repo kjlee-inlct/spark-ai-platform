@@ -40,7 +40,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
-P1.5 체크 2(2027-01-02): 설치 unit/launcher의 주석 예시 HF cache를 실제 Lane cache로 오인하던 원본 `cache_dirs` 정정. 초기 국소 2 FAIL 정정 후 관련 200/200·정책/경로 18/18 로컬 PASS, 새 head CI 대기. artifact bytes/alias·체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+P1.5 체크 2(2027-01-02): 설치 unit/launcher의 주석 예시 HF cache를 실제 Lane cache로 오인하던 원본 `cache_dirs` 정정. 초기 국소 2 FAIL 정정 후 관련 200/200·정책/경로 18/18 로컬 PASS, 제품 `826425c7434520d39b82c61ff5649fcdaf69febd` [CI 53212606807](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53212606807) 필수 37/37 SUCCESS·선택 2 SKIPPED. artifact bytes/alias·체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 P1.5 체크 2(2027-01-02): 원본 Registry cache 행을 설치된 Lane의 unit/launcher cache로 좁혀 Recipe API/화면에 on-box 보유와 구별해 표시. 관련 Registry/Recipe/Cockpit/UI/Legacy 195/195 로컬 PASS, 정정 제품 CI 53166319384 필수 37/37 SUCCESS·선택 2 SKIPPED. 파일 선택·bytes/alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
