@@ -39,7 +39,7 @@ Hub 응답 최상위 `sha`가 요청한 고정 revision과 일치하지 않으�
 
 Hub 파일 목록 응답을 고정 `repo@revision`에 결합하고 무효 식별자는 네트워크 전에 오류로 격리. 관련 Registry/Cockpit 124/124 로컬 PASS·CI 대기. Recipe source와 파일 선택/bytes의 실제 결합은 아직 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
-원본 Hub/Delete의 LFS 메타데이터가 무효일 때 pointer `blobId`를 artifact digest로 대체하지 않도록 공통 reader를 정정하고 실제 Cockpit 회귀를 추가했다. 관련 126/126 로컬 PASS, 새 head CI 확인 전. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 파일·bytes/alias는 미완료, 체크 2/3/4 [ ]·1/5 유지.
+원본 Hub/Delete의 LFS 메타데이터가 무효일 때 pointer `blobId`를 artifact digest로 대체하지 않도록 공통 reader를 정정하고 실제 Cockpit 회귀를 추가했다. 관련 126/126 로컬 PASS, 제품 `3f9930101f768e49afd120c5ffc38e3b21518097` [CI 53115691053](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53115691053) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 파일·bytes/alias는 미완료, 체크 2/3/4 [ ]·1/5 유지.
 
 ## 수용 및 차단
 제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.

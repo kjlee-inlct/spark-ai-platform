@@ -6,7 +6,7 @@
 
 2027-01-01 P1.5 #22 Draft 1/5: valid Recipe의 model·DFLASH drafter `repo@revision`과 DFLASH/NEXTN/none 관계를 Cockpit에 연결. Recipe/Cockpit 91/91 로컬 PASS, CI 대기. 직전 Hub/로컬 이름 범위 head 6523ecef CI 53096205773 필수 37/37 SUCCESS. 파일 선택·bytes/alias 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
-2027-01-01 P1.5 #22 Draft 1/5: 무효 LFS digest의 pointer `blobId` 대체와 문자열 `lfs` 오류를 원본 Hub/Delete 제품 경계에서 정정. 관련 126/126 로컬 PASS, 새 head CI 대기. 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+2027-01-01 P1.5 #22 Draft 1/5: 무효 LFS digest의 pointer `blobId` 대체와 문자열 `lfs` 오류를 원본 Hub/Delete 제품 경계에서 정정. 관련 126/126 로컬 PASS, 제품 `3f993010` CI 53115691053 필수 37/37 SUCCESS·선택 2 SKIPPED. 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 ## 현재 판정과 다음 작업
 

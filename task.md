@@ -40,7 +40,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
-P1.5 체크 2(2027-01-01): 무효 LFS SHA/크기에 pointer `blobId`를 artifact digest로 대체하던 Hub/Delete 조회를 정정. 원본 공통 reader·실제 Cockpit 회귀 126/126 로컬 PASS·CI 대기. 전체 선택 artifact·bytes/alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+P1.5 체크 2(2027-01-01): 무효 LFS SHA/크기에 pointer `blobId`를 artifact digest로 대체하던 Hub/Delete 조회를 정정. 원본 공통 reader·실제 Cockpit 회귀 126/126 로컬 PASS, 제품 `3f993010` CI 53115691053 필수 37/37 SUCCESS·선택 2 SKIPPED. 전체 선택 artifact·bytes/alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 P1.5 체크 2(2027-01-01): Hub 응답의 실제 `sha`가 요청한 revision과 다르거나 없으면 출처 목록·Delete 동일 판정을 발행하지 않음. 제품 `c4683aea` CI 53110146015 필수 37/37 SUCCESS·선택 2 SKIPPED. 응답 자기 보고만 확인하며 구성요소 파일·bytes·alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
