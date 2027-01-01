@@ -1,5 +1,7 @@
 # Master task checklist
 
+2027-01-02 P1.5 #22는 1/5 Draft 유지. 반복된 cache/Hub 부분 패치의 CI SUCCESS를 체크 2~4 완료로 계수하지 않는다. 실제 native 전체 artifact/Engine generation/alias 제품 수용 경로와 부분 패치 중단 기준은 [P1.5 계획](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/implement_plan.md#반복-중단과-수용-경로-재설정-2027-01-02-kst)에 기록했다. P2.5 선행 게이트 유지, 실행 검증 P8/P9 NOT_RUN.
+
 최신 원격 관측/실행 위치는 [CURRENT](docs/spark-ai-platform/workflow/CURRENT.md) 단일 커서. P1/P2 기존 source DONE(융합 CHANGE_REQUIRED), GOV-03 #19 MERGED, P3.1 #18 Draft 1/5. GOV-04 문서 감사 및 GOV-05 정식 융합 재평가 책임 참조. 기존 P2.2/P2.4 등 이전 상세 요약은 [입력 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/task.md) 및 [이전 #18 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/1ed8fe57bbc6fa4ee6d6205084402b23911e89ca/task.md) 보존.
 
 Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/spark-ai-platform/workflow/CURRENT.md). Detailed plans are linked below. P0.8의 P1–P9 상세 계획은 수립 완료; 실제 구현 상태와 별도이며 착수 전 최신 원본/참조/권리·caller·선행 수용을 재평가한다. P0.1 DONE applies only to original foundation documentation and observed baseline, not full history/CI validation.

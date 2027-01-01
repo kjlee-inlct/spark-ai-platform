@@ -15,6 +15,14 @@
 - [ ] P1.3 provider/관측 producer 연결, alias BLOCKED 해소 및 제품 시험
 - [ ] 원 요구별 실제 제품 수용·관련 필수 시험/CI/리뷰, P2.5 인계
 
+## 반복 중단과 수용 경로 재설정 (2027-01-02 KST)
+
+기준 #22 `df166671e27d6ffb9688a08340ddcfcbc1eab58c`, CI 53213071030 필수 37/37 SUCCESS. 이것은 최근 cache/Hub/입력 정정의 검증일 뿐 P1.5 제품 수용 근거가 아니다. 동일한 부분 패치와 그 CI를 반복해도 1/5가 바뀌지 않는다는 사용자 지적을 반영한다.
+
+- 체크 2: `dashboard/recipes.py::declared_component_sources`는 model/DFLASH의 repo@revision만 반환하며 `artifact_selection_complete=False`; `dashboard/registry.py::observe_declared_bytes`는 명시한 installer pin 일부만 검증한다. `core/contracts/recipe.py`/`identity.py`의 전체 model·auxiliary path/size/SHA256/receipt를 이 자료로 만들어서는 안 된다. 다음 제품 변경은 **실제 native 선택 파일 전부의 출처·고정 revision·pin을 수집하는 경로와 bounded byte reader를 원본 Recipe 소비자까지 한 세트로 연결**할 때만 착수한다. 자료 범위가 확정되지 않으면 체크 2는 BLOCKED로 기록하고 READY를 발행하지 않는다. 실제 대형 파일 읽기·장비 판정은 P8/P9 NOT_RUN으로 유지한다.
+- 체크 3/4: `core/contracts/engine.py::ExpectedIdentity`의 health/metrics 관측은 plan/owner/generation이 묶여야 한다. 합성 `LegacyRecipeProvider`를 실제 alias로 승격하거나 native의 unit/start 시각만으로 owner를 합성하지 않는다. 체크 2의 source identity가 갖춰지기 전에는 기존 Cockpit 표시를 유지하고, 독립적으로 검증 가능한 원본 Engine/Lane consumer 연결만 변경 기능 정상·실패 시험과 함께 수행한다.
+- 커밋 기준: 위 제품 경로의 소비자와 시험이 함께 바뀌지 않는 cache/Hub 표시의 추가 보정 또는 CI 증거만의 후속 커밋은 하지 않는다. 실제 결함이 발견되면 별도 근거와 수용 조건에 대한 영향을 먼저 평가한다. 체크 2/3/4와 최종 체크는 여전히 [ ], #22 Draft·P2.5 의존 보류다.
+
 ## 실행 필요 검증의 책임 분리 (2027-01-01 KST)
 
 사용자 지시에 따라 실제 모델/cache·GB10·engine 기동이 필요한 판정은 [P8/P9 인계표](EXECUTION-TRANSFER-P8-P9.md)에 등록한다. P8.3은 exact 후보·승인·한계·중단/복구 절차를 **준비**, P9.3은 별도 승인 후 실제 실행, P9.1/2는 원 RC/EA/LG 전수 및 CPU/Fake 통합 실행이다. 이관 항목은 NOT_RUN으로 남긴다. 위 체크 2/3/4의 실제 제품 코드·native caller 연결과 변경 기능의 정상/핵심 실패 최소 시험·경량 CI는 P1.5에 남는다. 실제 구현 부재·관련 시험 실패·보안/권리 차단을 실행 이관으로 완료 처리하지 않는다. P1.5 1/5 Draft와 P2.5 영향 게이트는 이 문서 변경만으로 해제하지 않는다.
