@@ -3,6 +3,8 @@
 상태 TODO / P0.8-5.8 부분 C 계획. 입력 5c790c5846fa003b6ecf55b3513e2f44a3348c9d, PR #9 Draft, platform-ci 49812515103 SUCCESS(policy SUCCESS; unrelated jobs SKIPPED). 선행 actual P8.2 SOURCE_VERIFIED/통합 CI/READY. 예약 branch test/p8.3-hardware-acceptance, PR [P8.3] docs: 실제 장비 시험 준비 및 인계, base develop. 실제 branch/시험/장비 변경 NOT_RUN.
 
 ## 1. 목표 및 범위
+[P1.5 실행 인계](../../P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md)는 HW-01/06/09/10/11/12의 실제 recipe·model/tokenizer/draft/PLE/engine/alias 후보와 검증 범위·승인/복구 준비 입력이다. P8.3은 절차 준비만 책임지고 실기 결과를 PASS로 기록하지 않는다. P1.5의 source 구현 및 필수 최소 검사는 선행 Task 책임으로 유지한다.
+
 [상위](../implement_plan.md), [GB10 시험 절차](GB10-TRIAL-PROTOCOL.md), [설치](../P8.1-installer/INSTALL-MIGRATION-CONTRACT.md), [복구](../P8.2-backup-recovery/BACKUP-RECOVERY-CONTRACT.md), [P2](../../P2-resources/P2-PLAN-ACCEPTANCE.md), [P3](../../P3-orchestration/P3-PLAN-ACCEPTANCE.md), [P4](../../P4-gateway/P4-PLAN-ACCEPTANCE.md), [P5](../../P5-registry/P5-PLAN-ACCEPTANCE.md), [P6](../../P6-lab/P6-PLAN-ACCEPTANCE.md), [P7](../../P7-cockpit/P7-PLAN-ACCEPTANCE.md), [P9](../../P9-validation/implement_plan.md). P8.3 prepares version-bound trial plan, environment/approval/limits/abort/recovery/evidence and P9 execution mapping; not hardware acceptance. Single GB10 default planning target, actual platform and capacity not assumed. Existing P1~P8 groups preserved; new HW groups are preparation coverage, never test result. P9.3/4/5 actual approval and execution, P9.6 final evidence; P8.4 candidate readiness only.
 
 ## 2. 고정 소스 및 분석 근거

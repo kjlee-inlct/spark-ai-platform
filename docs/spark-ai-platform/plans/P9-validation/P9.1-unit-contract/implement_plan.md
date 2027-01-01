@@ -3,6 +3,8 @@
 상태 TODO / P0.8-5.9 부분 A 계획. 입력 3380872de5c15f4be0611cddb0cd985334831d86, platform-ci 49826539192 SUCCESS(policy SUCCESS; 선택 job 2개 SKIPPED). PR #9 Draft. 실제 선행 P8 SOURCE_VERIFIED/통합 CI/READY. 예약 branch test/p9.1-unit-contract, base develop, PR [P9.1] test: 전체 단위 및 계약 시험. 실제 branch/시험 미생성·미실행. SOURCE_ONLY.
 
 ## 1. 범위
+[P1.5 실행 인계](../../P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md)의 RC-01~11/EA-01~12/LG-01~06 해당 전체 단위·계약 variant를 기존 owner-qualified 원장과 결합한다. P1.5의 제품 구현/필수 최소 시험을 대신하지 않으며, 이 문서 시점 전체 P9.1 실행은 NOT_RUN이다.
+
 [상위](../implement_plan.md), [등록부 인벤토리](../TRANSFER-GROUP-INDEX.md), [등록부 계약](TRANSFER-LEDGER-CONTRACT.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [시험 규약](../../../workflow/TESTING-STANDARD.md), [검증 게이트](../../../workflow/VERIFICATION-GATES.md). P1~P8 572 원 그룹/35 child inventory, preserve original variants and routes; run applicable full unit/contract/negative on exact P9.1 input. P9.2 integration/CPU and P9.3~6 real stages separate. No actual GB10, model, install, network, privilege or release. P0.8 planning does not execute tests or create fixture.
 
 ## 2. 고정 기존 코드 및 분석

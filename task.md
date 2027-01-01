@@ -40,6 +40,8 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
+P1.5 실행 검증 분리(2027-01-01): 사용자 지시로 실제 모델/cache·GB10/Engine 검증은 P8.3 준비→P9.3 별도 승인 실행, 전체 RC/EA/LG variant·CPU/Fake 전수는 P9.1/2로 [이관](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md). 모두 NOT_RUN. native Recipe/Engine/alias의 제품 소스 연결과 핵심 정상·실패 최소 시험/CI는 P1.5에 남아 체크 2/3/4 [ ]·1/5 Draft 및 P2.5 영향 게이트 유지.
+
 P1.5 체크 2(2027-01-01): Hub 응답·로컬 snapshot 이름 차이를 읽기 전용 조회에 연결, 불완전 순회는 오류. 관련 123/123 로컬 PASS·CI 대기. 실제 bytes/복수 구성요소 선택·alias 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 P1.5 체크 2(2026-12-31): Hub revision 응답의 파일명·크기·SHA256/Git SHA1 종류를 읽기 전용 `source_listing`에 표시, 원격 전용 tokenizer 포함 회귀 68/68 로컬 PASS·CI 대기. native 전체 구성요소·byte 검증/alias 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
