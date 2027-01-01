@@ -1187,7 +1187,7 @@ def hub_file_list_usable(siblings: object) -> bool:
     return True
 
 
-def hub_source_listing(siblings: list[dict]) -> dict:
+def hub_source_listing(repo_id: str, revision: str, siblings: list[dict]) -> dict:
     """Describe the API response's file scope, without claiming local bytes.
 
     Git blob ids are SHA1 and cannot be substituted for a SHA256 artifact pin.
@@ -1207,7 +1207,8 @@ def hub_source_listing(siblings: list[dict]) -> dict:
                                    and re.fullmatch(r"[0-9a-f]{40}", blob) else ("unknown", None))
         files.append({"path": item["rfilename"], "size_bytes": item["size"],
                       "digest_kind": digest_kind, "digest": digest})
-    return {"scope": "hub_revision_response", "files": files,
+    return {"scope": "hub_revision_response", "repo_id": repo_id,
+            "immutable_revision": revision, "files": files,
             "sha256_pins_available": all(f["digest_kind"] == "sha256" for f in files),
             "bytes_verified": False}
 

@@ -632,6 +632,7 @@ class DeleteRepo(unittest.TestCase):
         verdict = self.cp.hub_verdict(DSPARK, snap)
         listing = verdict["source_listing"]
         self.assertEqual(listing["scope"], "hub_revision_response")
+        self.assertEqual((listing["repo_id"], listing["immutable_revision"]), (DSPARK, self.rev))
         self.assertFalse(listing["bytes_verified"])
         self.assertFalse(listing["sha256_pins_available"])
         rows = {f["path"]: f for f in listing["files"]}
@@ -649,12 +650,20 @@ class DeleteRepo(unittest.TestCase):
     def test_incomplete_snapshot_walk_does_not_publish_partial_name_difference(self):
         snap = self.repo / "snapshots" / self.rev
         (snap / "foreign").symlink_to(self.tmp, target_is_directory=True)
-        listing = self.cp.rg.hub_source_listing(self.hub_files[DSPARK])
+        listing = self.cp.rg.hub_source_listing(DSPARK, self.rev, self.hub_files[DSPARK])
         coverage = self.cp.rg.snapshot_entry_coverage(snap, listing)
         self.assertEqual(coverage, {"scope": "snapshot_entry_names", "scan_complete": False,
                                     "not_listed_locally": [], "local_only": []})
         self.assertEqual(self.cp.hub_verdict(DSPARK, snap),
                          {"error": "the snapshot file listing is incomplete"})
+
+    def test_hub_source_requires_pinned_revision_before_network(self):
+        with patch.object(self.cp, "_get_json", side_effect=AssertionError("Hub contacted")):
+            for repo_id, revision in ((DSPARK, "main"), ("../outside", self.rev)):
+                with self.subTest(repo_id=repo_id, revision=revision):
+                    snap = self.repo / "snapshots" / revision
+                    self.assertEqual(self.cp.hub_verdict(repo_id, snap),
+                                     {"error": "the Hub source is not an immutable repository revision"})
 
     def test_what_another_project_keeps_has_no_delete(self):
         keep = self.tmp / "config" / "library-keep"

@@ -8559,6 +8559,9 @@ def repo_reloads(repo_id: str) -> list[str]:
 def hub_verdict(repo_id: str, snap: Path) -> dict:
     """registry.upstream_verdict of one cached revision against the Hub's file list for it, or {"error": why}: a
     revision the Hub no longer has, a gated or vanished repository, no network."""
+    if (type(repo_id) is not str or rp.REPO_RE.fullmatch(repo_id) is None
+            or rg.REV_RE.fullmatch(snap.name) is None):
+        return {"error": "the Hub source is not an immutable repository revision"}
     try:
         j = _get_json(f"https://huggingface.co/api/models/{repo_id}/revision/{snap.name}?blobs=true",
                       timeout=HUB_TIMEOUT_S)
@@ -8571,7 +8574,7 @@ def hub_verdict(repo_id: str, snap: Path) -> dict:
     siblings = j.get("siblings") if isinstance(j, dict) else None
     if not rg.hub_file_list_usable(siblings):
         return {"error": "the Hub file list is incomplete or ambiguous"}
-    listing = rg.hub_source_listing(siblings)
+    listing = rg.hub_source_listing(repo_id, snap.name, siblings)
     coverage = rg.snapshot_entry_coverage(snap, listing)
     if not coverage["scan_complete"]:
         return {"error": "the snapshot file listing is incomplete"}

@@ -47,3 +47,7 @@ R-01 `dashboard/cockpit.py::hub_verdict`는 `siblings` 누락·빈 목록을 `[]
 R-01 `dashboard/recipes.py::builtin/validate`와 실제 `cockpit.py::recipes_snapshot`을 연결해 유효한 Recipe에만 `declared_component_sources`를 표시한다. 모든 Recipe는 `model.repo@revision`, `DFLASH`인 27B는 별도 `drafter.repo@revision`도 명시한다. Flash `NEXTN`에는 없는 별도 drafter 저장소를 합성하지 않는다. 무효 custom/builtin은 출처를 반환하지 않는다. 이 값은 `scope=declared_repo_revisions`, `artifact_selection_complete=False`, `bytes_verified=False`; tokenizer/PLE·embedded head의 실제 파일과 Hub 전체 응답/로컬 byte를 결합하지 않는다. 원본 Recipe/Cockpit 91/91 로컬 PASS, 신규 head CI 별도. 실제 실행은 [P8/P9 인계](EXECUTION-TRANSFER-P8-P9.md), 제품 소스 구성요소 선택·identity/alias는 P1.5 체크 2/4 [ ]·1/5 유지.
 
 후속으로 `drafter_relation`을 원본 알고리즘의 세 경우 `separate_revision`(DFLASH), `model_revision`(NEXTN), `none`에 한해 표시한다. 이는 별도 fetch/embedded head의 파일 목록을 증명하지 않으며 정상/오류 Recipe 경계와 기존 필수 회귀를 유지한다. 원본 Recipe/Cockpit 91/91 로컬 PASS, 신규 head CI 별도. 실제 구성요소 파일·byte/identity와 alias는 미완료.
+
+## Hub 응답 출처의 immutable revision 결합 (2027-01-01 KST)
+
+R-01 `dashboard/cockpit.py::hub_verdict`가 파일 목록을 요청하기 전 `repo_id`와 snapshot의 40자리 고정 revision을 검사하고, 유효한 `source_listing`에 두 식별자를 함께 기록한다. 무효 repo/`main`은 Hub를 접촉하지 않고 오류로 반환한다. 이로써 Recipe의 `declared_component_sources`와 이후 정확한 source key로 비교할 수 있지만 현재 두 응답의 artifact 파일을 합성하거나 byte/identity를 검증하지는 않는다. Registry/Cockpit 124/124 로컬 PASS, 신규 head CI 별도. P1.5 체크 2/3/4 [ ]·1/5 Draft, 실제 실행 검증 P8/P9 이관 유지.
