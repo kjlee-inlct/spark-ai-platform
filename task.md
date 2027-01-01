@@ -40,7 +40,7 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
-P1.5 체크 2(2027-01-01): 유효 native Recipe의 model·DFLASH drafter `repo@revision`을 실제 Cockpit 조회에 연결. Flash NEXTN 별도 저장소는 합성하지 않음. Recipe/Cockpit 91/91 로컬 PASS·CI 대기. 파일 선택·bytes/identity·alias 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+P1.5 체크 2(2027-01-01): 유효 native Recipe의 model·DFLASH drafter `repo@revision`과 DFLASH/NEXTN/none 관계를 실제 Cockpit 조회에 연결. NEXTN 별도 저장소는 합성하지 않음. Recipe/Cockpit 91/91 로컬 PASS·CI 대기. 파일 선택·bytes/identity·alias 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 P1.5 실행 검증 분리(2027-01-01): 사용자 지시로 실제 모델/cache·GB10/Engine 검증은 P8.3 준비→P9.3 별도 승인 실행, 전체 RC/EA/LG variant·CPU/Fake 전수는 P9.1/2로 [이관](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md). 모두 NOT_RUN. native Recipe/Engine/alias의 제품 소스 연결과 핵심 정상·실패 최소 시험/CI는 P1.5에 남아 체크 2/3/4 [ ]·1/5 Draft 및 P2.5 영향 게이트 유지.
 

@@ -71,6 +71,9 @@ class RecipeSnapshot(unittest.TestCase):
         native["serve"]["mem_fraction"] = 0.85
         folder = self.tmp / "config" / "recipes"
         (folder / "valid.json").write_text(json.dumps(native))
+        no_draft = {**native, "id": "custom-no-draft",
+                    "drafter": {"algorithm": "none", "repo": None, "revision": None}}
+        (folder / "no-draft.json").write_text(json.dumps(no_draft))
         (folder / "overflow.json").write_text(json.dumps(native).replace(
             '"mem_fraction": 0.85', '"mem_fraction": 1e309'))
         bad = dict(native)
@@ -85,8 +88,10 @@ class RecipeSnapshot(unittest.TestCase):
         sources = rows["valid.json"]["declared_component_sources"]
         self.assertEqual(sources["scope"], "declared_repo_revisions")
         self.assertEqual(sources["components"], [{"scope": "model", **native["model"]}])
+        self.assertEqual(sources["drafter_relation"], "model_revision")
         self.assertFalse(sources["artifact_selection_complete"])
         self.assertFalse(sources["bytes_verified"])
+        self.assertEqual(rows["no-draft.json"]["declared_component_sources"]["drafter_relation"], "none")
         for name in ("overflow.json", "fractional.json"):
             self.assertIsNone(rows[name]["recipe"])
             self.assertTrue(rows[name]["errors"])
@@ -101,10 +106,12 @@ class RecipeSnapshot(unittest.TestCase):
             {"scope": "model", **stock["recipe"]["model"]},
             {"scope": "drafter", "repo": stock["recipe"]["drafter"]["repo"],
              "revision": stock["recipe"]["drafter"]["revision"]}])
+        self.assertEqual(stock["declared_component_sources"]["drafter_relation"], "separate_revision")
         flash = rows["flash"]
         self.assertEqual(flash["declared_component_sources"]["components"], [
             {"scope": "model", **flash["recipe"]["model"]}])
         self.assertFalse(flash["declared_component_sources"]["artifact_selection_complete"])
+        self.assertEqual(flash["declared_component_sources"]["drafter_relation"], "model_revision")
 
     def test_invalid_builtin_is_visible_without_nonfinite_payload(self):
         original = self.cp.rp.parse_assignments

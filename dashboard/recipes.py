@@ -485,7 +485,10 @@ def declared_component_sources(recipe: dict) -> dict:
     if dr.get("algorithm") == "DFLASH":
         components.append({"scope": "drafter", "repo": dr["repo"],
                            "revision": dr["revision"]})
+    relation = {"DFLASH": "separate_revision", "NEXTN": "model_revision",
+                "none": "none"}[dr.get("algorithm", "none")]
     return {"scope": "declared_repo_revisions", "components": components,
+            "drafter_relation": relation,
             "artifact_selection_complete": False, "bytes_verified": False}
 
 

@@ -33,6 +33,8 @@ Hub 출처 파일 목록의 누락·중복·무효 경로/크기를 실제 Cockp
 
 유효한 native Recipe의 model 및 DFLASH drafter `repo@revision`을 실제 Cockpit 조회에 읽기 전용 연결했다. Flash NEXTN의 별도 저장소는 합성하지 않는다. 관련 Recipe/Cockpit 91/91 로컬 PASS, 신규 CI 대기. 파일 선택·실제 bytes·identity 및 alias는 미완료, 체크 2/3/4 [ ]·1/5. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
+후속 `drafter_relation`으로 DFLASH 별도 revision/NEXTN 모델 내부/none을 구분. 관련 91/91 로컬 PASS·CI 대기. 실제 파일 선택·bytes는 계속 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 ## 수용 및 차단
 제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.
 ## 착수·체크 1 부분 (2026-12-28 KST)
