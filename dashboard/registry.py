@@ -1101,6 +1101,21 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
     return result
 
 
+def _hub_content_digest(item: dict) -> tuple[str, str | None]:
+    """Use an LFS content SHA256 or a regular Git blob ID, never an LFS pointer ID."""
+    lfs = item.get("lfs")
+    if lfs is not None:
+        sha = lfs.get("sha256") if isinstance(lfs, dict) else None
+        if (type(sha) is str and re.fullmatch(r"[0-9a-f]{64}", sha)
+                and type(lfs.get("size")) is int and lfs["size"] == item.get("size")):
+            return "sha256", sha
+        return "unknown", None
+    blob = item.get("blobId")
+    if type(blob) is str and re.fullmatch(r"[0-9a-f]{40}", blob):
+        return "git_blob_sha1", blob
+    return "unknown", None
+
+
 def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:
     """Whether the Hub serves every file of a cached revision as it is here, from the revision's file list with its
     blob ids and LFS sha256 (GET /api/models/<repo>/revision/<rev>?blobs=true): what deleting it loses.
@@ -1126,8 +1141,8 @@ def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:
             if s is None:
                 out["absent"].append(rel)
                 continue
-            lfs = s.get("lfs") or {}
-            ids, usize = {lfs.get("sha256"), s.get("blobId")} - {None}, lfs.get("size", s.get("size"))
+            _digest_kind, digest = _hub_content_digest(s)
+            ids, usize = ({digest} if digest is not None else set()), s.get("size")
             try:
                 size = os.path.getsize(p)
             except OSError:
@@ -1196,15 +1211,7 @@ def hub_source_listing(repo_id: str, revision: str, siblings: list[dict]) -> dic
     """
     files = []
     for item in sorted(siblings, key=lambda s: s["rfilename"]):
-        lfs = item.get("lfs")
-        sha256 = lfs.get("sha256") if isinstance(lfs, dict) else None
-        if (type(sha256) is str and re.fullmatch(r"[0-9a-f]{64}", sha256)
-                and type(lfs.get("size")) is int and lfs["size"] == item["size"]):
-            digest_kind, digest = "sha256", sha256
-        else:
-            blob = item.get("blobId")
-            digest_kind, digest = (("git_blob_sha1", blob) if type(blob) is str
-                                   and re.fullmatch(r"[0-9a-f]{40}", blob) else ("unknown", None))
+        digest_kind, digest = _hub_content_digest(item)
         files.append({"path": item["rfilename"], "size_bytes": item["size"],
                       "digest_kind": digest_kind, "digest": digest})
     return {"scope": "hub_revision_response", "repo_id": repo_id,

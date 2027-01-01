@@ -664,6 +664,29 @@ class DeleteRepo(unittest.TestCase):
         self.assertEqual(coverage["not_listed_locally"], ["tokenizer.json"])
         self.assertEqual(coverage["local_only"], [])
 
+    def test_malformed_lfs_digest_never_falls_back_to_pointer_blob_id(self):
+        snap = self.repo / "snapshots" / self.rev
+        original = sibling("w.safetensors", self.files["w.safetensors"])
+        for malformed in ({}, {"sha256": "not a digest", "size": original["size"]},
+                          {"sha256": original["lfs"]["sha256"], "size": original["size"] + 1},
+                          "invalid"):
+            with self.subTest(malformed=malformed):
+                self.cp._get_json = lambda *_args, **_kwargs: {
+                    "sha": self.rev, "siblings": [{**original, "lfs": malformed}]}
+                verdict = self.cp.hub_verdict(DSPARK, snap)
+                listing = verdict["source_listing"]
+                self.assertEqual(listing["files"][0]["digest_kind"], "unknown")
+                self.assertIsNone(listing["files"][0]["digest"])
+                self.assertFalse(listing["sha256_pins_available"])
+                self.assertIn("w.safetensors", verdict["differs"])
+                self.assertFalse(verdict["identical"], "a pointer ID is not artifact content evidence")
+        # Absence of LFS metadata leaves the ordinary Git blob identity visible.
+        git_file = dict(original)
+        git_file.pop("lfs")
+        self.cp._get_json = lambda *_args, **_kwargs: {"sha": self.rev, "siblings": [git_file]}
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap)["source_listing"]["files"][0]["digest_kind"],
+                         "git_blob_sha1")
+
     def test_incomplete_snapshot_walk_does_not_publish_partial_name_difference(self):
         snap = self.repo / "snapshots" / self.rev
         (snap / "foreign").symlink_to(self.tmp, target_is_directory=True)

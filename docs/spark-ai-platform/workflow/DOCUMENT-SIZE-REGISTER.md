@@ -142,3 +142,7 @@ EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731),
 2026-12-28 GOV-03: 신규 [융합 수용 규약](PHASE-FUSION-ACCEPTANCE.md)과 [P1/P2 초기 재점검](../audits/P1-P2-FUSION-ACCEPTANCE-REVIEW.md)에 상세 분리. 변경 기존 대형 문서 task.md 19,219 B, AUTONOMOUS-DEVELOPMENT.md 18,438 B는 정식 체크리스트/공통 평가 표에 짧은 링크만 추가, 안정 경로와 과거 원문 유지하며 별도 분할 검토 대상. 본 Task에서 기존 대형 문서 전체 재작성하지 않음.
 
 2026-12-28 GOV-04 전수 조사: 입력 P3.1 플랫폼/Agent Markdown 584개 중 16 KiB 이상 34개, 32 KiB 이상 1개(RISK-REGISTER 40,405 B). 88 stable rows/헤더 유지, [상세 이력](../audits/RISK-REGISTER-HISTORY-01.md) 분리 및 exact 재결합 확인. 기존 대형 ID/이력/계약 문서에 대해 단계적 검토 유지; 16 KiB 이상은 검토 기준, 무조건 분할/삭제 아님. [감사](../audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md).
+
+## 2027-01-01 P1.5 CURRENT 이력 분할
+
+입력 `feat/p1.5-native-fusion` head `596a3cb261404a49ce464bbedb6a7a00b18be676`, CURRENT blob `6e1771fd4507b71bc4571859fc7464897ee43768`, 32,752 bytes L1–180. 이전 최신 세 단락 L1–6은 대표 CURRENT에 유지하고, L7–180 원문 31,689 bytes를 동일 디렉터리의 [최근](CURRENT-HISTORY-P1.5-LATE.md) 13,184 bytes, [초기](CURRENT-HISTORY-P1.5-EARLY.md) 12,468 bytes, [착수·GOV](CURRENT-HISTORY-P1.5-START.md) 6,037 bytes에 연속 구간으로 이동했다. 각 파일의 이동 원문부터 종료 표식 직전까지 결합해 입력 L7–180과 byte exact 확인, 기존 상대 링크 기준·과거 실패/미실행/차단 이력 보존. CURRENT는 최신 재개 커서와 링크로 2,424 bytes. 신규 head CI 별도 확인; P1.5 1/5 Draft/체크 2/3/4 [ ]·P8/P9 NOT_RUN 상태를 분할로 변경하지 않는다.
