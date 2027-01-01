@@ -40,6 +40,8 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
+P1.5 체크 2(2027-01-01): Hub 응답의 실제 `sha`가 요청한 revision과 다르거나 없으면 출처 목록·Delete 동일 판정을 발행하지 않음. Registry/Cockpit 125/125 로컬 PASS·CI 대기. 응답 자기 보고만 확인하며 구성요소 파일·bytes·alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 P1.5 체크 2(2027-01-01): Hub 응답 파일 목록을 고정 `repo@revision`에 결합하고 무효 식별자는 네트워크 전 오류. 관련 Registry/Cockpit 124/124 로컬 PASS·CI 대기. Recipe 파일 선택·bytes/identity·alias 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 P1.5 체크 2(2027-01-01): 유효 native Recipe의 model·DFLASH drafter `repo@revision`과 DFLASH/NEXTN/none 관계를 실제 Cockpit 조회에 연결. NEXTN 별도 저장소는 합성하지 않음. Recipe/Cockpit 91/91 로컬 PASS·CI 대기. 파일 선택·bytes/identity·alias 미완료, 체크 2/3/4 [ ]·1/5 Draft. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).

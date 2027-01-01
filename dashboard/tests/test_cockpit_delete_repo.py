@@ -94,7 +94,7 @@ class DeleteRepo(unittest.TestCase):
         repo = url.split("/api/models/", 1)[1].split("/revision/", 1)[0]
         if repo not in self.hub_files:
             raise OSError("no network")
-        return {"siblings": self.hub_files[repo]}
+        return {"sha": url.split("/revision/", 1)[1].split("?", 1)[0], "siblings": self.hub_files[repo]}
 
     def act(self, params):
         own = os.path.realpath(self.tmp) + os.sep
@@ -602,7 +602,7 @@ class DeleteRepo(unittest.TestCase):
             (repo / "snapshots" / r).mkdir(parents=True)
         def slow(url, timeout=5.0):
             time.sleep(0.4)
-            return {"siblings": [sibling("m.bin", b"o")]}
+            return {"sha": url.split("/revision/", 1)[1].split("?", 1)[0], "siblings": [sibling("m.bin", b"o")]}
         self.cp._get_json = slow
         t0 = time.time()
         plan = self.cp.repo_delete_plan(self.cache, OTHER.replace("other-model", "four"))
@@ -620,15 +620,32 @@ class DeleteRepo(unittest.TestCase):
                 self.cp._get_json = lambda *_args, **_kwargs: response
                 verdict = self.cp.hub_verdict(DSPARK, snap)
                 self.assertEqual(verdict, {"error": "the Hub file list is incomplete or ambiguous"})
-        self.cp._get_json = lambda *_args, **_kwargs: {"siblings": self.hub_files[DSPARK]}
+        self.cp._get_json = lambda *_args, **_kwargs: {"sha": self.rev, "siblings": self.hub_files[DSPARK]}
         self.assertTrue(self.cp.hub_verdict(DSPARK, snap)["identical"])
+
+    def test_hub_response_revision_mismatch_is_not_source_evidence(self):
+        snap = self.repo / "snapshots" / self.rev
+        for response_sha in (None, "d" * 40, self.rev.upper(), 123):
+            with self.subTest(response_sha=response_sha):
+                self.cp._get_json = lambda *_args, **_kwargs: {
+                    "sha": response_sha, "siblings": self.hub_files[DSPARK]}
+                verdict = self.cp.hub_verdict(DSPARK, snap)
+                self.assertEqual(verdict, {"error": "the Hub returned another or unknown revision"})
+                self.assertNotIn("source_listing", verdict)
+                self.assertNotIn("identical", verdict)
+        self.cp._get_json = lambda *_args, **_kwargs: {"siblings": self.hub_files[DSPARK]}
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap),
+                         {"error": "the Hub returned another or unknown revision"})
+        self.cp._get_json = lambda *_args, **_kwargs: {
+            "sha": self.rev, "siblings": self.hub_files[DSPARK]}
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap)["source_listing"]["immutable_revision"], self.rev)
 
     def test_hub_response_listing_keeps_digest_scope_and_remote_only_files(self):
         snap = self.repo / "snapshots" / self.rev
         extra = sibling("tokenizer.json", b"remote only")
         extra.pop("lfs")
         self.cp._get_json = lambda *_args, **_kwargs: {
-            "siblings": [*self.hub_files[DSPARK], extra]}
+            "sha": self.rev, "siblings": [*self.hub_files[DSPARK], extra]}
         verdict = self.cp.hub_verdict(DSPARK, snap)
         listing = verdict["source_listing"]
         self.assertEqual(listing["scope"], "hub_revision_response")

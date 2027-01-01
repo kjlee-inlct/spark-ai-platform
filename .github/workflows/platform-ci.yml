@@ -98,6 +98,7 @@ jobs:
             dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_delete_preview_separates_observed_bytes_from_blob_names \
             dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_ambiguous_hub_file_list_is_not_used_as_source_evidence \
             dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_hub_response_listing_keeps_digest_scope_and_remote_only_files \
+            dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_hub_response_revision_mismatch_is_not_source_evidence \
             dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_incomplete_snapshot_walk_does_not_publish_partial_name_difference \
             dashboard.tests.test_cockpit_delete_repo.DeleteRepo.test_hub_source_requires_pinned_revision_before_network \
             dashboard.tests.test_cockpit_fetch.Fetch.test_invalid_named_ref_is_unknown_not_missing_or_pinned \

@@ -8574,6 +8574,9 @@ def hub_verdict(repo_id: str, snap: Path) -> dict:
     siblings = j.get("siblings") if isinstance(j, dict) else None
     if not rg.hub_file_list_usable(siblings):
         return {"error": "the Hub file list is incomplete or ambiguous"}
+    # A requested revision is not evidence that the response describes it.
+    if type(j.get("sha")) is not str or j["sha"] != snap.name:
+        return {"error": "the Hub returned another or unknown revision"}
     listing = rg.hub_source_listing(repo_id, snap.name, siblings)
     coverage = rg.snapshot_entry_coverage(snap, listing)
     if not coverage["scan_complete"]:

@@ -1,3 +1,5 @@
+2027-01-01 P1.5 #22 Draft 1/5: Hub 응답 `sha`와 요청 revision 불일치·누락은 출처/동일 판정 오류. Registry/Cockpit 125/125 로컬 PASS, 새 CI 대기. 체크 2/3/4 [ ], 실행 P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 2027-01-01 P1.5 #22 Draft 1/5: Hub source 목록에 고정 `repo@revision`을 결합하고 무효 식별자는 조회 전 오류. Registry/Cockpit 124/124 로컬 PASS, CI 대기. 파일 선택·bytes/alias 및 체크 2/3/4 [ ]; 실행 검증은 P8.3 준비→P9.1~3 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2027-01-01 P1.5 #22 Draft 1/5: valid Recipe의 model·DFLASH drafter `repo@revision`과 DFLASH/NEXTN/none 관계를 Cockpit에 연결. Recipe/Cockpit 91/91 로컬 PASS, CI 대기. 직전 Hub/로컬 이름 범위 head 6523ecef CI 53096205773 필수 37/37 SUCCESS. 파일 선택·bytes/alias 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).

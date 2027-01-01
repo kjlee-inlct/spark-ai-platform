@@ -51,3 +51,7 @@ R-01 `dashboard/recipes.py::builtin/validate`와 실제 `cockpit.py::recipes_sna
 ## Hub 응답 출처의 immutable revision 결합 (2027-01-01 KST)
 
 R-01 `dashboard/cockpit.py::hub_verdict`가 파일 목록을 요청하기 전 `repo_id`와 snapshot의 40자리 고정 revision을 검사하고, 유효한 `source_listing`에 두 식별자를 함께 기록한다. 무효 repo/`main`은 Hub를 접촉하지 않고 오류로 반환한다. 이로써 Recipe의 `declared_component_sources`와 이후 정확한 source key로 비교할 수 있지만 현재 두 응답의 artifact 파일을 합성하거나 byte/identity를 검증하지는 않는다. Registry/Cockpit 124/124 로컬 PASS, 신규 head CI 별도. P1.5 체크 2/3/4 [ ]·1/5 Draft, 실제 실행 검증 P8/P9 이관 유지.
+
+## Hub 응답 revision 자체의 확인 (2027-01-01 KST)
+
+기존 `hub_verdict`는 요청 URL과 snapshot 이름이 40자리 revision이어도 응답의 `sha`가 다른 revision이거나 누락된 경우 요청한 revision을 그대로 `source_listing`에 기록했다. 유효한 sibling 목록을 확인한 뒤 응답 최상위 `sha`와 요청한 snapshot revision의 정확한 일치를 요구한다. 누락·다른 SHA·형식 오류는 기존 오류 응답 경로로 격리하여 `identical` 및 출처 목록을 발행하지 않는다. 정상 동일 SHA의 Delete 비교는 유지한다. 실제 Cockpit caller의 관련 125/125 로컬 PASS, 필수 Registry CI에 이 회귀를 포함했다. 이 값은 Hub 응답의 자기 보고 확인이며 응답 서명, 목록 전체성, Recipe의 실제 선택 artifact/bytes 및 alias 권한 증명은 아니다. 체크 2/3/4 [ ]·P1.5 1/5 Draft, 실제 실행 검증은 P8/P9 NOT_RUN 유지. 신규 head CI 별도 확인.
