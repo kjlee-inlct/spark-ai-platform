@@ -82,10 +82,29 @@ class RecipeSnapshot(unittest.TestCase):
         self.assertEqual(rows["valid.json"]["errors"], [])
         self.assertEqual(rows["valid.json"]["recipe"]["serve"]["mem_fraction"], 0.85)
         self.assertEqual(rows["valid.json"]["native_decimal_options"], {"--mem-fraction-static": "0.85"})
+        sources = rows["valid.json"]["declared_component_sources"]
+        self.assertEqual(sources["scope"], "declared_repo_revisions")
+        self.assertEqual(sources["components"], [{"scope": "model", **native["model"]}])
+        self.assertFalse(sources["artifact_selection_complete"])
+        self.assertFalse(sources["bytes_verified"])
         for name in ("overflow.json", "fractional.json"):
             self.assertIsNone(rows[name]["recipe"])
             self.assertTrue(rows[name]["errors"])
             self.assertNotIn("native_decimal_options", rows[name])
+            self.assertNotIn("declared_component_sources", rows[name])
+
+    def test_builtin_dflash_sources_are_exactly_the_two_declared_revisions(self):
+        data = self.snapshot()
+        rows = {r["recipe"]["id"]: r for r in data["builtin"]}
+        stock = rows["stock"]
+        self.assertEqual(stock["declared_component_sources"]["components"], [
+            {"scope": "model", **stock["recipe"]["model"]},
+            {"scope": "drafter", "repo": stock["recipe"]["drafter"]["repo"],
+             "revision": stock["recipe"]["drafter"]["revision"]}])
+        flash = rows["flash"]
+        self.assertEqual(flash["declared_component_sources"]["components"], [
+            {"scope": "model", **flash["recipe"]["model"]}])
+        self.assertFalse(flash["declared_component_sources"]["artifact_selection_complete"])
 
     def test_invalid_builtin_is_visible_without_nonfinite_payload(self):
         original = self.cp.rp.parse_assignments
@@ -100,6 +119,7 @@ class RecipeSnapshot(unittest.TestCase):
         for row in invalid:
             self.assertEqual(set(row["recipe"]), {"id", "lane", "builtin"})
             self.assertNotIn("native_decimal_options", row)
+            self.assertNotIn("declared_component_sources", row)
             self.assertFalse(row["installed"])
             self.assertIsNone(row["drift"])
             self.assertIn("finite number expected", row["errors"][0])

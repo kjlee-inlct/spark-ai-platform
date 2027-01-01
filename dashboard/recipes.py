@@ -472,6 +472,23 @@ def contract_decimal_options(recipe: dict) -> dict[str, str]:
     return out
 
 
+def declared_component_sources(recipe: dict) -> dict:
+    """Native Recipe's explicit repo/revision references, not a byte manifest.
+
+    Call only after validate(). Embedded heads and tokenizer/PLE file choices
+    cannot be inferred from the two repository references alone.
+    """
+    model = recipe["model"]
+    dr = recipe.get("drafter") or {}
+    components = [{"scope": "model", "repo": model["repo"],
+                   "revision": model["revision"]}]
+    if dr.get("algorithm") == "DFLASH":
+        components.append({"scope": "drafter", "repo": dr["repo"],
+                           "revision": dr["revision"]})
+    return {"scope": "declared_repo_revisions", "components": components,
+            "artifact_selection_complete": False, "bytes_verified": False}
+
+
 def drift(recipe: dict, installed: dict) -> list[dict]:
     """Where the installed invocation differs from the recipe, key by key.
     Placeholder values (__X__) on either side are skipped, never reported."""

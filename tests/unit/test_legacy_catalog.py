@@ -96,7 +96,7 @@ class LegacyCatalogTests(unittest.TestCase):
             ("switch-model.sh", "5da3bb1bb55d400d83d7b14c7b95976b140c2bea"),
             # Historical reader blob 8b76892e26c1f36a56c33ddb992df54b184cc5cb is preserved.
             # Previous current reader 87b42719d78d93d93dda550a242fdfd7e08d43e2 remains in Git history.
-            ("dashboard/recipes.py", "e2223cfa0614a2008f21653a1a32696d2cabb8e8"),
+            ("dashboard/recipes.py", "82299c80c83d0f64c62fe7c8d53a4c3ec2dbb006"),
         ):
             with self.subTest(path=path):
                 self.assertEqual(blob((ROOT / path).read_bytes()), pin)

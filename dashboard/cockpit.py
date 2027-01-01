@@ -9684,6 +9684,7 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                             "errors": errors, "presence": None, "drift": None, "installed": False}
             inst = installed.get(rec["lane"])
             return {"recipe": rec, "native_decimal_options": rp.contract_decimal_options(rec),
+                    "declared_component_sources": rp.declared_component_sources(rec),
                     "presence": recipe_presence(rec, reg),
                     "drift": rp.drift(rec, inst) if inst else None,
                     "installed": bool(inst) and inst["model"].get("revision") == rec["model"]["revision"]

@@ -41,3 +41,7 @@ R-01 `dashboard/cockpit.py::hub_verdict`는 `siblings` 누락·빈 목록을 `[]
 ## 로컬 snapshot 이름 범위의 교차 관측 (2027-01-01 KST)
 
 기존 `hub_verdict`의 `identical`은 캐시에 있는 파일이 Hub에도 있는지 비교하며, Hub 응답에만 있는 파일은 표시하지 않았다. 같은 읽기 전용 조회에 `local_entry_coverage`를 추가해 Hub 응답과 snapshot entry의 이름 차이(`not_listed_locally`, `local_only`)를 구분한다. 파일 링크의 내용은 따라 읽지 않는다. 디렉터리 symlink·순회 오류는 부분 이름 차이를 반환하지 않고 `error`로 격리하며 기존 Delete 비교의 성공으로 취급하지 않는다. 원격 전용 tokenizer와 불완전 순회 회귀를 필수 Registry 단계에 포함, Registry/Cockpit 123/123·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 대기. 이름의 존재는 byte/크기/hash 일치가 아니며 원본 Recipe가 선택하는 복수 저장소·allow subset의 전체 구성요소도 아니다. 체크 2/3/4 [ ]·P1.5 1/5 Draft 유지.
+
+## Native Recipe의 명시적 구성요소 출처 (2027-01-01 KST)
+
+R-01 `dashboard/recipes.py::builtin/validate`와 실제 `cockpit.py::recipes_snapshot`을 연결해 유효한 Recipe에만 `declared_component_sources`를 표시한다. 모든 Recipe는 `model.repo@revision`, `DFLASH`인 27B는 별도 `drafter.repo@revision`도 명시한다. Flash `NEXTN`에는 없는 별도 drafter 저장소를 합성하지 않는다. 무효 custom/builtin은 출처를 반환하지 않는다. 이 값은 `scope=declared_repo_revisions`, `artifact_selection_complete=False`, `bytes_verified=False`; tokenizer/PLE·embedded head의 실제 파일과 Hub 전체 응답/로컬 byte를 결합하지 않는다. 원본 Recipe/Cockpit 91/91 로컬 PASS, 신규 head CI 별도. 실제 실행은 [P8/P9 인계](EXECUTION-TRANSFER-P8-P9.md), 제품 소스 구성요소 선택·identity/alias는 P1.5 체크 2/4 [ ]·1/5 유지.
