@@ -1,3 +1,5 @@
+2027-01-01 P1.5 #22 Draft 1/5: Hub 응답과 로컬 snapshot entry의 이름 차이를 `local_entry_coverage`로 노출하고 불완전 순회는 오류로 격리. 관련 Registry/Cockpit 123/123 로컬 PASS, 신규 head CI 대기. 실제 bytes·native 구성요소 전체 선택·alias 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 2026-12-31 P1.5 #22 Draft 1/5: Hub revision 응답의 모든 파일·크기·digest 종류를 `source_listing`으로 읽기 전용 노출. 원격 전용 파일과 Git SHA1은 SHA256 검증과 분리. Cockpit/Registry Delete 68/68 로컬 PASS, 새 CI 대기. native 복수 구성요소 전체 선택·bytes/alias 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2026-12-31 P1.5 #22 Draft 1/5: Hub 파일 목록의 누락·중복·무효 경로/크기를 원본 Cockpit Delete 출처 조회에서 오류로 격리. 관련 67/67·정책 10/10·경로 8/8 로컬 PASS, 신규 head CI 대기. API 목록 전체성·artifact bytes/alias는 미완료, 체크 2/3/4 [ ]. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).

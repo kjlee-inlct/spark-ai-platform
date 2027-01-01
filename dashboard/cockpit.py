@@ -8571,8 +8571,13 @@ def hub_verdict(repo_id: str, snap: Path) -> dict:
     siblings = j.get("siblings") if isinstance(j, dict) else None
     if not rg.hub_file_list_usable(siblings):
         return {"error": "the Hub file list is incomplete or ambiguous"}
+    listing = rg.hub_source_listing(siblings)
+    coverage = rg.snapshot_entry_coverage(snap, listing)
+    if not coverage["scan_complete"]:
+        return {"error": "the snapshot file listing is incomplete"}
     return {**rg.upstream_verdict(snap, siblings),
-            "source_listing": rg.hub_source_listing(siblings)}
+            "source_listing": listing,
+            "local_entry_coverage": coverage}
 
 
 def repo_delete_plan(cache: str, repo_id: str, hub: bool = True) -> dict:

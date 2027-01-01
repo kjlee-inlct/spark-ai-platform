@@ -640,6 +640,21 @@ class DeleteRepo(unittest.TestCase):
             "digest_kind": "git_blob_sha1", "digest": extra["blobId"]})
         self.assertEqual(rows["w.safetensors"]["digest_kind"], "sha256")
         self.assertTrue(verdict["identical"], "remote-only files do not change the old Delete comparison")
+        coverage = verdict["local_entry_coverage"]
+        self.assertEqual(coverage["scope"], "snapshot_entry_names")
+        self.assertTrue(coverage["scan_complete"])
+        self.assertEqual(coverage["not_listed_locally"], ["tokenizer.json"])
+        self.assertEqual(coverage["local_only"], [])
+
+    def test_incomplete_snapshot_walk_does_not_publish_partial_name_difference(self):
+        snap = self.repo / "snapshots" / self.rev
+        (snap / "foreign").symlink_to(self.tmp, target_is_directory=True)
+        listing = self.cp.rg.hub_source_listing(self.hub_files[DSPARK])
+        coverage = self.cp.rg.snapshot_entry_coverage(snap, listing)
+        self.assertEqual(coverage, {"scope": "snapshot_entry_names", "scan_complete": False,
+                                    "not_listed_locally": [], "local_only": []})
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap),
+                         {"error": "the snapshot file listing is incomplete"})
 
     def test_what_another_project_keeps_has_no_delete(self):
         keep = self.tmp / "config" / "library-keep"

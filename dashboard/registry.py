@@ -1212,6 +1212,37 @@ def hub_source_listing(siblings: list[dict]) -> dict:
             "bytes_verified": False}
 
 
+def snapshot_entry_coverage(snap: Path, source_listing: dict) -> dict:
+    """Compare response names to snapshot entries, without following file links.
+
+    A missing name is useful source-scope evidence. A present name proves
+    neither the target's existence nor its bytes, ownership or native use.
+    """
+    result = {"scope": "snapshot_entry_names", "scan_complete": False,
+              "not_listed_locally": [], "local_only": []}
+    snap = Path(snap)
+    if snap.is_symlink() or not snap.is_dir():
+        return result
+    names, errors = set(), []
+    for base, dirs, files in os.walk(snap, onerror=errors.append):
+        for name in dirs:
+            if (Path(base) / name).is_symlink():
+                errors.append("symlink directory")
+        for name in files:
+            entry = Path(base) / name
+            try:
+                entry.lstat()
+            except OSError:
+                errors.append("unreadable entry")
+                continue
+            names.add(entry.relative_to(snap).as_posix())
+    if errors:
+        return result  # A partial walk cannot establish either side of the set difference.
+    remote = {f["path"] for f in source_listing["files"]}
+    return {"scope": "snapshot_entry_names", "scan_complete": True,
+            "not_listed_locally": sorted(remote - names), "local_only": sorted(names - remote)}
+
+
 def classify(models: list[dict], pins: dict[str, str]) -> list[dict]:
     """Mark every cached revision pinned (by which var) or stray."""
     # the first variable that pins a revision names it: two may pin one (MiniMax-H3's commit, the video lane's checkpoint
