@@ -546,6 +546,21 @@ class Presence(unittest.TestCase):
         self.assertIsNone(rc.presence(r, self.REG)["model"])
 
 
+    def test_multiple_cache_rows_do_not_depend_on_scan_order(self):
+        r = good()
+        repo, rev = r["model"]["repo"], r["model"]["revision"]
+        incomplete = {"repo_id": repo, "cache": "cache-a",
+                      "revisions": [{"rev": rev, "complete": False}]}
+        complete = {"repo_id": repo, "cache": "cache-b",
+                    "revisions": [{"rev": rev, "complete": True}]}
+        unknown = {"repo_id": repo, "cache": "cache-c", "revisions": [{"rev": rev}]}
+        for rows in ((incomplete, complete), (complete, incomplete),
+                     (unknown, incomplete), (incomplete, unknown)):
+            with self.subTest(rows=rows):
+                result = rc.presence(r, {"images": [], "models": list(rows)})
+                self.assertIs(result["model"], complete in rows)
+
+
 class LoadCustom(unittest.TestCase):
     def test_unreadable_utf8_deep_and_oversize_files_are_isolated(self):
         with tempfile.TemporaryDirectory() as d:

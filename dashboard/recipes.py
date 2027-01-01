@@ -537,11 +537,12 @@ def presence(recipe: dict, registry: dict) -> dict:
     # its index names (the scan's "complete"); "downloading" is a blob still being
     # written, not one an interrupted download left. A registry with no verdict per
     # revision (older scans) falls back on the old rule: blobs arriving, not here.
-    known: dict[str, dict] = {}
+    known: dict[str, dict[str, list[bool | None]]] = {}
     busy: set = set()
     for m in registry.get("models", []):
-        known.setdefault(m["repo_id"], {}).update(
-            (r["rev"], r.get("complete")) for r in m.get("revisions", []))
+        revisions = known.setdefault(m["repo_id"], {})
+        for row in m.get("revisions", []):
+            revisions.setdefault(row["rev"], []).append(row.get("complete"))
         if m.get("active", m.get("incomplete")):
             busy.add(m["repo_id"])
 
@@ -552,8 +553,15 @@ def presence(recipe: dict, registry: dict) -> dict:
             return False if repo in managed else None
         if rev not in known[repo]:
             return False
-        verdict = known[repo][rev]
-        return (repo not in busy) if verdict is None else bool(verdict)
+        verdicts = known[repo][rev]
+        # A complete copy in any observed cache is present on this box.
+        # An older scan without a per-revision verdict is not allowed to
+        # override an explicit incomplete copy merely by arriving last.
+        if any(v is True for v in verdicts):
+            return True
+        if any(v is False for v in verdicts):
+            return False
+        return repo not in busy
 
     dr = recipe.get("drafter", {})
     return {"image": recipe["engine"].get("image") in images,

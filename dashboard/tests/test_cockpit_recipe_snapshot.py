@@ -53,6 +53,22 @@ class RecipeSnapshot(unittest.TestCase):
         with mock.patch.object(self.cp.rp, "presence", return_value={"model": True, "drafter": None}):
             self.assertIsNone(self.cp.recipe_presence(recipe, registry)["model"])
 
+    def test_native_presence_is_order_independent_across_two_caches(self):
+        rp = self.cp.rp
+        native = rp.builtin("flash", rp.parse_assignments((REPO / "install.sh").read_text()),
+                            rp.load_templates(REPO))
+        repo, rev = native["model"]["repo"], native["model"]["revision"]
+        full = {"repo_id": repo, "cache": "cache-b", "scan_complete": True,
+                "revisions": [{"rev": rev, "complete": True, "scan_complete": True,
+                               "weight_link_scope_complete": True}]}
+        partial = {"repo_id": repo, "cache": "cache-a", "scan_complete": True,
+                   "revisions": [{"rev": rev, "complete": False, "scan_complete": True,
+                                  "weight_link_scope_complete": True}]}
+        for models in ([partial, full], [full, partial]):
+            with self.subTest(models=models):
+                state = self.cp.recipe_presence(native, {"images": [], "models": models})
+                self.assertIs(state["model"], True)
+
     def snapshot(self):
         with (mock.patch.object(self.cp, "INSTALLED_INVOCATION", {}),
               mock.patch.object(self.cp, "registry_snapshot",

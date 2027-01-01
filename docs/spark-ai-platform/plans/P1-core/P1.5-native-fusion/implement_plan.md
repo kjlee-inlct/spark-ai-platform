@@ -43,6 +43,8 @@ Hub 파일 목록 응답을 고정 `repo@revision`에 결합하고 무효 식별
 
 Native `model/drafter repo@revision`의 전체 일치·경로 구성요소와 Cockpit 출처 발행 경계를 정정했다. 관련 Recipe/Cockpit 130/130 로컬 PASS, 새 head CI 대기. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 파일/bytes·actual alias는 미완료, 체크 2/3/4 [ ]·1/5 유지.
 
+원본 Recipe/Cockpit의 복수 cache `repo@revision` 보유 판정을 순서 독립으로 정정했다. 관련 149/149 로컬 PASS·신규 head CI 대기, 특정 Lane cache/byte identity·alias는 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md). 체크 2/3/4 [ ]·1/5 유지.
+
 ## 수용 및 차단
 제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.
 ## 착수·체크 1 부분 (2026-12-28 KST)
