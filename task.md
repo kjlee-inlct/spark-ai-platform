@@ -40,7 +40,9 @@ Canonical task IDs and completion checklist. Current pointer: [CURRENT.md](docs/
 
 ## 융합 정정 leaf (GOV-05 결과; 원 P1/P2 due 요구 유지)
 
-P1.5 체크 2(2027-01-02): 원본 Registry cache 행을 설치된 Lane의 unit/launcher cache로 좁혀 Recipe API/화면에 on-box 보유와 구별해 표시. 관련 Registry/Recipe/Cockpit/UI/Legacy 195/195 로컬 PASS·신규 head CI 대기. 파일 선택·bytes/alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+P1.5 체크 2(2027-01-02): 원본 Registry cache 행을 설치된 Lane의 unit/launcher cache로 좁혀 Recipe API/화면에 on-box 보유와 구별해 표시. 관련 Registry/Recipe/Cockpit/UI/Legacy 195/195 로컬 PASS, 정정 제품 CI 53166319384 필수 37/37 SUCCESS·선택 2 SKIPPED. 파일 선택·bytes/alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
+P1.5 제출 정정(2027-01-02): 초기 `f95c28c5`의 Cockpit 업로드 손상 [CI 53166153742](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166153742) 필수 FAIL. 정상 소스 복원 `a9b58d91312a915435e7f673bb42a8e79bff9940` [CI 53166319384](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166319384) 필수 37/37 SUCCESS·선택 2 SKIPPED, 원격 byte 일치. 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 P1.5 체크 2(2027-01-02): 동일 repo/revision의 복수 cache 보유 판정이 마지막 행에 종속되던 원본 Recipe/Cockpit 경계 정정. 관련 149/149 로컬 PASS, 제품 `facdeec64ebeff56da9eb5218397fe2bcc84556d` [CI 53158954963](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53158954963) 필수 37/37 SUCCESS·선택 2 SKIPPED. 특정 Lane cache·artifact bytes/alias 및 체크 2/3/4 [ ]·1/5 Draft 유지. [근거](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 

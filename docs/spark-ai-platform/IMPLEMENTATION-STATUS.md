@@ -1,4 +1,4 @@
-2027-01-02 P1.5 #22 Draft 1/5: installed Lane cache 경로에 한정한 Recipe 보유 metadata를 원본 Registry/Cockpit API 및 화면에 연결. 관련 195/195 로컬 PASS, 새 head CI 대기. 선택 artifact bytes/alias·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+2027-01-02 P1.5 #22 Draft 1/5: installed Lane cache 경로에 한정한 Recipe 보유 metadata를 원본 Registry/Cockpit API 및 화면에 연결. 관련 195/195 로컬 PASS. 초기 `f95c28c5` Cockpit blob 업로드 손상으로 CI 53166153742 필수 FAIL, 정정 `a9b58d91312a915435e7f673bb42a8e79bff9940` CI 53166319384 필수 37/37 SUCCESS·선택 2 SKIPPED, 원격 byte 일치. 선택 artifact bytes/alias·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2027-01-02 P1.5 #22 Draft 1/5: 원본 Recipe/Cockpit의 복수 cache 보유 판정 순서 의존성을 정정. 관련 149/149 로컬 PASS, 제품 `facdeec64ebeff56da9eb5218397fe2bcc84556d` [CI 53158954963](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53158954963) 필수 37/37 SUCCESS·선택 2 SKIPPED. 특정 Lane cache·전체 artifact/bytes/alias 및 typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
