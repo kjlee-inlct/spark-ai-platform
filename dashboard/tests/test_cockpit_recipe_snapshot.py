@@ -98,6 +98,21 @@ class RecipeSnapshot(unittest.TestCase):
             self.assertNotIn("native_decimal_options", rows[name])
             self.assertNotIn("declared_component_sources", rows[name])
 
+    def test_invalid_source_keys_are_errors_without_declared_sources(self):
+        rp = self.cp.rp
+        assigns = rp.parse_assignments((REPO / "install.sh").read_text())
+        native = rp.builtin("flash", assigns, rp.load_templates(REPO))
+        folder = self.tmp / "config" / "recipes"
+        for name, model in (("repo-dot", {"repo": "a/..", "revision": "a" * 40}),
+                            ("revision-newline", {"repo": "a/b", "revision": "a" * 40 + "\n"})):
+            (folder / f"{name}.json").write_text(json.dumps({**native, "id": name, "model": model}))
+        rows = {r["file"]: r for r in self.snapshot()["custom"]}
+        for name in ("repo-dot", "revision-newline"):
+            row = rows[f"{name}.json"]
+            self.assertIsNone(row["recipe"])
+            self.assertTrue(row["errors"])
+            self.assertNotIn("declared_component_sources", row)
+
     def test_builtin_dflash_sources_are_exactly_the_two_declared_revisions(self):
         data = self.snapshot()
         rows = {r["recipe"]["id"]: r for r in data["builtin"]}

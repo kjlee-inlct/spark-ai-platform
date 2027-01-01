@@ -281,6 +281,19 @@ class Validate(unittest.TestCase):
         self.check(lambda r: r.update(env={"X": "a b"}), "without whitespace")
         self.check(lambda r: r.update(env="X=1"), "env:")
 
+    def test_source_identifiers_require_whole_safe_segments(self):
+        for bad in ("a/..", "a/.", "a/b\n", "a/한글", "a/b/other"):
+            self.check(lambda r: r["model"].update(repo=bad), "model.repo")
+            self.check(lambda r: r["drafter"].update(
+                algorithm="DFLASH", repo=bad, revision="a" * 40), "drafter.repo")
+        for bad in ("a" * 40 + "\n", "a" * 39, "main"):
+            self.check(lambda r: r["model"].update(revision=bad), "model.revision")
+            self.check(lambda r: r["drafter"].update(
+                algorithm="DFLASH", repo="a/b", revision=bad), "drafter.revision")
+        self.check(lambda r: r.update(id="custom\n"), "id:")
+        self.check(lambda r: r["engine"].update(image="img:tag\n"), "engine.image")
+        self.check(lambda r: r.update(env={"KEY\n": "value"}), "NAME must be")
+
     def test_numeric_flags_reject_fractional_integer_and_nonfinite_float(self):
         for bad in (262144.5, True, "262144"):
             self.check(lambda r: r["serve"].update(context_length=bad),

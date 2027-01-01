@@ -699,7 +699,8 @@ class DeleteRepo(unittest.TestCase):
 
     def test_hub_source_requires_pinned_revision_before_network(self):
         with patch.object(self.cp, "_get_json", side_effect=AssertionError("Hub contacted")):
-            for repo_id, revision in ((DSPARK, "main"), ("../outside", self.rev)):
+            for repo_id, revision in ((DSPARK, "main"), ("../outside", self.rev),
+                                      ("a/..", self.rev), ("a/b\n", self.rev)):
                 with self.subTest(repo_id=repo_id, revision=revision):
                     snap = self.repo / "snapshots" / revision
                     self.assertEqual(self.cp.hub_verdict(repo_id, snap),

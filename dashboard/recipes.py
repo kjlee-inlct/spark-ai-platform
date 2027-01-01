@@ -60,7 +60,7 @@ HOST_PLACEHOLDERS = ("__HOME__", "__USER__", "__GROUP__", "__HF_CACHE__",
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
-REPO_RE = re.compile(r"^[A-Za-z0-9][\w.-]*/[\w.-]+$")
+REPO_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*")
 IMAGE_RE = re.compile(r"^[a-z0-9][a-z0-9._/-]*(:[A-Za-z0-9._-]+|@sha256:[0-9a-f]{64})$")
 ENV_KEY_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 MAX_CUSTOM_BYTES = 1024 * 1024
@@ -364,7 +364,7 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
     if not isinstance(recipe, dict):
         return ["recipe must be an object"]
     rid = recipe.get("id")
-    if not isinstance(rid, str) or not ID_RE.match(rid):
+    if not isinstance(rid, str) or not ID_RE.fullmatch(rid):
         errs.append("id: lowercase letters, digits and dashes, 1 to 32 chars")
     elif rid in reserved_ids:
         errs.append(f"id: '{rid}' is reserved")
@@ -374,14 +374,14 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
     if not isinstance(eng, dict) or eng.get("family") not in FAMILIES:
         errs.append(f"engine.family: one of {list(FAMILIES)}")
     img = eng.get("image") if isinstance(eng, dict) else None
-    if not isinstance(img, str) or not IMAGE_RE.match(img):
+    if not isinstance(img, str) or not IMAGE_RE.fullmatch(img):
         errs.append("engine.image: name:tag or name@sha256:<64 hex>")
     elif img.endswith(":latest"):
         errs.append("engine.image: a moving tag (latest) is not a pin")
     mod = recipe.get("model") or {}
-    if not isinstance(mod, dict) or not isinstance(mod.get("repo"), str) or not REPO_RE.match(mod["repo"]):
+    if not isinstance(mod, dict) or not isinstance(mod.get("repo"), str) or not REPO_RE.fullmatch(mod["repo"]):
         errs.append("model.repo: owner/name")
-    if not isinstance(mod, dict) or not isinstance(mod.get("revision"), str) or not HEX40.match(mod["revision"]):
+    if not isinstance(mod, dict) or not isinstance(mod.get("revision"), str) or not HEX40.fullmatch(mod["revision"]):
         errs.append("model.revision: 40 hex characters (a commit, not a branch)")
     dr = recipe.get("drafter") or {"algorithm": "none"}
     if not isinstance(dr, dict) or dr.get("algorithm") not in ALGORITHMS:
@@ -389,9 +389,9 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
     else:
         algo = dr["algorithm"]
         if algo == "DFLASH":
-            if not isinstance(dr.get("repo"), str) or not REPO_RE.match(dr["repo"]):
+            if not isinstance(dr.get("repo"), str) or not REPO_RE.fullmatch(dr["repo"]):
                 errs.append("drafter.repo: owner/name required for DFLASH")
-            if not isinstance(dr.get("revision"), str) or not HEX40.match(dr["revision"]):
+            if not isinstance(dr.get("revision"), str) or not HEX40.fullmatch(dr["revision"]):
                 errs.append("drafter.revision: 40 hex characters required for DFLASH")
         elif dr.get("repo") not in (None, ""):
             errs.append(f"drafter.repo: {algo} uses the model's own head, no repo")
@@ -441,7 +441,7 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
         errs.append("env: object of NAME=value strings")
     else:
         for k, v in env.items():
-            if not isinstance(k, str) or not ENV_KEY_RE.match(k):
+            if not isinstance(k, str) or not ENV_KEY_RE.fullmatch(k):
                 errs.append(f"env.{k}: NAME must be [A-Z][A-Z0-9_]*")
             if not isinstance(v, str) or len(v) > 200 or re.search(r"\s", v):
                 errs.append(f"env.{k}: value must be a string without whitespace (max 200)")
