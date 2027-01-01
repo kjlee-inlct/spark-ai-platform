@@ -49,6 +49,8 @@ Native `model/drafter repo@revision`의 전체 일치·경로 구성요소와 Co
 
 초기 제출 `f95c28c5`의 손상된 Cockpit blob [CI 53166153742](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166153742) 필수 FAIL은 보존한다. 정정 제품 head `a9b58d91312a915435e7f673bb42a8e79bff9940` [CI 53166319384](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166319384) 필수 37/37 SUCCESS·선택 2 SKIPPED; 원격과 로컬 byte 대조 PASS. 이 증거 head CI 별도. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
+설치 unit/launcher의 전체 주석 행에서 옛 HF cache를 실제 경로로 추출하던 원본 `cache_dirs`를 정정하고 실제 Cockpit Lane 조회까지 회귀했다. 관련 200/200 로컬 PASS, 신규 CI 별도. 파일 identity·alias 및 체크 2/3/4 [ ]·1/5 유지. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
 ## 수용 및 차단
 제품 파일/함수·실제 native caller·diff·원 요구 ID별 증거, R-01/R-02/R-03의 실제 source/시험·권리 및 KEEP/REUSE/ADAPT/EXTEND/NEW 선택을 기록한다. 필수 관련 단위/계약/회귀와 경량 CI 및 코드 검토·Git 통합을 확인한다. 실행하지 않은 시험 PASS 금지. P9 전수/실기/운영 인증은 별개. P2 D1~D5 HOLD와 G7/복원 UNKNOWN은 해당 범위에서 해소되기 전 차단이다.
 ## 착수·체크 1 부분 (2026-12-28 KST)

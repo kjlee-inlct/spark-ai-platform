@@ -136,6 +136,22 @@ class RecipeSnapshot(unittest.TestCase):
         self.assertIs(lane["model"], True)
         self.assertIs(lane["drafter"], False)
 
+    def test_commented_cache_cannot_make_installed_lane_present(self):
+        rp = self.cp.rp
+        native = rp.builtin("flash", rp.parse_assignments((REPO / "install.sh").read_text()),
+                            rp.load_templates(REPO))
+        repo, rev = native["model"]["repo"], native["model"]["revision"]
+        cache_a, cache_b = str(self.tmp / "commented-cache"), str(self.tmp / "live-cache")
+        registry = {"images": [], "caches": [cache_a, cache_b], "managed_repos": [repo],
+                    "models": [{"repo_id": repo, "cache": cache_a,
+                                "revisions": [{"rev": rev, "complete": True}]}]}
+        text = (f"# -v {cache_a}:/root/.cache/huggingface\n"
+                f"-v {cache_b}:/root/.cache/huggingface")
+        self.assertIs(self.cp.recipe_presence(native, registry)["model"], True)
+        scoped = self.cp.recipe_lane_cache_presence(native, registry, text)
+        self.assertEqual(scoped["caches"], [cache_b])
+        self.assertIs(scoped["model"], False)
+
     def snapshot(self):
         with (mock.patch.object(self.cp, "INSTALLED_INVOCATION", {}),
               mock.patch.object(self.cp, "registry_snapshot",

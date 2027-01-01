@@ -83,3 +83,9 @@ R-01 `dashboard/cockpit.py::hub_verdict`가 파일 목록을 요청하기 전 `r
 ## Lane cache 관측 제출 CI와 소스 복원 (2027-01-02 KST)
 
 초기 제출 `f95c28c594ab724a3f1ecdb22b765cb1691d995b`에서 큰 `dashboard/cockpit.py`의 GitHub blob 업로드가 잘려 원격 파일은 540,060 byte로 손상됐다. [CI 53166153742](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166153742)의 필수 저장소 구조 및 링크 회귀시험 FAIL을 보존한다. 원본 변경 파일 616,822 byte·blob `4fb300be01f591f4bdd1ddd211f4aca4a5817209`를 다시 올린 정정 commit `a9b58d91312a915435e7f673bb42a8e79bff9940`은 강제 Push 없이 선형으로 추가했다. 원격 전체 작업 트리를 로컬과 byte 단위 대조한 뒤 [CI 53166319384](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53166319384) 필수 policy 37/37 SUCCESS·선택 history/probe 2 SKIPPED를 확인했다. 이전 FAIL은 PASS로 덮지 않는다. 이 증거 문서 head의 CI는 별도 확인한다. P1.5 체크 2/3/4 [ ]·1/5 Draft, byte identity/alias 미완료 및 P8/P9 실행 NOT_RUN은 그대로다.
+
+## 설치 cache 파서의 주석 행 격리 (2027-01-02 KST)
+
+입력 #22 `59df26841d0a03b6ab83aa477801a3808535aca8`, R-01 `dashboard/registry.py::cache_dirs` blob `49a0e3055a1852dd8201aa83610abd6917a41ded`와 실제 `cockpit.py::served_snapshot/lane_caches/recipe_lane_cache_presence`를 재검토했다. 원본 정규식은 unit/launcher의 전체 주석 행에서 `-v ...:/root/.cache/huggingface` 및 `HF_HOME=`도 추출했다. 따라서 주석의 옛 cache에만 모델이 완전하면 최근 추가한 Lane 보유 관측에서 그 cache까지 포함해 `model=True`가 가능했다. 공통 parser에서 줄 시작 공백 뒤의 shell `#` 또는 systemd `;` 주석 행을 건너뛴다. 실제 실행 행의 순서·중복 제거는 유지하고 원본 Registry/Lane 호출자도 같은 정정을 사용한다. 다른 shell syntax나 inline comment 전체를 파싱·인증한다고 주장하지 않는다.
+
+첫 신규 국소 시험 2 FAIL: Registry가 `/old/hf`·`/stale/hf`까지 반환하고 Cockpit이 주석 cache를 Lane 목록에 포함했다. 정정 후 같은 시험 3/3 PASS, Registry/불완전 cache/Fetch/Recipe/Cockpit/Legacy 관련 200/200 로컬 PASS 및 정책·경로 18/18, 문서/문법/차이 검사 PASS. 기존 필수 Registry/Recipe CI 단계에서 두 회귀를 실행한다. 이는 cache 경로 입력의 정정일 뿐 실제 선택 artifact 목록·byte/hash·alias/READY가 아니다. 체크 2/3/4 [ ]·P1.5 1/5 Draft, P8/P9 실행 NOT_RUN. 신규 제품 head CI 별도 확인.

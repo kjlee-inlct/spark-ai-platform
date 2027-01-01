@@ -114,13 +114,20 @@ CACHE_RE = re.compile(r"-v\s+(\S+?):/root/\.cache/huggingface\b|HF_HOME=(\S+)")
 
 
 def cache_dirs(texts) -> list[str]:
-    """The Hugging Face caches the given unit and launcher texts name, in order, once each."""
+    """The Hugging Face caches active unit/launcher lines name, once each.
+
+    Full-line shell/systemd comments can quote obsolete mount examples; they
+    are not cache mounts the installed lane reads.
+    """
     out: list[str] = []
     for t in texts:
-        for m in CACHE_RE.finditer(t or ""):
-            d = (m.group(1) or m.group(2)).strip("\"'")
-            if d not in out:
-                out.append(d)
+        for line in (t or "").splitlines():
+            if line.lstrip().startswith(("#", ";")):
+                continue
+            for m in CACHE_RE.finditer(line):
+                d = (m.group(1) or m.group(2)).strip("\"'")
+                if d not in out:
+                    out.append(d)
     return out
 
 

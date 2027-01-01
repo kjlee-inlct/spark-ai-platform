@@ -192,6 +192,13 @@ class TheCachesTheUnitsName(unittest.TestCase):
                  "Environment=PYTHONUNBUFFERED=1", ""]
         self.assertEqual(rg.cache_dirs(texts), ["/data/hf", "/other/hf"])
 
+    def test_commented_mounts_and_hf_home_do_not_name_live_caches(self):
+        texts = ["# example: -v /old/hf:/root/.cache/huggingface\n"
+                 "  ;Environment=HF_HOME=/old/hf\n"
+                 "ExecStart=/usr/bin/docker run -v /live/hf:/root/.cache/huggingface img\n",
+                 "  # HF_HOME=/stale/hf\nEnvironment=HF_HOME=/live/other"]
+        self.assertEqual(rg.cache_dirs(texts), ["/live/hf", "/live/other"])
+
 
 def fake_repo(root, revs, shared=(), refs=None, name="models--o--m"):
     """A Hugging Face cache repo folder: each revision's snapshot links its files to blobs,

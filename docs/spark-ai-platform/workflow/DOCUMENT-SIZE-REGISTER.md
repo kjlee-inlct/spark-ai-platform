@@ -2,6 +2,10 @@
 
 상태: ACTIVE / SOURCE_ONLY — 우선 분할 8/8 DONE; 지속 관리. 사용자 지시 2026-12-13. [문서 규약 12절](DOCUMENTATION-STANDARD.md), [CURRENT](CURRENT.md). 입력 3c74302f94abc302a03861528e926f242e64ba63, recursive tree에서 신규 플랫폼 Markdown 88개 관측(truncated=false). UTF-8 byte 기준이며 변경 예정 파일의 최종 크기는 원격 검증 후 갱신한다.
 
+## P1.5 대표 상태·세션 로그 분할 (2027-01-02 KST)
+
+입력 `IMPLEMENTATION-STATUS.md` blob `2061778502fa11807f8e42e1ff0a2d6cf1ef99f9` 33,603 bytes의 L3–90을 같은 디렉터리 [P1.5 구현 상태 이력 01](../IMPLEMENTATION-STATUS-P1.5-01.md)로 원문 이동(SHA256 `1fcebe8b8eee9f3235d334af40242f190fb5fd22471cae427eb7a0c92cc45d03`). 입력 `SESSION-LOG.md` blob `94afb67ba0a2ae99a6308bfd32f1852f0b119eb4` 33,668 bytes의 L3–98을 [P1.5 세션 로그 01](SESSION-LOG-P1.5-01.md)로 이동(SHA256 `d4ae6f017fc36501532b3dfa007f6b8631eb972b11473850b29edb305f87505d`). 각 신규 파일 `## 이동 원문` 뒤에서 종료 표식 전까지 입력 연속 구간과 byte exact, 원 상대 링크는 동일 디렉터리에서 유지한다. 대표 경로는 최신 커서와 이력 링크를 보유하며 다른 Task·체크리스트 상태는 변경하지 않는다. 분할 후 이번 기록을 포함한 대표 두 파일은 각각 17,130/17,101 bytes, 상세 두 파일은 17,340/17,489 bytes. `task.md` 31,511 bytes와 P1.5 계획 30,398 bytes는 다음 갱신 시 분할 검토 대상이다. 신규 head CI 별도 확인.
+
 ## 최초 정리 (이력)
 EXTERNAL-SOURCE-AUDIT.md (19,532), CURRENT.md (24,868), SESSION-LOG.md (48,731), IMPLEMENTATION-STATUS.md (35,684): 기존 본문을 연속 구간으로 분할하여 원문 보존; 대표 경로는 인덱스/최신 요약. 기존 상대 경로 유지, 분할 전 본문 정확 재결합 확인. 실제 신규 CI/원격 검증은 후속 체크포인트.
 
