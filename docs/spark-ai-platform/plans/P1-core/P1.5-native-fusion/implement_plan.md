@@ -35,7 +35,7 @@ Hub 출처 파일 목록의 누락·중복·무효 경로/크기를 실제 Cockp
 
 후속 `drafter_relation`으로 DFLASH 별도 revision/NEXTN 모델 내부/none을 구분. 관련 91/91 로컬 PASS·CI 대기. 실제 파일 선택·bytes는 계속 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
-Hub 응답 최상위 `sha`가 요청한 고정 revision과 일치하지 않으면 출처·Delete 일치 판정을 발행하지 않도록 보강했다. 관련 Registry/Cockpit 125/125 로컬 PASS·신규 head CI 별도; 응답 자체의 자기 보고이며 전체 artifact/bytes·alias는 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
+Hub 응답 최상위 `sha`가 요청한 고정 revision과 일치하지 않으면 출처·Delete 일치 판정을 발행하지 않도록 보강했다. 관련 Registry/Cockpit 125/125 로컬 PASS·제품 `c4683aead00724adbe16aa8ca9747dea037272f1` [CI 53110146015](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53110146015) 필수 37/37 SUCCESS·선택 2 SKIPPED; 본 증거 head CI 별도; 응답 자체의 자기 보고이며 전체 artifact/bytes·alias는 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 Hub 파일 목록 응답을 고정 `repo@revision`에 결합하고 무효 식별자는 네트워크 전에 오류로 격리. 관련 Registry/Cockpit 124/124 로컬 PASS·CI 대기. Recipe source와 파일 선택/bytes의 실제 결합은 아직 미완료. [상세](CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
