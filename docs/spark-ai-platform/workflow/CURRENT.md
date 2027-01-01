@@ -1,6 +1,6 @@
 # CURRENT — 최신 재개 위치
 
-2027-01-01 P1.5 #22 Draft 1/5: Native Recipe repo/revision 식별자 전체 일치와 실제 Cockpit invalid 출처 격리. 관련 130/130 로컬 PASS, 새 head CI 대기. 전체 선택 artifact/bytes·alias 및 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+2027-01-01 P1.5 #22 Draft 1/5: Native Recipe repo/revision 전체 일치와 Cockpit invalid 출처 격리. 제품 `a5351f95` CI 53125551718 Legacy current pin FAIL, 정정 `541f403d` CI 53151247933 필수 37/37 SUCCESS·선택 2 SKIPPED. [근거 CI](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 artifact/bytes·alias 및 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
 2027-01-01 P1.5 #22 Draft 1/5: Hub 응답 `sha`와 요청 revision 불일치·누락은 출처/동일 판정 오류. 제품 `c4683aea` CI 53110146015 필수 37/37 SUCCESS·선택 2 SKIPPED. 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 
