@@ -130,6 +130,63 @@ class RecipeSnapshot(unittest.TestCase):
                          ["native_served_observation"]["matched"])
         self.assertFalse(rows["custom"][0]["native_served_observation"]["matched"])
 
+    def test_native_telemetry_uses_current_activation_and_never_cached_authority(self):
+        unit, enter = "qwen38-sglang.service", "100"
+        activation = (unit, enter)
+        now = time.monotonic_ns()
+        fast = {"activation": activation, "mono_ns": now - 1_000_000,
+                "ts": time.time(), "data": {"healthy": True,
+                    "load": [{"num_reqs": 2, "num_waiting_reqs": 1}]}}
+        metrics = {"activation": activation, "mono_ns": now - 1_000_000,
+                   "ts": time.time(), "data": {"lane": unit, "read": True,
+                       "engine": "sglang", "requests": 3, "generated_tokens": 42,
+                       "watched_s": 5.0}}
+        stock = self.cp.rp.builtin("stock", self.cp.rp.parse_assignments((REPO / "install.sh").read_text()),
+                                   self.cp.rp.load_templates(REPO))
+        alias = "observed-alias"
+        row = {"native_source_binding": {"lane": "27b", "model": stock["model"]},
+               "native_served_observation": {"matched": True, "served_alias": alias}}
+        cached = {"builtin": [row], "custom": []}
+        info = {"ts": time.time(), "data": {"_autofit_activation": activation,
+                "info": {"served_model_name": alias, "model_path": stock["model"]["repo"],
+                         "revision": stock["model"]["revision"]}}}
+        self.cp.RECIPES_CACHE.update(ts=time.time(), data=cached)
+        with (mock.patch.object(self.cp, "autofit_activation", return_value=activation),
+              mock.patch.dict(self.cp.STATE, {"engine_info": info,
+                                              "engine_fast": fast, "engine_metrics": metrics})):
+            result = self.cp.recipes_snapshot()
+            self.assertEqual(result["native_telemetry"]["generated_tokens"], 42)
+            self.assertEqual(result["native_telemetry"]["running"], 2)
+            self.assertFalse(result["native_telemetry"]["generation_bound"])
+            self.assertNotIn("native_telemetry", cached)  # no cached readiness
+            for key, changed in (("activation", (unit, "101")),
+                                 ("mono_ns", now - 16_000_000_000)):
+                with mock.patch.dict(metrics, {key: changed}):
+                    self.assertIsNone(self.cp.recipes_snapshot()["native_telemetry"])
+            with mock.patch.dict(info["data"]["info"], {"served_model_name": "other"}):
+                self.assertIsNone(self.cp.recipes_snapshot()["native_telemetry"])
+            with mock.patch.dict(fast["data"], {"load": None}):
+                self.assertIsNone(self.cp.recipes_snapshot()["native_telemetry"])
+            with mock.patch.dict(metrics["data"], {"read": False}):
+                self.assertIsNone(self.cp.recipes_snapshot()["native_telemetry"])
+            with mock.patch.dict(metrics["data"], {"requests": float("inf")}):
+                self.assertIsNone(self.cp.recipes_snapshot()["native_telemetry"])
+
+    def test_sampler_marks_only_stable_native_activation(self):
+        unit = "qwen38-sglang.service"
+        with (mock.patch.object(self.cp, "autofit_activation",
+                                side_effect=[(unit, "10"), (unit, "11")]),
+              mock.patch.object(self.cp.time, "sleep", side_effect=InterruptedError)):
+            with self.assertRaises(InterruptedError):
+                self.cp.sampler(1, {"engine_fast": lambda: {"healthy": True}})
+        self.assertNotIn("activation", self.cp.STATE["engine_fast"])
+        with (mock.patch.object(self.cp, "autofit_activation", return_value=(unit, "11")),
+              mock.patch.object(self.cp.time, "sleep", side_effect=InterruptedError)):
+            with self.assertRaises(InterruptedError):
+                self.cp.sampler(1, {"engine_fast": lambda: {"healthy": True}})
+        self.assertEqual(self.cp.STATE["engine_fast"]["activation"], (unit, "11"))
+        self.assertGreater(self.cp.STATE["engine_fast"]["mono_ns"], 0)
+
     def test_explicit_native_recipe_revision_audit_reads_model_and_drafter(self):
         rp = self.cp.rp
         native = rp.builtin("stock", rp.parse_assignments((REPO / "install.sh").read_text()),

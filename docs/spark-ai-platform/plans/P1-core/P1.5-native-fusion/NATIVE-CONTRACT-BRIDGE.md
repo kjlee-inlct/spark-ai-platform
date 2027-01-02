@@ -47,3 +47,9 @@
 제품 head `762cc62e71c99b320c65a6eb2bd9ba556ed2d080` [CI 53299510472](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53299510472) 필수 policy 37/37 SUCCESS·선택 2 SKIPPED, 원격 tree `c9bef3da2b3cd9297570f29c1903ddfc5ae7d43c` 로컬과 일치. 코드 검토에서 P1 adapter를 Cockpit parser 외부에서 직접 호출할 때 상대/이탈 경로나 잘못된 derived 역할·중복 입력을 허용하는 차이를 발견했다. 동일 경계에서 원자적으로 거부하도록 정정했고 관련 직접 호출 부정 시험을 추가했다. 현재 본 정정 head CI는 별도 확인한다.
 
 후속 head `48bba21439e667b52a3c5e5ea422fdc5060ed766` [CI 53300087411](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53300087411) 필수 policy 37/37 SUCCESS·선택 2 SKIPPED, tree `b9457a3e6067affddba0a56fb1df7549f3bc4cd1` 로컬과 일치. 직접 adapter의 unhashable role/selection/path가 예외를 일으킬 수 있어 문자열 타입을 검사한 뒤 멤버십과 경로 검사를 수행하도록 보완했다. 관련 Recipe 71/71 로컬 PASS, 이 최종 보완 head CI는 별도 확인한다. 실행 검증이나 artifact 전체 수용 결과는 아니다.
+
+## 현재 native health·metrics 관측 연결 (2027-01-02)
+
+원본 `dashboard/cockpit.py::sampler`의 `engine_fast` 1초 및 `engine_metrics` 5초 수집을 그대로 사용한다. 수집 전후의 유일한 ready text `(unit, LIFE.enter)`가 동일한 경우에만 Cockpit 프로세스의 monotonic 표본 시간을 저장한다. `recipes_snapshot()`의 유일하게 일치한 설치 Recipe·현재 30초 `engine_info`의 model/revision/alias·동일 activation을 다시 대조하고, 5초/15초 이내 두 표본에서 SGLang의 실제 load 요청 수와 읽힌 metrics의 요청/토큰 수만 `native_telemetry`로 제공한다. 캐시된 Recipe 응답에서도 현재 표본을 다시 읽으며 수집 실패·세대 변경·시간 초과·엔진/alias 불일치·비정상 숫자는 `null`이다. 외부 신규 probe·실행 권한은 없다.
+
+이는 원본의 표시용 **현재 관측**으로 `generation_bound=False`, `artifact_verified=False`다. 원본 `LIFE.enter`는 P1의 `ExpectedIdentity.plan_digest/owner/generation`이 아니며, 부재한 전체 artifact manifest를 합성하지 않는다. `HealthEvidence`·`MetricSample` 또는 READY 판정으로 승격하지 않고 P1.2 체크 3 및 체크 2/4 [ ], 1/5 Draft를 유지한다. 실행 선택·bytes·실기 같은 인계 범위는 [P8/P9](EXECUTION-TRANSFER-P8-P9.md)의 NOT_RUN이다. 변경 관련 Recipe 73/73, Cockpit collector/code 149/149 로컬 PASS; 원격 CI는 이 제출 head에서 확인한다.

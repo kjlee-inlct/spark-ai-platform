@@ -7,11 +7,13 @@ can only be read from the installed invocation and checked against an engine rep
 from __future__ import annotations
 
 import re
+import math
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from types import MappingProxyType
 from typing import Mapping
 
-from core.contracts.engine import BackendKind, EngineDescriptor
+from core.contracts.engine import BackendKind, EngineDescriptor, SampleTime, freshness
 from core.contracts.recipe import Result, ResultStatus, ValidationIssue
 
 _ID = re.compile(r"[a-z0-9][a-z0-9-]{0,31}")
@@ -224,3 +226,63 @@ def observe_native_serving(binding: NativeSourceBinding, installed: Mapping[str,
         return result
     result.update(served_alias=alias, matched=True)
     return result
+
+
+def observe_native_telemetry(activation: tuple[str, str] | None,
+                             fast: Mapping[str, object] | None,
+                             metrics: Mapping[str, object] | None,
+                             now_ns: int) -> dict | None:
+    """Read the original samplers only within one current native activation.
+
+    This is neither HealthEvidence nor MetricSample: there is no verified
+    artifact/plan/owner/generation identity or synthetic plan scope.
+    """
+    lanes = {"qwen38-sglang.service": "27b", "qwen38-flash.service": "flash"}
+    if (type(activation) is not tuple or len(activation) != 2
+            or type(activation[0]) is not str or activation[0] not in lanes
+            or type(activation[1]) is not str or not activation[1].isascii()
+            or not activation[1].isdecimal() or int(activation[1]) <= 0
+            or type(now_ns) is not int or now_ns < 0):
+        return None
+
+    def sampled(wrap, age_s):
+        if not isinstance(wrap, Mapping) or wrap.get("activation") != activation:
+            return None
+        ts, ns, data = wrap.get("ts"), wrap.get("mono_ns"), wrap.get("data")
+        if (type(ts) not in (int, float) or not math.isfinite(ts) or ts < 0
+                or type(ns) is not int or ns < 0 or not isinstance(data, Mapping)
+                or data.get("error") is not None):
+            return None
+        try:
+            sample = SampleTime(datetime.fromtimestamp(ts, timezone.utc), ns, "cockpit_process")
+            now = SampleTime(datetime.now(timezone.utc), now_ns, "cockpit_process")
+            if freshness(sample, now, int(age_s * 1e9)).status is not ResultStatus.OK:
+                return None
+        except (OverflowError, OSError, TypeError, ValueError):
+            return None
+        return data
+
+    health, counter = sampled(fast, 5), sampled(metrics, 15)
+    if health is None or counter is None:
+        return None
+    load = health.get("load")
+    if (type(health.get("healthy")) is not bool
+            or type(load) is not list or not load or type(load[0]) is not dict
+            or any(type(load[0].get(key)) is not int or load[0][key] < 0
+                   for key in ("num_reqs", "num_waiting_reqs"))
+            or counter.get("lane") != activation[0] or counter.get("read") is not True
+            or counter.get("engine") != "sglang"):
+        return None
+    requests = counter.get("requests")
+    generated = counter.get("generated_tokens")
+    watched = counter.get("watched_s")
+    if (requests is not None and (type(requests) is not int or requests < 0)) or (
+            generated is not None and (type(generated) is not int or generated < 0)) or (
+            type(watched) not in (int, float) or not math.isfinite(watched) or watched < 0):
+        return None
+    return {"scope": "native_telemetry_observation", "lane": lanes[activation[0]],
+            "unit": activation[0], "activation": activation[1],
+            "healthy": health["healthy"], "running": load[0]["num_reqs"],
+            "waiting": load[0]["num_waiting_reqs"], "requests": requests,
+            "generated_tokens": generated, "watched_s": watched,
+            "generation_bound": False, "artifact_verified": False}

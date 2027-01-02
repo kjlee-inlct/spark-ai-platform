@@ -53,6 +53,7 @@ import engine_metrics as em
 import engines as en
 from core.compatibility.native_source import (
     bind_native, declared_native_inputs, load_native_source_provider, observe_native_serving,
+    observe_native_telemetry,
 )
 import lifecycle as lc
 import registry as rg
@@ -5702,6 +5703,7 @@ def sampler(period: float, collectors: dict):
         t0 = time.time()
         for name, fn in collectors.items():
             started = mono() if name == "gpu" else None
+            activation_before = autofit_activation() if name in ("engine_fast", "engine_metrics") else None
             try:
                 snap = fn()
             except Exception as e:  # noqa: BLE001 (isolation by design, as in guard)
@@ -5709,8 +5711,13 @@ def sampler(period: float, collectors: dict):
             if started is not None:
                 publish_gpu_sample(snap, started)
             else:
+                activation_after = (autofit_activation() if name in ("engine_fast", "engine_metrics")
+                                    else None)
+                sample = {"data": snap, "ts": time.time()}
+                if activation_before is not None and activation_before == activation_after:
+                    sample.update(activation=activation_before, mono_ns=time.monotonic_ns())
                 with STATE_LOCK:
-                    STATE[name] = {"data": snap, "ts": time.time()}
+                    STATE[name] = sample
         with EVENT:
             EVENT.notify_all()
         time.sleep(max(0.2, period - (time.time() - t0)))
@@ -9708,13 +9715,41 @@ def recipe_lane_cache_presence(recipe: dict, registry: dict, invocation: str | N
     return result
 
 
+def current_native_recipe_telemetry(data: dict) -> dict | None:
+    """Join existing sampler snapshots only to the uniquely observed Recipe."""
+    matched = [row for row in data.get("builtin", []) + data.get("custom", [])
+               if (row.get("native_served_observation") or {}).get("matched")]
+    if len(matched) != 1:
+        return None
+    row = matched[0]
+    source, serving = row.get("native_source_binding"), row["native_served_observation"]
+    activation = autofit_activation()
+    if (not activation or not source or source.get("lane") !=
+            {"qwen38-sglang.service": "27b", "qwen38-flash.service": "flash"}.get(activation[0])):
+        return None
+    with STATE_LOCK:
+        info = STATE.get("engine_info", {})
+        fast, metrics = STATE.get("engine_fast"), STATE.get("engine_metrics")
+    observed = (info.get("data") or {}).get("info")
+    if (info.get("ts", 0) > time.time() or time.time() - info.get("ts", 0) > 60
+            or (info.get("data") or {}).get("_autofit_activation") != activation
+            or not isinstance(observed, dict)
+            or observed.get("served_model_name") != serving.get("served_alias")
+            or observed.get("model_path") != source["model"]["repo"]
+            or observed.get("revision") != source["model"]["revision"]):
+        return None
+    result = observe_native_telemetry(activation, fast, metrics, time.monotonic_ns())
+    return result if activation == autofit_activation() else None
+
+
 def recipes_snapshot(max_age: float = 60.0) -> dict:
     """Built-in recipes (from the repo's own pins and templates), custom ones
     (JSON files), and for each: what is on the box and where the installed
     invocation drifts from it. Read-only; cached briefly."""
     with RECIPES_LOCK:
         if RECIPES_CACHE["data"] and time.time() - RECIPES_CACHE["ts"] < max_age:
-            return RECIPES_CACHE["data"]
+            cached = RECIPES_CACHE["data"]
+            return {**cached, "native_telemetry": current_native_recipe_telemetry(cached)}
         assigns = rp.parse_assignments((REPO_DIR / "install.sh").read_text())
         templates = rp.load_templates(REPO_DIR)
         installed, installed_texts = {}, {}
@@ -9799,9 +9834,10 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
             for row in matched:
                 row["native_served_observation"].update(matched=False, served_alias=None)
         data = {"builtin": builtin, "custom": custom, "installed": installed,
-                "custom_dir": str(CONFIG_DIR / "recipes"), "ts": time.time()}
+                "custom_dir": str(CONFIG_DIR / "recipes"),
+                "ts": time.time()}
         RECIPES_CACHE.update(ts=time.time(), data=data)
-        return data
+        return {**data, "native_telemetry": current_native_recipe_telemetry(data)}
 
 
 REGISTRY_CACHE: dict = {"ts": 0.0, "data": None}
