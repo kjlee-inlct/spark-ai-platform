@@ -35,3 +35,5 @@
 변경 기능 검증: 원본 Recipe·Cockpit snapshot·binding·화면 경량 CI selector 69/69 로컬 PASS(초기 UI fixture의 기존 placeholder 행을 지우지 않아 68개 중 1 FAIL, fixture 정정 후 재실행), 잘못된 alias/세대/revision·중복 custom·이미지/DFLASH 불일치 사례 포함. 제출 head CI는 원격 실행 결과로 별도 갱신한다.
 
 첫 원격 head `1e35891616860229cd689dcb7e86e53b3eeaaf81` [CI 53289034583](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53289034583) 필수 Legacy Lane 선언 호환 단계 FAIL: `dashboard/recipes.py`의 current Git blob 고정 시험이 이전 reader `b833f103...`을 기대했다. 이력을 보존하고 현재 blob `ba723b210b8f25ae0afa62f06d01cb726e682ced`만 갱신했다. Legacy 44/44, 변경 기능 69/69 로컬 재실행 PASS. 후속 head CI를 확인한다. 이 실패를 PASS로 재분류하지 않는다.
+
+정정 제품 head `5eb67fa60f0b656adb601ef8c4e076ce86866b2c` [CI 53289276486](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53289276486) policy 37/37 SUCCESS(제품 Recipe 단계 및 Legacy current blob 포함), 선택 history/probe 2 SKIPPED. Cockpit 전체 화면/코드 273/273 로컬 PASS. 원격 Git tree `baa9a1e955527376bbab14bbe6de1836c3010c6b`는 로컬과 일치. 본 문서 기록 head CI는 별도 확인. P8/P9 실행 NOT_RUN, 체크 2/3/4 및 최종 수용 [ ].
