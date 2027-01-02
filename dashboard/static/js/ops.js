@@ -501,6 +501,8 @@ function recipeRow(tb, row){
   if (r){ c0.append(tag(r.lane === 'flash' ? 'flash' : '27B', 'gold'), ' ', el('strong', null, r.id)); if (row.installed) c0.append(' ', tag('installed', 'cool')); if (!r.builtin) c0.append(' ', tag(row.file || 'custom')); }
   else c0.append(tag(row.file || '?', 'err'));
   if (row.errors && row.errors.length){ const td = tr.insertCell(); td.colSpan = 6; td.append(tag('invalid', 'err'), ' ', row.errors.join('; ')); return; }
+  const observed = row.native_served_observation;
+  if (observed && observed.matched && observed.served_alias) c0.append(' ', tag('serving ' + observed.served_alias, 'cool'));
   // the engine and its version when the recipe runs the image its lane pins; an image of the
   // operator's is named by itself, as before
   const img = r.engine.image.replace(/@sha256:([0-9a-f]{12})[0-9a-f]+/, '@$1…');

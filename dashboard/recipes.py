@@ -182,6 +182,15 @@ def _flag(text: str, flag: str):
     return m.group(1) if m else None
 
 
+def served_alias_from_text(text: str) -> str | None:
+    """The installed invocation's explicit alias, never its Recipe ID."""
+    active = "\n".join(line for line in text.splitlines()
+                       if not line.lstrip().startswith("#"))
+    names = re.findall(r"(?<!\S)--served-model-name[ =]+([A-Za-z0-9][A-Za-z0-9._/-]*)(?=\s|\\|$)",
+                       active)
+    return names[0] if len(names) == 1 else None
+
+
 def profile_from_text(text: str) -> dict:
     """Engine invocation (template, launcher or unit) -> comparable profile.
 

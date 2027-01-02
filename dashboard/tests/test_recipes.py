@@ -60,6 +60,14 @@ class ParseAssignments(unittest.TestCase):
 
 
 class ProfileFromText(unittest.TestCase):
+    def test_installed_served_alias_is_explicit_and_unique(self):
+        self.assertEqual(rc.served_alias_from_text(
+            "# --served-model-name example\n--served-model-name actual-alias \\\n"), "actual-alias")
+        self.assertIsNone(rc.served_alias_from_text("# --served-model-name example\n"))
+        self.assertIsNone(rc.served_alias_from_text(
+            "--served-model-name first --served-model-name second"))
+        self.assertIsNone(rc.served_alias_from_text("--served-model-name-other false"))
+
     def test_flash_template(self):
         # The launcher carries placeholders for the tier, the checkpoint's own
         # flag pair and two numbers, so the raw template profiles as strings

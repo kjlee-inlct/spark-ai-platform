@@ -1356,6 +1356,24 @@ class ATableCellCarriesItsColumnName(unittest.TestCase):
         self.assertEqual(out["b"], ["Recipe", None])
 
 
+class NativeServedAliasIsShownOnlyForObservedRecipe(unittest.TestCase):
+    def test_recipe_row_uses_explicit_observation_not_recipe_id(self):
+        out = run(self, r"""
+        const tb = $('rcp-table').tBodies[0]; clear(tb);
+        const recipe = {id: 'stock', lane: '27b', builtin: true,
+          engine: {image: 'example/engine:pin'}, model: {repo: 'o/m', revision: 'a'.repeat(40)},
+          drafter: {algorithm: 'none'}, serve: {}};
+        const row = {recipe, presence: {}, drift: null, native_served_observation:
+          {matched: true, served_alias: 'live-engine-name'}};
+        recipeRow(tb, row);
+        const matched = tb.rows[0].cells[0].textContent;
+        recipeRow(tb, {...row, native_served_observation: {matched: false, served_alias: null}});
+        report({matched, unknown: tb.rows[1].cells[0].textContent});
+        """)
+        self.assertIn("serving live-engine-name", out["matched"])
+        self.assertNotIn("serving", out["unknown"])
+
+
 class ALongPromptIsSaidWhileItIsComputed(unittest.TestCase):
     """Issue #61 (2026-10-30): a prompt of 494,089 tokens the cache could not serve took 19 min before
     its first token on the Ornith lane, and the page said "1 running", its last five minutes "quiet",

@@ -25,3 +25,11 @@
 관련 isolated 시험: 9종 source/DFLASH·NEXTN·pin 타입, 중복/무효/없는 ID, 실제 Cockpit built-in/custom 행의 float·tag·응답 호환. 기존 경량 CI의 원본 Recipe 단계에 `tests.unit.test_native_source_binding`을 추가한다. 실제 모델/Hub/GB10 실행 및 전체 P9 검증은 NOT_RUN. 제출 head/CI는 PR #22에서 확인한다.
 
 코드 검토 보완: Cockpit이 한 번 import하는 새 adapter와 P1 계약 모듈을 `REPO_CODE_FILES`에 등록해 clone 갱신 뒤 기존 `code_is_stale()`가 오래된 프로세스를 표시하도록 한다. 원본 코드 fingerprint 시험에 실제 경로 확인을 추가한다. 서비스 재시작이나 자동 갱신은 수행하지 않는다.
+
+## 설치 선언과 현재 서비스 alias 교차 관측 (2027-01-02)
+
+`rp.profile_from_text()`가 이미 읽는 설치 unit/launcher와 새 `rp.served_alias_from_text()`의 **명시적 `--served-model-name`**을 재사용한다. Cockpit의 기존 30초 `engine_info` 응답은 현재 유일한 ready text activation과 같고 60초 이내일 때만 `recipes_snapshot()`에서 읽는다. `observe_native_serving()`은 source binding의 model repo/revision, DFLASH 별도 revision 또는 NEXTN/none 관계, 정확한 엔진 image digest와 설치 선언을 비교하고, 엔진 응답의 `model_path`/`revision`/`served_model_name`과 설치 alias를 다시 비교한다. 일치하는 유효 Recipe가 정확히 하나일 때에만 API의 `native_served_observation.matched=true` 및 화면의 `serving <alias>`를 표시한다. 명시적 alias가 없거나 중복·틀린 image·revision·drafter, 오래된 세대/응답, 복수 custom Recipe가 같은 설치를 설명하면 일치 표시를 거부한다. Recipe ID나 첫 번째 built-in을 alias로 가정하지 않는다.
+
+이 응답은 `scope=native_served_observation`, `generation_bound=false`인 **읽기 전용 현재 관측**이다. 엔진의 실제 프로세스 image digest·선택 artifact bytes·owner/receipt·P1 `ExpectedIdentity`, health/metrics의 동일 세대 판정까지 검증한 것이 아니다. 로컬 snapshot 경로만 보고하는 엔진처럼 repo/revision을 명시적으로 증명하지 못하면 일치 표시를 내지 않는다. R-02/R-03 코드를 복사하지 않고 R-01 caller를 확장했다. 따라서 체크 2/3/4와 최종 수용 [ ], 1/5 Draft, P2.5 의존 보류 및 실제 GB10/P8/P9 NOT_RUN을 유지한다.
+
+변경 기능 검증: 원본 Recipe·Cockpit snapshot·binding·화면 경량 CI selector 69/69 로컬 PASS(초기 UI fixture의 기존 placeholder 행을 지우지 않아 68개 중 1 FAIL, fixture 정정 후 재실행), 잘못된 alias/세대/revision·중복 custom·이미지/DFLASH 불일치 사례 포함. 제출 head CI는 원격 실행 결과로 별도 갱신한다.

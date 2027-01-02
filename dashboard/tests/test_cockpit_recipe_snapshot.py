@@ -7,6 +7,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -71,6 +72,54 @@ class RecipeSnapshot(unittest.TestCase):
         custom_row = snapshot["custom"][0]
         self.assertEqual(custom_row["native_source_binding"]["selection_id"], "my-stock")
         self.assertIsNone(custom_row["native_source_binding"]["engine"])  # tag has no digest
+
+    def test_served_alias_requires_current_engine_reply_and_unique_installed_recipe(self):
+        rp = self.cp.rp
+        stock = rp.builtin("stock", rp.parse_assignments((REPO / "install.sh").read_text()),
+                           rp.load_templates(REPO))
+        model, draft = stock["model"], stock["drafter"]
+        alias = "actual-live-alias"
+        invocation = self.tmp / "units" / "source-only-27b.service"
+        invocation.write_text(
+            f"# --served-model-name ignored-comment\n  {stock['engine']['image']} \\\n"
+            f"  python3 -m sglang.launch_server \\\n"
+            f"    --model-path {model['repo']} --revision {model['revision']} \\\n"
+            f"    --served-model-name {alias} --speculative-algorithm DFLASH \\\n"
+            f"    --speculative-draft-model-path {draft['repo']} \\\n"
+            f"    --speculative-draft-model-revision {draft['revision']}\n")
+        sample = {"data": {"info": {"served_model_name": alias, "model_path": model["repo"],
+                                    "revision": model["revision"]},
+                           "_autofit_activation": ("qwen38-sglang.service", "100")},
+                  "ts": time.time()}
+
+        def read(sample_row):
+            self.cp.RECIPES_CACHE.update(ts=0.0, data=None)
+            with (mock.patch.object(self.cp, "INSTALLED_INVOCATION", {"27b": invocation}),
+                  mock.patch.object(self.cp, "autofit_activation",
+                                    return_value=("qwen38-sglang.service", "100")),
+                  mock.patch.dict(self.cp.STATE, {"engine_info": sample_row}),
+                  mock.patch.object(self.cp, "registry_snapshot", return_value={"images": [], "models": []}),
+                  mock.patch.object(self.cp, "box_info", return_value={"cls": "128"})):
+                return self.cp.recipes_snapshot(max_age=0.0)
+
+        self.assertEqual(rp.served_alias_from_text(invocation.read_text()), alias)
+        row = next(x for x in read(sample)["builtin"] if x["recipe"]["id"] == "stock")
+        self.assertEqual(row["native_served_observation"]["served_alias"], alias)
+        self.assertTrue(row["native_served_observation"]["matched"])
+        self.assertFalse(row["native_served_observation"]["generation_bound"])
+        for stale in ({**sample, "ts": time.time() - 70},
+                      {**sample, "data": {**sample["data"], "_autofit_activation":
+                                              ("qwen38-sglang.service", "99")}},
+                      {**sample, "data": {**sample["data"], "info":
+                                              {**sample["data"]["info"], "revision": "0" * 40}}}):
+            observed = next(x for x in read(stale)["builtin"] if x["recipe"]["id"] == "stock")
+            self.assertFalse((observed["native_served_observation"] or {}).get("matched"))
+        duplicate = {**stock, "id": "custom-stock", "builtin": False}
+        (self.tmp / "config" / "recipes" / "custom-stock.json").write_text(json.dumps(duplicate))
+        rows = read(sample)
+        self.assertFalse(next(x for x in rows["builtin"] if x["recipe"]["id"] == "stock")
+                         ["native_served_observation"]["matched"])
+        self.assertFalse(rows["custom"][0]["native_served_observation"]["matched"])
 
     def test_explicit_native_recipe_revision_audit_reads_model_and_drafter(self):
         rp = self.cp.rp

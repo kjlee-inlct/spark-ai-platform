@@ -1,6 +1,6 @@
 # CURRENT — 최신 재개 위치
 
-2027-01-02 P1.5 #22 **IN_PROGRESS 1/5 Draft**: 사용자 동작 가정 아래 [원본 Engine pin과 native Recipe source/provider를 P1 타입으로 연결](../plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 실제 Cockpit `engine_table`과 `recipes_snapshot`이 읽기 전용 소비. DFLASH/NEXTN·정상 float 보존, 서비스 served alias·전체 manifest·generation/health/metrics 미완료, 체크 2/3/4 [ ]. P8/P9 NOT_RUN, R-03 G7 유지. 아래 BLOCKED 기록의 증거 선행 조건은 사용자 결정 이전 이력. 신규 head CI 별도 확인.
+2027-01-02 P1.5 #22 **IN_PROGRESS 1/5 Draft**: 사용자 동작 가정 아래 [원본 Engine pin·native Recipe source/provider 및 설치 alias와 현재 엔진 응답 교차 관측](../plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 실제 Cockpit Recipe API/화면에 유일한 일치 alias만 읽기 전용 표시. DFLASH/NEXTN·정상 float 보존. 전체 manifest·실행 세대/health/metrics 수용 미완료, 체크 2/3/4 [ ]. P8/P9 NOT_RUN, R-03 G7 유지. 이전 증거 BLOCKED는 사용자 결정 이전 이력이며 product 미완료는 유지. 직전 #22 `1571426b` CI 53266481507 필수 37/37 SUCCESS, 본 변경 head CI는 제출 후 확인.
 
 2027-01-02 P1.5 #22 **BLOCKED, 1/5 Draft**: [실제 선택 파일과 v1 identity 차단](../plans/P1-core/P1.5-native-fusion/CHECK-2-SELECTION-GATE.md). 직전 제품 head `4cd168146e60336e6f7e5882e905a36fd874a2a1` [CI 53220142622](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53220142622) 필수 37/37 SUCCESS는 repo revision byte 조회에 한정한다. 선택 artifact·로컬 template/config·PLE 생성물 및 실행 세대를 합성하지 않는다. 체크 2/3/4 [ ], P2.5/P2.6 영향 구현 보류. 실기 P8.3 준비/P9.3 실행 NOT_RUN. 독립 진행 가능: #18의 2-G 원본 경로 검토, 영향 authority 구현 HOLD. 본 상태 정정 head CI 별도 확인.
 
@@ -28,7 +28,7 @@
 
 ## 현재 판정과 다음 작업
 
-P1.5 `feat/p1.5-native-fusion` [#22 Draft](https://github.com/kjlee-inlct/spark-ai-platform/pull/22), 최신 제품 head `facdeec64ebeff56da9eb5218397fe2bcc84556d` [CI 53158954963](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53158954963) 필수 37/37 SUCCESS·선택 2 SKIPPED. 체크 1만 [x], 체크 2/3/4 및 최종 수용 [ ]; 원본 제품 선택 artifact 전체/identity·typed Engine/Lane·alias/provider/producer를 이어서 구현한다. P2.5→P2.6→P3.1 의존 구현 READY 보류. 실제 실행 필요 검증은 [P8/P9 인계](../plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md) NOT_RUN, R-03 G7 BLOCKED, 운영 NOT_CERTIFIED. 상세 체크는 [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md)과 [Task](../../../task.md).
+P1.5 `feat/p1.5-native-fusion` [#22 Draft](https://github.com/kjlee-inlct/spark-ai-platform/pull/22), 직전 확인 head `1571426b26186ab791e98869d3eff0fb90826d23` [CI 53266481507](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53266481507) 필수 37/37 SUCCESS·선택 2 SKIPPED. 이번 alias 교차 관측은 로컬 관련 시험 PASS, 제출 head CI 별도 확인. 체크 1만 [x], 체크 2/3/4 및 최종 수용 [ ]; 실제 선택 artifact 전체/identity·typed Engine/Lane·generation-bound health/metrics 및 alias 권한 수용을 이어서 구현한다. P2.5→P2.6→P3.1 의존 구현 READY 보류. 실제 실행 검증은 [P8/P9 인계](../plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md) NOT_RUN, R-03 G7 BLOCKED, 운영 NOT_CERTIFIED. 상세 체크는 [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md)과 [Task](../../../task.md).
 
 ## 과거 관측 원문
 

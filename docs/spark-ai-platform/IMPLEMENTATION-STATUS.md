@@ -1,4 +1,4 @@
-2027-01-02 P1.5 #22 IN_PROGRESS 1/5: [원본 Engine pin·native Recipe/provider→P1 타입 제품 연결](plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 사용자 동작 가정으로 증거 선행 차단 해제. 체크 2/3/4와 최종 수용 [ ]; 전체 Recipe manifest·실제 서비스 alias·세대/health/metrics 미완료, P8/P9 NOT_RUN, R-03 G7 유지. 신규 head CI 별도 확인.
+2027-01-02 P1.5 #22 IN_PROGRESS 1/5: [원본 Engine pin·native Recipe/provider·설치 alias와 현재 엔진 응답 교차 관측](plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 사용자 동작 가정 적용; 변경 기능 경량 selector 69/69 로컬 PASS, 신규 head CI 제출 후 확인. 체크 2/3/4와 최종 수용 [ ]; 전체 Recipe manifest·세대/health/metrics 수용 및 alias 권한 미완료, P8/P9 NOT_RUN, R-03 G7 유지.
 
 2027-01-02 P1.5 #22 Draft 1/5: 원본 `cache_dirs`의 주석 HF cache 오인 정정. 첫 국소 2 FAIL 후 Registry/Cockpit/Recipe/Legacy 200/200·정책/경로 18/18 로컬 PASS, 제품 `826425c7434520d39b82c61ff5649fcdaf69febd` [CI 53212606807](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53212606807) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도. 선택 artifact bytes/alias·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
 

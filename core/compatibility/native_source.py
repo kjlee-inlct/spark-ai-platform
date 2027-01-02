@@ -1,7 +1,8 @@
 """Read-only P1 projection of the Recipe already parsed by Alzeo's native reader.
 
 This is a declaration adapter, not a second recipe parser or a launch provider.
-It deliberately has no artifact manifest, served alias or runtime generation.
+It deliberately has no artifact manifest or runtime generation. A served alias
+can only be read from the installed invocation and checked against an engine reply.
 """
 from __future__ import annotations
 
@@ -142,3 +143,39 @@ def load_native_source_provider(recipes: tuple[Mapping[str, object], ...]) -> Re
             return _reject("NATIVE_SELECTION_DUPLICATE", ResultStatus.BLOCKED)
         bindings[binding.selection_id] = binding
     return Result(ResultStatus.OK, NativeSourceProvider(MappingProxyType(bindings)))
+
+
+def observe_native_serving(binding: NativeSourceBinding, installed: Mapping[str, object] | None,
+                           alias: str | None, observed: Mapping[str, object] | None) -> dict:
+    """Compare three *existing* native reads; never infer an alias from Recipe ID.
+
+    This is a current source/alias observation, not a verified load, owner,
+    generation, artifact manifest or a health/metrics acceptance result.
+    """
+    result = {"scope": "native_served_observation", "selection_id": binding.selection_id,
+              "served_alias": None, "matched": False, "generation_bound": False}
+    if (not isinstance(installed, Mapping) or not isinstance(observed, Mapping)
+            or type(alias) is not str or not alias or binding.engine is None):
+        return result
+    model, drafter, engine = (installed.get(k) for k in ("model", "drafter", "engine"))
+    if not all(isinstance(part, Mapping) for part in (model, drafter, engine)):
+        return result
+    expected_drafter = {"separate_revision": "DFLASH", "model_revision": "NEXTN",
+                        "none": "none"}[binding.drafter_relation]
+    if (model.get("repo") != binding.model.repo or model.get("revision") != binding.model.revision
+            or engine.get("family") != binding.engine.family
+            or engine.get("image") is None
+            or native_image_descriptor(engine["image"], binding.engine.family) != binding.engine
+            or drafter.get("algorithm") != expected_drafter):
+        return result
+    if binding.drafter_relation == "separate_revision":
+        if drafter.get("repo") != binding.drafter.repo or drafter.get("revision") != binding.drafter.revision:
+            return result
+    elif drafter.get("repo") not in (None, "") or drafter.get("revision") not in (None, ""):
+        return result
+    if (observed.get("served_model_name") != alias
+            or observed.get("model_path") != binding.model.repo
+            or observed.get("revision") != binding.model.revision):
+        return result
+    result.update(served_alias=alias, matched=True)
+    return result

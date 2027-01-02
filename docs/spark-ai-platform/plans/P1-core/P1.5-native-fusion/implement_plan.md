@@ -1,6 +1,6 @@
 # P1.5 — 기존 Recipe·Engine·Lane 제품 소비 연결
 
-상태 IN_PROGRESS (1/5) / SOURCE_ONLY. [native Engine·Recipe/provider 읽기 전용 연결과 사용자 동작 가정](NATIVE-CONTRACT-BRIDGE.md) 적용. 체크 2/3/4 및 최종 수용 [ ], PR #22 Draft. 실제 served alias·전체 manifest·세대/health/metrics 미완료, P8/P9 NOT_RUN, R-03 G7 유지.
+상태 IN_PROGRESS (1/5) / SOURCE_ONLY. [native Engine·Recipe/provider 및 설치 alias·현재 응답의 읽기 전용 교차 관측](NATIVE-CONTRACT-BRIDGE.md) 적용. 체크 2/3/4 및 최종 수용 [ ], PR #22 Draft. 전체 manifest·실행 세대/health/metrics 수용 미완료, P8/P9 NOT_RUN, R-03 G7 유지.
 
 ## 범위
 - P1.1 RC-01~11: native reader의 immutable recipe identity/strict 검증·receipt를 안전한 읽기 경계에 연결한다.

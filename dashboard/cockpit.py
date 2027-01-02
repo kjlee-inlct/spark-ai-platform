@@ -51,7 +51,7 @@ import agent_relay as ar
 import ocr_view
 import engine_metrics as em
 import engines as en
-from core.compatibility.native_source import bind_native, load_native_source_provider
+from core.compatibility.native_source import bind_native, load_native_source_provider, observe_native_serving
 import lifecycle as lc
 import registry as rg
 import recipes as rp
@@ -9731,6 +9731,20 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
         native_builtins = rp.builtins(assigns, templates, mode)
         valid_builtins = tuple(rec for rec in native_builtins if not rp.validate(rec))
         provider = load_native_source_provider(valid_builtins)
+        # Reuse the 30 s engine read only for its current ready activation. A
+        # Recipe ID, installed launcher, or stale engine response alone cannot
+        # establish which alias is serving. No extra engine request is made.
+        activation = autofit_activation()
+        lane_for_unit = {"qwen38-sglang.service": "27b", "qwen38-flash.service": "flash"}
+        observed_lane = lane_for_unit.get(activation[0]) if activation else None
+        with STATE_LOCK:
+            sample = STATE.get("engine_info", {})
+            sample_data = sample.get("data") or {}
+            observed = (sample_data.get("info")
+                        if observed_lane and time.time() - sample.get("ts", 0) <= 60
+                        and sample_data.get("_autofit_activation") == activation else None)
+        if activation != autofit_activation():
+            observed = None
 
         def enrich(rec):
             # Built-ins come from the installer/template too; malformed values are
@@ -9745,8 +9759,12 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                 source = provider.value.resolve(rec["id"]) if provider.value is not None else None
             else:
                 source = bind_native(rec)
+            served = (observe_native_serving(source.value, inst,
+                      rp.served_alias_from_text(installed_texts.get(rec["lane"], "")), observed)
+                      if source and source.value is not None and rec["lane"] == observed_lane else None)
             return {"recipe": rec, "native_decimal_options": rp.contract_decimal_options(rec),
                     "native_source_binding": (source.value.public() if source and source.value is not None else None),
+                    "native_served_observation": served,
                     "declared_component_sources": rp.declared_component_sources(rec),
                     "presence": recipe_presence(rec, reg),
                     "lane_cache_presence": recipe_lane_cache_presence(
@@ -9766,6 +9784,13 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                 # malformed structure. The file and errors are enough for the UI.
                 row["recipe"] = None
             custom.append(row)
+        matched = [row for row in builtin + custom
+                   if (row.get("native_served_observation") or {}).get("matched")]
+        if len(matched) != 1:
+            # A duplicate custom Recipe describing the same installation
+            # cannot acquire the alias by ordering or ID coincidence.
+            for row in matched:
+                row["native_served_observation"].update(matched=False, served_alias=None)
         data = {"builtin": builtin, "custom": custom, "installed": installed,
                 "custom_dir": str(CONFIG_DIR / "recipes"), "ts": time.time()}
         RECIPES_CACHE.update(ts=time.time(), data=data)

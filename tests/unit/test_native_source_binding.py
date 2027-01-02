@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 
-from core.compatibility.native_source import bind_native, load_native_source_provider
+from core.compatibility.native_source import bind_native, load_native_source_provider, observe_native_serving
 from core.contracts.recipe import ResultStatus
 from dashboard import recipes as rp
 
@@ -61,6 +61,29 @@ class NativeSourceBindingTests(unittest.TestCase):
         expected = original["model"]["revision"]
         recipe["model"]["revision"] = "0" * 40
         self.assertEqual(provider.resolve(original["id"]).value.model.revision, expected)
+
+    def test_installed_source_requires_exact_drafter_image_and_observed_alias(self):
+        recipe = self.recipes[0]
+        binding = bind_native(recipe).value
+        installed = {key: dict(recipe[key]) for key in ("model", "engine", "drafter")}
+        observed = {"served_model_name": "live-alias", "model_path": binding.model.repo,
+                    "revision": binding.model.revision}
+        good = observe_native_serving(binding, installed, "live-alias", observed)
+        self.assertTrue(good["matched"])
+        self.assertEqual(good["served_alias"], "live-alias")
+        self.assertFalse(good["generation_bound"])
+        for field, value in (("revision", None), ("model_path", "other/model"),
+                             ("served_model_name", "stock")):
+            with self.subTest(field=field):
+                self.assertFalse(observe_native_serving(
+                    binding, installed, "live-alias", {**observed, field: value})["matched"])
+        self.assertFalse(observe_native_serving(binding, installed, None, observed)["matched"])
+        for key, field, value in (("model", "revision", "0" * 40),
+                                  ("drafter", "revision", "0" * 40),
+                                  ("engine", "image", "example/engine:tag")):
+            with self.subTest(key=key):
+                wrong = {**installed, key: {**installed[key], field: value}}
+                self.assertFalse(observe_native_serving(binding, wrong, "live-alias", observed)["matched"])
 
 
 if __name__ == "__main__":
