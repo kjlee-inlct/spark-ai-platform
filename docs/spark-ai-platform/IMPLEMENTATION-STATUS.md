@@ -10,6 +10,8 @@
 
 # Implementation status — 최신 요약
 
+2027-01-02 P1.5 #22 BLOCKED 1/5: [원본 선택 집합과 v1 계약 차이](plans/P1-core/P1.5-native-fusion/CHECK-2-SELECTION-GATE.md) 때문에 revision byte 조회의 성공 CI를 실제 alias/Engine identity 수용으로 승격하지 않는다. 체크 2/3/4 [ ], P2.5→P2.6 영향 보류, P8/P9 NOT_RUN. #18 독립 2-G만 별도 진행 가능.
+
 2027-01-02 P1.5 #22: 명시적 native repo revision byte 조회를 원본 consumer/CLI에 연결, 관련 51/51 로컬 PASS. [정확 범위](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). Recipe 전체 선택/PLE·실제 alias·Engine 세대는 미완료, 1/5 Draft, 신규 head CI 별도, P8/P9 NOT_RUN.
 
 2027-01-02 P1.5 #22 Draft 1/5: 반복된 metadata/cache 경계 정정과 성공 CI는 native 전체 byte identity·generation-bound Engine·실제 alias를 충족하지 못했다. [제품 수용 경로와 부분 패치 중단 판정](plans/P1-core/P1.5-native-fusion/implement_plan.md#반복-중단과-수용-경로-재설정-2027-01-02-kst) 적용. 체크 2/3/4 [ ], P2.5 영향 보류, P8/P9 NOT_RUN. 이번 정정은 문서이며 신규 제품 시험 미실행.

@@ -1,5 +1,7 @@
 # CURRENT — 최신 재개 위치
 
+2027-01-02 P1.5 #22 **BLOCKED, 1/5 Draft**: [실제 선택 파일과 v1 identity 차단](../plans/P1-core/P1.5-native-fusion/CHECK-2-SELECTION-GATE.md). 직전 제품 head `4cd168146e60336e6f7e5882e905a36fd874a2a1` [CI 53220142622](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53220142622) 필수 37/37 SUCCESS는 repo revision byte 조회에 한정한다. 선택 artifact·로컬 template/config·PLE 생성물 및 실행 세대를 합성하지 않는다. 체크 2/3/4 [ ], P2.5/P2.6 영향 구현 보류. 실기 P8.3 준비/P9.3 실행 NOT_RUN. 독립 진행 가능: #18의 2-G 원본 경로 검토, 영향 authority 구현 HOLD. 본 상태 정정 head CI 별도 확인.
+
 2027-01-02 P1.5 #22: 명시적 native Recipe model/DFLASH repo revision byte 조회를 원본 Registry/Cockpit/CLI와 관련 51/51 로컬 시험에 연결. [범위·미완료](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). repo 전체 파일 대조는 선택 artifact/PLE·v1 manifest·actual alias가 아니다. 체크 2/3/4 [ ], 1/5 Draft, P2.5 보류; 새 head CI 대기, 실기 P8/P9 NOT_RUN.
 
 2027-01-02 P1.5 #22 Draft 1/5 **반복 중단 판정**: head `df166671e27d6ffb9688a08340ddcfcbc1eab58c`, CI 53213071030 필수 37/37 SUCCESS. cache/Hub/입력 부분 정정은 실제 native 전체 artifact identity·generation-bound Engine·actual alias를 연결하지 못했다. 같은 종류의 소규모 패치와 증거만의 후속 커밋을 멈춘다. 다음은 [계획의 수용 경로 재설정](../plans/P1-core/P1.5-native-fusion/implement_plan.md#반복-중단과-수용-경로-재설정-2027-01-02-kst)에 따라 원본 Recipe 소비자의 전체 선택 파일 출처·byte pin→typed Engine/Lane→실제 alias 순으로 제품+시험을 한 세트로 다룬다. source 목록을 확정할 수 없으면 체크 2 BLOCKED로 기록한다. 체크 2/3/4 [ ], P2.5 영향 보류, P8/P9 NOT_RUN. 본 문서 정정 head CI는 별도이며 제품 수용 PASS가 아니다.

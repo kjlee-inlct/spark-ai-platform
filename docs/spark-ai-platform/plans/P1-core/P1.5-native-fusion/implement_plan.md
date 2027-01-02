@@ -1,6 +1,6 @@
 # P1.5 — 기존 Recipe·Engine·Lane 제품 소비 연결
 
-상태 IN_PROGRESS (1/5, 체크 1 source/caller 경계 완료) / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
+상태 BLOCKED (1/5, 체크 2 실제 선택 identity 차단) / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
 
 ## 범위
 - P1.1 RC-01~11: native reader의 immutable recipe identity/strict 검증·receipt를 안전한 읽기 경계에 연결한다.
@@ -21,7 +21,7 @@
 
 - 체크 2: `dashboard/recipes.py::declared_component_sources`는 model/DFLASH의 repo@revision만 반환하며 `artifact_selection_complete=False`; `dashboard/registry.py::observe_declared_bytes`는 명시한 installer pin 일부만 검증한다. `core/contracts/recipe.py`/`identity.py`의 전체 model·auxiliary path/size/SHA256/receipt를 이 자료로 만들어서는 안 된다. 다음 제품 변경은 **실제 native 선택 파일 전부의 출처·고정 revision·pin을 수집하는 경로와 bounded byte reader를 원본 Recipe 소비자까지 한 세트로 연결**할 때만 착수한다. 자료 범위가 확정되지 않으면 체크 2는 BLOCKED로 기록하고 READY를 발행하지 않는다. 실제 대형 파일 읽기·장비 판정은 P8/P9 NOT_RUN으로 유지한다.
 - 체크 3/4: `core/contracts/engine.py::ExpectedIdentity`의 health/metrics 관측은 plan/owner/generation이 묶여야 한다. 합성 `LegacyRecipeProvider`를 실제 alias로 승격하거나 native의 unit/start 시각만으로 owner를 합성하지 않는다. 체크 2의 source identity가 갖춰지기 전에는 기존 Cockpit 표시를 유지하고, 독립적으로 검증 가능한 원본 Engine/Lane consumer 연결만 변경 기능 정상·실패 시험과 함께 수행한다.
-- 커밋 기준: 위 제품 경로의 소비자와 시험이 함께 바뀌지 않는 cache/Hub 표시의 추가 보정 또는 CI 증거만의 후속 커밋은 하지 않는다. 실제 결함이 발견되면 별도 근거와 수용 조건에 대한 영향을 먼저 평가한다. 체크 2/3/4와 최종 체크는 여전히 [ ], #22 Draft·P2.5 의존 보류다. [첫 repo revision byte 경계](CHECK-2-BYTE-OWNER-OBSERVATION.md).
+- 커밋 기준: 위 제품 경로의 소비자와 시험이 함께 바뀌지 않는 cache/Hub 표시의 추가 보정 또는 CI 증거만의 후속 커밋은 하지 않는다. 실제 결함이 발견되면 별도 근거와 수용 조건에 대한 영향을 먼저 평가한다. 체크 2/3/4와 최종 체크는 여전히 [ ], #22 Draft·P2.5 의존 보류다. [실제 선택 차단](CHECK-2-SELECTION-GATE.md).
 
 ## 실행 필요 검증의 책임 분리 (2027-01-01 KST)
 
