@@ -1,5 +1,7 @@
 """Native Cockpit Recipe snapshot: invalid input never becomes a JSON authority."""
 import importlib.util
+import hashlib
+import io
 import json
 import os
 import shutil
@@ -44,6 +46,76 @@ class RecipeSnapshot(unittest.TestCase):
         self.cp.RECIPES_CACHE.update(ts=0.0, data=None)
         for path in (self.tmp / "config" / "recipes").glob("*.json"):
             path.unlink()
+
+    def test_explicit_native_recipe_revision_audit_reads_model_and_drafter(self):
+        rp = self.cp.rp
+        native = rp.builtin("stock", rp.parse_assignments((REPO / "install.sh").read_text()),
+                            rp.load_templates(REPO))
+        self.assertEqual(rp.validate(native), [])
+        components = rp.declared_component_sources(native)["components"]
+        self.assertEqual([c["scope"] for c in components], ["model", "drafter"])
+        cache = self.tmp / "audit-cache"
+        responses = {}
+        for index, component in enumerate(components):
+            repo, rev = component["repo"], component["revision"]
+            base = cache / "hub" / ("models--" + repo.replace("/", "--"))
+            snap = base / "snapshots" / rev
+            blob = base / "blobs" / "weight"
+            blob.parent.mkdir(parents=True, exist_ok=True)
+            weight = f"weight-{index}".encode()
+            blob.write_bytes(weight)
+            snap.mkdir(parents=True)
+            (snap / "model.safetensors").symlink_to(blob)
+            siblings = [{"rfilename": "model.safetensors", "size": len(weight),
+                         "lfs": {"sha256": hashlib.sha256(weight).hexdigest(), "size": len(weight)}}]
+            if index == 0:
+                config = b"{}"
+                config_blob = base / "blobs" / "config"
+                config_blob.write_bytes(config)
+                (snap / "config.json").symlink_to(config_blob)
+                digest = hashlib.sha1(b"blob 2\0" + config).hexdigest()
+                siblings.append({"rfilename": "config.json", "size": 2, "blobId": digest})
+            responses[(repo, rev)] = {"sha": rev, "siblings": siblings}
+
+        def reply(repo, rev):
+            return responses[(repo, rev)]
+
+        with (mock.patch.object(self.cp, "lane_caches", return_value=[str(cache)]),
+              mock.patch.object(self.cp, "_hub_revision_json", side_effect=reply)):
+            result = self.cp.observe_native_recipe_revisions("stock", str(cache))
+            self.assertTrue(result["all_source_files_match"])
+            self.assertFalse(result["artifact_selection_complete"])
+            self.assertFalse(result["bytes_verified"])
+            self.assertEqual([x["role"] for x in result["components"]], ["model", "drafter"])
+            # A changed drafter with the same size cannot retain a whole-Recipe verdict.
+            drafter = components[1]
+            (cache / "hub" / ("models--" + drafter["repo"].replace("/", "--")) / "blobs" / "weight").write_bytes(b"WRONG!!!")
+            self.assertFalse(self.cp.observe_native_recipe_revisions("stock", str(cache))["all_source_files_match"])
+            # A response about another revision cannot authorize any byte read.
+            responses[(components[0]["repo"], components[0]["revision"])]["sha"] = "b" * 40
+            with mock.patch.object(self.cp.rg, "verify_hub_revision_bytes", side_effect=AssertionError("byte read")):
+                self.assertFalse(self.cp.observe_native_recipe_revisions("stock", str(cache))["all_source_files_match"])
+            responses[(components[0]["repo"], components[0]["revision"])]["sha"] = components[0]["revision"]
+            responses[(components[1]["repo"], components[1]["revision"])]["sha"] = "b" * 40
+            with mock.patch.object(self.cp.rg, "verify_hub_revision_bytes", side_effect=AssertionError("byte read")):
+                self.assertFalse(self.cp.observe_native_recipe_revisions("stock", str(cache))["all_source_files_match"])
+            responses[(components[1]["repo"], components[1]["revision"])]["sha"] = components[1]["revision"]
+            responses[(components[1]["repo"], components[1]["revision"])]["siblings"][0]["lfs"]["sha256"] = "bad"
+            with mock.patch.object(self.cp.rg, "verify_hub_revision_bytes", side_effect=AssertionError("byte read")):
+                self.assertFalse(self.cp.observe_native_recipe_revisions("stock", str(cache))["all_source_files_match"])
+
+        with mock.patch.object(self.cp, "_hub_revision_json", side_effect=AssertionError("Hub call")):
+            self.assertFalse(self.cp.observe_native_recipe_revisions("stock", str(self.tmp / "other"))["all_source_files_match"])
+
+    def test_revision_metadata_reader_is_bounded_and_rejects_duplicate_keys(self):
+        with mock.patch.object(self.cp.urllib.request, "urlopen",
+                               return_value=io.BytesIO(b'{"sha":"a","sha":"b"}')):
+            with self.assertRaises(ValueError):
+                self.cp._hub_revision_json("o/m", "a" * 40)
+        with mock.patch.object(self.cp.urllib.request, "urlopen",
+                               return_value=io.BytesIO(b"x" * (16 * 1024 * 1024 + 1))):
+            with self.assertRaises(ValueError):
+                self.cp._hub_revision_json("o/m", "a" * 40)
 
     def test_out_of_scope_weight_link_makes_native_presence_unknown(self):
         recipe = {"model": {"repo": "o/m"}}

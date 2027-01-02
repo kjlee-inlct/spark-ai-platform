@@ -9811,6 +9811,70 @@ def observe_target_declared_bytes(target: str, cache: str) -> dict:
     return rg.observe_declared_bytes(snap, expected)
 
 
+def _hub_revision_json(repo: str, revision: str) -> dict:
+    """Bounded metadata fetch for an explicit revision byte audit only."""
+    req = urllib.request.Request(
+        f"https://huggingface.co/api/models/{repo}/revision/{revision}?blobs=true",
+        headers={"User-Agent": "alzeo-cockpit/" + VERSION, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=HUB_TIMEOUT_S) as response:
+        raw = response.read(16 * 1024 * 1024 + 1)
+    if len(raw) > 16 * 1024 * 1024:
+        raise ValueError("Hub revision response exceeds audit limit")
+
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate Hub metadata key")
+            obj[key] = value
+        return obj
+
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def observe_native_recipe_revisions(recipe_id: str, cache: str) -> dict:
+    """Explicit native Recipe repo byte audit; no automatic scan or alias authority.
+
+    Every model/DFLASH repo declared by the native Recipe is checked against
+    an exact Hub revision response and one local cache. A whole repository is
+    a conservative scope, not the Recipe's selected artifact manifest.
+    """
+    result = {"scope": "native_recipe_revisions", "all_source_files_match": False,
+              "artifact_selection_complete": False, "bytes_verified": False, "components": []}
+    if (type(recipe_id) is not str or recipe_id not in rp.BUILTIN_IDS
+            or type(cache) is not str or cache not in lane_caches(include_unknown=True)):
+        return result
+    try:
+        assigns = rp.parse_assignments((REPO_DIR / "install.sh").read_text())
+        recipe = rp.builtin(recipe_id, assigns, rp.load_templates(REPO_DIR))
+        if rp.validate(recipe):
+            return result
+        components = rp.declared_component_sources(recipe)["components"]
+        selected = []
+        # Validate every component's source response before opening any weight.
+        for component in components:
+            repo, revision = component["repo"], component["revision"]
+            snap = Path(cache) / "hub" / ("models--" + repo.replace("/", "--")) / "snapshots" / revision
+            raw = _hub_revision_json(repo, revision)
+            if (type(raw) is not dict or raw.get("sha") != revision
+                    or not rg.hub_file_list_usable(raw.get("siblings"))):
+                return result
+            listing = rg.hub_source_listing(repo, revision, raw["siblings"])
+            if rg.hub_revision_preflight(snap, listing) is None:
+                return result
+            selected.append((component, snap, listing))
+        for component, snap, listing in selected:
+            read = rg.verify_hub_revision_bytes(snap, listing)
+            result["components"].append({"role": component["scope"], "repo": component["repo"],
+                                         "revision": component["revision"],
+                                         "source_listing": listing, **read})
+    except (OSError, ValueError, KeyError, TypeError, urllib.error.URLError, TimeoutError):
+        return result
+    result["all_source_files_match"] = (len(result["components"]) == len(components)
+                                        and all(c["all_source_files_match"] for c in result["components"]))
+    return result
+
+
 def registry_snapshot(max_age: float = 300.0) -> dict:
     """Local registry, cached; the scan is metadata-only but not free."""
     with REGISTRY_LOCK:

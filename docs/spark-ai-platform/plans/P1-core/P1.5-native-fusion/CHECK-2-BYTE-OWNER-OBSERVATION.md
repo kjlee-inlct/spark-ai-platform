@@ -1,5 +1,11 @@
 # P1.5 체크 2 — 선택 blob byte와 저장 링크 관측
 
+## Native Recipe의 model/DFLASH revision 전체 조회 (2027-01-02 KST)
+
+입력 #22 `1f09138d38b1ef8ea9ee4be769d0280dfdf189cd`. 원본 `rp.builtin/declared_component_sources`에서 model과 DFLASH drafter의 정확한 repo@revision을 읽고, 명시적 도구 `tools/observe_native_recipe_bytes.py`가 설치 Lane cache 하나에 대해 각 Hub 응답의 최상위 `sha`·파일명/크기/해시 종류를 확인한다. `rg.verify_hub_revision_bytes`는 snapshot 이름 집합의 완전한 대조 후 기존 no-follow scoped reader로 LFS SHA256 또는 Git blob SHA1의 실제 내용을 streaming 비교하고, Git SHA1 일치 파일의 관측 SHA256도 반환한다. 모든 구성요소의 metadata를 먼저 검사해 뒤쪽 무효 응답으로 앞쪽 byte를 읽지 않는다. 한 구성요소라도 누락·변조·외부 링크·불명 digest이면 전체 결과는 false. 자동 cache scan/READY/실행 경로에는 연결하지 않는다. 원본 R-01 Recipe/Registry/Cockpit 확장이고 R-02/R-03 코드는 복사하지 않았다.
+
+이 결과의 범위는 **Hub 응답이 열거한 두 저장소 revision의 로컬 파일 내용**이다. Hub 응답 목록 자체의 누락 가능성, 설치 후 rewrite, flash NEXTN/PLE 산출물·tokenizer/auxiliary의 실제 선택 관계, TOCTOU 및 전체 v1 Recipe manifest는 아직 증명하지 못한다. 따라서 `artifact_selection_complete=False`, Recipe `bytes_verified=False`, actual alias/provider/Engine generation 권한 없음. 원본 repo 전체 파일이 선택 파일보다 넓거나 다른 실제 경로를 가질 수도 있다. 체크 2/3/4 [ ], P1.5 1/5 Draft·P2.5 보류. 작은 합성 snapshot에서 정상 LFS+Git+빈 파일·DFLASH 양 구성요소와 변조/누락/중복/잘못된 revision을 기존 필수 Registry/Recipe CI selector로 검증; 관련 로컬 51/51 PASS, 실제 대형 파일/Hub/GB10/운영 NOT_RUN, 새 head CI 별도 확인.
+
 상태 ACTIVE / SOURCE_ONLY / P1.5 1/5, 체크 2 [ ]. 입력 PR #22 `25ab2270ddc4d42d5451dddcda6804a98ce485e5`. 원문 이동: `CHECK-2-IDENTITY-BOUNDARY.md` 입력 blob `f6659f4f1b3d482b7c884a291aff3f2690d016bf` L129–끝. 선행 [체크 2 인덱스](CHECK-2-IDENTITY-BOUNDARY.md); 전체 owner/manifest·실제 alias는 미완료.
 
 ## 원본 Hub 비교의 관측 byte와 이름 판정 분리 (2026-12-31 KST)

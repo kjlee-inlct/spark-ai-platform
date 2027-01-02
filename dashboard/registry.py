@@ -995,7 +995,10 @@ def _hashes(path) -> tuple[str, str]:
 
 
 def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
-    """Explicit, streaming read of *declared* pins; never a complete Recipe manifest.
+    """Explicit, streaming read of declared SHA256 or Git blob SHA1 pins.
+
+    A matching Git blob id also yields the observed SHA256. Neither source
+    digest kind alone is a complete Recipe manifest or a future byte receipt.
 
     Directory and blob entries are opened without following their last link.
     A snapshot link must first name this repository's blob entry, whose only
@@ -1015,10 +1018,13 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
     # A bad later pin must not expose earlier rows as a partial observation.
     for declaration in declarations:
         rel, expected, size = (declaration.get(k) for k in ("path", "sha256", "size_bytes"))
+        git_blob = declaration.get("git_blob_sha1")
         if (not rel or rel.startswith("/") or "\\" in rel or "\x00" in rel
                 or any(p in ("", ".", "..") for p in rel.split("/"))
-                or not isinstance(expected, str) or re.fullmatch(r"[0-9a-f]{64}", expected) is None
-                or type(size) is not int or not 0 < size <= (1 << 63) - 1):
+                or (type(expected) is str) == (type(git_blob) is str)
+                or (expected is not None and (type(expected) is not str or re.fullmatch(r"[0-9a-f]{64}", expected) is None))
+                or (git_blob is not None and (type(git_blob) is not str or re.fullmatch(r"[0-9a-f]{40}", git_blob) is None))
+                or type(size) is not int or not 0 <= size <= (1 << 63) - 1):
             return result
 
     directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
@@ -1029,6 +1035,7 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
 
     for declaration in declarations:
         rel, expected, size = (declaration.get(k) for k in ("path", "sha256", "size_bytes"))
+        git_blob = declaration.get("git_blob_sha1")
         row = {"path": rel, "status": "unknown", "storage_scope": "unknown", "owner_refs": "unknown"}
         result["files"].append(row)
         try:
@@ -1087,13 +1094,20 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
                     row["status"] = "mismatch"
                     continue
                 digest = hashlib.sha256()
+                git_digest = hashlib.sha1(f"blob {size}\0".encode()) if git_blob else None
                 with os.fdopen(os.dup(fd), "rb") as stream:
                     for chunk in iter(lambda: stream.read(1 << 20), b""):
                         digest.update(chunk)
+                        if git_digest is not None:
+                            git_digest.update(chunk)
                 stable = signature(before) == signature(os.fstat(fd)) and all(
                     signature(os.stat(n, dir_fd=d, follow_symlinks=False)) == sig for d, n, sig in watched)
                 if stable:
-                    row["status"] = "match" if digest.hexdigest() == expected else "mismatch"
+                    matched = (digest.hexdigest() == expected if git_blob is None
+                               else git_digest.hexdigest() == git_blob)
+                    row["status"] = "match" if matched else "mismatch"
+                    if matched:
+                        row["observed_sha256"] = digest.hexdigest()
                     row["storage_scope"] = storage_scope
                     if storage_scope == "shared_blob" and row["status"] == "match":
                         row["owner_refs"] = ("consistent" if _shared_owner_refs_consistent(repo, shared_target, blob_name)
@@ -1101,8 +1115,10 @@ def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
                         if not all(signature(os.stat(n, dir_fd=d, follow_symlinks=False)) == sig
                                    for d, n, sig in watched):
                             row.update(status="unknown", storage_scope="unknown", owner_refs="unknown")
+                            row.pop("observed_sha256", None)
         except (OSError, RuntimeError, ValueError):
-            pass  # unreadable, moving or unscoped entries are unknown, never absent/verified
+            row.update(status="unknown", storage_scope="unknown", owner_refs="unknown")
+            row.pop("observed_sha256", None)  # including an error after hashing/owner observation
     result["all_declared_match"] = len(result["files"]) == len(declarations) and all(
         row["status"] == "match" for row in result["files"])
     return result
@@ -1256,6 +1272,62 @@ def snapshot_entry_coverage(snap: Path, source_listing: dict) -> dict:
     remote = {f["path"] for f in source_listing["files"]}
     return {"scope": "snapshot_entry_names", "scan_complete": True,
             "not_listed_locally": sorted(remote - names), "local_only": sorted(names - remote)}
+
+
+def hub_revision_preflight(snap: Path, source_listing: dict) -> tuple[list[dict], dict] | None:
+    """Validate a complete exact repo revision declaration before reading bytes."""
+    if type(source_listing) is not dict or type(source_listing.get("files")) is not list:
+        return None
+    repo_id, revision, files = (source_listing.get(k) for k in ("repo_id", "immutable_revision", "files"))
+    if (type(repo_id) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", repo_id)
+            or type(revision) is not str or not REV_RE.fullmatch(revision)
+            or source_listing.get("scope") != "hub_revision_response"
+            or len(files) == 0 or len(files) > 10000):
+        return None
+    snap = Path(snap)
+    if snap.name != revision or snap.parent.name != "snapshots" or snap.parent.parent.name != "models--" + repo_id.replace("/", "--"):
+        return None
+    names, declared = set(), []
+    for file in files:
+        if type(file) is not dict:
+            return None
+        path, size, kind, digest = (file.get(k) for k in ("path", "size_bytes", "digest_kind", "digest"))
+        if (type(path) is not str or not path or path.startswith("/") or "\\" in path or "\x00" in path
+                or any(part in ("", ".", "..") for part in path.split("/")) or path in names
+                or type(size) is not int or not 0 <= size <= (1 << 63) - 1
+                or kind not in ("sha256", "git_blob_sha1") or type(digest) is not str
+                or re.fullmatch(r"[0-9a-f]{64}" if kind == "sha256" else r"[0-9a-f]{40}", digest) is None):
+            return None
+        names.add(path)
+        declared.append({"path": path, "size_bytes": size,
+                         "sha256" if kind == "sha256" else "git_blob_sha1": digest})
+    coverage = snapshot_entry_coverage(snap, source_listing)
+    if (not coverage["scan_complete"] or coverage["not_listed_locally"] or coverage["local_only"]):
+        return None
+    return declared, coverage
+
+
+def verify_hub_revision_bytes(snap: Path, source_listing: dict) -> dict:
+    """On-demand exact revision inventory read, never a native Recipe receipt.
+
+    The caller checks the Hub response's top-level sha. No incomplete name
+    list, unknown digest or local-only rewrite becomes an all-files verdict.
+    """
+    result = {"scope": "hub_revision_bytes", "all_source_files_match": False,
+              "artifact_selection_complete": False, "files": []}
+    prepared = hub_revision_preflight(snap, source_listing)
+    if prepared is None:
+        return result
+    declared, coverage = prepared
+    result["entry_coverage"] = coverage
+    observed = observe_declared_bytes(snap, declared)
+    result["files"] = observed["files"]
+    after = snapshot_entry_coverage(snap, source_listing)
+    result["entry_coverage_after"] = after
+    result["all_source_files_match"] = (observed["all_declared_match"]
+                                        and after["scan_complete"]
+                                        and not after["not_listed_locally"] and not after["local_only"])
+    return result
 
 
 def classify(models: list[dict], pins: dict[str, str]) -> list[dict]:

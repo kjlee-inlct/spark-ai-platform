@@ -348,6 +348,41 @@ class UpstreamVerdict(unittest.TestCase):
         self.assertFalse(result["all_declared_match"])
         self.assertEqual([r["status"] for r in result["files"]], ["mismatch", "match"])
 
+    def test_exact_revision_listing_reads_lfs_and_git_blob_bytes(self):
+        weight, config = b"weight bytes", b"{}"
+        self.linked("model.safetensors", weight)
+        self.linked("config.json", config)
+        listing = rg.hub_source_listing("o/m", REV, [
+            self.sib("model.safetensors", weight), self.sib("config.json", config, lfs=False)])
+        verdict = rg.verify_hub_revision_bytes(self.snap, listing)
+        self.assertTrue(verdict["all_source_files_match"])
+        self.assertFalse(verdict["artifact_selection_complete"])
+        self.assertEqual({r["path"]: r["observed_sha256"] for r in verdict["files"]},
+                         {"model.safetensors": self.hashes(weight)[1], "config.json": self.hashes(config)[1]})
+        empty = b""
+        self.linked("empty.json", empty)
+        with_empty = rg.hub_source_listing("o/m", REV, [
+            self.sib("model.safetensors", weight), self.sib("config.json", config, lfs=False),
+            self.sib("empty.json", empty, lfs=False)])
+        self.assertTrue(rg.verify_hub_revision_bytes(self.snap, with_empty)["all_source_files_match"])
+        (self.snap / "config.json").unlink()
+        self.linked("config.json", b"[]")
+        self.assertFalse(rg.verify_hub_revision_bytes(self.snap, listing)["all_source_files_match"])
+
+    def test_revision_listing_rejects_missing_extra_unknown_and_foreign_links(self):
+        data = b"weight bytes"
+        self.linked("model.safetensors", data)
+        listing = rg.hub_source_listing("o/m", REV, [self.sib("model.safetensors", data)])
+        for changed in ({**listing, "files": listing["files"] + [{"path": "missing", "size_bytes": 1,
+                          "digest_kind": "sha256", "digest": "a" * 64}]},
+                        {**listing, "files": listing["files"] + [listing["files"][0]]},
+                        {**listing, "files": [{**listing["files"][0], "digest_kind": "unknown"}]},
+                        {**listing, "immutable_revision": "b" * 40}):
+            with self.subTest(changed=changed):
+                self.assertFalse(rg.verify_hub_revision_bytes(self.snap, changed)["all_source_files_match"])
+        self.linked("extra", b"local-only")
+        self.assertFalse(rg.verify_hub_revision_bytes(self.snap, listing)["all_source_files_match"])
+
     def test_invalid_later_declaration_prevents_any_byte_read_or_partial_rows(self):
         data = b"selected weight"
         self.linked("model.gguf", data)
@@ -418,6 +453,21 @@ class UpstreamVerdict(unittest.TestCase):
         self.assertFalse(result["all_declared_match"])
         self.assertEqual(result["files"][0]["owner_refs"], "unknown")
         self.assertEqual(result["files"][0]["status"], "unknown")
+        self.assertNotIn("observed_sha256", result["files"][0])
+
+    def test_owner_sidecar_error_after_hash_cannot_leave_match(self):
+        data = b"scoped shared weight"
+        sha = self.hashes(data)[1]
+        shared = self.root / "blobs" / sha[:2] / sha
+        write(shared, data)
+        link(self.blobs / sha, shared)
+        link(self.snap / "model.gguf", self.blobs / sha)
+        with patch.object(rg, "_shared_owner_refs_consistent", side_effect=OSError("moving")):
+            result = rg.observe_declared_bytes(self.snap, [
+                {"path": "model.gguf", "sha256": sha, "size_bytes": len(data)}])
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual(result["files"][0]["status"], "unknown")
+        self.assertNotIn("observed_sha256", result["files"][0])
 
     def test_declared_byte_reader_allows_a_relocated_repository(self):
         data = b"relocated weight"
