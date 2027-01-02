@@ -1,5 +1,7 @@
 # CURRENT — 최신 재개 위치
 
+2027-01-02 P1.5 #22 **IN_PROGRESS 1/5 Draft**: 사용자 결정에 따라 세 저장소의 동작 경로를 구현 가정으로 채택. [native Engine 계약 연결](../plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md)을 실제 Cockpit 엔진 행에 적용하고 정확한 설치 이미지 pin만 타입 선언으로 투영한다. 체크 2/3/4 [ ], 실제 alias·generation/health·metrics와 전체 Recipe manifest 미완료. P8/P9 실행 NOT_RUN, R-03 G7 유지. 아래 BLOCKED 기록은 이전 판정이며 증거 선행 조건은 이번 결정으로 대체한다. 신규 head CI 별도 확인.
+
 2027-01-02 P1.5 #22 **BLOCKED, 1/5 Draft**: [실제 선택 파일과 v1 identity 차단](../plans/P1-core/P1.5-native-fusion/CHECK-2-SELECTION-GATE.md). 직전 제품 head `4cd168146e60336e6f7e5882e905a36fd874a2a1` [CI 53220142622](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53220142622) 필수 37/37 SUCCESS는 repo revision byte 조회에 한정한다. 선택 artifact·로컬 template/config·PLE 생성물 및 실행 세대를 합성하지 않는다. 체크 2/3/4 [ ], P2.5/P2.6 영향 구현 보류. 실기 P8.3 준비/P9.3 실행 NOT_RUN. 독립 진행 가능: #18의 2-G 원본 경로 검토, 영향 authority 구현 HOLD. 본 상태 정정 head CI 별도 확인.
 
 2027-01-02 P1.5 #22: 명시적 native Recipe model/DFLASH repo revision byte 조회를 원본 Registry/Cockpit/CLI와 관련 51/51 로컬 시험에 연결. [범위·미완료](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). repo 전체 파일 대조는 선택 artifact/PLE·v1 manifest·actual alias가 아니다. 체크 2/3/4 [ ], 1/5 Draft, P2.5 보류; 새 head CI 대기, 실기 P8/P9 NOT_RUN.

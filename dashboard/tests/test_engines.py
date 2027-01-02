@@ -49,6 +49,22 @@ class EachLaneHasItsEngine(unittest.TestCase):
         self.assertEqual(table["qwen38-kolibri.service"]["label"], "vLLM 0.29.0 + Aleph Alpha plugin 1.0.0")
         self.assertEqual(set(table), set(EN.ENGINES))
 
+    def test_native_image_pin_projects_into_the_engine_contract(self):
+        from core.contracts.engine import BackendKind, EngineDescriptor
+
+        for unit, family in (("qwen38-sglang.service", "sglang"),
+                             ("qwen38-flash.service", "sglang"),
+                             ("qwen38-flash-local.service", "vllm"),
+                             ("qwen38-flash-unsloth.service", "llamacpp"),
+                             ("qwen38-qwen4-35b-fp8.service", "tensorfold")):
+            with self.subTest(unit=unit):
+                descriptor = EN.native_descriptor(unit)
+                self.assertIsInstance(descriptor, EngineDescriptor)
+                self.assertEqual((descriptor.family, descriptor.backend_kind), (family, BackendKind.IMAGE))
+                self.assertEqual(EN.ENGINES[unit]["pin"].split("@", 1)[1], descriptor.backend_digest)
+        self.assertIsNone(EN.native_descriptor("qwen38-image.service"))  # wheel, no image digest
+        self.assertIsNone(EN.native_descriptor("absent.service"))
+
 
 class WhatEachEngineReports(unittest.TestCase):
     def test_it_says_the_pinned_version(self):

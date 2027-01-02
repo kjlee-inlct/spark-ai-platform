@@ -5525,10 +5525,22 @@ def engine_table() -> dict:
         # a llama.cpp lane's, one request's: its -c, shared with -kvu, or split between its requests without it
         m = re.search(r"--(?:max-model-len|context-length) (\d+)", text)
         row["window"] = int(m.group(1)) if m else (tensorfold_window(text) if unit in TENSORFOLD_LANES else llamacpp_window(text))
+        images = []
         try:
-            row["pinned"] = en.runs_pin(unit, ei.inputs(str(path), str(CONFIG_DIR), hf, [], text=text)[1])
+            images = ei.inputs(str(path), str(CONFIG_DIR), hf, [], text=text)[1]
+            row["pinned"] = en.runs_pin(unit, images)
         except Exception:  # noqa: BLE001
             row["pinned"] = None
+        if row["pinned"] is True and row["pin"] in images:
+            descriptor = en.native_descriptor(unit)
+            if descriptor is not None:
+                # Source-backed image declaration, never a running generation.
+                row["contract_engine"] = {
+                    "family": descriptor.family, "adapter_version": descriptor.adapter_version,
+                    "platform": descriptor.platform, "backend_kind": descriptor.backend_kind.value,
+                    "backend_digest": descriptor.backend_digest,
+                    "engine_digest": descriptor.engine_digest, "scope": "declared_pin",
+                }
     return table
 
 

@@ -1,6 +1,6 @@
 # P1.5 — 기존 Recipe·Engine·Lane 제품 소비 연결
 
-상태 BLOCKED (1/5, 체크 2 실제 선택 identity 차단) / SOURCE_ONLY / 신규 정정 leaf. 선행 GOV-05 통합. [GOV-05 정식 판정](../../GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md)에서 원 due 요구를 유지한다. branch는 Task 예약이며 실제 생성/PR은 선행 통합 및 최신 원격 확인 후. 기존 Alzeo baseline과 Git 이력 보존, 단일 native 권한, 운영/실기 변경 별도 승인. source-only PR의 DONE과 Phase 융합 PASS는 별도.
+상태 IN_PROGRESS (1/5) / SOURCE_ONLY. [native 타입 연결·사용자 동작 가정](NATIVE-CONTRACT-BRIDGE.md)으로 증거 선행 차단을 해제하고 기존 due 요구는 유지한다. 체크 2/3/4 및 최종 수용 [ ], PR #22 Draft. 실제 검증 P8/P9 NOT_RUN, R-03 권리 G7 유지.
 
 ## 범위
 - P1.1 RC-01~11: native reader의 immutable recipe identity/strict 검증·receipt를 안전한 읽기 경계에 연결한다.
