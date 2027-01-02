@@ -23,3 +23,5 @@
 `selection_id`는 기존 native Recipe ID일 뿐 서비스의 served alias가 아니다. `NativeSourceProvider`는 새로운 실행·전환 manager가 아니고 기존 built-in 조회를 색인하는 read-only 타입 어댑터다. 이 단계에서 P1 `ValidatedRecipe`/`ArtifactManifest`/`ExpectedIdentity` 또는 실제 alias 권한으로 승격하지 않는다. R-02 guard/Runner와 R-03 제어기 코드를 이식하지 않는 이유 및 권리 경계는 위 비교와 같다. 체크 2/3/4 [ ], P1.5 1/5 Draft, P2.5 의존 구현 보류.
 
 관련 isolated 시험: 9종 source/DFLASH·NEXTN·pin 타입, 중복/무효/없는 ID, 실제 Cockpit built-in/custom 행의 float·tag·응답 호환. 기존 경량 CI의 원본 Recipe 단계에 `tests.unit.test_native_source_binding`을 추가한다. 실제 모델/Hub/GB10 실행 및 전체 P9 검증은 NOT_RUN. 제출 head/CI는 PR #22에서 확인한다.
+
+코드 검토 보완: Cockpit이 한 번 import하는 새 adapter와 P1 계약 모듈을 `REPO_CODE_FILES`에 등록해 clone 갱신 뒤 기존 `code_is_stale()`가 오래된 프로세스를 표시하도록 한다. 원본 코드 fingerprint 시험에 실제 경로 확인을 추가한다. 서비스 재시작이나 자동 갱신은 수행하지 않는다.

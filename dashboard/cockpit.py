@@ -378,10 +378,14 @@ CODE_FILES = ("cockpit.py", "recipes.py", "lifecycle.py", "registry.py",
 # oc-fit-limits.py and oc-merge-limits.py (the opencode limits), conformity.py (the release
 # installed, and the box against what its clone recommends), boxmem.py (the box's class and name),
 # lane_registry.py (which lanes are installed on demand, the cockpit's guard of their cards).
+# The native source adapter and its P1 contract dependencies are also imported
+# once by this process, through engines.py and the Recipe snapshot.
 # A change to one of them alone left the cockpit running the old code, and nothing said so (found
 # in review, 2026-10-17).
 REPO_CODE_FILES = ("lanes/engine-inputs.py", "clients/oc-fit-limits.py", "clients/oc-merge-limits.py",
-                   "clients/oc-permissions.py", "lanes/conformity.py", "lanes/boxmem.py", "lanes/lane_registry.py")
+                   "clients/oc-permissions.py", "lanes/conformity.py", "lanes/boxmem.py", "lanes/lane_registry.py",
+                   "core/compatibility/native_source.py", "core/contracts/engine.py",
+                   "core/contracts/identity.py", "core/contracts/recipe.py", "core/contracts/artifact_formats.py")
 
 
 def code_fingerprint() -> dict:

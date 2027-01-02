@@ -104,6 +104,11 @@ class Fingerprint(unittest.TestCase):
         # every watched name exists in the shipped tree, or the check is noise
         for name in self.ck.CODE_FILES:
             self.assertTrue((DASH / name).exists(), name)
+        for name in ("core/compatibility/native_source.py", "core/contracts/engine.py",
+                     "core/contracts/identity.py", "core/contracts/recipe.py",
+                     "core/contracts/artifact_formats.py"):
+            self.assertIn(name, self.ck.REPO_CODE_FILES)
+            self.assertNotEqual(fp[name], "missing")
 
     def test_it_watches_each_module_of_its_own_it_imports(self):
         # engine_metrics.py was imported and not watched: a change to it alone left the old code running, and
