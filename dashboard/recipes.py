@@ -191,6 +191,41 @@ def served_alias_from_text(text: str) -> str | None:
     return names[0] if len(names) == 1 else None
 
 
+LOCAL_INPUT_FLAGS = {"--chat-template": "chat_template", "--config": "engine_config",
+                     "--speculative-token-map": "token_map", "--ple-offload-dir": "ple_output"}
+
+
+def invocation_local_inputs(text: str) -> tuple[dict[str, str], ...] | None:
+    """Read explicit local paths from the native invocation without executing it.
+
+    A shell tier may name a token map conditionally; PLE files are generated
+    under their directory. Neither is a selected artifact byte manifest.
+    """
+    if type(text) is not str:
+        return None
+    found = []
+    for line in text.splitlines():
+        if line.lstrip().startswith(("#", ";")):
+            continue
+        for flag, role in LOCAL_INPUT_FLAGS.items():
+            for match in re.finditer(r"(?<![A-Za-z0-9_-])" + re.escape(flag)
+                                     + r"[ =]+([^\s\\)]+)", line):
+                path = match.group(1)
+                if (len(path) > 512 or not path.startswith("/") or "//" in path
+                        or any(part in ("", ".", "..") or re.fullmatch(r"[A-Za-z0-9_.-]+", part) is None
+                               for part in path[1:].split("/"))):
+                    return None
+                selection = ("derived" if role == "ple_output" else
+                             "conditional" if role == "token_map" and "TIER" in line else "explicit")
+                found.append({"role": role, "path": path, "selection": selection})
+    if len({(x["role"], x["path"], x["selection"]) for x in found}) != len(found):
+        return None
+    if any(sum(x["role"] == role for x in found) > 1
+           for role in ("chat_template", "engine_config", "ple_output")):
+        return None
+    return tuple(found)
+
+
 def profile_from_text(text: str) -> dict:
     """Engine invocation (template, launcher or unit) -> comparable profile.
 

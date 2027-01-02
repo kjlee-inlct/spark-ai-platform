@@ -145,6 +145,56 @@ def load_native_source_provider(recipes: tuple[Mapping[str, object], ...]) -> Re
     return Result(ResultStatus.OK, NativeSourceProvider(MappingProxyType(bindings)))
 
 
+def installed_source_matches(binding: NativeSourceBinding, installed: Mapping[str, object] | None) -> bool:
+    """Exact declared source relationship, not a proof of what a process loaded."""
+    if not isinstance(installed, Mapping) or binding.engine is None:
+        return False
+    model, drafter, engine = (installed.get(k) for k in ("model", "drafter", "engine"))
+    if not all(isinstance(part, Mapping) for part in (model, drafter, engine)):
+        return False
+    expected_drafter = {"separate_revision": "DFLASH", "model_revision": "NEXTN",
+                        "none": "none"}[binding.drafter_relation]
+    if (model.get("repo") != binding.model.repo or model.get("revision") != binding.model.revision
+            or engine.get("family") != binding.engine.family
+            or engine.get("image") is None
+            or native_image_descriptor(engine["image"], binding.engine.family) != binding.engine
+            or drafter.get("algorithm") != expected_drafter):
+        return False
+    if binding.drafter_relation == "separate_revision":
+        if drafter.get("repo") != binding.drafter.repo or drafter.get("revision") != binding.drafter.revision:
+            return False
+    elif drafter.get("repo") not in (None, "") or drafter.get("revision") not in (None, ""):
+        return False
+    return True
+
+
+def declared_native_inputs(binding: NativeSourceBinding, installed: Mapping[str, object] | None,
+                           local_inputs: tuple[Mapping[str, str], ...] | None) -> dict:
+    """Inventory only explicit invocation inputs, including local and derived paths.
+
+    The native parser owns the text and passes validated flag/path rows. This
+    declaration cannot assert that SGLang selected every file inside a repo.
+    """
+    result = {"scope": "native_invocation_inputs", "selection_id": binding.selection_id,
+              "source_match": False, "components": [], "local_inputs": [],
+              "artifact_selection_complete": False, "bytes_verified": False}
+    if not installed_source_matches(binding, installed) or type(local_inputs) is not tuple:
+        return result
+    if any(not isinstance(row, Mapping) or set(row) != {"role", "path", "selection"}
+           or row.get("role") not in {"chat_template", "engine_config", "token_map", "ple_output"}
+           or row.get("selection") not in {"explicit", "conditional", "derived"}
+           or type(row.get("path")) is not str for row in local_inputs):
+        return result
+    result["source_match"] = True
+    result["components"] = [{"role": "model", "repo": binding.model.repo,
+                              "revision": binding.model.revision}]
+    if binding.drafter is not None:
+        result["components"].append({"role": "drafter", "repo": binding.drafter.repo,
+                                     "revision": binding.drafter.revision})
+    result["local_inputs"] = [dict(row) for row in local_inputs]
+    return result
+
+
 def observe_native_serving(binding: NativeSourceBinding, installed: Mapping[str, object] | None,
                            alias: str | None, observed: Mapping[str, object] | None) -> dict:
     """Compare three *existing* native reads; never infer an alias from Recipe ID.
@@ -154,24 +204,8 @@ def observe_native_serving(binding: NativeSourceBinding, installed: Mapping[str,
     """
     result = {"scope": "native_served_observation", "selection_id": binding.selection_id,
               "served_alias": None, "matched": False, "generation_bound": False}
-    if (not isinstance(installed, Mapping) or not isinstance(observed, Mapping)
-            or type(alias) is not str or not alias or binding.engine is None):
-        return result
-    model, drafter, engine = (installed.get(k) for k in ("model", "drafter", "engine"))
-    if not all(isinstance(part, Mapping) for part in (model, drafter, engine)):
-        return result
-    expected_drafter = {"separate_revision": "DFLASH", "model_revision": "NEXTN",
-                        "none": "none"}[binding.drafter_relation]
-    if (model.get("repo") != binding.model.repo or model.get("revision") != binding.model.revision
-            or engine.get("family") != binding.engine.family
-            or engine.get("image") is None
-            or native_image_descriptor(engine["image"], binding.engine.family) != binding.engine
-            or drafter.get("algorithm") != expected_drafter):
-        return result
-    if binding.drafter_relation == "separate_revision":
-        if drafter.get("repo") != binding.drafter.repo or drafter.get("revision") != binding.drafter.revision:
-            return result
-    elif drafter.get("repo") not in (None, "") or drafter.get("revision") not in (None, ""):
+    if (not installed_source_matches(binding, installed) or not isinstance(observed, Mapping)
+            or type(alias) is not str or not alias):
         return result
     if (observed.get("served_model_name") != alias
             or observed.get("model_path") != binding.model.repo

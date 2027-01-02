@@ -86,7 +86,9 @@ class RecipeSnapshot(unittest.TestCase):
             f"    --model-path {model['repo']} --revision {model['revision']} \\\n"
             f"    --served-model-name {alias} --speculative-algorithm DFLASH \\\n"
             f"    --speculative-draft-model-path {draft['repo']} \\\n"
-            f"    --speculative-draft-model-revision {draft['revision']}\n")
+            f"    --speculative-draft-model-revision {draft['revision']} \\\n"
+            f"    --chat-template /out/chat-template-sglang.jinja \\\n"
+            f"    --config /out/engine-secrets.yaml\n")
         sample = {"data": {"info": {"served_model_name": alias, "model_path": model["repo"],
                                     "revision": model["revision"]},
                            "_autofit_activation": ("qwen38-sglang.service", "100")},
@@ -107,6 +109,13 @@ class RecipeSnapshot(unittest.TestCase):
         self.assertEqual(row["native_served_observation"]["served_alias"], alias)
         self.assertTrue(row["native_served_observation"]["matched"])
         self.assertFalse(row["native_served_observation"]["generation_bound"])
+        inventory = row["native_invocation_inputs"]
+        self.assertTrue(inventory["source_match"])
+        self.assertEqual([x["role"] for x in inventory["components"]], ["model", "drafter"])
+        self.assertEqual([x["role"] for x in inventory["local_inputs"]],
+                         ["chat_template", "engine_config"])
+        self.assertFalse(inventory["artifact_selection_complete"])
+        self.assertFalse(inventory["bytes_verified"])
         for stale in ({**sample, "ts": time.time() - 70},
                       {**sample, "data": {**sample["data"], "_autofit_activation":
                                               ("qwen38-sglang.service", "99")}},

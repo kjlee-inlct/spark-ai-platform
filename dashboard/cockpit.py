@@ -51,7 +51,9 @@ import agent_relay as ar
 import ocr_view
 import engine_metrics as em
 import engines as en
-from core.compatibility.native_source import bind_native, load_native_source_provider, observe_native_serving
+from core.compatibility.native_source import (
+    bind_native, declared_native_inputs, load_native_source_provider, observe_native_serving,
+)
 import lifecycle as lc
 import registry as rg
 import recipes as rp
@@ -9722,6 +9724,8 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                 installed[lane] = rp.profile_from_text(installed_texts[lane])
             except OSError:
                 installed[lane] = None
+        local_inputs = {lane: rp.invocation_local_inputs(source)
+                        for lane, source in installed_texts.items()}
         reg = registry_snapshot()
 
         # Derive built-ins from the unit template this box actually selects.
@@ -9764,6 +9768,9 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                       if source and source.value is not None and rec["lane"] == observed_lane else None)
             return {"recipe": rec, "native_decimal_options": rp.contract_decimal_options(rec),
                     "native_source_binding": (source.value.public() if source and source.value is not None else None),
+                    "native_invocation_inputs": (declared_native_inputs(
+                        source.value, inst, local_inputs.get(rec["lane"]))
+                        if source and source.value is not None else None),
                     "native_served_observation": served,
                     "declared_component_sources": rp.declared_component_sources(rec),
                     "presence": recipe_presence(rec, reg),

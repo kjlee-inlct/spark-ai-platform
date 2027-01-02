@@ -2,7 +2,9 @@
 import unittest
 from pathlib import Path
 
-from core.compatibility.native_source import bind_native, load_native_source_provider, observe_native_serving
+from core.compatibility.native_source import (
+    bind_native, declared_native_inputs, load_native_source_provider, observe_native_serving,
+)
 from core.contracts.recipe import ResultStatus
 from dashboard import recipes as rp
 
@@ -84,6 +86,24 @@ class NativeSourceBindingTests(unittest.TestCase):
             with self.subTest(key=key):
                 wrong = {**installed, key: {**installed[key], field: value}}
                 self.assertFalse(observe_native_serving(binding, wrong, "live-alias", observed)["matched"])
+
+    def test_invocation_inventory_keeps_repo_revisions_and_local_inputs_separate(self):
+        for recipe in (self.recipes[0], self.recipes[6]):
+            with self.subTest(recipe=recipe["id"]):
+                binding = bind_native(recipe).value
+                installed = {key: dict(recipe[key]) for key in ("model", "engine", "drafter")}
+                paths = ({"role": "chat_template", "path": "/out/chat-template.jinja",
+                          "selection": "explicit"},)
+                result = declared_native_inputs(binding, installed, paths)
+                self.assertTrue(result["source_match"])
+                self.assertEqual([x["role"] for x in result["components"]],
+                                 ["model", "drafter"] if recipe["lane"] == "27b" else ["model"])
+                self.assertEqual(result["local_inputs"], list(paths))
+                self.assertFalse(result["artifact_selection_complete"])
+                self.assertFalse(result["bytes_verified"])
+                self.assertFalse(declared_native_inputs(binding, installed, None)["source_match"])
+                changed = {**installed, "model": {**installed["model"], "revision": "0" * 40}}
+                self.assertFalse(declared_native_inputs(binding, changed, paths)["source_match"])
 
 
 if __name__ == "__main__":

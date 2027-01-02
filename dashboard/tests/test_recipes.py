@@ -60,6 +60,25 @@ class ParseAssignments(unittest.TestCase):
 
 
 class ProfileFromText(unittest.TestCase):
+    def test_native_local_inputs_keep_local_and_generated_paths_distinct(self):
+        stock = rc.invocation_local_inputs(TEMPLATES[rc.LANE_TEMPLATE["27b"]])
+        self.assertEqual([(x["role"], x["selection"]) for x in stock],
+                         [("chat_template", "explicit"), ("engine_config", "explicit")])
+        flash = rc.invocation_local_inputs(TEMPLATES[rc.LANE_TEMPLATE["flash"]])
+        self.assertEqual([(x["role"], x["selection"]) for x in flash],
+                         [("ple_output", "derived"), ("chat_template", "explicit"),
+                          ("engine_config", "explicit")])
+        dynamic = rc.invocation_local_inputs(
+            "TIER+=(--speculative-token-map /out/token-map-64.pt)\n"
+            "    --chat-template /out/flash.jinja\n")
+        self.assertEqual(dynamic[0], {"role": "token_map", "path": "/out/token-map-64.pt",
+                                      "selection": "conditional"})
+        for text in ("--chat-template /out/x --chat-template /out/y",
+                     "--config /out/../secret", "--config /tmp/a//b",
+                     "--chat-template /out/x --chat-template /out/x"):
+            with self.subTest(text=text):
+                self.assertIsNone(rc.invocation_local_inputs(text))
+
     def test_installed_served_alias_is_explicit_and_unique(self):
         self.assertEqual(rc.served_alias_from_text(
             "# --served-model-name example\n--served-model-name actual-alias \\\n"), "actual-alias")
