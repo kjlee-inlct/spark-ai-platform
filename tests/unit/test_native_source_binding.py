@@ -107,6 +107,9 @@ class NativeSourceBindingTests(unittest.TestCase):
                 for invalid in (
                     ({"role": "chat_template", "path": "/out/../secret", "selection": "explicit"},),
                     ({"role": "ple_output", "path": "/ple", "selection": "explicit"},),
+                    ({"role": [], "path": "/out/a", "selection": "explicit"},),
+                    ({"role": "chat_template", "path": "/out/a", "selection": []},),
+                    ({"role": "chat_template", "path": [], "selection": "explicit"},),
                     ({"role": "chat_template", "path": "/out/a", "selection": "explicit"},
                      {"role": "chat_template", "path": "/out/b", "selection": "explicit"}),
                     (dict(paths[0]), dict(paths[0])),

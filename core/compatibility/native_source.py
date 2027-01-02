@@ -181,8 +181,10 @@ def declared_native_inputs(binding: NativeSourceBinding, installed: Mapping[str,
     if not installed_source_matches(binding, installed) or type(local_inputs) is not tuple:
         return result
     if any(not isinstance(row, Mapping) or set(row) != {"role", "path", "selection"}
-           or row.get("role") not in {"chat_template", "engine_config", "token_map", "ple_output"}
-           or row.get("selection") not in {"explicit", "conditional", "derived"}
+           or type(row.get("role")) is not str
+           or row["role"] not in {"chat_template", "engine_config", "token_map", "ple_output"}
+           or type(row.get("selection")) is not str
+           or row["selection"] not in {"explicit", "conditional", "derived"}
            or (row.get("selection") != ("derived" if row.get("role") == "ple_output" else "explicit")
                and not (row.get("role") == "token_map" and row.get("selection") == "conditional"))
            or type(row.get("path")) is not str or len(row["path"]) > 512
