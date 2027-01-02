@@ -33,3 +33,5 @@
 이 응답은 `scope=native_served_observation`, `generation_bound=false`인 **읽기 전용 현재 관측**이다. 엔진의 실제 프로세스 image digest·선택 artifact bytes·owner/receipt·P1 `ExpectedIdentity`, health/metrics의 동일 세대 판정까지 검증한 것이 아니다. 로컬 snapshot 경로만 보고하는 엔진처럼 repo/revision을 명시적으로 증명하지 못하면 일치 표시를 내지 않는다. R-02/R-03 코드를 복사하지 않고 R-01 caller를 확장했다. 따라서 체크 2/3/4와 최종 수용 [ ], 1/5 Draft, P2.5 의존 보류 및 실제 GB10/P8/P9 NOT_RUN을 유지한다.
 
 변경 기능 검증: 원본 Recipe·Cockpit snapshot·binding·화면 경량 CI selector 69/69 로컬 PASS(초기 UI fixture의 기존 placeholder 행을 지우지 않아 68개 중 1 FAIL, fixture 정정 후 재실행), 잘못된 alias/세대/revision·중복 custom·이미지/DFLASH 불일치 사례 포함. 제출 head CI는 원격 실행 결과로 별도 갱신한다.
+
+첫 원격 head `1e35891616860229cd689dcb7e86e53b3eeaaf81` [CI 53289034583](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53289034583) 필수 Legacy Lane 선언 호환 단계 FAIL: `dashboard/recipes.py`의 current Git blob 고정 시험이 이전 reader `b833f103...`을 기대했다. 이력을 보존하고 현재 blob `ba723b210b8f25ae0afa62f06d01cb726e682ced`만 갱신했다. Legacy 44/44, 변경 기능 69/69 로컬 재실행 PASS. 후속 head CI를 확인한다. 이 실패를 PASS로 재분류하지 않는다.
