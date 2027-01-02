@@ -15,3 +15,11 @@
 이 연결은 **제품의 read-only 타입 소비**다. 이미지 실행, Recipe 전체 artifact manifest, 선택된 파일의 SHA, generation/owner, typed health·metrics, 실제 alias/provider는 아직 연결하지 않았다. 체크 2/3/4와 최종 수용은 [ ] 및 전체 1/5. 이전 [선택 차단](CHECK-2-SELECTION-GATE.md)은 당시 판정으로 보존하며, 추가 증거를 선행 조건으로 둔 부분은 이 사용자 결정으로 대체한다. 동작 가정으로 후속 소스 구현을 이어가되 없는 digest나 실행 결과를 만들어 `ExpectedIdentity`에 넣지 않는다.
 
 검증: `dashboard/tests/test_engines.py`의 네 family 이미지 pin 타입 회귀, `dashboard/tests/test_cockpit_code.py::Fingerprint`의 정확 pin/움직이는 tag/외부 이미지 및 reader 실패 회귀. 전체 CPU/실기/운영 NOT_RUN. 신규 head CI는 제출 후 확인한다.
+
+## Native Recipe source/provider 연결 (2027-01-02)
+
+기존 `rp.builtins(assigns, templates, mode)`를 유일한 built-in reader로 재사용한다. `core/compatibility/native_source.py`는 이 결과를 복사한 immutable source binding과 exact Recipe ID 조회를 제공하며, 실제 `recipes_snapshot()`이 이를 소비한다. R-01의 27B 6종은 model@revision + 별도 DFLASH@revision, Flash 3종은 model@revision + 내부 NEXTN 관계를 보존한다. 유효 custom Recipe는 같은 binding 함수를 개별 호출하며, 움직이는 tag에는 엔진 digest를 만들어 넣지 않는다. native `serve.mem_fraction` 등 float는 기존 Recipe 객체와 `native_decimal_options`에서 그대로 유지한다.
+
+`selection_id`는 기존 native Recipe ID일 뿐 서비스의 served alias가 아니다. `NativeSourceProvider`는 새로운 실행·전환 manager가 아니고 기존 built-in 조회를 색인하는 read-only 타입 어댑터다. 이 단계에서 P1 `ValidatedRecipe`/`ArtifactManifest`/`ExpectedIdentity` 또는 실제 alias 권한으로 승격하지 않는다. R-02 guard/Runner와 R-03 제어기 코드를 이식하지 않는 이유 및 권리 경계는 위 비교와 같다. 체크 2/3/4 [ ], P1.5 1/5 Draft, P2.5 의존 구현 보류.
+
+관련 isolated 시험: 9종 source/DFLASH·NEXTN·pin 타입, 중복/무효/없는 ID, 실제 Cockpit built-in/custom 행의 float·tag·응답 호환. 기존 경량 CI의 원본 Recipe 단계에 `tests.unit.test_native_source_binding`을 추가한다. 실제 모델/Hub/GB10 실행 및 전체 P9 검증은 NOT_RUN. 제출 head/CI는 PR #22에서 확인한다.

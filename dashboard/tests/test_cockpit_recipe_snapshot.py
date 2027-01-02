@@ -47,6 +47,31 @@ class RecipeSnapshot(unittest.TestCase):
         for path in (self.tmp / "config" / "recipes").glob("*.json"):
             path.unlink()
 
+    def test_native_provider_binding_reaches_the_actual_recipe_rows(self):
+        rp = self.cp.rp
+        stock = rp.builtin("stock", rp.parse_assignments((REPO / "install.sh").read_text()),
+                           rp.load_templates(REPO))
+        custom = {**stock, "id": "my-stock", "builtin": False,
+                  "engine": {**stock["engine"], "image": "example/engine:reviewed"}}
+        (self.tmp / "config" / "recipes" / "my-stock.json").write_text(json.dumps(custom))
+        with (mock.patch.object(self.cp, "registry_snapshot", return_value={"images": [], "models": []}),
+              mock.patch.object(self.cp, "box_info", return_value={"cls": "128"})):
+            snapshot = self.cp.recipes_snapshot(max_age=0.0)
+        self.assertEqual(len(snapshot["builtin"]), 9)
+        for row in snapshot["builtin"]:
+            with self.subTest(recipe=row["recipe"]["id"]):
+                binding = row["native_source_binding"]
+                self.assertEqual(binding["selection_id"], row["recipe"]["id"])
+                self.assertEqual(binding["model"], row["recipe"]["model"])
+                self.assertEqual(binding["drafter_relation"],
+                                 row["declared_component_sources"]["drafter_relation"])
+                self.assertFalse(binding["generation_bound"])
+        self.assertEqual(snapshot["builtin"][0]["native_decimal_options"]["--mem-fraction-static"], "0.5")
+        self.assertEqual(snapshot["builtin"][6]["native_decimal_options"]["--mem-fraction-static"], "0.85")
+        custom_row = snapshot["custom"][0]
+        self.assertEqual(custom_row["native_source_binding"]["selection_id"], "my-stock")
+        self.assertIsNone(custom_row["native_source_binding"]["engine"])  # tag has no digest
+
     def test_explicit_native_recipe_revision_audit_reads_model_and_drafter(self):
         rp = self.cp.rp
         native = rp.builtin("stock", rp.parse_assignments((REPO / "install.sh").read_text()),

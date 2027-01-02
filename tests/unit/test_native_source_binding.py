@@ -1,0 +1,67 @@
+"""The existing Alzeo reader is the source of a read-only P1 declaration."""
+import unittest
+from pathlib import Path
+
+from core.compatibility.native_source import bind_native, load_native_source_provider
+from core.contracts.recipe import ResultStatus
+from dashboard import recipes as rp
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class NativeSourceBindingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        assignments = rp.parse_assignments((ROOT / "install.sh").read_text())
+        cls.recipes = rp.builtins(assignments, rp.load_templates(ROOT))
+
+    def test_all_builtin_aliases_resolve_their_original_sources(self):
+        for recipe in self.recipes:
+            self.assertEqual(rp.validate(recipe), [])
+        loaded = load_native_source_provider(tuple(self.recipes))
+        self.assertEqual(loaded.status, ResultStatus.OK, loaded.issue)
+        self.assertEqual(set(loaded.value.bindings), set(rp.BUILTIN_IDS))
+        for recipe in self.recipes:
+            with self.subTest(recipe=recipe["id"]):
+                binding = loaded.value.resolve(recipe["id"]).value
+                public = binding.public()
+                self.assertEqual(public["selection_id"], recipe["id"])
+                self.assertEqual(public["model"], recipe["model"])
+                self.assertEqual(public["engine"]["backend_digest"],
+                                 recipe["engine"]["image"].split("@", 1)[1])
+                self.assertEqual(public["scope"], "native_source_declaration")
+                self.assertFalse(public["artifact_selection_complete"])
+                self.assertFalse(public["generation_bound"])
+                if recipe["lane"] == "27b":
+                    self.assertEqual(public["drafter_relation"], "separate_revision")
+                    self.assertEqual(public["drafter"], {k: recipe["drafter"][k]
+                                                          for k in ("repo", "revision")})
+                else:
+                    self.assertEqual(public["drafter_relation"], "model_revision")
+                    self.assertIsNone(public["drafter"])
+        self.assertEqual(loaded.value.resolve("absent").status, ResultStatus.UNKNOWN)
+
+    def test_duplicate_and_malformed_sources_fail_without_default_selection(self):
+        recipe = self.recipes[0]
+        self.assertEqual(load_native_source_provider((recipe, recipe)).status, ResultStatus.BLOCKED)
+        self.assertEqual(load_native_source_provider(()).status, ResultStatus.INVALID)
+        self.assertEqual(bind_native({**recipe, "model": {**recipe["model"], "revision": "main"}}).status,
+                         ResultStatus.INVALID)
+        self.assertEqual(bind_native({**recipe, "drafter": {"algorithm": "NEXTN", "repo": "other/model"}}).status,
+                         ResultStatus.INVALID)
+        self.assertEqual(bind_native({**recipe, "engine": {**recipe["engine"], "image": "not-an-image"}}).status,
+                         ResultStatus.INVALID)
+        self.assertEqual(bind_native({**recipe, "engine": {**recipe["engine"], "image": "example:tag"}}).value.public()[
+            "engine"], None)
+
+    def test_provider_keeps_a_source_snapshot_after_native_input_changes(self):
+        original = self.recipes[0]
+        recipe = {**original, "model": dict(original["model"])}
+        provider = load_native_source_provider((recipe,)).value
+        expected = original["model"]["revision"]
+        recipe["model"]["revision"] = "0" * 40
+        self.assertEqual(provider.resolve(original["id"]).value.model.revision, expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

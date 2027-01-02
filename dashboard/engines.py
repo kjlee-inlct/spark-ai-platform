@@ -25,7 +25,8 @@ from pathlib import Path
 _REPO_ROOT = str(Path(__file__).resolve().parents[1])
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
-from core.contracts.engine import BackendKind, EngineDescriptor
+from core.compatibility.native_source import native_image_descriptor
+from core.contracts.engine import EngineDescriptor
 
 
 def _tensorfold_image() -> str:
@@ -178,11 +179,7 @@ def native_descriptor(unit: str) -> EngineDescriptor | None:
     row = ENGINES.get(unit)
     if row is None or row["engine"] not in _CONTRACT_FAMILY:
         return None
-    pin = row["pin"]
-    if not isinstance(pin, str) or not re.fullmatch(r"[^\s@]+@sha256:[0-9a-f]{64}", pin):
-        return None
-    return EngineDescriptor(_CONTRACT_FAMILY[row["engine"]], "native-1", "linux-arm64",
-                            BackendKind.IMAGE, "sha256:" + pin.rsplit("@sha256:", 1)[1])
+    return native_image_descriptor(row["pin"], _CONTRACT_FAMILY[row["engine"]])
 
 
 def runs_pin(unit: str, images) -> "bool | None":

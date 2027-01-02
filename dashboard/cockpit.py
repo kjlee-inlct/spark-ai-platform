@@ -51,6 +51,7 @@ import agent_relay as ar
 import ocr_view
 import engine_metrics as em
 import engines as en
+from core.compatibility.native_source import bind_native, load_native_source_provider
 import lifecycle as lc
 import registry as rg
 import recipes as rp
@@ -9719,6 +9720,14 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                 installed[lane] = None
         reg = registry_snapshot()
 
+        # Derive built-ins from the unit template this box actually selects.
+        mode = rp.context_mode_of(installed.get("27b"))
+        if mode == "native" and box_info().get("cls") == "64":
+            mode = "64"
+        native_builtins = rp.builtins(assigns, templates, mode)
+        valid_builtins = tuple(rec for rec in native_builtins if not rp.validate(rec))
+        provider = load_native_source_provider(valid_builtins)
+
         def enrich(rec):
             # Built-ins come from the installer/template too; malformed values are
             # displayed as errors, never exposed as an invalid JSON number.
@@ -9728,7 +9737,12 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                     return {"recipe": {"id": rec["id"], "lane": rec["lane"], "builtin": True},
                             "errors": errors, "presence": None, "drift": None, "installed": False}
             inst = installed.get(rec["lane"])
+            if rec["builtin"]:
+                source = provider.value.resolve(rec["id"]) if provider.value is not None else None
+            else:
+                source = bind_native(rec)
             return {"recipe": rec, "native_decimal_options": rp.contract_decimal_options(rec),
+                    "native_source_binding": (source.value.public() if source and source.value is not None else None),
                     "declared_component_sources": rp.declared_component_sources(rec),
                     "presence": recipe_presence(rec, reg),
                     "lane_cache_presence": recipe_lane_cache_presence(
@@ -9737,12 +9751,7 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
                     "installed": bool(inst) and inst["model"].get("revision") == rec["model"]["revision"]
                     and inst["model"].get("repo") == rec["model"]["repo"]}
 
-        # derive the 27B recipes from the unit template this box actually runs: on a 64 GB DGX
-        # Spark the native window is the unit sized for it
-        mode = rp.context_mode_of(installed.get("27b"))
-        if mode == "native" and box_info().get("cls") == "64":
-            mode = "64"
-        builtin = [enrich(r) for r in rp.builtins(assigns, templates, mode)]
+        builtin = [enrich(r) for r in native_builtins]
         custom = []
         for item in rp.load_custom(CONFIG_DIR / "recipes"):
             row = {"file": item["file"], "errors": item["errors"]}
