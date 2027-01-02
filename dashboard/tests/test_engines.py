@@ -49,6 +49,22 @@ class EachLaneHasItsEngine(unittest.TestCase):
         self.assertEqual(table["qwen38-kolibri.service"]["label"], "vLLM 0.29.0 + Aleph Alpha plugin 1.0.0")
         self.assertEqual(set(table), set(EN.ENGINES))
 
+    def test_native_image_pin_projects_into_the_engine_contract(self):
+        from core.contracts.engine import BackendKind, EngineDescriptor
+
+        for unit, family in (("qwen38-sglang.service", "sglang"),
+                             ("qwen38-flash.service", "sglang"),
+                             ("qwen38-flash-local.service", "vllm"),
+                             ("qwen38-flash-unsloth.service", "llamacpp"),
+                             ("qwen38-qwen4-35b-fp8.service", "tensorfold")):
+            with self.subTest(unit=unit):
+                descriptor = EN.native_descriptor(unit)
+                self.assertIsInstance(descriptor, EngineDescriptor)
+                self.assertEqual((descriptor.family, descriptor.backend_kind), (family, BackendKind.IMAGE))
+                self.assertEqual(EN.ENGINES[unit]["pin"].split("@", 1)[1], descriptor.backend_digest)
+        self.assertIsNone(EN.native_descriptor("qwen38-image.service"))  # wheel, no image digest
+        self.assertIsNone(EN.native_descriptor("absent.service"))
+
 
 class WhatEachEngineReports(unittest.TestCase):
     def test_it_says_the_pinned_version(self):
@@ -91,6 +107,16 @@ class WhetherAUnitRunsThePin(unittest.TestCase):
         # what it cannot tell: no unit file read, a wheel
         self.assertIsNone(EN.runs_pin("qwen38-sglang.service", []))
         self.assertIsNone(EN.runs_pin("qwen38-image.service", ["anything"]))
+
+    def test_digest_substring_or_other_repository_is_not_the_pinned_engine(self):
+        unit = "qwen38-sglang.service"
+        pin = EN.ENGINES[unit]["pin"]
+        digest = pin.split("@sha256:", 1)[1]
+        for wrong in ("elsewhere/sglang@sha256:" + digest,
+                      pin + "-suffix", "prefix-" + pin):
+            with self.subTest(wrong=wrong):
+                self.assertIs(EN.runs_pin(unit, [wrong]), False)
+        self.assertIs(EN.runs_pin(unit, [pin]), True)
 
     def test_the_tag_of_a_build_is_the_one_its_installer_gives_it(self):
         # the installers name the image they build on the pin (LOCAL_IMAGE, cut at 52 characters): the table's tag is

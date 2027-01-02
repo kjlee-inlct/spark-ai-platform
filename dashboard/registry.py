@@ -7,11 +7,13 @@ inode so a multi-revision model is not double-counted.
 from __future__ import annotations
 
 import fnmatch
+import hashlib
 import json
 import os
 import re
 import stat
 import time
+from contextlib import ExitStack
 from pathlib import Path
 
 # Which pin variable serves which checkpoint (kept in lockstep with
@@ -112,13 +114,20 @@ CACHE_RE = re.compile(r"-v\s+(\S+?):/root/\.cache/huggingface\b|HF_HOME=(\S+)")
 
 
 def cache_dirs(texts) -> list[str]:
-    """The Hugging Face caches the given unit and launcher texts name, in order, once each."""
+    """The Hugging Face caches active unit/launcher lines name, once each.
+
+    Full-line shell/systemd comments can quote obsolete mount examples; they
+    are not cache mounts the installed lane reads.
+    """
     out: list[str] = []
     for t in texts:
-        for m in CACHE_RE.finditer(t or ""):
-            d = (m.group(1) or m.group(2)).strip("\"'")
-            if d not in out:
-                out.append(d)
+        for line in (t or "").splitlines():
+            if line.lstrip().startswith(("#", ";")):
+                continue
+            for m in CACHE_RE.finditer(line):
+                d = (m.group(1) or m.group(2)).strip("\"'")
+                if d not in out:
+                    out.append(d)
     return out
 
 
@@ -183,6 +192,28 @@ def allowed(rel: str, allow) -> bool:
     return not allow or any(fnmatch.fnmatchcase(rel, p + "*" if p.endswith("/") else p) for p in allow)
 
 
+def _index_shards(idx: Path, *, strict=False) -> set[str] | None:
+    """Read bounded, relative shard names from an untrusted HF weight index."""
+    try:
+        with idx.open("rb") as source:
+            raw = source.read(1024 * 1024 + 1)
+        if len(raw) > 1024 * 1024:
+            return None
+        shards = set(json.loads(raw.decode("utf-8"))["weight_map"].values())
+    except OSError:
+        if strict:
+            raise
+        return None
+    except (ValueError, KeyError, TypeError, AttributeError, UnicodeError, RecursionError):
+        return None
+    if (not shards or any(type(s) is not str or not s or s.startswith("/")
+                          or "\\" in s or "\x00" in s
+                          or any(part in ("", ".", "..") for part in s.split("/"))
+                          for s in shards)):
+        return None
+    return shards
+
+
 def snapshot_complete(snap: Path, allow=None, *, strict=False) -> bool:
     """Every weight file each of the snapshot's indexes names is in it (a file appears there
     only once its blob is whole): the root index of a checkpoint, or one per component in a
@@ -200,15 +231,10 @@ def snapshot_complete(snap: Path, allow=None, *, strict=False) -> bool:
             return not component_missing(snap, allow)
         return gguf_complete(snap, allow)
     for idx in indexes:
-        try:
-            shards = set(json.loads(idx.read_text())["weight_map"].values())
-        except OSError:
-            if strict:
-                raise
-            return False
-        except (ValueError, KeyError, TypeError, AttributeError):
-            return False
-        if not shards or not all((idx.parent / s).exists() for s in shards):
+        # An index declares local shard names, not permission to search
+        # arbitrary paths outside its snapshot.
+        shards = _index_shards(idx, strict=strict)
+        if shards is None or not all((idx.parent / s).exists() for s in shards):
             return False
     return not component_missing(snap, allow)
 
@@ -290,6 +316,33 @@ def pinned_files(installer_text: str, names) -> list[str]:
     return out
 
 
+def declared_file_pins(installer_text: str, names) -> list[dict]:
+    """Expected bytes from exact installer variables, never observed bytes.
+
+    A missing or malformed declaration returns no partial manifest. The
+    caller keeps its existing UNKNOWN target boundary for absent paths.
+    """
+    out = []
+    for name in names:
+        # Count every assignment, including malformed ones. A later shell
+        # assignment can replace a valid pin; matching only well-formed rows
+        # would silently report the stale first declaration as authoritative.
+        assignments = re.findall(rf'^[ \t]*{re.escape(name)}=(.*)$', installer_text or "", re.M)
+        if len(assignments) != 1:
+            return []
+        match = re.fullmatch(r'"([^"=]+)=([0-9a-f]{64}):([0-9]{1,20})"', assignments[0])
+        if match is None:
+            return []
+        path, sha, size = match.groups()
+        n = int(size)
+        if not path or path.startswith("/") or "\\" in path or "\x00" in path \
+                or any(part in ("", ".", "..") for part in path.split("/")) \
+                or n <= 0 or n > (1 << 63) - 1:
+            return []
+        out.append({"path": path, "sha256": sha, "size_bytes": n})
+    return out if len({item["path"] for item in out}) == len(out) else []
+
+
 VIDEO_ALLOW_RE = re.compile(r'if \[ "\$VID_VARIANT" = "fl2va" \]; then VID_ALLOW="([^"]+)"\s*else VID_ALLOW="([^"]+)"')
 
 
@@ -318,6 +371,8 @@ def scan_hf_cache(root: Path) -> list[dict]:
     counts blocks (st_blocks * 512) across both sets once per repository; it isn't
     exclusive extent ownership or reclaimable space. blob_scan_complete reports
     whether the blob entries were observable, not revision or cache completeness.
+    weight_link_scope_complete only checks the immediate snapshot-to-repo blob
+    hop and its resolved storage location; it is not byte/owner verification.
     A revision counts its linked blobs once, even if several files link one blob.
     """
     out = []
@@ -387,6 +442,7 @@ def scan_hf_cache(root: Path) -> list[dict]:
         for rd in revisions:
             size, mine = 0, set()
             observed = True
+            weight_link_scope_complete = True
 
             def missed(_error):
                 nonlocal observed
@@ -401,8 +457,22 @@ def scan_hf_cache(root: Path) -> list[dict]:
                         if any((Path(base) / dn).is_symlink() for dn in dirs):
                             observed = False
                         for fn in files:
+                            entry = Path(base) / fn
+                            if (fn.endswith((".safetensors", ".gguf", ".safetensors.index.json"))
+                                    and entry.is_symlink() and not _weight_link_scoped(entry, d)):
+                                weight_link_scope_complete = False
+                            if fn.endswith(".safetensors.index.json"):
+                                # Never parse an index whose link already
+                                # points outside this repository's blob scope.
+                                if not (entry.is_symlink() and not _weight_link_scoped(entry, d)):
+                                    shards = _index_shards(entry, strict=True)
+                                    if shards is None or any(
+                                            (entry.parent / shard).is_symlink()
+                                            and not _weight_link_scoped(entry.parent / shard, d)
+                                            for shard in shards):
+                                        weight_link_scope_complete = False
                             try:
-                                st = (Path(base) / fn).stat()
+                                st = entry.stat()
                             except OSError:
                                 observed = False
                                 continue
@@ -413,11 +483,13 @@ def scan_hf_cache(root: Path) -> list[dict]:
                             if key not in mine:
                                 mine.add(key)
                                 size += st.st_size
-                complete = observed and snapshot_complete(rd, strict=True)
+                complete = observed and weight_link_scope_complete and snapshot_complete(rd, strict=True)
             except OSError:
                 observed = complete = False
             snapshot_scan_complete &= observed
-            revs.append({"rev": rd.name, "bytes": size, "complete": complete, "scan_complete": observed})
+            revs.append({"rev": rd.name, "bytes": size, "complete": complete,
+                         "scan_complete": observed,
+                         "weight_link_scope_complete": weight_link_scope_complete})
         out.append({"repo_id": repo_id, "disk_bytes": disk,
                     "incomplete": incomplete, "active": active, "revisions": revs,
                     "partial_bytes": partial_bytes, "allocated_bytes": allocated_bytes,
@@ -427,6 +499,62 @@ def scan_hf_cache(root: Path) -> list[dict]:
 
 
 REV_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def _weight_link_scoped(link: Path, repo: Path) -> bool:
+    """A normal HF snapshot link first names this repo's blob entry.
+
+    The entry may itself link to the hub shared store. This metadata-only check
+    deliberately makes no ownership, content, or race-free byte claim.
+    """
+    try:
+        own = repo / "blobs"
+        hop = _hop(link)
+        if own.is_symlink() or hop is None or Path(hop).parent != own:
+            return False
+        real = Path(hop).resolve(strict=True)
+        # An entire repository may be a link to another disk. The first hop
+        # remains the cache's own logical blob, while its final path moves.
+        own_real = repo.resolve(strict=True) / "blobs"
+        shared = (repo.parent / "blobs").resolve()
+        return real.parent == own_real or real.parent.parent == shared
+    except (OSError, RuntimeError):
+        return False
+
+
+def weight_links_scoped(snap: Path, allow=None) -> bool:
+    """Read-only weight/index link scope for a selected native snapshot.
+
+    Presence, ownership and byte verification remain separate. A partial walk
+    cannot certify scope; a caller should report UNKNOWN rather than complete.
+    """
+    if snap.is_symlink() or not snap.is_dir():
+        return False
+    observed = True
+
+    def missed(_error):
+        nonlocal observed
+        observed = False
+
+    for base, dirs, files in os.walk(snap, onerror=missed):
+        if any((Path(base) / name).is_symlink() for name in dirs):
+            return False
+        for name in files:
+            entry = Path(base) / name
+            if not allowed(entry.relative_to(snap).as_posix(), allow):
+                continue
+            if name.endswith((".safetensors", ".gguf", ".safetensors.index.json")):
+                if entry.is_symlink() and not _weight_link_scoped(entry, snap.parent.parent):
+                    return False
+            if name.endswith(".safetensors.index.json"):
+                shards = _index_shards(entry)
+                if shards is None:
+                    return False
+                for shard in shards:
+                    target = entry.parent / shard
+                    if target.is_symlink() and not _weight_link_scoped(target, snap.parent.parent):
+                        return False
+    return observed
 
 
 def _entries(folder: Path) -> list[Path]:
@@ -592,12 +720,20 @@ def _hop(link: Path) -> str | None:
 
 
 def _refs_lines(refs: Path) -> list[str] | None:
-    """Read only a regular, single-link sidecar with canonical relative owners."""
+    """Bounded, no-follow read of a single-link sidecar's canonical owners."""
     try:
-        st = refs.lstat()
-        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
-            return None
-        lines = [ln.strip() for ln in refs.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        fd = os.open(refs, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        with os.fdopen(fd, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > (1 << 20):
+                return None
+            raw = stream.read((1 << 20) + 1)
+            after = os.fstat(stream.fileno())
+            if (len(raw) > (1 << 20) or len(raw) != before.st_size or
+                    (before.st_dev, before.st_ino, before.st_mtime_ns, before.st_ctime_ns) !=
+                    (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_ctime_ns)):
+                return None
+        lines = [ln.strip() for ln in raw.decode("utf-8").splitlines() if ln.strip()]
         for ln in lines:
             parts = Path(ln).parts
             if (len(parts) != 3 or not parts[0].startswith(("models--", "datasets--", "spaces--"))
@@ -606,6 +742,23 @@ def _refs_lines(refs: Path) -> list[str] | None:
         return lines if len(set(lines)) == len(lines) else None
     except (OSError, UnicodeDecodeError):
         return None
+
+
+def _shared_owner_refs_consistent(repo: Path, shared_blob: Path, own_blob_name: str) -> bool:
+    """Only an observed .refs/visible-link agreement, not immutable provenance."""
+    try:
+        real = shared_blob  # the caller already opened this scoped store entry without following it
+        st = real.lstat()
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            return False
+        refs = _refs_lines(Path(str(real) + ".refs"))
+        owner = f"{repo.name}/blobs/{own_blob_name}"
+        if not refs or owner not in refs:
+            return False
+        store = os.path.normpath(os.path.realpath(repo.parent / "blobs"))
+        return set(refs) == _visible_shared_owners(repo.parent, store).get(str(real), set())
+    except (OSError, ValueError, RuntimeError):
+        return False
 
 
 def _visible_shared_owners(hub: Path, store: str) -> dict:
@@ -823,6 +976,10 @@ INSTALLER_REWRITES = ("config.json", "hf_quant_config.json")
 # tool cached under another name than its git id (NVIDIA Sync's launcher names them by sha256: the disk cleanup of
 # 2026-11-16 read them "different" until their content was hashed). A larger one is not read: it stays unverified.
 HASH_MAX = 64 * 2**20
+# A named blob in the Hub cache is presence evidence, not proof that its
+# current bytes still match its name. Hash only small named files on this
+# on-demand Delete preview; large weights remain explicitly name-only.
+NAMED_BYTE_VERIFY_MAX = 1 << 20
 
 
 def _hashes(path) -> tuple[str, str]:
@@ -837,18 +994,167 @@ def _hashes(path) -> tuple[str, str]:
     return g.hexdigest(), s.hexdigest()
 
 
+def observe_declared_bytes(snap: Path, declarations: list[dict]) -> dict:
+    """Explicit, streaming read of declared SHA256 or Git blob SHA1 pins.
+
+    A matching Git blob id also yields the observed SHA256. Neither source
+    digest kind alone is a complete Recipe manifest or a future byte receipt.
+
+    Directory and blob entries are opened without following their last link.
+    A snapshot link must first name this repository's blob entry, whose only
+    permitted further link is into this hub's shared blob store. No cache scan
+    calls this potentially expensive reader automatically.
+    """
+    snap = Path(snap)
+    result = {"scope": "declared_only", "all_declared_match": False, "files": []}
+    repo = snap.parent.parent
+    if (snap.parent.name != "snapshots" or not REV_RE.fullmatch(snap.name)
+            or not repo.name.startswith("models--") or not declarations):
+        return result
+    paths = [d.get("path") for d in declarations if isinstance(d, dict)]
+    if len(paths) != len(declarations) or any(not isinstance(p, str) for p in paths) or len(set(paths)) != len(paths):
+        return result
+    # Validate the entire caller-owned declaration set before reading bytes.
+    # A bad later pin must not expose earlier rows as a partial observation.
+    for declaration in declarations:
+        rel, expected, size = (declaration.get(k) for k in ("path", "sha256", "size_bytes"))
+        git_blob = declaration.get("git_blob_sha1")
+        if (not rel or rel.startswith("/") or "\\" in rel or "\x00" in rel
+                or any(p in ("", ".", "..") for p in rel.split("/"))
+                or (type(expected) is str) == (type(git_blob) is str)
+                or (expected is not None and (type(expected) is not str or re.fullmatch(r"[0-9a-f]{64}", expected) is None))
+                or (git_blob is not None and (type(git_blob) is not str or re.fullmatch(r"[0-9a-f]{40}", git_blob) is None))
+                or type(size) is not int or not 0 <= size <= (1 << 63) - 1):
+            return result
+
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    file_flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
+
+    def signature(st):
+        return (st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+    for declaration in declarations:
+        rel, expected, size = (declaration.get(k) for k in ("path", "sha256", "size_bytes"))
+        git_blob = declaration.get("git_blob_sha1")
+        row = {"path": rel, "status": "unknown", "storage_scope": "unknown", "owner_refs": "unknown"}
+        result["files"].append(row)
+        try:
+            with ExitStack() as stack:
+                parent = os.open(snap, directory_flags)
+                stack.callback(os.close, parent)
+                parts = rel.split("/")
+                for part in parts[:-1]:
+                    parent = os.open(part, directory_flags, dir_fd=parent)
+                    stack.callback(os.close, parent)
+                name = parts[-1]
+                entry = os.stat(name, dir_fd=parent, follow_symlinks=False)
+                watched = [(parent, name, signature(entry))]
+                storage_scope, shared_target, blob_name = "unknown", None, None
+                if stat.S_ISREG(entry.st_mode):
+                    fd = os.open(name, file_flags, dir_fd=parent)
+                    storage_scope = "snapshot_file"
+                elif stat.S_ISLNK(entry.st_mode):
+                    hop = os.path.normpath(os.path.join(str(snap), *parts[:-1],
+                                                         os.readlink(name, dir_fd=parent)))
+                    own = repo / "blobs"
+                    own_real = repo.resolve(strict=True) / "blobs"
+                    if Path(hop).parent not in (own, own_real) or own.is_symlink():
+                        raise OSError("snapshot link outside repository blobs")
+                    with_own = os.open(own_real, directory_flags)
+                    stack.callback(os.close, with_own)
+                    blob = os.path.basename(hop)
+                    blob_entry = os.stat(blob, dir_fd=with_own, follow_symlinks=False)
+                    watched.append((with_own, blob, signature(blob_entry)))
+                    if stat.S_ISREG(blob_entry.st_mode):
+                        fd = os.open(blob, file_flags, dir_fd=with_own)
+                        storage_scope = "repository_blob"
+                    elif stat.S_ISLNK(blob_entry.st_mode):
+                        shared_logical = repo.parent / "blobs"
+                        shared = shared_logical.resolve(strict=True)
+                        target = Path(os.path.normpath(os.path.join(str(own_real),
+                                    os.readlink(blob, dir_fd=with_own))))
+                        if target.parent.parent not in (shared_logical, shared):
+                            raise OSError("repository blob link outside shared store")
+                        shared_fd = os.open(shared, directory_flags)
+                        stack.callback(os.close, shared_fd)
+                        shard_fd = os.open(target.parent.name, directory_flags, dir_fd=shared_fd)
+                        stack.callback(os.close, shard_fd)
+                        shared_entry = os.stat(target.name, dir_fd=shard_fd, follow_symlinks=False)
+                        watched.append((shard_fd, target.name, signature(shared_entry)))
+                        fd = os.open(target.name, file_flags, dir_fd=shard_fd)
+                        storage_scope, shared_target, blob_name = (
+                            "shared_blob", shared / target.parent.name / target.name, blob)
+                    else:
+                        raise OSError("blob entry is not a regular file or scoped link")
+                else:
+                    raise OSError("snapshot entry is not a regular file or scoped link")
+                stack.callback(os.close, fd)
+                before = os.fstat(fd)
+                if not stat.S_ISREG(before.st_mode) or before.st_size != size:
+                    row["status"] = "mismatch"
+                    continue
+                digest = hashlib.sha256()
+                git_digest = hashlib.sha1(f"blob {size}\0".encode()) if git_blob else None
+                with os.fdopen(os.dup(fd), "rb") as stream:
+                    for chunk in iter(lambda: stream.read(1 << 20), b""):
+                        digest.update(chunk)
+                        if git_digest is not None:
+                            git_digest.update(chunk)
+                stable = signature(before) == signature(os.fstat(fd)) and all(
+                    signature(os.stat(n, dir_fd=d, follow_symlinks=False)) == sig for d, n, sig in watched)
+                if stable:
+                    matched = (digest.hexdigest() == expected if git_blob is None
+                               else git_digest.hexdigest() == git_blob)
+                    row["status"] = "match" if matched else "mismatch"
+                    if matched:
+                        row["observed_sha256"] = digest.hexdigest()
+                    row["storage_scope"] = storage_scope
+                    if storage_scope == "shared_blob" and row["status"] == "match":
+                        row["owner_refs"] = ("consistent" if _shared_owner_refs_consistent(repo, shared_target, blob_name)
+                                             else "unknown")
+                        if not all(signature(os.stat(n, dir_fd=d, follow_symlinks=False)) == sig
+                                   for d, n, sig in watched):
+                            row.update(status="unknown", storage_scope="unknown", owner_refs="unknown")
+                            row.pop("observed_sha256", None)
+        except (OSError, RuntimeError, ValueError):
+            row.update(status="unknown", storage_scope="unknown", owner_refs="unknown")
+            row.pop("observed_sha256", None)  # including an error after hashing/owner observation
+    result["all_declared_match"] = len(result["files"]) == len(declarations) and all(
+        row["status"] == "match" for row in result["files"])
+    return result
+
+
+def _hub_content_digest(item: dict) -> tuple[str, str | None]:
+    """Use an LFS content SHA256 or a regular Git blob ID, never an LFS pointer ID."""
+    lfs = item.get("lfs")
+    if lfs is not None:
+        sha = lfs.get("sha256") if isinstance(lfs, dict) else None
+        if (type(sha) is str and re.fullmatch(r"[0-9a-f]{64}", sha)
+                and type(lfs.get("size")) is int and lfs["size"] == item.get("size")):
+            return "sha256", sha
+        return "unknown", None
+    blob = item.get("blobId")
+    if type(blob) is str and re.fullmatch(r"[0-9a-f]{40}", blob):
+        return "git_blob_sha1", blob
+    return "unknown", None
+
+
 def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:
     """Whether the Hub serves every file of a cached revision as it is here, from the revision's file list with its
     blob ids and LFS sha256 (GET /api/models/<repo>/revision/<rev>?blobs=true): what deleting it loses.
 
-    A linked file is the same when the name of the blob it reaches is the Hub's sha256 or git id at the same size, or
-    its content hashes to one of them. A file written in the snapshot (no link) is "rewritten here" when the Hub has a
+    A linked file is the same when its observed content hashes to the Hub's sha256 or git id, or a larger scoped blob's
+    name and size match. A file written in the snapshot (no link) is "rewritten here" when the Hub has a
     file of that name and its content differs: the installers rewrite a few configs (YaRN's config.json, keeping the
     original as config.json.pre-yarn, which is compared under the original name; the fp8 KV declaration of
     hf_quant_config.json) and write them again from the Hub's. {"same", "rewritten": [...], "differs": [...],
-    "absent": [...], "unverified": [...], "identical": bool}."""
+    "absent": [...], "unverified": [...], "identical": bool}. observed_hash_matches
+    records bounded content comparisons; name_only records larger linked files
+    accepted by blob name and size alone. Neither is an immutable receipt or
+    a complete model manifest, and the path may change after observation."""
     up = {s.get("rfilename"): s for s in siblings if isinstance(s, dict)}
-    out = {"same": 0, "rewritten": [], "differs": [], "absent": [], "unverified": []}
+    out = {"same": 0, "rewritten": [], "differs": [], "absent": [], "unverified": [],
+           "observed_hash_matches": [], "name_only": []}
     for base, _dirs, files in os.walk(snap):
         for fn in sorted(files):
             p = Path(base) / fn
@@ -858,30 +1164,170 @@ def upstream_verdict(snap: Path, siblings: list[dict]) -> dict:
             if s is None:
                 out["absent"].append(rel)
                 continue
-            lfs = s.get("lfs") or {}
-            ids, usize = {lfs.get("sha256"), s.get("blobId")} - {None}, lfs.get("size", s.get("size"))
+            _digest_kind, digest = _hub_content_digest(s)
+            ids, usize = ({digest} if digest is not None else set()), s.get("size")
             try:
                 size = os.path.getsize(p)
             except OSError:
                 out["differs"].append(rel)                  # a link to nothing: what it named is gone here
                 continue
+            # The Hub's file list cannot authorize reading an arbitrary linked
+            # path. A normal snapshot link first enters its own repository's
+            # blobs, possibly continuing into the Hub's shared blob store.
+            if p.is_symlink() and not _weight_link_scoped(p, snap.parent.parent):
+                out["unverified"].append(rel)
+                continue
             # the repository blob's name, or the shared store's blob it links to, named otherwise (snac_24khz's
             # repository blob is the Hub's sha256, its shared blob another hash)
             names = {os.path.basename(os.path.realpath(p)), os.path.basename(_hop(p) or "")}
             if p.is_symlink() and names & ids and usize in (None, size):
-                out["same"] += 1
-                continue
+                if size > min(NAMED_BYTE_VERIFY_MAX, HASH_MAX):
+                    out["same"] += 1
+                    out["name_only"].append(rel)
+                    continue
             if size > HASH_MAX:
                 out["unverified"].append(rel)
                 continue
-            if set(_hashes(p)) & ids:
+            try:
+                matched = bool(set(_hashes(p)) & ids)
+            except OSError:
+                out["differs"].append(rel)
+                continue
+            if matched:
                 out["same"] += 1
+                out["observed_hash_matches"].append(rel)
             elif not p.is_symlink() and rel in INSTALLER_REWRITES:
                 out["rewritten"].append(rel)
             else:
                 out["differs"].append(rel)
     out["identical"] = not (out["differs"] or out["absent"] or out["unverified"])
     return out
+
+
+def hub_file_list_usable(siblings: object) -> bool:
+    """Reject ambiguous Hub metadata before using names as source evidence.
+
+    This checks only the response shape; it does not prove the API supplied
+    every artifact of a native Recipe or authorize a byte/identity claim.
+    """
+    if type(siblings) is not list or not siblings:
+        return False
+    names = set()
+    for item in siblings:
+        if not isinstance(item, dict):
+            return False
+        name, size = item.get("rfilename"), item.get("size")
+        if (type(name) is not str or not name or name.startswith("/") or "\\" in name or "\x00" in name
+                or any(part in ("", ".", "..") for part in name.split("/"))
+                or name in names or type(size) is not int or size < 0):
+            return False
+        names.add(name)
+    return True
+
+
+def hub_source_listing(repo_id: str, revision: str, siblings: list[dict]) -> dict:
+    """Describe the API response's file scope, without claiming local bytes.
+
+    Git blob ids are SHA1 and cannot be substituted for a SHA256 artifact pin.
+    The Hub response itself is not proof that native selection or auxiliary
+    repositories are all represented here.
+    """
+    files = []
+    for item in sorted(siblings, key=lambda s: s["rfilename"]):
+        digest_kind, digest = _hub_content_digest(item)
+        files.append({"path": item["rfilename"], "size_bytes": item["size"],
+                      "digest_kind": digest_kind, "digest": digest})
+    return {"scope": "hub_revision_response", "repo_id": repo_id,
+            "immutable_revision": revision, "files": files,
+            "sha256_pins_available": all(f["digest_kind"] == "sha256" for f in files),
+            "bytes_verified": False}
+
+
+def snapshot_entry_coverage(snap: Path, source_listing: dict) -> dict:
+    """Compare response names to snapshot entries, without following file links.
+
+    A missing name is useful source-scope evidence. A present name proves
+    neither the target's existence nor its bytes, ownership or native use.
+    """
+    result = {"scope": "snapshot_entry_names", "scan_complete": False,
+              "not_listed_locally": [], "local_only": []}
+    snap = Path(snap)
+    if snap.is_symlink() or not snap.is_dir():
+        return result
+    names, errors = set(), []
+    for base, dirs, files in os.walk(snap, onerror=errors.append):
+        for name in dirs:
+            if (Path(base) / name).is_symlink():
+                errors.append("symlink directory")
+        for name in files:
+            entry = Path(base) / name
+            try:
+                entry.lstat()
+            except OSError:
+                errors.append("unreadable entry")
+                continue
+            names.add(entry.relative_to(snap).as_posix())
+    if errors:
+        return result  # A partial walk cannot establish either side of the set difference.
+    remote = {f["path"] for f in source_listing["files"]}
+    return {"scope": "snapshot_entry_names", "scan_complete": True,
+            "not_listed_locally": sorted(remote - names), "local_only": sorted(names - remote)}
+
+
+def hub_revision_preflight(snap: Path, source_listing: dict) -> tuple[list[dict], dict] | None:
+    """Validate a complete exact repo revision declaration before reading bytes."""
+    if type(source_listing) is not dict or type(source_listing.get("files")) is not list:
+        return None
+    repo_id, revision, files = (source_listing.get(k) for k in ("repo_id", "immutable_revision", "files"))
+    if (type(repo_id) is not str or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", repo_id)
+            or type(revision) is not str or not REV_RE.fullmatch(revision)
+            or source_listing.get("scope") != "hub_revision_response"
+            or len(files) == 0 or len(files) > 10000):
+        return None
+    snap = Path(snap)
+    if snap.name != revision or snap.parent.name != "snapshots" or snap.parent.parent.name != "models--" + repo_id.replace("/", "--"):
+        return None
+    names, declared = set(), []
+    for file in files:
+        if type(file) is not dict:
+            return None
+        path, size, kind, digest = (file.get(k) for k in ("path", "size_bytes", "digest_kind", "digest"))
+        if (type(path) is not str or not path or path.startswith("/") or "\\" in path or "\x00" in path
+                or any(part in ("", ".", "..") for part in path.split("/")) or path in names
+                or type(size) is not int or not 0 <= size <= (1 << 63) - 1
+                or kind not in ("sha256", "git_blob_sha1") or type(digest) is not str
+                or re.fullmatch(r"[0-9a-f]{64}" if kind == "sha256" else r"[0-9a-f]{40}", digest) is None):
+            return None
+        names.add(path)
+        declared.append({"path": path, "size_bytes": size,
+                         "sha256" if kind == "sha256" else "git_blob_sha1": digest})
+    coverage = snapshot_entry_coverage(snap, source_listing)
+    if (not coverage["scan_complete"] or coverage["not_listed_locally"] or coverage["local_only"]):
+        return None
+    return declared, coverage
+
+
+def verify_hub_revision_bytes(snap: Path, source_listing: dict) -> dict:
+    """On-demand exact revision inventory read, never a native Recipe receipt.
+
+    The caller checks the Hub response's top-level sha. No incomplete name
+    list, unknown digest or local-only rewrite becomes an all-files verdict.
+    """
+    result = {"scope": "hub_revision_bytes", "all_source_files_match": False,
+              "artifact_selection_complete": False, "files": []}
+    prepared = hub_revision_preflight(snap, source_listing)
+    if prepared is None:
+        return result
+    declared, coverage = prepared
+    result["entry_coverage"] = coverage
+    observed = observe_declared_bytes(snap, declared)
+    result["files"] = observed["files"]
+    after = snapshot_entry_coverage(snap, source_listing)
+    result["entry_coverage_after"] = after
+    result["all_source_files_match"] = (observed["all_declared_match"]
+                                        and after["scan_complete"]
+                                        and not after["not_listed_locally"] and not after["local_only"])
+    return result
 
 
 def classify(models: list[dict], pins: dict[str, str]) -> list[dict]:

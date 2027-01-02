@@ -1,4 +1,22 @@
-# Durable session log — 인덱스
+2027-01-02 P1.5 현재 native 표본 연결: 기존 1초 engine_fast·5초 engine_metrics collector에 동일 ready activation·monotonic 시간을 기록하고, 유일한 설치 Recipe와 engine_info alias/model/revision 재대조 후 Cockpit API `native_telemetry`를 제공. 캐시 응답에서도 freshness를 재검사하며 바뀐 activation/오류/무효 숫자/오래된 표본을 거부. [범위](../plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). Recipe 73/73·Cockpit 149/149 로컬 PASS, 직전 `c59bd1bc` CI 53300571594 필수 37/37 SUCCESS, 현 head CI 별도. P1 세대 identity·전체 manifest가 없어 typed health·metrics·READY 수용은 미완료, 체크 2/3/4 [ ], 1/5 Draft, P8/P9 NOT_RUN.
+
+2027-01-02 P1.5 native invocation 입력 경계: 기존 Recipe reader와 Cockpit snapshot의 설치 선언에 model/DFLASH source, chat-template/config 로컬 경로, Flash 조건부 token map과 PLE 산출 위치를 읽기 전용으로 연결. 관련 Recipe/Cockpit/P1 adapter 71/71·Legacy 44/44 로컬 PASS, 제품 `48bba214` CI 53300087411 필수 37/37 SUCCESS·선택 2 SKIPPED. 직접 adapter 호출의 경로/role/중복/비문자열 입력은 부분 목록·예외 없이 거부, [P8/P9 책임](../plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md) 구체화; 최종 보완 head CI 별도. [상세](../plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 선택 파일 전체·bytes·실행 세대는 미확인, 체크 2/3/4 [ ], 1/5 Draft, P8/P9 NOT_RUN.
+
+2027-01-02 P1.5 native served alias 읽기 전용 연결: #22 원본 설치 unit/launcher의 명시 alias와 현재 ready activation·30초 engine_info의 model/revision/alias를 동일 native source binding에 교차 대조. 유일한 Recipe만 `serving <alias>` 표시, 중복/불일치·stale는 거부. 원본 Recipe·Cockpit·화면 및 binding 경량 selector 69/69, Legacy 44/44, Cockpit 화면/코드 273/273 로컬 PASS(초기 UI fixture 1 FAIL 정정 후). 첫 head `1e358916` CI 53289034583 Legacy current blob FAIL; 정정 제품 `5eb67fa6` CI 53289276486 필수 37/37 SUCCESS·선택 2 SKIPPED, 원격 tree 일치. [제품 범위](../plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 체크 2/3/4 [ ], 1/5 Draft, P8/P9 NOT_RUN, R-03 G7 유지. 본 기록 head CI 별도.
+
+2027-01-02 P1.5 native source/provider: R-01 `rp.builtins` 9종과 custom 유효 행을 동일 Cockpit `recipes_snapshot`에서 immutable model/DFLASH·NEXTN/engine pin 타입으로 연결. 기존 float·서비스 경로 보존, duplicate/무효 source 거부 및 native ID와 served alias 구별. R-02/R-03 코드 미채택(G7 유지). [범위·관련 시험](../plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 체크 2/3/4 [ ], 1/5 Draft; P8/P9 NOT_RUN, 신규 head CI 별도.
+
+2027-01-02 P1.5 체크 2 BLOCKED: 제품 head `4cd168146e60336e6f7e5882e905a36fd874a2a1` CI 53220142622 필수 37/37 SUCCESS 이후 `ckpt-fetch.py`, 27B/Flash unit/launcher, native Recipe 및 v1 identity 계약을 대조. Repo 전체 fetch/byte 조회는 실제 선택 파일, 로컬 template/config, Flash 런타임 PLE와 세대 증거가 아님을 [차단 판정](../plans/P1-core/P1.5-native-fusion/CHECK-2-SELECTION-GATE.md)에 기록. 새 제품 코드/시험 NOT_RUN; 체크 2/3/4 [ ], 1/5 Draft, P2.5 보류, P8/P9 NOT_RUN. #18 독립 2-G 검토 가능. 본 문서 head CI 별도.
+
+2027-01-02 P1.5 체크 2 native repo byte 경계: #22 입력 `1f09138d38b1ef8ea9ee4be769d0280dfdf189cd`. 원본 Recipe가 선언한 model/DFLASH repo@revision을 명시적으로 조회해 Hub SHA·전체 파일 목록과 로컬 scoped bytes를 검증하는 Registry/Cockpit/CLI 및 기존 필수 CI selector 시험 추가. 관련 51/51·경로 8/8·문법 로컬 PASS, 실기·Hub 실제 조회 NOT_RUN. [범위](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 artifact/PLE·v1 Recipe·actual alias/Engine generation 미완료로 체크 2/3/4 [ ], 1/5 Draft 및 P2.5 보류, 새 head CI 대기.
+
+2027-01-02 P1.5 반복 중단: #22 head `df166671e27d6ffb9688a08340ddcfcbc1eab58c`/CI 53213071030 필수 37/37 SUCCESS 확인. 원본 `declared_component_sources`, `observe_declared_bytes`, `ExpectedIdentity`, 합성 `LegacyRecipeProvider`, 실제 Cockpit consumer를 재검토해 metadata/부분 pin에서 전체 identity·owner/generation·actual alias로의 증거 단절을 확인했다. [계획](../plans/P1-core/P1.5-native-fusion/implement_plan.md#반복-중단과-수용-경로-재설정-2027-01-02-kst)에 제품+시험 한 세트의 다음 수용 경로와 부분 패치 중단 기준을 기록. 신규 제품 코드/시험 NOT_RUN, 체크 2/3/4 [ ], 1/5 Draft, P8/P9 NOT_RUN. 이 문서 head의 CI는 별도 확인.
+
+2027-01-02 P1.5 #22 Draft 1/5: 설치 unit/launcher의 전체 주석 행에서 `-v`/`HF_HOME`을 추출하던 원본 Registry reader를 정정, 실제 Cockpit Lane 보유와 이전 정상 mount 순서 보존. 최초 국소 2 FAIL을 기록하고 재실행 200/200·정책/경로 18/18 로컬 PASS. 제품 `826425c7434520d39b82c61ff5649fcdaf69febd` [CI 53212606807](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53212606807) 필수 37/37 SUCCESS·선택 2 SKIPPED; 본 증거 head CI 별도, byte identity/alias 미완료, 체크 2/3/4 [ ], P8/P9 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
+2027-01-02 P1.5 #22 Draft 1/5: 원본 `cache_dirs`, `served_snapshot`, `registry_snapshot` 검토 후 설치된 Lane cache의 Recipe 보유 metadata를 분리했다. 실제 `recipes_snapshot`에서 cache A/B와 UNKNOWN, 화면의 `lane model missing`을 시험해 관련 195/195 로컬 PASS. 초기 `f95c28c5`의 손상된 Cockpit blob CI 53166153742 필수 FAIL, 정정 제품 `a9b58d91312a915435e7f673bb42a8e79bff9940` CI 53166319384 필수 37/37 SUCCESS·선택 2 SKIPPED. 원격 byte 일치, 전체 파일 선택·byte identity/actual alias 미완료, 체크 2/3/4 [ ], P8/P9 실행 NOT_RUN. [근거](../plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
+[P1.5 과거 P1.5 세션 로그 01](SESSION-LOG-P1.5-01.md) — 입력 `SESSION-LOG.md` L3–98 원문 이동, SHA256 `d4ae6f017fc36501532b3dfa007f6b8631eb972b11473850b29edb305f87505d`.
 
 최신 재개는 [CURRENT](CURRENT.md). GOV-04 [감사](../audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 [후속 계획](../plans/GOV-05-p1-p2-fusion-review/implement_plan.md). 현재 활성 #18의 제품 로그는 [고정 원격 로그](https://github.com/kjlee-inlct/spark-ai-platform/blob/1ed8fe57bbc6fa4ee6d6205084402b23911e89ca/docs/spark-ai-platform/workflow/SESSION-LOG-P3.1-01.md) (draft 브랜치, 통합 미완료). 아래 입력 develop 관측은 날짜별 역사이며 최신 상태가 아니다.
 
@@ -43,3 +61,15 @@ P1/P1.4 DONE 4/4·6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #13 MERGED, 최종 hea
 2026-12-28 GOV-05 체크 5: [P3 인계](../plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), #18 head/base/CI 재조회, 독립 2-G 가능/영향 제품 READY 보류. 5/5 문서 산출물, #21 최종 CI/통합 별도 확인. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. P1.5/P2.5/P2.6 예약, 신규 시험 NOT_RUN.
 
 2026-12-28 GOV-05 CI 결함 정정: 체크 4 head efb102494016783f293349429e00e037f0de4b29 CI 52235128689 및 체크 5 head 10f3ebe6b55a2a59cc201aae0f49a9ebd126dfd9 CI 52235360086의 필수 '문서 및 경로 일관성' FAIL. 원인은 task.md 신규 P1.5 의존성을 Task ID가 아닌 `GOV-05 통합`으로 기록한 것. `GOV-05`로 바로잡음. 최종 head CI 재검증 전 PASS 금지.
+
+2026-12-28 P1.5 착수: GOV-05 #21 MERGED(develop 7392e2b26fab86177f0054b290cc093ee76ecbee, PR CI 52235490316/push 52235839164 SUCCESS). #18 Draft 독립 source review만 계속 허용, P1.5→P2.5→P2.6이 P3 의존 구현의 선행. 예외적으로 차단 해소용 P1.5 branch를 병행 생성, 동일 파일/권한 충돌 사전 검토. [첫 native reader 패치](../plans/P1-core/P1.5-native-fusion/CHECK-1-NATIVE-READER.md)와 회귀/CI step 제출, 0/5 유지. 이번 head CI/local 시험 별도, 실제 GB10 NOT_RUN.
+
+2026-12-28 P1.5 첫 head 93c2793b741f84b716ca8114e43708c4d92bab5c CI 52237984386 policy FAIL: `task.md`의 상태 칸 `IN_PROGRESS 0/5`가 정확한 Task 상태 토큰이 아님. 상태를 `IN_PROGRESS`로 정정하고 0/5는 설명으로 이동. 새 head CI 확인 전 변경 관련 시험 PASS 금지.
+
+2026-12-28 P1.5 head afb2cc20a1815a0f3c732ee323c3f176fe89063a CI 52238107203 필수 Legacy 선언 시험 FAIL: 현재 native reader blob이 변경되었는데 예상값이 이전 것. 원본 pin 이력 유지, 현재 소스 기대값만 9648bbbd4df1e2070b6a5506820b2f0a74b58167로 정정. 새 head CI 확인.
+
+2026-12-28 P1.5 첫 제품 패치 검증: head afbf50ad75a45a71f0cfa80e2b597b9af571d719 CI 52238364335 policy 필수 36/36 SUCCESS, 선택 2 SKIPPED. Native Recipe/Legacy 선언/Provider 관련 step 성공. #22 Draft, 전체 0/5; RC/EA/LG 실제 제품 연결은 미완료. 새 문서 head CI 별도. 로컬/GB10 NOT_RUN.
+
+2026-12-29 P1.5 체크 1 완료: native recipe, cockpit 실제 caller 및 engines/Lane native 경계와 신규 pure 계약의 형식·권리 차이를 기록. head 834c4dfcb7813c600562f2b7eee6b05b97333348 CI 52239135780 필수 36/36 SUCCESS. 1/5, 다음 체크 2 실제 recipe/manifest/identity read-only 연결; P2.5/P2.6/P3 READY 보류. 본 문서 head CI 별도.
+
+2026-12-29 P1.5 체크 2 부분: [native identity 입력 경계](../plans/P1-core/P1.5-native-fusion/CHECK-2-IDENTITY-BOUNDARY.md) 기록. 실제 Reader/engine-inputs fingerprint/registry cache presence와 계약 manifest/float 차이를 분리, synthetic fixture의 실제 alias 승격 금지. 1/5 유지, 제품 identity 아직 BLOCKED. 신규 코드/시험 없음, 문서 head CI 별도.

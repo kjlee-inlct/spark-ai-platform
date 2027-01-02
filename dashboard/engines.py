@@ -17,7 +17,16 @@ The TensorFold lanes' image is read where it is pinned, lanes/tensorfold-lane.sh
 here a second time: until this project publishes it, its value is a placeholder that names no image, and a unit that
 names it runs no pin this can tell (runs_pin)."""
 import re
+import sys
 from pathlib import Path
+
+# cockpit.py is also run as a script from dashboard/, where the repository
+# root is otherwise absent from sys.path.
+_REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from core.compatibility.native_source import native_image_descriptor
+from core.contracts.engine import EngineDescriptor
 
 
 def _tensorfold_image() -> str:
@@ -157,6 +166,22 @@ def page_table() -> dict:
                 "reports": e["reports"]} for u, e in ENGINES.items()}
 
 
+_CONTRACT_FAMILY = {"SGLang": "sglang", "vLLM": "vllm", "llama.cpp": "llamacpp",
+                    "TensorFold": "tensorfold"}
+
+
+def native_descriptor(unit: str) -> EngineDescriptor | None:
+    """Project the existing native image pin into the P1 descriptor type.
+
+    A declaration only: the installed unit and its image are checked by the
+    existing Cockpit reader. It does not bind a Recipe or a running generation.
+    """
+    row = ENGINES.get(unit)
+    if row is None or row["engine"] not in _CONTRACT_FAMILY:
+        return None
+    return native_image_descriptor(row["pin"], _CONTRACT_FAMILY[row["engine"]])
+
+
 def runs_pin(unit: str, images) -> "bool | None":
     """Whether a unit that starts these images runs its pinned engine: the pin by its digest, or, for a lane that
     builds its image on the pin, the exact tag its installer gives that build (unit_image: its plugin, its b12x and
@@ -167,6 +192,8 @@ def runs_pin(unit: str, images) -> "bool | None":
     # a pin by its full digest only: the TensorFold lanes' placeholder, before their image is published, is none
     if not re.search(r"@sha256:[0-9a-f]{64}$", e["pin"]) or not images:
         return None
-    digest = e["pin"].split("@sha256:", 1)[1]
-    # or its moving tag, which install.sh itself offers when the digest cannot be pulled (IMAGE=lmsysorg/sglang:v1.0.0)
-    return any(digest in image or image in (e.get("unit_image"), e.get("tag")) for image in images)
+    # The repository and digest must match as a complete image reference.
+    # A digest substring in another name (or with a suffix) is not this pin.
+    # Keep the two exact installer-owned tag alternatives.
+    return any(image == e["pin"] or image in (e.get("unit_image"), e.get("tag"))
+               for image in images)

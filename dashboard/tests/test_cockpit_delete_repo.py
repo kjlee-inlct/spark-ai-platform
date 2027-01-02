@@ -14,6 +14,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 DASH = HERE.parents[1]
@@ -93,7 +94,7 @@ class DeleteRepo(unittest.TestCase):
         repo = url.split("/api/models/", 1)[1].split("/revision/", 1)[0]
         if repo not in self.hub_files:
             raise OSError("no network")
-        return {"siblings": self.hub_files[repo]}
+        return {"sha": url.split("/revision/", 1)[1].split("?", 1)[0], "siblings": self.hub_files[repo]}
 
     def act(self, params):
         own = os.path.realpath(self.tmp) + os.sep
@@ -120,6 +121,24 @@ class DeleteRepo(unittest.TestCase):
         self.assertEqual(body["result"]["bytes"], want, body)
         self.assertFalse(self.repo.exists())
         self.assertTrue(any(f"deleted {DSPARK}" in ln for ln in body["lines"]), body["lines"])
+
+    def test_delete_preview_separates_observed_bytes_from_blob_names(self):
+        observed = self.cp.repo_delete_plan(self.cache, DSPARK)["revisions"][0]
+        self.assertEqual(observed["observed_hash_matches"], sorted(self.files))
+        self.assertEqual(observed["name_only"], [])
+        snap = self.repo / "snapshots" / self.rev
+        for name, data in self.files.items():
+            blob = self.repo / "blobs" / hashlib.sha256(data).hexdigest()
+            (self.repo / "blobs" / f"{self.rev[:4]}-{name}").rename(blob)
+            (snap / name).unlink()
+            (snap / name).symlink_to(os.path.relpath(blob, snap))
+        with patch.object(self.cp.rg, "NAMED_BYTE_VERIFY_MAX", 1):
+            plan = self.cp.repo_delete_plan(self.cache, DSPARK)
+        self.assertTrue(plan["identical"])
+        revision = plan["revisions"][0]
+        self.assertEqual(revision["observed_hash_matches"], [])
+        self.assertEqual(revision["name_only"], sorted(self.files))
+        self.assertTrue(self.repo.exists(), "the preview must not delete the repository")
 
     def test_a_repository_the_hub_serves_otherwise_needs_the_loss_confirmed(self):
         self.hub_files[DSPARK] = [sibling("config.json", b"{}"), sibling("w.safetensors", b"z" * 10)]
@@ -583,12 +602,109 @@ class DeleteRepo(unittest.TestCase):
             (repo / "snapshots" / r).mkdir(parents=True)
         def slow(url, timeout=5.0):
             time.sleep(0.4)
-            return {"siblings": [sibling("m.bin", b"o")]}
+            return {"sha": url.split("/revision/", 1)[1].split("?", 1)[0], "siblings": [sibling("m.bin", b"o")]}
         self.cp._get_json = slow
         t0 = time.time()
         plan = self.cp.repo_delete_plan(self.cache, OTHER.replace("other-model", "four"))
         self.assertEqual(len(plan["revisions"]), 4, plan)
         self.assertLess(time.time() - t0, 1.2, "four revisions asked one after the other")
+
+    def test_ambiguous_hub_file_list_is_not_used_as_source_evidence(self):
+        good = sibling("w.safetensors", self.files["w.safetensors"])
+        snap = self.repo / "snapshots" / self.rev
+        for response in ({}, {"siblings": []}, {"siblings": [good, good]},
+                         {"siblings": [{**good, "rfilename": "../outside"}]},
+                         {"siblings": [{**good, "size": True}]},
+                         {"siblings": "not a list"}):
+            with self.subTest(response=response):
+                self.cp._get_json = lambda *_args, **_kwargs: response
+                verdict = self.cp.hub_verdict(DSPARK, snap)
+                self.assertEqual(verdict, {"error": "the Hub file list is incomplete or ambiguous"})
+        self.cp._get_json = lambda *_args, **_kwargs: {"sha": self.rev, "siblings": self.hub_files[DSPARK]}
+        self.assertTrue(self.cp.hub_verdict(DSPARK, snap)["identical"])
+
+    def test_hub_response_revision_mismatch_is_not_source_evidence(self):
+        snap = self.repo / "snapshots" / self.rev
+        for response_sha in (None, "d" * 40, self.rev.upper(), 123):
+            with self.subTest(response_sha=response_sha):
+                self.cp._get_json = lambda *_args, **_kwargs: {
+                    "sha": response_sha, "siblings": self.hub_files[DSPARK]}
+                verdict = self.cp.hub_verdict(DSPARK, snap)
+                self.assertEqual(verdict, {"error": "the Hub returned another or unknown revision"})
+                self.assertNotIn("source_listing", verdict)
+                self.assertNotIn("identical", verdict)
+        self.cp._get_json = lambda *_args, **_kwargs: {"siblings": self.hub_files[DSPARK]}
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap),
+                         {"error": "the Hub returned another or unknown revision"})
+        self.cp._get_json = lambda *_args, **_kwargs: {
+            "sha": self.rev, "siblings": self.hub_files[DSPARK]}
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap)["source_listing"]["immutable_revision"], self.rev)
+
+    def test_hub_response_listing_keeps_digest_scope_and_remote_only_files(self):
+        snap = self.repo / "snapshots" / self.rev
+        extra = sibling("tokenizer.json", b"remote only")
+        extra.pop("lfs")
+        self.cp._get_json = lambda *_args, **_kwargs: {
+            "sha": self.rev, "siblings": [*self.hub_files[DSPARK], extra]}
+        verdict = self.cp.hub_verdict(DSPARK, snap)
+        listing = verdict["source_listing"]
+        self.assertEqual(listing["scope"], "hub_revision_response")
+        self.assertEqual((listing["repo_id"], listing["immutable_revision"]), (DSPARK, self.rev))
+        self.assertFalse(listing["bytes_verified"])
+        self.assertFalse(listing["sha256_pins_available"])
+        rows = {f["path"]: f for f in listing["files"]}
+        self.assertEqual(rows["tokenizer.json"], {
+            "path": "tokenizer.json", "size_bytes": len(b"remote only"),
+            "digest_kind": "git_blob_sha1", "digest": extra["blobId"]})
+        self.assertEqual(rows["w.safetensors"]["digest_kind"], "sha256")
+        self.assertTrue(verdict["identical"], "remote-only files do not change the old Delete comparison")
+        coverage = verdict["local_entry_coverage"]
+        self.assertEqual(coverage["scope"], "snapshot_entry_names")
+        self.assertTrue(coverage["scan_complete"])
+        self.assertEqual(coverage["not_listed_locally"], ["tokenizer.json"])
+        self.assertEqual(coverage["local_only"], [])
+
+    def test_malformed_lfs_digest_never_falls_back_to_pointer_blob_id(self):
+        snap = self.repo / "snapshots" / self.rev
+        original = sibling("w.safetensors", self.files["w.safetensors"])
+        for malformed in ({}, {"sha256": "not a digest", "size": original["size"]},
+                          {"sha256": original["lfs"]["sha256"], "size": original["size"] + 1},
+                          "invalid"):
+            with self.subTest(malformed=malformed):
+                self.cp._get_json = lambda *_args, **_kwargs: {
+                    "sha": self.rev, "siblings": [{**original, "lfs": malformed}]}
+                verdict = self.cp.hub_verdict(DSPARK, snap)
+                listing = verdict["source_listing"]
+                self.assertEqual(listing["files"][0]["digest_kind"], "unknown")
+                self.assertIsNone(listing["files"][0]["digest"])
+                self.assertFalse(listing["sha256_pins_available"])
+                self.assertIn("w.safetensors", verdict["differs"])
+                self.assertFalse(verdict["identical"], "a pointer ID is not artifact content evidence")
+        # Absence of LFS metadata leaves the ordinary Git blob identity visible.
+        git_file = dict(original)
+        git_file.pop("lfs")
+        self.cp._get_json = lambda *_args, **_kwargs: {"sha": self.rev, "siblings": [git_file]}
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap)["source_listing"]["files"][0]["digest_kind"],
+                         "git_blob_sha1")
+
+    def test_incomplete_snapshot_walk_does_not_publish_partial_name_difference(self):
+        snap = self.repo / "snapshots" / self.rev
+        (snap / "foreign").symlink_to(self.tmp, target_is_directory=True)
+        listing = self.cp.rg.hub_source_listing(DSPARK, self.rev, self.hub_files[DSPARK])
+        coverage = self.cp.rg.snapshot_entry_coverage(snap, listing)
+        self.assertEqual(coverage, {"scope": "snapshot_entry_names", "scan_complete": False,
+                                    "not_listed_locally": [], "local_only": []})
+        self.assertEqual(self.cp.hub_verdict(DSPARK, snap),
+                         {"error": "the snapshot file listing is incomplete"})
+
+    def test_hub_source_requires_pinned_revision_before_network(self):
+        with patch.object(self.cp, "_get_json", side_effect=AssertionError("Hub contacted")):
+            for repo_id, revision in ((DSPARK, "main"), ("../outside", self.rev),
+                                      ("a/..", self.rev), ("a/b\n", self.rev)):
+                with self.subTest(repo_id=repo_id, revision=revision):
+                    snap = self.repo / "snapshots" / revision
+                    self.assertEqual(self.cp.hub_verdict(repo_id, snap),
+                                     {"error": "the Hub source is not an immutable repository revision"})
 
     def test_what_another_project_keeps_has_no_delete(self):
         keep = self.tmp / "config" / "library-keep"

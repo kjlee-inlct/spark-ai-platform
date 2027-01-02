@@ -1,12 +1,26 @@
+2027-01-02 P1.5 #22 IN_PROGRESS 1/5: [원본 Engine pin·native Recipe/provider·설치 alias·호출 입력 및 현재 telemetry 표본 연결](plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 원본 sampler의 동일 activation·fresh 표본만 Recipe API에 읽기 전용 표시, Recipe 73/73·Cockpit 149/149 로컬 PASS. 직전 head `c59bd1bc` CI 53300571594 필수 37/37 SUCCESS·선택 2 SKIPPED, 현 head CI 별도. 체크 2/3/4·최종 수용 [ ]; 전체 manifest·bytes·P1 세대/typed health·metrics 미완료, P8/P9 NOT_RUN, R-03 G7 유지.
+
+2027-01-02 P1.5 #22 Draft 1/5: 원본 `cache_dirs`의 주석 HF cache 오인 정정. 첫 국소 2 FAIL 후 Registry/Cockpit/Recipe/Legacy 200/200·정책/경로 18/18 로컬 PASS, 제품 `826425c7434520d39b82c61ff5649fcdaf69febd` [CI 53212606807](https://github.com/kjlee-inlct/spark-ai-platform/actions/runs/53212606807) 필수 37/37 SUCCESS·선택 2 SKIPPED. 본 증거 head CI 별도. 선택 artifact bytes/alias·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
+2027-01-02 P1.5 #22 Draft 1/5: installed Lane cache 경로에 한정한 Recipe 보유 metadata를 원본 Registry/Cockpit API 및 화면에 연결. 관련 195/195 로컬 PASS. 초기 `f95c28c5` Cockpit blob 업로드 손상으로 CI 53166153742 필수 FAIL, 정정 `a9b58d91312a915435e7f673bb42a8e79bff9940` CI 53166319384 필수 37/37 SUCCESS·선택 2 SKIPPED, 원격 byte 일치. 선택 artifact bytes/alias·typed adapter/provider 미완료, 체크 2/3/4 [ ]. [근거](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md).
+
+[P1.5 과거 P1.5 구현 상태 이력 01](IMPLEMENTATION-STATUS-P1.5-01.md) — 입력 `IMPLEMENTATION-STATUS.md` L3–90 원문 이동, SHA256 `1fcebe8b8eee9f3235d334af40242f190fb5fd22471cae427eb7a0c92cc45d03`.
+
 2026-12-28 GOV-05 체크 5: [#18 P3 인계](plans/GOV-05-p1-p2-fusion-review/CHECK-5-P3-HANDOFF.md), 5/5 문서 산출물 완료/PR 통합 전. P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED, 정정 P1.5/P2.5/P2.6 TODO, P3.1 독립 2-G 가능·영향 구현 READY 보류. 체크 3 CI 52204095596 SUCCESS, 체크 4 CI 최신 확인 필요. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 2026-12-28 GOV-05 체크 4: [9축·정정 책임](plans/GOV-05-p1-p2-fusion-review/CHECK-4-FUSION-VERDICT-AND-CORRECTIONS.md). P1/P2 8 child 중 source test asset 2 보존, 제품 due 6 CHANGE_REQUIRED·일부 BLOCKED. 신규 P1.5/P2.5/P2.6 TODO 계획·branch 예약 등록, ref/PR 미생성. 기존 P1/P2 source DONE 유지; Phase 융합 미달, P3 영향 READY 보류. 체크 2 CI 52203693645 SUCCESS, 체크 3 CI 최신 확인 필요, 이번 문서 head CI 별도. 신규 시험/P9/GB10 NOT_RUN, 운영 NOT_CERTIFIED.
 
 # Implementation status — 최신 요약
 
+2027-01-02 P1.5 #22 BLOCKED 1/5: [원본 선택 집합과 v1 계약 차이](plans/P1-core/P1.5-native-fusion/CHECK-2-SELECTION-GATE.md) 때문에 revision byte 조회의 성공 CI를 실제 alias/Engine identity 수용으로 승격하지 않는다. 체크 2/3/4 [ ], P2.5→P2.6 영향 보류, P8/P9 NOT_RUN. #18 독립 2-G만 별도 진행 가능.
+
+2027-01-02 P1.5 #22: 명시적 native repo revision byte 조회를 원본 consumer/CLI에 연결, 관련 51/51 로컬 PASS. [정확 범위](plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). Recipe 전체 선택/PLE·실제 alias·Engine 세대는 미완료, 1/5 Draft, 신규 head CI 별도, P8/P9 NOT_RUN.
+
+2027-01-02 P1.5 #22 Draft 1/5: 반복된 metadata/cache 경계 정정과 성공 CI는 native 전체 byte identity·generation-bound Engine·실제 alias를 충족하지 못했다. [제품 수용 경로와 부분 패치 중단 판정](plans/P1-core/P1.5-native-fusion/implement_plan.md#반복-중단과-수용-경로-재설정-2027-01-02-kst) 적용. 체크 2/3/4 [ ], P2.5 영향 보류, P8/P9 NOT_RUN. 이번 정정은 문서이며 신규 제품 시험 미실행.
+
 SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 로그](workflow/SESSION-LOG.md).
 
-최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 체크 3/5 진행. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
+최신 원격 관측은 [CURRENT](workflow/CURRENT.md). P1/P2 SOURCE_VERIFIED + TEST_DEFERRED 소스 수용, 융합 CHANGE_REQUIRED; P3.1 #18 Draft 1/5(미통합). GOV-03 #19 MERGED 및 [GOV-04 감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md), GOV-05 #21 MERGED; P1.5 #22 Draft 1/5. [입력 상태 원문](https://github.com/kjlee-inlct/spark-ai-platform/blob/fc073a65dca0e03c231d900e782096a30a7e209e/docs/spark-ai-platform/IMPLEMENTATION-STATUS.md) 보존.
 
 | 항목 | 최신 상태 | 근거 |
 |---|---|---|
@@ -17,15 +31,17 @@ SOURCE_ONLY / [task.md](../../task.md), [CURRENT](workflow/CURRENT.md), [세션 
 | P1.2 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED, PR #11 MERGED | [최종 평가](plans/P1-core/P1.2-engine-contract/FINAL-EVALUATION.md) |
 | P1.3 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #12 MERGED, push CI SUCCESS | [최종 평가](plans/P1-core/P1.3-lane-adapters/FINAL-EVALUATION.md) |
 | P1.4 | DONE 6/6 SOURCE_VERIFIED + TEST_DEFERRED; PR #13 MERGED, push CI SUCCESS | [P1 종료 평가](audits/P1-CLOSURE.md) |
+| P1.5 | IN_PROGRESS 1/5, #22 Draft; identity/typed health·metrics/provider 미완료 | [체크 3](plans/P1-core/P1.5-native-fusion/CHECK-3-ENGINE-PIN-BOUNDARY.md) |
 | P2 | DONE 4/4 child source-only SOURCE_VERIFIED + TEST_DEFERRED; PR #17 MERGED; 융합 CHANGE_REQUIRED | [상위](plans/P2-resources/implement_plan.md) |
 | P2.1 | DONE 5/5 SOURCE_VERIFIED/TEST_DEFERRED, PR #14 MERGED·CI SUCCESS | [착수 입력](plans/P2-resources/P2.1-resource-observation/START-READINESS.md) |
 | P2.2 | DONE 5/5 원본 패치 SOURCE_VERIFIED + TEST_DEFERRED; D1~D5 HOLD, MP 30 TEST_DEFERRED/33 BLOCKED, CI 50688076263 SUCCESS; PR #15 MERGED/통합 CI 50688314815 SUCCESS | [최종 평가](plans/P2-resources/P2.2-memory-policy/FINAL-EVALUATION.md) |
 | P2.3 | P2.3 DONE 5/5 원본 패치 한정, PR #16 MERGED, develop b902f06b606470790baea89dfb098b1800a8e927 / CI 52050621953 SUCCESS. P2.2 HOLD/PS·RL 48 BLOCKED 유지. | [최종 평가](plans/P2-resources/P2.3-ple-storage/FINAL-EVALUATION.md) |
 | P2.4 | DONE 5/5 source-only, PR #17 MERGED/CI SUCCESS; 39/235(147 TEST_DEFERRED/88 BLOCKED), P9 NOT_RUN | [최종 평가](plans/P2-resources/P2.4-resource-acceptance/FINAL-EVALUATION.md) |
-| P3/P3.1 | 원격 #18 Draft 1/5, 미통합; actual durable authority BLOCKED, GOV-05 선행 게이트 | [계획](plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md) |
+| P2.5/P2.6 | TODO, P1.5 의존 READY 보류 | [Task](../../task.md) |
+| P3/P3.1 | 원격 #18 Draft 1/5, 미통합; actual durable authority BLOCKED, P1.5/P2.5/P2.6 선행 게이트 | [계획](plans/P3-orchestration/P3.1-runtime-journal/implement_plan.md) |
 | GOV-03 | 정책 DONE, #19 MERGED/CI SUCCESS | [융합 수용](workflow/PHASE-FUSION-ACCEPTANCE.md) |
 | GOV-04 | 문서 감사 DONE, #20 MERGED (PR/push CI 36/36) | [감사](audits/PERMANENT-DOCUMENT-REVIEW-GOV-04.md) |
-| GOV-05 | IN_PROGRESS 3/5; P1/P2 due CHANGE_REQUIRED·부분 BLOCKED, 9축/정정 책임 판정 미완료 | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
+| GOV-05 | DONE 5/5; #21 MERGED, P1/P2 융합 CHANGE_REQUIRED·부분 BLOCKED | [계획](plans/GOV-05-p1-p2-fusion-review/implement_plan.md) |
 | P3.2~P9.6 | TODO | [계획 인덱스](plans/README.md) |
 | 실제 운영 | NOT_CERTIFIED | [구현·검증 정책](workflow/IMPLEMENTATION-VALIDATION-POLICY.md) |
 

@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[1]))
@@ -311,6 +312,202 @@ class UpstreamVerdict(unittest.TestCase):
         self.linked("config.json", c)
         v = rg.upstream_verdict(self.snap, [self.sib("model.safetensors", w), self.sib("config.json", c, lfs=False)])
         self.assertEqual((v["same"], v["identical"]), (2, True))
+        self.assertEqual(v["observed_hash_matches"], ["config.json", "model.safetensors"])
+        self.assertEqual(v["name_only"], [])
+
+    def test_a_small_named_blob_with_changed_bytes_is_not_identical(self):
+        original = b"a" * 24
+        wrong = b"b" * len(original)
+        self.linked("model.safetensors", wrong, name=self.hashes(original)[1])
+        v = rg.upstream_verdict(self.snap, [self.sib("model.safetensors", original)])
+        self.assertEqual((v["same"], v["differs"], v["identical"]),
+                         (0, ["model.safetensors"], False))
+        self.assertEqual((v["observed_hash_matches"], v["name_only"]), ([], []))
+
+    def test_external_named_link_is_not_read_or_certified(self):
+        data = b"foreign"
+        foreign = self.root / "outside" / self.hashes(data)[1]
+        write(foreign, data)
+        link(self.snap / "model.safetensors", foreign)
+        with patch.object(rg, "_hashes", side_effect=AssertionError("external bytes read")):
+            v = rg.upstream_verdict(self.snap, [self.sib("model.safetensors", data)])
+        self.assertEqual((v["unverified"], v["identical"]), (["model.safetensors"], False))
+
+    def test_declared_byte_reader_matches_only_the_selected_pins(self):
+        a, b = b"first weight", b"second weight"
+        self.linked("selected/one.gguf", a)
+        self.linked("selected/two.gguf", b)
+        pins = [{"path": path, "sha256": self.hashes(data)[1], "size_bytes": len(data)}
+                for path, data in (("selected/one.gguf", a), ("selected/two.gguf", b))]
+        result = rg.observe_declared_bytes(self.snap, pins)
+        self.assertEqual(result["scope"], "declared_only")
+        self.assertTrue(result["all_declared_match"])
+        self.assertEqual([r["status"] for r in result["files"]], ["match", "match"])
+        write(self.blobs / self.hashes(a)[1], b"wrong weight")
+        result = rg.observe_declared_bytes(self.snap, pins)
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual([r["status"] for r in result["files"]], ["mismatch", "match"])
+
+    def test_exact_revision_listing_reads_lfs_and_git_blob_bytes(self):
+        weight, config = b"weight bytes", b"{}"
+        self.linked("model.safetensors", weight)
+        self.linked("config.json", config)
+        listing = rg.hub_source_listing("o/m", REV, [
+            self.sib("model.safetensors", weight), self.sib("config.json", config, lfs=False)])
+        verdict = rg.verify_hub_revision_bytes(self.snap, listing)
+        self.assertTrue(verdict["all_source_files_match"])
+        self.assertFalse(verdict["artifact_selection_complete"])
+        self.assertEqual({r["path"]: r["observed_sha256"] for r in verdict["files"]},
+                         {"model.safetensors": self.hashes(weight)[1], "config.json": self.hashes(config)[1]})
+        empty = b""
+        self.linked("empty.json", empty)
+        with_empty = rg.hub_source_listing("o/m", REV, [
+            self.sib("model.safetensors", weight), self.sib("config.json", config, lfs=False),
+            self.sib("empty.json", empty, lfs=False)])
+        self.assertTrue(rg.verify_hub_revision_bytes(self.snap, with_empty)["all_source_files_match"])
+        (self.snap / "config.json").unlink()
+        self.linked("config.json", b"[]")
+        self.assertFalse(rg.verify_hub_revision_bytes(self.snap, listing)["all_source_files_match"])
+
+    def test_revision_listing_rejects_missing_extra_unknown_and_foreign_links(self):
+        data = b"weight bytes"
+        self.linked("model.safetensors", data)
+        listing = rg.hub_source_listing("o/m", REV, [self.sib("model.safetensors", data)])
+        for changed in ({**listing, "files": listing["files"] + [{"path": "missing", "size_bytes": 1,
+                          "digest_kind": "sha256", "digest": "a" * 64}]},
+                        {**listing, "files": listing["files"] + [listing["files"][0]]},
+                        {**listing, "files": [{**listing["files"][0], "digest_kind": "unknown"}]},
+                        {**listing, "immutable_revision": "b" * 40}):
+            with self.subTest(changed=changed):
+                self.assertFalse(rg.verify_hub_revision_bytes(self.snap, changed)["all_source_files_match"])
+        self.linked("extra", b"local-only")
+        self.assertFalse(rg.verify_hub_revision_bytes(self.snap, listing)["all_source_files_match"])
+
+    def test_invalid_later_declaration_prevents_any_byte_read_or_partial_rows(self):
+        data = b"selected weight"
+        self.linked("model.gguf", data)
+        pin = {"path": "model.gguf", "sha256": self.hashes(data)[1],
+               "size_bytes": len(data)}
+        with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("bytes read")):
+            for invalid in ({**pin, "path": "../outside"},
+                            {**pin, "sha256": "invalid"},
+                            {**pin, "size_bytes": True}):
+                result = rg.observe_declared_bytes(self.snap, [pin, invalid])
+                self.assertEqual(result, {"scope": "declared_only", "all_declared_match": False,
+                                          "files": []})
+
+    def test_declared_byte_reader_allows_the_scoped_shared_blob(self):
+        data = b"shared weight"
+        sha = self.hashes(data)[1]
+        shared = self.root / "blobs" / sha[:2] / sha
+        write(shared, data)
+        link(self.blobs / sha, shared)
+        link(self.snap / "model.gguf", self.blobs / sha)
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertTrue(result["all_declared_match"])
+        self.assertEqual(result["files"][0]["storage_scope"], "shared_blob")
+        self.assertEqual(result["files"][0]["owner_refs"], "unknown")
+        refs = Path(str(shared) + ".refs")
+        refs.write_text(f"models--o--m/blobs/{sha}\n")
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertEqual(result["files"][0]["owner_refs"], "consistent")
+        another = self.root / "models--o--other" / "blobs" / sha
+        link(another, shared)
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertTrue(result["all_declared_match"], "owner uncertainty must not falsify observed bytes")
+        self.assertEqual(result["files"][0]["owner_refs"], "unknown")
+
+    def test_shared_refs_sidecar_is_bounded_and_never_follows_a_link(self):
+        refs = self.root / "blob.refs"
+        refs.write_bytes(b"x" * ((1 << 20) + 1))
+        self.assertIsNone(rg._refs_lines(refs))
+        refs.unlink()
+        foreign = self.root / "foreign-refs"
+        foreign.write_text("models--o--m/blobs/sha\n")
+        refs.symlink_to(foreign)
+        with patch.object(Path, "read_text", side_effect=AssertionError("external sidecar read")):
+            self.assertIsNone(rg._refs_lines(refs))
+
+    def test_shared_owner_graph_changing_during_observation_is_unknown(self):
+        data = b"weight"
+        sha = self.hashes(data)[1]
+        shared = self.root / "blobs" / sha[:2] / sha
+        write(shared, data)
+        blob = self.blobs / sha
+        link(blob, shared)
+        link(self.snap / "model.gguf", blob)
+        foreign = self.root / "outside" / sha
+        write(foreign, data)
+
+        def changed(*args):
+            blob.unlink()
+            link(blob, foreign)
+            return True
+
+        with patch.object(rg, "_shared_owner_refs_consistent", side_effect=changed):
+            result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                           "size_bytes": len(data)}])
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual(result["files"][0]["owner_refs"], "unknown")
+        self.assertEqual(result["files"][0]["status"], "unknown")
+        self.assertNotIn("observed_sha256", result["files"][0])
+
+    def test_owner_sidecar_error_after_hash_cannot_leave_match(self):
+        data = b"scoped shared weight"
+        sha = self.hashes(data)[1]
+        shared = self.root / "blobs" / sha[:2] / sha
+        write(shared, data)
+        link(self.blobs / sha, shared)
+        link(self.snap / "model.gguf", self.blobs / sha)
+        with patch.object(rg, "_shared_owner_refs_consistent", side_effect=OSError("moving")):
+            result = rg.observe_declared_bytes(self.snap, [
+                {"path": "model.gguf", "sha256": sha, "size_bytes": len(data)}])
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual(result["files"][0]["status"], "unknown")
+        self.assertNotIn("observed_sha256", result["files"][0])
+
+    def test_declared_byte_reader_allows_a_relocated_repository(self):
+        data = b"relocated weight"
+        sha = self.hashes(data)[1]
+        self.linked("model.gguf", data)
+        repo = self.snap.parent.parent
+        moved = self.root / "moved" / repo.name
+        moved.parent.mkdir()
+        repo.rename(moved)
+        repo.symlink_to(moved, target_is_directory=True)
+        result = rg.observe_declared_bytes(self.snap, [{"path": "model.gguf", "sha256": sha,
+                                                       "size_bytes": len(data)}])
+        self.assertTrue(result["all_declared_match"])
+
+    def test_declared_byte_reader_never_opens_external_link_or_unsafe_path(self):
+        data = b"outside"
+        foreign = self.root / "outside" / self.hashes(data)[1]
+        write(foreign, data)
+        link(self.snap / "model.gguf", foreign)
+        pin = {"path": "model.gguf", "sha256": self.hashes(data)[1], "size_bytes": len(data)}
+        with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("foreign bytes read")):
+            result = rg.observe_declared_bytes(self.snap, [pin])
+        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown",
+                                           "storage_scope": "unknown", "owner_refs": "unknown"}])
+        self.assertFalse(result["all_declared_match"])
+        self.assertEqual(rg.observe_declared_bytes(self.snap, [{**pin, "path": "../model.gguf"}])["files"], [])
+        self.assertEqual(rg.observe_declared_bytes(self.snap, [{**pin, "size_bytes": True}])["files"], [])
+
+    def test_declared_byte_reader_rejects_external_second_hop(self):
+        data = b"foreign shared blob"
+        sha = self.hashes(data)[1]
+        foreign = self.root / "outside" / sha
+        write(foreign, data)
+        link(self.blobs / sha, foreign)
+        link(self.snap / "model.gguf", self.blobs / sha)
+        pin = {"path": "model.gguf", "sha256": sha, "size_bytes": len(data)}
+        with patch.object(rg.hashlib, "sha256", side_effect=AssertionError("foreign bytes read")):
+            result = rg.observe_declared_bytes(self.snap, [pin])
+        self.assertEqual(result["files"], [{"path": "model.gguf", "status": "unknown",
+                                           "storage_scope": "unknown", "owner_refs": "unknown"}])
 
     def test_configs_the_installers_rewrite(self):
         orig, patched = b'{"rope": null}', b'{"rope": "yarn"}'
@@ -361,7 +558,9 @@ class UpstreamVerdict(unittest.TestCase):
         link(self.snap / "w.bin", self.blobs / sha)
         old, rg.HASH_MAX = rg.HASH_MAX, 10                   # by its names alone, not by its content
         self.addCleanup(setattr, rg, "HASH_MAX", old)
-        self.assertTrue(rg.upstream_verdict(self.snap, [self.sib("w.bin", data)])["identical"])
+        v = rg.upstream_verdict(self.snap, [self.sib("w.bin", data)])
+        self.assertTrue(v["identical"])
+        self.assertEqual((v["name_only"], v["observed_hash_matches"]), (["w.bin"], []))
 
 
 

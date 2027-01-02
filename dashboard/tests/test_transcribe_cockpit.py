@@ -16,6 +16,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -258,6 +259,9 @@ class ItsUnit(Base):
         read = self.ck._read_once()
         self.assertEqual(read["files"]["transcribe"], FILES)
         self.assertNotIn("transcribe", read["targets"])
+        declared = read["declared"]["transcribe"]
+        self.assertEqual([item["path"] for item in declared], FILES)
+        self.assertTrue(all(len(item["sha256"]) == 64 and item["size_bytes"] > 0 for item in declared))
 
     def test_it_is_prepared_once_the_image_its_unit_names_is_here(self):
         img = "ghcr.io/ggml-org/llama.cpp@sha256:" + "0" * 64
@@ -305,11 +309,7 @@ class ATextActionIsRefusedWhileItServes(Base):
     def tearDown(self):
         with self.ck.LIFE_LOCK:
             self.ck.LIFE["states"] = {}
-        if self.ck.JOB_LOCK.locked():
-            try:
-                self.ck.JOB_LOCK.release()
-            except RuntimeError:
-                pass
+        self.assertFalse(self.ck.JOB_LOCK.locked(), "the test must wait for its own job")
 
     def test_smoke_flush_and_abort_are_refused_with_the_reason(self):
         for name in ("smoke", "flush_cache", "abort_all"):
@@ -326,6 +326,12 @@ class ATextActionIsRefusedWhileItServes(Base):
             self.ck.LIFE["states"] = {}
         code, out = self.ck.start_action("smoke", {})
         self.assertEqual(code, 202, out)
+        job = self.ck.JOBS[out["job"]]
+        deadline = time.monotonic() + 3
+        while job.status == "running" and time.monotonic() < deadline:
+            time.sleep(0.01)
+        self.assertEqual(job.status, "done")
+        self.assertFalse(self.ck.JOB_LOCK.locked())
 
 
 class ItsContainerIsInTheUnitsTable(Base):

@@ -3,6 +3,8 @@
 상태 TODO / P0.8-5.9 부분 C 계획. 입력 f38d099171a41188ab4f8aa0b8910860018c9c21, PR #9 Draft, platform-ci 49830078029 SUCCESS. 실제 선행 P9.2 해당 범위 VERIFIED/통합 CI/READY. 예약 branch test/p9.3-gb10-engine, base develop, PR [P9.3] test: 승인된 GB10 및 Engine 시험. SOURCE_ONLY planning; 실제 branch, 장비 접근, 명령, 설치, 엔진, API 호출, 시험 모두 NOT_RUN.
 
 ## 1. 범위 및 책임
+[P1.5 실행 인계](../../P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md)의 실제 모델/cache byte·선택 구성요소·Engine/Lane/alias 기능 판정은 P8.3의 exact 후보·승인/복구 준비 후 이 Task에서 범위별 별도 승인으로 수행한다. source-only CI나 P8.3 준비를 실기 PASS로 승격하지 않으며 현재 NOT_RUN이다.
+
 [상위](../implement_plan.md), [P9.2](../P9.2-cpu-integration/implement_plan.md), [등록부 계약](../P9.1-unit-contract/TRANSFER-LEDGER-CONTRACT.md), [실기 실행 계약](GB10-EXECUTION-CONTRACT.md), [P8.3 준비](../../P8-release/P8.3-hardware-acceptance/GB10-TRIAL-PROTOCOL.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md), [게이트](../../../workflow/VERIFICATION-GATES.md). Single GB10 planning target, verify actual device/capacity/compatibility; no assumed model support. P9.3 functional only, P9.4 performance/stability, P9.5 full install/recovery, P9.6 final acceptance. P9.1/2 source/synthetic evidence not actual device PASS. Existing P1~P8 572 original groups, VL16 and IV22 remain intact. Actual variant/approval/limits to be resolved at execution, not automatically authorized by this plan.
 
 ## 2. 고정 project source 및 분석

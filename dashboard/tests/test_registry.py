@@ -19,6 +19,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'tests'))
 from layout import where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
@@ -36,6 +37,20 @@ class DockerImages(unittest.TestCase):
         rows = rg.parse_docker_images([f"{digest} 30.3GB cdd9649ba1cf"])
         self.assertEqual([r["ref"] for r in rows], [digest])
         self.assertTrue(rows[0]["engine"])
+
+    def test_installer_file_pins_are_declarations_not_byte_evidence(self):
+        sha = "a" * 64
+        text = f'FILE="model.gguf={sha}:123"\nPROJECTOR="mmproj.gguf={sha}:4"\n'
+        self.assertEqual(rg.declared_file_pins(text, ("FILE", "PROJECTOR")), [
+            {"path": "model.gguf", "sha256": sha, "size_bytes": 123},
+            {"path": "mmproj.gguf", "sha256": sha, "size_bytes": 4}])
+        for bad in (text.replace(":123", ":0"), text + f'FILE="model.gguf={sha}:123"\n',
+                    text + 'FILE="unverified.gguf=bad"\n',
+                    'FILE="unverified.gguf=bad"\n' + text,
+                    text + '  FILE=unverified.gguf\n',
+                    text.replace("PROJECTOR", "MISSING"), text.replace("model.gguf", "../model.gguf")):
+            with self.subTest(bad=bad):
+                self.assertEqual(rg.declared_file_pins(bad, ("FILE", "PROJECTOR")), [])
 
     def test_untagged_and_undigested_rows_are_dropped(self):
         rows = rg.parse_docker_images([
@@ -177,6 +192,13 @@ class TheCachesTheUnitsName(unittest.TestCase):
                  "Environment=PYTHONUNBUFFERED=1", ""]
         self.assertEqual(rg.cache_dirs(texts), ["/data/hf", "/other/hf"])
 
+    def test_commented_mounts_and_hf_home_do_not_name_live_caches(self):
+        texts = ["# example: -v /old/hf:/root/.cache/huggingface\n"
+                 "  ;Environment=HF_HOME=/old/hf\n"
+                 "ExecStart=/usr/bin/docker run -v /live/hf:/root/.cache/huggingface img\n",
+                 "  # HF_HOME=/stale/hf\nEnvironment=HF_HOME=/live/other"]
+        self.assertEqual(rg.cache_dirs(texts), ["/live/hf", "/live/other"])
+
 
 def fake_repo(root, revs, shared=(), refs=None, name="models--o--m"):
     """A Hugging Face cache repo folder: each revision's snapshot links its files to blobs,
@@ -246,6 +268,21 @@ class CompleteForWhatTheLaneServes(unittest.TestCase):
         self.assertFalse(rg.snapshot_complete(s))
         self.assertTrue(rg.snapshot_complete(s, ["FL2VA/*", "model_index.json"]))
         self.assertFalse(rg.snapshot_complete(s, ["Ref2VA/*", "model_index.json"]))
+
+    def test_index_cannot_count_an_outside_or_oversize_shard_declaration(self):
+        s = self.snap({"FL2VA": True})
+        idx = s / "FL2VA" / "transformer" / "model.safetensors.index.json"
+        outside = self.root / "outside.safetensors"
+        outside.write_text("w")
+        for shard in ("../../../outside.safetensors", "/tmp/outside.safetensors",
+                      "../2.safetensors", "bad\\name.safetensors", 42):
+            with self.subTest(shard=shard):
+                idx.write_text(self.json.dumps({"weight_map": {"a": shard}}))
+                self.assertFalse(rg.snapshot_complete(s))
+        idx.write_bytes(b" " * (1024 * 1024 + 1))
+        self.assertFalse(rg.snapshot_complete(s))
+        idx.write_bytes(b"\xff")
+        self.assertFalse(rg.snapshot_complete(s))
 
     def test_the_same_answer_as_ckpt_fetch(self):
         cf = self.ckpt_fetch()
@@ -322,6 +359,69 @@ class WhatARevisionTakes(unittest.TestCase):
         import tempfile
         self.root = Path(tempfile.mkdtemp(prefix="registry-size-"))
         self.addCleanup(__import__("shutil").rmtree, self.root, True)
+
+    def test_weight_link_scope_rejects_external_blob_without_claiming_bytes(self):
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x"}})
+        snap = repo / "snapshots" / ("a" * 40)
+        link = snap / "w.safetensors"
+        outside = self.root / "foreign.safetensors"
+        outside.write_bytes(b"x")
+        link.unlink()
+        link.symlink_to(outside)
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(m["revisions"][0]["scan_complete"])
+        self.assertFalse(m["revisions"][0]["weight_link_scope_complete"])
+        self.assertFalse(m["revisions"][0]["complete"])
+        self.assertTrue(rg.snapshot_complete(snap), "presence alone still has its original meaning")
+
+    def test_outside_index_is_not_parsed_during_inventory(self):
+        repo = fake_repo(self.root, {"a" * 40: {
+            "model.safetensors.index.json": b'{"weight_map":{"a":"w.safetensors"}}',
+            "w.safetensors": b"x",
+        }})
+        idx = repo / "snapshots" / ("a" * 40) / "model.safetensors.index.json"
+        outside = self.root / "foreign.index.json"
+        outside.write_text('{"weight_map":{"a":"w.safetensors"}}')
+        idx.unlink()
+        idx.symlink_to(outside)
+        with patch.object(rg, "_index_shards", side_effect=AssertionError("external index read")):
+            (model,) = rg.scan_hf_cache(self.root)
+        self.assertFalse(model["revisions"][0]["weight_link_scope_complete"])
+        self.assertFalse(model["revisions"][0]["complete"])
+
+    def test_weight_link_scope_accepts_shared_store_through_repo_blob(self):
+        repo = fake_repo(self.root, {"a" * 40: {"w.safetensors": b"x"}})
+        blob = next((repo / "blobs").iterdir())
+        shared = self.root / "blobs" / "ab" / "digest"
+        shared.parent.mkdir(parents=True)
+        shared.write_bytes(b"x")
+        blob.unlink()
+        blob.symlink_to(shared)
+        (m,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(m["revisions"][0]["weight_link_scope_complete"])
+        self.assertTrue(m["revisions"][0]["complete"])
+
+    def test_weight_link_scope_accepts_whole_repository_relocation(self):
+        moved_hub = self.root / "other-disk"
+        moved_hub.mkdir()
+        moved = fake_repo(moved_hub, {"a" * 40: {"w.safetensors": b"x"}})
+        logical = self.root / moved.name
+        logical.symlink_to(moved, target_is_directory=True)
+        (model,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(model["revisions"][0]["weight_link_scope_complete"])
+        self.assertTrue(rg.weight_links_scoped(logical / "snapshots" / ("a" * 40)))
+
+    def test_index_named_nonstandard_shard_through_own_blob_is_scoped(self):
+        rev = "a" * 40
+        repo = fake_repo(self.root, {rev: {
+            "model.safetensors.index.json": b'{"weight_map":{"a":"shard.bin"}}',
+            "shard.bin": b"x",
+        }})
+        snap = repo / "snapshots" / rev
+        (model,) = rg.scan_hf_cache(self.root)
+        self.assertTrue(model["revisions"][0]["weight_link_scope_complete"])
+        self.assertTrue(model["revisions"][0]["complete"])
+        self.assertTrue(rg.weight_links_scoped(snap))
 
     def test_two_files_on_one_blob_take_it_once(self):
         import os
@@ -498,14 +598,14 @@ class WhatARevisionTakes(unittest.TestCase):
         repo = fake_repo(self.root, {"a" * 40: {"model.safetensors.index.json": b'{"weight_map":{"x":"w.safetensors"}}',
                                                 "w.safetensors": b"x"}})
         idx = repo / "snapshots" / ("a" * 40) / "model.safetensors.index.json"
-        original = Path.read_text
+        original = Path.open
 
         def denied(path, *args, **kwargs):
             if path == idx:
                 raise PermissionError("fixture")
             return original(path, *args, **kwargs)
 
-        with patch.object(Path, "read_text", denied):
+        with patch.object(Path, "open", denied):
             (m,) = rg.scan_hf_cache(self.root)
         self.assertFalse(m["snapshot_scan_complete"])
         self.assertFalse(m["revisions"][0]["complete"])

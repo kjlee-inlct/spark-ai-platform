@@ -1,5 +1,7 @@
 # P9 원 그룹 — P1~P4
 
+2027-01-01 [P1.5 실행 필요 잔여 이관](../P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md): P1.5의 실제 모델/cache/Engine/alias 실행은 P8.3 준비 후 승인된 P9.3, 전체 RC/EA/LG 단위·계약과 CPU/Fake는 P9.1/2 책임. 아래 원 P1 29 그룹/기존 572 총계에 신규 그룹을 더하지 않고 owner-qualified variant를 종료 시 정확히 대조한다. P1.5 source 제품 연결·필수 최소 시험은 이관하지 않는다. 실제 실행 NOT_RUN.
+
 [인덱스](TRANSFER-GROUP-INDEX.md). 계획 범위, 모두 NOT_RUN.
 
 ## P1 — 29 그룹

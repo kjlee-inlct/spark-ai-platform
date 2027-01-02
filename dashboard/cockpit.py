@@ -51,6 +51,10 @@ import agent_relay as ar
 import ocr_view
 import engine_metrics as em
 import engines as en
+from core.compatibility.native_source import (
+    bind_native, declared_native_inputs, load_native_source_provider, observe_native_serving,
+    observe_native_telemetry,
+)
 import lifecycle as lc
 import registry as rg
 import recipes as rp
@@ -377,10 +381,14 @@ CODE_FILES = ("cockpit.py", "recipes.py", "lifecycle.py", "registry.py",
 # oc-fit-limits.py and oc-merge-limits.py (the opencode limits), conformity.py (the release
 # installed, and the box against what its clone recommends), boxmem.py (the box's class and name),
 # lane_registry.py (which lanes are installed on demand, the cockpit's guard of their cards).
+# The native source adapter and its P1 contract dependencies are also imported
+# once by this process, through engines.py and the Recipe snapshot.
 # A change to one of them alone left the cockpit running the old code, and nothing said so (found
 # in review, 2026-10-17).
 REPO_CODE_FILES = ("lanes/engine-inputs.py", "clients/oc-fit-limits.py", "clients/oc-merge-limits.py",
-                   "clients/oc-permissions.py", "lanes/conformity.py", "lanes/boxmem.py", "lanes/lane_registry.py")
+                   "clients/oc-permissions.py", "lanes/conformity.py", "lanes/boxmem.py", "lanes/lane_registry.py",
+                   "core/compatibility/native_source.py", "core/contracts/engine.py",
+                   "core/contracts/identity.py", "core/contracts/recipe.py", "core/contracts/artifact_formats.py")
 
 
 def code_fingerprint() -> dict:
@@ -557,8 +565,19 @@ def engine_load(timeout: float = 3.0):
         return d
     rows = []
     for r in (d or {}).get("loads") or []:
-        running, waiting = int(r.get("num_running_reqs") or 0), int(r.get("num_waiting_reqs") or 0)
-        total, used = int(r.get("num_total_tokens") or 0), int(r.get("num_used_tokens") or 0)
+        # A missing or coerced count is not evidence that a serving engine is
+        # idle. The collector must see the failed read and clear stale health.
+        if (type(r) is not dict or type(r.get("num_running_reqs")) is not int
+                or type(r.get("num_waiting_reqs")) is not int
+                or r["num_running_reqs"] < 0 or r["num_waiting_reqs"] < 0):
+            raise ValueError("invalid SGLang request counts")
+        running, waiting = r["num_running_reqs"], r["num_waiting_reqs"]
+        if (type(r.get("num_total_tokens")) is not int
+                or type(r.get("num_used_tokens")) is not int
+                or r["num_total_tokens"] < 0
+                or not 0 <= r["num_used_tokens"] <= r["num_total_tokens"]):
+            raise ValueError("invalid SGLang token counts")
+        total, used = r["num_total_tokens"], r["num_used_tokens"]
         rows.append({"dp_rank": r.get("dp_rank", 0), "num_reqs": running + waiting,
                      "num_waiting_reqs": waiting, "num_tokens": total, "num_used_tokens": used,
                      "num_pending_tokens": total - used})
@@ -988,7 +1007,7 @@ KOLIBRI_CANNOT = {
 }
 
 
-def vllm_metrics_facts(text: str) -> dict:
+def vllm_metrics_facts(text: str, *, require_load: bool = False) -> dict:
     """What the cockpit reads off vLLM's /metrics: requests running and waiting, the share of
     the KV cache in use, and the cache's size in tokens (cache_config_info's label). And four
     counters for a prompt being computed (lc.prompt_progress): the tokens generated, which stand
@@ -997,20 +1016,42 @@ def vllm_metrics_facts(text: str) -> dict:
     say whether a jump of the prompts admitted is one request's."""
     out = {"running": 0, "waiting": 0, "usage": 0.0, "pool": 0, "spec_accepted": 0.0, "spec_drafts": 0.0,
            "gen": None, "queries": None, "finished": None, "preempted": None}
+    seen_load = set()
     for name, labels, value in _VLLM_GAUGE.findall(text or ""):
+        if name not in {"vllm:num_requests_running", "vllm:num_requests_waiting", "vllm:kv_cache_usage_perc",
+                        "vllm:cache_config_info", "vllm:spec_decode_num_accepted_tokens_total",
+                        "vllm:spec_decode_num_drafts_total", "vllm:generation_tokens_total",
+                        "vllm:prefix_cache_queries_total", "vllm:request_success_total",
+                        "vllm:num_preemptions_total"}:
+            continue
         try:
             v = float(value)
         except ValueError:
             continue
+        # A syntactically numeric Prometheus sample can overflow to infinity
+        # (1e309). Do not turn an invalid load reading into zero/available KV.
+        if not math.isfinite(v) or v < 0:
+            raise ValueError("invalid vLLM metric")
         if name == "vllm:num_requests_running":
+            if not v.is_integer():
+                raise ValueError("invalid vLLM request count")
             out["running"] += int(v)
+            seen_load.add("running")
         elif name == "vllm:num_requests_waiting":
+            if not v.is_integer():
+                raise ValueError("invalid vLLM request count")
             out["waiting"] += int(v)
+            seen_load.add("waiting")
         elif name == "vllm:kv_cache_usage_perc":
+            if v > 1:
+                raise ValueError("invalid vLLM KV usage")
             out["usage"] = v
+            seen_load.add("usage")
         elif name == "vllm:cache_config_info":
             m = re.search(r'kv_cache_size_tokens="(\d+)"', labels or "")
             out["pool"] = int(m.group(1)) if m else 0
+            if m:
+                seen_load.add("pool")
         # a drafter's counters (the Nemotron lane's LiLiCorr; Kolibri has none, both stay 0)
         elif name == "vllm:spec_decode_num_accepted_tokens_total":
             out["spec_accepted"] += v
@@ -1024,13 +1065,19 @@ def vllm_metrics_facts(text: str) -> dict:
             out["finished"] = (out["finished"] or 0.0) + v
         elif name == "vllm:num_preemptions_total":
             out["preempted"] = (out["preempted"] or 0.0) + v
+    if any(not math.isfinite(out[key]) for key in
+           ("spec_accepted", "spec_drafts", "gen", "queries", "finished", "preempted")
+           if out[key] is not None):
+        raise ValueError("invalid vLLM metric total")
+    if require_load and seen_load != {"running", "waiting", "usage", "pool"}:
+        raise ValueError("incomplete vLLM load metrics")
     return out
 
 
 def kolibri_load(timeout: float = 3.0):
     """The Kolibri lane's load in the /get_load shape the rest of the cockpit reads."""
     with urllib.request.urlopen(ENGINE_BASE + "/metrics", timeout=timeout) as r:
-        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"))
+        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"), require_load=True)
     used = int(f["usage"] * f["pool"])
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": f["pool"], "num_used_tokens": used, "num_pending_tokens": f["pool"] - used,
@@ -1240,7 +1287,7 @@ def spec_accept_len(accepted: float, drafts: float, now: float) -> float | None:
 def nemotron_load(timeout: float = 3.0):
     """The Nemotron lane's load in the /get_load shape, with its drafter's acceptance."""
     with urllib.request.urlopen(ENGINE_BASE + "/metrics", timeout=timeout) as r:
-        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"))
+        f = vllm_metrics_facts(r.read(2_000_000).decode("utf-8", "replace"), require_load=True)
     used = int(f["usage"] * f["pool"])
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": f["pool"], "num_used_tokens": used, "num_pending_tokens": f["pool"] - used,
@@ -1475,34 +1522,47 @@ def llamacpp_metrics_text(timeout: float) -> str:
         return r.read(2_000_000).decode("utf-8", "replace")
 
 
-def llamacpp_metrics_facts(text: str) -> dict:
+def llamacpp_metrics_facts(text: str, *, require_load: bool = False) -> dict:
     """What the cockpit reads off llama-server's /metrics: the requests it serves and defers, its draft's verification
     steps and the draft tokens it accepted, and the tokens it generated (each answer's, counted when it is done)."""
     out = {"running": 0, "waiting": 0, "spec_accepted": 0.0, "spec_drafts": 0.0, "gen": None}
+    seen_load = set()
     for name, _labels, value in _LLAMACPP_SAMPLE.findall(text or ""):
         try:
             v = float(value)
         except ValueError:
+            if require_load and name in ("llamacpp:requests_processing", "llamacpp:requests_deferred"):
+                raise ValueError("invalid llama.cpp load metric")
             continue
         if v != v or v in (float("inf"), float("-inf")):
+            if require_load and name in ("llamacpp:requests_processing", "llamacpp:requests_deferred"):
+                raise ValueError("invalid llama.cpp load metric")
             continue
         if name == "llamacpp:requests_processing":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid llama.cpp request count")
             out["running"] = int(v)
+            seen_load.add("running")
         elif name == "llamacpp:requests_deferred":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid llama.cpp request count")
             out["waiting"] = int(v)
+            seen_load.add("waiting")
         elif name == "llamacpp:spec_decode_num_accepted_tokens_total":
             out["spec_accepted"] = v
         elif name == "llamacpp:spec_decode_num_drafts_total":
             out["spec_drafts"] = v
         elif name == "llamacpp:tokens_predicted_total":
             out["gen"] = v
+    if require_load and seen_load != {"running", "waiting"}:
+        raise ValueError("incomplete llama.cpp load metrics")
     return out
 
 
 def llamacpp_load(timeout: float = 3.0):
     """A llama.cpp lane's load in the /get_load shape the rest of the cockpit reads, with its draft's acceptance. No
     pool and no prompt progress: llama-server publishes neither (no KV cache gauge, no count of the prompts admitted)."""
-    f = llamacpp_metrics_facts(llamacpp_metrics_text(timeout))
+    f = llamacpp_metrics_facts(llamacpp_metrics_text(timeout), require_load=True)
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": 0, "num_used_tokens": 0, "num_pending_tokens": 0,
              "accept_len": spec_accept_len(f["spec_accepted"], f["spec_drafts"], time.time()),
@@ -1608,7 +1668,7 @@ def tensorfold_metrics_text(timeout: float) -> str:
         return r.read(2_000_000).decode("utf-8", "replace")
 
 
-def tensorfold_metrics_facts(text: str) -> dict:
+def tensorfold_metrics_facts(text: str, *, require_load: bool = False) -> dict:
     """What the cockpit reads off TensorFold's /metrics: the requests it runs and holds, its draft's tokens kept and
     the decode rounds they were checked in (each round keeps those and one token of its own, so 1 + kept / rounds is the
     mean length a round accepts, as a vLLM lane's drafts give it), the tokens it generated, the prompt tokens it read and
@@ -1616,6 +1676,7 @@ def tensorfold_metrics_facts(text: str) -> dict:
     out = {"running": 0, "waiting": 0, "spec_accepted": 0.0, "spec_drafts": 0.0, "gen": None, "prompt": None,
            "cached": None, "lanes": None, "pool": None}
     counts = {"lanes": [], "pool": []}
+    seen_load = set()
     for name, labels, value in _TENSORFOLD_SAMPLE.findall(text or ""):
         # These two native gauges are counts, not approximate float telemetry.
         if name == "tensorfold:lanes" and not labels:
@@ -1627,13 +1688,23 @@ def tensorfold_metrics_facts(text: str) -> dict:
         try:
             v = float(value)
         except ValueError:
+            if require_load and name in ("tensorfold:requests_running", "tensorfold:requests_waiting"):
+                raise ValueError("invalid TensorFold load metric")
             continue
         if v != v or v in (float("inf"), float("-inf")):
+            if require_load and name in ("tensorfold:requests_running", "tensorfold:requests_waiting"):
+                raise ValueError("invalid TensorFold load metric")
             continue
         if name == "tensorfold:requests_running":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid TensorFold request count")
             out["running"] = int(v)
+            seen_load.add("running")
         elif name == "tensorfold:requests_waiting":
+            if require_load and (v < 0 or not v.is_integer()):
+                raise ValueError("invalid TensorFold request count")
             out["waiting"] = int(v)
+            seen_load.add("waiting")
         elif name == "tensorfold:spec_decode_num_accepted_tokens_total":
             out["spec_accepted"] = v
         elif name == "tensorfold:decode_rounds_total":
@@ -1648,13 +1719,15 @@ def tensorfold_metrics_facts(text: str) -> dict:
         if len(values) == 1 and values[0] is not None:
             if key != "lanes" or values[0] <= 4096:
                 out[key] = values[0]
+    if require_load and seen_load != {"running", "waiting"}:
+        raise ValueError("incomplete TensorFold load metrics")
     return out
 
 
 def tensorfold_load(timeout: float = 3.0):
     """A TensorFold lane's load in the /get_load shape the rest of the cockpit reads, with its draft's acceptance (the
     mean length a decode round accepts). No pool use and no prompt progress: TensorFold publishes neither in that shape."""
-    f = tensorfold_metrics_facts(tensorfold_metrics_text(timeout))
+    f = tensorfold_metrics_facts(tensorfold_metrics_text(timeout), require_load=True)
     accept = spec_accept_len(f["spec_accepted"], f["spec_drafts"], time.time())
     return [{"dp_rank": 0, "num_reqs": f["running"] + f["waiting"], "num_waiting_reqs": f["waiting"],
              "num_tokens": 0, "num_used_tokens": 0, "num_pending_tokens": 0,
@@ -2178,6 +2251,13 @@ def collect_engine_fast():
                 load = kolibri_load(timeout=3)
             except Exception:  # noqa: BLE001
                 load = None
+    # A successful HTTP response with no usable row is not a healthy idle
+    # engine. Preserve the prior liveness evidence only for a real load row.
+    if (type(load) is not list or not load or type(load[0]) is not dict
+            or type(load[0].get("num_reqs")) is not int
+            or type(load[0].get("num_waiting_reqs")) is not int
+            or load[0]["num_reqs"] < 0 or load[0]["num_waiting_reqs"] < 0):
+        load = None
     now = time.time()
     num_reqs, waiting = 0, 0
     try:
@@ -5240,7 +5320,15 @@ def served_snapshot(text: str, model: str, allow=None, rev: str | None = None):
         snap = repo_dir / "snapshots" / r
         if snap.is_dir():
             where = snap
+            # Check index links before snapshot_complete opens their JSON. An
+            # outside index is not a source of trusted shard declarations.
+            for idx in snap.rglob("*.safetensors.index.json"):
+                if rg.allowed(idx.relative_to(snap).as_posix(), allow) and idx.is_symlink() \
+                        and not rg._weight_link_scoped(idx, repo_dir):
+                    return "unknown", None
             if rg.snapshot_complete(snap, allow):
+                if not rg.weight_links_scoped(snap, allow):
+                    return "unknown", None
                 return "complete", snap
             state = "incomplete"
     return state, where
@@ -5423,6 +5511,11 @@ def engine_table() -> dict:
     try:
         ei = _engine_inputs()
     except Exception:  # noqa: BLE001
+        # The reader is an observation dependency. Keep the page's row shape
+        # and explicitly report unknown instead of omitting the pin verdict.
+        for row in table.values():
+            row["window"] = None
+            row["pinned"] = None
         return table
     hf = str(Path.home() / ".cache/huggingface")
     for unit, row in table.items():
@@ -5440,10 +5533,22 @@ def engine_table() -> dict:
         # a llama.cpp lane's, one request's: its -c, shared with -kvu, or split between its requests without it
         m = re.search(r"--(?:max-model-len|context-length) (\d+)", text)
         row["window"] = int(m.group(1)) if m else (tensorfold_window(text) if unit in TENSORFOLD_LANES else llamacpp_window(text))
+        images = []
         try:
-            row["pinned"] = en.runs_pin(unit, ei.inputs(str(path), str(CONFIG_DIR), hf, [], text=text)[1])
+            images = ei.inputs(str(path), str(CONFIG_DIR), hf, [], text=text)[1]
+            row["pinned"] = en.runs_pin(unit, images)
         except Exception:  # noqa: BLE001
             row["pinned"] = None
+        if row["pinned"] is True and row["pin"] in images:
+            descriptor = en.native_descriptor(unit)
+            if descriptor is not None:
+                # Source-backed image declaration, never a running generation.
+                row["contract_engine"] = {
+                    "family": descriptor.family, "adapter_version": descriptor.adapter_version,
+                    "platform": descriptor.platform, "backend_kind": descriptor.backend_kind.value,
+                    "backend_digest": descriptor.backend_digest,
+                    "engine_digest": descriptor.engine_digest, "scope": "declared_pin",
+                }
     return table
 
 
@@ -5598,6 +5703,7 @@ def sampler(period: float, collectors: dict):
         t0 = time.time()
         for name, fn in collectors.items():
             started = mono() if name == "gpu" else None
+            activation_before = autofit_activation() if name in ("engine_fast", "engine_metrics") else None
             try:
                 snap = fn()
             except Exception as e:  # noqa: BLE001 (isolation by design, as in guard)
@@ -5605,8 +5711,13 @@ def sampler(period: float, collectors: dict):
             if started is not None:
                 publish_gpu_sample(snap, started)
             else:
+                activation_after = (autofit_activation() if name in ("engine_fast", "engine_metrics")
+                                    else None)
+                sample = {"data": snap, "ts": time.time()}
+                if activation_before is not None and activation_before == activation_after:
+                    sample.update(activation=activation_before, mono_ns=time.monotonic_ns())
                 with STATE_LOCK:
-                    STATE[name] = {"data": snap, "ts": time.time()}
+                    STATE[name] = sample
         with EVENT:
             EVENT.notify_all()
         time.sleep(max(0.2, period - (time.time() - t0)))
@@ -5930,18 +6041,26 @@ def _read_once() -> dict:
         why.setdefault(rg.PIN_MODELS[var], []).append(f"{var} not found")
     files = {t: (rg.pinned_paths(texts.get(script, ""), prefix) if isinstance(prefix, str)
                  else rg.pinned_files(texts.get(script, ""), prefix)) for t, (script, prefix) in TARGET_FILES.items()}
+    declared = {t: rg.declared_file_pins(texts.get(script, ""),
+                 tuple(f"{prefix}{i}" for i in range(1, len(files[t]) + 1)) if isinstance(prefix, str) else prefix)
+                for t, (script, prefix) in TARGET_FILES.items()}
     for t, paths in files.items():
         # every file of a target pinned by its own variables found too (pinned_files leaves one not found out)
         named = TARGET_FILES[t][1]
-        if not (paths and rg.splits_whole(paths)) or (not isinstance(named, str) and len(paths) != len(named)):
-            said = f"{t}'s parts not all found in {TARGET_FILES[t][0]}"
+        if (not (paths and rg.splits_whole(paths))
+                or (not isinstance(named, str) and len(paths) != len(named))
+                or len(declared[t]) != len(paths)
+                or any(pin["path"] != path for pin, path in zip(declared[t], paths))):
+            said = f"{t}'s parts or declarations not all found in {TARGET_FILES[t][0]}"
             missed.append(said)
             why.setdefault(rg.PIN_MODELS[TARGET_PIN[t]], []).append(said)
             targets.add(t)
+            declared[t] = []
     if not rg.VIDEO_ALLOW_RE.search(texts.get("switch-model.sh", "")):
         missed.append("the video lane's patterns not found in switch-model.sh")
         targets.add("video")
-    return {"pins": pins, "texts": texts, "files": files, "missed": missed, "why": why, "targets": targets,
+    return {"pins": pins, "texts": texts, "files": files, "declared": declared,
+            "missed": missed, "why": why, "targets": targets,
             "pins_lost": bool(lost) or unread}
 
 
@@ -8466,6 +8585,9 @@ def repo_reloads(repo_id: str) -> list[str]:
 def hub_verdict(repo_id: str, snap: Path) -> dict:
     """registry.upstream_verdict of one cached revision against the Hub's file list for it, or {"error": why}: a
     revision the Hub no longer has, a gated or vanished repository, no network."""
+    if (type(repo_id) is not str or rp.REPO_RE.fullmatch(repo_id) is None
+            or rg.REV_RE.fullmatch(snap.name) is None):
+        return {"error": "the Hub source is not an immutable repository revision"}
     try:
         j = _get_json(f"https://huggingface.co/api/models/{repo_id}/revision/{snap.name}?blobs=true",
                       timeout=HUB_TIMEOUT_S)
@@ -8475,7 +8597,19 @@ def hub_verdict(repo_id: str, snap: Path) -> dict:
                           404: "the Hub no longer has this revision"}.get(e.code, f"the Hub answered {e.code}")}
     except Exception as e:  # noqa: BLE001
         return {"error": f"the Hub could not be asked: {str(e)[:80]}"}
-    return rg.upstream_verdict(snap, j.get("siblings") or [])
+    siblings = j.get("siblings") if isinstance(j, dict) else None
+    if not rg.hub_file_list_usable(siblings):
+        return {"error": "the Hub file list is incomplete or ambiguous"}
+    # A requested revision is not evidence that the response describes it.
+    if type(j.get("sha")) is not str or j["sha"] != snap.name:
+        return {"error": "the Hub returned another or unknown revision"}
+    listing = rg.hub_source_listing(repo_id, snap.name, siblings)
+    coverage = rg.snapshot_entry_coverage(snap, listing)
+    if not coverage["scan_complete"]:
+        return {"error": "the snapshot file listing is incomplete"}
+    return {**rg.upstream_verdict(snap, siblings),
+            "source_listing": listing,
+            "local_entry_coverage": coverage}
 
 
 def repo_delete_plan(cache: str, repo_id: str, hub: bool = True) -> dict:
@@ -9546,12 +9680,66 @@ def recipe_presence(recipe: dict, registry: dict) -> dict:
     result = rp.presence(recipe, registry)
     unknown = {m["repo_id"] for m in registry.get("models", [])
                if m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False
-               or any(r.get("scan_complete") is False for r in m.get("revisions", []))}
+               or any(r.get("scan_complete") is False or r.get("weight_link_scope_complete") is False
+                      for r in m.get("revisions", []))}
     for key in ("model", "drafter"):
         repo = recipe.get(key, {}).get("repo")
         if registry.get("cache_scan_incomplete") or repo in unknown:
             result[key] = None
     return result
+
+
+def recipe_lane_cache_presence(recipe: dict, registry: dict, invocation: str | None) -> dict:
+    """Observe this recipe's revisions only in caches the installed lane reads.
+
+    This is metadata from the existing Registry scan, not selected artifact
+    bytes or proof that the installed invocation serves this recipe.
+    """
+    result = {"scope": "installed_lane_caches", "caches": [], "model": None,
+              "drafter": None, "artifact_selection_complete": False,
+              "bytes_verified": False}
+    if invocation is None:
+        return result
+    selected = rg.cache_dirs([invocation]) or [str(Path.home() / ".cache/huggingface")]
+    result["caches"] = selected
+    observed = {os.path.realpath(cache) for cache in registry.get("caches", [])}
+    # A missing/failed Registry scan cannot establish absence in this lane.
+    if registry.get("cache_scan_incomplete") or not all(
+            os.path.realpath(cache) in observed for cache in selected):
+        return result
+    paths = {os.path.realpath(cache) for cache in selected}
+    scoped = {**registry, "models": [m for m in registry.get("models", [])
+                                     if os.path.realpath(m.get("cache", "")) in paths]}
+    state = recipe_presence(recipe, scoped)
+    result["model"], result["drafter"] = state["model"], state["drafter"]
+    return result
+
+
+def current_native_recipe_telemetry(data: dict) -> dict | None:
+    """Join existing sampler snapshots only to the uniquely observed Recipe."""
+    matched = [row for row in data.get("builtin", []) + data.get("custom", [])
+               if (row.get("native_served_observation") or {}).get("matched")]
+    if len(matched) != 1:
+        return None
+    row = matched[0]
+    source, serving = row.get("native_source_binding"), row["native_served_observation"]
+    activation = autofit_activation()
+    if (not activation or not source or source.get("lane") !=
+            {"qwen38-sglang.service": "27b", "qwen38-flash.service": "flash"}.get(activation[0])):
+        return None
+    with STATE_LOCK:
+        info = STATE.get("engine_info", {})
+        fast, metrics = STATE.get("engine_fast"), STATE.get("engine_metrics")
+    observed = (info.get("data") or {}).get("info")
+    if (info.get("ts", 0) > time.time() or time.time() - info.get("ts", 0) > 60
+            or (info.get("data") or {}).get("_autofit_activation") != activation
+            or not isinstance(observed, dict)
+            or observed.get("served_model_name") != serving.get("served_alias")
+            or observed.get("model_path") != source["model"]["repo"]
+            or observed.get("revision") != source["model"]["revision"]):
+        return None
+    result = observe_native_telemetry(activation, fast, metrics, time.monotonic_ns())
+    return result if activation == autofit_activation() else None
 
 
 def recipes_snapshot(max_age: float = 60.0) -> dict:
@@ -9560,42 +9748,96 @@ def recipes_snapshot(max_age: float = 60.0) -> dict:
     invocation drifts from it. Read-only; cached briefly."""
     with RECIPES_LOCK:
         if RECIPES_CACHE["data"] and time.time() - RECIPES_CACHE["ts"] < max_age:
-            return RECIPES_CACHE["data"]
+            cached = RECIPES_CACHE["data"]
+            return {**cached, "native_telemetry": current_native_recipe_telemetry(cached)}
         assigns = rp.parse_assignments((REPO_DIR / "install.sh").read_text())
         templates = rp.load_templates(REPO_DIR)
-        installed = {}
+        installed, installed_texts = {}, {}
         for lane, path in INSTALLED_INVOCATION.items():
             try:
-                installed[lane] = rp.profile_from_text(path.read_text())
+                installed_texts[lane] = path.read_text()
+                installed[lane] = rp.profile_from_text(installed_texts[lane])
             except OSError:
                 installed[lane] = None
+        local_inputs = {lane: rp.invocation_local_inputs(source)
+                        for lane, source in installed_texts.items()}
         reg = registry_snapshot()
 
+        # Derive built-ins from the unit template this box actually selects.
+        mode = rp.context_mode_of(installed.get("27b"))
+        if mode == "native" and box_info().get("cls") == "64":
+            mode = "64"
+        native_builtins = rp.builtins(assigns, templates, mode)
+        valid_builtins = tuple(rec for rec in native_builtins if not rp.validate(rec))
+        provider = load_native_source_provider(valid_builtins)
+        # Reuse the 30 s engine read only for its current ready activation. A
+        # Recipe ID, installed launcher, or stale engine response alone cannot
+        # establish which alias is serving. No extra engine request is made.
+        activation = autofit_activation()
+        lane_for_unit = {"qwen38-sglang.service": "27b", "qwen38-flash.service": "flash"}
+        observed_lane = lane_for_unit.get(activation[0]) if activation else None
+        with STATE_LOCK:
+            sample = STATE.get("engine_info", {})
+            sample_data = sample.get("data") or {}
+            observed = (sample_data.get("info")
+                        if observed_lane and time.time() - sample.get("ts", 0) <= 60
+                        and sample_data.get("_autofit_activation") == activation else None)
+        if activation != autofit_activation():
+            observed = None
+
         def enrich(rec):
+            # Built-ins come from the installer/template too; malformed values are
+            # displayed as errors, never exposed as an invalid JSON number.
+            if rec["builtin"]:
+                errors = rp.validate(rec)
+                if errors:
+                    return {"recipe": {"id": rec["id"], "lane": rec["lane"], "builtin": True},
+                            "errors": errors, "presence": None, "drift": None, "installed": False}
             inst = installed.get(rec["lane"])
-            return {"recipe": rec, "presence": recipe_presence(rec, reg),
+            if rec["builtin"]:
+                source = provider.value.resolve(rec["id"]) if provider.value is not None else None
+            else:
+                source = bind_native(rec)
+            served = (observe_native_serving(source.value, inst,
+                      rp.served_alias_from_text(installed_texts.get(rec["lane"], "")), observed)
+                      if source and source.value is not None and rec["lane"] == observed_lane else None)
+            return {"recipe": rec, "native_decimal_options": rp.contract_decimal_options(rec),
+                    "native_source_binding": (source.value.public() if source and source.value is not None else None),
+                    "native_invocation_inputs": (declared_native_inputs(
+                        source.value, inst, local_inputs.get(rec["lane"]))
+                        if source and source.value is not None else None),
+                    "native_served_observation": served,
+                    "declared_component_sources": rp.declared_component_sources(rec),
+                    "presence": recipe_presence(rec, reg),
+                    "lane_cache_presence": recipe_lane_cache_presence(
+                        rec, reg, installed_texts.get(rec["lane"])),
                     "drift": rp.drift(rec, inst) if inst else None,
                     "installed": bool(inst) and inst["model"].get("revision") == rec["model"]["revision"]
                     and inst["model"].get("repo") == rec["model"]["repo"]}
 
-        # derive the 27B recipes from the unit template this box actually runs: on a 64 GB DGX
-        # Spark the native window is the unit sized for it
-        mode = rp.context_mode_of(installed.get("27b"))
-        if mode == "native" and box_info().get("cls") == "64":
-            mode = "64"
-        builtin = [enrich(r) for r in rp.builtins(assigns, templates, mode)]
+        builtin = [enrich(r) for r in native_builtins]
         custom = []
         for item in rp.load_custom(CONFIG_DIR / "recipes"):
             row = {"file": item["file"], "errors": item["errors"]}
             if item["recipe"] and not item["errors"]:
                 row.update(enrich(item["recipe"]))
             else:
-                row["recipe"] = item["recipe"]
+                # An invalid file may contain 1e309 (parsed as infinity) or a
+                # malformed structure. The file and errors are enough for the UI.
+                row["recipe"] = None
             custom.append(row)
+        matched = [row for row in builtin + custom
+                   if (row.get("native_served_observation") or {}).get("matched")]
+        if len(matched) != 1:
+            # A duplicate custom Recipe describing the same installation
+            # cannot acquire the alias by ordering or ID coincidence.
+            for row in matched:
+                row["native_served_observation"].update(matched=False, served_alias=None)
         data = {"builtin": builtin, "custom": custom, "installed": installed,
-                "custom_dir": str(CONFIG_DIR / "recipes"), "ts": time.time()}
+                "custom_dir": str(CONFIG_DIR / "recipes"),
+                "ts": time.time()}
         RECIPES_CACHE.update(ts=time.time(), data=data)
-        return data
+        return {**data, "native_telemetry": current_native_recipe_telemetry(data)}
 
 
 REGISTRY_CACHE: dict = {"ts": 0.0, "data": None}
@@ -9640,6 +9882,92 @@ def video_variant():
     return m.group(1) if m else None
 
 
+def observe_target_declared_bytes(target: str, cache: str) -> dict:
+    """Explicit read-only verification of installer pins for one selected cache.
+
+    This may stream large weights and is intentionally separate from the
+    cached Registry/Library request. A matching subset cannot certify the
+    whole native Recipe, its owner, or a future Load.
+    """
+    unknown = {"scope": "declared_only", "all_declared_match": False, "files": []}
+    if target not in TARGET_FILES or cache not in lane_caches(include_unknown=True):
+        return unknown
+    read = read_pins()
+    if read["missed"] or target in read["targets"]:
+        return unknown
+    expected = read["declared"].get(target, [])
+    repo = rg.PIN_MODELS[TARGET_PIN[target]]
+    rev = read["pins"].get(TARGET_PIN[target])
+    if not rev or not expected or len(expected) != len(read["files"].get(target, [])):
+        return unknown
+    snap = Path(cache) / "hub" / ("models--" + repo.replace("/", "--")) / "snapshots" / rev
+    return rg.observe_declared_bytes(snap, expected)
+
+
+def _hub_revision_json(repo: str, revision: str) -> dict:
+    """Bounded metadata fetch for an explicit revision byte audit only."""
+    req = urllib.request.Request(
+        f"https://huggingface.co/api/models/{repo}/revision/{revision}?blobs=true",
+        headers={"User-Agent": "alzeo-cockpit/" + VERSION, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=HUB_TIMEOUT_S) as response:
+        raw = response.read(16 * 1024 * 1024 + 1)
+    if len(raw) > 16 * 1024 * 1024:
+        raise ValueError("Hub revision response exceeds audit limit")
+
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate Hub metadata key")
+            obj[key] = value
+        return obj
+
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def observe_native_recipe_revisions(recipe_id: str, cache: str) -> dict:
+    """Explicit native Recipe repo byte audit; no automatic scan or alias authority.
+
+    Every model/DFLASH repo declared by the native Recipe is checked against
+    an exact Hub revision response and one local cache. A whole repository is
+    a conservative scope, not the Recipe's selected artifact manifest.
+    """
+    result = {"scope": "native_recipe_revisions", "all_source_files_match": False,
+              "artifact_selection_complete": False, "bytes_verified": False, "components": []}
+    if (type(recipe_id) is not str or recipe_id not in rp.BUILTIN_IDS
+            or type(cache) is not str or cache not in lane_caches(include_unknown=True)):
+        return result
+    try:
+        assigns = rp.parse_assignments((REPO_DIR / "install.sh").read_text())
+        recipe = rp.builtin(recipe_id, assigns, rp.load_templates(REPO_DIR))
+        if rp.validate(recipe):
+            return result
+        components = rp.declared_component_sources(recipe)["components"]
+        selected = []
+        # Validate every component's source response before opening any weight.
+        for component in components:
+            repo, revision = component["repo"], component["revision"]
+            snap = Path(cache) / "hub" / ("models--" + repo.replace("/", "--")) / "snapshots" / revision
+            raw = _hub_revision_json(repo, revision)
+            if (type(raw) is not dict or raw.get("sha") != revision
+                    or not rg.hub_file_list_usable(raw.get("siblings"))):
+                return result
+            listing = rg.hub_source_listing(repo, revision, raw["siblings"])
+            if rg.hub_revision_preflight(snap, listing) is None:
+                return result
+            selected.append((component, snap, listing))
+        for component, snap, listing in selected:
+            read = rg.verify_hub_revision_bytes(snap, listing)
+            result["components"].append({"role": component["scope"], "repo": component["repo"],
+                                         "revision": component["revision"],
+                                         "source_listing": listing, **read})
+    except (OSError, ValueError, KeyError, TypeError, urllib.error.URLError, TimeoutError):
+        return result
+    result["all_source_files_match"] = (len(result["components"]) == len(components)
+                                        and all(c["all_source_files_match"] for c in result["components"]))
+    return result
+
+
 def registry_snapshot(max_age: float = 300.0) -> dict:
     """Local registry, cached; the scan is metadata-only but not free."""
     with REGISTRY_LOCK:
@@ -9663,9 +9991,10 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                 cache_scan_incomplete = True
                 partial.append(f"cache scan incomplete: {d}")
         for m in models:
-            if m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False:
+            if (m.get("blob_scan_complete") is False or m.get("snapshot_scan_complete") is False
+                    or any(r.get("weight_link_scope_complete") is False for r in m.get("revisions", []))):
                 unknown_repos.add(m["repo_id"])
-                partial.append(f"cache observation incomplete: {m['repo_id']}")
+                partial.append(f"cache observation or weight link scope incomplete: {m['repo_id']}")
         # What the models view's delete would free for each stray revision, or why it keeps
         # it (an installed unit or launcher names it, or a ref does): job_delete_strays acts
         # on exactly this, scanned again.
@@ -9748,11 +10077,13 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
             allow = rg.video_allow(switch_text, variant or "fl2va") if t == "video" else (
                 rg.image_h3_allow(read["texts"].get("lanes/install-image-h3.sh", "")) if t == "image-h3" else None)
             files = read["files"].get(t)
+            expected = read.get("declared", {}).get(t, [])
             dvar = TARGET_DRAFT_PIN.get(t)
             if not rev or (dvar and not pins.get(dvar)) or t in read["targets"]:
                 # its pin, its draft's, the parts its installer pins or the video lane's patterns, not read: not
                 # "absent", which offers a Download of what may be on the disk
                 targets.append({"target": t, "repo": repo, "rev": rev, "state": "unknown",
+                                "declared_artifacts": expected, "bytes_verified": False,
                                 "installed": target_unit(t).exists()})
                 continue
             state = ckpt_state(t, repo, rev, files or allow, files)
@@ -9771,6 +10102,7 @@ def registry_snapshot(max_age: float = 300.0) -> dict:
                 elif not (t == "image-h3" and dstate == "complete"):
                     state = state if state == dstate or (files is not None and state == "absent") else "incomplete"
             targets.append({"target": t, "repo": repo, "rev": rev, "state": state,
+                            "declared_artifacts": expected, "bytes_verified": False,
                             "installed": target_unit(t).exists()})
         data = {"pins": pins, "managed_repos": sorted(set(rg.PIN_MODELS.values())), "caches": caches,
                 "targets": targets,

@@ -3,6 +3,7 @@
 import copy
 import json
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -118,6 +119,35 @@ class RecipeSchemaTests(unittest.TestCase):
             data = fixture()
             data["body"]["settings"]["port"] = bad
             self.reject(data, "INTEGER_RANGE")
+
+    def test_caller_bounded_decimal_option_preserves_native_fraction(self):
+        from core.contracts.identity import parse_recipe, recipe_digest
+
+        rule = ValueRule("decimal", decimal_minimum="0.3", decimal_maximum="0.95")
+        policy = replace(POLICY, options=POLICY.options + (("vllm", "--mem-fraction-static", rule),))
+        extensions = ExtensionValidators((("vllm", 1, lambda body: True),))
+        data = fixture()
+        option = {"kind": "option", "name": "--mem-fraction-static", "value": "0.85"}
+        data["body"]["settings"]["argv"].append(option)
+        first = self.validate(data, policy, extensions)
+        self.assertEqual(first.status, ResultStatus.OK)
+        self.assertEqual(first.value.body.fields["settings"]["argv"][-1]["value"], "0.85")
+        digest = recipe_digest(first.value.body)
+        self.assertEqual(parse_recipe(encode(data), policy, extensions).value.digest, digest)
+        option["value"] = "0.86"
+        second = self.validate(data, policy, extensions)
+        self.assertEqual(second.status, ResultStatus.OK)
+        self.assertNotEqual(digest, recipe_digest(second.value.body))
+        for bad in ("0.850", "0.0", "1e0", "NaN", "0.85 ", "-0.85", True):
+            option["value"] = bad
+            self.reject(data, "DECIMAL_FORMAT", policy=policy, extensions=extensions)
+        option["value"] = 0.85
+        self.reject(data, "NON_INTEGER_NUMBER", policy=policy, extensions=extensions)
+        for bad in ("0.29", "0.96"):
+            option["value"] = bad
+            self.reject(data, "DECIMAL_RANGE", policy=policy, extensions=extensions)
+        with self.assertRaises(ValueError):
+            ValueRule("decimal", decimal_minimum="0.95", decimal_maximum="0.3")
 
     def test_native_default_distinct_no_fallback(self):
         # Generic schema checks; engine-specific acceptance belongs to P1.2.

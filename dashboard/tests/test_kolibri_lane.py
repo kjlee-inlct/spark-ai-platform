@@ -17,6 +17,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve()
 DASH = HERE.parents[1]
@@ -119,6 +120,60 @@ class ItsMetrics(Base):
         # "1e" passes the gauge's pattern and not float(): the case the try is for ("NaNx" never
         # reached it, review of 2026-10-14)
         self.assertEqual(self.ck.vllm_metrics_facts('vllm:num_requests_running{engine="0"} 1e\n')["running"], 0)
+
+    def test_invalid_load_samples_do_not_claim_free_kv_or_requests(self):
+        samples = (
+            'vllm:num_requests_running{engine="0"} 1e309\n',
+            'vllm:num_requests_waiting{engine="0"} 1.5\n',
+            'vllm:kv_cache_usage_perc{engine="0"} 1e309\n',
+            'vllm:kv_cache_usage_perc{engine="0"} 1.25\n',
+            'vllm:num_requests_running{engine="0"} -1\n',
+            'vllm:spec_decode_num_drafts_total{engine="0"} 1e308\n'
+            'vllm:spec_decode_num_drafts_total{engine="1"} 1e308\n',
+        )
+        for sample in samples:
+            with self.subTest(sample=sample), self.assertRaises(ValueError):
+                self.ck.vllm_metrics_facts(sample)
+        # Unrelated signed engine telemetry does not invalidate the load page.
+        self.assertEqual(self.ck.vllm_metrics_facts('vllm:unrelated_value -1\n')["running"], 0)
+
+    def test_actual_metrics_load_rejects_an_overflowing_usage(self):
+        previous = Engine.metrics
+        Engine.metrics = METRICS + '\nvllm:kv_cache_usage_perc{engine="0"} 1e309\n'
+        try:
+            with self.assertRaises(ValueError):
+                self.ck.kolibri_load()
+            self.serving()
+            with mock.patch.object(self.ck, "mem_available_gib", return_value=None):
+                out = self.ck.collect_engine_fast()
+            self.assertIsNone(out["load"])
+            self.assertFalse(out["healthy"])
+        finally:
+            self.serving(None)
+            Engine.metrics = previous
+
+    def test_load_requires_each_native_gauge_before_claiming_zero(self):
+        complete = (
+            'vllm:num_requests_running{engine="0"} 0.0\n',
+            'vllm:num_requests_waiting{engine="0"} 0.0\n',
+            'vllm:kv_cache_usage_perc{engine="0"} 0.0\n',
+            'vllm:cache_config_info{kv_cache_size_tokens="1949253"} 1.0\n',
+        )
+        previous = Engine.metrics
+        try:
+            Engine.metrics = "".join(complete)
+            self.assertEqual(self.ck.kolibri_load()[0]["num_tokens"], 1949253)
+            for missing in range(len(complete)):
+                with self.subTest(missing=missing):
+                    Engine.metrics = "".join(line for i, line in enumerate(complete) if i != missing)
+                    with self.assertRaises(ValueError):
+                        self.ck.kolibri_load()
+                    with self.assertRaises(ValueError):
+                        self.ck.nemotron_load()
+            # Native parser remains usable for partial panel/counter reads.
+            self.assertEqual(self.ck.vllm_metrics_facts(complete[0])["running"], 0)
+        finally:
+            Engine.metrics = previous
 
     def test_the_load_takes_the_shape_the_page_reads(self):
         rows = self.ck.kolibri_load()

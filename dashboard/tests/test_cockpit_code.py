@@ -104,6 +104,11 @@ class Fingerprint(unittest.TestCase):
         # every watched name exists in the shipped tree, or the check is noise
         for name in self.ck.CODE_FILES:
             self.assertTrue((DASH / name).exists(), name)
+        for name in ("core/compatibility/native_source.py", "core/contracts/engine.py",
+                     "core/contracts/identity.py", "core/contracts/recipe.py",
+                     "core/contracts/artifact_formats.py"):
+            self.assertIn(name, self.ck.REPO_CODE_FILES)
+            self.assertNotEqual(fp[name], "missing")
 
     def test_it_watches_each_module_of_its_own_it_imports(self):
         # engine_metrics.py was imported and not watched: a change to it alone left the old code running, and
@@ -113,6 +118,63 @@ class Fingerprint(unittest.TestCase):
         self.assertTrue({"lifecycle", "registry", "recipes", "engines"} <= own, own)
         for m in sorted(own):
             self.assertIn(f"{m}.py", self.ck.CODE_FILES, m)
+
+    def test_engine_table_refuses_another_repository_with_the_same_digest(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        with tempfile.TemporaryDirectory(prefix="engine-pin-") as directory:
+            unit = Path(directory) / "qwen38-sglang.service"
+            unit.write_text("ExecStart=/usr/bin/docker run elsewhere/sglang@sha256:" +
+                            self.ck.en.ENGINES[unit.name]["pin"].split("@sha256:", 1)[1] + "\\n")
+            wrong = "elsewhere/sglang@sha256:" + self.ck.en.ENGINES[unit.name]["pin"].split("@sha256:", 1)[1]
+            reader = SimpleNamespace(inputs=lambda *args, **kwargs: ([], [wrong], []))
+            with (mock.patch.object(self.ck, "UNIT_DIR", Path(directory)),
+                  mock.patch.object(self.ck, "_engine_inputs", return_value=reader)):
+                row = self.ck.engine_table()[unit.name]
+        self.assertIs(row["pinned"], False)
+        self.assertNotIn("contract_engine", row)
+
+    def test_installed_native_pin_reaches_the_typed_engine_projection(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        with tempfile.TemporaryDirectory(prefix="engine-contract-") as directory:
+            unit = Path(directory) / "qwen38-sglang.service"
+            pin = self.ck.en.ENGINES[unit.name]["pin"]
+            unit.write_text("ExecStart=/usr/bin/docker run " + pin + " --context-length 262144\n")
+            reader = SimpleNamespace(inputs=lambda *args, **kwargs: ([], [pin], []))
+            with (mock.patch.object(self.ck, "UNIT_DIR", Path(directory)),
+                  mock.patch.object(self.ck, "_engine_inputs", return_value=reader)):
+                row = self.ck.collect_engine_table()["table"][unit.name]
+        self.assertIs(row["pinned"], True)
+        declared = row["contract_engine"]
+        self.assertEqual((declared["scope"], declared["family"], declared["backend_kind"]),
+                         ("declared_pin", "sglang", "image"))
+        self.assertEqual(declared["backend_digest"], pin.split("@", 1)[1])
+        self.assertTrue(declared["engine_digest"].startswith("sha256:"))
+
+    def test_moving_tag_keeps_native_compatibility_without_a_digest_projection(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        with tempfile.TemporaryDirectory(prefix="engine-tag-") as directory:
+            unit = Path(directory) / "qwen38-sglang.service"
+            tag = self.ck.en.ENGINES[unit.name]["tag"]
+            unit.write_text("ExecStart=/usr/bin/docker run " + tag + "\n")
+            reader = SimpleNamespace(inputs=lambda *args, **kwargs: ([], [tag], []))
+            with (mock.patch.object(self.ck, "UNIT_DIR", Path(directory)),
+                  mock.patch.object(self.ck, "_engine_inputs", return_value=reader)):
+                row = self.ck.engine_table()[unit.name]
+        self.assertIs(row["pinned"], True)  # original native compatibility
+        self.assertNotIn("contract_engine", row)  # actual resolved image digest is unknown
+
+    def test_engine_table_keeps_unknown_rows_when_input_reader_fails(self):
+        from unittest import mock
+        with mock.patch.object(self.ck, "_engine_inputs", side_effect=OSError("unavailable")):
+            table = self.ck.collect_engine_table()["table"]
+        self.assertEqual(set(table), set(self.ck.en.page_table()))
+        for row in table.values():
+            self.assertIsNone(row["pinned"])
+            self.assertIsNone(row["window"])
+        self.assertEqual(table["qwen38-sglang.service"]["label"], "SGLang 1.0.0")
 
     def test_the_page_gets_each_lanes_engine_from_its_collector(self):
         # the page names each lane's engine from engine_table, read every 30 s (the config's copy, read

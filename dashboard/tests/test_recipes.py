@@ -60,6 +60,33 @@ class ParseAssignments(unittest.TestCase):
 
 
 class ProfileFromText(unittest.TestCase):
+    def test_native_local_inputs_keep_local_and_generated_paths_distinct(self):
+        stock = rc.invocation_local_inputs(TEMPLATES[rc.LANE_TEMPLATE["27b"]])
+        self.assertEqual([(x["role"], x["selection"]) for x in stock],
+                         [("chat_template", "explicit"), ("engine_config", "explicit")])
+        flash = rc.invocation_local_inputs(TEMPLATES[rc.LANE_TEMPLATE["flash"]])
+        self.assertEqual([(x["role"], x["selection"]) for x in flash],
+                         [("ple_output", "derived"), ("chat_template", "explicit"),
+                          ("engine_config", "explicit")])
+        dynamic = rc.invocation_local_inputs(
+            "TIER+=(--speculative-token-map /out/token-map-64.pt)\n"
+            "    --chat-template /out/flash.jinja\n")
+        self.assertEqual(dynamic[0], {"role": "token_map", "path": "/out/token-map-64.pt",
+                                      "selection": "conditional"})
+        for text in ("--chat-template /out/x --chat-template /out/y",
+                     "--config /out/../secret", "--config /tmp/a//b",
+                     "--chat-template /out/x --chat-template /out/x"):
+            with self.subTest(text=text):
+                self.assertIsNone(rc.invocation_local_inputs(text))
+
+    def test_installed_served_alias_is_explicit_and_unique(self):
+        self.assertEqual(rc.served_alias_from_text(
+            "# --served-model-name example\n--served-model-name actual-alias \\\n"), "actual-alias")
+        self.assertIsNone(rc.served_alias_from_text("# --served-model-name example\n"))
+        self.assertIsNone(rc.served_alias_from_text(
+            "--served-model-name first --served-model-name second"))
+        self.assertIsNone(rc.served_alias_from_text("--served-model-name-other false"))
+
     def test_flash_template(self):
         # The launcher carries placeholders for the tier, the checkpoint's own
         # flag pair and two numbers, so the raw template profiles as strings
@@ -280,6 +307,46 @@ class Validate(unittest.TestCase):
         self.check(lambda r: r.update(env={"lower": "1"}), "NAME must be")
         self.check(lambda r: r.update(env={"X": "a b"}), "without whitespace")
         self.check(lambda r: r.update(env="X=1"), "env:")
+
+    def test_source_identifiers_require_whole_safe_segments(self):
+        for bad in ("a/..", "a/.", "a/b\n", "a/한글", "a/b/other"):
+            self.check(lambda r: r["model"].update(repo=bad), "model.repo")
+            self.check(lambda r: r["drafter"].update(
+                algorithm="DFLASH", repo=bad, revision="a" * 40), "drafter.repo")
+        for bad in ("a" * 40 + "\n", "a" * 39, "main"):
+            self.check(lambda r: r["model"].update(revision=bad), "model.revision")
+            self.check(lambda r: r["drafter"].update(
+                algorithm="DFLASH", repo="a/b", revision=bad), "drafter.revision")
+        self.check(lambda r: r.update(id="custom\n"), "id:")
+        self.check(lambda r: r["engine"].update(image="img:tag\n"), "engine.image")
+        self.check(lambda r: r.update(env={"KEY\n": "value"}), "NAME must be")
+
+    def test_numeric_flags_reject_fractional_integer_and_nonfinite_float(self):
+        for bad in (262144.5, True, "262144"):
+            self.check(lambda r: r["serve"].update(context_length=bad),
+                       "serve.context_length: integer expected")
+        for bad in (float("nan"), float("inf"), -float("inf")):
+            self.check(lambda r: r["serve"].update(mem_fraction=bad),
+                       "serve.mem_fraction: finite number expected")
+        self.assertEqual(rc.validate(good()), [])
+        for rid in rc.BUILTIN_IDS:
+            self.assertEqual(rc.validate(rc.builtin(rid, ASSIGNS, TEMPLATES)), [], rid)
+
+    def test_native_fraction_is_exported_as_a_roundtrip_decimal_not_an_integer_scale(self):
+        for value in (0.3, 0.81, 0.95):
+            recipe = good()
+            recipe["serve"]["mem_fraction"] = value
+            self.assertEqual(rc.validate(recipe), [])
+            text = rc.contract_decimal_options(recipe)["--mem-fraction-static"]
+            self.assertEqual(text, repr(value))
+            self.assertEqual(float(text), value)
+        recipe["serve"]["mem_fraction"] = float("nan")
+        self.assertEqual(rc.contract_decimal_options(recipe), {})
+
+    def test_drafter_integer_flags_reject_boolean(self):
+        for key in ("steps", "draft_tokens"):
+            self.check(lambda r: r["drafter"].update({key: True}),
+                       f"drafter.{key}: integer 1 to 16")
 
     def test_not_a_dict(self):
         self.assertEqual(rc.validate([]), ["recipe must be an object"])
@@ -506,7 +573,65 @@ class Presence(unittest.TestCase):
         self.assertIsNone(rc.presence(r, self.REG)["model"])
 
 
+    def test_multiple_cache_rows_do_not_depend_on_scan_order(self):
+        r = good()
+        repo, rev = r["model"]["repo"], r["model"]["revision"]
+        incomplete = {"repo_id": repo, "cache": "cache-a",
+                      "revisions": [{"rev": rev, "complete": False}]}
+        complete = {"repo_id": repo, "cache": "cache-b",
+                    "revisions": [{"rev": rev, "complete": True}]}
+        unknown = {"repo_id": repo, "cache": "cache-c", "revisions": [{"rev": rev}]}
+        for rows in ((incomplete, complete), (complete, incomplete),
+                     (unknown, incomplete), (incomplete, unknown)):
+            with self.subTest(rows=rows):
+                result = rc.presence(r, {"images": [], "models": list(rows)})
+                self.assertIs(result["model"], complete in rows)
+
+
 class LoadCustom(unittest.TestCase):
+    def test_unreadable_utf8_deep_and_oversize_files_are_isolated(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "invalid-utf8.json").write_bytes(b"\xff")
+            (p / "deep.json").write_text("[" * 2000 + "0" + "]" * 2000)
+            (p / "oversize.json").write_bytes(b" " * (rc.MAX_CUSTOM_BYTES + 1))
+            valid = good()
+            valid["validation"] = {"note": 'an escaped " quote ' + "{" * 70}
+            (p / "good.json").write_text(json.dumps(valid))
+            items = {item["file"]: item for item in rc.load_custom(p)}
+            for name in ("invalid-utf8.json", "deep.json", "oversize.json"):
+                self.assertIsNone(items[name]["recipe"], name)
+                self.assertIn("unreadable JSON", items[name]["errors"][0])
+            self.assertEqual(items["good.json"]["errors"], [])
+
+    def test_duplicate_keys_and_nonfinite_numbers_are_unreadable(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "duplicate.json").write_text('{"id":"first","id":"second"}')
+            (p / "nested.json").write_text('{"serve":{"mem_fraction":0.50,"mem_fraction":0.85}}')
+            (p / "nan.json").write_text('{"serve":{"mem_fraction":NaN}}')
+            (p / "infinity.json").write_text('{"serve":{"mem_fraction":Infinity}}')
+            native = good()
+            native["serve"]["mem_fraction"] = 0.85
+            (p / "valid-float.json").write_text(json.dumps(native))
+            items = {item["file"]: item for item in rc.load_custom(p)}
+            for filename in ("duplicate.json", "nested.json", "nan.json", "infinity.json"):
+                self.assertIsNone(items[filename]["recipe"], filename)
+                self.assertIn("unreadable JSON", items[filename]["errors"][0])
+            self.assertEqual(items["valid-float.json"]["errors"], [])
+            self.assertEqual(items["valid-float.json"]["recipe"]["serve"]["mem_fraction"], 0.85)
+
+    def test_finite_json_exponent_and_wrong_integer_flag_are_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "overflow.json").write_text(json.dumps(good()).replace(
+                '"mem_fraction": 0.81', '"mem_fraction": 1e309'))
+            (p / "fractional-int.json").write_text(json.dumps(good()).replace(
+                '"context_length": 262144', '"context_length": 262144.5'))
+            items = {item["file"]: item for item in rc.load_custom(p)}
+            self.assertIn("finite number expected", items["overflow.json"]["errors"][0])
+            self.assertIn("integer expected", items["fractional-int.json"]["errors"][0])
+
     def test_directory(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)

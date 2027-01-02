@@ -4,12 +4,17 @@ caches the lanes read (whole for what the lane serves, begun, or absent) and whe
 is installed; and the action that fetches it, switch-model.sh <target> --fetch, which changes
 nothing else. The target list is the switch's own."""
 import importlib.util
+import hashlib
+import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'tests'))
 from layout import mirror, mkfile, where  # noqa: E402  (v1.64.2: each file in its role's folder)
 
@@ -80,6 +85,100 @@ class Fetch(unittest.TestCase):
     def test_every_switch_target_is_listed_once(self):
         self.assertEqual(sorted(self.targets()), sorted(self.cp.ACTIONS["switch"]["params"]["target"]))
 
+    def test_transcribe_declares_expected_bytes_without_claiming_verified_artifacts(self):
+        row = self.targets()["transcribe"]
+        declared = self.cp._read_once()["declared"]["transcribe"]
+        self.assertEqual(row["declared_artifacts"], declared)
+        self.assertEqual(len(declared), 2)
+        self.assertIs(row["bytes_verified"], False)
+
+    def test_explicit_target_byte_observation_does_not_promote_registry_state(self):
+        target = "transcribe"
+        rev = self.pins[self.cp.TARGET_PIN[target]]
+        repo = self.cp.rg.PIN_MODELS[self.cp.TARGET_PIN[target]]
+        snap = self.hub / ("models--" + repo.replace("/", "--")) / "snapshots" / rev
+        blobs = snap.parent.parent / "blobs"
+        declarations = []
+        for path, data in (("selected/model.gguf", b"model"), ("selected/projector.gguf", b"projector")):
+            sha = hashlib.sha256(data).hexdigest()
+            blob = blobs / sha
+            blob.parent.mkdir(parents=True, exist_ok=True)
+            blob.write_bytes(data)
+            link = snap / path
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(os.path.relpath(blob, link.parent))
+            declarations.append({"path": path, "sha256": sha, "size_bytes": len(data)})
+        read = self.cp._read_once()
+        read["missed"] = []
+        read["targets"].discard(target)
+        read["files"][target] = [d["path"] for d in declarations]
+        read["declared"][target] = declarations
+        cache = str(self.hub.parent)
+        with patch.object(self.cp, "read_pins", return_value=read), \
+                patch.object(self.cp, "lane_caches", return_value=[cache]):
+            observed = self.cp.observe_target_declared_bytes(target, cache)
+            self.assertTrue(observed["all_declared_match"])
+            blobs.joinpath(declarations[0]["sha256"]).write_bytes(b"other")
+            self.assertFalse(self.cp.observe_target_declared_bytes(target, cache)["all_declared_match"])
+        self.assertIs(self.targets()[target]["bytes_verified"], False)
+
+    def test_explicit_byte_cli_reads_selected_cache_without_starting_cockpit(self):
+        source = self.tmp / "cli-source"
+        for rel in self.cp.rg.PIN_FILES:
+            path = source / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((REPO / rel).read_bytes())
+        script = source / "lanes/install-transcribe.sh"
+        text = script.read_text()
+        declarations = []
+        for var, path, data in (("TRANSCRIBE_FILE", "selected/model.gguf", b"model"),
+                                ("TRANSCRIBE_MMPROJ", "selected/projector.gguf", b"projector")):
+            sha = hashlib.sha256(data).hexdigest()
+            text, count = re.subn(rf'^{var}=.*$', f'{var}="{path}={sha}:{len(data)}"', text, flags=re.M)
+            self.assertEqual(count, 1)
+            repo_id = self.cp.rg.PIN_MODELS[self.cp.TARGET_PIN["transcribe"]]
+            rev = self.pins[self.cp.TARGET_PIN["transcribe"]]
+            snap = self.hub / ("models--" + repo_id.replace("/", "--")) / "snapshots" / rev
+            blob = snap.parent.parent / "blobs" / sha
+            blob.parent.mkdir(parents=True, exist_ok=True)
+            blob.write_bytes(data)
+            link = snap / path
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(os.path.relpath(blob, link.parent))
+            declarations.append(blob)
+        script.write_text(text)
+        env = {**os.environ, "COCKPIT_REPO_DIR": str(source), "COCKPIT_DRY_RUN": "1",
+               "COCKPIT_SYSTEMD_DIR": str(self.units)}
+        cmd = [sys.executable, str(REPO / "tools/observe_declared_bytes.py"), "transcribe",
+               "--cache", str(self.hub.parent)]
+        ok = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(ok.returncode, 0, ok.stderr + ok.stdout)
+        self.assertTrue(json.loads(ok.stdout)["all_declared_match"])
+        declarations[0].write_bytes(b"other")
+        bad = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(bad.returncode, 2, bad.stderr + bad.stdout)
+        self.assertFalse(json.loads(bad.stdout)["all_declared_match"])
+
+    def test_ambiguous_installer_pin_keeps_the_actual_target_unknown(self):
+        original = Path.read_text
+
+        def altered(path, *args, **kwargs):
+            text = original(path, *args, **kwargs)
+            if path == REPO / "lanes/install-transcribe.sh":
+                return text + '\nTRANSCRIBE_FILE="reassigned.gguf=bad"\n'
+            return text
+
+        with patch.object(Path, "read_text", altered):
+            read = self.cp._read_once()
+        self.assertEqual(read["declared"]["transcribe"], [])
+        self.assertIn("transcribe", read["targets"])
+        self.assertNotIn("flash-unsloth", read["targets"])
+        with patch.object(self.cp, "read_pins", return_value=read):
+            row = self.targets()["transcribe"]
+        self.assertEqual(row["state"], "unknown")
+        self.assertEqual(row["declared_artifacts"], [])
+        self.assertIs(row["bytes_verified"], False)
+
     def test_whole_begun_or_absent_and_whether_its_lane_is_installed(self):
         self.snap("RadixArk/Qwen3.8-27B-NVFP4", self.pins["STOCK_REV"])
         self.snap("Aleph-Alpha/Kolibri-1", self.pins["KOLIBRI_FP8_REV"], whole=False)
@@ -101,6 +200,64 @@ class Fetch(unittest.TestCase):
             "[Service]\nExecStart=/x/python -m sglang.multimodal_gen.runtime.launch_server "
             "--model-path MiniMaxAI/MiniMax-H3 --model-variant fl2va\n")
         self.assertEqual(self.targets()["video"]["state"], "complete")
+
+    def test_selected_weight_link_outside_cache_is_unknown(self):
+        model = "RadixArk/Qwen3.8-27B-NVFP4"
+        rev = self.pins["STOCK_REV"]
+        self.snap(model, rev)
+        snap = self.hub / "models--RadixArk--Qwen3.8-27B-NVFP4" / "snapshots" / rev
+        outside = self.tmp / "foreign.safetensors"
+        outside.write_text("w")
+        (snap / "1.safetensors").unlink()
+        (snap / "1.safetensors").symlink_to(outside)
+        self.assertTrue(self.cp.rg.snapshot_complete(snap), "presence cannot prove link scope")
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
+        self.assertEqual(self.targets()["stock"]["state"], "unknown")
+
+    def test_index_named_nonstandard_shard_link_outside_cache_is_unknown(self):
+        model = "RadixArk/Qwen3.8-27B-NVFP4"
+        rev = self.pins["STOCK_REV"]
+        self.snap(model, rev)
+        snap = self.hub / "models--RadixArk--Qwen3.8-27B-NVFP4" / "snapshots" / rev
+        (snap / "model.safetensors.index.json").write_text('{"weight_map":{"a":"shard.bin"}}')
+        outside = self.tmp / "foreign.bin"
+        outside.write_text("w")
+        (snap / "shard.bin").symlink_to(outside)
+        self.assertTrue(self.cp.rg.snapshot_complete(snap), "index shard exists")
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
+        self.assertEqual(self.targets()["stock"]["state"], "unknown")
+
+    def test_outside_index_is_rejected_before_its_json_is_read(self):
+        model = "RadixArk/Qwen3.8-27B-NVFP4"
+        rev = self.pins["STOCK_REV"]
+        self.snap(model, rev)
+        snap = self.hub / "models--RadixArk--Qwen3.8-27B-NVFP4" / "snapshots" / rev
+        outside = self.tmp / "foreign.index.json"
+        outside.write_text('{"weight_map":{"a":"1.safetensors"}}')
+        idx = snap / "model.safetensors.index.json"
+        idx.unlink()
+        idx.symlink_to(outside)
+        with patch.object(self.cp.rg, "snapshot_complete", side_effect=AssertionError("external index read")):
+            self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model), ("unknown", None))
+
+    def test_unselected_video_partition_does_not_change_selected_scope(self):
+        model = "MiniMaxAI/MiniMax-H3"
+        rev = self.pins["VIDEO_MODEL_PIN_REV"]
+        self.snap(model, rev, part="FL2VA/transformer")
+        self.snap(model, rev, part="Ref2VA/transformer")
+        snap = self.hub / "models--MiniMaxAI--MiniMax-H3" / "snapshots" / rev
+        (snap / "model_index.json").write_text("{}")
+        outside = self.tmp / "foreign.safetensors"
+        outside.write_text("w")
+        foreign = snap / "Ref2VA/transformer/1.safetensors"
+        foreign.unlink()
+        foreign.symlink_to(outside)
+        allow = ["FL2VA/*", "model_index.json"]
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model, allow), ("complete", snap))
+        selected = snap / "FL2VA/transformer/1.safetensors"
+        selected.unlink()
+        selected.symlink_to(outside)
+        self.assertEqual(self.cp.served_snapshot(f"--revision {rev}", model, allow), ("unknown", None))
 
     def test_invalid_named_ref_is_unknown_not_missing_or_pinned(self):
         model = "MiniMaxAI/MiniMax-H3"

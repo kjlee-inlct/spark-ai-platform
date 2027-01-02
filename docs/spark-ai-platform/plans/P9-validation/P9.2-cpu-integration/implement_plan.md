@@ -3,6 +3,8 @@
 상태 TODO / P0.8-5.9 부분 B 계획. 입력 1891e3b99fa71bb663d2d50c529243a0273f5252, PR #9 Draft, platform-ci 49827582096 SUCCESS. 실제 선행 P9.1 VERIFIED 해당 범위/통합 CI/READY. 예약 branch test/p9.2-cpu-integration, base develop, PR [P9.2] test: CPU 및 Fake GB10 통합 시험. 실제 branch/시험 미생성·미실행. SOURCE_ONLY.
 
 ## 1. 목표 및 경계
+[P1.5 실행 인계](../../P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md)의 Recipe/registry/Engine/Lane/alias 연쇄는 IV-05~08/16/19와 기존 원 RC/EA/LG variant의 CPU/Fake 통합 입력이다. 변경 기능의 핵심 실패 경계는 P1.5에서 먼저 검증하며 P9.2 전수는 NOT_RUN이다.
+
 [상위](../implement_plan.md), [P9.1](../P9.1-unit-contract/implement_plan.md), [등록부 계약](../P9.1-unit-contract/TRANSFER-LEDGER-CONTRACT.md), [572 그룹](../TRANSFER-GROUP-INDEX.md), [실행 격리 계약](CPU-INTEGRATION-CONTRACT.md), [정책](../../../workflow/IMPLEMENTATION-VALIDATION-POLICY.md). P1~P8 actual integrated source and test assets: full applicable L3/L4 CPU/Fake GB10, negative/security/concurrency/recovery and preserved inherited regression. P9.1 complete applicable unit/contract; P9.2 consumes exact receipts and retests impacted scope. P9.3~6 actual hardware/performance/install/release approval independent. No real GPU, model, daemon, host service, privilege, external writes or production tests. Local fixture transport only in isolated runner per contract.
 
 ## 2. 고정 project source 및 분석

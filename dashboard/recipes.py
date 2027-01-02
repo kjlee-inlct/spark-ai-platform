@@ -12,6 +12,7 @@ filesystem except the two explicit loaders at the bottom.
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -59,9 +60,11 @@ HOST_PLACEHOLDERS = ("__HOME__", "__USER__", "__GROUP__", "__HF_CACHE__",
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
-REPO_RE = re.compile(r"^[A-Za-z0-9][\w.-]*/[\w.-]+$")
+REPO_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*")
 IMAGE_RE = re.compile(r"^[a-z0-9][a-z0-9._/-]*(:[A-Za-z0-9._-]+|@sha256:[0-9a-f]{64})$")
 ENV_KEY_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
+MAX_CUSTOM_BYTES = 1024 * 1024
+MAX_CUSTOM_DEPTH = 64
 
 # VAR="literal", VAR=literal or VAR="${VAR:-default}" (trailing comment allowed)
 ASSIGN_RE = re.compile(
@@ -177,6 +180,50 @@ def _flag(text: str, flag: str):
     # closing parenthesis is not part of the last flag's value.
     m = re.search(re.escape(flag) + r"[ =]+([^\s\\'\")]+)", text)
     return m.group(1) if m else None
+
+
+def served_alias_from_text(text: str) -> str | None:
+    """The installed invocation's explicit alias, never its Recipe ID."""
+    active = "\n".join(line for line in text.splitlines()
+                       if not line.lstrip().startswith("#"))
+    names = re.findall(r"(?<!\S)--served-model-name[ =]+([A-Za-z0-9][A-Za-z0-9._/-]*)(?=\s|\\|$)",
+                       active)
+    return names[0] if len(names) == 1 else None
+
+
+LOCAL_INPUT_FLAGS = {"--chat-template": "chat_template", "--config": "engine_config",
+                     "--speculative-token-map": "token_map", "--ple-offload-dir": "ple_output"}
+
+
+def invocation_local_inputs(text: str) -> tuple[dict[str, str], ...] | None:
+    """Read explicit local paths from the native invocation without executing it.
+
+    A shell tier may name a token map conditionally; PLE files are generated
+    under their directory. Neither is a selected artifact byte manifest.
+    """
+    if type(text) is not str:
+        return None
+    found = []
+    for line in text.splitlines():
+        if line.lstrip().startswith(("#", ";")):
+            continue
+        for flag, role in LOCAL_INPUT_FLAGS.items():
+            for match in re.finditer(r"(?<![A-Za-z0-9_-])" + re.escape(flag)
+                                     + r"[ =]+([^\s\\)]+)", line):
+                path = match.group(1)
+                if (len(path) > 512 or not path.startswith("/") or "//" in path
+                        or any(part in ("", ".", "..") or re.fullmatch(r"[A-Za-z0-9_.-]+", part) is None
+                               for part in path[1:].split("/"))):
+                    return None
+                selection = ("derived" if role == "ple_output" else
+                             "conditional" if role == "token_map" and "TIER" in line else "explicit")
+                found.append({"role": role, "path": path, "selection": selection})
+    if len({(x["role"], x["path"], x["selection"]) for x in found}) != len(found):
+        return None
+    if any(sum(x["role"] == role for x in found) > 1
+           for role in ("chat_template", "engine_config", "ple_output")):
+        return None
+    return tuple(found)
 
 
 def profile_from_text(text: str) -> dict:
@@ -361,7 +408,7 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
     if not isinstance(recipe, dict):
         return ["recipe must be an object"]
     rid = recipe.get("id")
-    if not isinstance(rid, str) or not ID_RE.match(rid):
+    if not isinstance(rid, str) or not ID_RE.fullmatch(rid):
         errs.append("id: lowercase letters, digits and dashes, 1 to 32 chars")
     elif rid in reserved_ids:
         errs.append(f"id: '{rid}' is reserved")
@@ -371,14 +418,14 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
     if not isinstance(eng, dict) or eng.get("family") not in FAMILIES:
         errs.append(f"engine.family: one of {list(FAMILIES)}")
     img = eng.get("image") if isinstance(eng, dict) else None
-    if not isinstance(img, str) or not IMAGE_RE.match(img):
+    if not isinstance(img, str) or not IMAGE_RE.fullmatch(img):
         errs.append("engine.image: name:tag or name@sha256:<64 hex>")
     elif img.endswith(":latest"):
         errs.append("engine.image: a moving tag (latest) is not a pin")
     mod = recipe.get("model") or {}
-    if not isinstance(mod, dict) or not isinstance(mod.get("repo"), str) or not REPO_RE.match(mod["repo"]):
+    if not isinstance(mod, dict) or not isinstance(mod.get("repo"), str) or not REPO_RE.fullmatch(mod["repo"]):
         errs.append("model.repo: owner/name")
-    if not isinstance(mod, dict) or not isinstance(mod.get("revision"), str) or not HEX40.match(mod["revision"]):
+    if not isinstance(mod, dict) or not isinstance(mod.get("revision"), str) or not HEX40.fullmatch(mod["revision"]):
         errs.append("model.revision: 40 hex characters (a commit, not a branch)")
     dr = recipe.get("drafter") or {"algorithm": "none"}
     if not isinstance(dr, dict) or dr.get("algorithm") not in ALGORITHMS:
@@ -386,15 +433,15 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
     else:
         algo = dr["algorithm"]
         if algo == "DFLASH":
-            if not isinstance(dr.get("repo"), str) or not REPO_RE.match(dr["repo"]):
+            if not isinstance(dr.get("repo"), str) or not REPO_RE.fullmatch(dr["repo"]):
                 errs.append("drafter.repo: owner/name required for DFLASH")
-            if not isinstance(dr.get("revision"), str) or not HEX40.match(dr["revision"]):
+            if not isinstance(dr.get("revision"), str) or not HEX40.fullmatch(dr["revision"]):
                 errs.append("drafter.revision: 40 hex characters required for DFLASH")
         elif dr.get("repo") not in (None, ""):
             errs.append(f"drafter.repo: {algo} uses the model's own head, no repo")
         for k in ("steps", "draft_tokens"):
             v = dr.get(k)
-            if v is not None and (not isinstance(v, int) or not 1 <= v <= 16):
+            if v is not None and (type(v) is not int or not 1 <= v <= 16):
                 errs.append(f"drafter.{k}: integer 1 to 16")
     serve = recipe.get("serve")
     if not isinstance(serve, dict) or not serve:
@@ -415,8 +462,10 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
                         errs.append(f"serve.{k}: a plain path, no whitespace or shell metacharacters")
                 elif v not in rng:
                     errs.append(f"serve.{k}: one of {list(rng)}")
-            elif isinstance(v, bool) or not isinstance(v, (int, float)):
-                errs.append(f"serve.{k}: number expected")
+            elif typ is int and type(v) is not int:
+                errs.append(f"serve.{k}: integer expected")
+            elif typ is float and (type(v) is not float or not math.isfinite(v)):
+                errs.append(f"serve.{k}: finite number expected")
             elif not rng[0] <= v <= rng[1]:
                 errs.append(f"serve.{k}: {rng[0]} to {rng[1]}")
         # No context_length is a native window: a native unit carries no --context-length
@@ -436,11 +485,55 @@ def validate(recipe: dict, reserved_ids: tuple = ()) -> list[str]:
         errs.append("env: object of NAME=value strings")
     else:
         for k, v in env.items():
-            if not isinstance(k, str) or not ENV_KEY_RE.match(k):
+            if not isinstance(k, str) or not ENV_KEY_RE.fullmatch(k):
                 errs.append(f"env.{k}: NAME must be [A-Z][A-Z0-9_]*")
             if not isinstance(v, str) or len(v) > 200 or re.search(r"\s", v):
                 errs.append(f"env.{k}: value must be a string without whitespace (max 200)")
     return errs
+
+
+def contract_decimal_options(recipe: dict) -> dict[str, str]:
+    """Read-only representation of native float flags for an explicit policy.
+
+    repr(float) round-trips the native value without a fabricated integer
+    scale. This is not a validated Recipe, artifact manifest or launch argv.
+    """
+    serve = recipe.get("serve") if isinstance(recipe, dict) else None
+    if not isinstance(serve, dict):
+        return {}
+    out = {}
+    for key, (flag, typ, bounds) in FLAGS.items():
+        if typ is not float or key not in serve:
+            continue
+        value = serve[key]
+        if (type(value) is not float or not math.isfinite(value)
+                or not bounds[0] <= value <= bounds[1]):
+            return {}
+        text = repr(value)
+        if re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]*[1-9])?", text) is None:
+            return {}
+        out[flag] = text
+    return out
+
+
+def declared_component_sources(recipe: dict) -> dict:
+    """Native Recipe's explicit repo/revision references, not a byte manifest.
+
+    Call only after validate(). Embedded heads and tokenizer/PLE file choices
+    cannot be inferred from the two repository references alone.
+    """
+    model = recipe["model"]
+    dr = recipe.get("drafter") or {}
+    components = [{"scope": "model", "repo": model["repo"],
+                   "revision": model["revision"]}]
+    if dr.get("algorithm") == "DFLASH":
+        components.append({"scope": "drafter", "repo": dr["repo"],
+                           "revision": dr["revision"]})
+    relation = {"DFLASH": "separate_revision", "NEXTN": "model_revision",
+                "none": "none"}[dr.get("algorithm", "none")]
+    return {"scope": "declared_repo_revisions", "components": components,
+            "drafter_relation": relation,
+            "artifact_selection_complete": False, "bytes_verified": False}
 
 
 def drift(recipe: dict, installed: dict) -> list[dict]:
@@ -488,11 +581,12 @@ def presence(recipe: dict, registry: dict) -> dict:
     # its index names (the scan's "complete"); "downloading" is a blob still being
     # written, not one an interrupted download left. A registry with no verdict per
     # revision (older scans) falls back on the old rule: blobs arriving, not here.
-    known: dict[str, dict] = {}
+    known: dict[str, dict[str, list[bool | None]]] = {}
     busy: set = set()
     for m in registry.get("models", []):
-        known.setdefault(m["repo_id"], {}).update(
-            (r["rev"], r.get("complete")) for r in m.get("revisions", []))
+        revisions = known.setdefault(m["repo_id"], {})
+        for row in m.get("revisions", []):
+            revisions.setdefault(row["rev"], []).append(row.get("complete"))
         if m.get("active", m.get("incomplete")):
             busy.add(m["repo_id"])
 
@@ -503,8 +597,15 @@ def presence(recipe: dict, registry: dict) -> dict:
             return False if repo in managed else None
         if rev not in known[repo]:
             return False
-        verdict = known[repo][rev]
-        return (repo not in busy) if verdict is None else bool(verdict)
+        verdicts = known[repo][rev]
+        # A complete copy in any observed cache is present on this box.
+        # An older scan without a per-revision verdict is not allowed to
+        # override an explicit incomplete copy merely by arriving last.
+        if any(v is True for v in verdicts):
+            return True
+        if any(v is False for v in verdicts):
+            return False
+        return repo not in busy
 
     dr = recipe.get("drafter", {})
     return {"image": recipe["engine"].get("image") in images,
@@ -518,6 +619,42 @@ def load_templates(repo_dir: Path) -> dict[str, str]:
     return {name: (repo_dir / "systemd" / name).read_text() for name in LANE_TEMPLATE.values()}
 
 
+def _unique_json_pairs(pairs: list[tuple[str, object]]) -> dict:
+    """Keep a native recipe's meaning unambiguous at every JSON object depth."""
+    out = {}
+    for name, value in pairs:
+        if name in out:
+            raise ValueError("duplicate JSON key")
+        out[name] = value
+    return out
+
+
+def _reject_json_constant(_value: str):
+    raise ValueError("non-finite JSON number")
+
+
+def _check_custom_depth(text: str) -> None:
+    """Bound nested JSON containers before the decoder builds a recipe object."""
+    depth = 0
+    quoted = escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            if depth > MAX_CUSTOM_DEPTH:
+                raise ValueError("recipe exceeds depth limit")
+        elif char in "]}":
+            depth -= 1
+
+
 def load_custom(directory: Path) -> list[dict]:
     """[{file, recipe|None, errors}] for every *.json in the directory."""
     out = []
@@ -525,8 +662,15 @@ def load_custom(directory: Path) -> list[dict]:
         return out
     for f in sorted(directory.glob("*.json")):
         try:
-            rec = json.loads(f.read_text())
-        except (OSError, ValueError) as e:
+            with f.open("rb") as source:
+                raw = source.read(MAX_CUSTOM_BYTES + 1)
+            if len(raw) > MAX_CUSTOM_BYTES:
+                raise ValueError("recipe exceeds size limit")
+            text = raw.decode("utf-8")
+            _check_custom_depth(text)
+            rec = json.loads(text, object_pairs_hook=_unique_json_pairs,
+                             parse_constant=_reject_json_constant)
+        except (OSError, ValueError, UnicodeError, RecursionError) as e:
             out.append({"file": f.name, "recipe": None, "errors": [f"unreadable JSON: {e}"]})
             continue
         errs = validate(rec, reserved_ids=BUILTIN_IDS)
