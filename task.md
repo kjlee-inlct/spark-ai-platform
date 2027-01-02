@@ -1,6 +1,6 @@
 # Master task checklist
 
-P1.5 #22 IN_PROGRESS 1/5: [native Engine·Recipe/provider, 실제 alias 관측 및 로컬 입력 선언 연결](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 직전 head `116fbdb9` CI 53289824893 필수 37/37 SUCCESS·선택 2 SKIPPED. 체크 2/3/4 [ ], P8/P9 NOT_RUN.
+P1.5 #22 IN_PROGRESS 1/5: [native Engine·Recipe/provider, 실제 alias 관측 및 로컬 입력 선언 연결](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/NATIVE-CONTRACT-BRIDGE.md). 제품 `762cc62e` CI 53299510472 필수 37/37 SUCCESS·선택 2 SKIPPED, 직접 adapter 검증 보완과 P8/P9 [인계](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/EXECUTION-TRANSFER-P8-P9.md)는 새 head CI 별도. 체크 2/3/4 [ ], P8/P9 NOT_RUN.
 
 
 2027-01-02 P1.5 체크 2: 원본 Recipe model/DFLASH repo revision의 명시적 byte 조회·관련 51/51 로컬 PASS. [범위](docs/spark-ai-platform/plans/P1-core/P1.5-native-fusion/CHECK-2-BYTE-OWNER-OBSERVATION.md). 전체 선택 manifest/alias 미완료, 1/5 Draft·P2.5 보류, 새 head CI 대기, P8/P9 NOT_RUN.

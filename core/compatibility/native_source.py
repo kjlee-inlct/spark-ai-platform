@@ -183,7 +183,16 @@ def declared_native_inputs(binding: NativeSourceBinding, installed: Mapping[str,
     if any(not isinstance(row, Mapping) or set(row) != {"role", "path", "selection"}
            or row.get("role") not in {"chat_template", "engine_config", "token_map", "ple_output"}
            or row.get("selection") not in {"explicit", "conditional", "derived"}
-           or type(row.get("path")) is not str for row in local_inputs):
+           or (row.get("selection") != ("derived" if row.get("role") == "ple_output" else "explicit")
+               and not (row.get("role") == "token_map" and row.get("selection") == "conditional"))
+           or type(row.get("path")) is not str or len(row["path"]) > 512
+           or not row["path"].startswith("/") or "//" in row["path"]
+           or any(part in ("", ".", "..") or re.fullmatch(r"[A-Za-z0-9_.-]+", part) is None
+                  for part in row["path"][1:].split("/")) for row in local_inputs):
+        return result
+    if (len({(row["role"], row["path"], row["selection"]) for row in local_inputs}) != len(local_inputs)
+            or any(sum(row["role"] == role for row in local_inputs) > 1
+                   for role in ("chat_template", "engine_config", "ple_output"))):
         return result
     result["source_match"] = True
     result["components"] = [{"role": "model", "repo": binding.model.repo,

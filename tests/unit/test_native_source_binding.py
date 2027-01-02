@@ -104,6 +104,17 @@ class NativeSourceBindingTests(unittest.TestCase):
                 self.assertFalse(declared_native_inputs(binding, installed, None)["source_match"])
                 changed = {**installed, "model": {**installed["model"], "revision": "0" * 40}}
                 self.assertFalse(declared_native_inputs(binding, changed, paths)["source_match"])
+                for invalid in (
+                    ({"role": "chat_template", "path": "/out/../secret", "selection": "explicit"},),
+                    ({"role": "ple_output", "path": "/ple", "selection": "explicit"},),
+                    ({"role": "chat_template", "path": "/out/a", "selection": "explicit"},
+                     {"role": "chat_template", "path": "/out/b", "selection": "explicit"}),
+                    (dict(paths[0]), dict(paths[0])),
+                ):
+                    with self.subTest(invalid=invalid):
+                        refused = declared_native_inputs(binding, installed, invalid)
+                        self.assertFalse(refused["source_match"])
+                        self.assertEqual(refused["local_inputs"], [])
 
 
 if __name__ == "__main__":
